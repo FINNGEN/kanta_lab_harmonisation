@@ -160,7 +160,7 @@ step is rerun) and publishes it to the `gh-pages` branch, on every push (a merge
   `NEWS.md` (e.g. `# df13.0`); the action fails if it is not `df<number>.<number>` or if that release is already
   published, so add a new heading at the top of `NEWS.md` in each pull request to `master`.
 
-`index.html` at the root of `gh-pages` links to `development/` and to every release, newest version first
+`index.html` at the root of `gh-pages` has two sections: Main, a link to every release, newest version first, and Development, a link to `development/`
 (`.github/scripts/buildPagesIndex.sh`). The action can also be run by hand (`workflow_dispatch`) from either branch.
 Setting up once: in the repository Settings > Pages, set the source to the `gh-pages` branch, root folder
 (the first run creates the branch).
