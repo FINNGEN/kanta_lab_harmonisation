@@ -554,14 +554,18 @@ ParallelLogger::logInfo(paste0(valueRows$valueClass, " ", valueRows$pairs, colla
 # 2b. Status per volume: for each stratum of records (n) a horizontal bar of its pairs by status: dark green
 #     MAPPED and AGREE, light green MAPPED but no values to compare (no reference, qualitative or
 #     panel, too few values), yellow MAPPED and WARNING, red an ERROR mapping, DISAGREE or values with
-#     missing units, grey NOT-MAPPED, MISSING or UNDECIDED, and dark grey IGNORE, at the end of the bar. Pairs with 100 records or
-#     fewer are not shown. The bars share one scale, the largest stratum.
+#     missing units, grey NOT-MAPPED, MISSING or UNDECIDED, and dark grey IGNORE, at the end of the bar. The last stratum, the
+#     pairs with 25 records or fewer, shows only its total, with no bar, and is left out of the scale. The bars share one scale, the largest stratum.
 volumeStrata <- tibble::tribble(
-  ~label, ~from, ~to,
-  "&gt;5k", 5000, Inf,
-  "&gt;1k", 1000, 5000,
-  "&gt;500", 500, 1000,
-  "&gt;100", 100, 500
+  ~label, ~from, ~to, ~bar,
+  "More than 5k", 5000, Inf, TRUE,
+  "Between 5k and 1k", 1000, 5000, TRUE,
+  "Between 1k and 500", 500, 1000, TRUE,
+  "Between 500 and 250", 250, 500, TRUE,
+  "Between 250 and 100", 100, 250, TRUE,
+  "Between 100 and 50", 50, 100, TRUE,
+  "Between 50 and 25", 25, 50, TRUE,
+  "Less than 25", -Inf, 25, FALSE
 )
 volumeClasses <- tibble::tribble(
   ~class, ~label, ~color, ~text,
@@ -585,11 +589,11 @@ volumeCounts <- lapply(seq_len(nrow(volumeStrata)), function(s) {
   inStratum <- evaluated$n > volumeStrata$from[s] & evaluated$n <= volumeStrata$to[s]
   vapply(volumeClasses$class, function(k) sum(inStratum & pairVolumeClass == k), numeric(1))
 })
-volumeMax <- max(vapply(volumeCounts, sum, numeric(1)), 1)
+volumeMax <- max(vapply(volumeCounts[volumeStrata$bar], sum, numeric(1)), 1)
 volumeBars <- vapply(seq_len(nrow(volumeStrata)), function(s) {
   counts <- volumeCounts[[s]]
   segments <- paste0(vapply(seq_along(counts), function(k) {
-    if (counts[k] == 0) return("")
+    if (counts[k] == 0 || !volumeStrata$bar[s]) return("")
     paste0(
       "<span style=\"width:", round(100 * counts[k] / volumeMax, 3), "%;background:", volumeClasses$color[k], ";color:", volumeClasses$text[k],
       "\" title=\"", volumeClasses$label[k], ": ", fmtInt(counts[k]), " pairs\">",
@@ -611,11 +615,11 @@ volumeRecords <- lapply(seq_len(nrow(volumeStrata)), function(s) {
   inStratum <- evaluated$n > volumeStrata$from[s] & evaluated$n <= volumeStrata$to[s]
   vapply(volumeClasses$class, function(k) sum(evaluated$n[inStratum & pairVolumeClass == k]), numeric(1))
 })
-volumeRecordMax <- max(vapply(volumeRecords, sum, numeric(1)), 1)
+volumeRecordMax <- max(vapply(volumeRecords[volumeStrata$bar], sum, numeric(1)), 1)
 volumeRecordBars <- vapply(seq_len(nrow(volumeStrata)), function(s) {
   recs <- volumeRecords[[s]]
   segments <- paste0(vapply(seq_along(recs), function(k) {
-    if (recs[k] == 0) return("")
+    if (recs[k] == 0 || !volumeStrata$bar[s]) return("")
     pct <- 100 * recs[k] / totalRecords
     paste0(
       "<span style=\"width:", round(100 * recs[k] / volumeRecordMax, 3), "%;background:", volumeClasses$color[k], ";color:", volumeClasses$text[k],
