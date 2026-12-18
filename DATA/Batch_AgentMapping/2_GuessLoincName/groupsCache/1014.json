@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 552,
+      "loinc_name_guess": "Leukemia and lymphoma immunophenotyping panel - Blood by Flow cytometry"
+    },
+    {
+      "row_id": 553,
+      "loinc_name_guess": "HLA class I [Type] in Blood"
+    },
+    {
+      "row_id": 554,
+      "loinc_name_guess": "HLA class II [Type] in Blood"
+    },
+    {
+      "row_id": 555,
+      "loinc_name_guess": "HLA class II [Type] in Blood"
+    },
+    {
+      "row_id": 556,
+      "loinc_name_guess": "HLA-A [Type] in Blood"
+    },
+    {
+      "row_id": 557,
+      "loinc_name_guess": "HLA-B [Type] in Blood"
+    },
+    {
+      "row_id": 558,
+      "loinc_name_guess": "HLA-C [Type] in Blood"
+    },
+    {
+      "row_id": 559,
+      "loinc_name_guess": "HLA-DPB1 [Type] in Blood"
+    },
+    {
+      "row_id": 560,
+      "loinc_name_guess": "HLA-DQB1 [Type] in Blood"
+    },
+    {
+      "row_id": 561,
+      "loinc_name_guess": "HLA-DRB1 [Type] in Blood"
+    },
+    {
+      "row_id": 562,
+      "loinc_name_guess": "HLA class I and II panel - Blood"
+    },
+    {
+      "row_id": 563,
+      "loinc_name_guess": "HLA class I and II panel - Blood"
+    },
+    {
+      "row_id": 564,
+      "loinc_name_guess": "HLA class I [Type] in Blood"
+    },
+    {
+      "row_id": 565,
+      "loinc_name_guess": "Erythrocyte sedimentation rate"
+    },
+    {
+      "row_id": 566,
+      "loinc_name_guess": "Erythrocyte sedimentation rate"
+    },
+    {
+      "row_id": 567,
+      "loinc_name_guess": "Erythrocyte sedimentation rate"
+    },
+    {
+      "row_id": 568,
+      "loinc_name_guess": "Erythrocyte sedimentation rate"
+    },
+    {
+      "row_id": 569,
+      "loinc_name_guess": "Plasmodium sp Ag [Presence] in Blood"
+    },
+    {
+      "row_id": 570,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 571,
+      "loinc_name_guess": "Plasmodium sp DNA [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 572,
+      "loinc_name_guess": "Trichomonas vaginalis [Presence] in Vaginal fluid"
+    },
+    {
+      "row_id": 573,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 574,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 575,
+      "loinc_name_guess": "Erythrocyte sedimentation rate"
+    },
+    {
+      "row_id": 576,
+      "loinc_name_guess": "Erythrocyte sedimentation rate"
+    },
+    {
+      "row_id": 577,
+      "loinc_name_guess": "Leukemia and lymphoma immunophenotyping panel - Body fluid by Flow cytometry"
+    },
+    {
+      "row_id": 578,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood by calculation"
+    }
+  ],
+  "reflection": "This group highlights several recurring pitfalls in Finnish laboratory data: (1) misleading automatic suffix decoding, where `-p` in `b-plas-p` (Plasmodium rapid test, `NEG 84%`) was decoded as `Upright (standing)` and `-m` in `l-blas-m` (manual blast count, `%` values 0-4) was decoded as `Supine (lying down)`; (2) noisy units at low `unit_share`, such as `b-la` (ESR) appearing with `form` and `mmol` despite reference ranges and deciles clearly matching `mm/h`; (3) specialized transplant HLA typing codes (`b-hla1pk`, `b-hla2frk`, `b-hla2prk`, `b-hlamaks`, `b-hlasyke`, `b-hlatrb`) without `LongName`, where resolution level or specific allele scope cannot be distinguished without the Finnish Red Cross Blood Service catalog; and (4) non-analyte QC/placeholder entries like `blankko`. Having `LongName` or sample text snippets for the HLA and `blamark`/`fl-flag` codes would resolve remaining ambiguity."
+}

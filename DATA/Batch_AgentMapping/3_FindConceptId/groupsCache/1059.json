@@ -1,0 +1,306 @@
+{
+  "rows": [
+    {
+      "row_id": 2666,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "-ifkuvio names only an unspecified immunofluorescence pattern with no target antibody or specimen; all candidate immunofluorescence pattern concepts specify a particular antibody (nuclear, cytoplasmic, neutrophil cytoplasmic, basement membrane, mitochondria), so the analyte cannot be identified from the code alone",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2667,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-molbiot denotes an unspecified molecular biology study in bone marrow (molbiot); candidate bone marrow molecular concepts are all specific genes, translocations, or disease multigene panels, with no generic bone marrow molecular genetics study concept in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2668,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "erisopimus (special contract/agreement) is an administrative code rather than a laboratory test or clinical measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2669,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "li-bio denotes a cerebrospinal fluid biobank specimen (li- + bio), which is a sample collection code rather than a laboratory analyte, and no biobank specimen concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2670,
+      "omop_concept_id": "4071702",
+      "omop_concept_name": "Audiometric test",
+      "reasoning": "Audiometric test bcs audio in oma-audio (SNOMED concept used because no generic LOINC audiometry test concept is in the candidates) ; oma- prefix meaning is unclear (possibly self-test or local clinic prefix) and no unit or values are present",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617160",
+          "reason": "LOINC Diagnostic audiology results panel if oma-audio orders a diagnostic audiology result bundle rather than a single audiometric test"
+        }
+      ]
+    },
+    {
+      "row_id": 2671,
+      "omop_concept_id": "3044286",
+      "omop_concept_name": "Opiates [Presence] in Specimen",
+      "reasoning": "Opiates bcs opi ; [Presence] bcs drug screening code with no unit or numeric values ; in Specimen bcs no specimen is stated in opi",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027008",
+          "reason": "Opiates [Presence] in Urine has much higher usage (1.97M records) if opi is implicitly a urine drug screen"
+        }
+      ]
+    },
+    {
+      "row_id": 2672,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-pbmcbio denotes a plasma/peripheral blood mononuclear cell biobank specimen (pbmcbio), which is a biobank sample collection rather than a laboratory measurement, and no matching concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2673,
+      "omop_concept_id": "3030793",
+      "omop_concept_name": "Esophageal manometry study",
+      "reasoning": "Esophageal manometry bcs esopais (ruokatorven painemittaus) ; study bcs pt- prefix indicating a whole-patient investigation ; no unit or values are present",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4049641",
+          "reason": "SNOMED Esophageal manometry has 28,870 records vs 0 for LOINC 3030793, though LOINC is preferred when component and system match"
+        },
+        {
+          "omop_concept_id": "21490514",
+          "reason": "Intraluminal [Pressure] Esophagus if pt-esopais reports a single pressure value rather than a study"
+        }
+      ]
+    },
+    {
+      "row_id": 2674,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-esozmot denotes an esophageal impedance (z) and motility (mot) study; the candidate list has esophageal manometry, esophagoscopy, and pH studies, but no concept covering esophageal impedance and motility",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2675,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-hembio denotes a hematology biobank collection/study (hembio), which is a biobank specimen code rather than a diagnostic test, and no biobank concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2676,
+      "omop_concept_id": "4091138",
+      "omop_concept_name": "Speech audiometry",
+      "reasoning": "Speech audiometry bcs puheaudio (puheaudiometria = speech audiometry; SNOMED concept chosen as no generic LOINC speech audiometry concept is in the candidates)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2677,
+      "omop_concept_id": "3026725",
+      "omop_concept_name": "Estradiol (E2) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estradiol (E2) bcs estdio ; [Moles/volume] bcs UNIT nmol/l, value_deciles 0.08-0.63, and AM ref range [,0.13] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2678,
+      "omop_concept_id": "3026725",
+      "omop_concept_name": "Estradiol (E2) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estradiol (E2) bcs estdio ; [Moles/volume] bcs value_deciles 0.1-0.5 (consistent with nmol/l) and BELOW 41% detection-limit censoring ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2679,
+      "omop_concept_id": "3026725",
+      "omop_concept_name": "Estradiol (E2) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estradiol (E2) bcs estdiol ; [Moles/volume] bcs UNIT nmol/l and value_deciles 0.013-0.37 ; in Serum or Plasma bcs s- prefix (Serum) ; no high-sensitivity qualifier stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2680,
+      "omop_concept_id": "3026725",
+      "omop_concept_name": "Estradiol (E2) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Estradiol (E2) bcs estdiol ; [Moles/volume] bcs quantitative reporting (ABOVE 2%, BELOW 81%) and Finnish routine SI molar units for estradiol ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2681,
+      "omop_concept_id": "21491979",
+      "omop_concept_name": "Prolactin monomeric [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin monomeric bcs prlbio (biologically active / monomeric prolactin) ; [Units/volume] bcs UNIT mu/l and value_deciles 126-1284 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021387",
+          "reason": "Prolactin [Units/volume] in Serum or Plasma has target_unit 10*-3.[iU]/L matching mu/l and 79,800 records (whereas 21491979 has target_unit [arb'U]/L and 0 records), though it omits the monomeric/bioactive qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 2682,
+      "omop_concept_id": "21491979",
+      "omop_concept_name": "Prolactin monomeric [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin monomeric bcs prlbio (biologically active / monomeric prolactin) ; [Units/volume] bcs value_deciles 113-996 fitting mU/L rather than ug/L ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021387",
+          "reason": "Prolactin [Units/volume] in Serum or Plasma has target_unit 10*-3.[iU]/L matching mU/L values and 79,800 records, though it omits the monomeric/bioactive qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 2683,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epi ; [#/volume] bcs UNIT e6/l, value_deciles 0.2-18.4, and ref ranges [0,10] ; in Urine bcs u- prefix (Urine) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2684,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epi ; [#/volume] bcs Finnish standard U-Epi reporting and ref range AF[0,10] fitting 10^6/L ; in Urine bcs u- prefix (Urine) ; no unit or values present",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010189",
+          "reason": "Epithelial cells [#/area] in Urine sediment by Microscopy high power field if AF[0,10] represents cells per HPF rather than 10^6/L"
+        }
+      ]
+    },
+    {
+      "row_id": 2685,
+      "omop_concept_id": "3029879",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.squamous bcs epilevy (levyepiteeli = squamous epithelium) ; [#/volume] bcs UNIT e6/l (target_unit 10*6/L), value_deciles 0-11.6, and ref ranges [0,10] ; in Urine bcs u- prefix (Urine) ; by Automated count bcs decimal 0.1 e6/l values and lack of plain Urine (non-sediment) candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009220",
+          "reason": "Epithelial cells.squamous [#/volume] in Urine sediment has no method and 4.18M records, though its specimen is Urine sediment and target_unit is 10*3/L"
+        }
+      ]
+    },
+    {
+      "row_id": 2686,
+      "omop_concept_id": "3029879",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.squamous bcs epilevy (levyepiteeli = squamous epithelium) ; [#/volume] bcs ref range AF[0,10] and ABOVE 7% quantitative censoring fitting Finnish 10^6/L reporting ; in Urine bcs u- prefix (Urine) ; by Automated count bcs only plain Urine [#/volume] candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009220",
+          "reason": "Epithelial cells.squamous [#/volume] in Urine sediment has no method and higher record count (4.18M)"
+        },
+        {
+          "omop_concept_id": "3001008",
+          "reason": "Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field if AF[0,10] represents cells per HPF"
+        }
+      ]
+    },
+    {
+      "row_id": 2687,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs epipien (pienet epiteelisolut = small/non-squamous epithelial cells) ; [#/volume] bcs UNIT e6/l (target_unit 10*6/L), value_deciles 0.1-5.2, and ref ranges [0,1] ; in Urine bcs u- prefix (Urine) ; by Automated count bcs decimal 0.1 e6/l values and only non-squamous [#/volume] candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020297",
+          "reason": "Epithelial cells.renal [#/volume] in Urine sediment if epipien is restricted to renal tubular cells in sediment rather than all non-squamous epithelial cells"
+        }
+      ]
+    },
+    {
+      "row_id": 2688,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs epipien (pienet epiteelisolut = small/non-squamous epithelial cells) ; [#/volume] bcs Finnish standard e6/l reporting for u-epipien (no unit or values present) ; in Urine bcs u- prefix (Urine) ; by Automated count bcs only non-squamous [#/volume] candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042062",
+          "reason": "Epithelial cells.non-squamous [#/area] in Urine sediment by Microscopy high power field if reported per HPF"
+        },
+        {
+          "omop_concept_id": "3020297",
+          "reason": "Epithelial cells.renal [#/volume] in Urine sediment if restricted to renal cells in sediment"
+        }
+      ]
+    },
+    {
+      "row_id": 2689,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit ; [#/volume] bcs UNIT e6/l, value_deciles 0.2-16.3, and ref ranges [0,10] ; in Urine bcs u- prefix (Urine) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2690,
+      "omop_concept_id": "3010189",
+      "omop_concept_name": "Epithelial cells [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Epithelial cells bcs epit ; [#/area] bcs UNIT u/field and integer value_deciles 0-4 ; in Urine sediment by Microscopy high power field bcs u- prefix (Urine) and small integer per-field counts 0-4 fitting HPF microscopy",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091601",
+          "reason": "Epithelial cells [#/area] in Urine sediment states no HPF/LPF method (though its target_unit is /[LPF] and record_count is 0)"
+        },
+        {
+          "omop_concept_id": "3043366",
+          "reason": "Epithelial cells [#/area] in Urine sediment by Microscopy low power field if u/field represents LPF rather than HPF"
+        }
+      ]
+    },
+    {
+      "row_id": 2691,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit ; [#/volume] bcs Finnish standard U-Epit reporting and ref ranges [0,10] fitting 10^6/L ; in Urine bcs u- prefix (Urine) ; no unit or values present",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010189",
+          "reason": "Epithelial cells [#/area] in Urine sediment by Microscopy high power field if [0,10] represents cells per HPF rather than 10^6/L"
+        }
+      ]
+    },
+    {
+      "row_id": 2692,
+      "omop_concept_id": "647628",
+      "omop_concept_name": "Cannabinoids synthetic [Presence] in Urine",
+      "reasoning": "Cannabinoids synthetic bcs spice ; [Presence] bcs -o suffix (qualitative test) and N[185] ; in Urine bcs u- prefix (Urine) ; chosen despite in_target=FALSE (target gap) because no in_target candidate has synthetic cannabinoids in Urine without adding Confirmatory method (whereas -O denotes screening)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769760",
+          "reason": "in_target=TRUE alternative (Cannabinoids synthetic [Presence] in Urine by Confirmatory method), though -o indicates screening rather than confirmatory LC-MS"
+        },
+        {
+          "omop_concept_id": "43055010",
+          "reason": "in_target=TRUE alternative (Cannabinoids synthetic [Presence] in Specimen by Screen method) matching screening scale, though it loses the Urine specimen"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 1059, 20 of 27 rows were mapped across estradiol (`s-estdio`, `s-estdiol`), bioactive/monomeric prolactin (`s-prlbio`), urine epithelial cell counts (`u-epi`, `u-epilevy`, `u-epipien`, `u-epit`), synthetic cannabinoids (`u-spice-o`), opiates (`opi`), and audiometry/esophageal manometry (`oma-audio`, `puheaudio`, `pt-esopais`). Seven rows could not be mapped: three biobank sample codes (`li-bio`, `p-pbmcbio`, `pt-hembio`), one administrative agreement code (`erisopimus`), two overly generic local codes (`-ifkuvio`, `bm-molbiot`) where candidates only offered specific antibodies or genes, and `pt-esozmot` (esophageal motility and impedance) where no candidate included impedance. Notable candidate/target gaps include `647628` (`Cannabinoids synthetic [Presence] in Urine`) having `in_target = FALSE` while the `in_target` options either added `Confirmatory method` or dropped `Urine`, and `21491979` (`Prolactin monomeric [Units/volume] in Serum or Plasma`) having `target_unit = [arb'U]/L` instead of `10*-3.[iU]/L` (`mU/L`). Also, for `u-epilevy` (`e6/l`), LOINC lacks a methodless `Epithelial cells.squamous [#/volume] in Urine` concept, forcing a trade-off between `Urine by Automated count` (`10*6/L`) and `Urine sediment` (`10*3/L`)."
+}

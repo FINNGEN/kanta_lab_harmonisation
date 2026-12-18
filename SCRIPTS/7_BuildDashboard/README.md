@@ -62,7 +62,8 @@ In `DATA/7_BuildDashboard/`:
       counted there first, whatever its status. In the KS column of the Mapping Table a `MAPPED` pair
       whose concept has no target unit shows `no unit` in grey.
     - *Status per volume* — a horizontal bar per stratum of records (`n` over 5,000, 1,000 to 5,000, 500
-      to 1,000, 100 to 500; pairs with 100 records or fewer are not shown), with the number of pairs of
+      to 1,000, 250 to 500, 100 to 250, 50 to 100, 25 to 50, and 25 or fewer; labelled "More than 5k" to "Less than 25"; the last stratum
+      shows only its total, with no bar, and is left out of the shared scale), with the number of pairs of
       each status on one shared scale: dark green `MAPPED` and AGREE, light green `MAPPED` with
       no values to compare (no reference, qualitative or panel, or too few values), yellow `MAPPED` and
       WARNING, red an `ERROR:<reason>` mapping, DISAGREE or values with missing units, grey `NOT-MAPPED`,

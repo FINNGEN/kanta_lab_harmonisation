@@ -1,0 +1,512 @@
+{
+  "rows": [
+    {
+      "row_id": 5564,
+      "omop_concept_id": "3013429",
+      "omop_concept_name": "Basophils [#/volume] in Blood by Automated count",
+      "reasoning": "Basophils bcs osavastausb-baso ; [#/volume] bcs unit e9/l and reference_ranges [0,0.09] ; in Blood bcs b- prefix ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5565,
+      "omop_concept_id": "3028615",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood by Automated count",
+      "reasoning": "Eosinophils bcs osavastausb-eos ; [#/volume] bcs unit e9/l and reference_ranges [0.01,0.4] ; in Blood bcs b- prefix ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5566,
+      "omop_concept_id": "3004327",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood by Automated count",
+      "reasoning": "Lymphocytes bcs osavastausb-lymf ; [#/volume] bcs unit e9/l and reference_ranges [1.2,3.5] ; in Blood bcs b- prefix ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5567,
+      "omop_concept_id": "3033575",
+      "omop_concept_name": "Monocytes [#/volume] in Blood by Automated count",
+      "reasoning": "Monocytes bcs osavastausb-monos ; [#/volume] bcs unit e9/l and reference_ranges [0.2,0.8] ; in Blood bcs b- prefix ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5568,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs osavastausb-neut ; [#/volume] bcs unit e9/l and reference_ranges [1.6,6.3] ; in Blood bcs b- prefix ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5569,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils/Leukocytes bcs osavastausbaso ; fraction (%) bcs unit % and reference_ranges [0,1] ; in Blood bcs b- prefix ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5570,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils/Leukocytes bcs osavastauseos ; fraction (%) bcs unit % and reference_ranges [1,6] ; in Blood bcs b- prefix ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5571,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs osavastauslymf ; fraction (%) bcs unit % and reference_ranges [18,52] ; in Blood bcs b- prefix ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5572,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes/Leukocytes bcs osavastausmono ; fraction (%) bcs unit % and reference_ranges [4,12] ; in Blood bcs b- prefix ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5573,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs osavastausneut ; fraction (%) bcs unit % and reference_ranges [35,72] ; in Blood bcs b- prefix ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5574,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code orders a combined CBC with automated differential, platelets, and reticulocytes panel (perusverenkuva,leukos.kon.eritt.,tromb.jaretik.), and no candidate panel includes both CBC with automated differential and reticulocytes",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5575,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code orders a combined CBC with platelets and reticulocytes panel (perusverenkuva,trombosyytitjaretikulosyytit), and no candidate panel includes both CBC and reticulocytes",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5576,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code orders a combined CBC and neutrophils panel (perusverenkuvajaneutrofiilit), and no candidate panel represents CBC plus neutrophils without a full differential",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5577,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit (CBC + platelets without differential) and value_missing_p 100 ; in Blood bcs b- prefix ; by Automated count bcs only non-differential Blood CBC panel in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5578,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs osavastausb-eryt-vt ; [#/volume] bcs value_deciles [3.3..5.2] matching 10*12/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5579,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs osavastausb-hb-vt ; [Mass/volume] bcs value_deciles [105..155] matching g/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5580,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs osavastausb-hkr-vt ; [Volume Fraction] bcs value_deciles [30.4..46.3] matching % ; of Blood bcs b- prefix ; by calculation bcs no methodless LOINC candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method (by calculation) is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5581,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs osavastausb-leuk-vt ; [#/volume] bcs value_deciles [4.8..11.4] matching 10*9/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5582,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs osavastausb-trom-vt ; [#/volume] bcs value_deciles [153..353] matching 10*9/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5583,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs osavastause-mch-vt ; [Entitic mass] bcs value_deciles [29..33.8] matching pg rather than fmol",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5584,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs osavastause-mchc-vt ; [Entitic Mass/volume] bcs value_deciles [327..345] matching g/L rather than mmol/L ; in Red Blood Cells bcs e- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5585,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs osavastause-mcv-vt ; [Entitic mean volume] bcs value_deciles [87.2..99.1] matching fL ; in Red Blood Cells bcs e- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5586,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs osavastause-rdw-vt ; ratio (%) bcs value_deciles [12.1..15.3] matching % rather than fL ; in Red Blood Cells bcs e- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5587,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-pvk+t is a panel and UNIT % with value_deciles [1,1,1,1,6,12,13,30,52] and reference_ranges AF[0,15] AM[20,45] mixes multiple percentage sub-tests so no single analyte can be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5588,
+      "omop_concept_id": "3035933",
+      "omop_concept_name": "Granulocytes/Leukocytes in Blood",
+      "reasoning": "Granulocytes/Leukocytes bcs UNIT %g (% granulocytes) and value_deciles [50.9..72.6] ; fraction (%) bcs %g and deciles ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Analyte is encoded in the non-standard UNIT string %g under the parent panel code b-pvk+t"
+        }
+      ]
+    },
+    {
+      "row_id": 5589,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs UNIT %l (% lymphocytes), value_deciles [19.1..39.5], and reference_ranges [20,45] ; fraction (%) bcs %l and deciles ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Analyte is encoded in the non-standard UNIT string %l under the parent panel code b-pvk+t"
+        }
+      ]
+    },
+    {
+      "row_id": 5590,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs UNIT %m (% monocytes) and value_deciles [6..12.5] ; fraction (%) bcs %m and deciles ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Analyte is encoded in the non-standard UNIT string %m under the parent panel code b-pvk+t"
+        }
+      ]
+    },
+    {
+      "row_id": 5591,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs reference_ranges [3.4,8.2] and upper value_deciles [4.4..7.9] uniquely matching B-Leuk within b-pvk+t ; [#/volume] bcs UNIT e9/l ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Lower deciles contain 40% zeros under the panel code b-pvk+t"
+        }
+      ]
+    },
+    {
+      "row_id": 5592,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs LongName B -Perusverenkuva ja trombosyytit and UNIT form ; in Blood bcs b- prefix ; by Automated count bcs only non-differential Blood CBC panel in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5593,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs value_deciles [322..349] and reference_ranges [320,355] uniquely identifying MCHC among g/L tests in b-pvk+t ; [Entitic Mass/volume] bcs UNIT g/l ; in Red Blood Cells bcs erythrocyte index within b-pvk+t",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5594,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs LongName B -Perusverenkuva ja trombosyytit and UNIT paketti (package/panel) ; in Blood bcs b- prefix ; by Automated count bcs only non-differential Blood CBC panel in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5595,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs UNIT pg, value_deciles [29..33.5], and reference_ranges AF[27,33] uniquely identifying MCH in b-pvk+t ; [Entitic mass] bcs UNIT pg",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5596,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs LongName B -Perusverenkuva ja trombosyytit and value_missing_p 100 ; in Blood bcs b- prefix ; by Automated count bcs only non-differential Blood CBC panel in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not explicitly stated in the code and stray reference_ranges [20,45] appear on a subset"
+        }
+      ]
+    },
+    {
+      "row_id": 5597,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName b-pvk+tmd is a panel containing multiple % tests (hematocrit and 2-3 leukocyte groups), and without values or reference_ranges the UNIT % cannot identify which analyte is reported",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5598,
+      "omop_concept_id": "42870592",
+      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
+      "reasoning": "CBC W Differential panel bcs LongName Perusverenkuva, minidiffi, trombosyytit and value_missing_p 100 ; method unspecified bcs no method stated in code ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760140",
+          "reason": "Minidiffi (2-3 leukocyte groups) is typically produced by an automated hematology analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 5599,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs u-tutkimus,seulonta,tk:ntekema (urine screening panel) and value_missing_p 100 ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5600,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs u-tutkimus1,seulonta(alb,hb,leuk,nitr and value_missing_p 100 ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5601,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs osavastausblo (blood pad) ; [Presence] bcs seulonta (screening) and pos_neg_p POS 41%, NEG 23% with no unit or deciles ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Blood sub-result (blo) could be mapped to Erythrocytes [Presence] in Urine"
+        },
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Urine screening panel is clinically a test strip, though test strip is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5602,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs osavastausglu ; [Presence] bcs seulonta, value_missing_p 83.51, and pos_neg_p POS 16%, NEG 41% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "Urine screening panel is clinically a test strip, though test strip is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5603,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs osavastausket ; [Presence] bcs seulonta, value_missing_p 95.21, and pos_neg_p POS 5%, NEG 44% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "Urine screening panel is clinically a test strip, though test strip is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5604,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs osavastausleu ; [Presence] bcs seulonta and pos_neg_p POS 39%, NEG 27% with no unit or deciles ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "Urine screening panel is clinically a test strip measuring leukocyte esterase, though test strip is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5605,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs osavastausnit ; [Presence] bcs seulonta, value_missing_p 100, and pos_neg_p POS 19%, NEG 38% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "Urine screening panel is clinically a test strip, though test strip is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5606,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs osavastauspro ; [Presence] bcs seulonta, value_missing_p 80.21, and pos_neg_p POS 24%, NEG 32% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "Urine screening panel is clinically a test strip, though test strip is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5607,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs osavastaussg and value_deciles [1.01..1.025] ; of Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000330",
+          "reason": "0.005 increments in value_deciles [1.01..1.025] are typical of a urine test strip, though test strip is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5608,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs osavastausu-eryt-o ; [Presence] bcs -o suffix and ordinal value_deciles [0,0,0,1,1,1,1,2,3] with UNIT 1 ; in Urine bcs virtsanliuskakoe and u- prefix ; no Erythrocytes [Presence] in Urine by Test strip candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Urine test strips detect hemoglobin/pseudoperoxidase as a proxy for erythrocytes and retains by Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 5609,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs osavastausu-gluk-o ; [Presence] bcs -o suffix and ordinal value_deciles [0..1] with UNIT 1 ; in Urine bcs virtsanliuskakoe and u- prefix ; by Test strip bcs liuskakoe",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5610,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs osavastausu-keto-o ; [Presence] bcs -o suffix and ordinal value_deciles [0..1] with UNIT 1 ; in Urine bcs virtsanliuskakoe and u- prefix ; by Test strip bcs liuskakoe",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5611,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuk-o on a urine test strip (dipstick measures leukocyte esterase) ; [Presence] bcs -o suffix and ordinal value_deciles [0..2] with UNIT 1 ; in Urine bcs virtsanliuskakoe and u- prefix ; by Test strip bcs liuskakoe",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045414",
+          "reason": "Matches Leukocytes directly if preserving component name over by Test strip method is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 5612,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs osavastausu-nitr-o ; [Presence] bcs -o suffix and ordinal value_deciles [0..0] with UNIT 1 ; in Urine bcs virtsanliuskakoe and u- prefix ; by Test strip bcs liuskakoe",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5613,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs osavastausu-ph and value_deciles [5.5..7] ; in Urine bcs virtsanliuskakoe and u- prefix ; by Test strip bcs liuskakoe",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5614,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs osavastausu-prot-o ; [Presence] bcs -o suffix and ordinal value_deciles [0..2] with UNIT 1 ; in Urine bcs virtsanliuskakoe and u- prefix ; by Test strip bcs liuskakoe",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 1124, 46 of 51 rows could be mapped. Rows 5564-5573 (`b-konediffi`), 5578-5586 (`b-pvk+t` POCT sub-results), and 5608-5614 (`virtsanliuskakoe`) mapped cleanly using their sub-result suffixes, deciles, and reference ranges. Five rows were left unmapped: rows 5574-5576 are composite CBC panels including reticulocytes or neutrophils that were absent from the candidate list, and rows 5587 (`b-pvk+t` with unit `%`) and 5597 (`b-pvk+tmd` with unit `%`) collapse multiple percentage sub-tests under a panel code so no single analyte can be identified. Note also two recurring data quirks: rows 5588-5590 encode the analyte in the unit string (`%g`, `%l`, `%m`) under `b-pvk+t`, and rows 5608-5614 encode semi-quantitative dipstick grades (`0, 1, 2, 3`) as numeric values with unit `1` alongside `-o`, where picking quantitative `mg/L` or `10*6/L` concepts would be wrong. Finally, for `u-tutkimus1,seulonta` (5601-5607), the earlier guesses assumed `by Test strip` even though the code does not state the method, whereas `virtsanliuskakoe` (5608-5614) explicitly states it."
+}

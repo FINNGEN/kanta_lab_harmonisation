@@ -1,0 +1,677 @@
+{
+  "rows": [
+    {
+      "row_id": 4734,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututkimus (exfoliative cytology) ; in Specimen bcs no specimen stated in the code ; by Cyto stain bcs irtosolututkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4735,
+      "omop_concept_id": "40766810",
+      "omop_concept_name": "Karyotype [Identifier] in Amniotic fluid Narrative",
+      "reasoning": "Karyotype [Identifier] bcs am-kromos and LongName Am-Kromosomitutkimus ; in Amniotic fluid bcs prefix am and prefix_meaning Amniotic fluid ; Narrative bcs descriptive cytogenetic report",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765092",
+          "reason": "Chromosome analysis panel - Amniotic fluid by G-banded could fit if ordered as a chromosome analysis panel rather than a single narrative karyotype result"
+        }
+      ]
+    },
+    {
+      "row_id": 4736,
+      "omop_concept_id": "3029139",
+      "omop_concept_name": "APOE gene alleles e2 and e3 and e4 [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "APOE gene alleles e2 and e3 and e4 [Identifier] bcs b-apoe-d and LongName B -Apolipoproteiini E, DNA-tutkimus ; in Blood or Tissue bcs prefix b and prefix_meaning Blood ; by Molecular genetics method bcs -d and DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011498",
+          "reason": "APOE gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal does not specify alleles e2/e3/e4"
+        }
+      ]
+    },
+    {
+      "row_id": 4737,
+      "omop_concept_id": "21494571",
+      "omop_concept_name": "CNBP gene CCTG repeat analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "CNBP gene CCTG repeat analysis bcs LongName Dystrofia myotonica tyyppi 2 (DM2), ZNF9-geenin toistojakson alleelikokojen DNA-tutkimus (ZNF9 is CNBP) ; in Blood or Tissue bcs prefix b and prefix_meaning Blood ; by Molecular genetics method bcs DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040668",
+          "reason": "CNBP gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal if reported purely as mutation presence/identifier"
+        }
+      ]
+    },
+    {
+      "row_id": 4738,
+      "omop_concept_id": "3011836",
+      "omop_concept_name": "F2 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "F2 gene mutations found [Identifier] bcs b-fii-d and LongName B -Protrombiinigeeni, DNA-tutkimus (prothrombin is F2) ; in Blood or Tissue bcs prefix b and prefix_meaning Blood ; by Molecular genetics method bcs -d and DNA-tutkimus (unit form is non-quantitative artifact at 2% unit_share, value_missing_p 100%)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025008",
+          "reason": "F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal is the specific prothrombin variant typically tested, though c.20210G>A is not named in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 4739,
+      "omop_concept_id": "3011836",
+      "omop_concept_name": "F2 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "F2 gene mutations found [Identifier] bcs b-fii-d and LongName B -Protrombiinigeeni, DNA-tutkimus (prothrombin is F2) ; in Blood or Tissue bcs prefix b and prefix_meaning Blood ; by Molecular genetics method bcs -d and DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025008",
+          "reason": "F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal is the specific prothrombin variant typically tested, though c.20210G>A is not named in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 4740,
+      "omop_concept_id": "3035795",
+      "omop_concept_name": "FMR1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "FMR1 gene targeted mutation analysis bcs b-frax-d and LongName B -Fragiili-X,-FMR1-geenin DNA-tutkimus ; in Blood or Tissue bcs prefix b and prefix_meaning Blood ; by Molecular genetics method bcs -d and DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494429",
+          "reason": "FMR1 gene CGG repeat analysis in Blood or Tissue by Molecular genetics method specifies the CGG repeat method typically used for fragile X"
+        }
+      ]
+    },
+    {
+      "row_id": 4741,
+      "omop_concept_id": "3043870",
+      "omop_concept_name": "Heparin induced platelet Ab [Units/volume] in Serum",
+      "reasoning": "Heparin induced platelet Ab bcs b-hepartp and LongName B -Hepariinitrombosytopeniatutkimus ; [Units/volume] bcs UNIT u/ml and numeric deciles [0..0.87] ; in Serum bcs no Blood candidate exists and HIT Ab is measured in serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states prefix B (Blood) while LOINC concept specifies Serum"
+        }
+      ]
+    },
+    {
+      "row_id": 4742,
+      "omop_concept_id": "3032948",
+      "omop_concept_name": "Heparin induced platelet Ab [Presence] in Serum",
+      "reasoning": "Heparin induced platelet Ab bcs b-hepartp and LongName B -Hepariinitrombosytopeniatutkimus ; [Presence] bcs value_missing_p 97.54% and pos_neg_p POS 11%, NEG 47% ; in Serum bcs no Blood candidate exists and HIT Ab is measured in serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760871",
+          "reason": "Heparin induced platelet Ab [Presence] in Serum or Plasma by Immunoassay includes Plasma but adds unstated Immunoassay method"
+        },
+        {
+          "omop_concept_id": "3043870",
+          "reason": "Heparin induced platelet Ab [Units/volume] in Serum if underlying results without units were quantitative"
+        }
+      ]
+    },
+    {
+      "row_id": 4743,
+      "omop_concept_id": "3031806",
+      "omop_concept_name": "HLA-B*57:01 [Presence] in Specimen",
+      "reasoning": "HLA-B*57:01 bcs b-hlaabac and LongName B -Abacavir-yliherkkyys, HLA-assosiaatio, DNA-tutkimus ; [Presence] bcs qualitative DNA association test with value_missing_p 100% ; in Specimen bcs prefix b indicates Blood and no Blood-specific candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029589",
+          "reason": "HLA-B*57:01 [Presence] without specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 4744,
+      "omop_concept_id": "40761114",
+      "omop_concept_name": "MSH2 gene+MLH1 gene+MSH6 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "MSH2 gene+MLH1 gene+MSH6 gene mutations found [Identifier] bcs LongName MLH1-, MSH2- tai MSH6-geenin yksittäisen mutaation DNA-tutkimus ; in Blood or Tissue bcs prefix b and prefix_meaning Blood ; by Molecular genetics method bcs -d and DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235504",
+          "reason": "MSH2 gene+MLH1 gene+MSH6 gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method matches yksittäisen mutaation (single/known mutation)"
+        },
+        {
+          "omop_concept_id": "3036151",
+          "reason": "HNPCC genes mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal matches HNPCC broadly"
+        }
+      ]
+    },
+    {
+      "row_id": 4745,
+      "omop_concept_id": "3044589",
+      "omop_concept_name": "NPHS1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "NPHS1 gene targeted mutation analysis bcs b-nphs1-d and LongName kahden NPHS1-geenin valtamutaation DNA-tutkimus ; in Blood or Tissue bcs prefix b and prefix_meaning Blood ; by Molecular genetics method bcs -d and DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041464",
+          "reason": "NPHS1 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal if reported as mutation identifier"
+        }
+      ]
+    },
+    {
+      "row_id": 4746,
+      "omop_concept_id": "3011836",
+      "omop_concept_name": "F2 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "F2 gene mutations found [Identifier] bcs b-protrombiinigeeni,dna-tutkimus (prothrombin is F2) ; in Blood or Tissue bcs prefix b and prefix_meaning Blood ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025008",
+          "reason": "F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal if specifically genotyping c.20210G>A"
+        }
+      ]
+    },
+    {
+      "row_id": 4747,
+      "omop_concept_id": "3031677",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bronchial specimen by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututkimus ; in Bronchial specimen bcs prefix bf and bronkuseritteen ; by Cyto stain bcs irtosolututkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4748,
+      "omop_concept_id": "3031677",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bronchial specimen by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututkimus ; in Bronchial specimen bcs bronkuseritteen (bronchial secretion) ; by Cyto stain bcs irtosolututkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4749,
+      "omop_concept_id": "40766804",
+      "omop_concept_name": "Karyotype [Identifier] in Chorionic villus sample Narrative",
+      "reasoning": "Karyotype [Identifier] bcs cv-kromos and LongName Cv-Kromosomitutkimus ; in Chorionic villus sample bcs prefix cv and prefix_meaning Chorionic villus ; Narrative bcs descriptive cytogenetic report",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765091",
+          "reason": "Chromosome analysis panel - Chorionic villus sample by G-banded if ordered as a chromosome analysis panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4750,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs ena in ena,seulontatutkimus ; [Presence] bcs seulontatutkimus (screening test) and pos_neg_p POS 21%, NEG 65% ; in Serum bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766122",
+          "reason": "Extractable nuclear Ab [Presence] in Serum by Immunoassay if immunoassay method is implied"
+        }
+      ]
+    },
+    {
+      "row_id": 4751,
+      "omop_concept_id": "3012512",
+      "omop_concept_name": "Microscopic observation [Identifier] in Sputum by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututkimus in LongName Ex-Ysköksen irtosolututkimus ; in Sputum bcs prefix ex and Ysköksen ; by Cyto stain bcs irtosolututkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4752,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs UNIT mmol/l and deciles [4.7..9.4] ; in Serum or Plasma bcs plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4753,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututkimus ; in Cervical or vaginal smear or scraping bcs gynegologinen (gynecological cytology) ; by Cyto stain bcs irtosolututkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Microscopic observation [Identifier] in Cervix by Cyto stain has higher record_count if restricted to cervix"
+        },
+        {
+          "omop_concept_id": "3025991",
+          "reason": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain Narrative if narrative report"
+        }
+      ]
+    },
+    {
+      "row_id": 4754,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututkimus ; in Specimen bcs no specimen stated in the code ; by Cyto stain bcs irtosolututkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4755,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code specifies a Vitamin K1 and K2 panel (k-vitamiinitk1jak2,pakettitutkimus), and no Vitamin K1 and K2 panel concept is present in the candidate list (only individual Vitamin K1/K3 analytes or generic SNOMED Vitamin K measurement concepts were returned).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4756,
+      "omop_concept_id": "3002431",
+      "omop_concept_name": "Phytonadione [Mass/volume] in Serum or Plasma",
+      "reasoning": "Phytonadione bcs k1-vitamiini(fyllokinoni) ; [Mass/volume] bcs UNIT ug/l and deciles [0.15..1.49] ; in Serum or Plasma bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4757,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code specifies Vitamin K2 menaquinone-4 (k2-vitamiini,menakinoni-4(mk4)osatutkimus), and no menaquinone-4 concept is present in the candidate list (Menadione is Vitamin K3, not MK-4).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4758,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code specifies Vitamin K2 menaquinone-7 (k2-vitamiini,menakinoni-7(mk7)osatutkimus), and no menaquinone-7 concept is present in the candidate list (Menadione is Vitamin K3, not MK-7).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4759,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit(ldl) and fp-kol-ldl ; [Moles/volume] bcs UNIT mmol/l, deciles [1.8..4.2], and reference_ranges [0,3] ; in Serum or Plasma bcs prefix fp (fasting plasma, no fasting LDL candidate exists) and no calculation method is stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4760,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs koti-holtertutkimus (home Holter study) ; no unit or numeric values expected",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4761,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs UNIT umol/l, deciles [56..103], and reference_ranges AF[50,90] AM[60,100] ; in Serum or Plasma bcs plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4762,
+      "omop_concept_id": "3036779",
+      "omop_concept_name": "HLA-B27 [Presence] by NAA with probe detection",
+      "reasoning": "HLA-B27 bcs kudosantigeenib27 ; [Presence] bcs pos_neg_p POS 24%, NEG 76% ; in unspecified system bcs no specimen stated ; by NAA with probe detection bcs dna-tutkimus (nucleic acid DNA test, distinguishing from flow cytometry and matching common molecular LOINC concept, though probe detection is not explicitly stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008898",
+          "reason": "HLA-B27 [Presence] avoids specifying NAA with probe detection when the code only states dna-tutkimus"
+        }
+      ]
+    },
+    {
+      "row_id": 4763,
+      "omop_concept_id": "40762031",
+      "omop_concept_name": "LCT gene mutations found [Type] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "LCT gene mutations found [Type] bcs laktoosi-intoleranssi (adult hypolactasia associated with LCT/MCM6) ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43534045",
+          "reason": "MCM6 gene c.-13910C>T and -13915T>G [Identifier] in Blood or Tissue by Molecular genetics method Nominal if testing the specific MCM6 regulatory SNPs, though -13915T>G is not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 4764,
+      "omop_concept_id": "40762031",
+      "omop_concept_name": "LCT gene mutations found [Type] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "LCT gene mutations found [Type] bcs laktoosi-intoleranssi (adult hypolactasia associated with LCT/MCM6) ; in Blood or Tissue bcs verestä (from blood) ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43534045",
+          "reason": "MCM6 gene c.-13910C>T and -13915T>G [Identifier] in Blood or Tissue by Molecular genetics method Nominal if testing the specific MCM6 regulatory SNPs, though -13915T>G is not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 4765,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code is too truncated and generic to identify an analyte (lisätutkim = additional test / add-on test).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4766,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs ohutneulabiopsiatutkimus (fine needle aspiration cytology) ; in Specimen bcs no site stated in code and no generic FNA candidate exists ; by Cyto stain bcs ohutneulabiopsiatutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4107184",
+          "reason": "Cytopathology interpretation (SNOMED) as a generic cytology interpretation if LOINC Specimen by Cyto stain is considered too broad"
+        }
+      ]
+    },
+    {
+      "row_id": 4767,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code is a generic administrative placeholder (osatutkimus = subtest/component) with no identifiable analyte or specimen.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4768,
+      "omop_concept_id": "40758729",
+      "omop_concept_name": "Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututkimus ; in Peritoneal fluid bcs peritoneaalinesteen ; by Cyto stain bcs irtosolututkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4769,
+      "omop_concept_id": "40758731",
+      "omop_concept_name": "Microscopic observation [Identifier] in Pleural fluid by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututkimus ; in Pleural fluid bcs prefix pf and pleuranesteen ; by Cyto stain bcs irtosolututkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4770,
+      "omop_concept_id": "40758731",
+      "omop_concept_name": "Microscopic observation [Identifier] in Pleural fluid by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututkimus ; in Pleural fluid bcs pleuranesteen ; by Cyto stain bcs irtosolututkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4771,
+      "omop_concept_id": "3011836",
+      "omop_concept_name": "F2 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "F2 gene mutations found [Identifier] bcs protrombiinigeeni (prothrombin is F2) ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025008",
+          "reason": "F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal if specifically genotyping c.20210G>A"
+        }
+      ]
+    },
+    {
+      "row_id": 4772,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututk ; in Cervical or vaginal smear or scraping bcs gynekol. (gynecological cytology, prefix pt is Patient) ; by Cyto stain bcs irtosolututk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Microscopic observation [Identifier] in Cervix by Cyto stain has higher record_count if restricted to cervix"
+        },
+        {
+          "omop_concept_id": "3025991",
+          "reason": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain Narrative if narrative report"
+        }
+      ]
+    },
+    {
+      "row_id": 4773,
+      "omop_concept_id": "3029075",
+      "omop_concept_name": "Extractable nuclear Ab panel - Serum",
+      "reasoning": "Extractable nuclear Ab panel bcs enaabjatkotutkimus (ENA antibody follow-up panel) ; Serum bcs prefix s and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005135",
+          "reason": "Extractable nuclear Ab identified in Serum if reported as a single identified antibody name rather than a panel"
+        },
+        {
+          "omop_concept_id": "1176189",
+          "reason": "Extractable nuclear antigen Ab.IgG panel - Serum if IgG class is implied"
+        }
+      ]
+    },
+    {
+      "row_id": 4774,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles [3.7..6.6], and reference_ranges [0,5] ; in Serum or Plasma bcs prefix s and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4775,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs triglyseridit ; [Moles/volume] bcs UNIT mmol/l and deciles [0.8..3.3] ; in Serum or Plasma bcs prefix s and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4776,
+      "omop_concept_id": "40765094",
+      "omop_concept_name": "Chromosome analysis panel - Skin by G-banded",
+      "reasoning": "Chromosome analysis panel bcs sk-kromos and LongName Sk-Kromosomitutkimus ; Skin bcs prefix sk and prefix_meaning Skin ; by G-banded bcs only Skin chromosome candidate in list (G-banded method not stated in code).",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4777,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code sk-padnerv (LongName Sk-Ihohermotutkimus) measures skin intraepidermal nerve fiber density, and no matching skin nerve biopsy/IENFD concept is present in the candidate list (only unrelated diabetic foot skin hydration/neuropathy scales were returned).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4778,
+      "omop_concept_id": "42869528",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon bcs b-tbifngosatutkimus (tb1 is QFT-Plus TB1 antigen tube) ; Qualitative bcs value_missing_p 100% and pos_neg_p NEG 96% ; in Blood bcs b- in code (no qualitative CD4+-specific candidate exists).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046425",
+          "reason": "Mycobacterium tuberculosis tuberculin stimulated gamma interferon [Presence] in Blood also fits [Presence] for NEG 96% and has higher record_count"
+        },
+        {
+          "omop_concept_id": "40766800",
+          "reason": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood specifically matches the TB1 CD4+ T-cell tube if quantitative"
+        }
+      ]
+    },
+    {
+      "row_id": 4779,
+      "omop_concept_id": "36304997",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells bcs tb2(b-tbifngosatutkimus) (TB2 is the QFT-Plus CD4+ and CD8+ T-cell antigen tube) ; [Units/volume] bcs no qualitative pos_neg_p reported and standard QFT tube output is IU/ml ; in Blood bcs b- in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869528",
+          "reason": "Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative if TB2 is reported qualitatively like TB1 (value_missing_p is 100%)"
+        }
+      ]
+    },
+    {
+      "row_id": 4780,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code ts-abortti (LongName Ts-Aborttikudoksen dissektiotutkimus) is a gross/histopathological dissection study of products of conception, and no matching pathology study in products of conception concept is present in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4781,
+      "omop_concept_id": "3021269",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Other stain",
+      "reasoning": "Microscopic observation [Identifier] bcs valomikrosk.tutkimus (light microscopy examination of plastic-embedded sections preceding EM) ; in Tissue bcs prefix ts and prefix_meaning Tissue ; by Other stain bcs plastic semi-thin section preceding EM (typically toluidine blue rather than H&E, though no generic light microscopy Tissue LOINC is in candidates).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4154953",
+          "reason": "Histopathology interpretation (SNOMED) avoids specifying stain, though loses Tissue and light microscopy specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 4782,
+      "omop_concept_id": "40765098",
+      "omop_concept_name": "Chromosome analysis overall interpretation Qualitative",
+      "reasoning": "Chromosome analysis overall interpretation Qualitative bcs ts-kromos and LongName Ts-Kromosomitutkimus ; no Tissue karyotype or Tissue G-banded chromosome panel is present in the candidate list.",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236024",
+          "reason": "Chromosome analysis basic associated observations panel - Blood or Tissue by Cytogenetics specifies Blood or Tissue, though it is an associated observations panel rather than the main chromosome study"
+        }
+      ]
+    },
+    {
+      "row_id": 4783,
+      "omop_concept_id": "3026439",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs ohutneulabiopsiatutkimus (fine needle aspiration cytology) ; in Tissue bcs prefix ts and prefix_meaning Tissue (no generic Tissue FNA concept in candidates) ; by Cyto stain bcs ohutneulabiopsiatutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025986",
+          "reason": "Microscopic observation [Identifier] in Specimen by Cyto stain has higher record_count (43,000)"
+        }
+      ]
+    },
+    {
+      "row_id": 4784,
+      "omop_concept_id": "3026439",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs ohutneulatutkimus (fine needle aspiration cytology) ; in Tissue bcs prefix ts and prefix_meaning Tissue (no generic Tissue FNA concept in candidates) ; by Cyto stain bcs ohutneulatutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025986",
+          "reason": "Microscopic observation [Identifier] in Specimen by Cyto stain has higher record_count (43,000)"
+        }
+      ]
+    },
+    {
+      "row_id": 4785,
+      "omop_concept_id": "3000481",
+      "omop_concept_name": "Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",
+      "reasoning": "Estrogen+Progesterone receptor Ag [Presence] bcs reseptoritutkimus (standard ER/PR receptor study) ; in Tissue bcs prefix ts and prefix_meaning Tissue ; by Immune stain bcs immunohistochemistry is standard for tissue hormone receptors",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4173097",
+          "reason": "Estrogen-progesterone receptor assay measurement (SNOMED) avoids specifying [Presence] or Immune stain"
+        }
+      ]
+    },
+    {
+      "row_id": 4786,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code ts-rintasyövänennustekijätutkimus represents a breast cancer immunohistochemistry prognostic factor panel (ER, PR, HER2, Ki-67), and no matching IHC prognostic panel concept is present in the candidate list (candidates only include US CAP surgical pathology protocol or molecular gene expression assays such as Prosigna).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4787,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet ; [Presence] bcs (kval) qualitative ; in Urine bcs prefix u and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4788,
+      "omop_concept_id": "40759049",
+      "omop_concept_name": "Iodine/Creatinine [Mass Ratio] in Urine",
+      "reasoning": "Iodine/Creatinine bcs i/u-krea ; [Mass Ratio] bcs UNIT ug/g and deciles [50..635] ; in Urine bcs prefix u and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4789,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs proteiini ; [Presence] bcs (kval) and pos_neg_p POS 13%, NEG 87% ; in Urine bcs prefix u and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4790,
+      "omop_concept_id": "40761539",
+      "omop_concept_name": "Cells [Type] in Urine sediment by Light microscopy",
+      "reasoning": "Cells [Type] bcs solu in u-solu,osatutkimus with value_missing_p 100% ; in Urine sediment bcs prefix u and prefix_meaning Urine ; by Light microscopy bcs standard microscopy for urine sediment cells (method not explicitly stated in code).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4042254",
+          "reason": "Urine microscopy for cells (SNOMED, 14,560 records) does not commit to [Type] vs count"
+        }
+      ]
+    },
+    {
+      "row_id": 4791,
+      "omop_concept_id": "3036941",
+      "omop_concept_name": "Urinalysis complete panel - Urine",
+      "reasoning": "Urinalysis complete panel bcs u-tutk-3 and LongName U -Virtsatutkimus 3 (combined chemical + microscopic urine panel) ; Urine bcs prefix u and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760139",
+          "reason": "Urinalysis dipstick W Reflex Microscopic panel - Urine if microscopy is conditional on dipstick"
+        },
+        {
+          "omop_concept_id": "3030688",
+          "reason": "Urinalysis panel - Urine by Automated if performed by automated analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 4792,
+      "omop_concept_id": "40758733",
+      "omop_concept_name": "Microscopic observation [Identifier] in Endometrium by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs irtosolututkimus in LongName Ut-Kohdun irtosolututkimus ; in Endometrium bcs prefix ut (Uterus) and Kohdun (uterine/endometrial cytology) ; by Cyto stain bcs irtosolututkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025986",
+          "reason": "Microscopic observation [Identifier] in Specimen by Cyto stain if uterine sample is not exclusively endometrial"
+        },
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Microscopic observation [Identifier] in Cervix by Cyto stain if uterine cytology overlaps with cervical sampling"
+        }
+      ]
+    },
+    {
+      "row_id": 4793,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "non-laboratory imaging study (ylävatsalaajatutkimus = extensive upper abdomen study) and no abdominal imaging concept is present in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 1106 (60 rows), 51 rows could be mapped to OMOP Measurement concepts (mostly LOINC) and 9 rows were left unmapped. Routine chemistry and urinalysis component tests (`glukoosi,plasmasta,osatutkimus`, `kreatiniiniplasmasta,osatutkimus`, `s-kolesteroliosatutkimus`, `s-triglyseriditosatutkimus`, `kolesteroli,lowdensitylipoproteiinit...`, `u-i/u-kreaosatutkimus`, `u-asetoniaineet(kval)`, `u-proteiini(kval)`) mapped cleanly with high certainty supported by units and value deciles. Cytology (`-irtosolututkimus`, `ex-syto`, `bf-bronkuseritteenirtosolututkimus`, `peritoneaalinesteenirtosolututkimus`, `pf-pleuranesteenirtosolututkimus`, `ut-syto`) and molecular genetics (`b-apoe-d`, `b-dm2alld`, `b-fii-d`, `b-frax-d`, `b-hlaabac`, `b-hnpcy-d`, `b-nphs1-d`, `kudosantigeenib27,dna-tutkimus`, `laktoosi-intoleranssi,dna-tutkimus`) also mapped well, though mostly at `medium` certainty due to `name`-only evidence or minor specimen/variant granularity differences. Notable candidate gaps included: (1) no `Vitamin K1 and K2 panel` (`4755`) or `Menaquinone-4` / `Menaquinone-7` (`4757`, `4758`) concepts (where the guess `Menaquinone-4/7` failed to retrieve LOINC/SNOMED equivalents, returning `Menadione` / Vitamin K3 instead); (2) no skin intraepidermal nerve fiber density concept for `sk-padnerv` (`4777`), where the guess returned unrelated diabetic foot skin clinical scales; (3) no products-of-conception pathology dissection concept for `ts-abortti` (`4780`); (4) no breast cancer IHC prognostic panel for `ts-rintasyövänennustekijätutkimus` (`4786`), where candidates were dominated by Prosigna/multigene mRNA assays; (5) no generic `Tissue` chromosome/karyotype concept for `ts-kromos` (`4782`) or generic `Fine needle aspirate` cytology concept for `ohutneulabiopsiatutkimus` (`4766`); and (6) non-lab/generic placeholders (`lisätutkim`, `osatutkimus`, `ylävatsalaajatutkimus`) that properly remain unmapped."
+}

@@ -1,0 +1,41 @@
+{
+  "rows": [
+    {
+      "row_id": 6839,
+      "loinc_name_guess": "Nerve conduction study"
+    },
+    {
+      "row_id": 6840,
+      "loinc_name_guess": "Extremity Electromyogram and nerve conduction study"
+    },
+    {
+      "row_id": 6841,
+      "loinc_name_guess": "Wrist Electromyogram and nerve conduction study"
+    },
+    {
+      "row_id": 6842,
+      "loinc_name_guess": "EEG study"
+    },
+    {
+      "row_id": 6843,
+      "loinc_name_guess": "EEG study --sleep deprived"
+    },
+    {
+      "row_id": 6844,
+      "loinc_name_guess": "Nerve conduction study"
+    },
+    {
+      "row_id": 6845,
+      "loinc_name_guess": "Nerve conduction study"
+    },
+    {
+      "row_id": 6846,
+      "loinc_name_guess": "Electromyogram and nerve conduction study"
+    },
+    {
+      "row_id": 6847,
+      "loinc_name_guess": "Repetitive nerve stimulation study"
+    }
+  ],
+  "reflection": "This group consists entirely of clinical neurophysiology procedures (ENG, ENMG, and EEG), which map poorly to the standard laboratory '<Component> [<Property>] in <System>' template because they are physiological/narrative studies rather than specimen assays. Key ambiguities: (1) Finnish codes distinguish complexity and scope (e.g., single-problem vs. multi-problem ENG, demanding vs. very demanding EEG, special-technique ENMG), whereas LOINC typically groups these at a coarser clinical study or document level; (2) 'elektroneuromyografia,rannekanava' (row 6841) unexpectedly carries numeric values (deciles 2.09 to 27.06) and 100 abnormal flags without any unit or reference range, making it unclear whether these represent a specific sub-measurement (such as latency or severity score) or an artifact of local data entry; (3) the 'Patient' prefix ('pt-') on rows 6842-6847 confirms whole-patient studies, while rows 6839-6841 lack a prefix and LongName entirely. Providing procedure/document-style LOINC study names or adding a clinical-study template alongside the lab template would help align neurophysiology orders."
+}

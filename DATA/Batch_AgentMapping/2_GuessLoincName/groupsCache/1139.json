@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "row_id": 6267,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 6268,
+      "loinc_name_guess": "Bacteria [Presence] in Urine"
+    },
+    {
+      "row_id": 6269,
+      "loinc_name_guess": "Buprenorphine [Presence] in Urine"
+    },
+    {
+      "row_id": 6270,
+      "loinc_name_guess": "Ethyl glucuronide [Presence] in Urine"
+    },
+    {
+      "row_id": 6271,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 6272,
+      "loinc_name_guess": "Cannabinoids [Presence] in Urine"
+    },
+    {
+      "row_id": 6273,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 6274,
+      "loinc_name_guess": "Cocaine [Presence] in Urine"
+    },
+    {
+      "row_id": 6275,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 6276,
+      "loinc_name_guess": "Casts [#/volume] in Urine"
+    },
+    {
+      "row_id": 6277,
+      "loinc_name_guess": "Casts in Urine"
+    },
+    {
+      "row_id": 6278,
+      "loinc_name_guess": "Casts [#/volume] in Urine"
+    },
+    {
+      "row_id": 6279,
+      "loinc_name_guess": "Casts in Urine"
+    },
+    {
+      "row_id": 6280,
+      "loinc_name_guess": "Methadone [Presence] in Urine"
+    },
+    {
+      "row_id": 6281,
+      "loinc_name_guess": "Methamphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 6282,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 6283,
+      "loinc_name_guess": "Opiates [Presence] in Urine"
+    },
+    {
+      "row_id": 6284,
+      "loinc_name_guess": "Tramadol [Presence] in Urine"
+    },
+    {
+      "row_id": 6285,
+      "loinc_name_guess": "Albumin [Presence] in Urine"
+    },
+    {
+      "row_id": 6286,
+      "loinc_name_guess": "Albumin [Presence] in Urine"
+    },
+    {
+      "row_id": 6287,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 6288,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 6289,
+      "loinc_name_guess": "Buprenorphine [Presence] in Urine"
+    },
+    {
+      "row_id": 6290,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 6291,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 6292,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 6293,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 6294,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 6295,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 6296,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 6297,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 6298,
+      "loinc_name_guess": "Protein [Presence] in Urine"
+    },
+    {
+      "row_id": 6299,
+      "loinc_name_guess": "Blood [Presence] in Urine"
+    }
+  ],
+  "reflection": "None of the 33 rows in group 1139 matched `LongName` or `analyte_meaning` because they use local spelled-out Finnish strings (`...virtsasta`, `...osoittaminen...`, `...osoitus...`) or append hospital-specific suffixes (`tykslab.osat.`, `tyksosat.`, `tykslabosastutk.`) after `(kval)`. Stripping local lab suffixes and Finnish case endings (`-virtsasta`) before dictionary lookup would resolve `analyte_meaning` for most of these. Key ambiguities in this group include: (1) whether qualitative urine chemistry tests (`osoitus`, `tykslab.osat.`) are manual dipsticks (`by Test strip`) or automated strip/particle readers, since no method is stated in the code; (2) `valkuaisaineetvirtsasta` (6298) and `verenosoittaminenvirtsasta` (6299) showing 70-75% `POS`/`NEG` alongside 25-31% numeric values (likely semi-quantitative grades or concentrations); (3) `u-erytrosyytit(kval)` vs `verenosoittaminenvirtsasta` (`Erythrocytes` vs `Blood`/`Hemoglobin` in LOINC) and `asetoniaineet` (`Ketones` vs `Acetone`); and (4) `lieriöt` rows 6277 and 6279 lacking units (`evidence_level=name`), where urine casts could be `[#/volume]` or `[#/area]`. Having sample non-numeric text values (e.g. `+`, `++`, `1+`) in `pos_neg_p` would help distinguish ordinal dipstick scales from pure `[Presence]`."
+}

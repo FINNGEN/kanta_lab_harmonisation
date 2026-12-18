@@ -1,0 +1,485 @@
+{
+  "rows": [
+    {
+      "row_id": 1958,
+      "omop_concept_id": "1175503",
+      "omop_concept_name": "Arachidonate (C20:4w6)/Eicosapentaenoate (C20:5w3) [Mass Ratio] in Blood",
+      "reasoning": "Arachidonate/Eicosapentaenoate bcs aa/epa and deciles 1.4-7.6 ; [Mass Ratio] bcs suhdeluku (ratio) with no unit stated and only Mass Ratio candidate in AA/EPA direction ; in Blood bcs no specimen stated in code and only AA/EPA candidate is in Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not specify specimen (Blood vs Serum or Plasma) or whether ratio is Mass or Molar"
+        }
+      ]
+    },
+    {
+      "row_id": 1959,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs o2s (and vka = blood gas analysis, excluding pulse oximetry) ; in Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1960,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs xkoe (ristikoe = crossmatch, routine pre-transfusion crossmatch is major, j prefix unclear) ; [Interpretation] bcs crossmatch result",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020979",
+          "reason": "The j prefix in jxkoe could indicate a repeat/follow-up crossmatch (jatko-ristikoe)"
+        },
+        {
+          "omop_concept_id": "3036932",
+          "reason": "Major vs minor crossmatch is not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 1961,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs nk and LongName B -NK-solut ; [#/volume] bcs UNIT e6/l, deciles 59-504, and ref 90-590 ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020358",
+          "reason": "CD markers are not explicitly stated in B-NK-solut and CD16+CD56+ cells [#/volume] in Blood is also widely used"
+        }
+      ]
+    },
+    {
+      "row_id": 1962,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs nk and LongName B -NK-solut ; [#/volume] bcs UNIT e9/l and deciles 0.05-0.46 ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020358",
+          "reason": "CD markers are not explicitly stated in B-NK-solut and CD16+CD56+ cells [#/volume] in Blood is also widely used"
+        }
+      ]
+    },
+    {
+      "row_id": 1963,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs nk and LongName B -NK-solut ; [#/volume] bcs deciles 0.06-233 (mixing 10^9/L and 10^6/L) and ref 84-724 (10^6/L) ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020358",
+          "reason": "CD markers are not explicitly stated in B-NK-solut and CD16+CD56+ cells [#/volume] in Blood is also widely used"
+        }
+      ]
+    },
+    {
+      "row_id": 1964,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs nk,nk-solut ; [#/volume] bcs UNIT e9/l and deciles 0.09-0.59 ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020358",
+          "reason": "CD markers are not explicitly stated in b-nk,nk-solut"
+        }
+      ]
+    },
+    {
+      "row_id": 1965,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs sop.koe (sopivuuskoe = compatibility/crossmatch test) ; [Interpretation] bcs crossmatch result and pos_neg_p NEG 7%",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036932",
+          "reason": "Major vs minor crossmatch is not explicitly stated in b-sop.koe"
+        }
+      ]
+    },
+    {
+      "row_id": 1966,
+      "omop_concept_id": "4089853",
+      "omop_concept_name": "kt/V",
+      "reasoning": "kt/V bcs dialyysinriittävyydensuhdeluku (dialysis adequacy ratio); no dialysis modality or calculation method stated in code and no LOINC candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37208932",
+          "reason": "If specifically for hemodialysis (modality not stated in code)"
+        },
+        {
+          "omop_concept_id": "37208931",
+          "reason": "If specifically for peritoneal dialysis (modality not stated in code)"
+        }
+      ]
+    },
+    {
+      "row_id": 1967,
+      "omop_concept_id": "3043238",
+      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 21 risk bcs down-riskisuhde (Down syndrome risk ratio) ; [Likelihood] bcs riskisuhde (risk ratio) ; in Fetus bcs prenatal screening for fetal Down syndrome",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1968,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesteroli/hdl-kolesteroli-suhde and deciles 2.2-4.6 ; [Molar ratio] bcs Finnish labs measure cholesterol in mmol/l ; in Serum or Plasma bcs prefix fs- (no fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Numerically identical Mass Ratio with target_unit 1 and much higher record_count; no unit stated in row"
+        }
+      ]
+    },
+    {
+      "row_id": 1969,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesterolinjahdl-kolesterolinsuhde and deciles 2.3-5.2 ; [Molar ratio] bcs Finnish labs measure cholesterol in mmol/l ; in Serum or Plasma bcs prefix fs- (no fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Numerically identical Mass Ratio with target_unit 1 and much higher record_count; no unit stated in row"
+        }
+      ]
+    },
+    {
+      "row_id": 1970,
+      "omop_concept_id": "3023884",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs hdl-kol/kol-suhde and deciles 0.2-0.41 ; [Mass Ratio] bcs UNIT ratio and target_unit 1 (whereas Molar ratio candidate has target_unit /10*3 and 0 records) ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868674",
+          "reason": "Finnish labs divide mmol/l by mmol/l (Molar ratio), though candidate has target_unit /10*3 and 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 1971,
+      "omop_concept_id": "4091112",
+      "omop_concept_name": "Histamine challenge",
+      "reasoning": "Histamine challenge bcs LongName Histamiinialtistuskoe, keuhkoputket (histamine bronchial provocation test)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1972,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs kappa-lambda-suhde,kevytketjut,vapaat ; [Mass Ratio] bcs UNIT ratio and deciles 0.2-6.69 ; in Serum bcs no specimen stated in code but ref 0.31-1.56 matches serum free light chains",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091281",
+          "reason": "No specimen is stated in code (Serum vs Serum or Plasma), though Serum candidate has 651k records"
+        }
+      ]
+    },
+    {
+      "row_id": 1973,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs kappa/lambda-suhde,kevytketjut,vapaat ; [Mass Ratio] bcs UNIT ratio and deciles 0.01-1.49 ; in Serum bcs no specimen stated in code but values match serum free light chains",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091281",
+          "reason": "No specimen is stated in code (Serum vs Serum or Plasma), though Serum candidate has 651k records"
+        }
+      ]
+    },
+    {
+      "row_id": 1974,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs Swedish kol.kvot (kolesterolkvot) and deciles 2.3-5.37 ; [Molar ratio] bcs Finnish labs divide mmol/l by mmol/l ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Numerically identical Mass Ratio with target_unit 1 and much higher record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 1975,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesteroli/hdl-suhde and deciles 2.1-4 ; [Molar ratio] bcs Finnish labs divide mmol/l by mmol/l ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Numerically identical Mass Ratio with target_unit 1 and much higher record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 1976,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesterolinjahdl-kolest.suhde and deciles 2.6-4.7 ; [Molar ratio] bcs UNIT ratio and Finnish SI units ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Numerically identical Mass Ratio with target_unit 1 and much higher record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 1977,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs prefix l- (Leukocyte) and nst (neutrofiilit, sauvat) ; % bcs UNIT %, deciles 0-5, and ref 0-5 ; in Blood bcs routine leukocyte differential is in blood (no method stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1978,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs prefix l- (Leukocyte) and nst (neutrofiilit, sauvat) ; % bcs ref 0-6 ; in Blood bcs routine leukocyte differential is in blood (no method stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1979,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte is TCR gamma/delta+ cells in small intestine surface epithelium (analyte_meaning), which in Finnish pathology is quantified as cells per mm of epithelium (#/length); candidates only offer cells/cells (%) in Tissue/Specimen or Blood concepts, so the required #/length in Small intestine concept is missing from candidates",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1980,
+      "omop_concept_id": "1617024",
+      "omop_concept_name": "Amyloid beta 42 peptide/Amyloid beta 40 peptide [Mass Ratio] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 42 peptide/Amyloid beta 40 peptide bcs bam42/bam40 ; [Mass Ratio] bcs suhdeluku (ratio) and deciles 0.037-0.1 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1981,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code lks-kokeet is unidentifiable (generic Finnish word kokeet = tests with unknown prefix lks-), with no LongName, analyte_meaning, unit, or values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1982,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells/cells bcs analyte_meaning NK-solut and prefix ly- (lymphocytes as denominator, closest candidate uses cells/cells) ; % bcs UNIT %, deciles 4-29, and ref 5-26 ; in Blood bcs NK subset flow cytometry is in blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015455",
+          "reason": "CD markers are not explicitly stated in ly-nk and CD16+CD56+ cells/cells in Blood has higher record_count"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix ly- specifies percentage of lymphocytes rather than total cells, and no .../Lymphocytes candidate was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 1983,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells/cells bcs analyte_meaning NK-solut and prefix ly- (closest candidate uses cells/cells) ; % bcs ref 5-26 ; in Blood bcs NK subset flow cytometry is in blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015455",
+          "reason": "CD markers are not explicitly stated in ly-nk and CD16+CD56+ cells/cells in Blood has higher record_count"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix ly- specifies percentage of lymphocytes rather than total cells, and no .../Lymphocytes candidate was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 1984,
+      "omop_concept_id": "3053248",
+      "omop_concept_name": "Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) [Molar ratio] in Serum or Plasma",
+      "reasoning": "Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) bcs omega6/omega3 and deciles 4.1-9.3 ; [Molar ratio] bcs suhdeluku (ratio) with SI convention ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1176498",
+          "reason": "Specimen (Blood vs Serum or Plasma) and ratio type (Mass vs Molar) are not stated in code; Blood Mass Ratio has target_unit 1 and slightly higher record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 1985,
+      "omop_concept_id": "3045209",
+      "omop_concept_name": "Lutropin/Follitropin [Ratio] in Serum or Plasma",
+      "reasoning": "Lutropin/Follitropin bcs lh:n ja fsh:n ; [Ratio] bcs suhde and deciles 0.6-2.5 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1986,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psavapaanjatotaalinsuhde ; % bcs Finnish labs report PSA ratio in % (and 2.17M record_count) ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055410",
+          "reason": "No unit or values in row; if reported as a decimal fraction rather than %, Pure mass fraction would fit"
+        }
+      ]
+    },
+    {
+      "row_id": 1987,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/kol-hdl-suhde and deciles 2.6-5 ; [Molar ratio] bcs Finnish labs divide mmol/l by mmol/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Numerically identical Mass Ratio with target_unit 1 and much higher record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 1988,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient bcs osacdt (CDT sub-test) ; [Mass/volume] bcs UNIT mg/l and deciles 29.3-59.2 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1989,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient bcs osacdt (CDT sub-test) ; [Mass/volume] bcs deciles 27.2-61.7 matching mg/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1990,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs osacdtr (transferrin sub-test of CDT panel) ; [Mass/volume] bcs UNIT g/l and deciles 2.03-3.16 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1991,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs osacdtr (transferrin sub-test of CDT panel) ; [Mass/volume] bcs deciles 1.93-3.21 matching g/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1992,
+      "omop_concept_id": "3003633",
+      "omop_concept_name": "Ovomucoid IgE Ab [Units/volume] in Serum",
+      "reasoning": "Ovomucoid IgE Ab bcs ovomuke (ovomucoid + E for IgE) ; [Units/volume] bcs UNIT u/ml and deciles 0-34.5 ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1993,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psavapaanjatotaalinsuhde ; % bcs UNIT %, deciles 11-32, and ref >=15 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1994,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psavapaanjatotaalinsuhde ; % bcs standard Finnish reporting unit for PSA ratio (2.17M records) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055410",
+          "reason": "No unit or values in row; if reported as a decimal fraction rather than %, Pure mass fraction would fit"
+        }
+      ]
+    },
+    {
+      "row_id": 1995,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte yskät cannot be identified from code s-yskät (prefix s- gives Serum, but yskät is opaque with no LongName, unit, values, or matching candidate)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1996,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs sprxkoe1 (Finnish Red Cross crossmatch 1, standard crossmatch is major) ; [Interpretation] bcs crossmatch result",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036932",
+          "reason": "Major vs minor crossmatch is not explicitly stated in sprxkoe1"
+        }
+      ]
+    },
+    {
+      "row_id": 1997,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs osmoe, UNIT mosm/kgh2o, deciles 309-848, and ref 100-900 ; of Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1998,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs osmoet, UNIT mosm/kgh2o, deciles 170-800, and ref >=400 ; of Urine bcs prefix u-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix et in u-osmoet with ref >=400 could denote a specific urine concentration/collection protocol not captured by plain Osmolality of Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 1999,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs osmoie, UNIT mosm/kgh2o, and deciles 284-721 ; of Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2000,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs osmoie, deciles 402-944, and ref 300-900 ; of Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 40 of 43 rows in group 1045, leaving 3 unmapped (`1979 la-t-solut`, `1981 lks-kokeet`, and `1995 s-yskät`). Notable candidate gaps: (1) for `1979 la-t-solut` (intraepithelial TCR gamma/delta+ cells in small intestine), the candidate list lacked a `#/length` in Small intestine concept and only offered `%` (`cells/cells`) in Tissue/Specimen or Blood concepts; (2) for `1982`/`1983 ly-nk`, no `Natural killer cells/Lymphocytes` concept was present, requiring fallback to `CD3-CD16+CD56+ (Natural killer) cells/cells in Blood`; (3) for `1968`/`1969 fs-kolesteroli/hdl-kolesteroli-suhde`, no `--fasting` cholesterol ratio candidate was returned; and (4) `1966 dialyysinriittävyydensuhdeluku` (`kt/V`) and `1971 histamp` (`Histamine challenge`) only had SNOMED candidates rather than LOINC. For cholesterol ratios (`1968`, `1969`, `1974`-`1976`, `1987`), there is a structural tension between `3016087` (`[Molar ratio]`, matching Finnish mmol/L division) and `3011163` (`[Mass Ratio]`, carrying `target_unit = 1` and 75M OHDSI records), while for HDL/Total (`1970`), `[Molar ratio]` (`42868674`) had `target_unit = /10*3` and 0 records so `3023884` (`target_unit = 1`) was preferred. Finally, `1988`-`1991` (`s-osacdt` vs `s-osacdtr`) show how closely similar mnemonics represent different analytes (`CDT` in mg/L vs total `Transferrin` in g/L), which the units and value deciles cleanly separated."
+}

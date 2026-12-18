@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 1871,
+      "loinc_name_guess": "Appearance of Amniotic fluid"
+    },
+    {
+      "row_id": 1872,
+      "loinc_name_guess": "Appearance of Peritoneal fluid"
+    },
+    {
+      "row_id": 1873,
+      "loinc_name_guess": "Crossmatch [Interpretation] in Blood"
+    },
+    {
+      "row_id": 1874,
+      "loinc_name_guess": "Appearance of Dialysis fluid"
+    },
+    {
+      "row_id": 1875,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 1876,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 1877,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1878,
+      "loinc_name_guess": "Appearance of Cerebral spinal fluid"
+    },
+    {
+      "row_id": 1879,
+      "loinc_name_guess": "Appearance of Cerebral spinal fluid"
+    },
+    {
+      "row_id": 1880,
+      "loinc_name_guess": "Vision screening [Interpretation]"
+    },
+    {
+      "row_id": 1881,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --baseline"
+    },
+    {
+      "row_id": 1882,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 1883,
+      "loinc_name_guess": "Appearance of Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 1884,
+      "loinc_name_guess": "Appearance of Pleural fluid"
+    },
+    {
+      "row_id": 1885,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1886,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1887,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1888,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 1889,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1890,
+      "loinc_name_guess": "Vision screening [Interpretation]"
+    },
+    {
+      "row_id": 1891,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 1892,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 1893,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1894,
+      "loinc_name_guess": "Appearance of Synovial fluid"
+    },
+    {
+      "row_id": 1895,
+      "loinc_name_guess": "Appearance of Synovial fluid"
+    },
+    {
+      "row_id": 1896,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 1897,
+      "loinc_name_guess": "Appearance of Urine"
+    },
+    {
+      "row_id": 1898,
+      "loinc_name_guess": "Appearance"
+    },
+    {
+      "row_id": 1899,
+      "loinc_name_guess": "Crossmatch [Interpretation] in Blood"
+    },
+    {
+      "row_id": 1900,
+      "loinc_name_guess": ""
+    }
+  ],
+  "reflection": "This group was clustered around the Finnish stem *näyte* ('sample') and *näkö* ('appearance' or 'vision'), which created three distinct challenges: (1) **Generic specimen/administrative placeholders** (`erik.näyte`, `erikoisnäyte`, `pt-tutkimusnäyte2`, `pt-tutkimusnäyte3`, `ts-kudospankkinäyte`, `verinäyte`) that carry no analyte—interestingly, `erik.näyte` even has numeric values and high flags (`H[41]`), showing that local systems sometimes reuse generic placeholder codes for unmapped quantitative tests; (2) **Prefix parsing collisions and panel-qualified subtests**, such as `pt-gluk-r1:fp-gluk0-näyte`, where the outer `pt-` prefix causes `prefix_meaning` to say `Patient` even though the reported sub-component is fasting plasma glucose (`fp-`), and `li-unäkö-s` where `-s` was misread as `Stimulation, stimulated` rather than a local appearance code variant; and (3) **Homographs on `näkö`**, where `unäkö` / `ulkonäkö` means physical *appearance* of fluids while `näköseula` / `pt-näkös` means *vision* screening. Also, `sy-unäkö-0` appears to have a digit `0` instead of the qualitative suffix `-o`, and `b-sopivuusnäyte` / `verensopivuuskoenäyte` may represent either a specimen-collection order or an actual crossmatch interpretation depending on local LIS usage."
+}

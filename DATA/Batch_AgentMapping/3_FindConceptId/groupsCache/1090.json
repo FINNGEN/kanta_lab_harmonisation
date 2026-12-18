@@ -1,0 +1,603 @@
+{
+  "rows": [
+    {
+      "row_id": 4012,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihaponosoittaminen ; [Presence] bcs qualitative nucleic acid detection and no numeric values ; in Specimen bcs leading hyphen with no specimen stated ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihaponosoittaminen is generic nucleic acid and could represent rRNA rather than DNA, though no Specimen rRNA candidate is present"
+        }
+      ]
+    },
+    {
+      "row_id": 4013,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihaponosoittaminen ; [Presence] bcs (kval) ; in Specimen bcs leading hyphen with no specimen stated ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihaponosoittaminen is generic nucleic acid and could represent rRNA rather than DNA, though no Specimen rRNA candidate is present"
+        }
+      ]
+    },
+    {
+      "row_id": 4014,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae and nukleiinihappo ; Specimen bcs leading hyphen with no specimen stated ; by NAA with probe detection bcs nukleiinihappo(kval) and higher record_count than DNA panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "Generic DNA panel in Specimen when nucleic acid type is DNA rather than rRNA (omits NAA method in LOINC name)"
+        }
+      ]
+    },
+    {
+      "row_id": 4015,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs c.trachomatisjan.gonorrhoeae and nukleiinihappo ; Specimen bcs itseotettu (self-collected) with no anatomical site stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "Generic DNA panel in Specimen when assay targets DNA rather than rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 4016,
+      "omop_concept_id": "3045028",
+      "omop_concept_name": "Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae rRNA bcs neisseriagomorrhoeae (typo for gonorrhoeae) and nukleiinihappo with higher record_count than DNA ; [Presence] bcs (kval) ; in Specimen bcs leading hyphen with no specimen stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011371",
+          "reason": "DNA [Presence] in Specimen by NAA with probe detection if the assay is DNA-based PCR rather than rRNA TMA"
+        }
+      ]
+    },
+    {
+      "row_id": 4017,
+      "omop_concept_id": "3045028",
+      "omop_concept_name": "Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae rRNA bcs neisseriagonorrhoea and nukleiinihaponosoittaminen with higher record_count than DNA ; [Presence] bcs qualitative nucleic acid detection and no numeric values ; in Specimen bcs leading hyphen with no specimen stated ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011371",
+          "reason": "DNA [Presence] in Specimen by NAA with probe detection if the assay is DNA-based PCR rather than rRNA TMA"
+        }
+      ]
+    },
+    {
+      "row_id": 4018,
+      "omop_concept_id": "36305353",
+      "omop_concept_name": "Listeria monocytogenes DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Listeria monocytogenes DNA bcs listeriamonocytogenes (nucleic acid method inferred from available Blood candidates) ; [Presence] bcs organism detection with no numeric values ; in Blood bcs b- prefix ; by NAA with probe detection bcs only Blood candidate available, though method is not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020933",
+          "reason": "If tested from a positive blood culture bottle rather than directly from whole blood"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code states no method (could be blood culture or non-probe multiplex PCR panel) and no plain Blood culture concept is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4019,
+      "omop_concept_id": "3042515",
+      "omop_concept_name": "Neisseria meningitidis DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Neisseria meningitidis DNA bcs neisseriameningitidis (nucleic acid method inferred from available Blood candidates) ; [Presence] bcs organism detection with no numeric values ; in Blood bcs b- prefix ; by NAA with probe detection bcs only direct Blood candidate available, though method is not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203226",
+          "reason": "If tested from a positive blood culture bottle by non-probe NAA (18,730 records)"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code states no method (could be blood culture or multiplex PCR) and no plain Blood culture concept is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4020,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs c.trachomatisjan.gonnorreae and nukeliinihappo (typo for nukleiinihappo) ; Specimen bcs muistanäytteistä (from other/non-urine specimens) ; by NAA with probe detection bcs nukeliinihappo and higher record_count than DNA panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "Generic DNA panel in Specimen if assay targets DNA rather than rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 4021,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs c.trachomatisjan.gonorrhoeae and nukleiinihappo ; Urine bcs virtsasta ; by NAA with probe detection bcs nukleiinihappo (only Ct+Ng Urine panel in candidate list, no DNA panel - Urine available in LOINC/candidates, 0 records in OHDSI network — verify whether target expects rRNA panel or Specimen DNA panel 43055688).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel - Specimen if DNA is preferred over Urine specificity (no DNA panel - Urine in candidates)"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined DNA [Presence] in Urine if reported as a single pooled result rather than a two-analyte panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4022,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trachom.jan.gonorrhoeae and nukleiinihappo ; Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo and higher record_count than DNA panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "Generic DNA panel in Specimen if assay targets DNA rather than rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 4023,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trachom.jan.gonorrhoeae and nukleiinihappo(kval) ; Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo and higher record_count than DNA panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "Generic DNA panel in Specimen if assay targets DNA rather than rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 4024,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trachomatisjan.gonorrhoe and nukleiinihappo(kval ; Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo and higher record_count than DNA panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "Generic DNA panel in Specimen if assay targets DNA rather than rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 4025,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatis+neisseriagonorrhoeae and nukl.happo(kval) ; Urine bcs virtsasta ; by NAA with probe detection bcs nukl.happo (only Ct+Ng Urine panel in candidates, 0 records — DNA panel - Urine is absent).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel - Specimen if DNA is preferred over Urine specificity"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined DNA [Presence] in Urine if reported as a single pooled result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4026,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukeliinihappo (typo for nukleiinihappo) ; [Presence] bcs (kval) ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukeliinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukeliinihappo is generic nucleic acid and could represent rRNA rather than DNA, though no Specimen rRNA candidate is present"
+        }
+      ]
+    },
+    {
+      "row_id": 4027,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihaponos. ; [Presence] bcs NEG 64% in pos_neg_p ; in Specimen bcs no specimen stated in code (osatutk.1738 is -CtGcNhO subtest) ; by NAA with probe detection bcs nukleiinihaponos.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4028,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihaponos. with higher record_count than rRNA ; [Presence] bcs NEG 68% in pos_neg_p ; in Urine bcs virtsasta (osatutk.4816 is U-CtGcNhO subtest) ; by NAA with probe detection bcs nukleiinihaponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is TMA/rRNA-based rather than DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 4029,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihaponosoittaminen ; [Presence] bcs qualitative nucleic acid detection and no numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "nukleiinihaponosoittaminen is generic nucleic acid and could represent rRNA rather than DNA, though no Specimen rRNA candidate is present"
+        }
+      ]
+    },
+    {
+      "row_id": 4030,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihappo with higher record_count than rRNA ; [Presence] bcs NEG 97% in pos_neg_p and A[10] ; in Urine bcs virtsasta ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is TMA/rRNA-based rather than DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 4031,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjan.gonorrhoeae and nukleiinihaponos. ; Urine bcs virtsasta ; by NAA with probe detection bcs nukleiinihaponos. (only Ct+Ng Urine panel in candidates, 0 records — DNA panel - Urine is absent).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel - Specimen if DNA is preferred over Urine specificity"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined DNA [Presence] in Urine if not mapped as a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4032,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae and nukl.happo(kval) ; Specimen bcs limakalvolta (from mucous membrane, broader than specific Genital/Cervix/Urethra/Throat sites) ; by NAA with probe detection bcs nukl.happo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "Generic DNA panel in Specimen if assay targets DNA rather than rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 4033,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae and nukleiinihappo(kval) ; Urine bcs virtsasta ; by NAA with probe detection bcs nukleiinihappo (only Ct+Ng Urine panel in candidates, 0 records).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel - Specimen if DNA is preferred over Urine specificity"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined DNA [Presence] in Urine if not mapped as a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4034,
+      "omop_concept_id": "40766734",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae and nukleiinihappo(kval) ; Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo and higher record_count than DNA panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "Generic DNA panel in Specimen if assay targets DNA rather than rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 4035,
+      "omop_concept_id": "21493351",
+      "omop_concept_name": "Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Neisseria meningitidis DNA bcs neisseriameningitidis and nukl.haponos. ; [Presence] bcs NEG 100% in pos_neg_p ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nukl.haponos. and 14,420 records vs 0 for probe detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988730",
+          "reason": "by NAA with probe detection if the assay uses probe-based real-time PCR rather than melt-curve/non-probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 4036,
+      "omop_concept_id": "21493351",
+      "omop_concept_name": "Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Neisseria meningitidis DNA bcs nemenho / LongName Li-Neisseria meningitidis, nukleiinihappo (kval) ; [Presence] bcs NEG 95% in pos_neg_p and (kval) ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nukleiinihappo and 14,420 records vs 0 for probe detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988730",
+          "reason": "by NAA with probe detection if the assay uses probe-based real-time PCR rather than non-probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 4037,
+      "omop_concept_id": "3045028",
+      "omop_concept_name": "Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae rRNA bcs neisseriagononorrhoeae (typo for gonorrhoeae) and nukleiinihappo with higher record_count than DNA ; [Presence] bcs (kval) ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011371",
+          "reason": "DNA [Presence] in Specimen by NAA with probe detection if assay is DNA PCR rather than rRNA TMA"
+        }
+      ]
+    },
+    {
+      "row_id": 4038,
+      "omop_concept_id": "3045028",
+      "omop_concept_name": "Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae rRNA bcs neisseriagonorr. and nho with higher record_count than DNA ; [Presence] bcs nho (nukleiinihaponosoittaminen, qualitative) ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011371",
+          "reason": "DNA [Presence] in Specimen by NAA with probe detection if assay is DNA PCR rather than rRNA TMA"
+        }
+      ]
+    },
+    {
+      "row_id": 4039,
+      "omop_concept_id": "3045028",
+      "omop_concept_name": "Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae rRNA bcs neisseriagonorrhoea and nukleiinihaponos. with higher record_count than DNA ; [Presence] bcs NEG 65% in pos_neg_p ; in Specimen bcs no specimen stated in code (osatutk.1738 is -CtGcNhO subtest) ; by NAA with probe detection bcs nukleiinihaponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011371",
+          "reason": "DNA [Presence] in Specimen by NAA with probe detection if assay is DNA PCR rather than rRNA TMA"
+        }
+      ]
+    },
+    {
+      "row_id": 4040,
+      "omop_concept_id": "3003510",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs neisseriagonorrhoea and nukleiinihaponos. with higher record_count than rRNA ; [Presence] bcs NEG 69% in pos_neg_p ; in Urine bcs virtsasta (osatutk.4816 is U-CtGcNhO subtest) ; by NAA with probe detection bcs nukleiinihaponos.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763311",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is rRNA TMA rather than DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 4041,
+      "omop_concept_id": "3045028",
+      "omop_concept_name": "Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae rRNA bcs neisseriagonorrhoeae and nukleiinihaponosoittaminen with higher record_count than DNA ; [Presence] bcs NEG 100% in pos_neg_p ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011371",
+          "reason": "DNA [Presence] in Specimen by NAA with probe detection if assay is DNA PCR rather than rRNA TMA"
+        }
+      ]
+    },
+    {
+      "row_id": 4042,
+      "omop_concept_id": "3003510",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs neisseriagonorrhoeae (NAA inferred since urine gonorrhea testing uses NAA and only NAA Urine concepts are in candidates) ; [Presence] bcs organism detection with no numeric values ; in Urine bcs virtsasta ; by NAA with probe detection bcs only Urine method available in candidates, though method is not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763311",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is rRNA TMA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Method is not stated in TEST_NAME (could theoretically be culture or non-probe, though urine gonorrhea is routinely NAA)"
+        }
+      ]
+    },
+    {
+      "row_id": 4043,
+      "omop_concept_id": "21493351",
+      "omop_concept_name": "Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Neisseria meningitidis DNA bcs neisseriameningitidis and nukleiinihappo ; [Presence] bcs (kval) and NEG 58% in pos_neg_p ; in Cerebral spinal fluid bcs likvori ; by NAA with non-probe detection bcs nukleiinihappo and 14,420 records vs 0 for probe detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988730",
+          "reason": "by NAA with probe detection if assay uses probe-based PCR rather than non-probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 4044,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chl.trach.janeisser.gonorrh. and nukl.happo(kval) ; Urine bcs u- prefix ; by NAA with probe detection bcs nukl.happo (only Ct+Ng Urine panel in candidates, 0 records).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel - Specimen if DNA is preferred over Urine specificity"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined DNA [Presence] in Urine if not mapped as a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4045,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatis+neisseriagonorrhoeae and truncated nu (nukleiinihappo) ; Urine bcs u- prefix ; by NAA with probe detection bcs nu (only Ct+Ng Urine panel in candidates, 0 records).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel - Specimen if DNA is preferred over Urine specificity"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined DNA [Presence] in Urine if not mapped as a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4046,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihaponosoittaminen with higher record_count than rRNA ; [Presence] bcs (kval) ; in Urine bcs u- prefix ; by NAA with probe detection bcs nukleiinihaponosoittaminen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is rRNA TMA rather than DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 4047,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihaponosoitus with higher record_count than rRNA ; [Presence] bcs qualitative nucleic acid detection and no numeric values ; in Urine bcs u- prefix ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is rRNA TMA rather than DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 4048,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihaponosoitus with higher record_count than rRNA ; [Presence] bcs qualitative nucleic acid detection and no numeric values ; in Urine bcs u- prefix and ensivirtsa (first-void urine) ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is rRNA TMA rather than DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 4049,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihappo with higher record_count than rRNA ; [Presence] bcs (kval) and POS 6%, NEG 87% in pos_neg_p ; in Urine bcs u- prefix ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is rRNA TMA rather than DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 4050,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae and nukleiinihappo(kval) ; Urine bcs u- prefix and virtsa ; by NAA with probe detection bcs nukleiinihappo (only Ct+Ng Urine panel in candidates, 0 records).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel - Specimen if DNA is preferred over Urine specificity"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined DNA [Presence] in Urine if not mapped as a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4051,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoea and nukleiinihappo ; Urine bcs u- prefix ; by NAA with probe detection bcs nukleiinihappo (only Ct+Ng Urine panel in candidates, 0 records).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel - Specimen if DNA is preferred over Urine specificity"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "Combined DNA [Presence] in Urine if not mapped as a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4052,
+      "omop_concept_id": "3003510",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs neisseriagonorrhoeae and nukeliinihappo (typo for nukleiinihappo) with higher record_count than rRNA ; [Presence] bcs (kval) ; in Urine bcs u- prefix ; by NAA with probe detection bcs nukeliinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763311",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is rRNA TMA rather than DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 4053,
+      "omop_concept_id": "3003510",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs neisseriagonorrhoeae and nukl.os. with higher record_count than rRNA ; [Presence] bcs (kval) and NEG 93% in pos_neg_p ; in Urine bcs u- prefix ; by NAA with probe detection bcs nukl.os.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763311",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is rRNA TMA rather than DNA PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 4054,
+      "omop_concept_id": "3003510",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs neisseriagonorrhoeae and nukleiinihaponosoitus with higher record_count than rRNA ; [Presence] bcs qualitative nucleic acid detection and no numeric values ; in Urine bcs u- prefix ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763311",
+          "reason": "rRNA [Presence] in Urine by NAA with probe detection if assay is rRNA TMA rather than DNA PCR"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 43 rows (4012–4054) in group 1090 could be mapped, consisting of *Chlamydia trachomatis* and *Neisseria gonorrhoeae* single nucleic acid tests and combined panels (Specimen and Urine), *Neisseria meningitidis* CSF nucleic acid tests, plus three un-qualified organism codes (`b-listeriamonocytogenes`, `b-neisseriameningitidis`, `neisseriagonorrhoeaevirtsasta`). Key candidate gaps and ambiguities: (1) Finnish `nukleiinihappo` means generic nucleic acid (covering both DNA and rRNA), whereas LOINC forces a choice between `DNA` and `rRNA`; notably, `Chlamydia trachomatis rRNA [Presence] in Specimen by NAA with probe detection` was missing from the candidate list, while `Neisseria gonorrhoeae rRNA` in Specimen (`3045028`) had a much higher `record_count` than `DNA` (`3011371`), causing record-count tie-breaking to split Ct Specimen (DNA) vs Ng Specimen (rRNA) and Ng Urine (DNA). (2) The earlier pass guessed `Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen by NAA with probe detection` and `... - Urine by NAA with probe detection`, neither of which exists in the candidate table (the available LOINC Specimen panels are `43055688` DNA panel without method or `40766734` rRNA panel by NAA with probe detection, and the only Ct+Ng Urine panel is `42868635` rRNA panel with 0 OHDSI records). (3) Rows `4018` (`b-listeriamonocytogenes`), `4019` (`b-neisseriameningitidis`), and `4042` (`neisseriagonorrhoeaevirtsasta`) do not state a method in the code and had no plain/culture concepts in the right specimen, so they were mapped with `low` certainty to NAA Blood/Urine concepts (with positive blood culture alternatives noted for `4018`/`4019`)."
+}

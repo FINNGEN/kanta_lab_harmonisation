@@ -1,0 +1,686 @@
+{
+  "rows": [
+    {
+      "row_id": 1901,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code -llajitt is too truncated to identify the analyte and has no LongName, unit, values, or candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1902,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code -lähete means referral, an administrative code rather than a laboratory test.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1903,
+      "omop_concept_id": "3000481",
+      "omop_concept_name": "Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",
+      "reasoning": "Estrogen+Progesterone receptor Ag bcs Finnish code 2575 ts-resepto denotes tissue hormone receptors ; [Presence] bcs value_missing_p is 100 and test_outcome is A[149] ; in Tissue bcs ts- prefix ; by Immune stain bcs only LOINC tissue E+P receptor candidate in the list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4173097",
+          "reason": "SNOMED Estrogen-progesterone receptor assay measurement avoids specifying Immune stain, which is not stated in 2575ts-resepto"
+        }
+      ]
+    },
+    {
+      "row_id": 1904,
+      "omop_concept_id": "42870546",
+      "omop_concept_name": "LDLR gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method",
+      "reasoning": "LDLR gene mutation analysis limited to known familial mutations bcs ldlre-4 indicates targeted LDLR founder mutation panel ; in Blood or Tissue bcs b- prefix (Blood) ; by Molecular genetics method bcs genetic mutation analysis in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1176451",
+          "reason": "Full LDLR gene sequencing if -4 refers to exon 4 or a broader gene analysis rather than a 4-mutation panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1905,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-lääk-hu is a general drug/narcotics screen in blood, and the candidate list only returned single-drug screening concepts with no general drug screen concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1906,
+      "omop_concept_id": "3047152",
+      "omop_concept_name": "Clue cells [Presence] in Specimen by Wet preparation",
+      "reasoning": "Clue cells bcs clue-celle ; [Presence] bcs POS 13%, NEG 85% and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by Wet preparation bcs no methodless LOINC candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014792",
+          "reason": "Clue cells are classically assessed in Vaginal fluid, though clue-celle does not state the specimen"
+        },
+        {
+          "omop_concept_id": "37398307",
+          "reason": "SNOMED Sample microscopy - clue cells avoids committing to Wet preparation"
+        }
+      ]
+    },
+    {
+      "row_id": 1907,
+      "omop_concept_id": "3001951",
+      "omop_concept_name": "Fetal Crown Rump length US",
+      "reasoning": "Fetal Crown Rump length bcs crl-mitta (CRL measurement) ; US bcs standard ultrasound modality for fetal CRL and only LOINC candidate naming Fetus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988263",
+          "reason": "Crown Rump length Measured does not add US, which is not stated in crl-mitta"
+        },
+        {
+          "omop_concept_id": "4172711",
+          "reason": "SNOMED Crown rump length of fetus names Fetus without adding US"
+        }
+      ]
+    },
+    {
+      "row_id": 1908,
+      "omop_concept_id": "3032068",
+      "omop_concept_name": "Clostridioides difficile toxin A+B [Presence] in Stool",
+      "reasoning": "Clostridioides difficile toxin A+B bcs cldivtx ; [Presence] bcs value_missing_p 100 and qualitative toxin test ; in Stool bcs f- prefix (Feces)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023270",
+          "reason": "Toxin B alone if the local assay only targets toxin B"
+        }
+      ]
+    },
+    {
+      "row_id": 1909,
+      "omop_concept_id": "3020489",
+      "omop_concept_name": "Escherichia coli shiga-like toxin [Presence] in Stool by Immunoassay",
+      "reasoning": "Escherichia coli shiga-like toxin bcs ehecvtx (EHEC verotoxin) ; [Presence] bcs value_missing_p 100 and POS/NEG results ; in Stool bcs f- prefix (Feces) ; by Immunoassay bcs no methodless combined toxin 1+2 candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469822",
+          "reason": "EHEC verotoxin in Finland is also commonly tested as stx1/stx2 DNA by NAA rather than immunoassay"
+        },
+        {
+          "omop_concept_id": "42529405",
+          "reason": "Specifically names shiga-like toxin 1+2 if both are reported together by immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 1910,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code f-uloste translates literally to Feces-feces with no analyte specified, no unit, no values, and no LongName.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1911,
+      "omop_concept_id": "3049411",
+      "omop_concept_name": "Cytology report of Body fluid Cyto stain",
+      "reasoning": "Cytology report bcs syto and analyte_meaning Irtosolututkimus (exfoliative cytology) ; of Body fluid bcs fd- prefix (fluid) ; Cyto stain bcs standard cytology method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016825",
+          "reason": "Microscopic observation [Identifier] in Body fluid by Cyto stain if reported as an observation identifier rather than a cytology report"
+        }
+      ]
+    },
+    {
+      "row_id": 1912,
+      "omop_concept_id": "3014792",
+      "omop_concept_name": "Clue cells [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Clue cells bcs clue ; [Presence] bcs POS 35%, NEG 65% and value_missing_p 100 ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Wet preparation bcs -na suffix (Native preparation)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1913,
+      "omop_concept_id": "3041449",
+      "omop_concept_name": "Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma",
+      "reasoning": "Collagen crosslinked C-telopeptide bcs ctx ; [Mass/volume] bcs UNIT ug/l and deciles 0.09-0.82 ; in Serum or Plasma bcs fp- prefix (Fasting plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fp- specifies fasting, but no --fasting Collagen crosslinked C-telopeptide candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1914,
+      "omop_concept_id": "3041449",
+      "omop_concept_name": "Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma",
+      "reasoning": "Collagen crosslinked C-telopeptide bcs ctx ; [Mass/volume] bcs deciles 0.11-1.5 and ref range [0.15,1] matching ug/l ; in Serum or Plasma bcs fp- prefix (Fasting plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fp- specifies fasting, but no --fasting Collagen crosslinked C-telopeptide candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1915,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs fs-lipider (Swedish for fS-Lipidit) and value_missing_p 96.63 ; Serum or Plasma bcs fs- prefix (Fasting serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Lipid 1996 panel - Serum or Plasma has high record_count, though 1996 is not stated in fs-lipider"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "fs- specifies fasting, which is not reflected in the chosen panel name"
+        }
+      ]
+    },
+    {
+      "row_id": 1916,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs LongName fS-Lipidit and deciles [0..0,1] contradicting g/l for total serum lipids at 0% unit_share ; Serum or Plasma bcs fs- prefix (Fasting serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003624",
+          "reason": "Lipids [Mass/volume] in Serum matches UNIT g/l if the unit were taken literally despite 0-1 values"
+        }
+      ]
+    },
+    {
+      "row_id": 1917,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName fS-Lipidit is a lipid panel, while UNIT mmol/l and deciles 0.94-5.6 are quantitative lipid measurements; no LOINC concept exists for total lipids in [Moles/volume] and the values cannot be assigned to a single lipid analyte (cholesterol vs triglyceride).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1918,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs LongName fS-Lipidit, UNIT paketti (panel/package), and binary deciles [0,1..1] ; Serum or Plasma bcs fs- prefix (Fasting serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1919,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs LongName fS-Lipidit and value_missing_p 99.95 ; Serum or Plasma bcs fs- prefix (Fasting serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Lipid 1996 panel - Serum or Plasma is widely used, though 1996 is not in fS-Lipidit"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "fs- specifies fasting, which is not represented in the panel concept"
+        }
+      ]
+    },
+    {
+      "row_id": 1920,
+      "omop_concept_id": "3028520",
+      "omop_concept_name": "Gluten IgE Ab [Units/volume] in Serum",
+      "reasoning": "Gluten IgE Ab bcs gluteeni (typical Finnish allergen-specific IgE test) ; [Units/volume] bcs no unit/values so standard kU/l allergy reporting assumed ; in Serum bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036637",
+          "reason": "Gluten IgG Ab [Units/volume] in Serum if testing IgG rather than IgE"
+        },
+        {
+          "omop_concept_id": "3964723",
+          "reason": "Gluten IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) if reported qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 1921,
+      "omop_concept_id": "3019406",
+      "omop_concept_name": "Latex IgE Ab [Units/volume] in Serum",
+      "reasoning": "Latex IgE Ab bcs lateksi (typical Finnish allergen-specific IgE test) ; [Units/volume] bcs no unit/values so standard kU/l allergy reporting assumed ; in Serum bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966284",
+          "reason": "Latex IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST) if reported qualitatively"
+        },
+        {
+          "omop_concept_id": "3009841",
+          "reason": "Latex IgE Ab [Units/volume] in Blood if whole blood rather than serum"
+        }
+      ]
+    },
+    {
+      "row_id": 1922,
+      "omop_concept_id": "3044629",
+      "omop_concept_name": "Leukocytes [Presence] in Body fluid",
+      "reasoning": "Leukocytes bcs leuc ; [Presence] bcs value_missing_p 100 and NEG 3% ; in Body fluid bcs no specimen stated in code and no generic Specimen LOINC candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002766",
+          "reason": "Leukocytes [Presence] in Vaginal fluid by Wet preparation if from a genital wet mount"
+        },
+        {
+          "omop_concept_id": "3045414",
+          "reason": "Leukocytes [Presence] in Urine if a urine dipstick/screen"
+        }
+      ]
+    },
+    {
+      "row_id": 1923,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "analyte_meaning Lipidit denotes a lipid panel, while UNIT mmol/l and deciles 2.4-5.2 represent a numeric lipid concentration; no LOINC concept exists for total lipids in [Moles/volume] and the values cannot be attributed to a single specific lipid.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1924,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs analyte_meaning Lipidit and value_missing_p 100 ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Lipid 1996 panel - Serum or Plasma has high record_count, though 1996 is not stated"
+        }
+      ]
+    },
+    {
+      "row_id": 1925,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code lähetys means sending/dispatch, an administrative/logistics code rather than a laboratory test.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1926,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs lämpöt. (lämpötila = temperature), UNIT °c, and deciles [37..37]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1927,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "lääkmää means medication dose (not a specific drug), and UNIT mg/24h is [Mass/time]; no candidate has generic Medication dose in [Mass/time] (40768505 is [Mass/volume] and 1092036 specifies total daily effective dose).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1928,
+      "omop_concept_id": "40768505",
+      "omop_concept_name": "Medication [Mass/volume] Dose",
+      "reasoning": "Medication Dose bcs lääkmää (lääkemäärä = medication dose) ; [Mass/volume] bcs no unit or values on this row and only generic medication dose LOINC candidate with usage",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092036",
+          "reason": "Medication total daily effective dose [Dosage] Medication if recorded as a total daily dose"
+        }
+      ]
+    },
+    {
+      "row_id": 1929,
+      "omop_concept_id": "3005833",
+      "omop_concept_name": "Gas panel - Blood",
+      "reasoning": "Gas panel bcs he-tase and analyte_meaning Happoemästase (acid-base balance) ; Blood bcs mb- prefix (mixed blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019060",
+          "reason": "Gas panel - Arterial blood if mb- represents arterial/mixed arterialized blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1930,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-aiv-pet denotes a brain PET scan (aivot = brain, pet = PET), and the candidate list returned no PET or brain imaging concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1931,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt-klr-spi (pt- patient investigation, spi = spirometry) and value_missing_p 100",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000492",
+          "reason": "Spirometry study if ordered/recorded as an individual study rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1932,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-klr-tje is an unidentifiable local abbreviation (possibly a clinical physiology questionnaire/form given UNIT form) with no LongName or matching candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1933,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-klr-tje is an unidentifiable local abbreviation with no LongName, unit, values, or matching candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1934,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-klr-tjm is an unidentifiable local abbreviation with no LongName, unit, values, or matching candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1935,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-lähetys means patient dispatch/sending, an administrative/logistics code rather than a laboratory test.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1936,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs pt-lämpöt (Patient lämpötila), UNIT °c, and deciles 36.3-37.7",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1937,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs pt-lämpöt (Patient lämpötila) and deciles 36.3-37.2 matching Celsius body temperature",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1938,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-som-pet denotes a somatostatin receptor PET scan, and the candidate list returned no PET or nuclear medicine imaging concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1939,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-syd-pet denotes a cardiac PET scan (sydän = heart, pet = PET), and the candidate list only returned heart ultrasound concepts, no PET concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1940,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs k/l-ex and deciles 0.11-17.07 matching serum free K/L ratio ; [Mass Ratio] bcs ratio code k/l and dimensionless deciles ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007778",
+          "reason": "Kappa light chains/Lambda light chains [Mass Ratio] in Serum if -ex does not indicate free light chains"
+        }
+      ]
+    },
+    {
+      "row_id": 1941,
+      "omop_concept_id": "3034860",
+      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
+      "reasoning": "Kappa light chains.free bcs kap-ex and deciles 10.3-267 matching free kappa in mg/L (total kappa is ~1700-3700 mg/L) ; [Mass/volume] bcs decile magnitudes 10.3-267 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019812",
+          "reason": "Total Kappa light chains [Mass/volume] in Serum or Plasma if -ex does not indicate free light chains"
+        }
+      ]
+    },
+    {
+      "row_id": 1942,
+      "omop_concept_id": "3047169",
+      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lambda light chains.free bcs lam-ex and deciles 5.9-186 matching free lambda in mg/L (total lambda is ~900-2100 mg/L) ; [Mass/volume] bcs decile magnitudes 5.9-186 ; in Serum or Plasma bcs s- prefix (Serum) and no methodless Serum-only free lambda candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004640",
+          "reason": "Total Lambda light chains [Mass/volume] in Serum or Plasma if -ex does not indicate free light chains"
+        }
+      ]
+    },
+    {
+      "row_id": 1943,
+      "omop_concept_id": "3023919",
+      "omop_concept_name": "Lactate dehydrogenase 2/Lactate dehydrogenase.total in Serum or Plasma by Electrophoresis",
+      "reasoning": "Lactate dehydrogenase 2/Lactate dehydrogenase.total bcs ld-2, UNIT %, and ref range [29,42] ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs only % LD-2 candidate in Serum or Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1944,
+      "omop_concept_id": "3007858",
+      "omop_concept_name": "Lactate dehydrogenase 3/Lactate dehydrogenase.total in Serum or Plasma by Electrophoresis",
+      "reasoning": "Lactate dehydrogenase 3/Lactate dehydrogenase.total bcs ld-3, UNIT %, and ref range [17,26] ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs only % LD-3 candidate in Serum or Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1945,
+      "omop_concept_id": "3024830",
+      "omop_concept_name": "Lactate dehydrogenase 4/Lactate dehydrogenase.total in Serum or Plasma by Electrophoresis",
+      "reasoning": "Lactate dehydrogenase 4/Lactate dehydrogenase.total bcs ld-4, UNIT %, and ref range [6,12] ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs only % LD-4 candidate in Serum or Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1946,
+      "omop_concept_id": "3016436",
+      "omop_concept_name": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Lactate dehydrogenase bcs ldpit ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 154-301 ; in Serum or Plasma bcs s- prefix (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022250",
+          "reason": "by Lactate to pyruvate reaction matches typical Finnish IFCC LD reference values (154-301 U/L) and has target_unit U/L, though method is not stated in s-ldpit"
+        }
+      ]
+    },
+    {
+      "row_id": 1947,
+      "omop_concept_id": "3029937",
+      "omop_concept_name": "Albumin [Presence] in Urine by Test strip",
+      "reasoning": "Albumin bcs alb ; [Presence] bcs value_missing_p 84.68 and POS 34%, NEG 42% ; in Urine bcs u- prefix ; by Test strip bcs -stix suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1948,
+      "omop_concept_id": "3046861",
+      "omop_concept_name": "Legionella sp Ag [Presence] in Urine",
+      "reasoning": "Legionella sp Ag bcs legi and analyte_meaning -Legionella (kval) without specifying species ; [Presence] bcs -o suffix and value_missing_p 100 ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003479",
+          "reason": "Legionella pneumophila Ag [Presence] in Urine if the assay targets L. pneumophila specifically"
+        },
+        {
+          "omop_concept_id": "3036072",
+          "reason": "Legionella pneumophila 1 Ag [Presence] in Urine if serogroup 1 specific"
+        }
+      ]
+    },
+    {
+      "row_id": 1949,
+      "omop_concept_id": "3029879",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.squamous bcs levyep (levyepiteelisolut) ; [#/volume] bcs UNIT e6/l (10*6/L) and ref range [,10] ; in Urine bcs u- prefix ; by Automated count bcs only Urine (non-sediment) 10*6/L candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009220",
+          "reason": "Epithelial cells.squamous [#/volume] in Urine sediment has no method qualifier, though it specifies Urine sediment and target_unit 10*3/L"
+        }
+      ]
+    },
+    {
+      "row_id": 1950,
+      "omop_concept_id": "1092204",
+      "omop_concept_name": "Epithelial cells.squamous [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs levyep (levyepiteelisolut) ; [#/area] bcs UNIT u/field and deciles 0-3 ; in Urine sediment bcs u- prefix and microscopy field unit ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001008",
+          "reason": "by Microscopy high power field is the most common method for squamous epithelial cells per field"
+        },
+        {
+          "omop_concept_id": "3046731",
+          "reason": "by Microscopy low power field if counted per LPF rather than HPF"
+        }
+      ]
+    },
+    {
+      "row_id": 1951,
+      "omop_concept_id": "3029879",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.squamous bcs levyep ; [#/volume] bcs ref range [,10] (matching <10 x 10^6/L) and ABOVE 8% censored numeric reporting ; in Urine bcs u- prefix ; by Automated count bcs only Urine 10*6/L candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009220",
+          "reason": "Epithelial cells.squamous [#/volume] in Urine sediment has no method qualifier"
+        },
+        {
+          "omop_concept_id": "1092204",
+          "reason": "Epithelial cells.squamous [#/area] in Urine sediment if the missing unit was /field"
+        }
+      ]
+    },
+    {
+      "row_id": 1952,
+      "omop_concept_id": "1092204",
+      "omop_concept_name": "Epithelial cells.squamous [#/area] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs levyepi (levyepiteelisolut) ; [#/area] bcs UNIT u/field and deciles 0-2 ; in Urine sediment bcs u- prefix and field unit ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001008",
+          "reason": "by Microscopy high power field is the most common method for squamous epithelial cells per field"
+        },
+        {
+          "omop_concept_id": "3046731",
+          "reason": "by Microscopy low power field if counted per LPF rather than HPF"
+        }
+      ]
+    },
+    {
+      "row_id": 1953,
+      "omop_concept_id": "3029879",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.squamous bcs levyepi ; [#/volume] bcs ABOVE 40% indicating censored numeric reporting and standard Finnish SI urine cell reporting in 10*6/L ; in Urine bcs u- prefix ; by Automated count bcs only Urine 10*6/L candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092204",
+          "reason": "Epithelial cells.squamous [#/area] in Urine sediment if reported per microscopy field"
+        },
+        {
+          "omop_concept_id": "3009220",
+          "reason": "Epithelial cells.squamous [#/volume] in Urine sediment without method qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 1954,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieri?t (encoding artifact for lieriöt = casts) ; [#/volume] bcs UNIT e6/l (10*6/L) and ref range [,1] ; in Urine bcs u- prefix ; by Automated count bcs standard 10*6/L urine cast concept in candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041694",
+          "reason": "by Computer assisted method if computer-assisted microscopy rather than automated particle count"
+        }
+      ]
+    },
+    {
+      "row_id": 1955,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieriöt ; [#/volume] bcs UNIT e6/l (10*6/L) and ref range [0,1] ; in Urine bcs u- prefix ; by Automated count bcs standard 10*6/L urine cast concept in candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041694",
+          "reason": "by Computer assisted method if computer-assisted microscopy rather than automated particle count"
+        }
+      ]
+    },
+    {
+      "row_id": 1956,
+      "omop_concept_id": "1092008",
+      "omop_concept_name": "Casts [#/area] in Urine sediment",
+      "reasoning": "Casts bcs lieriöt ; [#/area] bcs UNIT u/field and deciles [0..0,1] ; in Urine sediment bcs u- prefix and microscopy field unit ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005658",
+          "reason": "by Microscopy low power field is the standard microscopy field magnification for urine casts"
+        },
+        {
+          "omop_concept_id": "3009292",
+          "reason": "by Microscopy high power field if counted per HPF rather than LPF"
+        }
+      ]
+    },
+    {
+      "row_id": 1957,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieriöt ; [#/volume] bcs ref range [0,1] and ABOVE 2%, BELOW 7% indicating quantitative reporting ; in Urine bcs u- prefix ; by Automated count bcs standard 10*6/L urine cast concept in candidate list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092008",
+          "reason": "Casts [#/area] in Urine sediment if the missing unit was /field"
+        },
+        {
+          "omop_concept_id": "36304468",
+          "reason": "Casts [Presence] in Urine if qualitative"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Summary of Group 1044\n\n- **Mapped (42 rows):** Cleanly mapped quantitative and qualitative tests such as `fl-clue-na`, `fp-ctx`, `fs-lipidit` (panel rows), `lämpöt.`/`pt-lämpöt`, `s-ld-2`/`3`/`4`, `s-ldpit`, `u-alb-stix`, `u-legi-o`, `u-levyep`/`u-levyepi`, and `u-lieriöt`/`u-lieri?t`. The free light chain rows (`s-k/l-ex`, `s-kap-ex`, `s-lam-ex`) were identifiable as free light chains from their observed value magnitudes (10–267 mg/L and 5.9–186 mg/L) despite the opaque `-ex` suffix.\n- **Unmapped (15 rows):**\n  - **Administrative / non-specific codes (6 rows):** `-llajitt`, `-lähete`, `f-uloste`, `lähetys`, `pt-lähetys`, and the local `pt-klr-tje`/`pt-klr-tjm` abbreviations.\n  - **Missing concepts in candidate list (6 rows):** `b-lääk-hu` (only single-drug screens were returned, no general blood drug screen), `pt-aiv-pet`, `pt-som-pet`, `pt-syd-pet` (no PET imaging concepts were returned; `pt-syd-pet` only retrieved cardiac ultrasound), and `lääkmää` with `mg/24h` (no generic medication dose in `[Mass/time]` was returned; `40768505` has `[Mass/volume]`).\n  - **Unit/panel mismatches (2 rows):** `fs-lipidit` (`mmol/l`, row 1917) and `lipidit` (`mmol/l`, row 1923) carry numeric `mmol/l` values under a panel code; LOINC has no total lipids `[Moles/volume]` concept and a single specific lipid analyte cannot be inferred.\n\n### Process Notes\n- The candidate pool lacked a methodless `Epithelial cells.squamous [#/volume] in Urine` (`10*6/L`) and `Casts [#/volume] in Urine` (`10*6/L`), forcing selection of the `by Automated count` variants for `e6/l` rows, as well as `--fasting` variants for `Collagen crosslinked C-telopeptide` (`fp-ctx`) and `Lipid panel` (`fs-lipidit`).\n- Earlier-pass guesses for `pt-aiv-pet`, `pt-som-pet`, `pt-syd-pet`, and `b-lääk-hu` failed to retrieve the corresponding general concepts from the vocabulary."
+}

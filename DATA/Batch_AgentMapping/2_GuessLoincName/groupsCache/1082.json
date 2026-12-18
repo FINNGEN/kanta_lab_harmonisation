@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "row_id": 3714,
+      "loinc_name_guess": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3715,
+      "loinc_name_guess": "Influenza virus A and B RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3716,
+      "loinc_name_guess": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3717,
+      "loinc_name_guess": "Mycoplasma sp DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3718,
+      "loinc_name_guess": "JC polyomavirus and BK polyomavirus DNA [#/volume] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3719,
+      "loinc_name_guess": "Adenovirus DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3720,
+      "loinc_name_guess": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3721,
+      "loinc_name_guess": "Adenovirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3722,
+      "loinc_name_guess": "Astrovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3723,
+      "loinc_name_guess": "Bacteria DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3724,
+      "loinc_name_guess": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3725,
+      "loinc_name_guess": "Chlamydia pneumoniae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3726,
+      "loinc_name_guess": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3727,
+      "loinc_name_guess": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3728,
+      "loinc_name_guess": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3729,
+      "loinc_name_guess": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3730,
+      "loinc_name_guess": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3731,
+      "loinc_name_guess": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3732,
+      "loinc_name_guess": "Middle East respiratory syndrome coronavirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3733,
+      "loinc_name_guess": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3734,
+      "loinc_name_guess": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3735,
+      "loinc_name_guess": "Gastrointestinal pathogen panel - Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3736,
+      "loinc_name_guess": "Norovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3737,
+      "loinc_name_guess": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3738,
+      "loinc_name_guess": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3739,
+      "loinc_name_guess": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3740,
+      "loinc_name_guess": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3741,
+      "loinc_name_guess": "Respiratory pathogen panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3742,
+      "loinc_name_guess": "Rotavirus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3743,
+      "loinc_name_guess": "Sapovirus RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 3744,
+      "loinc_name_guess": "Sapovirus RNA [Presence] in Specimen by NAA with probe detection"
+    }
+  ],
+  "reflection": "All 31 rows in group 1082 have `evidence_level` = `name` and 100% missing numeric values, because they are local long-text Finnish test names for nucleic acid amplification (NAA/PCR) assays (`nukleiinihaponosoitus`). Key ambiguities in this group: (1) Many rows are explicitly labeled as sub-tests (`osatutk`, `osatutk.8340`) of respiratory or stool multiplex panels without naming the specimen in the sub-test string itself, forcing `in Specimen` even though LOINC respiratory/stool panel members are often specified `in Respiratory specimen` or `in Stool` (e.g., `adenovirusnukleiinihaponosoitusosatutk`, `rotavirusnukleiinihaponosoitusosatutk`, `sapovirusnukleiinihaponosoitusosatutk`). Including the parent national code (such as `8340`) in `LongName` or resolving `osatutk.8340` against the Kuntaliitto code table would clarify the target system. (2) Row 3718 (`-polyomavirus(jcv,bkv),nukleiinihaponos.(pcr)kvant.`) is explicitly quantitative (`kvant.`) with no unit or deciles, making the exact LOINC property (`[#/volume]` copies/mL vs `Log [#/volume]`) uncertain, and it combines JCV and BKV in one string. (3) Rows 3735 (`mikrobit,nukleiinihaponosoitus(kval),ulosteesta`) and 3741 (`respiratorisetmikrobit,nukleiinihaponosoittaminen(kval)`) use the plural `mikrobit`, which may represent either multiplex order panels or summary/flag result rows; similarly row 3723 (`bakteeri,nukleiinihaponosoittaminen(kval)`) could be broad-range 16S bacterial PCR detection or identification. (4) Minor typos appear in the local strings, such as `inluenssab-virus` (row 3726), `nukleiiniohaponosoitus` (row 3725), and `nukleiinihaponositus` (row 3716), and `pos_neg_p` is empty for most rows even when `(kval)` is explicit."
+}

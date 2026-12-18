@@ -1,0 +1,386 @@
+{
+  "rows": [
+    {
+      "row_id": 1839,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: -icsi refers to intracytoplasmic sperm injection (an assisted reproduction procedure), and no candidate concept represents it.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1840,
+      "omop_concept_id": "3039348",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ro52(ssa) in TEST_NAME ; [Presence] bcs NEG 93% in pos_neg_p ; in Serum bcs no specimen stated in code, standard for autoantibodies",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1841,
+      "omop_concept_id": "3039348",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ro52ssa in TEST_NAME ; [Presence] bcs NEG 91% in pos_neg_p ; in Serum bcs no specimen stated in code, standard for autoantibodies",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1842,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs o2sat in TEST_NAME and deciles 92.2-99.7 with UNIT % and reference_ranges [95,98.5] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1843,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs o2sat in TEST_NAME and deciles 79.8-97.6 with reference_ranges [95,98.5] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1844,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Moles/volume] bcs no unit or values shown, standard Finnish SI unit mmol/L for glucose ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Nurse clinic point-of-care glucose (vo.hoitaja) may be capillary blood, though the code prefix states b- (Blood)."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Missing unit and values in this row; [Moles/volume] is inferred from Finnish clinical chemistry practice."
+        }
+      ]
+    },
+    {
+      "row_id": 1845,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombs,suora in TEST_NAME with no reagent specified ; [Presence] bcs POS 8%, NEG 75% in pos_neg_p ; on Red Blood Cells bcs direct Coombs tests red blood cells",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Standard initial direct antiglobulin test typically uses polyspecific reagent, though not stated in coombs,suora."
+        }
+      ]
+    },
+    {
+      "row_id": 1846,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 6-74 ; in Serum or Plasma bcs no specimen stated in code, standard LOINC routine chemistry specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse clinic CRP (vo.hoitaja) may be measured on capillary blood point-of-care."
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood if whole blood is used without specifying serum/plasma, though this candidate has 0 records."
+        }
+      ]
+    },
+    {
+      "row_id": 1847,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs no unit or values shown, standard mg/L for CRP in Finland ; in Serum or Plasma bcs no specimen stated in code, standard LOINC routine chemistry specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse clinic CRP (vo.hoitaja) may be measured on capillary blood point-of-care."
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood if whole blood is used without specifying serum/plasma, though this candidate has 0 records."
+        }
+      ]
+    },
+    {
+      "row_id": 1848,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombs,suora in TEST_NAME with no reagent specified ; [Presence] bcs (kval) in TEST_NAME and POS 19%, NEG 52% in pos_neg_p ; on Red Blood Cells bcs prefix e-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Standard initial direct antiglobulin test typically uses polyspecific reagent, though not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 1849,
+      "omop_concept_id": "40758895",
+      "omop_concept_name": "Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.complement C3d specific reagent bcs coombs-c3d in TEST_NAME ; [Presence] bcs POS 12% in pos_neg_p ; on Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1850,
+      "omop_concept_id": "40758897",
+      "omop_concept_name": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgG specific reagent bcs coombs-igg in TEST_NAME ; [Presence] bcs POS 20% in pos_neg_p ; on Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1851,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombso in TEST_NAME with no reagent specified ; [Presence] bcs suffix -o and POS 14%, NEG 81% in pos_neg_p ; on Red Blood Cells bcs prefix e-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Standard initial direct antiglobulin test typically uses polyspecific reagent, though not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 1852,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coomspr (typo for coombs) in TEST_NAME ; [Presence] bcs NEG 59% in pos_neg_p ; on Red Blood Cells bcs prefix e-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Suffix pr in e-coomspr could denote polyspecific reagent."
+        }
+      ]
+    },
+    {
+      "row_id": 1853,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in TEST_NAME with no lead count stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Standard outpatient nurse-recorded ECGs are typically 12-lead, though 12-lead is not stated in ekg(hoitaja)."
+        }
+      ]
+    },
+    {
+      "row_id": 1854,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no IFCC [Moles/mole] (mmol/mol) HbA1c concept (such as by IFCC protocol); row has UNIT mmol/mol and deciles 40-65 which conflict with available % (target_unit %) and g/L candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1855,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in TEST_NAME ; fraction property bcs no unit or values shown ; in Blood bcs HbA1c is inherently measured in blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values in this row; Finnish labs commonly report HbA1c in mmol/mol (IFCC), which is missing from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 1856,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 5.5-13.5 ; in Blood bcs no specimen stated in code, nurse-performed glucose is typically blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Specimen is not stated in glukoosi(hoitaja), so Serum or Plasma is also possible."
+        },
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Nurse-performed point-of-care glucose is often capillary blood."
+        }
+      ]
+    },
+    {
+      "row_id": 1857,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs no unit or values shown, standard Finnish mmol/L ; in Blood bcs no specimen stated in code, nurse-performed glucose is typically blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Specimen is not stated in glukoosi(hoitaja), so Serum or Plasma is also possible."
+        },
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Nurse-performed point-of-care glucose is often capillary blood."
+        }
+      ]
+    },
+    {
+      "row_id": 1858,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 82-149 ; in Blood bcs hemoglobin is inherently measured in blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006184",
+          "reason": "Nurse-performed hemoglobin (hoitaja) may be measured from capillary blood, though not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 1859,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs prefix l- (leukocyte) and baso in TEST_NAME with UNIT %, deciles 0-1, reference_ranges [0,1] ; in Blood bcs standard hematology specimen, no method claimed as (a) is ambiguous",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013869",
+          "reason": "Parenthetical (a) in l-baso(a) may stand for automated count (automaattinen) in Finnish hematology differential codes."
+        }
+      ]
+    },
+    {
+      "row_id": 1860,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs prefix l- (leukocyte) and baso in TEST_NAME with reference_ranges [0,1] fitting % ; in Blood bcs standard hematology specimen, no method claimed as (a) is ambiguous",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013869",
+          "reason": "Parenthetical (a) in l-baso(a) may stand for automated count (automaattinen) in Finnish hematology differential codes."
+        }
+      ]
+    },
+    {
+      "row_id": 1861,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs prefix l- (leukocyte) and eos in TEST_NAME with UNIT %, deciles 0-6, reference_ranges [1,6] ; in Blood bcs standard hematology specimen, no method claimed as (a) is ambiguous",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010457",
+          "reason": "Parenthetical (a) in l-eos(a) may stand for automated count (automaattinen) in Finnish hematology differential codes."
+        }
+      ]
+    },
+    {
+      "row_id": 1862,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs prefix l- (leukocyte) and eos in TEST_NAME with reference_ranges [1,6] fitting % ; in Blood bcs standard hematology specimen, no method claimed as (a) is ambiguous",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010457",
+          "reason": "Parenthetical (a) in l-eos(a) may stand for automated count (automaattinen) in Finnish hematology differential codes."
+        }
+      ]
+    },
+    {
+      "row_id": 1863,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs lmono in TEST_NAME with UNIT % and deciles 5-14 ; in Blood bcs standard hematology specimen, no method claimed as (a) is ambiguous",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011948",
+          "reason": "Parenthetical (a) in lmono(a) may stand for automated count (automaattinen) in Finnish hematology differential codes."
+        }
+      ]
+    },
+    {
+      "row_id": 1864,
+      "omop_concept_id": "3018465",
+      "omop_concept_name": "Oxygen saturation in Mixed venous blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat in TEST_NAME, analyte_meaning Happikyllästeisyys (hemoglobiini), and UNIT % ; in Mixed venous blood bcs prefix mb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1865,
+      "omop_concept_id": "3018465",
+      "omop_concept_name": "Oxygen saturation in Mixed venous blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat in TEST_NAME and analyte_meaning Happikyllästeisyys (hemoglobiini) ; in Mixed venous blood bcs prefix mb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1866,
+      "omop_concept_id": "3008905",
+      "omop_concept_name": "Diffusion capacity.carbon monoxide",
+      "reasoning": "Diffusion capacity.carbon monoxide bcs dco in pt-dcosb1 ; sb1 denotes single breath first trial, no Helium or Hb-adjusted LOINC single-breath candidate without Alveolar volume is in target",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37471414",
+          "reason": "Out-of-target SNOMED concept that explicitly specifies Single breath carbon monoxide diffusing capacity (sb)."
+        }
+      ]
+    },
+    {
+      "row_id": 1867,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: pt-icsi refers to intracytoplasmic sperm injection (an assisted reproduction procedure), and no candidate concept represents it.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1868,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs d in ds4a ; Urine bcs prefix u- ; by Screen method bcs s (screen) in ds4a ; no 4-panel concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED Drugs of abuse urine screening test if a non-LOINC concept is preferred; no 4-drug panel concept was returned."
+        }
+      ]
+    },
+    {
+      "row_id": 1869,
+      "omop_concept_id": "40768439",
+      "omop_concept_name": "Drugs of abuse 5 panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse 5 panel bcs ds5 in TEST_NAME ; Urine bcs prefix u- ; by Screen method bcs s (screen) in ds5",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021257",
+          "reason": "Unmethoded Drugs of abuse 5 panel - Urine, which has a higher record count."
+        }
+      ]
+    },
+    {
+      "row_id": 1870,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs d in ds6 ; Urine bcs prefix u- ; by Screen method bcs s (screen) in ds6 ; no 6-panel concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED Drugs of abuse urine screening test if a non-LOINC concept is preferred; no 6-drug panel concept was returned."
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 29 of 32 rows in group 1042. Three rows were left unmapped: two non-laboratory fertility procedure codes (`-icsi` and `pt-icsi`) with no candidates, and `ghb-a1c(vo.hoitaja)` with `UNIT = mmol/mol` (row 1854). For row 1854, the earlier guess `Hemoglobin A1c/Hemoglobin.total [Moles/mole] in Blood` failed to retrieve LOINC's IFCC `mmol/mol` concept (`by IFCC protocol`), leaving only NGSP `%` (`target_unit: %`) and `g/L` candidates. Other candidate gaps included no 4-panel or 6-panel urine drug screen concepts (requiring fallback to the general urine drug screen panel for `u-ds4a` and `u-ds6`), and no plain `in_target` LOINC single-breath DLCO concept without alveolar volume or hemoglobin adjustment for `pt-dcosb1`. Additionally, `(a)` on `l-baso(a)`, `l-eos(a)`, and `lmono(a)` likely indicates automated differential counts in Finnish LIS systems, so both plain and automated concepts were noted."
+}

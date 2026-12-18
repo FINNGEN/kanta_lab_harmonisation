@@ -1,0 +1,502 @@
+{
+  "rows": [
+    {
+      "row_id": 4845,
+      "omop_concept_id": "3010910",
+      "omop_concept_name": "Erythrocytes [#/volume] in Body fluid",
+      "reasoning": "Erythrocytes bcs -eryt ; [#/volume] bcs UNIT e6/l and values 500-619200 ; in Body fluid bcs no specimen stated in -eryt and values 500-619200 e6/l exclude Blood (millions e6/l) and fit body fluid",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4846,
+      "omop_concept_id": "3010910",
+      "omop_concept_name": "Erythrocytes [#/volume] in Body fluid",
+      "reasoning": "Erythrocytes bcs -eryt ; [#/volume] bcs no -O/kval suffix and BELOW 5% indicates limit-cut numeric results ; in Body fluid bcs no specimen stated in -eryt, inferred generic body fluid",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026361",
+          "reason": "If -eryt is a truncated blood RBC count without prefix"
+        },
+        {
+          "omop_concept_id": "3044637",
+          "reason": "If the missing values were qualitative rather than numeric"
+        }
+      ]
+    },
+    {
+      "row_id": 4847,
+      "omop_concept_id": "3023230",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Arterial blood by calculation",
+      "reasoning": "Hematocrit bcs -hkr and analyte_meaning tilavuusosuus ; [Volume Fraction] bcs UNIT osuus and values 0.3-0.47 (convertible to target_unit %) ; of Arterial blood bcs prefix ab- ; by calculation bcs only arterial Hct method in candidates",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869587",
+          "reason": "Pure volume fraction matches UNIT osuus without x100 scaling, though 0 record_count and no target_unit"
+        }
+      ]
+    },
+    {
+      "row_id": 4848,
+      "omop_concept_id": "3023230",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Arterial blood by calculation",
+      "reasoning": "Hematocrit bcs -hkr and analyte_meaning tilavuusosuus ; [Volume Fraction] bcs values 0.31-0.47 ; of Arterial blood bcs prefix ab- ; by calculation bcs only arterial Hct method in candidates",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869587",
+          "reason": "Pure volume fraction matches 0.31-0.47 directly, though 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 4849,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has Erythropoietin in Amniotic fluid (am-epo / Am-Erytropoietiini, u/l); all Erythropoietin candidates in the table are Serum or Plasma or Dose",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4850,
+      "omop_concept_id": "3009613",
+      "omop_concept_name": "Erythrocytes [#/volume] in Peritoneal fluid",
+      "reasoning": "Erythrocytes bcs -eryt and LongName As-Erytrosyytit ; [#/volume] bcs UNIT e6/l and values 67-14000 ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4851,
+      "omop_concept_id": "3009613",
+      "omop_concept_name": "Erythrocytes [#/volume] in Peritoneal fluid",
+      "reasoning": "Erythrocytes bcs -eryt and LongName As-Erytrosyytit ; [#/volume] bcs code is quantitative without -O suffix and has 14% numeric values plus BELOW 23%, while POS+NEG is 47% (<80%) ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044637",
+          "reason": "POS 4% and NEG 43% make up nearly half of records and no peritoneal [Presence] concept is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4852,
+      "omop_concept_id": "3003311",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Manual count",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs normoblastit and UNIT u/100l ; [Ratio] bcs UNIT u/100l and values 1-9 ; in Blood bcs prefix b- ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4853,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs tilavuusosuus(hematokriitti) ; [Volume Fraction] bcs UNIT %, values 40-49, and reference_ranges [35,46]/[39,50] ; of Blood bcs prefix b- ; by calculation bcs standard LOINC method (no methodless LOINC candidate)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4854,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs erytrosyytit,tilavuusosuus ; [Volume Fraction] bcs values 0.29-0.46 ; of Blood bcs prefix b- ; by calculation bcs standard LOINC method (no methodless LOINC candidate)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4855,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs -hkr- and LongName tilavuusosuus ; [Volume Fraction] bcs UNIT % and values 33-45 ; of Blood bcs prefix b- ; by calculation bcs standard LOINC method (no methodless LOINC candidate)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4856,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts/Leukocytes bcs blastit,osuusleukosyyteistä ; [Ratio] bcs UNIT % ; in Blood bcs no specimen stated in code, Blood is default for leukocyte differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026596",
+          "reason": "Specimen is not stated in code and could be Body fluid"
+        },
+        {
+          "omop_concept_id": "3023643",
+          "reason": "If performed by manual microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 4857,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs -cdw and LongName kokojakaumaindeksi ; [Ratio/%] bcs UNIT %, values 12-15, and ref [,15] ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4858,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs keskitilavuus ; [Entitic mean volume] bcs UNIT fl, values 86-99, and ref [82,98] ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4859,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs keskitilavuus ; [Entitic mean volume] bcs reference_ranges [82,98] ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4860,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs UNIT %, values 12.2-14.6, and ref [0,15]/[0,14] identify RDW despite TEST_NAME e-mcv (0% unit_share); in Red Blood Cells bcs prefix e-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME e-mcv contradicts RDW unit and values (source mislabeling)"
+        }
+      ]
+    },
+    {
+      "row_id": 4861,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes [#/volume] bcs UNIT e12/l, values 3.43-4.78, and ref [3.9,5.2] identify RBC count despite TEST_NAME e-mcv (0% unit_share) ; in Blood bcs erythrocyte count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME e-mcv contradicts RBC count unit and values (source mislabeling)"
+        }
+      ]
+    },
+    {
+      "row_id": 4862,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs -mcv and LongName keskitilavuus ; [Entitic mean volume] bcs UNIT fl, values 85-99, and ref [82,98] ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4863,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit [Volume Fraction] bcs UNIT l/l, values 0.32-0.43, and ref [0.35,0.46]/[0.39,0.5] identify Hct despite TEST_NAME e-mcv (0% unit_share) ; of Blood bcs standard Hct specimen ; by calculation bcs standard LOINC method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME e-mcv contradicts Hematocrit unit and values (source mislabeling)"
+        }
+      ]
+    },
+    {
+      "row_id": 4864,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs -mcv and LongName keskitilavuus ; [Entitic mean volume] bcs values 87-97 fit MCV in fL and contradict UNIT pg (0% unit_share typo) ; in Red Blood Cells bcs prefix e-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT pg conflicts with values 87-97 (likely unit entry error for fl)"
+        }
+      ]
+    },
+    {
+      "row_id": 4865,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs -mcv and LongName keskitilavuus ; [Entitic mean volume] bcs reference_ranges [82,98] ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4866,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs -mcv- and LongName keskitilavuus ; [Entitic mean volume] bcs UNIT fl and values 85-98 ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4867,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs erytropoietiini ; [Units/volume] bcs UNIT iu/l and values 5.1-27.8 ; in Serum or Plasma bcs no specimen stated in code, values fit serum/plasma EPO",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4868,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [Presence] bcs (kval), UNIT estimate, and values 0 ; in Urine bcs no specimen stated in code, Urine is standard for qualitative erythrocyte dipstick/estimate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044637",
+          "reason": "Specimen is not stated in code and could be Body fluid"
+        },
+        {
+          "omop_concept_id": "3043714",
+          "reason": "Specimen is not stated in code and could be Stool"
+        }
+      ]
+    },
+    {
+      "row_id": 4869,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [Presence] bcs (kval), ordinal values 1-3, and POS 88% + NEG 5% ; in Urine bcs no specimen stated in code, Urine is standard for qualitative erythrocyte dipstick",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044637",
+          "reason": "Specimen is not stated in code and could be Body fluid"
+        },
+        {
+          "omop_concept_id": "3043714",
+          "reason": "Specimen is not stated in code and could be Stool"
+        }
+      ]
+    },
+    {
+      "row_id": 4870,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs erytrosyytit,kokojakauma ; [Ratio/%] bcs UNIT % and values 12.6-14.6 ; in Red Blood Cells bcs standard RDW system",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4871,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs erytrosyytit,kokojakaumaindeksi ; [Ratio/%] bcs UNIT %, values 12.3-16.6, and ref [,15]/[,14] ; in Red Blood Cells bcs blood count subtest osatutk.2474",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4872,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs erytrosyytit,kokojakaumaindeksi ; [Ratio/%] bcs standard Finnish RDW unit is % ; in Red Blood Cells bcs blood count subtest osatutk.2474",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4873,
+      "omop_concept_id": "3010144",
+      "omop_concept_name": "Erythrocytes [#/volume] in Synovial fluid",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs UNIT e6/l and values 600-84000 ; in Synovial fluid bcs nivelnesteestä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4874,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs UNIT e6/l, values 1.4-74.4, and ref [0,18] ; in Urine bcs virtsa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4875,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs reference_ranges [0,18] match 10*6/L ; in Urine bcs virtsa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4876,
+      "omop_concept_id": "3023643",
+      "omop_concept_name": "Blasts/Leukocytes in Blood by Manual count",
+      "reasoning": "Blasts/Leukocytes bcs prefix l- and blastit ; [Ratio] bcs UNIT % and values 0-17 ; in Blood bcs l- differential in Blood ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4877,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs prefix l- and erytroblastit ; [Ratio] bcs UNIT u/100le ; in Blood bcs l- leukocyte differential in Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4878,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs prefix l- and erytroblastit ; [Ratio] bcs UNIT u/100leuk and values 1-5 ; in Blood bcs l- leukocyte differential in Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4879,
+      "omop_concept_id": "3011587",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Promyelocytes/Leukocytes bcs prefix l- and promyelosyytit ; [Ratio] bcs UNIT % and values 0-2 ; in Blood bcs l- leukocyte differential in Blood ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4880,
+      "omop_concept_id": "3027475",
+      "omop_concept_name": "Erythrocytes [#/volume] in Cerebral spinal fluid",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs UNIT e6/l and values 0-666 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4881,
+      "omop_concept_id": "3027475",
+      "omop_concept_name": "Erythrocytes [#/volume] in Cerebral spinal fluid",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs UNIT e6/l and values 0-302 ; in Cerebral spinal fluid bcs prefix li- and likvor",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4882,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs metamyelosyytit,osuusleukosyyteistä ; [Ratio] bcs UNIT % and values 1-4 ; in Blood bcs no specimen stated in code, Blood is default for leukocyte differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024936",
+          "reason": "Specimen is not stated in code and could be Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 4883,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myelosyytit,osuusleukosyysteistä ; [Ratio] bcs UNIT % and values 1-6 ; in Blood bcs no specimen stated in code, Blood is default for leukocyte differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024394",
+          "reason": "Specimen is not stated in code and could be Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 4884,
+      "omop_concept_id": "3040573",
+      "omop_concept_name": "Erythrocytes [#/volume] in Peritoneal dialysis fluid by Manual count",
+      "reasoning": "Erythrocytes bcs -eryt and analyte_meaning Erytrosyytit ; [#/volume] bcs UNIT e6/l and values 1-500 (matching target_unit 10*6/L) ; in Peritoneal dialysis fluid bcs prefix pd- ; by Manual count bcs no methodless PD fluid concept in candidates and higher record_count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493866",
+          "reason": "If performed by automated count, though 0 record_count and target_unit 10*12/L"
+        }
+      ]
+    },
+    {
+      "row_id": 4885,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs -epo and LongName S -Erytropoietiini ; [Units/volume] bcs UNIT iu/l, values 4.9-50.1, and ref [4.3,29] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4886,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs -epo and LongName S -Erytropoietiini ; [Units/volume] bcs UNIT u/l, values 4.4-55.9, and ref [5.4,21.8] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4887,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs -epo and LongName S -Erytropoietiini ; [Units/volume] bcs ref [5.4,21.8]/[4.3,29] and ABOVE 8% + BELOW 61% ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4888,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs erytropoietiini ; [Units/volume] bcs UNIT iu/l and values 3.1-30 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4889,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs erytropoietiini ; [Units/volume] bcs UNIT u/l, values 3.8-23.3, and ref [5.4,21.8] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4890,
+      "omop_concept_id": "3010910",
+      "omop_concept_name": "Erythrocytes [#/volume] in Body fluid",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs no -O/kval suffix so default quantitative cell count ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044637",
+          "reason": "No unit or values in row; could be qualitative [Presence] in Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 4891,
+      "omop_concept_id": "40761545",
+      "omop_concept_name": "Erythrocytes.dysmorphic [Presence] in Urine sediment by Light microscopy",
+      "reasoning": "Erythrocytes.dysmorphic bcs -erytdys and LongName dysmorfiset ; [Presence] bcs no unit/values and highest record_count among dysmorphic RBC concepts ; in Urine sediment bcs prefix u- ; by Light microscopy bcs all urine sediment dysmorphic concepts carry microscopy",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038315",
+          "reason": "Frequently reported as % of erythrocytes in urine sediment"
+        },
+        {
+          "omop_concept_id": "3043133",
+          "reason": "Could be reported as concentration [#/volume] in urine"
+        }
+      ]
+    },
+    {
+      "row_id": 4892,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [Presence] bcs kval in TEST_NAME and POS 24% + NEG 72% (96%) ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4893,
+      "omop_concept_id": "3034976",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Venous blood by calculation",
+      "reasoning": "Hematocrit bcs -hkr- and analyte_meaning tilavuusosuus ; [Volume Fraction] bcs values 0.32-0.53 and 35-44 ; of Venous blood bcs prefix vb- ; by calculation bcs standard LOINC method (no methodless LOINC candidate)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869584",
+          "reason": "Pure volume fraction fits lower deciles 0.32-0.53, though upper deciles 35-44 are % and 3034976 has much higher record_count"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 48 of 49 rows in group 1108. Only row 4849 (am-epo, Erythropoietin in Amniotic fluid) could not be mapped because the candidate pool lacked any Amniotic fluid Erythropoietin concept, containing only Serum or Plasma and Dose concepts. Rows 4860, 4861, and 4863 under e-mcv had 0% unit_share with units, values, and reference ranges cleanly identifying RDW (%), RBC count (e12/l), and Hematocrit (l/l) respectively, while row 4864 (e-mcv, unit pg) had values 87-97 matching MCV in fL rather than MCH, demonstrating source mislabeling and unit typos. Unprefixed or ambiguous codes (-eryt, erytrosyytit(kval), se-erytrosyytit, u-erytdys, blastit/metamyelosyytit/myelosyytit) were mapped with low or medium certainty and explicit alternatives for review."
+}

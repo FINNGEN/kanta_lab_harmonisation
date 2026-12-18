@@ -1,0 +1,246 @@
+{
+  "rows": [
+    {
+      "row_id": 2181,
+      "omop_concept_id": "40480857",
+      "omop_concept_name": "Evaluation of peritoneal fluid",
+      "reasoning": "Evaluation bcs -perust (perustutkimus = basic examination) and value_missing_p 100 indicates a panel/order ; in peritoneal fluid bcs as- prefix (Ascitic fluid)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044320",
+          "reason": "LOINC Cell count and Differential panel - Peritoneal fluid if local as-perust only orders cell count and differential."
+        },
+        {
+          "omop_concept_id": "3044007",
+          "reason": "LOINC Cell count panel - Peritoneal fluid (record_count 10,420) if differential is not included."
+        }
+      ]
+    },
+    {
+      "row_id": 2182,
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust1 (Finnish Li-Perust basic CSF panel covers cells, diff, glucose, protein) and value_missing_p 100 ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044298",
+          "reason": "LOINC Cell count and Differential panel - Cerebral spinal fluid (record_count 30,610) if glucose and protein are not bundled."
+        },
+        {
+          "omop_concept_id": "3044290",
+          "reason": "LOINC Cell count panel - Cerebral spinal fluid (record_count 15,300) if li-perust1/2/3 represent cell counts on 3 sequential CSF tubes."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing 1 in li-perust1 likely denotes tube 1 or a sub-panel, which is not distinguished in LOINC."
+        }
+      ]
+    },
+    {
+      "row_id": 2183,
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust2 (Finnish Li-Perust basic CSF panel) and value_missing_p 100 ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044298",
+          "reason": "LOINC Cell count and Differential panel - Cerebral spinal fluid (record_count 30,610) if glucose and protein are not bundled."
+        },
+        {
+          "omop_concept_id": "3044290",
+          "reason": "LOINC Cell count panel - Cerebral spinal fluid (record_count 15,300) if li-perust1/2/3 represent cell counts on 3 sequential CSF tubes."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing 2 in li-perust2 likely denotes tube 2 or a sub-panel, which is not distinguished in LOINC."
+        }
+      ]
+    },
+    {
+      "row_id": 2184,
+      "omop_concept_id": "40757361",
+      "omop_concept_name": "Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid",
+      "reasoning": "Cell count and Diff panel with Gluc and Prot bcs -perust3 (Finnish Li-Perust basic CSF panel) and value_missing_p 100 ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044298",
+          "reason": "LOINC Cell count and Differential panel - Cerebral spinal fluid (record_count 30,610) if glucose and protein are not bundled."
+        },
+        {
+          "omop_concept_id": "3044290",
+          "reason": "LOINC Cell count panel - Cerebral spinal fluid (record_count 15,300) if li-perust1/2/3 represent cell counts on 3 sequential CSF tubes."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing 3 in li-perust3 likely denotes tube 3 or a sub-panel, which is not distinguished in LOINC."
+        }
+      ]
+    },
+    {
+      "row_id": 2185,
+      "omop_concept_id": "4260778",
+      "omop_concept_name": "Dialysis fluid examination",
+      "reasoning": "examination bcs -perust (perustutkimus = basic examination) and value_missing_p 100 ; in Dialysis fluid bcs pd- prefix (Peritoneal dialysis fluid)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763641",
+          "reason": "LOINC Cell count and Differential panel - Peritoneal dialysis fluid if pd-perust only comprises cell count and differential."
+        },
+        {
+          "omop_concept_id": "1989216",
+          "reason": "LOINC Peritoneal dialysis panel if broader dialysis tests are bundled."
+        }
+      ]
+    },
+    {
+      "row_id": 2186,
+      "omop_concept_id": "4056996",
+      "omop_concept_name": "Pleural fluid examination",
+      "reasoning": "examination bcs -perust (perustutkimus = basic examination) and value_missing_p 100 ; in Pleural fluid bcs pf- prefix (Pleural fluid)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044282",
+          "reason": "LOINC Cell count and Differential panel - Pleural fluid if pf-perust only orders cell count and differential."
+        },
+        {
+          "omop_concept_id": "3045788",
+          "reason": "LOINC Cell count panel - Pleural fluid if differential is not included."
+        }
+      ]
+    },
+    {
+      "row_id": 2187,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph in TEST_NAME and value_deciles 7.37-7.45 ; in Serum or Plasma bcs seerumista (from serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2188,
+      "omop_concept_id": "1001586",
+      "omop_concept_name": "Ceramide risk score in Plasma by calculation",
+      "reasoning": "Ceramide risk score bcs -cert (Coronary Event Risk Test) ; in Plasma by calculation bcs CERT is a calculated score from plasma/serum ceramides though code uses pt- (Patient) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values are present and the pt- prefix does not explicitly state Plasma."
+        }
+      ]
+    },
+    {
+      "row_id": 2189,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-cer1 is Cer(d18:1/16:0) (N-Palmitoylsphingosine) in serum based on CERT nomenclature and value_deciles 0.196-0.345 umol/l, but the search failed to retrieve N-Palmitoylsphingosine [Moles/volume] because the guess used Ceramide(d18:1/16:0).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2190,
+      "omop_concept_id": "1002011",
+      "omop_concept_name": "N-Palmitoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma",
+      "reasoning": "N-Palmitoylsphingosine/N-Lignoceroylsphingosine bcs -cer1/3 (Cer1/Cer3 ratio) ; [Molar ratio] bcs value_deciles 0.072-0.127 match the dimensionless ratio (0.27/2.73) and contradict the erroneous umol/l unit ; in Plasma bcs closest specimen to s- (Serum) in LOINC",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Source UNIT umol/l contradicts the dimensionless ratio values, and code specifies s- (Serum) while LOINC concept specifies Plasma."
+        }
+      ]
+    },
+    {
+      "row_id": 2191,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-cer2 is Cer(d18:1/18:0) (N-Stearoylsphingosine) in serum based on CERT nomenclature and value_deciles 0.064-0.148 umol/l, but the search failed to retrieve N-Stearoylsphingosine [Moles/volume] because the guess used Ceramide(d18:1/18:0).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2192,
+      "omop_concept_id": "1001574",
+      "omop_concept_name": "N-Stearoylsphingosine/N-Lignoceroylsphingosine [Molar ratio] in Plasma",
+      "reasoning": "N-Stearoylsphingosine/N-Lignoceroylsphingosine bcs -cer2/3 (Cer2/Cer3 ratio) ; [Molar ratio] bcs value_deciles 0.022-0.053 match the dimensionless ratio (0.10/2.73) and contradict the erroneous umol/l unit ; in Plasma bcs closest specimen to s- (Serum) in LOINC",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Source UNIT umol/l contradicts the dimensionless ratio values, and code specifies s- (Serum) while LOINC concept specifies Plasma."
+        }
+      ]
+    },
+    {
+      "row_id": 2193,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-cer3 is Cer(d18:1/24:0) (N-Lignoceroylsphingosine) in serum based on CERT nomenclature and value_deciles 1.873-3.794 umol/l, but the search failed to retrieve N-Lignoceroylsphingosine [Moles/volume] because the guess used Ceramide(d18:1/24:0).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2194,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-cer4 is Cer(d18:1/24:1) (N-Nervonoylsphingosine) in serum based on CERT nomenclature and value_deciles 0.977-1.933 umol/l, but the search failed to retrieve N-Nervonoylsphingosine [Moles/volume] because the guess used Ceramide(d18:1/24:1).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2195,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-cer4/3 is Cer(d18:1/24:1)/Cer(d18:1/24:0) (N-Nervonoylsphingosine/N-Lignoceroylsphingosine molar ratio) in serum based on CERT nomenclature and value_deciles 0.374-0.702, but the search failed to retrieve this LOINC ratio because the guess used Ceramide(d18:1/...).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2196,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-seerutip is too truncated or garbled to identify any analyte, and has no LongName, unit, or numeric values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2197,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code seerumi names only a specimen (serum) with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2198,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code seerumi10 names only a specimen (serum) and the number 10 with no identifiable analyte, unit, or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2199,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph in seeruminph, UNIT 1, and value_deciles 7.34-7.45 ; in Serum or Plasma bcs seerumin (serum's)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2200,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph in seeruminph and value_deciles 7.34-7.46 ; in Serum or Plasma bcs seerumin (serum's)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 1050, serum pH codes (`ph,seerumista` and both `seeruminph` rows) mapped cleanly with high certainty to `pH of Serum or Plasma` (3018418). The `*-perust` basic body fluid examination panels (`as-perust`, `li-perust1/2/3`, `pd-perust`, `pf-perust`) were mapped with low certainty: LOINC lacks general peritoneal, pleural, and dialysis fluid evaluation panels in the candidate pool (so SNOMED examination concepts were used, with LOINC cell count panels noted as alternatives), and `li-perust1/2/3` likely represent three CSF tubes or sub-panels that LOINC does not distinguish. For the CERT ceramide codes (`pt-cert`, `s-cer1`, `s-cer2`, `s-cer3`, `s-cer4`, and their `/3` ratios), the earlier pass guessed `Ceramide(d18:1/...)` instead of LOINC's `N-acylsphingosine` nomenclature (`N-Palmitoylsphingosine`, `N-Stearoylsphingosine`, `N-Lignoceroylsphingosine`, `N-Nervonoylsphingosine`), causing the semantic search to miss five of the seven analyte/ratio concepts (retrieving only fatty acids and acylcarnitines instead) and leaving `s-cer1`, `s-cer2`, `s-cer3`, `s-cer4`, and `s-cer4/3` unmapped. Additionally, `s-cer1/3` and `s-cer2/3` carry `umol/l` in the source data even though their deciles clearly show dimensionless molar ratios. Finally, `s-seerutip`, `seerumi`, and `seerumi10` could not be mapped because they name no analyte."
+}

@@ -1,0 +1,673 @@
+{
+  "rows": [
+    {
+      "row_id": 6447,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient bcs -cdt ; [Mass/volume] bcs UNIT mg/l and values 30.8-58.9 ; in Serum or Plasma bcs no specimen stated in code, standardly serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in -cdt, though CDT is standardly measured in serum or plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6448,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient bcs -cdt ; [Mass/volume] bcs UNIT mg/l and values 31.3-77 ; in Serum or Plasma bcs no specimen stated in code, standardly serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in -cdt, though CDT is standardly measured in serum or plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6449,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs -fidd- ; [Mass/volume] bcs values 0.14-1.5 matching mg/l ; in Blood bcs no specimen prefix in -fidd-vt, POC D-dimer commonly uses whole blood ; by Rapid immunoassay bcs -vt (vieritutkimus / point-of-care test)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051714",
+          "reason": "Could be Platelet poor plasma FEU if the local -fidd-vt test was plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "37021210",
+          "reason": "Could be DDU units in Blood if the assay reports DDU rather than FEU"
+        }
+      ]
+    },
+    {
+      "row_id": 6450,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs -transf ; [Mass/volume] bcs UNIT g/l and values 2.02-3.29 ; in Serum or Plasma bcs no specimen stated in code, standardly serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen prefix is absent in -transf, though transferrin is standardly measured in serum or plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6451,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs -transf ; [Mass/volume] bcs values 2.01-3.12 matching g/l ; in Serum or Plasma bcs no specimen stated in code, standardly serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen prefix and unit are absent in the row, though values 2.01-3.12 match g/l"
+        }
+      ]
+    },
+    {
+      "row_id": 6452,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code denotes the combined Gamma-glutamyl transferase and Carbohydrate-deficient transferrin index (GGT-CDT index, values 2.4-4.5); no candidate in the table represents this combined index (only standalone GGT or standalone CDT concepts exist)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6453,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albumiininjakreatiininsuhde ; [Ratio] bcs UNIT mg/mmol matching target_unit g/mol and ref [0,2.3] ; in Urine bcs (virtsa)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6454,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albumiininjakreatiininsuhde ; [Ratio] bcs ref [0,2.3] which is mg/mmol (target_unit g/mol) ; in Urine bcs (virtsa)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values in this row, though ref range [0,2.3] indicates mg/mmol (g/mol)"
+        }
+      ]
+    },
+    {
+      "row_id": 6455,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albumiininjakreatiniininsuh ; [Ratio] bcs UNIT mg/mmol matching target_unit g/mol and values 0.9-163.3 ; in Urine bcs no specimen stated in code, ACR is standardly urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6456,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albumiininjakreatiniininsuhde ; [Ratio] bcs UNIT mg/mmol matching target_unit g/mol, values 0.3-34, and ref [0,2.3] ; in Urine bcs no specimen stated in code, ACR is standardly urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6457,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albumiininjakreatiniininsuhde ; [Ratio] bcs ref [0,2.3] indicating mg/mmol (target_unit g/mol) and BELOW 26% ; in Urine bcs no specimen stated in code, ACR is standardly urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values in this row, though ref range [0,2.3] indicates mg/mmol (g/mol)"
+        }
+      ]
+    },
+    {
+      "row_id": 6458,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albumiininjakreatiniininsuhde ; [Ratio] bcs values 0.4-33.7 and ref [,3] matching mg/mmol (target_unit g/mol) ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6459,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs b-fidd and LongName B -Fibriinin D-dimeerit ; [Mass/volume] bcs UNIT mg/l, values 0.16-1.4, and ref [0,0.5] ; in Blood bcs b- prefix and prefix_meaning Blood ; by Rapid immunoassay bcs no method stated in code, only Blood mass/volume LOINC candidate with mg/l target",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051714",
+          "reason": "Could be Platelet poor plasma FEU if B-FiDD was calibrated to plasma equivalent units"
+        },
+        {
+          "omop_concept_id": "37021210",
+          "reason": "Could be Blood by Immunoassay.DDU if the assay uses DDU rather than FEU"
+        }
+      ]
+    },
+    {
+      "row_id": 6460,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs b-fidd and LongName B -Fibriinin D-dimeerit ; [Mass/volume] bcs values 0.17-1.98 and ref [0,0.5] matching mg/l ; in Blood bcs b- prefix and prefix_meaning Blood ; by Rapid immunoassay bcs no method stated in code, only Blood mass/volume LOINC candidate with mg/l target",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051714",
+          "reason": "Could be Platelet poor plasma FEU if B-FiDD was calibrated to plasma equivalent units"
+        },
+        {
+          "omop_concept_id": "37021210",
+          "reason": "Could be Blood by Immunoassay.DDU if the assay uses DDU rather than FEU"
+        }
+      ]
+    },
+    {
+      "row_id": 6461,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs b-fidd-o and analyte_meaning Fibriinin D-dimeerit (kval) ; [Mass/volume] bcs value_missing_p 0, UNIT mg/l, values 0.16-1.51, and ref [0.1,0.5] ; in Blood bcs b- prefix and prefix_meaning Blood ; by Rapid immunoassay bcs -o semi-quantitative whole-blood test typically rapid immunoassay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021210",
+          "reason": "Could be Blood by Immunoassay.DDU if the assay uses DDU rather than FEU"
+        },
+        {
+          "omop_concept_id": "3051714",
+          "reason": "Could be Platelet poor plasma FEU if calibrated to plasma equivalent units"
+        }
+      ]
+    },
+    {
+      "row_id": 6462,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs b-fidd-o and analyte_meaning Fibriinin D-dimeerit (kval) ; [Mass/volume] bcs value_missing_p 32.91, values 0.1-1.77, ref [0,0.4], and ABOVE 4% BELOW 20% ; in Blood bcs b- prefix and prefix_meaning Blood ; by Rapid immunoassay bcs -o semi-quantitative whole-blood test typically rapid immunoassay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021210",
+          "reason": "Could be Blood by Immunoassay.DDU if the assay uses DDU rather than FEU"
+        },
+        {
+          "omop_concept_id": "3051714",
+          "reason": "Could be Platelet poor plasma FEU if calibrated to plasma equivalent units"
+        }
+      ]
+    },
+    {
+      "row_id": 6463,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs fibriinind-dimeerit ; [Mass/volume] bcs UNIT mg/l and values 0.2-1.2 ; in Blood bcs veri ; by Rapid immunoassay bcs pikatesti",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6464,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values 8-39 ; in Serum or Plasma bcs fp- and plasmasta (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in SI units is mathematically equivalent to molar fraction"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fp-) which is not represented in the plain candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 6465,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferiininrautakyllästeisyys ; [Mass Fraction] bcs values 0.09-0.36 and ref [0.15,0.45] (decimal fraction) ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in SI units is mathematically equivalent to molar fraction"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-) which is not represented in the plain candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 6466,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferiininrautakyllästeisyys ; [Mass Fraction] bcs values 0.09-0.43 and ref [0.15,0.45] (decimal fraction) ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in SI units is mathematically equivalent to molar fraction"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-, paastotilassa) which is not represented in the plain candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 6467,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs transferriini ; [Mass/volume] bcs UNIT g/l, values 2.1-3.4, and ref [2,3.6] ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-) which is not represented in the plain candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 6468,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values 5-43 ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in SI units is mathematically equivalent to molar fraction"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-) which is not represented in the plain candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 6469,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs values 7-41 matching % ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in SI units is mathematically equivalent to molar fraction"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-) which is not represented in the plain candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 6470,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code denotes the combined Gamma-glutamyl transferase and Carbohydrate-deficient transferrin index (glutamyylitransferaasi-desialotransferriini); no candidate in the table represents this combined index",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6471,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code denotes the combined Gamma-glutamyl transferase and Carbohydrate-deficient transferrin index (values 2.7-5.3); no candidate in the table represents this combined index",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6472,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code denotes the combined Gamma-glutamyl transferase and Carbohydrate-deficient transferrin index (values 2.6-5.2); no candidate in the table represents this combined index",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6473,
+      "omop_concept_id": "3007847",
+      "omop_concept_name": "Interleukin 2 Receptor Soluble [Units/volume] in Serum or Plasma",
+      "reasoning": "Interleukin 2 Receptor Soluble bcs interleukiini-2:nreseptori,liukoinen ; [Units/volume] bcs UNIT u/ml matching target_unit 10*3.[arb'U]/L and values 23.2-777 ; in Serum or Plasma bcs no specimen stated in code, standardly serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043509",
+          "reason": "Soluble IL-2 receptor alpha chain is the specific receptor chain often measured, though the Finnish name does not specify alpha chain"
+        }
+      ]
+    },
+    {
+      "row_id": 6474,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs -alb- and LongName nU-Albumiini ; [Mass/time] bcs UNIT ug/min, values 5-530, and ref [,20] ; in Urine collected for unspecified duration bcs nu- prefix (timed night urine, not 24h)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6475,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs -alb- and LongName nU-Albumiini ; [Mass/time] bcs ref [,20] matching ug/min and BELOW 46% ; in Urine collected for unspecified duration bcs nu- prefix (timed night urine, not 24h)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values in this row, though ref [,20] in nU-Alb-Mi matches ug/min"
+        }
+      ]
+    },
+    {
+      "row_id": 6476,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs -albkre and analyte_meaning Albumiinin ja kreatiniinin suhde ; [Ratio] bcs UNIT mg/mmol matching target_unit g/mol, values 0.3-22.8, and ref [,3] ; in Urine bcs nu- prefix (night/morning urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6477,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs -albkre and analyte_meaning Albumiinin ja kreatiniinin suhde ; [Ratio] bcs values 0.4-19 and ref [,3] matching mg/mmol (target_unit g/mol) ; in Urine bcs nu- prefix (night/morning urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6478,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinind-dimeerit and ref [,0.5] mg/l (standard FEU cutoff) ; [Mass/volume] bcs UNIT mg/l and values 0.3-3.8 ; in Platelet poor plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048530",
+          "reason": "FEU vs DDU is not stated in the code, though 0.5 mg/l upper limit strongly indicates FEU"
+        }
+      ]
+    },
+    {
+      "row_id": 6479,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinind-dimeerit and ref [0,0.5] (standard FEU mg/l cutoff) ; [Mass/volume] bcs BELOW 91% and ref [0,0.5] ; in Platelet poor plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048530",
+          "reason": "FEU vs DDU is not stated in the code, though 0.5 mg/l upper limit strongly indicates FEU"
+        }
+      ]
+    },
+    {
+      "row_id": 6480,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinind-dimeerit ; [Mass/volume] bcs UNIT mg/l and values 0.2-1.9 ; in Platelet poor plasma bcs p- prefix (no POC plasma candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "Name includes vierit. (point-of-care rapid test) and laskimon. (venous), which may actually be whole blood rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "3048530",
+          "reason": "FEU vs DDU is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6481,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinind-dimeerit ; [Mass/volume] bcs UNIT mg/l and values 0.16-1.22 ; in Platelet poor plasma bcs p- prefix (no rapid plasma candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "Name includes pika (rapid test) at care units, which may use whole blood rather than plasma"
+        },
+        {
+          "omop_concept_id": "3048530",
+          "reason": "FEU vs DDU is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6482,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd-vt and analyte_meaning Fibriinin D-dimeerit ; [Mass/volume] bcs UNIT mg/l and values 0.16-2 ; in Platelet poor plasma bcs p- prefix (no rapid plasma candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "Suffix -vt (vieritutkimus) indicates a rapid POC test, which often runs on whole blood calibrated to plasma"
+        },
+        {
+          "omop_concept_id": "3048530",
+          "reason": "FEU vs DDU is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6483,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd-vt and ref [,0.5] ; [Mass/volume] bcs values 0.14-1.83 and ABOVE 7% BELOW 14% ; in Platelet poor plasma bcs p- prefix (no rapid plasma candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870366",
+          "reason": "Suffix -vt (vieritutkimus) indicates a rapid POC test, which often runs on whole blood calibrated to plasma"
+        },
+        {
+          "omop_concept_id": "3048530",
+          "reason": "FEU vs DDU is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6484,
+      "omop_concept_id": "3043649",
+      "omop_concept_name": "Fibrin monomer [Presence] in Platelet poor plasma by Hemagglutination",
+      "reasoning": "Fibrin monomer bcs p-fimo-o and LongName P -Fibriinimonomeerit (kval) ; [Presence] bcs -o suffix, value_missing_p 100, and NEG 87% ; in Platelet poor plasma bcs p- prefix ; by Hemagglutination bcs no method stated in code, only [Presence] candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method (Hemagglutination) is not stated in p-fimo-o"
+        }
+      ]
+    },
+    {
+      "row_id": 6485,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs UNIT %, values 8-42, and ref [12,61]/[14,59] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6486,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs s-albumiini ; [Mass/volume] bcs UNIT g/l and values 32.7-46.5 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code includes ,indeksi, though unit g/l and values 32.7-46.5 match plain serum albumin"
+        }
+      ]
+    },
+    {
+      "row_id": 6487,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient/Transferrin.total bcs s-desialotransferriin, UNIT %, and values 1.3-2 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003031",
+          "reason": "Values 1.3-2% could represent the disialotransferrin fraction specifically, though disialo is not stated in the name"
+        }
+      ]
+    },
+    {
+      "row_id": 6488,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient/Transferrin.total bcs s-desialotransferriini,-osuus, UNIT %, and values 1.3-2.1 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003031",
+          "reason": "Values 1.3-2.1% could represent the disialotransferrin fraction specifically, though disialo is not stated in the name"
+        }
+      ]
+    },
+    {
+      "row_id": 6489,
+      "omop_concept_id": "3025059",
+      "omop_concept_name": "Transferrin.carbohydrate deficient [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient bcs s-desialotransferriini ; [Mass/volume] bcs UNIT mg/l and values 30.4-53.2 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6490,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs transferriinireseptori,liukoinen ; [Mass/volume] bcs UNIT mg/l, values 0.9-3.2, and ref [0.8,1.8] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6491,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferiininrautakyllästeisyys ; [Mass Fraction] bcs UNIT osuus and values 0.09-0.43 ; in Serum or Plasma bcs seerumista (no --fasting candidate available for paastotilassa)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in SI units is mathematically equivalent to molar fraction"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (paastotilassa) which is not represented in the plain candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 6492,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferiininrautakyllästeisyys ; [Mass Fraction] bcs values 0.1-0.42 (decimal fraction) ; in Serum or Plasma bcs seerumista (no --fasting candidate available for paastotilassa)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in SI units is mathematically equivalent to molar fraction"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (paastotilassa) which is not represented in the plain candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 6493,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs transferriini ; [Mass/volume] bcs UNIT g/l, values 1.8-3.16, and ref [1.9,3.3] ; in Serum or Plasma bcs no specimen stated in code, standardly serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in the code, though values and ref range [1.9,3.3] g/l match serum/plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6494,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriinirautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values 8-42 ; in Serum or Plasma bcs no specimen stated in code, standardly serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in SI units is mathematically equivalent to molar fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 6495,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs transferriinireseptori,liukoinen ; [Mass/volume] bcs UNIT mg/l, values 1.6-4.2, and ref [1.8,4.4]/[1.8,4.7] ; in Serum or Plasma bcs no specimen stated in code, standardly serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in the code, though soluble transferrin receptor is standardly serum/plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 6496,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriinisaturaatio ; [Mass Fraction] bcs UNIT % and values 7-39.2 ; in Serum or Plasma bcs no specimen stated in code, standardly serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in SI units is mathematically equivalent to molar fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 6497,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs trfesat and analyte_meaning -Transferriinin rautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values 6.6-44.2 ; in Serum or Plasma bcs no specimen stated in code, standardly serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in SI units is mathematically equivalent to molar fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 6498,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code denotes a Urine Albumin and Glucose panel (u-albumiinijaglukoosi); no candidate has Albumin and Glucose in Urine (the closest candidate 3043821 is Protein and Glucose panel - Urine by Test strip, which differs in component and adds an unstated method)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6499,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albumiininjakreatiniininsuhde ; [Ratio] bcs values 0.4-12.5, ref [,3], and BELOW 40% matching mg/mmol (target_unit g/mol) ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 48 of 53 rows in group 1144 across transferrin, CDT, iron saturation, D-dimer, fibrin monomer, soluble IL-2 receptor, soluble transferrin receptor, serum albumin, and urine albumin/ACR. Five rows could not be mapped because the candidate list lacked matching concepts: four GGT-CDT index rows (6452, 6470, 6471, 6472) and one urine albumin and glucose panel row (6498, where only a Protein and Glucose test-strip panel was retrieved). Key gaps in the candidate list also lowered certainty on several mapped rows: no `--fasting` Iron saturation or Transferrin concepts were present for `fp-`/`fs-`/`paastotilassa` codes (6464-6469, 6491-6492), no methodless `Fibrin monomer [Presence]` concept was available for `p-fimo-o` (6484), and no `Platelet poor plasma by Rapid immunoassay` D-dimer concept was available for plasma POC codes (6480-6483). Noticeably, `target_unit` `g/mol` cleanly resolved Finnish `mg/mmol` ACR rows (6453-6458, 6476-6477, 6499) to `Albumin/Creatinine [Ratio] in Urine` (3020682), and timed overnight urine `nu-alb-mi` (6474-6475) was distinguished from 24-hour urine using `3050449` (`in Urine collected for unspecified duration`)."
+}

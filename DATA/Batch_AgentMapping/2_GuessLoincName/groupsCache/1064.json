@@ -1,0 +1,161 @@
+{
+  "rows": [
+    {
+      "row_id": 2873,
+      "loinc_name_guess": "Direct antiglobulin test.C3d specific [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 2874,
+      "loinc_name_guess": "Chlamydia trachomatis DNA [Presence] by NAA with probe detection"
+    },
+    {
+      "row_id": 2875,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Lymph node"
+    },
+    {
+      "row_id": 2876,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Skin"
+    },
+    {
+      "row_id": 2877,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue"
+    },
+    {
+      "row_id": 2878,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Prostate"
+    },
+    {
+      "row_id": 2879,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Sentinel lymph node"
+    },
+    {
+      "row_id": 2880,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Breast"
+    },
+    {
+      "row_id": 2881,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Breast"
+    },
+    {
+      "row_id": 2882,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Gastrointestinal tract"
+    },
+    {
+      "row_id": 2883,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Cervix"
+    },
+    {
+      "row_id": 2884,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Endometrium"
+    },
+    {
+      "row_id": 2885,
+      "loinc_name_guess": "CALR gene mutations found [Identifier] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2886,
+      "loinc_name_guess": "DPYD gene mutations found [Identifier] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2887,
+      "loinc_name_guess": "DPYD gene mutations found [Identifier] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2888,
+      "loinc_name_guess": "DPYD gene mutations found [Identifier] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2889,
+      "loinc_name_guess": "Whole exome sequence analysis in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2890,
+      "loinc_name_guess": "Whole exome sequence analysis in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2891,
+      "loinc_name_guess": "Whole exome sequence analysis trio in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2892,
+      "loinc_name_guess": "Pharmacogenomics panel - Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2893,
+      "loinc_name_guess": "Chimerism in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2894,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 2895,
+      "loinc_name_guess": "Gene mutations found [Identifier] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2896,
+      "loinc_name_guess": "Targeted gene panel - Blood by Sequencing"
+    },
+    {
+      "row_id": 2897,
+      "loinc_name_guess": "TP53 gene mutations found [Identifier] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 2898,
+      "loinc_name_guess": "Benzodiazepines [Presence]"
+    },
+    {
+      "row_id": 2899,
+      "loinc_name_guess": "Minimal residual disease [Presence] in Bone marrow"
+    },
+    {
+      "row_id": 2900,
+      "loinc_name_guess": "Benzodiazepines [Presence]"
+    },
+    {
+      "row_id": 2901,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2902,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 2903,
+      "loinc_name_guess": "Mycoplasma pneumoniae macrolide resistance mutation [Presence] by Molecular genetics method"
+    },
+    {
+      "row_id": 2904,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2905,
+      "loinc_name_guess": "Spermatozoa [Interpretation] in Semen"
+    },
+    {
+      "row_id": 2906,
+      "loinc_name_guess": "Homologous recombination deficiency [Presence] in Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 2907,
+      "loinc_name_guess": "Molecular genetics study [Interpretation] in Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 2908,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Immune stain"
+    },
+    {
+      "row_id": 2909,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Breast"
+    },
+    {
+      "row_id": 2910,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 2911,
+      "loinc_name_guess": "Benzodiazepines [Presence] in Urine"
+    }
+  ],
+  "reflection": "Group 1064 consists largely of pathology (PAD) codes with leading 4-digit Kuntaliitto numbers (4049ln-pad, 4184sk-padihot, 6144ts-padbrea, etc.) and molecular genetics DNA tests (-d suffix, such as b-dpyd-d, b-exseq-d, b-extri-d, b-farml-d, ts-hrd-d), all lacking LongName and analyte_meaning despite many being standard national codes. Having the Kuntaliitto pathology and genetics lookup entries populated would remove guesswork on abbreviations like b-exkon-d and ts-makon-d. Data anomalies include a non-quantitative dummy unit 'form' on 6% of b-dpyd-d records, a letter-transposition typo in e-rwd (RDW, confirmed by % unit and 12-14 deciles), a local comma-suffix on b-mon,tmd, and missing specimen prefixes on -c3d, -ctr-d, bentsod, and bzd. Two codes (cpd and pt-notsd) lack any values, units, or recognizable analyte component and were left empty."
+}

@@ -1,0 +1,337 @@
+{
+  "rows": [
+    {
+      "row_id": 6631,
+      "omop_concept_id": "40762031",
+      "omop_concept_name": "LCT gene mutations found [Type] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "LCT gene mutations found bcs laktoosimalabsorptioonliityvägeenimuutos refers to lactase persistence/lactose malabsorption LCT variant ; [Type] bcs genetic mutation result without numeric values ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs ,dna in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The specific Finnish lactose malabsorption variant concept (LCT gene c.-13910C>T [Genotype]) is missing from the candidate list."
+        },
+        {
+          "omop_concept_id": "40762018",
+          "reason": "Nominal tested-for concept if the row records which mutation was tested rather than the mutation found."
+        }
+      ]
+    },
+    {
+      "row_id": 6632,
+      "omop_concept_id": "40759999",
+      "omop_concept_name": "TCRB gene+TCRD gene+TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TCRB gene+TCRD gene+TCRG gene rearrangements bcs b-tcr-d and LongName B -T-solureseptorigeenit (plural T-cell receptor genes) ; [Presence] bcs value_missing_p 100 and test_outcome N[26] ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs suffix -d (DNA test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966516",
+          "reason": "TCRB and TCRG rearrangements without TCRD if the local assay only targets beta and gamma chains."
+        }
+      ]
+    },
+    {
+      "row_id": 6633,
+      "omop_concept_id": "3017962",
+      "omop_concept_name": "TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TCRG gene rearrangements bcs b-tcrg-d and LongName T-solureseptorin gammaketjun geenin uudelleenjärjestymä ; [Presence] bcs value_missing_p 100 and test_outcome N[66] ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs suffix -d (DNA test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6634,
+      "omop_concept_id": "4195642",
+      "omop_concept_name": "Thrombophilia screening test",
+      "reasoning": "Thrombophilia screening test bcs b-tromboositaipumuksenselvittely (thrombophilia investigation) ; no LOINC thrombophilia panel or Blood-specific candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106876",
+          "reason": "Coagulation panel for thrombosis could fit if the order specifically bundles thrombosis coagulation assays."
+        }
+      ]
+    },
+    {
+      "row_id": 6635,
+      "omop_concept_id": "3034599",
+      "omop_concept_name": "Y chromosome deletion [Identifier] in Blood or Tissue Nominal",
+      "reasoning": "Y chromosome deletion bcs b-ykrom-d and LongName B -Y-kromosomin poikkeavuuksia ; [Identifier] Nominal bcs value_missing_p 100 and test_outcome N[34] ; in Blood or Tissue bcs prefix b- (Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate omits molecular genetics method even though -d indicates DNA test, and LongName says Y-chromosome abnormalities broadly."
+        }
+      ]
+    },
+    {
+      "row_id": 6636,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; administrative biobank sample collection code (biopankkinäyte,veri,helsinginbiopankki)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6637,
+      "omop_concept_id": "21494434",
+      "omop_concept_name": "Karyotype in Bone marrow",
+      "reasoning": "Karyotype bcs bm-kromhem and analyte_meaning Kromosomitutkimus, hematologinen (standard G-band karyotyping) ; in Bone marrow bcs prefix bm- (Bone marrow)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "A generic Chromosome analysis [Interpretation] in Bone marrow concept without FISH is missing from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 6638,
+      "omop_concept_id": "40763634",
+      "omop_concept_name": "TCRG gene rearrangements [Presence] in Bone marrow by Molecular genetics method",
+      "reasoning": "TCRG gene rearrangements bcs bm-tcrg-d and LongName Bm -T-solureseptorin gammaketjun geenin uudelleenjärjestymä ; [Presence] bcs value_missing_p 100 and test_outcome N[251] ; in Bone marrow bcs prefix bm- (Bone marrow) ; by Molecular genetics method bcs suffix -d (DNA test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6639,
+      "omop_concept_id": "1616554",
+      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
+      "reasoning": "Liver fibrosis score Calculated by FIB4 bcs fibrosis-4indeksi,klooni, value_deciles 0.73-2.47 and reference_ranges AF/AM[,2.67] ; in Serum bcs no specimen stated in TEST_NAME, inferred from standard FIB-4 LOINC concept",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6640,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs follikkeliastimuloivahormoni ; [Units/volume] bcs UNIT u/l and value_deciles 3-71.9 ; in Serum or Plasma bcs no specimen stated in TEST_NAME, standard specimen for FSH",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6641,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no panel concept covering all four named analytes (Sodium, Potassium, Glucose, and Creatinine)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6642,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs p-fsh and LongName P -Follikkelia stimuloiva hormoni ; [Units/volume] bcs UNIT u/l, value_deciles 3.4-73 and reference_ranges AF[26,135] AM[1.5,12.4] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6643,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs p-fsh and LongName P -Follikkelia stimuloiva hormoni ; [Units/volume] bcs missing UNIT and values, standard Finnish reporting unit for FSH (supported by pos_neg_p BELOW 29%) ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6644,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs p-luteinisoivahormoni ; [Units/volume] bcs UNIT u/l and value_deciles 2.8-27.6 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6645,
+      "omop_concept_id": "4195642",
+      "omop_concept_name": "Thrombophilia screening test",
+      "reasoning": "Thrombophilia screening test bcs p-tromboositaipumuksenselvittely (thrombophilia investigation) ; no LOINC thrombophilia panel or Plasma-specific candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106876",
+          "reason": "Coagulation panel for thrombosis fits a plasma-based thrombosis coagulation workup."
+        }
+      ]
+    },
+    {
+      "row_id": 6646,
+      "omop_concept_id": "1091284",
+      "omop_concept_name": "Glucose [Moles/volume] in Interstitial fluid",
+      "reasoning": "Glucose bcs potilasmittaringlukoosi,sensori ; [Moles/volume] bcs UNIT mmol/l and value_deciles 5.6-13.7 ; in Interstitial fluid bcs sensori (CGM glucose sensor measures interstitial fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6647,
+      "omop_concept_id": "1091284",
+      "omop_concept_name": "Glucose [Moles/volume] in Interstitial fluid",
+      "reasoning": "Glucose bcs potilasmittaringlukoosi,sensori ; [Moles/volume] bcs missing UNIT and values, standard Finnish SI unit (mmol/l) for glucose ; in Interstitial fluid bcs sensori (CGM glucose sensor)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6648,
+      "omop_concept_id": "46235082",
+      "omop_concept_name": "Evoked potential study",
+      "reasoning": "Evoked potential study bcs pt-sep and LongName Pt-Somatosensorinen herätevastetutkimus (SEP), yksi hermo molemmin puolin ; no Somatosensory-specific evoked potential concept in candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Chosen concept is broader than somatosensory evoked potential specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 6649,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs s-afos(isoentsyymeihinliittyvä) without naming a specific isoenzyme ; [Enzymatic activity/volume] bcs UNIT u/l and value_deciles 93-421 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Qualifier (isoentsyymeihinliittyvä) may represent an isoenzyme-related test or panel not specified in the string."
+        }
+      ]
+    },
+    {
+      "row_id": 6650,
+      "omop_concept_id": "3005791",
+      "omop_concept_name": "Eosinophil cationic protein (ECP) [Mass/volume] in Serum",
+      "reasoning": "Eosinophil cationic protein (ECP) bcs s-ecp and LongName S -Eosinofiilisten granulosyyttien kationinen proteiini ; [Mass/volume] bcs UNIT ug/l, value_deciles 6.8-43.2 and reference_ranges [,16] ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6651,
+      "omop_concept_id": "3005791",
+      "omop_concept_name": "Eosinophil cationic protein (ECP) [Mass/volume] in Serum",
+      "reasoning": "Eosinophil cationic protein (ECP) bcs s-ecp and LongName S -Eosinofiilisten granulosyyttien kationinen proteiini ; [Mass/volume] bcs value_deciles 6.2-44.7 and reference_ranges AF/AM[,16] matching ug/l ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6652,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs s-follikkeliastimuloivahormoni ; [Units/volume] bcs UNIT iu/l and value_deciles 3.3-76 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6653,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs s-follikkeliastimuloivahormoni ; [Units/volume] bcs UNIT u/l and value_deciles 3.3-76 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6654,
+      "omop_concept_id": "3007847",
+      "omop_concept_name": "Interleukin 2 Receptor Soluble [Units/volume] in Serum or Plasma",
+      "reasoning": "Interleukin 2 Receptor Soluble bcs s-il2r and LongName S -Interleukin 2-reseptori (serum IL-2R measures soluble receptor) ; [Units/volume] bcs UNIT u/ml and value_deciles 47-1681 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044138",
+          "reason": "Interleukin 2 receptor [Units/volume] in Serum or Plasma omits 'Soluble', which is not explicitly written in TEST_NAME or LongName."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Reference range [19.1,68.5] does not match value_deciles 47-1681 in u/ml (likely kU/l vs U/ml mismatch)."
+        }
+      ]
+    },
+    {
+      "row_id": 6655,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs s-luteinisoivahormoni ; [Units/volume] bcs UNIT iu/l and value_deciles 1.8-26.9 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6656,
+      "omop_concept_id": "21491979",
+      "omop_concept_name": "Prolactin monomeric [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin monomeric bcs s-prlbio,biologisestiaktiivinenprolaktiini (bioactive/monomeric prolactin) ; [Units/volume] bcs UNIT mu/l and value_deciles 116-1004 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6657,
+      "omop_concept_id": "44816654",
+      "omop_concept_name": "Soluble fms-like tyrosine kinase-1 [Mass/volume] in Serum",
+      "reasoning": "Soluble fms-like tyrosine kinase-1 bcs s-sfit1 (sFlt-1) and LongName S -Endoteelikasvutekijän liukoinen reseptori ; [Mass/volume] bcs UNIT ng/l and value_deciles 1847-11190 ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6658,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no concept for Tumor-associated trypsin inhibitor (s-tati, S -Tuumoriin liittyvä trypsiini-inhibiittori / SPINK1); candidates only cover trypsin, trypsinogen, inter-alpha trypsin inhibitor, and alpha-1-antitrypsin",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6659,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no concept for Tumor-associated trypsin inhibitor (s-tati, S -Tuumoriin liittyvä trypsiini-inhibiittori / SPINK1); candidates only cover trypsin, trypsinogen, inter-alpha trypsin inhibitor, and alpha-1-antitrypsin",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6660,
+      "omop_concept_id": "4195642",
+      "omop_concept_name": "Thrombophilia screening test",
+      "reasoning": "Thrombophilia screening test bcs tromboositaipumuksenselvittely,veri (thrombophilia investigation, blood) ; no LOINC thrombophilia panel or Blood-specific candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106876",
+          "reason": "Coagulation panel for thrombosis could fit if the order specifically bundles thrombosis coagulation assays."
+        }
+      ]
+    },
+    {
+      "row_id": 6661,
+      "omop_concept_id": "40759999",
+      "omop_concept_name": "TCRB gene+TCRD gene+TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TCRB gene+TCRD gene+TCRG gene rearrangements bcs ts-tcr-d and LongName Ts-T-solureseptorigeenit (plural T-cell receptor genes) ; [Presence] bcs value_missing_p 100 and test_outcome N[25] ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Molecular genetics method bcs suffix -d (DNA test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966516",
+          "reason": "TCRB and TCRG rearrangements without TCRD if the local assay only targets beta and gamma chains."
+        }
+      ]
+    },
+    {
+      "row_id": 6662,
+      "omop_concept_id": "3017962",
+      "omop_concept_name": "TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TCRG gene rearrangements bcs ts-tcrg-d and LongName T s -T-solureseptorin gammaketjun geenin uudelleenjärjestymä ; [Presence] bcs value_missing_p 100 and test_outcome N[67] ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Molecular genetics method bcs suffix -d (DNA test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6663,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs virtsanmikroalbumiini:u-albumiininja-kreatiniininsuhde ; [Ratio] bcs reference_ranges AF/AM[,3] matching mg/mmol (g/mol target_unit) ; in Urine bcs virtsan / u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022826",
+          "reason": "Microalbumin/Creatinine [Ratio] in Urine also has target_unit g/mol and matches virtsanmikroalbumiini in TEST_NAME."
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 1150, 29 of 33 rows could be mapped to candidate OMOP concepts, while 4 rows were left unmapped: `biopankkinäyte,veri,helsinginbiopankki` (6636, an administrative biobank collection order rather than a lab measurement), `natrium,kalium,glukoosijakreatiniini,pikatesti` (6641, missing a 4-analyte Na/K/Glucose/Creatinine panel in the candidates), and both `s-tati` rows (6658, 6659, Tumor-associated trypsin inhibitor / SPINK1, which was absent from the candidate list). Notably, for `s-sfit1` (6657, a typo/lowercase variant of `S-sFlt1`), the earlier pass's guess (`Vascular endothelial growth factor receptor 1.soluble`) missed the exact LOINC concept `Soluble fms-like tyrosine kinase-1 [Mass/volume] in Serum` (`44816654`), which was fortunately still present lower in the pooled candidate table at score 0.800. Candidate gaps were also evident for `LCT gene c.-13910C>T [Genotype]` (6631), a LOINC thrombophilia panel (6634, 6645, 6660), and a somatosensory-specific evoked potential LOINC concept (6648)."
+}

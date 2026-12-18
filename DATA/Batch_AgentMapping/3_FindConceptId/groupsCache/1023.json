@@ -1,0 +1,302 @@
+{
+  "rows": [
+    {
+      "row_id": 1025,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in 0mgluk ; [Moles/volume] bcs UNIT mmol/l and deciles 4.5 to 6.3 ; in Serum or Plasma bcs no specimen stated in code, default for routine OGTT ; --baseline bcs 0m (0 min) in 0mgluk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048522",
+          "reason": "pre dose glucose is a near-synonym for 0m baseline, though 3007821 has much higher record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 1026,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in 0mgluk ; [Moles/volume] bcs deciles 4.4 to 6.6 fit mmol/l ; in Serum or Plasma bcs no specimen stated in code, default for routine OGTT ; --baseline bcs 0m (0 min) in 0mgluk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048522",
+          "reason": "pre dose glucose is a near-synonym for 0m baseline, though 3007821 has much higher record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 1027,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs glu in 120mp-glu ; [Moles/volume] bcs deciles 5 to 10.8 fit mmol/l ; in Serum or Plasma bcs p (plasma) in 120mp-glu ; --2 hours post dose glucose bcs 120m (120 min) in 120mp-glu",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1028,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in 1hgluk ; [Moles/volume] bcs UNIT mmol/l and deciles 5.5 to 10 ; in Serum or Plasma bcs no specimen stated in code, default for routine OGTT ; --1 hour post dose glucose bcs 1h in 1hgluk",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1029,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in 2hgluk ; [Moles/volume] bcs UNIT mmol/l and deciles 4.6 to 11.4 ; in Serum or Plasma bcs no specimen stated in code, default for routine OGTT ; --2 hours post dose glucose bcs 2h in 2hgluk",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1030,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in 2hgluk ; [Moles/volume] bcs deciles 4.8 to 11.2 fit mmol/l ; in Serum or Plasma bcs no specimen stated in code, default for routine OGTT ; --2 hours post dose glucose bcs 2h in 2hgluk",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1031,
+      "omop_concept_id": "3044242",
+      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
+      "reasoning": "Glucose bcs gluk in ap-gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs UNIT mmol/l and deciles 5.1 to 12.6 ; in Arterial blood bcs ap (arterial plasma) in ap-gluk, mapped to LOINC Arterial blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1032,
+      "omop_concept_id": "3044242",
+      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
+      "reasoning": "Glucose bcs gluk in ap-gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs no unit or values, Finnish SI standard for glucose ; in Arterial blood bcs ap (arterial plasma) in ap-gluk, mapped to LOINC Arterial blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1033,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs gluk in cp-gluk-lb ; [Moles/volume] bcs UNIT mmol/l, deciles 5 to 14, and reference_ranges [4,11] ; in Capillary blood bcs cp (capillary plasma) in cp-gluk-lb, with lb indicating laboratory rather than glucometer",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1034,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs gluk in cp-gluk-lb ; [Moles/volume] bcs reference_ranges AM[4,11] fits mmol/l ; in Capillary blood bcs cp (capillary plasma) in cp-gluk-lb",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1035,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs gluk in cp-gluk-oliuska ; [Moles/volume] bcs value_missing_p 8.82 shows quantitative reporting in Finnish SI units ; in Capillary blood bcs cp (capillary plasma) in cp-gluk-oliuska ; no Capillary blood by Test strip candidate exists for oliuska",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "oliuska (test strip) capillary glucose is often read by a glucometer, though the code does not explicitly state glucometer"
+        }
+      ]
+    },
+    {
+      "row_id": 1036,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs gluk in cp-glukpaa ; [Moles/volume] bcs UNIT mmol/l ; in Capillary blood bcs cp (capillary plasma) in cp-glukpaa ; fasting qualifier paa (paasto) omitted because no Fasting capillary concept without by Glucometer is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017703",
+          "reason": "captures fasting (paa = paasto), though it adds by Glucometer which is not stated in cp-glukpaa"
+        }
+      ]
+    },
+    {
+      "row_id": 1037,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs gluk in cp-glukpot ; [Moles/volume] bcs deciles 4.9 to 14 fit mmol/l ; in Capillary blood bcs cp (capillary plasma) in cp-glukpot ; pot does not explicitly state glucometer",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "if pot (potilas/POC) implies bedside measurement by glucometer"
+        }
+      ]
+    },
+    {
+      "row_id": 1038,
+      "omop_concept_id": "1761753",
+      "omop_concept_name": "Glucose [Moles/volume] in Mixed venous blood",
+      "reasoning": "Glucose bcs gluk in mb-gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs UNIT mmol/l ; in Mixed venous blood bcs mb (mB = mixed venous blood, supported by 2504 records across 51 ICU/catheter subjects)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "generic Blood concept if mb were a local abbreviation rather than mixed venous blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1039,
+      "omop_concept_id": "1761753",
+      "omop_concept_name": "Glucose [Moles/volume] in Mixed venous blood",
+      "reasoning": "Glucose bcs gluk in mb-gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs no unit or values, Finnish SI standard for glucose ; in Mixed venous blood bcs mb (mB = mixed venous blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "generic Blood concept if mb were a local abbreviation rather than mixed venous blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1040,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs glu in oma-cp-glu ; [Moles/volume] bcs deciles 5 to 13.1 fit mmol/l ; in Capillary blood bcs cp (capillary plasma) in oma-cp-glu ; oma (self-monitoring) does not explicitly state glucometer",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "self-monitoring (oma) of capillary glucose is typically performed with a glucometer"
+        }
+      ]
+    },
+    {
+      "row_id": 1041,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk in oma-gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs UNIT mmol/l and deciles 5.4 to 14.6 ; in Blood bcs no specimen stated in oma-gluk, Blood chosen as standard whole-blood self-monitoring specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040151",
+          "reason": "self-monitoring (oma) glucose is typically capillary blood"
+        },
+        {
+          "omop_concept_id": "3006893",
+          "reason": "Specimen is broader when no specimen is stated in oma-gluk"
+        }
+      ]
+    },
+    {
+      "row_id": 1042,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk in oma-gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs no unit or values, Finnish SI standard for glucose ; in Blood bcs no specimen stated in oma-gluk, Blood chosen for self-monitoring",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040151",
+          "reason": "self-monitoring (oma) glucose is typically capillary blood"
+        },
+        {
+          "omop_concept_id": "3006893",
+          "reason": "Specimen is broader when no specimen is stated in oma-gluk"
+        }
+      ]
+    },
+    {
+      "row_id": 1043,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pf-phglula is a pleural fluid panel (prefix_meaning Pleural fluid; phglula = pH, glucose, lactate), and no pleural fluid panel containing pH, glucose, and lactate exists in the candidate list (only individual analytes or Cell count panel - Pleural fluid)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1044,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-dehglur appears to be a patient glucose tolerance test panel (prefix_meaning Patient; glur = glukoosirasitus), but the deh substring is unexplained and no duration-unspecified Glucose tolerance panel - Serum or Plasma exists in the candidate list",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054914",
+          "reason": "standard Finnish Pt-Gluk-R is a 2-hour OGTT, if deh is a local or program qualifier such as DEHKO"
+        }
+      ]
+    },
+    {
+      "row_id": 1045,
+      "omop_concept_id": "3038515",
+      "omop_concept_name": "Glucose [Moles/volume] in Venous blood",
+      "reasoning": "Glucose bcs gluk in vp-gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs UNIT mmol/l, deciles 5.3 to 12.9, and reference_ranges [3,10] ; in Venous blood bcs vp (venous plasma) contrasting with ap-gluk and cp-gluk, mapped to LOINC Venous blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Serum or Plasma preserves the plasma (p) specimen rather than the venous (v) origin and has much higher record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 1046,
+      "omop_concept_id": "3038515",
+      "omop_concept_name": "Glucose [Moles/volume] in Venous blood",
+      "reasoning": "Glucose bcs gluk in vp-gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs no unit or values, Finnish SI standard for glucose ; in Venous blood bcs vp (venous plasma), mapped to LOINC Venous blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Serum or Plasma preserves the plasma (p) specimen rather than the venous (v) origin"
+        }
+      ]
+    },
+    {
+      "row_id": 1047,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in vp-gluk-0h ; [Moles/volume] bcs UNIT mmol/l and deciles 4.7 to 7.2 ; in Serum or Plasma bcs p (plasma) in vp-gluk-0h ; --baseline bcs 0h in vp-gluk-0h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1048,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in vp-gluk-0h ; [Moles/volume] bcs deciles 4.6 to 7.2 fit mmol/l ; in Serum or Plasma bcs p (plasma) in vp-gluk-0h ; --baseline bcs 0h in vp-gluk-0h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1049,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in vp-gluk-1h ; [Moles/volume] bcs UNIT mmol/l and deciles 5.1 to 9.9 ; in Serum or Plasma bcs p (plasma) in vp-gluk-1h ; --1 hour post dose glucose bcs 1h in vp-gluk-1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1050,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in vp-gluk-1h ; [Moles/volume] bcs deciles 5.8 to 9.4 fit mmol/l ; in Serum or Plasma bcs p (plasma) in vp-gluk-1h ; --1 hour post dose glucose bcs 1h in vp-gluk-1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1051,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in vp-gluk-2h ; [Moles/volume] bcs UNIT mmol/l and deciles 5 to 12.5 ; in Serum or Plasma bcs p (plasma) in vp-gluk-2h ; --2 hours post dose glucose bcs 2h in vp-gluk-2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1052,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in vp-gluk-2h ; [Moles/volume] bcs deciles 5.2 to 12.9 fit mmol/l ; in Serum or Plasma bcs p (plasma) in vp-gluk-2h ; --2 hours post dose glucose bcs 2h in vp-gluk-2h",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 1023, 26 of 28 rows were mapped to `LOINC` `in_target` glucose `[Moles/volume]` concepts, while 2 panel rows (`pf-phglula` in row 1043 and `pt-dehglur` in row 1044) were left unmapped. Key gaps in the candidate list included: (1) no `Glucose [Moles/volume] in Capillary blood by Test strip` for `cp-gluk-oliuska` (row 1035), (2) no `Fasting glucose [Moles/volume] in Capillary blood` without `by Glucometer` for `cp-glukpaa` (row 1036), (3) no pleural fluid pH/glucose/lactate panel for `pf-phglula`, and (4) no duration-unspecified `Glucose tolerance panel - Serum or Plasma` for `pt-dehglur` (whose `deh` substring is also unclear). Notably, the earlier pass's guess of `Glucose [Moles/volume] in Blood` for `mb-gluk` (rows 1038–1039) missed that `mB` in Finnish coding denotes mixed venous blood (`1761753`, supported by 2,504 tests across 51 subjects), which was fortunately still present in the pooled candidate list."
+}

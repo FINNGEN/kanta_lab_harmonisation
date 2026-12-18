@@ -1,0 +1,161 @@
+{
+  "rows": [
+    {
+      "row_id": 1156,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1157,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1158,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1159,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1160,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1161,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 1162,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 1163,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1164,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 1165,
+      "loinc_name_guess": "Bilirubin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1166,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 1167,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1168,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1169,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1170,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1171,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1172,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1173,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1174,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 1175,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 1176,
+      "loinc_name_guess": "Blood [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1177,
+      "loinc_name_guess": "Urobilinogen [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1178,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 1179,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1180,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1181,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1182,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1183,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1184,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 1185,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 1186,
+      "loinc_name_guess": "Blood [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1187,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 1188,
+      "loinc_name_guess": "Blood [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1189,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1190,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1191,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1192,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1193,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1194,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    }
+  ],
+  "reflection": "This group consists of Finnish urine chemical dipstick screening panels (`u-kemseul,`, `u-kemseula`, `u-kemseulosatut`) and their comma-concatenated subtests (`u-kemseu,...`, `u-kemseul,...`, `u-kemseula,...`, `u-kemvt,...`). Two systematic data quirks stand out: first, `LongName` and `analyte_meaning` are completely empty across all 39 rows because the subtest names are concatenated with the panel code using a comma (and `u-kemvt` is a local abbreviation for chemical urinalysis), so automated lookup could not resolve the analyte after the comma. Splitting `TEST_NAME` on commas before looking up `analyte_meaning` and `LongName` would resolve most of these automatically. Second, for several qualitative `-o` dipstick rows (such as 1167, 1176, 1182, 1186, 1188, 1191), `value_missing_p` sits around 68-76% (below the 80% threshold) even when `POS` + `NEG` accounts for 71-100% of records and no unit or `value_deciles` are present—likely because ordinal results like `1+` or `2+` were partially parsed as numeric while still being counted in `POS`. Treating `POS`+`NEG` >= 70% or missing `value_deciles`/`UNIT` on dipstick subtests as qualitative `[Presence]` avoids misclassifying these as quantitative. Finally, it is ambiguous whether `u-kemseul,u-eryt` and `u-kemseul,u-veri-o` map to distinct LOINC components (`Erythrocytes` vs `Blood`/`Hemoglobin`) or whether `u-leuk` should be `Leukocytes` vs `Leukocyte esterase`, and inspecting sample non-numeric result strings (such as `1+`, `mg/l`, or `norm`) would help distinguish ordinal dipstick vs semi-quantitative automated strip readings."
+}

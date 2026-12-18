@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "row_id": 6146,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 6147,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 6148,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 6149,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 6150,
+      "loinc_name_guess": "INR in Capillary blood by Coagulation assay"
+    },
+    {
+      "row_id": 6151,
+      "loinc_name_guess": "aPTT in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6152,
+      "loinc_name_guess": "aPTT in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6153,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6154,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6155,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6156,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6157,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6158,
+      "loinc_name_guess": "Prothrombin time (PT) actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6159,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6160,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6161,
+      "loinc_name_guess": "Prothrombin time (PT) actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6162,
+      "loinc_name_guess": "Prothrombin time (PT) actual/normal in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6163,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6164,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6165,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6166,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6167,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6168,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6169,
+      "loinc_name_guess": "INR in Platelet poor plasma by Coagulation assay"
+    },
+    {
+      "row_id": 6170,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 6171,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    }
+  ],
+  "reflection": "This group mixes three distinct coagulation concepts under the Finnish stem `tromboplastiiniaika`: INR, Owren prothrombin time in `%` (`normotest` and plain `tromboplastiiniaika` in `%`), and activated partial thromboplastin time (`aktivoitu,partiaalinen`). Two notable data gotchas appeared: `p-tt-inr-o` (row 6160) carries the `-o` qualitative suffix despite having 100% numeric INR values (`1.2` to `3.6`), and `cp-tromboplastiiniaika,ihopistosnäyte,vieritesti` (row 6150) has an unrecognized `cp-` prefix (capillary plasma) alongside Finnish point-of-care capillary wording (`ihopistosnäyte,vieritesti`). Additionally, non-standard local descriptors like `laaduntarkkailu` (quality control, row 6165) and `inrtulostusjahoitotasapaino` (row 6168) lack units or values, making it ambiguous whether row 6168 is a single INR measurement or an interpretive/panel order; resolving `cp-` in `prefix_meaning` and checking whether `normotest`/`tromboplastiiniaika %` maps to `Prothrombin time (PT) actual/normal` versus `Coagulation factor II+VII+X` in the Nordic Owren convention would further sharpen candidate retrieval."
+}

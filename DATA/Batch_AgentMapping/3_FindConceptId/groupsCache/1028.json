@@ -1,0 +1,411 @@
+{
+  "rows": [
+    {
+      "row_id": 1216,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl-70-ab in code ; [Presence] bcs pos_neg_p NEG 100% and N[30] ; in Serum bcs no specimen stated in code and Serum is standard for ENA immunoblots ; by Immunoblot bcs (ib) in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014568",
+          "reason": "No specimen is stated in -scl-70-ab(ib); if method specificity is not required, plain Serum [Presence] exists"
+        }
+      ]
+    },
+    {
+      "row_id": 1217,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 3990ts-fnab is Finnish national code Ts-FNAB (Tissue fine needle aspiration biopsy) with no specific organ or tissue depth stated; all candidate FNA concepts specify a particular anatomical site or depth (Soft tissue, Deep tissue, Breast, Thyroid, Lymph node, etc.) and none covers generic tissue FNA",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1218,
+      "omop_concept_id": "42868647",
+      "omop_concept_name": "JC virus Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "JC virus Ab bcs jcv-ab in code ; [Presence] bcs pos_neg_p POS 27%, NEG 65% ; in Serum or Plasma bcs code has b- prefix (Blood) while only Ab candidate is Serum or Plasma ; by Immunoassay bcs no method stated in code and only Ab candidate includes Immunoassay",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code prefix b- specifies Blood and no method is stated, whereas candidate specifies Serum or Plasma by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 1219,
+      "omop_concept_id": "3009677",
+      "omop_concept_name": "Dengue virus Ab [Presence] in Serum",
+      "reasoning": "Dengue virus Ab bcs dnegab in code (apparent transposition of dengab) ; [Presence] bcs evidence_level is name with no unit or values and screening viral serology is typically qualitative ; in Serum bcs p- prefix states Plasma but only non-panel Ab candidates are in Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002484",
+          "reason": "Without unit or values, quantitative [Units/volume] cannot be excluded"
+        },
+        {
+          "omop_concept_id": "3029206",
+          "reason": "Without unit or values, [Titer] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 1220,
+      "omop_concept_id": "3026493",
+      "omop_concept_name": "Urate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urate bcs ura in p-urarasb (urate in rasburicase-treated patients) and low values/L flags consistent with urate depletion ; [Moles/volume] bcs UNIT umol/l and deciles [31..293] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1221,
+      "omop_concept_id": "3026493",
+      "omop_concept_name": "Urate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urate bcs ura in p-urarasb (urate in rasburicase-treated patients) and L[187] flags ; [Moles/volume] bcs pos_neg_p BELOW 98% indicates censored numeric results and SI urate in Finland is umol/l ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1222,
+      "omop_concept_id": "40759851",
+      "omop_concept_name": "Ribosomal P Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ribosomal P Ab bcs ribos-p in code ; [Presence] bcs pos_neg_p NEG 100% ; in Serum bcs no specimen stated in code and Serum is standard for autoantibody immunoblots ; by Immunoblot bcs -ib in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018333",
+          "reason": "No specimen is stated in ribos-p-ib; plain Serum [Presence] exists without method if -ib were excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 1223,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anca in s-ancabk ; [Presence] bcs no unit or numeric values and N[172] flags without L/H ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001334",
+          "reason": "Suffix bk in s-ancabk is unclear and quantitative [Units/volume] is common for ANCA"
+        },
+        {
+          "omop_concept_id": "3026712",
+          "reason": "ANCA can also be reported as a [Titer]"
+        },
+        {
+          "omop_concept_id": "3010463",
+          "reason": "Suffix k could denote a textual [Interpretation] or comment"
+        }
+      ]
+    },
+    {
+      "row_id": 1224,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anca in s-ancak ; [Presence] bcs evidence_level is name with no unit or numeric values ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001334",
+          "reason": "Suffix k in s-ancak is unclear and quantitative [Units/volume] is common for ANCA"
+        },
+        {
+          "omop_concept_id": "3026712",
+          "reason": "ANCA can also be reported as a [Titer]"
+        },
+        {
+          "omop_concept_id": "3010463",
+          "reason": "Suffix k could denote a textual [Interpretation] or comment"
+        }
+      ]
+    },
+    {
+      "row_id": 1225,
+      "omop_concept_id": "3004593",
+      "omop_concept_name": "Baker's yeast IgA Ab [Units/volume] in Serum",
+      "reasoning": "Baker's yeast IgA Ab bcs asca (Saccharomyces cerevisiae) and ba (Ab IgA) in s-ascaba ; [Units/volume] bcs pos_neg_p BELOW 94% indicates numeric values below a reporting limit and Finnish ASCA IgA uses U/ml ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1226,
+      "omop_concept_id": "3008092",
+      "omop_concept_name": "Baker's yeast IgG Ab [Units/volume] in Serum",
+      "reasoning": "Baker's yeast IgG Ab bcs asca (Saccharomyces cerevisiae) and bg (Ab IgG) in s-ascabg ; [Units/volume] bcs pos_neg_p BELOW 96% indicates numeric values below a reporting limit and Finnish ASCA IgG uses U/ml ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037035",
+          "reason": "No unit is recorded in the row so [Mass/volume] cannot be completely excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 1227,
+      "omop_concept_id": "1092048",
+      "omop_concept_name": "Dengue virus Ab.IgG and IgM and NS1 Ag panel - Serum or Plasma",
+      "reasoning": "Dengue virus Ab.IgG and IgM and NS1 Ag panel bcs den (Dengue) and agab (antigen and antibodies) in s-denagab ; - Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1228,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnan-ab (DNA native / dsDNA Ab) in code ; [Units/volume] bcs UNIT iu/ml and deciles [1..20] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1229,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnan-ab in code ; [Units/volume] bcs pos_neg_p BELOW 49% reflects censored quantitative IU/ml reporting for dsDNA Ab ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1230,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnanab. (DNA native / dsDNA Ab) in code ; [Units/volume] bcs UNIT kiu/l, deciles [0.6..32], and reference_ranges AF[0,10] AM[0,10] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1231,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnanab. in code ; [Units/volume] bcs pos_neg_p BELOW 70% and reference_ranges AF[0,10] AM[0,10] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1232,
+      "omop_concept_id": "3017362",
+      "omop_concept_name": "Filaria Ab [Units/volume] in Serum",
+      "reasoning": "Filaria Ab bcs filaab. in code ; [Units/volume] bcs UNIT od and numeric deciles [0..0.36] with no OD property in LOINC so arbitrary [Units/volume] is closest in_target quantitative property ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025527",
+          "reason": "OD is a dimensionless absorbance value rather than units/volume"
+        },
+        {
+          "omop_concept_id": "645270",
+          "reason": "Scale-unspecified [Measurement] (in_target FALSE) avoids assuming arbitrary units/volume for OD"
+        }
+      ]
+    },
+    {
+      "row_id": 1233,
+      "omop_concept_id": "3020148",
+      "omop_concept_name": "Glutamate decarboxylase 65 Ab [Units/volume] in Serum",
+      "reasoning": "Glutamate decarboxylase 65 Ab bcs gad65ab in code ; [Units/volume] bcs evidence_level is name and Finnish GAD65 Ab is reported in IU/ml or U/ml ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026156",
+          "reason": "No unit is shown so [Moles/volume] cannot be excluded"
+        },
+        {
+          "omop_concept_id": "40761552",
+          "reason": "No unit is shown so [Mass/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 1234,
+      "omop_concept_id": "3021879",
+      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core Ab bcs hbc-ab in code ; [Presence] bcs pos_neg_p NEG 95% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1235,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs hcv-ab in code ; [Presence] bcs pos_neg_p POS 2%, NEG 83% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1236,
+      "omop_concept_id": "3020148",
+      "omop_concept_name": "Glutamate decarboxylase 65 Ab [Units/volume] in Serum",
+      "reasoning": "Glutamate decarboxylase 65 Ab bcs gadab in s-jgadab (clinical GAD autoantibodies target GAD65) ; [Units/volume] bcs pos_neg_p BELOW 96% indicates censored quantitative values and Finnish GAD Ab uses U/ml or IU/ml ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The j prefix in s-jgadab is unclear and the code does not explicitly state 65"
+        }
+      ]
+    },
+    {
+      "row_id": 1237,
+      "omop_concept_id": "4213164",
+      "omop_concept_name": "Parasite serologic study",
+      "reasoning": "Parasite serologic study bcs s-matoab (Finnish mato = worm/helminth, ab = antibodies, serum parasite/helminth antibody panel) and no LOINC parasite Ab panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1238,
+      "omop_concept_id": "3034770",
+      "omop_concept_name": "Mitochondria Ab [Titer] in Serum",
+      "reasoning": "Mitochondria Ab bcs mito-ab in code ; [Titer] bcs reference_ranges AF[,40] AM[,40] with pos_neg_p NEG 69%, BELOW 28% (titer <40 cutoff) ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018517",
+          "reason": "69% of results are written as NEG so qualitative [Presence] is also plausible"
+        },
+        {
+          "omop_concept_id": "3026652",
+          "reason": "Titer <40 reference range typically reflects Immunofluorescence though method is unstated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 1239,
+      "omop_concept_id": "3034702",
+      "omop_concept_name": "Rabies virus Ab [Units/volume] in Serum",
+      "reasoning": "Rabies virus Ab bcs raab in code ; [Units/volume] bcs evidence_level is name and Finnish rabies vaccine immunity serology (S-RaAb) is typically reported in IU/ml ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001770",
+          "reason": "Without unit or values, [Titer] cannot be excluded"
+        },
+        {
+          "omop_concept_id": "3022109",
+          "reason": "Without unit or values, qualitative [Presence] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 1240,
+      "omop_concept_id": "3001199",
+      "omop_concept_name": "Ribosomal P Ab [Units/volume] in Serum",
+      "reasoning": "Ribosomal P Ab bcs rib-pab in code ; [Units/volume] bcs reference_ranges AF[,7] and pos_neg_p BELOW 94% (quantitative U/ml cutoff <7) ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1241,
+      "omop_concept_id": "3005666",
+      "omop_concept_name": "Schistosoma sp Ab [Units/volume] in Serum",
+      "reasoning": "Schistosoma sp Ab bcs schiaab (Schistosoma adult antigen Ab) in code ; [Units/volume] bcs UNIT od and numeric deciles [0..0] with no OD property in LOINC so arbitrary [Units/volume] is closest in_target quantitative property ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017897",
+          "reason": "All 9 deciles are 0 and OD may be used qualitatively"
+        },
+        {
+          "omop_concept_id": "645481",
+          "reason": "Scale-unspecified [Measurement] (in_target FALSE) avoids assuming arbitrary units/volume for OD"
+        }
+      ]
+    },
+    {
+      "row_id": 1242,
+      "omop_concept_id": "3005666",
+      "omop_concept_name": "Schistosoma sp Ab [Units/volume] in Serum",
+      "reasoning": "Schistosoma sp Ab bcs schimab (Schistosoma egg/microsome antigen Ab) in code ; [Units/volume] bcs UNIT od and numeric deciles [0..0] with no OD property in LOINC so arbitrary [Units/volume] is closest in_target quantitative property ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017897",
+          "reason": "All 9 deciles are 0 and OD may be used qualitatively"
+        },
+        {
+          "omop_concept_id": "645481",
+          "reason": "Scale-unspecified [Measurement] (in_target FALSE) avoids assuming arbitrary units/volume for OD"
+        }
+      ]
+    },
+    {
+      "row_id": 1243,
+      "omop_concept_id": "3010645",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl70-ab in code ; [Units/volume] bcs UNIT u/ml and deciles [0.7..1.8] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1244,
+      "omop_concept_id": "3011330",
+      "omop_concept_name": "Toxocara canis Ab [Units/volume] in Serum",
+      "reasoning": "Toxocara canis Ab bcs tocaab. in code ; [Units/volume] bcs UNIT od and numeric deciles [0..0] with no OD property in LOINC so arbitrary [Units/volume] is closest in_target quantitative property ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015350",
+          "reason": "All 9 deciles are 0 and OD may be used qualitatively (species-level candidate)"
+        },
+        {
+          "omop_concept_id": "3032541",
+          "reason": "OD is dimensionless rather than units/volume"
+        }
+      ]
+    },
+    {
+      "row_id": 1245,
+      "omop_concept_id": "3027238",
+      "omop_concept_name": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyroperoxidase Ab bcs tpo-ab in code ; [Units/volume] bcs reference_ranges AF[,25] AM[,25] and pos_neg_p ABOVE 5%, BELOW 72% (IU/ml cutoff <25) ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1246,
+      "omop_concept_id": "3028299",
+      "omop_concept_name": "Trichinella spiralis Ab [Units/volume] in Serum",
+      "reasoning": "Trichinella spiralis Ab bcs trspab. in code ; [Units/volume] bcs UNIT od and numeric deciles [0..0] with no OD property in LOINC so arbitrary [Units/volume] is closest in_target quantitative property ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000016",
+          "reason": "All 9 deciles are 0 and OD may be used qualitatively"
+        },
+        {
+          "omop_concept_id": "648858",
+          "reason": "Scale-unspecified [Measurement] (in_target FALSE) avoids assuming arbitrary units/volume for OD"
+        }
+      ]
+    },
+    {
+      "row_id": 1247,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in s-tsh-abr and deciles [0.52..4.95] matching physiological TSH rather than receptor antibodies ; [Units/volume] bcs UNIT mu/l and deciles [0.52..4.95] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix -abr in s-tsh-abr superficially resembles receptor antibody, though mU/L unit and deciles 0.52-4.95 clearly match Thyrotropin (likely an analyzer/method tag)"
+        }
+      ]
+    },
+    {
+      "row_id": 1248,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in s-tsh-abr and no TSH receptor Ab candidate exists ; [Units/volume] bcs evidence_level is name and TSH is reported in mU/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "With no unit or values in this row, suffix -abr is ambiguous between a method tag on Thyrotropin and TSH receptor antibodies (which have no candidate in the list)"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 1028 Summary\n\n- **Mapped rows (32 of 33):** Routine autoantibodies, viral serologies, rasburicase-treated urate (`p-urarasb`), Dengue Ag+Ab combo (`s-denagab`), and TSH (`s-tsh-abr`) mapped cleanly.\n- **Unmapped row (1):** `1217` (`3990ts-fnab`, Finnish code `Ts-FNAB`, general tissue fine-needle aspiration cytology) was left unmapped because every candidate FNA concept in the list specifies a particular organ or tissue depth (`Soft tissue`, `Deep tissue`, `Breast`, `Thyroid`, etc.), with no generic tissue/unspecified-site FNA candidate returned.\n\n### Gaps & Ambiguities\n- **OD (Optical Density) serologies (`1232`, `1241`, `1242`, `1244`, `1246`):** Five helminth ELISA tests carry `UNIT = od` (and `s-schiaab` / `s-schimab` distinguish adult vs. egg antigens). None of the `in_target` LOINC candidates represent optical density directly or adult/egg antigen sub-types, forcing `low`-certainty mappings to `[Units/volume]` (`10*3.[arb'U]/L`) with `[Presence]` and `in_target = FALSE` `[Measurement]` noted as alternatives.\n- **Specimen/method mismatch (`1218`):** `b-jcv-ab` has a Blood (`b-`) prefix and no stated method, while the only JC virus Ab candidate (`42868647`) is `in Serum or Plasma by Immunoassay`; the guess (`JC polyomavirus Ab [Presence] in Blood`) retrieved JCV DNA in Blood concepts rather than an exact-specimen Ab concept.\n- **Unclear local suffixes (`1223`, `1224`, `1236`, `1247`, `1248`):** `s-ancabk`/`s-ancak`, `s-jgadab`, and `s-tsh-abr` carry opaque local prefixes/suffixes. For `1247` (`s-tsh-abr`), the unit `mu/l` and deciles `[0.52..4.95]` decisively settled Thyrotropin over TSH receptor antibodies despite the `-abr` suffix, whereas `1248` had `evidence_level = name` and remained `low` certainty."
+}

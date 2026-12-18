@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "row_id": 6507,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 6508,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    },
+    {
+      "row_id": 6509,
+      "loinc_name_guess": "Bacteria identified in Specimen by Culture"
+    },
+    {
+      "row_id": 6510,
+      "loinc_name_guess": "Eosinophils [Presence] in Bronchial specimen"
+    },
+    {
+      "row_id": 6511,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Dialysis fluid"
+    },
+    {
+      "row_id": 6512,
+      "loinc_name_guess": "Eosinophils in Dialysis fluid"
+    },
+    {
+      "row_id": 6513,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 6514,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 6515,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 6516,
+      "loinc_name_guess": "Yeast identified in Mucous membrane by Culture"
+    },
+    {
+      "row_id": 6517,
+      "loinc_name_guess": "Bacteria identified in Breast milk by Culture"
+    },
+    {
+      "row_id": 6518,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 6519,
+      "loinc_name_guess": "Bacteria identified in Breast milk by Culture"
+    },
+    {
+      "row_id": 6520,
+      "loinc_name_guess": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6521,
+      "loinc_name_guess": "Amylase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6522,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6523,
+      "loinc_name_guess": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6524,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --10 minutes post dialysis"
+    },
+    {
+      "row_id": 6525,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 6526,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    },
+    {
+      "row_id": 6527,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 6528,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Pleural fluid"
+    },
+    {
+      "row_id": 6529,
+      "loinc_name_guess": "Eosinophils in Pleural fluid"
+    },
+    {
+      "row_id": 6530,
+      "loinc_name_guess": "Urea Kt/V [Ratio] by Daugirdas"
+    },
+    {
+      "row_id": 6531,
+      "loinc_name_guess": "Fungi identified in Specimen by Culture"
+    },
+    {
+      "row_id": 6532,
+      "loinc_name_guess": "Fungi microscopy and culture panel - Specimen"
+    },
+    {
+      "row_id": 6533,
+      "loinc_name_guess": "Fungi identified in Skin by Culture"
+    },
+    {
+      "row_id": 6534,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 6535,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 6536,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --post dialysis"
+    },
+    {
+      "row_id": 6537,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    },
+    {
+      "row_id": 6538,
+      "loinc_name_guess": "Urea [Moles/volume] in Serum or Plasma --pre dialysis"
+    }
+  ],
+  "reflection": "Several ambiguities and data quirks stood out in this group: (1) For `eos`, `di-eos`, and `pf-eos`, missing-unit rows (6512, 6515, 6529) appear alongside `%` or `e9/l` rows; row 6515 still carries a `%`-like reference range `[0,6]` even though its `evidence_level` is `name`, while 6512 and 6529 lack any unit or range, making it impossible to distinguish `%` from `[#/volume]` without borrowing. (2) `bf-eos` (6510) has `NEG 54%` with 100% missing numeric values, creating ambiguity between a qualitative `[Presence]` test and a percentage differential where negative/zero results were encoded as text. (3) Local descriptive codes often omit the specimen prefix (`eos`, `urea,dialyysinjälkee`, `hygienianäyte,viljely,äidinmaito`) or place timing before the analyte (`-dialyysinjälkeen,p-urea`), causing `prefix_meaning` to be empty. (4) `sieni,viljelyjanatiivi` (6532) combines two methods (culture and direct microscopy) into one code, which could represent either a panel order or a single combined summary code depending on how the source lab reports results. (5) For the `kuivakemia` (dry chemistry) point-of-care plasma enzymes and glucose (6520-6523), `LongName` and method metadata would clarify whether laboratories distinguish dry chemistry from standard wet chemistry, though LOINC generally maps these to the methodless chemistry terms."
+}

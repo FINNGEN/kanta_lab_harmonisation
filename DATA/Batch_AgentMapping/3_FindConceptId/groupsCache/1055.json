@@ -1,0 +1,462 @@
+{
+  "rows": [
+    {
+      "row_id": 2450,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local catch-all administrative code (-generik for special genetics tests) with no specific analyte, unit, values, or LongName",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2451,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local catch-all administrative code (-kemerik for special chemistry tests) with no specific analyte, unit, values, or LongName",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2452,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local catch-all administrative code (-mikerik for special microbiology tests) with no specific analyte, unit, values, or LongName",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2453,
+      "omop_concept_id": "3007771",
+      "omop_concept_name": "Amphetamines [Presence] in Specimen",
+      "reasoning": "Amphetamines bcs amfetam in TEST_NAME ; [Presence] bcs pos_neg_p shows POS 20% and NEG 58% with no unit or numeric values ; in Specimen bcs no specimen prefix is stated in amfetam",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027944",
+          "reason": "Amphetamines [Presence] in Urine is clinically likely for a drug screen if the missing prefix was U-, with 9M records"
+        },
+        {
+          "omop_concept_id": "1091049",
+          "reason": "Amphetamine [Presence] in Urine if the assay targets amphetamine specifically rather than the class"
+        }
+      ]
+    },
+    {
+      "row_id": 2454,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs c/epi in TEST_NAME and deciles 88-177 ; [Time] bcs UNIT is s and deciles 88-177 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2455,
+      "omop_concept_id": "3040246",
+      "omop_concept_name": "Genetic analysis report",
+      "reasoning": "Genetic analysis report bcs b-geneseq (gene sequencing) and test_outcome N[228] without naming a specific gene ; no specimen in concept name although b- prefix indicates Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049122",
+          "reason": "Sequencing methodology panel - Blood or Tissue by Molecular genetics method matches sequencing and Blood, though b-geneseq reports N[228] rather than a multi-item panel"
+        },
+        {
+          "omop_concept_id": "4038339",
+          "reason": "Gene mutation analysis (SNOMED) is another generic genetic analysis concept with 154k records"
+        }
+      ]
+    },
+    {
+      "row_id": 2456,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-genesik is too unclear to identify a specific test (sik part of genesik is ambiguous/local) and no generic genetic analysis in Blood candidate fits well",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2457,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi1 in TEST_NAME and AF[82,150] ; [Time] bcs UNIT is s and deciles 90-201 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2458,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi1 in TEST_NAME and AF[82,150] ; [Time] bcs reference_ranges AF[82,150] and pos_neg_p ABOVE 77% (>50% censored numeric) ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2459,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi2 in TEST_NAME and AF[82,150] ; [Time] bcs UNIT is s and deciles 89-208 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2460,
+      "omop_concept_id": "3005807",
+      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
+      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi2 in TEST_NAME and AF[82,150] ; [Time] bcs reference_ranges AF[82,150] and pos_neg_p ABOVE 76% (>50% censored numeric) ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2461,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils/Leukocytes bcs baso and dif in TEST_NAME plus deciles 0.1-0.6% ; in Blood bcs b- prefix ; by Automated count bcs kone (machine/automated) in konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2462,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils/Leukocytes bcs eos and dif in TEST_NAME plus deciles 0.2-5.4% ; in Blood bcs b- prefix ; by Automated count bcs kone (machine/automated) in konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2463,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf and dif in TEST_NAME plus deciles 16.2-37.5% ; in Blood bcs b- prefix ; by Automated count bcs kone (machine/automated) in konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2464,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes/Leukocytes bcs monos and dif in TEST_NAME plus deciles 6-12.4% ; in Blood bcs b- prefix ; by Automated count bcs kone (machine/automated) in konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2465,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs neutro and dif in TEST_NAME plus deciles 48.6-73.6% ; in Blood bcs b- prefix ; by Automated count bcs kone (machine/automated) in konedif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2466,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-ven.sec denotes therapeutic phlebotomy (venesection), a procedure rather than a hemoglobin measurement, and no therapeutic phlebotomy candidate is in the candidate list (3048275 is pre-phlebotomy hemoglobin)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2467,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs xkoe (ristikoe/sopivuuskoe) in b-xkoespr ; [Interpretation] bcs standard qualitative compatibility result and no numeric unit or values ; no specimen in concept name although b- prefix is Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The spr suffix (likely Finnish Red Cross Blood Service) does not state whether a specific method such as immediate spin or electronic crossmatch was used"
+        }
+      ]
+    },
+    {
+      "row_id": 2468,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs xkoe (ristikoe/sopivuuskoe) in b-xkoever ; [Interpretation] bcs standard qualitative compatibility result and no numeric unit or values ; no specimen in concept name although b- prefix is Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The ver suffix (veri/verikeskus) does not state whether a specific method such as immediate spin or electronic crossmatch was used"
+        }
+      ]
+    },
+    {
+      "row_id": 2469,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-genesik has an unclear sik suffix and no generic genetic analysis in Bone marrow candidate exists in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2470,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Short 3-letter code kef without prefix, LongName, unit, or values cannot be identified, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2471,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Short 3-letter code mes without prefix, LongName, unit, or values cannot be identified, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2472,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Short 3-letter code met without specimen prefix, LongName, unit, values, or pos_neg_p is too ambiguous (could be methadone, methamphetamine, methotrexate, metanephrine, methanol, etc.) and all candidates are urine methadone",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2473,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Short 3-letter code mns in % (deciles 28-74) without specimen prefix or LongName cannot be reliably identified, and no candidate corresponds to it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2474,
+      "omop_concept_id": "21490714",
+      "omop_concept_name": "Electrical potential Cerebral cortex Electroencephalogram (EEG)",
+      "reasoning": "Electroencephalogram (EEG) bcs eeg in pt-koveeg1 and pt- prefix (Patient) ; plain EEG concept chosen because kov and 1 do not clearly identify awake/asleep with stimulation or portable",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4047616",
+          "reason": "Electroencephalogram awake and asleep with stimulation if koveeg indicates a standard clinical EEG with stimulation"
+        },
+        {
+          "omop_concept_id": "4211253",
+          "reason": "Portable electroencephalogram awake and asleep with stimulation if kov stands for koti (home/portable) EEG"
+        }
+      ]
+    },
+    {
+      "row_id": 2475,
+      "omop_concept_id": "21490714",
+      "omop_concept_name": "Electrical potential Cerebral cortex Electroencephalogram (EEG)",
+      "reasoning": "Electroencephalogram (EEG) bcs eeg in pt-koveegj and pt- prefix (Patient) ; plain EEG concept chosen because kov and j do not clearly identify awake/asleep with stimulation or portable",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4047616",
+          "reason": "Electroencephalogram awake and asleep with stimulation if koveeg indicates a standard clinical EEG with stimulation"
+        },
+        {
+          "omop_concept_id": "4211253",
+          "reason": "Portable electroencephalogram awake and asleep with stimulation if kov stands for koti (home/portable) EEG"
+        }
+      ]
+    },
+    {
+      "row_id": 2476,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local patient-level code pt-meet2 without LongName, unit, or values cannot be identified, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2477,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local patient-level code pt-meetin without LongName, unit, or values cannot be identified, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2478,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local patient-level code pt-miesp without LongName, unit, or values cannot be identified, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2479,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local patient-level code pt-miestp without LongName, unit, or values cannot be identified, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2480,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local patient-level code pt-neni without LongName, unit, or values cannot be identified, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2481,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local patient-level code pt-nselv without LongName, unit, or values cannot be identified, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2482,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local patient-level code pt-näesiv without LongName, unit, or values cannot be identified, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2483,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-venesek denotes therapeutic phlebotomy (venesection), a procedure rather than a hemoglobin measurement, and no therapeutic phlebotomy candidate is in the candidate list (3048275 is pre-phlebotomy hemoglobin)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2484,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs cenp in TEST_NAME without specifying protein A or B ; [Units/volume] bcs reference_ranges AF[,7] AM[,7] and pos_neg_p ABOVE 5%, BELOW 36% ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039162",
+          "reason": "Centromere protein B Ab [Units/volume] in Serum if the assay specifically measures anti-CENP-B (cutoff <7 U/ml is typical for EliA CENP-B)"
+        }
+      ]
+    },
+    {
+      "row_id": 2485,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-homeer denotes an unspecified mold IgE antibody test (home = mold, er = erittely/erillinen) without naming a specific mold species, and the candidate list lacks a generic Molds IgE Ab [Units/volume] in Serum concept (only individual species or Mix 1/2)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2486,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-homeer denotes an unspecified mold IgE antibody test without naming a specific mold species, and the candidate list lacks a generic Molds IgE Ab [Units/volume] in Serum concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2487,
+      "omop_concept_id": "3031236",
+      "omop_concept_name": "Mold Allergen Mix 1 (Alternaria alternata+Aspergillus fumigatus+Cladosporium herbarum+Penicillium notatum) IgE Ab [Units/volume] in Serum by Multidisk",
+      "reasoning": "Mold Allergen Mix 1 IgE Ab bcs homeryh (mold group/mix) in TEST_NAME and reference_ranges AF[,0.35] AM[,0.35] ; [Units/volume] bcs UNIT u/ml and deciles 0.03-0.12 ; in Serum bcs s- prefix ; by Multidisk is the only mold mix IgE format in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008428",
+          "reason": "Mold Allergen Mix 2 IgE Ab [Units/volume] in Serum by Multidisk if homeryh uses the 6-allergen mx2 mix rather than the 4-allergen mx1 mix"
+        }
+      ]
+    },
+    {
+      "row_id": 2488,
+      "omop_concept_id": "3052891",
+      "omop_concept_name": "Venlafaxine+O-desmethylvenlafaxine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Venlafaxine+O-desmethylvenlafaxine bcs vendves (ven + dves) in TEST_NAME and deciles 650-2425 ; [Moles/volume] bcs UNIT nmol/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2489,
+      "omop_concept_id": "3027944",
+      "omop_concept_name": "Amphetamines [Presence] in Urine",
+      "reasoning": "Amphetamines bcs amfe in u-amfekir ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 17% ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091049",
+          "reason": "Amphetamine [Presence] in Urine if the test targets amphetamine alone rather than the amphetamines class"
+        },
+        {
+          "omop_concept_id": "3000144",
+          "reason": "Amphetamine [Presence] in Urine by Screen method if kir indicates an urgent/rapid screening assay"
+        },
+        {
+          "omop_concept_id": "3044552",
+          "reason": "Amphetamine+Methamphetamine [Presence] in Urine if specifically detecting both compounds"
+        }
+      ]
+    },
+    {
+      "row_id": 2490,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ket in u-ket-o ; [Presence] bcs -o qualitative suffix, pos_neg_p POS 9% and NEG 56%, A[16] flag, and all numeric deciles 0 (coded negative) with no unit ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032459",
+          "reason": "Ketones [Mass/volume] in Urine if the 35% non-missing numeric records (all 0 in deciles) reflect a quantitative/semi-quantitative concentration"
+        }
+      ]
+    },
+    {
+      "row_id": 2491,
+      "omop_concept_id": "3036180",
+      "omop_concept_name": "Methadone [Presence] in Urine",
+      "reasoning": "Methadone bcs met in u-met with repeated patient monitoring (143 records / 10 subjects) ; [Presence] bcs no unit and no values ; in Urine bcs u- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014814",
+          "reason": "Methamphetamine [Presence] in Urine if u-met stands for methamphetamine rather than methadone"
+        },
+        {
+          "omop_concept_id": "3040834",
+          "reason": "Methadone [Moles/volume] in Urine if u-met is quantitative in SI units"
+        },
+        {
+          "omop_concept_id": "3009337",
+          "reason": "Methadone [Mass/volume] in Urine if u-met is quantitative in mass units"
+        }
+      ]
+    },
+    {
+      "row_id": 2492,
+      "omop_concept_id": "1091356",
+      "omop_concept_name": "Transitional cells [#/area] in Urine sediment",
+      "reasoning": "Transitional cells bcs Swedish överg.ep (övergångsepitel) in u-överg.ep ; [#/area] bcs UNIT u/field ; in Urine sediment bcs u- prefix and microscopic field unit",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035851",
+          "reason": "Transitional cells [#/area] in Urine sediment by Microscopy high power field if u/field is HPF"
+        },
+        {
+          "omop_concept_id": "3046266",
+          "reason": "Transitional cells [#/area] in Urine sediment by Microscopy low power field if u/field is LPF"
+        }
+      ]
+    },
+    {
+      "row_id": 2493,
+      "omop_concept_id": "1091356",
+      "omop_concept_name": "Transitional cells [#/area] in Urine sediment",
+      "reasoning": "Transitional cells bcs Swedish överg.ep (övergångsepitel) in u-överg.ep ; [#/area] chosen as plain non-method concept matching lack of -O suffix despite missing unit/values ; in Urine sediment bcs u- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028475",
+          "reason": "Transitional cells [Presence] in Urine sediment by Light microscopy if the unvalued records report presence/absence qualitatively"
+        },
+        {
+          "omop_concept_id": "3035851",
+          "reason": "Transitional cells [#/area] in Urine sediment by Microscopy high power field if reported per HPF"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 1055, 25 of 44 rows could be mapped, including clear chemistry, hematology, coagulation, drug, and urine sediment tests (`b-c/epi`, `b-ko/epi1`, `b-ko/epi2`, `b-konedif,*`, `s-cenp`, `s-homeryh`, `s-vendves`, `u-amfekir`, `u-ket-o`, `u-överg.ep`), plus lower-certainty mappings for `amfetam`, `b-geneseq`, `b-xkoespr`, `b-xkoever`, `pt-koveeg1`, `pt-koveegj`, and `u-met`. Nineteen rows could not be mapped: catch-all administrative codes (`-generik`, `-kemerik`, `-mikerik`), ambiguous short/local codes (`kef`, `mes`, `met`, `mns`, `b-genesik`, `bm-genesik`, `pt-meet2`, `pt-meetin`, `pt-miesp`, `pt-miestp`, `pt-neni`, `pt-nselv`, `pt-näesiv`), therapeutic phlebotomy procedure codes (`b-ven.sec`, `pt-venesek`, where the search only returned pre-phlebotomy hemoglobin `3048275`), and `s-homeer` (2485, 2486) because the candidate list lacked any generic mold IgE concept and only included individual mold species or Mix 1/2. Noticeably, `u-ket-o` had `value_missing_p` of 65.09% because negative results were partially recorded as numeric `0` alongside `POS 9%, NEG 56%`, illustrating that all-zero deciles without a unit should not trigger a quantitative concentration mapping. Also, none of the rows had `LongName` populated from the national code table, which made short or Swedish/local codes (`kef`, `mes`, `mns`, `pt-*`) impossible to verify."
+}

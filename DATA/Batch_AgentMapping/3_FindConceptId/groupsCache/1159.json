@@ -1,0 +1,721 @@
+{
+  "rows": [
+    {
+      "row_id": 6939,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs 'mrs' in TEST_NAME ; [Presence] bcs pos_neg_p NEG 54% and no numeric values ; in Specimen bcs no specimen stated in code ; by Organism specific culture bcs 'vi' suffix in 'mrsrivi' and only culture LOINC concepts available for MRSA in Specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4207305",
+          "reason": "SNOMED qualitative detection concept without an explicit culture method if 'rivi' means row/line rather than 'vi' (culture)"
+        }
+      ]
+    },
+    {
+      "row_id": 6940,
+      "omop_concept_id": "3021253",
+      "omop_concept_name": "Trimethoprim+Sulfamethoxazole [Susceptibility]",
+      "reasoning": "Trimethoprim+Sulfamethoxazole bcs 'sulfa-trimetopriimi' in TEST_NAME ; [Susceptibility] bcs leading '-' microbiology antibiotic line without unit or numeric values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6941,
+      "omop_concept_id": "3001076",
+      "omop_concept_name": "Trimethoprim [Susceptibility]",
+      "reasoning": "Trimethoprim bcs 'trimethopriimi' in TEST_NAME ; [Susceptibility] bcs leading '-' microbiology antibiotic line without unit or numeric values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6942,
+      "omop_concept_id": "42869594",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs 'hbo2' and LongName 'Oksihemoglobiini' ; [Pure mass fraction] bcs UNIT '%' and deciles 90.7-98 and ref AF/AM[94,98] ; in Arterial blood bcs prefix 'ab-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The plain 'Oxyhemoglobin/Hemoglobin.total in Arterial blood' concept (matching target_unit '%') was absent from the candidate list, leaving only the [Pure mass fraction] variant"
+        }
+      ]
+    },
+    {
+      "row_id": 6943,
+      "omop_concept_id": "42869594",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs 'hbo2' and LongName 'Oksihemoglobiini' ; [Pure mass fraction] bcs ref AF[94,98] indicates '%' ; in Arterial blood bcs prefix 'ab-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The plain 'Oxyhemoglobin/Hemoglobin.total in Arterial blood' concept was absent from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6944,
+      "omop_concept_id": "3028653",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Arterial blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs 'hiilimonoksidihemoglobiini' in TEST_NAME ; fraction (%) bcs UNIT '%' and deciles 0.3-2.3 ; in Arterial blood bcs prefix 'ab-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6945,
+      "omop_concept_id": "3006217",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Arterial blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs 'methemoglobiini' in TEST_NAME ; fraction (%) bcs UNIT '%' and deciles 0.2-1 and ref AF/AM[0,1] ; in Arterial blood bcs prefix 'ab-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6946,
+      "omop_concept_id": "3006217",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Arterial blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs 'methemoglobiini' in TEST_NAME ; fraction (%) bcs ref AF/AM[0,1] and pos_neg_p BELOW 47% ; in Arterial blood bcs prefix 'ab-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6947,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs 'alfa-1-fetoproteiini' in TEST_NAME ; [Units/volume] bcs UNIT 'u/ml' ; in Serum or Plasma bcs no specimen stated in code (default routine specimen for u/ml AFP testing is serum/plasma, but unconfirmed by name or values; hence medium certainty, and tumor marker variant not earned by name).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038911",
+          "reason": "Same analyte and unit if ordered specifically as a tumor marker"
+        }
+      ]
+    },
+    {
+      "row_id": 6948,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs 'alfa-1-fetoproteiini' in TEST_NAME ; [Units/volume] bcs UNIT 'u/ml' and deciles 2.2-2074 ; in Serum or Plasma bcs 'seerumista' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6949,
+      "omop_concept_id": "3029161",
+      "omop_concept_name": "6-Methylmercaptopurine [Entitic substance] in Red Blood Cells",
+      "reasoning": "6-Methylmercaptopurine bcs '6-metyyli-merkaptopuriini' in TEST_NAME ; [Entitic substance] bcs UNIT 'pmol/02ml' reflects legacy packed-cell/erythrocyte thiopurine assay scale and no LOINC [Moles/volume] candidate exists ; in Red Blood Cells bcs 'b-' prefix (whole blood/packed RBC assay) with no Blood LOINC candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37474014",
+          "reason": "SNOMED '6-methylmercaptopurine molar concentration in red blood cell' matches molar concentration better than entitic substance, though it is out-of-target (in_target FALSE) and in RBC rather than Blood"
+        },
+        {
+          "omop_concept_id": "44812021",
+          "reason": "SNOMED in-target generic RBC measurement if entitic substance property is inappropriate for pmol/0.2 ml"
+        }
+      ]
+    },
+    {
+      "row_id": 6950,
+      "omop_concept_id": "3051833",
+      "omop_concept_name": "Acylcarnitine [Moles/volume] in DBS",
+      "reasoning": "Acylcarnitine bcs 'asyykar' and LongName 'Asyylikarnitiini' ; [Moles/volume] bcs standard Finnish SI reporting for acylcarnitines (no unit/values in row) ; in DBS bcs 'b-' prefix indicates blood (no plain 'in Blood' LOINC candidate available, and Finnish B-Asyykar is typically dried blood spot/blood).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005050",
+          "reason": "Acylcarnitine [Moles/volume] in Serum or Plasma is the heavily used LOINC concept (65,010 records) if 'b-' does not map to DBS"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact 'Acylcarnitine [Moles/volume] in Blood' candidate is missing from the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 6951,
+      "omop_concept_id": "3003648",
+      "omop_concept_name": "SERPINA1 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "SERPINA1 gene mutations found bcs LongName 'Alfa-1-antitrypsiinin genotyypitys, DNA-tutkimus' ; [Identifier] Nominal bcs genotyping result ; in Blood or Tissue bcs prefix 'b-' ; by Molecular genetics method bcs 'DNA-tutkimus' in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049939",
+          "reason": "SERPINA1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method fits targeted genotyping well"
+        }
+      ]
+    },
+    {
+      "row_id": 6952,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs 'hb' and analyte_meaning 'Hemoglobiini' ; [Mass/volume] bcs value_missing_p 2.17% and deciles 95-149 (g/L), overriding '-o' suffix ; in Blood bcs prefix 'b-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6953,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs 'hemoglopiini' in TEST_NAME ; [Mass/volume] bcs UNIT 'g/l' and deciles 108-153 ; in Blood bcs prefix 'b-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6954,
+      "omop_concept_id": "4055338",
+      "omop_concept_name": "Platelet aggregation test",
+      "reasoning": "Platelet aggregation test bcs 'tr' (trombosyytit) and 'multi' (Multiplate whole-blood aggregometry) in 'b-trmulti' and test_outcome N[301] ; no LOINC candidate has the right specimen ('Blood', as LOINC 3048233 specifies Platelet rich plasma); SNOMED in_target concept without wrong PRP specimen chosen instead.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048233",
+          "reason": "LOINC 'Platelet aggregation panel - Platelet rich plasma' is a platelet aggregation panel, though its PRP specimen conflicts with whole blood prefix 'b-'"
+        }
+      ]
+    },
+    {
+      "row_id": 6955,
+      "omop_concept_id": "3044011",
+      "omop_concept_name": "Niacin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Niacin bcs 'b3-vitamiini(niasiini)' in TEST_NAME ; [Moles/volume] bcs UNIT 'umol/l' ; in Serum or Plasma bcs no specimen stated in code ('b3-' is vitamin B3) and low deciles 0.06-0.21 umol/L match serum/plasma rather than whole blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492680",
+          "reason": "Niacin [Moles/volume] in Blood if measured in whole blood, though values 0.06-0.21 umol/L are much lower than typical whole blood NAD/niacin"
+        },
+        {
+          "omop_concept_id": "3006003",
+          "reason": "Nicotinamide [Moles/volume] in Serum or Plasma if the assay specifically measures the amide vitamer"
+        }
+      ]
+    },
+    {
+      "row_id": 6956,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs 'hemoglobiini' in TEST_NAME ; [Mass/volume] bcs UNIT 'g/l' and deciles 117-156 ; in Capillary blood bcs prefix 'cb-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6957,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unmapped: 'docratessytostaattirutiinit1' is a local clinic ('Docrates') administrative/clinical order bundle ('sytostaattirutiinit1', cytostatic routine labs 1) with no single identifiable laboratory analyte and no matching candidate concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6958,
+      "omop_concept_id": "3033923",
+      "omop_concept_name": "Metanephrine [Moles/time] in 24 hour Urine",
+      "reasoning": "Metanephrine bcs 'metnef' and LongName 'dU-Metanefriini' ; [Moles/time] bcs UNIT 'umol' in 24h collection with deciles 0.3-1 and ref AF/AM[0.1,1.4] matching umol/24h ; in 24 hour Urine bcs prefix 'du-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6959,
+      "omop_concept_id": "3033923",
+      "omop_concept_name": "Metanephrine [Moles/time] in 24 hour Urine",
+      "reasoning": "Metanephrine bcs 'metnef' and LongName 'dU-Metanefriini' ; [Moles/time] bcs UNIT 'umol/24h' and deciles 0.3-1.2 ; in 24 hour Urine bcs prefix 'du-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6960,
+      "omop_concept_id": "3033923",
+      "omop_concept_name": "Metanephrine [Moles/time] in 24 hour Urine",
+      "reasoning": "Metanephrine bcs 'metnef' and LongName 'dU-Metanefriini' ; [Moles/time] bcs deciles 0.3-0.9 and ref AF[0,1.4]/AM[0,1.7] matching umol/24h ; in 24 hour Urine bcs prefix 'du-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6961,
+      "omop_concept_id": "3000213",
+      "omop_concept_name": "Normetanephrine [Moles/time] in 24 hour Urine",
+      "reasoning": "Normetanephrine bcs 'normet' and LongName 'dU-Normetanefriini' ; [Moles/time] bcs UNIT 'umol' in 24h collection with deciles 0.9-3.3 and ref AF/AM[0.5,4.2] matching umol/24h ; in 24 hour Urine bcs prefix 'du-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6962,
+      "omop_concept_id": "3000213",
+      "omop_concept_name": "Normetanephrine [Moles/time] in 24 hour Urine",
+      "reasoning": "Normetanephrine bcs 'normet' and LongName 'dU-Normetanefriini' ; [Moles/time] bcs UNIT 'umol/24h' and deciles 0.9-2.8 ; in 24 hour Urine bcs prefix 'du-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6963,
+      "omop_concept_id": "3000213",
+      "omop_concept_name": "Normetanephrine [Moles/time] in 24 hour Urine",
+      "reasoning": "Normetanephrine bcs 'normet' and LongName 'dU-Normetanefriini' ; [Moles/time] bcs deciles 0.8-2.6 and ref AF/AM[0,4] matching umol/24h ; in 24 hour Urine bcs prefix 'du-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6964,
+      "omop_concept_id": "3003101",
+      "omop_concept_name": "Alpha 1 antitrypsin [Mass/mass] in Stool",
+      "reasoning": "Alpha 1 antitrypsin bcs 'antitry' and LongName 'F -Alfa-1-antitrypsiini' ; [Mass/mass] bcs UNIT 'ug/g' and deciles 43-440 and ref AF[,268] ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6965,
+      "omop_concept_id": "3003101",
+      "omop_concept_name": "Alpha 1 antitrypsin [Mass/mass] in Stool",
+      "reasoning": "Alpha 1 antitrypsin bcs 'antitry' and LongName 'F -Alfa-1-antitrypsiini' ; [Mass/mass] bcs pos_neg_p ABOVE 50% + BELOW 36% (86% limit-censored numeric) and standard Finnish fecal AAT reporting in ug/g or mg/g ; in Stool bcs prefix 'f-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014717",
+          "reason": "Alpha 1 antitrypsin [Mass/volume] in Stool if the missing unit was mg/L rather than ug/g"
+        }
+      ]
+    },
+    {
+      "row_id": 6966,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unmapped: 'fl-trhi-vi' is a combined culture ('-vi') for both Trichomonas vaginalis ('tr') and Yeast ('hi', hiiva) in vaginal discharge ('fl-'), and no candidate concept or panel covers both organisms together.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6967,
+      "omop_concept_id": "37173011",
+      "omop_concept_name": "beta-Carotene molar concentration in serum",
+      "reasoning": "beta-Carotene bcs 'bkarot' and LongName 'fS-Beetakaroteeni' (no LOINC beta-carotene candidate available) ; molar concentration bcs UNIT 'umol/l' and deciles 0.24-2.2 ; in serum bcs prefix 'fs-' (fasting qualifier absent from candidate concepts).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011592",
+          "reason": "LOINC 'Carotene [Moles/volume] in Serum or Plasma' if mapping to total carotene is preferred over SNOMED beta-carotene"
+        }
+      ]
+    },
+    {
+      "row_id": 6968,
+      "omop_concept_id": "42868555",
+      "omop_concept_name": "Amyloid beta 40 peptide [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 40 peptide bcs 'beeta-amyloidi40proteiini' in TEST_NAME ; [Mass/volume] bcs deciles 3600-13100 matching ng/L ; in Cerebral spinal fluid bcs prefix 'li-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6969,
+      "omop_concept_id": "3009340",
+      "omop_concept_name": "Metanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Metanephrine bcs 'metanefriini' in TEST_NAME (no 'Free' qualifier stated) ; [Moles/volume] bcs UNIT 'nmol/l' and deciles 0.1-0.3 ; in Serum or Plasma bcs no specimen stated in code, inferred from ref AF/AM[0,0.5] nmol/L",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032155",
+          "reason": "Metanephrine Free [Moles/volume] in Serum or Plasma if the assay specifically reports free metanephrine"
+        }
+      ]
+    },
+    {
+      "row_id": 6970,
+      "omop_concept_id": "3009340",
+      "omop_concept_name": "Metanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Metanephrine bcs 'metanefriini' in TEST_NAME ; [Moles/volume] bcs Finnish SI reporting in nmol/L (no unit/values in row) ; in Serum or Plasma bcs no specimen stated in code (default plasma/serum over urine for unprefixed metanephrine, most used candidate).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044327",
+          "reason": "Metanephrine [Moles/volume] in Urine if specimen was spot urine"
+        },
+        {
+          "omop_concept_id": "3033923",
+          "reason": "Metanephrine [Moles/time] in 24 hour Urine if specimen was 24-hour urine"
+        }
+      ]
+    },
+    {
+      "row_id": 6971,
+      "omop_concept_id": "3032593",
+      "omop_concept_name": "Metanephrine and Normetanephrine panel [Mass/volume] - Serum or Plasma",
+      "reasoning": "Metanephrine and Normetanephrine panel bcs 'metanefriinijanormetanefriini' in TEST_NAME (no 'free' qualifier stated) ; [Mass/volume] is a mismatch with Finnish SI units but only plain-name panel available ; - Serum or Plasma bcs 'seerumi' in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760882",
+          "reason": "Metanephrine.free and Normetanephrine.free panel [Moles/volume] - Serum or Plasma matches Finnish nmol/L molar units and has higher record count (2,600), though it adds '.free'"
+        }
+      ]
+    },
+    {
+      "row_id": 6972,
+      "omop_concept_id": "3007930",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs 'methemoglobiini' in TEST_NAME ; fraction (%) bcs UNIT '%' and deciles 0.3-1.2 and ref[,2] ; in Blood bcs 'veri' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6973,
+      "omop_concept_id": "3007930",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs 'methemoglobiini' in TEST_NAME ; fraction (%) bcs ref AF/AM[,2] ; in Blood bcs 'veri' in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6974,
+      "omop_concept_id": "3012336",
+      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Haptoglobin bcs 'haptoglobiini' in TEST_NAME ; [Mass/volume] bcs UNIT 'g/l' and deciles 0.5-2.9 and ref[0.3,2] ; in Serum or Plasma bcs prefix 'p-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6975,
+      "omop_concept_id": "3012336",
+      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Haptoglobin bcs 'haptoglobiini' in TEST_NAME ; [Mass/volume] bcs pos_neg_p BELOW 72% (>50% numeric censored) and deciles 0.47-2.5 and ref[0.3,2] matching g/L ; in Serum or Plasma bcs prefix 'p-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6976,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs 'troponiinit' (Troponin T) in 'poliklinikkatroponiinit' ; [Mass/volume] bcs pos_neg_p BELOW 88% (>50% numeric cut at detection limit) ; in Serum or Plasma bcs no specimen stated in code (standard routine TnT specimen; outpatient clinic POC could be whole blood/rapid assay).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Troponin T.cardiac [Mass/volume] in Blood if measured on whole blood (e.g. point-of-care)"
+        },
+        {
+          "omop_concept_id": "1469858",
+          "reason": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay if outpatient clinic test is a rapid POC assay"
+        },
+        {
+          "omop_concept_id": "40769783",
+          "reason": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method if performed using a high-sensitivity assay"
+        }
+      ]
+    },
+    {
+      "row_id": 6977,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs 'alfa-1-fetoproteiini' in TEST_NAME ; [Units/volume] bcs UNIT 'u/ml' and deciles 1.8-29.7 and ref AM[0,7] ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6978,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs 'alfa-1-fetoproteiini' in TEST_NAME ; [Units/volume] bcs pos_neg_p BELOW 74% (>50% numeric cut at limit) and standard Finnish kU/l (= U/ml) reporting (no unit/values in row) ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009306",
+          "reason": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma if reported in ug/L instead of U/ml"
+        }
+      ]
+    },
+    {
+      "row_id": 6979,
+      "omop_concept_id": "3019920",
+      "omop_concept_name": "Amitriptyline [Moles/volume] in Serum or Plasma",
+      "reasoning": "Amitriptyline bcs 'amitrip' and LongName 'S -Amitriptyliini' ; [Moles/volume] bcs UNIT 'nmol/l' and deciles 47-497 ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6980,
+      "omop_concept_id": "3021236",
+      "omop_concept_name": "Streptolysin O Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Streptolysin O Ab bcs 'ast' and LongName 'S -Antistreptolysiini' ; [Units/volume] bcs UNIT 'iu/ml' and deciles 53-415 and ref AF[,200]/AM[,300] ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6981,
+      "omop_concept_id": "3021236",
+      "omop_concept_name": "Streptolysin O Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Streptolysin O Ab bcs 'ast' and LongName 'S -Antistreptolysiini' ; [Units/volume] bcs UNIT 'u/ml' and deciles 31-904 and ref AF/AM[0,199] ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6982,
+      "omop_concept_id": "3021236",
+      "omop_concept_name": "Streptolysin O Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Streptolysin O Ab bcs 'ast' and LongName 'S -Antistreptolysiini' ; [Units/volume] bcs pos_neg_p BELOW 91% and deciles 62-721 and ref[,300] matching IU/ml ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6983,
+      "omop_concept_id": "3035947",
+      "omop_concept_name": "Staphylolysin Ab [Units/volume] in Serum",
+      "reasoning": "Staphylolysin Ab bcs 'asta' and LongName 'S -Antistafylolysiini' ; [Units/volume] bcs UNIT 'iu/ml' and deciles 2-8 and ref[,2] ; in Serum bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6984,
+      "omop_concept_id": "3035947",
+      "omop_concept_name": "Staphylolysin Ab [Units/volume] in Serum",
+      "reasoning": "Staphylolysin Ab bcs 'asta' and LongName 'S -Antistafylolysiini' ; [Units/volume] bcs pos_neg_p BELOW 83% (>50% numeric cut at limit) and ref AF/AM[,2] matching IU/ml ; in Serum bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6985,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs 'b12-vitamiini,transkobalamiiniii:eensit.' (B12 bound to transcobalamin II) in TEST_NAME ; [Moles/volume] bcs pos_neg_p ABOVE 95% (>50% numeric above upper limit) and ref AF/AM[50,] matching pmol/L ; in Serum bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6986,
+      "omop_concept_id": "3013201",
+      "omop_concept_name": "Beta-2-Microglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Beta-2-Microglobulin bcs 'b2miglo' and LongName 'S -Beeta-2-mikroglobuliini' ; [Mass/volume] bcs UNIT 'mg/l' and deciles 1.6-6.5 and ref[0.8,2.2] ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6987,
+      "omop_concept_id": "3013201",
+      "omop_concept_name": "Beta-2-Microglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Beta-2-Microglobulin bcs 'b2miglo' and LongName 'S -Beeta-2-mikroglobuliini' ; [Mass/volume] bcs deciles 1.5-6 and ref[0.8,2.2] matching mg/L ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6988,
+      "omop_concept_id": "3013201",
+      "omop_concept_name": "Beta-2-Microglobulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Beta-2-Microglobulin bcs 'beeta-2-mikroglobuliini' in TEST_NAME ; [Mass/volume] bcs UNIT 'mg/l' and deciles 1.7-6.7 ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6989,
+      "omop_concept_id": "42528615",
+      "omop_concept_name": "Etanercept [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Etanercept bcs 'etane' and LongName 'S -Etanersepti' ; [Mass/volume] bcs UNIT 'mg/l' and deciles 0.6-3.2 ; in Serum or Plasma bcs prefix 's-' ; by Immunoassay bcs no methodless Etanercept [Mass/volume] candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method 'by Immunoassay' is not stated in TEST_NAME or LongName, but no methodless LOINC candidate for Etanercept was provided"
+        }
+      ]
+    },
+    {
+      "row_id": 6990,
+      "omop_concept_id": "3012336",
+      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Haptoglobin bcs 'haptoglobiini' in TEST_NAME ; [Mass/volume] bcs UNIT 'g/l' and deciles 0.72-3.12 and ref AM[0.29,2] ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6991,
+      "omop_concept_id": "3009340",
+      "omop_concept_name": "Metanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Metanephrine bcs 'metanefriini' in TEST_NAME (no 'Free' qualifier stated) ; [Moles/volume] bcs UNIT 'nmol/l' and deciles 0.1-0.3 and ref AF[,0.5] ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032155",
+          "reason": "Metanephrine Free [Moles/volume] in Serum or Plasma if the laboratory explicitly measures free metanephrine"
+        }
+      ]
+    },
+    {
+      "row_id": 6992,
+      "omop_concept_id": "3009340",
+      "omop_concept_name": "Metanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Metanephrine bcs 'metanefriini' in TEST_NAME ; [Moles/volume] bcs pos_neg_p BELOW 90% (>50% numeric cut at limit) and standard Finnish nmol/L reporting ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032155",
+          "reason": "Metanephrine Free [Moles/volume] in Serum or Plasma if the assay specifically measures free metanephrine"
+        },
+        {
+          "omop_concept_id": "3015200",
+          "reason": "Metanephrine [Mass/volume] in Serum or Plasma if reported in ng/L"
+        }
+      ]
+    },
+    {
+      "row_id": 6993,
+      "omop_concept_id": "3032593",
+      "omop_concept_name": "Metanephrine and Normetanephrine panel [Mass/volume] - Serum or Plasma",
+      "reasoning": "Metanephrine and Normetanephrine panel bcs 'metanefriinijanormetanefriini' in TEST_NAME (no 'free' qualifier stated) ; [Mass/volume] mismatches Finnish SI nmol/L units but only plain-name panel in list ; - Serum or Plasma bcs prefix 's-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760882",
+          "reason": "Metanephrine.free and Normetanephrine.free panel [Moles/volume] - Serum or Plasma fits Finnish nmol/L molar reporting and has more records (2,600), though it adds '.free'"
+        }
+      ]
+    },
+    {
+      "row_id": 6994,
+      "omop_concept_id": "3009340",
+      "omop_concept_name": "Metanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Metanephrine bcs 'metnefriini' in TEST_NAME ; [Moles/volume] bcs UNIT 'nmol/l' and deciles 0.1-0.3 and ref[,0.5] ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032155",
+          "reason": "Metanephrine Free [Moles/volume] in Serum or Plasma if the assay specifically measures free metanephrine"
+        }
+      ]
+    },
+    {
+      "row_id": 6995,
+      "omop_concept_id": "3026179",
+      "omop_concept_name": "Normetanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Normetanephrine bcs 'normet' and LongName 'S -Normetanefriini' ; [Moles/volume] bcs UNIT 'nmol/l' and deciles 0.3-1.1 and ref[,0.9] ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6996,
+      "omop_concept_id": "3026179",
+      "omop_concept_name": "Normetanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Normetanephrine bcs 'normet' and LongName 'S -Normetanefriini' ; [Moles/volume] bcs deciles 0.3-1.2 and ref[0,0.9] matching nmol/L ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6997,
+      "omop_concept_id": "3026179",
+      "omop_concept_name": "Normetanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Normetanephrine bcs 'normetanefriini' in TEST_NAME ; [Moles/volume] bcs UNIT 'nmol/l' and deciles 0.3-1 and ref[,0.9] ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6998,
+      "omop_concept_id": "3026926",
+      "omop_concept_name": "Nortriptyline [Moles/volume] in Serum or Plasma",
+      "reasoning": "Nortriptyline bcs 'nortrip' and LongName 'S -Nortriptyliini' ; [Moles/volume] bcs UNIT 'nmol/l' and deciles 49-444 and ref AF[270,650] ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6999,
+      "omop_concept_id": "3021367",
+      "omop_concept_name": "Citalopram [Moles/volume] in Serum or Plasma",
+      "reasoning": "Citalopram bcs 'sital' and LongName 'S -Sitalopraami' ; [Moles/volume] bcs UNIT 'nmol/l' and deciles 34-370 ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7000,
+      "omop_concept_id": "3013624",
+      "omop_concept_name": "Dextroamphetamine/Levoamphetamine [Mass Ratio] in Urine",
+      "reasoning": "Dextroamphetamine/Levoamphetamine bcs 'amfetamiini,enantiomeerit' in TEST_NAME ; [Mass Ratio] bcs only amphetamine enantiomer concept in candidates (no unit/values in row to confirm ratio vs qualitative presence) ; in Urine bcs prefix 'u-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091049",
+          "reason": "Amphetamine [Presence] in Urine if reported qualitatively as presence, though it lacks enantiomer distinction"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact 'd-Amphetamine and l-Amphetamine [Presence] in Urine' concept is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7001,
+      "omop_concept_id": "1616954",
+      "omop_concept_name": "Amphetamines panel - Urine by Confirmatory method",
+      "reasoning": "Amphetamines panel bcs 'amfetamiinijametamfetamiini,enantiomeerienerittely' in TEST_NAME ; - Urine bcs prefix 'u-' ; by Confirmatory method bcs chiral enantiomer differentiation is a confirmatory assay (exact enantiomer panel concept absent from candidates).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044552",
+          "reason": "Amphetamine+Methamphetamine [Presence] in Urine matches both analytes directly, though it is not an enantiomer panel"
+        },
+        {
+          "omop_concept_id": "3013624",
+          "reason": "Dextroamphetamine/Levoamphetamine [Mass Ratio] in Urine covers the amphetamine enantiomer component but omits methamphetamine"
+        }
+      ]
+    },
+    {
+      "row_id": 7002,
+      "omop_concept_id": "3018081",
+      "omop_concept_name": "Beta-2-Microglobulin [Mass/volume] in Urine",
+      "reasoning": "Beta-2-Microglobulin bcs 'b2miglo' and LongName 'U -Beeta-2-mikroglobuliini' ; [Mass/volume] bcs UNIT 'mg/l' and deciles 0.04-53.72 ; in Urine bcs prefix 'u-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7003,
+      "omop_concept_id": "3002719",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Urine",
+      "reasoning": "Hemoglobin bcs 'hb' and LongName 'U -Hemoglobiini' (lacks '-o' qualitative suffix) ; [Mass/volume] bcs pos_neg_p BELOW 38% plus ~8% plain numeric values (vs NEG 46%) ; in Urine bcs prefix 'u-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Hemoglobin [Presence] in Urine fits the high value_missing_p (92.31%) and NEG 46% result text if mostly reported qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 7004,
+      "omop_concept_id": "3027901",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial cord blood",
+      "reasoning": "Hemoglobin bcs 'hb' and analyte_meaning 'Hemoglobiini' ; [Mass/volume] bcs UNIT 'g/l' and deciles 140-187 ; in Arterial cord blood bcs prefix 'ua-' (Umbilical artery blood).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7005,
+      "omop_concept_id": "3024889",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs 'hb-met' and analyte_meaning 'Methemoglobiini' ; fraction (%) bcs UNIT '%' and deciles 0.2-1.1 and ref[0,2] ; in Venous blood bcs prefix 'vb-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7006,
+      "omop_concept_id": "3024889",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs 'hb-met' and analyte_meaning 'Methemoglobiini' ; fraction (%) bcs ref AM[0,2] ; in Venous blood bcs prefix 'vb-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7007,
+      "omop_concept_id": "3024889",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs 'methemoglobiini' in TEST_NAME ; fraction (%) bcs UNIT '%' and deciles 0.3-1 and ref[0,1] ; in Venous blood bcs prefix 'vb-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7008,
+      "omop_concept_id": "3024889",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs 'methemoglobiini' in TEST_NAME ; fraction (%) bcs pos_neg_p BELOW 53% (>50% numeric cut at limit) and ref AF/AM[0,1] ; in Venous blood bcs prefix 'vb-'",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 1159 Summary\n- **Mapped (68 / 70 rows):** Routine blood gases (`ab-hbo2`, `ab-hiilimonoksidihemoglobiini`, `ab-methemoglobiini`, `methemoglobiini,veri`, `vb-hb-met`, `vb-methemoglobiini`, `ua-hb`), hemoglobin (`b-hb-o`, `b-hemoglopiini`, `cb-hemoglobiini`), metanephrines (`du-metnef`, `du-normet`, `s-metanefriini`, `s-metnefriini`, `s-normet`, `s-normetanefriini`), proteins/markers (`s-b2miglo`, `u-b2miglo`, `p-haptoglobiini`, `s-haptoglobiini`, `s-alfa-1-fetoproteiini`, `f-antitry`, `li-beeta-amyloidi40proteiini`), antibodies (`s-ast` as Antistreptolysin O, `s-asta` as Staphylolysin Ab), drugs (`s-amitrip`, `s-nortrip`, `s-sital`, `s-etane`), and vitamins (`b3-vitamiini(niasiini)`, `fs-bkarot`, `s-b12-vitamiini,transkobalamiiniii:eensit.`) mapped cleanly.\n- **Unmapped (2 / 70 rows):**\n  - `docratessytostaattirutiinit1` (6957): local clinic order bundle with no identifiable analyte.\n  - `fl-trhi-vi` (6966): combined *Trichomonas vaginalis* and yeast vaginal culture (`-vi`), for which only separate single-organism concepts exist in the candidate pool.\n\n### Candidate List Gaps & Process Notes\n- **Missing plain LOINC concepts:**\n  - `ab-hbo2` (6942, 6943) lacked plain `Oxyhemoglobin/Hemoglobin.total in Arterial blood`, forcing fallback to `[Pure mass fraction]` (`42869594`).\n  - `s-etane` (6989) lacked a methodless `Etanercept [Mass/volume] in Serum or Plasma`, forcing `by Immunoassay` (`42528615`).\n  - `b-6-metyyli-merkaptopuriini` (6949, `pmol/02ml`), `b-asyykar` (6950), `b-trmulti` (6954), and `fs-bkarot` (6967) lacked exact LOINC whole-blood/fasting equivalents, requiring fallback to `[Entitic substance] in Red Blood Cells`, `in DBS`, SNOMED `Platelet aggregation test` (since the LOINC panel specified `Platelet rich plasma`), and SNOMED `beta-Carotene molar concentration in serum`.\n  - `u-amfetamiini,enantiomeerit` (7000) and `u-amfetamiinijametamfetamiini,enantiomeerienerittely` (7001) lacked qualitative enantiomer presence/panel LOINC concepts.\n  - `metanefriinijanormetanefriini,seerumi` (6971) and `s-metanefriinijanormetanefriini` (6993) only had `[Mass/volume]` without `.free` or `.free` with `[Moles/volume]`.\n- **Guess vs. Row Evidence:**\n  - For `b-hb-o` (6952), the `-o` suffix and `analyte_meaning` suggested qualitative hemoglobin, but `value_missing_p = 2.17%` and deciles `95–149` (g/L) proved it is reported quantitatively (`3000963`).\n  - For `b-6-metyyli-merkaptopuriini` (6949) and `b-trmulti` (6954), the earlier guesses named non-existent LOINC concepts (`6-Methylmercaptopurine [Moles/volume] in Blood`, `Platelet aggregation panel - Blood`)."
+}

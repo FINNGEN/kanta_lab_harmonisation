@@ -1,0 +1,603 @@
+{
+  "rows": [
+    {
+      "row_id": 1786,
+      "omop_concept_id": "3049806",
+      "omop_concept_name": "Human bocavirus Ag [Presence] in Specimen by Immunofluorescence",
+      "reasoning": "Human bocavirus Ag bcs bokaag in TEST_NAME ; [Presence] bcs no numeric values and antigen test ; in Specimen bcs leading hyphen indicates unspecified specimen ; by Immunofluorescence bcs only unspecified-specimen Human bocavirus Ag candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunofluorescence method is not stated in -bokaag; no methodless Human bocavirus Ag concept is in the candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 1787,
+      "omop_concept_id": "3010385",
+      "omop_concept_name": "Legionella sp Ag [Presence] in Specimen",
+      "reasoning": "Legionella sp Ag bcs -legi-o and LongName -Legionella (kval) ; [Presence] bcs -o suffix and pos_neg_p NEG 66% ; in Specimen bcs leading hyphen indicates unspecified specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1761538",
+          "reason": "Code -legi-o does not state Ag vs DNA/NAA; could be Legionella spp [Presence] in Specimen by NAA with probe detection"
+        },
+        {
+          "omop_concept_id": "3003733",
+          "reason": "Could be specific to Legionella pneumophila Ag if local code omits species"
+        }
+      ]
+    },
+    {
+      "row_id": 1788,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned Salmonella sp DNA by NAA in Positive blood culture, Stool culture, and Serum antibodies, but no plain Salmonella sp [Presence] in Blood (or by Culture) concept matching b-salmonellasp.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1789,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bioctdna refers to circulating tumor DNA (ctDNA), but candidate list only has lung cancer screening, SEPT9 methylation, EGFR exon 20, or circulating tumor cells rather than a general ctDNA concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1790,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "biopctdna refers to liquid biopsy circulating tumor DNA (ctDNA), and no general ctDNA concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1791,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "biopplasma is a local biobank/biopsy plasma specimen or administrative code rather than a laboratory analyte measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1792,
+      "omop_concept_id": "40767503",
+      "omop_concept_name": "Oxygen content in Capillary blood by calculation",
+      "reasoning": "Oxygen content bcs to2c in cb-to2c ; Volume Fraction (%) bcs UNIT % and value_deciles 11.8-20 matching vol% and target_unit % ; in Capillary blood bcs cb- prefix ; by calculation bcs only volume-fraction O2 content candidate (blood gas O2 content is calculated)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004097",
+          "reason": "Methodless Oxygen content in Capillary blood (29,550 records), though its target_unit is mol/L rather than %"
+        }
+      ]
+    },
+    {
+      "row_id": 1793,
+      "omop_concept_id": "40767503",
+      "omop_concept_name": "Oxygen content in Capillary blood by calculation",
+      "reasoning": "Oxygen content bcs to2c in cb-to2c ; Volume Fraction bcs UNIT ml/dl (equivalent to vol%) and value_deciles 12-20.2 matching target_unit % ; in Capillary blood bcs cb- prefix ; by calculation bcs only volume-fraction O2 content candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004097",
+          "reason": "Methodless Oxygen content in Capillary blood (target_unit mol/L), if ml/dl were converted via O2 molar volume"
+        }
+      ]
+    },
+    {
+      "row_id": 1794,
+      "omop_concept_id": "3004097",
+      "omop_concept_name": "Oxygen content in Capillary blood",
+      "reasoning": "Oxygen content bcs to2c in cb-to2c ; molar concentration property bcs no unit or values given so methodless concept with 29,550 records preferred ; in Capillary blood bcs cb- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40767503",
+          "reason": "Could be Volume Fraction (by calculation) if reported in vol% or ml/dl"
+        }
+      ]
+    },
+    {
+      "row_id": 1795,
+      "omop_concept_id": "3040639",
+      "omop_concept_name": "Cocaine [Presence] in Specimen",
+      "reasoning": "Cocaine bcs coc in TEST_NAME ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016879",
+          "reason": "Urine is the most common drug screen specimen if local code omitted u- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 1796,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eo in TEST_NAME and value_deciles 1.1-7.3 ; percentage ratio bcs deciles 1.1-7.3 match % of leukocytes ; in Blood bcs routine blood count eosinophil percentage though specimen not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002272",
+          "reason": "No specimen is explicitly stated in eo, so Eosinophils/Leukocytes in Specimen is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 1797,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eosin in TEST_NAME ; percentage ratio bcs UNIT % and value_deciles 1-5.9 and reference_ranges [1,6] ; in Blood bcs reference_ranges [1,6] match blood differential though specimen not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002272",
+          "reason": "No specimen is explicitly stated in eosin"
+        }
+      ]
+    },
+    {
+      "row_id": 1798,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eosin in TEST_NAME ; percentage ratio bcs reference_ranges AF[1,6] AM[1,6] ; in Blood bcs reference_ranges [1,6] match blood differential though specimen not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002272",
+          "reason": "No specimen is explicitly stated in eosin"
+        }
+      ]
+    },
+    {
+      "row_id": 1799,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "erikois-nä (erikoisnäyte, special specimen) is an administrative or specimen-type code rather than a laboratory analyte measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1800,
+      "omop_concept_id": "3006270",
+      "omop_concept_name": "Folate [Moles/volume] in Blood",
+      "reasoning": "Folate bcs folat in fb-folat ; [Moles/volume] bcs UNIT nmol/l and value_deciles 116-579 ; in Blood bcs fb- prefix (fasting blood) and values 116-579 matching whole blood folate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fb- indicates fasting blood, but no --fasting Folate concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1801,
+      "omop_concept_id": "3019309",
+      "omop_concept_name": "Folate [Moles/volume] in Red Blood Cells",
+      "reasoning": "Folate bcs folaatt in fe-folaatt ; [Moles/volume] bcs UNIT nmol/l and value_deciles 1045-2545 ; in Red Blood Cells bcs fe- prefix (fasting erythrocyte) and values 1045-2545",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fe- indicates fasting erythrocyte, but no --fasting RBC Folate concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1802,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in hoicrp ; [Mass/volume] bcs UNIT mg/l and value_deciles 7-84 ; in Serum or Plasma bcs routine chemistry CRP standard target concept (hoi- indicates ward/POCT without specifying specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood fits unspecified ward POCT specimen, though record_count is 0"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "hoi- suggests ward POCT rapid immunoassay, though Rapid immunoassay is not explicitly stated in hoicrp"
+        }
+      ]
+    },
+    {
+      "row_id": 1803,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in hoicrp ; [Mass/volume] bcs value_deciles 7-95 and BELOW 41% match mg/L ordinary CRP ; in Serum or Plasma bcs standard CRP target concept (hoi- does not state specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood fits unspecified ward POCT specimen, though record_count is 0"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "hoi- suggests ward POCT rapid immunoassay, though not explicitly stated in hoicrp"
+        }
+      ]
+    },
+    {
+      "row_id": 1804,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk in hoigluk ; [Moles/volume] bcs value_deciles 5-12.5 match mmol/L ; in Blood bcs hoi- ward POCT glucose is whole blood",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236948",
+          "reason": "hoigluk does not explicitly state Blood vs Serum/Plasma, though record_count for 46236948 is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 1805,
+      "omop_concept_id": "43055143",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood by Automated test strip",
+      "reasoning": "Glucose bcs gluk in hoiglukstx ; [Moles/volume] bcs value_deciles 5.1-11.2 match mmol/L ; in Blood bcs hoi- ward POCT glucose ; by Automated test strip bcs stx (stix/test strip) in hoiglukstx",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "stx specifies test strip, not specifically Automated vs Manual test strip (no manual mmol/L test strip concept in candidates)"
+        }
+      ]
+    },
+    {
+      "row_id": 1806,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hoihb ; [Mass/volume] bcs value_deciles 91-150 match g/L ; in Blood bcs ward POCT hemoglobin is measured in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1807,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in hoiinr ; unitless ratio bcs INR property ; in Blood bcs hoi- ward POCT INR is whole blood ; by Coagulation assay bcs standard INR method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Platelet poor plasma or blood also covers blood when specimen is unspecified"
+        }
+      ]
+    },
+    {
+      "row_id": 1808,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs koira,hils (koiran hilse) and ref range AF[,0.35] ; [Units/volume] bcs UNIT u/ml and value_deciles 0.37-29 ; in Serum bcs standard allergen-specific IgE specimen (not stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1809,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs koira,hils (koiran hilse) and ref ranges [,0.35] ; [Units/volume] bcs value_deciles 0.39-16 and BELOW 79% matching kU/L ; in Serum bcs standard allergen-specific IgE specimen (not stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1810,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs koirae (koira IgE, standard Finnish dog allergen e5 is dander) ; [Units/volume] bcs UNIT u/ml and ref range AF[,0.35] ; in Serum bcs standard IgE specimen (not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008136",
+          "reason": "koirae does not specify dander vs epithelium, so Dog epithelium IgE Ab (e2) is possible"
+        },
+        {
+          "omop_concept_id": "649237",
+          "reason": "Out-of-target Dog IgE Ab concept does not narrow to dander vs epithelium"
+        }
+      ]
+    },
+    {
+      "row_id": 1811,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs koivu (Finnish birch allergen t3) ; [Units/volume] bcs UNIT u/ml and value_deciles 0.44-29 ; in Serum bcs standard IgE specimen (not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034683",
+          "reason": "koivu does not specify species, though Silver Birch (Betula verrucosa) is standard in Finland over White Birch"
+        }
+      ]
+    },
+    {
+      "row_id": 1812,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs koivu and ref ranges [,0.35] ; [Units/volume] bcs value_deciles 0.4-37 and BELOW 64% matching kU/L ; in Serum bcs standard IgE specimen (not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034683",
+          "reason": "koivu does not specify species, though Silver Birch is standard in Finland over White Birch"
+        }
+      ]
+    },
+    {
+      "row_id": 1813,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs l-eos-hy (Leukocyte eosinophils) ; percentage ratio bcs UNIT % and value_deciles 0-3 ; in Blood bcs leukocyte differential in blood (suffix -hy unclear, methodless concept chosen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010457",
+          "reason": "If -hy suffix represents an automated hematology analyzer method"
+        }
+      ]
+    },
+    {
+      "row_id": 1814,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs l-eos-kd (Leukocyte eosinophils) ; percentage ratio bcs UNIT % and ref range AM[1,6] ; in Blood bcs blood leukocyte differential (suffix -kd ambiguous, methodless concept chosen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010457",
+          "reason": "Suffix -kd could stand for koneellinen diffi (Automated count)"
+        }
+      ]
+    },
+    {
+      "row_id": 1815,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs l-eosin (Leukocyte eosinophils) ; percentage ratio bcs UNIT % and value_deciles 1-6 and ref ranges [1,5] ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1816,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs l-eosin (Leukocyte eosinophils) ; percentage ratio bcs reference_ranges AF[1,5] AM[1,5] ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1817,
+      "omop_concept_id": "3009401",
+      "omop_concept_name": "levoFLOXacin [Susceptibility]",
+      "reasoning": "levoFLOXacin bcs levofloxac in TEST_NAME ; [Susceptibility] bcs antibiotic name without concentration/specimen and test_outcome N[421]",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1818,
+      "omop_concept_id": "3020889",
+      "omop_concept_name": "Mobiluncus sp rRNA [Presence] in Specimen by Probe",
+      "reasoning": "Mobiluncus sp rRNA bcs mobiuncusspp. (typo for Mobiluncus spp.) ; [Presence] bcs pos_neg_p POS 72% ; in Specimen bcs no specimen stated ; by Probe bcs only LOINC Mobiluncus concept in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "rRNA target and Probe method are not stated in mobiuncusspp.; could be microscopy or NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 1819,
+      "omop_concept_id": "3007534",
+      "omop_concept_name": "oxyCODONE [Presence] in Specimen",
+      "reasoning": "oxyCODONE bcs oxy in TEST_NAME ; [Presence] bcs bare drug name without unit/values typically represents qualitative screen ; in Specimen bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760974",
+          "reason": "Could be quantitative [Moles/volume] in Specimen if unit/values were omitted in extract"
+        },
+        {
+          "omop_concept_id": "3000068",
+          "reason": "Urine is the most common specimen if u- prefix was omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 1820,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-hok cannot be identified from the code alone (no LongName, no UNIT, no values) and no matching candidate exists in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1821,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-dopatrg is a nuclear medicine brain dopamine transporter imaging study (DaTSCAN), and the candidate list only returned urine dopamine lab tests and an SLC6A3 genomic test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1822,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-skoorah is an unidentified non-laboratory patient scoring or administrative code with no matching candidate in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1823,
+      "omop_concept_id": "3027318",
+      "omop_concept_name": "Ethylene glycol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Ethylene glycol bcs etgly in s-etglygc ; [Moles/volume] bcs Finnish clinical chemistry reports ethylene glycol in mmol/L (no unit/values in extract) ; in Serum or Plasma bcs s- prefix (GC method not present in LOINC candidates)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020475",
+          "reason": "Ethylene glycol [Mass/volume] in Serum, Plasma or Blood has 13,640 records if reported in mg/L"
+        },
+        {
+          "omop_concept_id": "3034172",
+          "reason": "Could be qualitative [Presence] in Serum or Plasma since value_missing_p is 100"
+        }
+      ]
+    },
+    {
+      "row_id": 1824,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs koivspe (koivu spesifinen IgE) ; [Units/volume] bcs UNIT u/ml and value_deciles 0.01-40.9 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1825,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs koivspe (koivu spesifinen IgE) ; [Units/volume] bcs value_deciles 0.15-44.4 and ABOVE 5%/BELOW 62% matching kU/L ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1826,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs norklots in s-norklots ; [Moles/volume] bcs value_missing_p 2.48 shows quantitative test and Finnish TDM reports norclozapine in nmol/L ; in Serum or Plasma bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012984",
+          "reason": "Norclozapine [Mass/volume] in Serum or Plasma (35,440 records) if reported in ug/L"
+        }
+      ]
+    },
+    {
+      "row_id": 1827,
+      "omop_concept_id": "3015076",
+      "omop_concept_name": "Soybean IgE Ab [Units/volume] in Serum",
+      "reasoning": "Soybean IgE Ab bcs soijae (soija IgE) ; [Units/volume] bcs UNIT u/ml and ref ranges [0,0.35] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1828,
+      "omop_concept_id": "3015076",
+      "omop_concept_name": "Soybean IgE Ab [Units/volume] in Serum",
+      "reasoning": "Soybean IgE Ab bcs soijae (soija IgE) ; [Units/volume] bcs ref ranges [0,0.35] and BELOW 32% matching quantitative kU/L ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1829,
+      "omop_concept_id": "3032265",
+      "omop_concept_name": "Toxoplasma gondii Ab [Titer] in Serum",
+      "reasoning": "Toxoplasma gondii Ab bcs toxab in s-toxabcf ; [Titer] bcs cf (complement fixation serology is typically titered) ; in Serum bcs s- prefix (by Complement fixation not in candidates)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "647715",
+          "reason": "Out-of-target [Measurement] concept if quantitative vs qualitative titer cannot be confirmed without values"
+        }
+      ]
+    },
+    {
+      "row_id": 1830,
+      "omop_concept_id": "3032265",
+      "omop_concept_name": "Toxoplasma gondii Ab [Titer] in Serum",
+      "reasoning": "Toxoplasma gondii Ab bcs toxo and cf (complement fixation serology) ; [Titer] bcs UNIT titre and value_deciles 8-32 ; in Serum bcs s- prefix (by Complement fixation not in candidates)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1831,
+      "omop_concept_id": "3032265",
+      "omop_concept_name": "Toxoplasma gondii Ab [Titer] in Serum",
+      "reasoning": "Toxoplasma gondii Ab bcs toxo and cf (complement fixation serology) ; [Titer] bcs pos_neg_p BELOW 97% indicates numeric dilution cutoff rather than POS/NEG ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1832,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation [Identifier] bcs colotk (colon tissue histology examination) ; in Tissue bcs ts- prefix ; by Hematoxylin and eosin stain bcs closest tissue histology candidate (49,040 records)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091136",
+          "reason": "No Colon or stain-free Tissue histology concept in candidates; Microscopic observation [Identifier] in Specimen adds no stain"
+        }
+      ]
+    },
+    {
+      "row_id": 1833,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation [Identifier] bcs host (histology) ; in Tissue bcs ts- prefix ; by Hematoxylin and eosin stain bcs closest tissue histology candidate (49,040 records)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091136",
+          "reason": "Stain is not explicitly stated in ts-host; Microscopic observation [Identifier] in Specimen has no stain method"
+        }
+      ]
+    },
+    {
+      "row_id": 1834,
+      "omop_concept_id": "3027162",
+      "omop_concept_name": "Color of Urine",
+      "reasoning": "Color bcs color in u-color ; of Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1835,
+      "omop_concept_id": "3024741",
+      "omop_concept_name": "oxyCODONE [Mass/volume] in Urine",
+      "reasoning": "oxyCODONE bcs oxy in u-oxy ; [Mass/volume] bcs lacks -o qualitative suffix (unlike u-oxy-o) and has 7.39M records ; in Urine bcs u- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000068",
+          "reason": "No unit or values are present, so u-oxy could be qualitative oxyCODONE [Presence] in Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 1836,
+      "omop_concept_id": "3000068",
+      "omop_concept_name": "oxyCODONE [Presence] in Urine",
+      "reasoning": "oxyCODONE bcs oxy in u-oxy-o ; [Presence] bcs -o suffix and pos_neg_p POS 7%, NEG 90% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1837,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-proj.nä (projektinäyte, urine project sample) is an administrative/project sample code rather than a laboratory analyte measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1838,
+      "omop_concept_id": "3965213",
+      "omop_concept_name": "Electrolytes panel - Venous blood",
+      "reasoning": "Electrolytes panel bcs ionpak (ion/electrolyte panel) in vb-ionpak ; Venous blood bcs vb- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966454",
+          "reason": "Local vb-ionpak could bundle blood gases alongside electrolytes if part of a blood gas analyzer panel"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 1041, 45 of 53 rows were mapped and 8 were left unmapped. Mapped rows included routine chemistry and POCT (`hoicrp`, `hoigluk`, `hoiglukstx`, `hoihb`, `hoiinr`), allergen-specific IgE (`koira,hils`, `koirae`, `koivu`, `s-koivspe`, `s-soijae`), blood eosinophils (`eo`, `eosin`, `l-eos-*`), folate (`fb-folat`, `fe-folaatt`), capillary O2 content (`cb-to2c`), toxicology (`coc`, `oxy`, `u-oxy`, `u-oxy-o`), Toxoplasma CF serology (`s-toxabcf`, `s-toxocf`), and panels/microbiology (`vb-ionpak`, `levofloxac`, `u-color`, `-bokaag`, `-legi-o`, `mobiuncusspp.`, `ts-colotk`, `ts-host`). Several candidate-list gaps lowered certainty or blocked mapping: there were no `--fasting` folate concepts, no `by Complement fixation` Toxoplasma concepts, no `by Gas chromatography` ethylene glycol concepts, no plain `Legionella sp [Presence]` or `Salmonella sp [Presence] in Blood` concepts (only NAA in positive blood culture or stool/serum), no general `Circulating tumor DNA [Presence] in Plasma` for `bioctdna`/`biopctdna`, and no brain dopamine transporter SPECT imaging concepts for `pt-dopatrg` (where the guess `NM Brain Dopamine transporter` retrieved urine dopamine and `SLC6A3` genomic concepts instead). Non-analyte administrative/sample codes (`biopplasma`, `erikois-nä`, `u-proj.nä`) and unidentifiable local codes (`p-hok`, `pt-skoorah`) were appropriately left unmapped. For `cb-to2c`, checking `target_unit` (`%` vs `mol/L`) together with the 12-20 deciles was critical to distinguish volume-fraction O2 content (`40767503`) from molar O2 content (`3004097`)."
+}

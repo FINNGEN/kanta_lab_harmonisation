@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "row_id": 6500,
+      "loinc_name_guess": "First trimester maternal screen panel - Serum"
+    },
+    {
+      "row_id": 6501,
+      "loinc_name_guess": "First trimester maternal screen panel - Serum"
+    },
+    {
+      "row_id": 6502,
+      "loinc_name_guess": "First trimester maternal screen panel - Serum"
+    },
+    {
+      "row_id": 6503,
+      "loinc_name_guess": "First trimester maternal screen panel - Serum"
+    },
+    {
+      "row_id": 6504,
+      "loinc_name_guess": "First trimester maternal screen panel - Serum"
+    },
+    {
+      "row_id": 6505,
+      "loinc_name_guess": "First trimester maternal screen panel - Serum or Plasma"
+    },
+    {
+      "row_id": 6506,
+      "loinc_name_guess": "First trimester maternal screen panel - Serum"
+    }
+  ],
+  "reflection": "All seven rows in group 1145 are local free-text variants of the Finnish first-trimester maternal serum screening for fetal developmental disorders (national code `S-Tr1Seul`, typically bundling PAPP-A and free beta-hCG, plus sometimes a risk calculation). Two data issues stood out: (1) all rows have `value_missing_p` = 100 and no units, likely because these codes function as orderable panel headers whose individual hormone results and risk scores are reported under separate sub-codes; (2) rows 6505 and 6506 lack the `s-` prefix (so `prefix_meaning` is empty), and row 6505 writes `seuranta` (follow-up) instead of `seulonta` (screening) while adding `hormonit`. Knowing whether these codes ever carry sub-result texts or calculated risk interpretations in Kanta would help confirm whether they map strictly to a LOINC order panel or to a summary interpretation term."
+}

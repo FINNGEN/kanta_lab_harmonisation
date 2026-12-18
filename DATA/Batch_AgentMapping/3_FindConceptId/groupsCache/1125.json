@@ -1,0 +1,722 @@
+{
+  "rows": [
+    {
+      "row_id": 5615,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 4.9-10.3 ; in Blood bcs b- prefix ; no glucometer method candidate in Blood for vieritutkimus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5616,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 4.8-9.5 ; in Capillary blood bcs cb- prefix ; no glucometer method stated explicitly beyond pikatesti",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "pikatesti in capillary blood is typically measured by glucometer and this concept has 15.7M records vs 0 for 3040151"
+        }
+      ]
+    },
+    {
+      "row_id": 5617,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 5.6-7.1 ; in Serum or Plasma bcs fp- plasma prefix ; --baseline bcs gluk.ras0 tolerance test 0h timepoint",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5618,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 4.9-10.4 ; in Serum or Plasma bcs fp- plasma prefix ; --2 hours post dose glucose bcs gluk.ras2h in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5619,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs fp- fasting prefix and glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 4.2-5.8 ; in Serum or Plasma bcs fp- plasma prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5620,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glom.suod.nopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 66-109 ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi in TEST_NAME and creatinine inferred when cystatin C is not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 creatinine formula cannot be ruled out from the string alone"
+        },
+        {
+          "omop_concept_id": "36303797",
+          "reason": "CKD-EPI among non black population is commonly mapped for European populations"
+        },
+        {
+          "omop_concept_id": "40771922",
+          "reason": "creatinine is not explicitly written in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 5621,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glom.suod.nopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs ABOVE 72% censored quantitative reporting of eGFR ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi in TEST_NAME with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "unit is missing and CKD-EPI 2021 vs 2009 is not specified"
+        },
+        {
+          "omop_concept_id": "40771922",
+          "reason": "creatinine is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 5622,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and based on 1.73 sq M bcs UNIT ml/min/173m2 and deciles 66-101 ; in Serum, Plasma or Blood standard for GFR ; no formula stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5623,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 49-106 ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava in TEST_NAME with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 vs 2009 is not specified in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "36303797",
+          "reason": "non-black CKD-EPI variant is an alternative without explicit population qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 5624,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 65-106 ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaavalla in TEST_NAME with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 vs 2009 is not specified in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "36303797",
+          "reason": "non-black CKD-EPI variant is an alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 5625,
+      "omop_concept_id": "36660257",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 17-91 ; in Serum, Plasma or Blood standard for GFR ; by Creatinine and Cystatin C-based formula (CKD-EPI) bcs kreatiniini-kystatiinic in TEST_NAME with CKD-EPI inferred from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619026",
+          "reason": "CKD-EPI 2021 combined Creatinine and Cystatin C formula could fit if updated to 2021 equation"
+        }
+      ]
+    },
+    {
+      "row_id": 5626,
+      "omop_concept_id": "36660257",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 12-82 ; in Serum, Plasma or Blood standard for GFR ; by Creatinine and Cystatin C-based formula (CKD-EPI) bcs kreatiniini-kystatiinic in TEST_NAME with CKD-EPI inferred from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619026",
+          "reason": "CKD-EPI 2021 combined Creatinine and Cystatin C formula is an alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 5627,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs deciles 5.9-13.5 matching mmol/l ; in Blood bcs veri in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5628,
+      "omop_concept_id": "46236948",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 4.2-5.5 ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "pikatutkimus is commonly whole blood and 3020491 has 3.9M records vs 0 for 46236948"
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "pikatutkimus could be capillary blood glucometer POCT"
+        },
+        {
+          "omop_concept_id": "3013826",
+          "reason": "glucose rapid tests are sometimes plasma-calibrated"
+        }
+      ]
+    },
+    {
+      "row_id": 5629,
+      "omop_concept_id": "46236948",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 5.4-13.3 ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "vieritesti is typically whole blood and 3020491 has 3.9M records"
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "vieritesti could be capillary blood by glucometer"
+        }
+      ]
+    },
+    {
+      "row_id": 5630,
+      "omop_concept_id": "46236948",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs deciles 5.4-17.9 matching mmol/l ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "vieritesti is typically whole blood and 3020491 has 3.9M records"
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "vieritesti could be capillary blood by glucometer"
+        }
+      ]
+    },
+    {
+      "row_id": 5631,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs glukoosi-koe,oraal.,lyhyt(0,2h) in TEST_NAME and 100% missing values ; Serum or Plasma bcs no specimen stated in code but standard for Finnish OGTT",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5632,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs glukoosi-koe,oraalinen in TEST_NAME and 100% missing values with 2h being standard OGTT duration ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030997",
+          "reason": "duration is not stated in TEST_NAME and no generic Glucose tolerance panel candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 5633,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs glukoosikoe,oraalinen,lyhyt in TEST_NAME (lyhyt denotes 2h OGTT) and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5634,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs glukoosikoe,oraalinen,lyhyt(0,1,2h) in TEST_NAME and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5635,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs glukoosikoe,oraalinen,lyhyt(0,2h) in TEST_NAME and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5636,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours gestational panel bcs glukoosikoe,oraalinen,raskaudenaikainen in TEST_NAME and 100% missing values with 2h standard in Finland ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030753",
+          "reason": "duration is not explicitly stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3003169",
+          "reason": "includes Urine and has 71.9k records, though Finnish gestational OGTT does not test urine"
+        }
+      ]
+    },
+    {
+      "row_id": 5637,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 5.5-9.9 ; in Serum or Plasma bcs p- plasma prefix ; --1 hour post dose glucose bcs toimintakokeissa,1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5638,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 4.5-10.5 ; in Serum or Plasma bcs p- plasma prefix ; --2 hours post dose glucose bcs toimintakokeissa,2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5639,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 4.3-6.9 ; in Serum or Plasma bcs p- plasma prefix ; --baseline bcs toimntakokeissa0m",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5640,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 4.4-5.7 ; in Serum or Plasma bcs p- plasma prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5641,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName Pt-Galaktoosi-koe, puoliintumisaika identifies Galactose half-life [Time], but the candidate list contains only Galactose concentration, excretion, clearance, and presence concepts and no [Time]/half-life concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5642,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerolussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs ABOVE 82% censored quantitative reporting ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "unit is missing and CKD-EPI 2021 vs 2009 is not specified"
+        },
+        {
+          "omop_concept_id": "40771922",
+          "reason": "creatinine is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 5643,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodatusnopeus in TEST_NAME ; [Volume Rate/Area] and based on 1.73 sq M bcs deciles 47-101 matching mL/min/1.73 sq M ; in Serum, Plasma or Blood standard for GFR ; no formula stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5644,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodatusnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 73-106 ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 vs 2009 is not specified in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 5645,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and based on 1.73 sq M bcs deciles 71-110 matching mL/min/1.73 sq M ; in Serum, Plasma or Blood standard for GFR ; no formula stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5646,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 36-101 ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 vs 2009 is not specified in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "36303797",
+          "reason": "non-black CKD-EPI variant is an alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 5647,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M inferred for eGFR (no unit or values in extract) ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "unit and values are absent and CKD-EPI 2021 vs 2009 is not specified"
+        }
+      ]
+    },
+    {
+      "row_id": 5648,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs deciles 25-67 and N[11]/A[397] fit mL/min/1.73 sq M whereas UNIT 1 (0% share) is erroneous ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 vs 2009 is not specified in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 5649,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 35-102 ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 vs 2009 is not specified in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "36303797",
+          "reason": "non-black CKD-EPI variant is an alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 5650,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs reference range [59,] and ABOVE 89% censored quantitative reporting ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 vs 2009 is not specified in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 5651,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs deciles 74-111 matching mL/min/1.73 sq M ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-kaava(p-kreaosatutkimus) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5652,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs ABOVE 76% censored quantitative reporting ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epikaava with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "unit is missing and CKD-EPI 2021 vs 2009 is not specified"
+        }
+      ]
+    },
+    {
+      "row_id": 5653,
+      "omop_concept_id": "46236952",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 43-94 ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (MDRD) bcs mdrd-kaava in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5654,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs ABOVE 80% censored quantitative reporting ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (CKD-EPI) bcs ckd-epikaava with creatinine inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "unit is missing and CKD-EPI 2021 vs 2009 is not specified"
+        }
+      ]
+    },
+    {
+      "row_id": 5655,
+      "omop_concept_id": "3029859",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 31-92 ; in Serum, Plasma or Blood standard for GFR ; by Cystatin C-based formula bcs kystatiinic:stä in TEST_NAME (no Cystatin C CKD-EPI concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "candidate 3029859 does not specify CKD-EPI although TEST_NAME says ckd-epikaavalla"
+        }
+      ]
+    },
+    {
+      "row_id": 5656,
+      "omop_concept_id": "3029859",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs deciles 33-90 matching mL/min/1.73 sq M ; in Serum, Plasma or Blood standard for GFR ; by Cystatin C-based formula bcs kystatiinic:stä in TEST_NAME (no Cystatin C CKD-EPI concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "candidate 3029859 does not specify CKD-EPI although TEST_NAME says ckd-epikaavalla"
+        }
+      ]
+    },
+    {
+      "row_id": 5657,
+      "omop_concept_id": "3029859",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulussuodosnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs UNIT ml/min/173m2 and deciles 14-84.42 ; in Serum, Plasma or Blood standard for GFR ; by Cystatin C-based formula bcs kystatiinic:stä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5658,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulustensuodatusnopeudenmittaus in TEST_NAME ; [Volume Rate/Area] and based on 1.73 sq M bcs UNIT ml/min/173m2 and deciles 39-92 ; in Serum, Plasma or Blood standard for GFR ; no formula stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5659,
+      "omop_concept_id": "46236952",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs glomerulustensuodatusnopeus in TEST_NAME ; [Volume Rate/Area] and /1.73 sq M bcs deciles 46-100 matching mL/min/1.73 sq M ; in Serum, Plasma or Blood standard for GFR ; by Creatinine-based formula (MDRD) bcs mdrd-kaava in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5660,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in TEST_NAME and LongName Pt-Glukoosi-koe ; [Moles/volume] bcs UNIT mmol/l and deciles 5-9.6 ; in Serum or Plasma standard for OGTT glucose results ; single glucose values reported under panel code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007821",
+          "reason": "reference range AF[,6.1] matches fasting/baseline OGTT glucose"
+        },
+        {
+          "omop_concept_id": "3016701",
+          "reason": "upper deciles 8.2-9.6 suggest some records may be 2h post-dose values"
+        }
+      ]
+    },
+    {
+      "row_id": 5661,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs LongName Pt-Glukoosi-koe, oraalinen, lyhyt (lyhyt denotes 2h OGTT) and 99.94% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5662,
+      "omop_concept_id": "3030997",
+      "omop_concept_name": "Glucose tolerance 3 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 3 hours panel bcs LongName Pt-Glukoosi-koe, oraalinen, pitkä (prolonged OGTT) and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029335",
+          "reason": "pitkä OGTT can be 4 hours and no generic Glucose tolerance panel exists in candidates"
+        },
+        {
+          "omop_concept_id": "3030737",
+          "reason": "pitkä OGTT can be 5 hours"
+        }
+      ]
+    },
+    {
+      "row_id": 5663,
+      "omop_concept_id": "3030737",
+      "omop_concept_name": "Glucose tolerance 5 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 5 hours panel bcs LongName Pt-Glukoosi-koe, hypoglykemia (hypoglycemia OGTT is typically 5h) and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029335",
+          "reason": "exact duration is not stated in LongName and could be 4 hours"
+        },
+        {
+          "omop_concept_id": "3030997",
+          "reason": "exact duration is not stated and could be 3 hours"
+        }
+      ]
+    },
+    {
+      "row_id": 5664,
+      "omop_concept_id": "3965035",
+      "omop_concept_name": "Somatotropin and glucose post glucose stimulation panel - Serum or Plasma",
+      "reasoning": "Somatotropin and glucose post glucose stimulation panel bcs LongName Pt-Glukoosi-koe, kasvuhormoni and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616773",
+          "reason": "if only somatotropin is reported in the suppression panel without glucose"
+        }
+      ]
+    },
+    {
+      "row_id": 5665,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in TEST_NAME and LongName Pt-Glukoosi-koe ; [Moles/volume] bcs UNIT mmol/l and deciles 4.7-8.8 ; in Serum or Plasma standard for OGTT glucose results ; single glucose values reported under panel code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007821",
+          "reason": "could represent baseline/fasting glucose of the gestational OGTT"
+        },
+        {
+          "omop_concept_id": "3016701",
+          "reason": "could represent 2h post-dose glucose of the gestational OGTT"
+        }
+      ]
+    },
+    {
+      "row_id": 5666,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours gestational panel bcs LongName Pt-Glukoosi-koe, oraalinen, raskaudenaikainen and 100% missing values with 2h standard in Finland ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030753",
+          "reason": "duration is not explicitly written in LongName"
+        },
+        {
+          "omop_concept_id": "3003169",
+          "reason": "includes Urine and has 71.9k records, though Finnish gestational OGTT does not include urine"
+        }
+      ]
+    },
+    {
+      "row_id": 5667,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs pt-glukoosi-koe(glukoosirasitus),oraalinen,lyhyt in TEST_NAME and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5668,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs pt-glukoosi-koe,oraalinen,lyhyt in TEST_NAME and 100% missing values ; Serum or Plasma bcs laskimoplasma in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5669,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours gestational panel bcs pt-glukoosi-koe,oraalinen,raskaudenaikainen in TEST_NAME and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030753",
+          "reason": "duration is not explicitly written in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3003169",
+          "reason": "includes Urine and has 71.9k records"
+        }
+      ]
+    },
+    {
+      "row_id": 5670,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours gestational panel bcs pt-glukoosi-koe,oraalinen,raskausajandiabetes in TEST_NAME and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030753",
+          "reason": "duration is not explicitly written in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3003169",
+          "reason": "includes Urine and has 71.9k records"
+        }
+      ]
+    },
+    {
+      "row_id": 5671,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours gestational panel bcs pt-glukoosi-koe,raskaudenaikainen in TEST_NAME and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030753",
+          "reason": "duration is not explicitly written in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3003169",
+          "reason": "includes Urine and has 71.9k records"
+        }
+      ]
+    },
+    {
+      "row_id": 5672,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours gestational panel bcs pt-glukoosikoe,oraalinen,raskaudenaikainen in TEST_NAME and 100% missing values ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030753",
+          "reason": "duration is not explicitly written in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3003169",
+          "reason": "includes Urine and has 71.9k records"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 57 of 58 rows in group 1125 (glucose tests, oral glucose tolerance panels, and eGFR tests), leaving only row 5641 (`pt-gal-r3`, Galactose half-life) unmapped because no Galactose `[Time]` / half-life candidate was retrieved. Key candidate gaps observed: (1) no generic `Glucose tolerance panel - Serum or Plasma` (without a fixed hour duration) for rows 5632, 5662, and 5663 (`oraalinen`, `pitkä`, `hypoglykemia`); (2) no `Cystatin C-based formula (CKD-EPI)` GFR concept for rows 5655 and 5656, requiring fallback to `3029859` (`Cystatin C-based formula/1.73 sq M`); and (3) for row 5664 (`pt-gluk-r5`), the earlier pass guessed `Glucose and Growth hormone...` which is named `Somatotropin and glucose...` (`3965035`) in LOINC. Also, row 5648 had a clearly erroneous `UNIT` (`1` at 0% share) contradicted by values `25-67`, and rows 5660/5665 reported single `mmol/l` glucose measurements under OGTT panel codes (`pt-gluk-r1`, `pt-gluk-r6`)."
+}

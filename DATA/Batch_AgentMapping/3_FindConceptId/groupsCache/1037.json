@@ -1,0 +1,560 @@
+{
+  "rows": [
+    {
+      "row_id": 1644,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs ct and gc in -ctgcnh,tk and identical n=154 to sibling component rows 1645-1646 ; in Specimen bcs no specimen prefix in -ctgcnh,tk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "nh means nucleic acid and could represent rRNA panel by NAA with probe detection"
+        },
+        {
+          "omop_concept_id": "3036736",
+          "reason": "if reported as a single combined presence result rather than an order panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1645,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs ct and nh in -ctnh,tk ; [Presence] bcs pos_neg_p shows POS 5%, NEG 95% ; in Specimen bcs no specimen prefix in -ctnh,tk ; by NAA with probe detection bcs nh (nucleic acid test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1646,
+      "omop_concept_id": "3011371",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs gc and nh in -gcnh,tk ; [Presence] bcs pos_neg_p shows NEG 100% ; in Specimen bcs no specimen prefix in -gcnh,tk ; by NAA with probe detection bcs nh (nucleic acid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045028",
+          "reason": "nh means nucleic acid and could represent rRNA [Presence] in Specimen by NAA with probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 1647,
+      "omop_concept_id": "3004309",
+      "omop_concept_name": "Sample hemolyzed [Presence] of Serum or Plasma Qualitative",
+      "reasoning": "Sample hemolyzed bcs näyt and hem in -näythem ; [Presence] Qualitative bcs sample hemolysis indicator with no numeric values ; of Serum or Plasma bcs closest LOINC sample hemolysis concept though no specimen prefix stated in -näythem",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4039373",
+          "reason": "SNOMED Examination of specimen for hemolysis fits unspecified specimen if not restricted to serum or plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 1648,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "-näytkäs (näytteen käsittely, specimen handling) is a local specimen-handling/administrative workflow code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1649,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs cytology cell-block examination in -sytoblok ; in Specimen bcs no specimen prefix in -sytoblok ; by Cyto stain bcs syto in -sytoblok",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1650,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs urgent (kiir) cytology examination in -sytokiir ; in Specimen bcs no specimen prefix in -sytokiir ; by Cyto stain bcs syto in -sytokiir",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1651,
+      "omop_concept_id": "40481511",
+      "omop_concept_name": "Asthma control test",
+      "reasoning": "Asthma control test bcs astmatesti and value_deciles [14..24] matching the 5-25 ACT score range (UNIT u reflects generic score units)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1652,
+      "omop_concept_id": "40481511",
+      "omop_concept_name": "Asthma control test",
+      "reasoning": "Asthma control test bcs astmatesti and value_deciles [12..25] matching the 5-25 ACT score range",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1653,
+      "omop_concept_id": "40481511",
+      "omop_concept_name": "Asthma control test",
+      "reasoning": "Asthma control test bcs astmatesti,tk and value_deciles [13..24] matching the 5-25 ACT score range",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1654,
+      "omop_concept_id": "3041426",
+      "omop_concept_name": "Ketones [Moles/volume] in Blood",
+      "reasoning": "Ketones bcs keto in b-keto/pik ; [Moles/volume] bcs UNIT mmol/l and value_deciles [0..0.4] ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092084",
+          "reason": "point-of-care blood ketone tests (/pik) usually measure beta-hydroxybutyrate specifically"
+        },
+        {
+          "omop_concept_id": "3007268",
+          "reason": "has by Test strip method for /pik, though specimen is Serum or Plasma rather than Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1655,
+      "omop_concept_id": "3041426",
+      "omop_concept_name": "Ketones [Moles/volume] in Blood",
+      "reasoning": "Ketones bcs keto in b-keto/pik ; [Moles/volume] bcs UNIT mmol/l and value_deciles [0..0.6] ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092084",
+          "reason": "point-of-care blood ketone tests (/pik) usually measure beta-hydroxybutyrate specifically"
+        },
+        {
+          "omop_concept_id": "3007268",
+          "reason": "has by Test strip method for /pik, though specimen is Serum or Plasma rather than Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1656,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt,tk ; [Mass/volume] bcs standard Troponin T quantity and pos_neg_p BELOW 89% indicating censored numeric results ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "primary-care ,tk blood troponin T could be a rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 1657,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-notto (bone marrow näytteenotto, specimen collection) is a local specimen-collection procedure/administrative code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1658,
+      "omop_concept_id": "46235748",
+      "omop_concept_name": "Erythrocytes.hypochromic/Erythrocytes in Blood by Automated count",
+      "reasoning": "Erythrocytes.hypochromic/Erythrocytes bcs e-hypokr and reference_ranges AM[0,4] with UNIT % and value_deciles [0.6..7.6] ; in Blood bcs erythrocytes in blood ; by Automated count bcs only quantitative candidate for this component",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1659,
+      "omop_concept_id": "3012512",
+      "omop_concept_name": "Microscopic observation [Identifier] in Sputum by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs cytology examination in ex-syto-1 ; in Sputum bcs ex- prefix (expectorate) ; by Cyto stain bcs syto in ex-syto-1",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1660,
+      "omop_concept_id": "3012512",
+      "omop_concept_name": "Microscopic observation [Identifier] in Sputum by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs cytology examination in ex-syto-1c ; in Sputum bcs ex- prefix (expectorate) ; by Cyto stain bcs syto in ex-syto-1c",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1661,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ly-sytotuo represents cytokine production in lymphocytes, but the candidate list only offers generic Cytokines [Presence] in Specimen/Serum or SNOMED Cytokine assay without the lymphocyte production system",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1662,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "n-otto (näytteenotto, specimen collection) is a local specimen-collection administrative/procedure code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1663,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "n.otto (näytteenotto, specimen collection) is a local specimen-collection administrative/procedure code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1664,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "notto,tyks (näytteenotto, specimen collection at TYKS) is a local specimen-collection administrative/procedure code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1665,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "notto/eris (näytteenotto, specimen collection) is a local specimen-collection administrative/procedure code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1666,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "näyt.ot-1 (näytteenotto, specimen collection) is a local specimen-collection administrative/procedure code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1667,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "näytekulje (näytekuljetus, specimen transport) is a local logistics/administrative code, not a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1668,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "näytteenlausunto (specimen report/statement) is a local administrative/reporting code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1669,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "näytteenottojakäsittel (specimen collection and handling) is a local administrative/procedure code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1670,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "näytteenottomaksu (specimen collection fee) is a billing/administrative code, not a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1671,
+      "omop_concept_id": "3026893",
+      "omop_concept_name": "Collection duration of Specimen",
+      "reasoning": "Collection duration bcs UNIT h and value_deciles [2..8] indicating duration in hours (e.g. bladder incubation time recorded under ottotapa) ; of Specimen bcs no specimen stated in ottotapa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016750",
+          "reason": "2-8 hour duration under ottotapa typically represents urine bladder incubation or collection duration, though code does not state urine"
+        }
+      ]
+    },
+    {
+      "row_id": 1672,
+      "omop_concept_id": "3042242",
+      "omop_concept_name": "Collection method - Specimen",
+      "reasoning": "Collection method bcs ottotapa (specimen collection method) with no numeric unit/values ; Specimen bcs no specimen stated in ottotapa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025954",
+          "reason": "if used predominantly for urinalysis collection method, though code does not specify urine"
+        }
+      ]
+    },
+    {
+      "row_id": 1673,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs srtep (typo for strep) in ps-srtep,tk and methodless throat strep antigen candidate ; [Presence] bcs pos_neg_p NEG 83% ; in Throat bcs ps- prefix (pharyngeal secretion)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "could be throat culture if ps-srtep,tk orders culture rather than rapid antigen, though -Vi is absent"
+        },
+        {
+          "omop_concept_id": "40763543",
+          "reason": "could be NAA probe detection if molecular throat strep test is used"
+        }
+      ]
+    },
+    {
+      "row_id": 1674,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-notto-h (patient specimen collection) is a local administrative/procedure code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1675,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-notto2 (patient specimen collection) is a local administrative/procedure code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1676,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-näytteenotto,päivystys (emergency patient specimen collection) is a local administrative/procedure code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1677,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-vai-tk is too truncated/ambiguous (vai) to identify any laboratory analyte or measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1678,
+      "omop_concept_id": "3007268",
+      "omop_concept_name": "Ketones [Moles/volume] in Serum or Plasma by Test strip",
+      "reasoning": "Ketones bcs keto in s-keto,tk ; [Moles/volume] bcs value_deciles [0.1..0.4] matching mmol/L ; in Serum or Plasma bcs s- prefix ; by Test strip bcs only [Moles/volume] in Serum or Plasma candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004707",
+          "reason": "has no unstated Test strip method, though loses the Serum or Plasma specimen"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "plain Ketones [Moles/volume] in Serum or Plasma without Test strip is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1679,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs tr1tutk (1st trimester screening) in s-tr1tutk ; Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1680,
+      "omop_concept_id": "3021269",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Other stain",
+      "reasoning": "Microscopic observation [Identifier] bcs gastric biopsy histology in ts-gas1-tk ; in Tissue bcs ts- prefix ; by Other stain bcs non-cytology tissue histology stain (Light microscopy / Gastric tissue not in candidates)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024198",
+          "reason": "Giemsa stain is commonly used on gastric biopsies for Helicobacter pylori"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "candidate list lacks Gastric tissue and Light microscopy / H&E stain concepts"
+        }
+      ]
+    },
+    {
+      "row_id": 1681,
+      "omop_concept_id": "3021269",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Other stain",
+      "reasoning": "Microscopic observation [Identifier] bcs gastric biopsy histology in ts-gasttk ; in Tissue bcs ts- prefix ; by Other stain bcs non-cytology tissue histology stain (Light microscopy / Gastric tissue not in candidates)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024198",
+          "reason": "Giemsa stain is commonly used on gastric biopsies for Helicobacter pylori"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "candidate list lacks Gastric tissue and Light microscopy / H&E stain concepts"
+        }
+      ]
+    },
+    {
+      "row_id": 1682,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-näytker (tissue specimen collection) is a local specimen-collection administrative/procedure code with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1683,
+      "omop_concept_id": "3026439",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs cytology cell-block in ts-sytobl ; in Tissue bcs ts- prefix ; by Cyto stain bcs syto in ts-sytobl",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1684,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs ct and gc and nh (nucleic acid) in u-ctgcnh,tk (DNA Urine panel absent from candidates) ; Urine bcs u- prefix ; by NAA with probe detection bcs nh",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045281",
+          "reason": "DNA [Presence] in Urine if reported as a single combined result rather than a panel"
+        },
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel but loses the explicit u- Urine specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1685,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs ct and nh in u-ctnho,tk ; [Presence] bcs -o suffix and pos_neg_p POS 5%, NEG 95% ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031356",
+          "reason": "nh means nucleic acid and could represent rRNA [Presence] in Urine by NAA with probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 1686,
+      "omop_concept_id": "3003510",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs gc and nh in u-gcnho,tk ; [Presence] bcs -o qualitative suffix ; in Urine bcs u- prefix ; by NAA with probe detection bcs nh",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763311",
+          "reason": "nh means nucleic acid and could represent rRNA [Presence] in Urine by NAA with probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 1687,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs closest urine toxicology screening panel for u-intoks (intoxication screen) ; Urine bcs u- prefix ; by Screen method bcs screening nature of intoxication panel",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013344",
+          "reason": "Toxic substance identified in Urine if a single text result naming the toxicant rather than a panel"
+        },
+        {
+          "omop_concept_id": "1469562",
+          "reason": "Drug toxicology panel covers medications beyond drugs of abuse, though specimen is unspecified"
+        }
+      ]
+    },
+    {
+      "row_id": 1688,
+      "omop_concept_id": "3008116",
+      "omop_concept_name": "Ketones [Moles/volume] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in u-keto,tk ; [Moles/volume] bcs value_deciles [0..0.1] (59% numeric) and reference_ranges [,0] matching mmol/L ; in Urine bcs u- prefix ; by Test strip bcs only [Moles/volume] in Urine candidate and NEG 31% dipstick reporting",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Ketones [Presence] in Urine if treated as qualitative despite 59% numeric values"
+        },
+        {
+          "omop_concept_id": "3004707",
+          "reason": "Ketones [Moles/volume] in Specimen without Test strip method, though loses Urine specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1689,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-keto-de cannot be reliably identified: value_deciles [1174..1673] are tightly clustered and contradict ordinary urine ketone concentrations, and the -de suffix is unexplained",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1690,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in u-keto-pi ; [Presence] bcs value_missing_p 86.94% and pos_neg_p POS 15%, NEG 83% ; in Urine bcs u- prefix ; by Test strip bcs -pi (pikatesti, rapid dipstick test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1691,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in u-keto-pika ; [Presence] bcs value_missing_p 86.23% and pos_neg_p POS 17%, NEG 80% ; in Urine bcs u- prefix ; by Test strip bcs -pika (pikatesti, rapid dipstick test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1692,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-näytk10 (urine specimen handling) is a local specimen-handling/administrative workflow code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1693,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-näytkäs (urine specimen handling) is a local specimen-handling/administrative workflow code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1694,
+      "omop_concept_id": "3015749",
+      "omop_concept_name": "Type of Urine collection method",
+      "reasoning": "Type of Urine collection method bcs u- prefix (Urine) and ottotap (ottotapa, collection method)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025954",
+          "reason": "Urinalysis specimen collection method has higher record_count, though code does not specify urinalysis"
+        }
+      ]
+    },
+    {
+      "row_id": 1695,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs oks (oximetry/oxygen saturation) in vb-het-oks ; in Venous blood bcs vb- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235392",
+          "reason": "if vb-het-oks measures hemoglobin by oximetry in venous blood"
+        },
+        {
+          "omop_concept_id": "42869600",
+          "reason": "explicit Pure mass fraction (%) version of Oxygen saturation in Venous blood"
+        }
+      ]
+    }
+  ],
+  "reflection": "Of the 52 rows in group 1037, 32 could be mapped and 20 were left unmapped. Sixteen of the unmapped rows are clearly local administrative, billing, logistics, or specimen-collection/handling workflow codes (`n-otto`, `bm-notto`, `näytteenottomaksu`, `näytekulje`, `-näytkäs`, `u-näytkäs`, etc.), while `pt-vai-tk` and `u-keto-de` (tight values `1174-1673`) could not be identified and `ly-sytotuo` lacked a lymphocyte cytokine-production concept in the candidate list. Several candidate gaps forced compromises: plain `Ketones [Moles/volume] in Serum or Plasma` (for `s-keto,tk`) and `Ketones [Moles/volume] in Urine` (for `u-keto,tk`) were absent so `by Test strip` concepts had to be chosen; `Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urine` was missing so `u-ctgcnh,tk` fell back to the `rRNA panel`; `Toxicology panel - Urine` was missing for `u-intoks`; and `Gastric tissue` / `Light microscopy` was missing for `ts-gas1-tk`/`ts-gasttk` (where the guess `by Light microscopy` failed to retrieve histology concepts and `by Other stain` was used instead of `by Cyto stain`). Notably, `ottotapa` with unit `h` and values `2-8` (row 1671) cleanly separated from bare `ottotapa` (row 1672) into `Collection duration` vs `Collection method`."
+}

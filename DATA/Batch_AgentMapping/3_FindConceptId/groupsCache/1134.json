@@ -1,0 +1,168 @@
+{
+  "rows": [
+    {
+      "row_id": 6061,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs p-k in TEST_NAME ; [Moles/volume] bcs value_deciles 3.3-4.5 and ref range AM[3.5,4.8] fit mmol/L ; in Serum or Plasma bcs p- prefix means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6062,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs p-krea in TEST_NAME ; [Moles/volume] bcs value_deciles 58-180 and ref range AM[60,100] fit umol/L ; in Serum or Plasma bcs p- prefix means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6063,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs p-na in TEST_NAME ; [Moles/volume] bcs value_deciles 130-144 and ref range AM[137,144] fit mmol/L ; in Serum or Plasma bcs p- prefix means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6064,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Presence] bcs value_missing_p 95.45 and pos_neg_p POS 10%, NEG 48% ; in Urine bcs u- prefix means urine ; by Test strip bcs pika (rapid test) in u-seul-pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6065,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ket in TEST_NAME ; [Presence] bcs value_missing_p 95.09 and pos_neg_p POS 10%, NEG 47% ; in Urine bcs u- prefix means urine ; by Test strip bcs pika (rapid test) in u-seul-pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6066,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leuk in urine screening dipstick TEST_NAME ; [Presence] bcs value_missing_p 81.31 and pos_neg_p POS 40%, NEG 29% ; in Urine bcs u- prefix means urine ; by Test strip bcs pika (rapid test) in u-seul-pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6067,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 10%, NEG 49% ; in Urine bcs u- prefix means urine ; by Test strip bcs pika (rapid test) in u-seul-pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6068,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot in TEST_NAME ; [Presence] bcs value_missing_p 86.01 and pos_neg_p POS 33%, NEG 31% ; in Urine bcs u- prefix means urine ; by Test strip bcs pika (rapid test) in u-seul-pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6069,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs veri (blood) in urine dipstick TEST_NAME ; [Presence] bcs value_missing_p 84.56 and pos_neg_p POS 41%, NEG 26% ; in Urine bcs u- prefix means urine ; by Test strip bcs pika (rapid test) in u-seul-pika",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6070,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs bld (blood) in urine screening TEST_NAME ; [Presence] bcs pos_neg_p POS 35%, NEG 45% and ordinal deciles 1-3 (1+ to 3+) ; in Urine bcs u- prefix means urine ; no method stated in u-seulont",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "u-seulont (urine screening) with ordinal 1-3 values and POS/NEG text is typically performed by test strip, though TEST_NAME does not state the method"
+        }
+      ]
+    },
+    {
+      "row_id": 6071,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glu in TEST_NAME ; [Presence] bcs value_missing_p 96.24 and pos_neg_p NEG 95% ; in Urine bcs u- prefix means urine ; no method stated in u-seulont",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "u-seulont (urine screening) is typically performed by test strip, though TEST_NAME does not state the method"
+        }
+      ]
+    },
+    {
+      "row_id": 6072,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ket in TEST_NAME ; [Presence] bcs value_missing_p 85.65 and pos_neg_p NEG 83% ; in Urine bcs u- prefix means urine ; no method stated in u-seulont",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "u-seulont (urine screening) is typically performed by test strip, though TEST_NAME does not state the method"
+        }
+      ]
+    },
+    {
+      "row_id": 6073,
+      "omop_concept_id": "1091414",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine",
+      "reasoning": "Leukocyte esterase bcs leu in urine screening TEST_NAME ; [Presence] bcs pos_neg_p NEG 56% and ordinal deciles 1-4 (1+ to 4+) ; in Urine bcs u- prefix means urine ; no method stated in u-seulont",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "u-seulont (urine screening) with ordinal 1-4 values and NEG text is typically performed by test strip and 1091414 has record_count 0, though TEST_NAME does not state the method"
+        }
+      ]
+    },
+    {
+      "row_id": 6074,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nit in TEST_NAME ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 90% ; in Urine bcs u- prefix means urine ; no method stated in u-seulont",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "u-seulont (urine screening) is typically performed by test strip, though TEST_NAME does not state the method"
+        }
+      ]
+    },
+    {
+      "row_id": 6075,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph in TEST_NAME and value_deciles 5-7 ; in Urine bcs u- prefix means urine ; no method stated in u-seulont",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "value_deciles in 0.5 pH steps (5 to 7) fit a test strip (manual or automated), though TEST_NAME does not state the method"
+        }
+      ]
+    },
+    {
+      "row_id": 6076,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs pro in TEST_NAME ; [Presence] bcs pos_neg_p POS 23%, NEG 71% and ordinal deciles 1-3 (1+ to 3+) ; in Urine bcs u- prefix means urine ; no method stated in u-seulont",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "u-seulont (urine screening) with ordinal 1-3 values and POS/NEG text is typically performed by test strip, though TEST_NAME does not state the method"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 16 rows in group 1134 were mapped using in-target LOINC concepts: three plasma electrolyte/creatinine rapid-panel components (`p-neste-pika,*`), six rapid urine screening strip components (`u-seul-pika,*`), and seven urine screening components (`u-seulont,*`). For `p-neste-pika,p-na` (row 6063), the automated suffix decoder misread `-na` (Natrium/Sodium) as `Native preparation`, which was ignored based on the analyte name and sodium value distribution. For `u-seulont,*` (rows 6070-6076), the earlier pass guessed `by Test strip` on every row even though `u-seulont` does not state a method (unlike `u-seul-pika` which includes `pika`), so methodless LOINC concepts were chosen with `by Test strip` noted as alternatives; notably, `Leukocyte esterase [Presence] in Urine` (1091414) has zero record_count in OHDSI compared with 121M for the test-strip concept. Also note that in `u-seulont,bld`, `u-seulont,leu`, and `u-seulont,pro`, `value_deciles` of 1-3 or 1-4 reflect ordinal dipstick `+` grades rather than continuous concentrations."
+}

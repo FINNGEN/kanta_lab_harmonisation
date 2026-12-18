@@ -1,0 +1,559 @@
+{
+  "rows": [
+    {
+      "row_id": 496,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in (pikahb) ; [Mass/volume] bcs value_deciles 99-148 fit g/L ; in Blood bcs no specimen stated in code and Blood is standard for hemoglobin",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 497,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs afosmaksa1 (afos = alkaline phosphatase, maksa = liver, 1 = isoenzyme 1) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 31-156 and ref AF[0,68] ; in Serum or Plasma bcs no specimen stated in code and Serum or Plasma is standard for AFOS isoenzymes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 498,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs afosmaksa1 ; [Enzymatic activity/volume] bcs deciles 32-123 and ref AF[0,68] AM[0,67] match U/L ; in Serum or Plasma bcs no specimen stated in code and Serum or Plasma is standard for AFOS isoenzymes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 499,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs afosmaksa2 (afos = alkaline phosphatase, maksa = liver, 2 = isoenzyme 2) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 4-65 and ref AF[0,12] ; in Serum or Plasma bcs no specimen stated in code and Serum or Plasma is standard for AFOS isoenzymes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 500,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs afosmaksa2 ; [Enzymatic activity/volume] bcs deciles 4-43 and ref AF[0,12] AM[0,12] match U/L ; in Serum or Plasma bcs no specimen stated in code and Serum or Plasma is standard for AFOS isoenzymes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 501,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local frozen-specimen or administrative aliquot code (pakk-e in b-pakk-e), not an identifiable laboratory analyte, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 502,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs pvk+kd in b-pvk+kd (pvk = perusverenkuva/CBC, kd = koneellinen diffi/automated differential) ; Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 503,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs pvk+tk in b-pvk+tk (pvk = perusverenkuva, t = trombosyytit, k = koneellinen diffi) ; Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761511",
+          "reason": "If k in +tk means automated counting without differential rather than automated differential"
+        }
+      ]
+    },
+    {
+      "row_id": 504,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pvk in b-pvk-päi (pvk = perusverenkuva, päi = päivystys/stat) ; Blood bcs b- prefix ; by Automated count bcs only CBC-without-differential Blood LOINC panel in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 505,
+      "omop_concept_id": "40760892",
+      "omop_concept_name": "CBC W Ordered Manual Differential panel - Blood",
+      "reasoning": "CBC W Ordered Manual Differential panel bcs pvktmdl in b-pvktmdl (pvk = CBC, t = platelets, md = manuaalinen diffi/manual differential) ; Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870592",
+          "reason": "Trailing l in pvktmdl is unclear and method-unspecified CBC with differential may be safer if md is not an ordered manual diff"
+        }
+      ]
+    },
+    {
+      "row_id": 506,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-tvk+r is Complete Blood Count with differential (tvk) plus Reticulocytes (+r); the candidate list contains only separate CBC+Differential panels and Reticulocytes panel - Blood, with no combined panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 507,
+      "omop_concept_id": "3016750",
+      "omop_concept_name": "Collection duration of Urine",
+      "reasoning": "Collection duration bcs aika(s) (aika = duration, s = seconds) ; of Urine bcs cu- prefix (collected urine) and UNIT s with deciles 25080-36000 s (7-10 h overnight collection)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 508,
+      "omop_concept_id": "3016750",
+      "omop_concept_name": "Collection duration of Urine",
+      "reasoning": "Collection duration bcs aika(s) ; of Urine bcs cu- prefix (collected urine) and deciles 27660-37200 matching seconds (7.7-10.3 h)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 509,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local frozen-specimen or administrative sample code (pakkasl in f-pakkasl), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 510,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local frozen-specimen storage code (pak-8 in fs-pak-8, likely -80C freezer serum), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 511,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local frozen-specimen storage code (pak7 in fs-pak7, likely -70C freezer serum), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 512,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local research frozen-specimen code (ttpak11 in fs-ttpak11), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 513,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local research frozen-specimen code (ttpakmu in fs-ttpakmu), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 514,
+      "omop_concept_id": "35959625",
+      "omop_concept_name": "JAK1 (Janus kinase 1) gene variant measurement",
+      "reasoning": "JAK1 gene variant measurement bcs TEST_NAME jak1; no LOINC or in_target candidate exists for JAK1 so OMOP Genomic out-of-target concept 35959625 is chosen (gap in target)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "19643435",
+          "reason": "jak1 could represent JAK1 gene rearrangement testing rather than point variant/mutation analysis"
+        }
+      ]
+    },
+    {
+      "row_id": 515,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local frozen-specimen or administrative sample code (pakk-si in p-pakk-si), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 516,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in pika-hb ; [Mass/volume] bcs UNIT g/l and deciles 99-152 ; in Blood bcs no specimen prefix in pika-hb and Blood is standard for hemoglobin",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 517,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in pika-hb ; [Mass/volume] bcs deciles 91-147 fit g/L ; in Blood bcs no specimen prefix in pika-hb and Blood is standard for hemoglobin",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 518,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs k in pika-k ; [Moles/volume] bcs UNIT mmol/l and deciles 3.4-4.8 ; in Blood bcs no specimen prefix in pika-k and rapid POC electrolytes are typically whole blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235078",
+          "reason": "Specimen is unstated in pika-k, so Serum, Plasma or Blood fits if specimen varies"
+        },
+        {
+          "omop_concept_id": "3023103",
+          "reason": "If this rapid test is run on serum or plasma rather than whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 519,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea in pika-krea ; [Moles/volume] bcs UNIT umol/l and deciles 49-183 ; in Blood bcs no specimen prefix in pika-krea and rapid POC chemistry is typically whole blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "Specimen is unstated in pika-krea, so Serum, Plasma or Blood fits if specimen varies"
+        },
+        {
+          "omop_concept_id": "3020564",
+          "reason": "If this rapid test is run on serum or plasma rather than whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 520,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs na in pika-na (ignoring false suffix_meaning Native preparation) ; [Moles/volume] bcs UNIT mmol/l and deciles 131-144 ; in Blood bcs no specimen prefix in pika-na and rapid POC electrolytes are typically whole blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235784",
+          "reason": "Specimen is unstated in pika-na, so Serum, Plasma or Blood fits if specimen varies"
+        },
+        {
+          "omop_concept_id": "3019550",
+          "reason": "If this rapid test is run on serum or plasma rather than whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 521,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in pika-tnt ; [Mass/volume] bcs pos_neg_p BELOW 78% (>=50% censored numeric) and ref AF[0,0.03] AM[0,0.03] (ug/L) ; in Serum, Plasma or Blood bcs no specimen stated in pika-tnt ; by Rapid immunoassay bcs pika (rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "High record_count (11.4M) Blood concept if rapid immunoassay method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 522,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in pikatnt ; [Mass/volume] bcs pos_neg_p BELOW 91% (>=50% censored numeric) ; in Serum, Plasma or Blood bcs no specimen stated in pikatnt ; by Rapid immunoassay bcs pika (rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "High record_count (11.4M) Blood concept if rapid immunoassay method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 523,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unidentifiable local patient-level code (taksim1 in pt-taksim1) with no values, unit, or matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 524,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unidentifiable local patient-level code (taksim3 in pt-taksim3) with no values, unit, or matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 525,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs afmaks1 (af = AFOS, maks = liver, 1 = isoenzyme 1) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 24-114 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 526,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs afmaks2 (af = AFOS, maks = liver, 2 = isoenzyme 2) ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 3-36 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 527,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs cea in s-ceakym (kym = local lab suffix) ; [Mass/volume] bcs UNIT ug/l and deciles 1.4-12.8 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 528,
+      "omop_concept_id": "3015531",
+      "omop_concept_name": "Creatine kinase.macromolecular [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.macromolecular bcs ckmakr in s-ckmakr (ck = creatine kinase, makr = macro-CK) ; [Enzymatic activity/volume] bcs pos_neg_p BELOW 94% confirms quantitative and CK isoenzymes are reported in U/L ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 529,
+      "omop_concept_id": "3035400",
+      "omop_concept_name": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver bcs maksa in s-maksa (Finnish shorthand for liver AFOS fraction as in s-maksa1/2) ; [Enzymatic activity/volume] bcs standard enzyme reporting in U/L (no unit/values present) ; in Serum or Plasma bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013094",
+          "reason": "Without afos in the name or values, s-maksa could be a hepatic function panel rather than liver AFOS"
+        }
+      ]
+    },
+    {
+      "row_id": 530,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs maksa-1 in s-maksa-1 and deciles 30.2-100.3 matching liver AFOS 1 ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 531,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs maksa-2 in s-maksa-2 and deciles 4-18.2 matching liver AFOS 2 ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 532,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs maksa1 in s-maksa1 and deciles 35-154 matching liver AFOS 1 ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 533,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs maksa2 in s-maksa2 and deciles 4-46 matching liver AFOS 2 ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 534,
+      "omop_concept_id": "3013094",
+      "omop_concept_name": "Hepatic function 2000 panel - Serum or Plasma",
+      "reasoning": "Hepatic function panel bcs maksap in s-maksap (maksa = liver, p = paketti/panel) ; Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026863",
+          "reason": "Alternative LOINC hepatic function panel definition (1996 vs 2000)"
+        },
+        {
+          "omop_concept_id": "4098135",
+          "reason": "Generic SNOMED Hepatic function panel if exact LOINC 2000 component set is not matched"
+        }
+      ]
+    },
+    {
+      "row_id": 535,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local frozen-specimen storage code (pakast7 in s-pakast7, -70C frozen serum), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 536,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local frozen-specimen storage code (pakaste in s-pakaste, frozen serum), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 537,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local frozen-specimen storage code (pakkase in s-pakkase, frozen serum), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 538,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local frozen-specimen storage code (pakkasv in s-pakkasv, freezer storage serum), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 539,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local research frozen-specimen code (ttpaka in s-ttpaka), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 540,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local frozen-specimen or administrative semen sample code (pakd in sp-pakd), not a laboratory analyte measurement, and no candidate matches",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 541,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tupakka with UNIT u/24h and deciles 0-10 represents cigarettes smoked per day, and the candidate list lacks that concept (only pack-years, PhenX protocols, and panels are present)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 542,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tupakka without unit/values represents tobacco smoking status, and the candidate list lacks standard Tobacco smoking status (only PhenX protocols and Tobacco use panel are present)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 543,
+      "omop_concept_id": "3017754",
+      "omop_concept_name": "Calcium/Creatinine [Molar ratio] in Urine",
+      "reasoning": "Calcium/Creatinine bcs cakre in u-cakre ; [Molar ratio] bcs Finnish SI convention for U-Ca/Krea is mmol/mmol (no unit or deciles present) ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002481",
+          "reason": "If the laboratory reports calcium/creatinine as a mass ratio rather than SI molar ratio"
+        }
+      ]
+    },
+    {
+      "row_id": 544,
+      "omop_concept_id": "3004562",
+      "omop_concept_name": "Bacteria [Presence] in Urine sediment by Light microscopy",
+      "reasoning": "Bacteria bcs bakt in u-sakka,bakt ; [Presence] bcs pos_neg_p POS 69% + NEG 15% (84% >= 80%) and value_missing_p 80.91 ; in Urine sediment bcs u-sakka ; by Light microscopy bcs urine sediment microscopy implied by sakka and standard LOINC term",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092182",
+          "reason": "by Microscopy adds slightly less method specificity than by Light microscopy, though record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 545,
+      "omop_concept_id": "3035124",
+      "omop_concept_name": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Erythrocytes bcs eryt in u-sakka,eryt ; [#/area] bcs UNIT u/field and deciles 0-7 ; in Urine sediment bcs u-sakka ; by Microscopy high power field bcs u/field and ref AF[0,2] AM[0,2] fit HPF",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092445",
+          "reason": "Methodless LOINC equivalent if HPF microscopy method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 546,
+      "omop_concept_id": "3035124",
+      "omop_concept_name": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Erythrocytes bcs eryt in u-sakka,eryt ; [#/area] bcs ref AF[0,2] AM[0,2] and pos_neg_p ABOVE 47% (numeric cutoffs) ; in Urine sediment bcs u-sakka ; by Microscopy high power field bcs ref [0,2] per field fits HPF",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092445",
+          "reason": "Methodless LOINC equivalent if HPF microscopy method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 547,
+      "omop_concept_id": "3035583",
+      "omop_concept_name": "Leukocytes [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Leukocytes bcs leuk in u-sakka,leuk ; [#/area] bcs UNIT u/field and deciles 0-10 ; in Urine sediment bcs u-sakka ; by Microscopy high power field bcs u/field and ref AF[0,4] AM[0,4] fit HPF",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092217",
+          "reason": "Methodless LOINC equivalent if HPF microscopy method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 548,
+      "omop_concept_id": "3035583",
+      "omop_concept_name": "Leukocytes [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Leukocytes bcs leuk in u-sakka,leuk ; [#/area] bcs ref AF[0,4] AM[0,4] and pos_neg_p ABOVE 55% (>=50% censored numeric) ; in Urine sediment bcs u-sakka ; by Microscopy high power field bcs ref [0,4] per field fits HPF",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092217",
+          "reason": "Methodless LOINC equivalent if HPF microscopy method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 549,
+      "omop_concept_id": "3005658",
+      "omop_concept_name": "Casts [#/area] in Urine sediment by Microscopy low power field",
+      "reasoning": "Casts bcs lier in u-sakka,lier (lieriöt = casts) ; [#/area] bcs 94% numeric values (deciles all 0) ; in Urine sediment bcs u-sakka ; by Microscopy low power field bcs standard LPF counting for casts",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009292",
+          "reason": "If casts were counted per high power field rather than low power field"
+        }
+      ]
+    },
+    {
+      "row_id": 550,
+      "omop_concept_id": "43055190",
+      "omop_concept_name": "Macrophages [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Macrophages bcs makrof in u-sakka,makrof ; [#/area] bcs 95% numeric values (deciles all 0) ; in Urine sediment bcs u-sakka ; by Microscopy high power field bcs standard HPF counting for urine sediment cells",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 551,
+      "omop_concept_id": "40761543",
+      "omop_concept_name": "Other elements [Identifier] in Urine sediment by Light microscopy",
+      "reasoning": "Other elements bcs muuta in u-sakka,muuta ; [Identifier] bcs standard LOINC observation property for other sediment elements ; in Urine sediment bcs u-sakka ; by Light microscopy bcs urine sediment microscopy implied by sakka",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761542",
+          "reason": "Methodless concept, though it lacks a bracketed property"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 1013 Reflection\n\n- **Mapped rows:** 39 of 56 rows were mapped, covering hemoglobin (`(pikahb)`, `pika-hb`), POC electrolytes/creatinine (`pika-k`, `pika-krea`, `pika-na`), rapid Troponin T (`pika-tnt`, `pikatnt` using `BELOW` censoring and `0.03` cutoff to confirm quantitative `[Mass/volume]` + rapid immunoassay), AFOS liver isoenzymes (`afosmaksa*`, `s-afmaks*`, `s-maksa*`), `s-ceakym`, `s-ckmakr`, `s-maksap`, CBC panels (`b-pvk*`), urine collection duration (`cu-aika(s)`), `u-cakre`, and urine sediment elements (`u-sakka,*`).\n- **Unmapped rows:**\n  - 12 `*pak*` codes (`b-pakk-e`, `f-pakkasl`, `fs-pak-8`, `fs-pak7`, `fs-ttpak11`, `fs-ttpakmu`, `p-pakk-si`, `s-pakast7`, `s-pakaste`, `s-pakkase`, `s-pakkasv`, `s-ttpaka`, `sp-pakd` — actually 13 codes) are local frozen-specimen storage / biobank / aliquot codes rather than analyte tests.\n  - `pt-taksim1` and `pt-taksim3` are unidentifiable local codes.\n  - **Candidate list gaps:** `b-tvk+r` (CBC with differential + reticulocytes) had no combined panel candidate; `tupakka` lacked `Cigarettes smoked per day` (for `u/24h`) and plain `Tobacco smoking status` (only PhenX protocols, pack-years, and panels were returned); and `jak1` lacked any `in_target` LOINC concept (mapped to out-of-target OMOP Genomic `35959625`).\n- **Process observations:** `suffix_meaning` decoded `-na` in `pika-na` as `Native preparation` instead of sodium (`Natrium`), which had to be ignored. Also, `s-maksa` lacked values and `afos` in the string, making it ambiguous between liver AFOS and a liver panel (`s-maksa1`/`s-maksa2` had values confirming liver AFOS)."
+}

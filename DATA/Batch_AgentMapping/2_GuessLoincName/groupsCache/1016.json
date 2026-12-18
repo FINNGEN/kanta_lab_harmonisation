@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "row_id": 610,
+      "loinc_name_guess": "Minimal residual disease in Blood by PCR"
+    },
+    {
+      "row_id": 611,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 612,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 613,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 614,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 615,
+      "loinc_name_guess": "Minimal residual disease in Bone marrow by PCR"
+    },
+    {
+      "row_id": 616,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 617,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 618,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 619,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 620,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 621,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 622,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 623,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 624,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 625,
+      "loinc_name_guess": "Amyloid beta 42 peptide/Amyloid beta 40 peptide [Ratio] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 626,
+      "loinc_name_guess": "Amyloid beta 40 peptide [Mass/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 627,
+      "loinc_name_guess": "Choriogonadotropin [Presence] in Urine"
+    },
+    {
+      "row_id": 628,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 629,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 630,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood"
+    }
+  ],
+  "reflection": "Several ambiguities appeared in group 1016: (1) `bpdna-os`, `bpplasm-os`, and `bpserum-os` have nearly identical record and subject counts (~288-292 records from ~280 subjects) with 100% missing values, indicating biobank sample/aliquot tracking codes (`BP` + specimen + `-os`) rather than measurable analytes, so they were left empty. (2) `u-seul-os` lacks a `LongName` or `pos_neg_p` evidence, making it ambiguous whether it represents a chemical dipstick screen or a drug screen; the `-os` suffix across rows 616-618 and 628 would benefit from a local suffix glossary. (3) `b-aso2-qd` and `bm-aso-qd` lack `LongName` and numeric values, likely representing allele-specific oligonucleotide (ASO) RQ-PCR minimal residual disease monitoring, though LOINC representation varies depending on the target rearrangement. (4) `xxbaso` and `xxeos` carry a generic `xx` prefix, but their identical counts and adult reference ranges (`0-1%` and `1-5%`) clearly identify them as blood leukocyte differentials."
+}

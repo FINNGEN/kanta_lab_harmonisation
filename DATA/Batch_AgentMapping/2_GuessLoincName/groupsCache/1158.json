@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 6916,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6917,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6918,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6919,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6920,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6921,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6922,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6923,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6924,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6925,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6926,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 6927,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6928,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6929,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6930,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6931,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6932,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6933,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6934,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6935,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6936,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6937,
+      "loinc_name_guess": "Cholesterol in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6938,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "This group contains HDL and LDL cholesterol codes across fasting (`fp-`, `fs-`, `paastotilassa`), non-fasting (`s-`), and unprefixed (`kolesteroli,...`) local variants. Two notable gotchas appeared in the test names: `kolesteroli,lowdensitylipoproteiinit/lipidit` (row 6931) looks superficially like a ratio due to the slash, but its `mmol/l` values (1.9-4.2) and reference range `[0,3]` confirm `/lipidit` is simply a local panel tag; similarly `s-kolesteroli,osatutkimushighdensitylipoproteiinit` (row 6938) embeds `osatutkimus` (sub-test) inside the analyte name alongside sentinel upper reference bounds (`99999`). Minor typos like `fs-kolestroli` (rows 6925-6926) also prevent national table matching. For LDL cholesterol, the codes do not specify calculated vs. direct measurement, and for fasting HDL/LDL LOINC coverage of `--fasting` variants may be uneven, so downstream selection should be prepared to fall back to the non-fasting `Cholesterol in HDL/LDL [Moles/volume] in Serum or Plasma` concepts if `--fasting` terms are absent."
+}

@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 4707,
+      "loinc_name_guess": "Pathology study in Tissue"
+    },
+    {
+      "row_id": 4708,
+      "loinc_name_guess": "Pathology study in Bone marrow"
+    },
+    {
+      "row_id": 4709,
+      "loinc_name_guess": "Pathology study in Stomach"
+    },
+    {
+      "row_id": 4710,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Immune stain"
+    },
+    {
+      "row_id": 4711,
+      "loinc_name_guess": "Pathology study in Endometrium"
+    },
+    {
+      "row_id": 4712,
+      "loinc_name_guess": "Pathology study in Endometrium"
+    },
+    {
+      "row_id": 4713,
+      "loinc_name_guess": "Pathology study in Endometrium"
+    },
+    {
+      "row_id": 4714,
+      "loinc_name_guess": "Pathology study in Tissue"
+    },
+    {
+      "row_id": 4715,
+      "loinc_name_guess": "Pathology study in Tissue"
+    },
+    {
+      "row_id": 4716,
+      "loinc_name_guess": "Pathology study in Liver"
+    },
+    {
+      "row_id": 4717,
+      "loinc_name_guess": "Pathology study in Bone marrow"
+    },
+    {
+      "row_id": 4718,
+      "loinc_name_guess": "Pathology study in Tissue"
+    },
+    {
+      "row_id": 4719,
+      "loinc_name_guess": "Pathology study in Tissue"
+    },
+    {
+      "row_id": 4720,
+      "loinc_name_guess": "Pathology study in Pituitary gland"
+    },
+    {
+      "row_id": 4721,
+      "loinc_name_guess": "Pathology study in Prostate"
+    },
+    {
+      "row_id": 4722,
+      "loinc_name_guess": "Pathology study in Prostate"
+    },
+    {
+      "row_id": 4723,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Skin by Immunofluorescence"
+    },
+    {
+      "row_id": 4724,
+      "loinc_name_guess": "Pathology study in Mouth"
+    },
+    {
+      "row_id": 4725,
+      "loinc_name_guess": "Pathology study in Stomach"
+    },
+    {
+      "row_id": 4726,
+      "loinc_name_guess": "Pathology study in Endometrium"
+    },
+    {
+      "row_id": 4727,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Immune stain"
+    },
+    {
+      "row_id": 4728,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Electron microscopy"
+    },
+    {
+      "row_id": 4729,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Tissue by Immunofluorescence"
+    },
+    {
+      "row_id": 4730,
+      "loinc_name_guess": "Pathology study in Prostate"
+    },
+    {
+      "row_id": 4731,
+      "loinc_name_guess": "Pathology study in Breast"
+    },
+    {
+      "row_id": 4732,
+      "loinc_name_guess": "Pathology study in Tissue"
+    },
+    {
+      "row_id": 4733,
+      "loinc_name_guess": "Pathology study in Tissue"
+    }
+  ],
+  "reflection": "All 27 rows in this group are narrative anatomical pathology and histology studies (evidence_level=name, value_missing_p=100, no units), which do not follow the standard quantitative lab concentration template. Key ambiguities: (1) LOINC represents surgical pathology orders and narrative reports inconsistently across document/clinical terms (e.g., Pathology study, Surgical pathology study, Pathology report) and microscopic observation terms (Microscopic observation [Identifier] in Tissue by Immune stain / Immunofluorescence / Electron microscopy), and rarely pre-coordinates organ-specific histology studies for every site (such as Endometrium, Pituitary gland, or Gastroscopy/Stomach). (2) Many local Finnish codes here encode complexity tiers or sampling procedures rather than distinct analytes (e.g., kudosnaytteenhistologinentutkimus4, yksinkertainenhistologinentutkimus, paksuneulabiopsianhistologinentutkimus) and bare pad (row 4718) aggregates 13 different organ-specific LongNames in analyte_meaning because generic PAD is reused across sites. Including sample text snippets or document/report titles when value_missing_p is 100 would clarify whether these represent synoptic reports, free-text diagnoses, or specific stains."
+}

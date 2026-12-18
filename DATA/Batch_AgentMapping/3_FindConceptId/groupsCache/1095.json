@@ -1,0 +1,659 @@
+{
+  "rows": [
+    {
+      "row_id": 4172,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini,kokonais- ; [Mass/volume] bcs UNIT g/l and deciles [93..152] ; in Arterial blood bcs prefix ab- (Arterial blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4173,
+      "omop_concept_id": "3053000",
+      "omop_concept_name": "Hemoglobin pattern [Interpretation] in Blood by Electrophoresis",
+      "reasoning": "Hemoglobin pattern [Interpretation] bcs b-hb-ef (Hemoglobiini, elektroforeesi) with N[41] outcome ; in Blood bcs prefix b- and verestä ; by Electrophoresis bcs -ef and elektroforeesi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014482",
+          "reason": "Same test reported in Narrative format, which has higher OHDSI record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 4174,
+      "omop_concept_id": "3015697",
+      "omop_concept_name": "Hemoglobin pattern [Interpretation] in Blood",
+      "reasoning": "Hemoglobin pattern [Interpretation] bcs b-hb-fr (Hemoglobiini, fraktiot) with N[82] outcome ; in Blood bcs prefix b- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053000",
+          "reason": "Fractionation is often performed by electrophoresis, though no method is stated in b-hb-fr"
+        }
+      ]
+    },
+    {
+      "row_id": 4175,
+      "omop_concept_id": "3015697",
+      "omop_concept_name": "Hemoglobin pattern [Interpretation] in Blood",
+      "reasoning": "Hemoglobin pattern [Interpretation] bcs b-hb-ief (Hemoglobiini, isoelektrinen fokusointi) with N[45] outcome ; in Blood bcs prefix b- ; no IEF method concept in candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053000",
+          "reason": "Isoelectric focusing is a form of electrophoresis, though more specific than standard electrophoresis"
+        }
+      ]
+    },
+    {
+      "row_id": 4176,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hba1c and LongName B -Hemoglobiini-A1c ; % NGSP scale bcs UNIT % deciles [5.3..8.5] and ref AF[4,6] AM[4,6] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4177,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hba1c ; IFCC protocol bcs deciles [34..61] and ref AF[20,42] AM[20,42] indicating mmol/mol despite truncated UNIT mmol ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as mmol (0% unit_share), likely truncated from mmol/mol given deciles [34..61] and ref [20,42]"
+        }
+      ]
+    },
+    {
+      "row_id": 4178,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hba1c ; IFCC protocol bcs deciles [32..43] and ref AF[20,42] AM[20,42] indicating mmol/mol despite erroneous UNIT mmol/l ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as mmol/l (0% unit_share), contradicting HbA1c IFCC deciles [32..43] and ref [20,42]"
+        }
+      ]
+    },
+    {
+      "row_id": 4179,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hba1c ; IFCC protocol bcs deciles [32..45] and ref AF[20,42] AM[20,42] indicating mmol/mol despite erroneous UNIT mmol/ml ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as mmol/ml (0% unit_share), contradicting HbA1c IFCC deciles [32..45] and ref [20,42]"
+        }
+      ]
+    },
+    {
+      "row_id": 4180,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hba1c ; IFCC protocol bcs UNIT mmol/mol deciles [33..60] and ref [20,42] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4181,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hba1c ; IFCC protocol bcs ref [20,42] indicating mmol/mol ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4182,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hba1c-o ; quantitative despite -o bcs value_missing_p 36.5 and majority deciles [6.1..10.1] fitting % scale ; in Blood bcs prefix b-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762352",
+          "reason": "Upper deciles [38, 49, 61] reflect IFCC mmol/mol values mixed into the same test code"
+        }
+      ]
+    },
+    {
+      "row_id": 4183,
+      "omop_concept_id": "3005081",
+      "omop_concept_name": "Hemoglobin S/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin S/Hemoglobin.total bcs b-hbs and LongName B -Hemoglobiini S, osuus ; % bcs UNIT % ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4184,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hemoglobiini-a1c ; IFCC protocol bcs UNIT mmol/mol deciles [33..57] and ref [20,42] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4185,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hemoglobiini-a1c ; IFCC protocol bcs ref AF[20,42] AM[20,42] indicating mmol/mol ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4186,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hemoglobiini-a1c,glykoitunut ; % NGSP scale bcs UNIT % deciles [5.2..6.5] and ref AF[4,6] AM[4,6] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4187,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hemoglobiini-a1c,glykoitunut ; IFCC protocol bcs UNIT mmol/mol deciles [32..49] and ref AF[20,42] AM[20,42] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4188,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hemoglobiini-a1c,verestä ; IFCC protocol bcs UNIT mmol/mol deciles [34..60] and ref AF[20,42] AM[20,42] ; in Blood bcs prefix b- and verestä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4189,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hemoglobiini-a1c,vieritesti ; IFCC protocol bcs UNIT mmol/mol and deciles [41..71] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4190,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs b-hemoglobiini-a1c,vieritesti ; IFCC protocol bcs deciles [45..79] indicating mmol/mol ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4191,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs b-hemoglobiinipvk:nosana (single Hb component of PVK) ; [Mass/volume] bcs UNIT g/l deciles [128..155] and ref AF[117,155] AM[134,167] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4192,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-hemoglobiini,keskimassa ; [Entitic mass] bcs UNIT pg deciles [28..33] and ref [27,33] ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4193,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-hemoglobiini,keskimassa ; [Entitic mass] bcs ref AF[27,33] AM[27,33] indicating pg ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4194,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-hemoglobiini,keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l deciles [314..343] and ref [320,355] ; in Red Blood Cells bcs prefix e- ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4195,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-hemoglobiini,keskimassakonsentraatio ; [Entitic Mass/volume] bcs ref AF[320,355] AM[320,355] indicating g/l ; in Red Blood Cells bcs prefix e- ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4196,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-hemoglobiinikeskimassa ; [Entitic mass] bcs UNIT pg deciles [28..32] and ref AF[27,33] ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4197,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs deciles [29..32] indicating pg despite erroneous UNIT fl ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as fl (0% unit_share), contradicting MCH deciles [29..32] which fit pg"
+        }
+      ]
+    },
+    {
+      "row_id": 4198,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs deciles [27.6..31.9] and ref AF[27,33] AM[27,33] indicating pg despite erroneous UNIT g/l ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as g/l (0% unit_share), contradicting MCH deciles [27.6..31.9] and ref [27,33] which fit pg"
+        }
+      ]
+    },
+    {
+      "row_id": 4199,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs UNIT pg deciles [28..33] and ref [27,33] ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4200,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs UNIT pg/cell deciles [27.4..32.4] and ref AF[27,33] ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4201,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs ref [27,33] indicating pg ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4202,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs e-mch-vt and LongName E -Hemoglobiini, keskimassa, vieritutkimus ; [Entitic mass] bcs UNIT pg and deciles [28.9..33.4] ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4203,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-mchc and LongName E -Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs deciles [186..340] fitting g/l despite erroneous UNIT e9/l ; in Red Blood Cells bcs prefix e-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as e9/l (0% unit_share) and lower deciles [186..295] are atypically low for MCHC in g/l"
+        }
+      ]
+    },
+    {
+      "row_id": 4204,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-mchc and LongName E -Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l deciles [314..346] and ref [320,355] ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4205,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-mchc and LongName E -Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs ref [320,355] indicating g/l ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4206,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs e-mchc-vt and LongName E -Hemoglobiini, keskimassakonsentraatio, vieritutkimus ; [Entitic Mass/volume] bcs UNIT g/l and deciles [327..355] ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4207,
+      "omop_concept_id": "3016251",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Presence] in Stool",
+      "reasoning": "Hemoglobin.gastrointestinal bcs f-hemoglobiini(kval)(ko) ; [Presence] bcs (kval) and pos_neg_p POS 12%, NEG 88% ; in Stool bcs prefix f- ; no immunoassay stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4208,
+      "omop_concept_id": "3024966",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Mass/mass] in Stool",
+      "reasoning": "Hemoglobin.gastrointestinal bcs f-hemoglobiini,ihmisen(kvan) ; [Mass/mass] bcs (kvan) and Finnish quantitative FIT standard ug/g (no unit/values in row) ; in Stool bcs prefix f- ; no [Mass/mass] by Immunoassay candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761554",
+          "reason": "Includes by Immunoassay matching ihmisen (human Hb), though uses [Mass/volume] (ug/L) instead of [Mass/mass]"
+        }
+      ]
+    },
+    {
+      "row_id": 4209,
+      "omop_concept_id": "3024966",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Mass/mass] in Stool",
+      "reasoning": "Hemoglobin.gastrointestinal bcs f-hhb and LongName F -Hemoglobiini, ihmisen (kvant) ; [Mass/mass] bcs UNIT ug/g deciles [16..129] and ref [,15] ; in Stool bcs prefix f- ; no [Mass/mass] by Immunoassay candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Missing LOINC candidate Hemoglobin.gastrointestinal.lower [Mass/mass] in Stool by Immunoassay matching ihmisen (human Hb)"
+        }
+      ]
+    },
+    {
+      "row_id": 4210,
+      "omop_concept_id": "3024966",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Mass/mass] in Stool",
+      "reasoning": "Hemoglobin.gastrointestinal bcs f-hhb and LongName (kvant) ; [Mass/mass] bcs BELOW 79% + ABOVE 4% (quantitative censored) and ref [,15] matching ug/g ; in Stool bcs prefix f-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761554",
+          "reason": "Includes by Immunoassay matching ihmisen, though in [Mass/volume] rather than Finnish ug/g [Mass/mass]"
+        }
+      ]
+    },
+    {
+      "row_id": 4211,
+      "omop_concept_id": "3012471",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs f-hhb-o and LongName F -Hemoglobiini, ihmisen (kval) ; [Presence] bcs -o, (kval), UNIT estimate ; in Stool bcs prefix f- ; by Immunoassay bcs ihmisen (human Hb FIT)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016251",
+          "reason": "Plain Hemoglobin.gastrointestinal [Presence] in Stool without .lower or by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 4212,
+      "omop_concept_id": "3012471",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs f-hhb-o and LongName F -Hemoglobiini, ihmisen (kval) ; [Presence] bcs -o, (kval), POS 25% + NEG 70% ; in Stool bcs prefix f- ; by Immunoassay bcs ihmisen (human Hb FIT)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016251",
+          "reason": "Plain Hemoglobin.gastrointestinal [Presence] in Stool without .lower or by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 4213,
+      "omop_concept_id": "3012471",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs (f-hhb-o) ; [Presence] bcs (kval), -o, NEG 72% ; in Stool bcs ulosteesta and f- ; by Immunoassay bcs hhb (human Hb)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016251",
+          "reason": "Plain Hemoglobin.gastrointestinal [Presence] in Stool without .lower or by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 4214,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and deciles [95..159] ; in Capillary blood bcs kapill",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4215,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs Finnish standard g/l for Hb (no unit/values in row) ; in Capillary blood bcs kapill",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4216,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and deciles [99..160] ; in Capillary blood bcs kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4217,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs Finnish standard g/l for Hb (no unit/values in row) ; in Capillary blood bcs kapillaariveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4218,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l deciles [106..159] and ref AM[134,167] ; in Venous blood bcs laskim",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4219,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l deciles [97..155] and ref AF[117,155] AM[134,167] ; in Venous blood bcs laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4220,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs ref AF[117,155] AM[134,167] indicating g/l ; in Venous blood bcs laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4221,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l deciles [87..154] and ref AF[117,155] AM[134,167] ; in Arterial blood bcs valtim",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4222,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs Finnish standard g/l for Hb (no unit/values in row) ; in Arterial blood bcs valtim",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4223,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l deciles [89..153] and ref AF[117,155] AM[134,167] ; in Arterial blood bcs valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4224,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs Finnish standard g/l for Hb (no unit/values in row) ; in Arterial blood bcs valtimoveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4225,
+      "omop_concept_id": "3023081",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hemoglobiini,hiilimonoksidi ; % bcs UNIT % and deciles [0.7..1.9] ; in Blood bcs specimen truncated after comma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen part of TEST_NAME is truncated after comma, so generic Blood was chosen"
+        }
+      ]
+    },
+    {
+      "row_id": 4226,
+      "omop_concept_id": "3023081",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hemoglobiini,hiilimonoksidi ; % bcs UNIT % deciles [0.8..2] and ref [,2.3] ; in Blood bcs veri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4227,
+      "omop_concept_id": "3023081",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hemoglobiini,hiilimonoksidi ; % bcs ref AF[,2.3] AM[,2.3] ; in Blood bcs veri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4228,
+      "omop_concept_id": "3012471",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs hemoglobiini,ihmisen ; [Presence] bcs (kval) and POS 21% + NEG 75% ; in Stool bcs uloste ; by Immunoassay bcs ihmisen (human Hb)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016251",
+          "reason": "Plain Hemoglobin.gastrointestinal [Presence] in Stool without .lower or by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 4229,
+      "omop_concept_id": "3012471",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs hemoglobiini,ihmisen ; [Presence] bcs (kval) and POS 24% + NEG 66% ; in Stool bcs ulosteesta ; by Immunoassay bcs ihmisen (human Hb)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016251",
+          "reason": "Plain Hemoglobin.gastrointestinal [Presence] in Stool without .lower or by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 4230,
+      "omop_concept_id": "3024966",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Mass/mass] in Stool",
+      "reasoning": "Hemoglobin.gastrointestinal bcs hemoglobiini,ihmisen ; [Mass/mass] bcs (kvant.) + BELOW 56% (quantitative censored) and Finnish ug/g standard (no unit in row) ; in Stool bcs ulosteesta",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761554",
+          "reason": "Includes by Immunoassay matching ihmisen, though uses [Mass/volume] instead of [Mass/mass]"
+        }
+      ]
+    },
+    {
+      "row_id": 4231,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini,tk:ntekemä ; [Mass/volume] bcs deciles [104..152] fitting g/l ; in Blood bcs no specific blood subtype stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4232,
+      "omop_concept_id": "3024966",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Mass/mass] in Stool",
+      "reasoning": "Hemoglobin.gastrointestinal bcs hemoglobiini,uloste(kvant) ; [Mass/mass] bcs (kvant) + BELOW 58% (quantitative censored) and Finnish ug/g standard (no unit in row) ; in Stool bcs uloste",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761554",
+          "reason": "Alternative if quantitative fecal Hb was reported in [Mass/volume] (ug/L)"
+        }
+      ]
+    },
+    {
+      "row_id": 4233,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c ; IFCC protocol bcs UNIT mmol/mol deciles [33..49] and ref AF[20,42] AM[20,42] ; in Blood bcs standard specimen for HbA1c",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4234,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c ; no unit, values, or ref range to establish IFCC protocol vs NGSP % ; in Blood bcs standard specimen for HbA1c",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762352",
+          "reason": "Finnish laboratories standardly report HbA1c using the IFCC protocol (mmol/mol)"
+        }
+      ]
+    },
+    {
+      "row_id": 4235,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs mchc and analyte_meaning Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l and deciles [324..349] ; in Red Blood Cells bcs MCHC definition",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4236,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs mchc and analyte_meaning Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs deciles [317..347] indicating g/l ; in Red Blood Cells bcs MCHC definition",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4237,
+      "omop_concept_id": "3010517",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs vb-hb-co and analyte_meaning Hemoglobiini, hiilimonoksidi ; % bcs UNIT % deciles [0.3..2.2] and ref [0.4,2] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4238,
+      "omop_concept_id": "3010517",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs vb-hb-co and analyte_meaning Hemoglobiini, hiilimonoksidi ; % bcs deciles [-0.6..2.3] and ref AF[0.4,2] AM[0.4,2] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4239,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs vb-hemoglobiini(totaali),laskimoveri ; [Mass/volume] bcs UNIT g/l ; in Venous blood bcs prefix vb- and laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 68 rows in group 1095 were mapped, covering hemoglobin concentrations (arterial, venous, capillary, general blood), erythrocyte indices (MCH, MCHC), HbA1c, HbS, carboxyhemoglobin, hemoglobin electrophoresis/fractionation, and fecal hemoglobin tests. Several data quality patterns stood out: (1) low-share corrupted units on `b-hba1c` (rows 4177–4179: `mmol`, `mmol/l`, `mmol/ml`), `e-mch` (rows 4197–4198: `fl`, `g/l`), and `e-mchc` (row 4203: `e9/l`) were reliably overridden by their value deciles and reference ranges; (2) `b-hba1c-o` (row 4182) had numeric values on 63.5% of records spanning both `%` (deciles 6.1–10.1) and `mmol/mol` (deciles 38–61); and (3) `reference_ranges` (`[20,42]` for IFCC HbA1c, `[27,33]` for MCH, `[320,355]` for MCHC, `[,15]` for fecal Hb) settled several unitless rows even when `value_missing_p` was 100%. Two candidate gaps were noted: there is no `Hemoglobin pattern [Interpretation] in Blood by Isoelectric focusing` concept for `b-hb-ief` (row 4175), and no `Hemoglobin.gastrointestinal.lower [Mass/mass] in Stool by Immunoassay` (LOINC 57905-2) for quantitative human fecal hemoglobin in `ug/g` (rows 4208–4210, 4230)."
+}

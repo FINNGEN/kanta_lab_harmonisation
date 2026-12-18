@@ -1,0 +1,761 @@
+{
+  "rows": [
+    {
+      "row_id": 3428,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no candidate for Cow milk IgA Ab and no candidate with Ratio or % property for milk IgA antibodies",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3429,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "available Cow milk IgG Ab candidates are [Mass/volume] (mg/L) or [Units/volume] (10*3.[arb'U]/L) which do not match UNIT %",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3430,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs analyte_meaning Koivun siitepöly (t3), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges 0.35 ; in Serum bcs no specimen stated in TEST_NAME, standard for specific IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3431,
+      "omop_concept_id": "3042951",
+      "omop_concept_name": "Complement C1q Ab [Units/volume] in Serum",
+      "reasoning": "Complement C1q Ab bcs LongName P-Komplementti C1q, IgG-vasta-aineet (closest candidate lacks IgG isotype) ; [Units/volume] bcs pos_neg_p BELOW 88% indicating quantitative detection-limit reporting ; in Serum bcs no Plasma candidate available for prefix_meaning Plasma",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "candidate lacks IgG isotype specificity and specifies Serum rather than Plasma (P-)"
+        }
+      ]
+    },
+    {
+      "row_id": 3432,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs analyte_meaning Pujon siitepöly (w6), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges 0.35 ; in Serum bcs no specimen stated in TEST_NAME, standard for specific IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3433,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs analyte_meaning Pujon siitepöly (w6), IgE-vasta-aineet ; [Units/volume] bcs reference_ranges 0,0.35 and pos_neg_p BELOW 65% ; in Serum bcs no specimen stated in TEST_NAME, standard for specific IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3434,
+      "omop_concept_id": "3003531",
+      "omop_concept_name": "Amoxicillin IgE Ab [Units/volume] in Serum",
+      "reasoning": "Amoxicillin IgE Ab bcs LongName S -Amoksisilliini (c6), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0.01-0.15 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3435,
+      "omop_concept_id": "3018688",
+      "omop_concept_name": "Ampicillin IgE Ab [Units/volume] in Serum",
+      "reasoning": "Ampicillin IgE Ab bcs LongName S -Ampisilliini (c5), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0.02-0.09 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3436,
+      "omop_concept_id": "3025103",
+      "omop_concept_name": "Yellow Jacket IgE Ab [Units/volume] in Serum",
+      "reasoning": "Yellow Jacket IgE Ab bcs LongName S -Ampiaisen myrkky (i3), IgE-vasta-aineet (i3 is Yellow Jacket venom) ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3437,
+      "omop_concept_id": "3025103",
+      "omop_concept_name": "Yellow Jacket IgE Ab [Units/volume] in Serum",
+      "reasoning": "Yellow Jacket IgE Ab bcs LongName S -Ampiaisen myrkky (i3), IgE-vasta-aineet ; [Units/volume] bcs reference_ranges ,0.35 and value_missing_p 59.41 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3438,
+      "omop_concept_id": "3015665",
+      "omop_concept_name": "Acarus siro IgE Ab [Units/volume] in Serum",
+      "reasoning": "Acarus siro IgE Ab bcs LongName S -Acarus siro (d70), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0-0.75 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3439,
+      "omop_concept_id": "3014829",
+      "omop_concept_name": "Banana IgE Ab [Units/volume] in Serum",
+      "reasoning": "Banana IgE Ab bcs LongName S -Banaani (f92), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3440,
+      "omop_concept_id": "42529011",
+      "omop_concept_name": "Campylobacter jejuni IgA Ab [Titer] in Serum",
+      "reasoning": "Campylobacter jejuni IgA Ab bcs LongName S -Campylobacter, IgA-vasta-aineet (no genus-level sp [Titer] candidate) ; [Titer] bcs UNIT titre, deciles 480-3000, reference_ranges ,2000 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName specifies Campylobacter without narrowing to jejuni, while Campylobacter sp IgA candidates are only [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 3441,
+      "omop_concept_id": "42529011",
+      "omop_concept_name": "Campylobacter jejuni IgA Ab [Titer] in Serum",
+      "reasoning": "Campylobacter jejuni IgA Ab bcs LongName S -Campylobacter, IgA-vasta-aineet ; [Titer] bcs deciles 410-1900, reference_ranges 0,2000, pos_neg_p BELOW 79% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName does not specify species jejuni"
+        }
+      ]
+    },
+    {
+      "row_id": 3442,
+      "omop_concept_id": "3042731",
+      "omop_concept_name": "Campylobacter jejuni IgG Ab [Titer] in Serum",
+      "reasoning": "Campylobacter jejuni IgG Ab bcs LongName S -Campylobacter, IgG-vasta-aineet (no genus-level sp [Titer] candidate) ; [Titer] bcs UNIT titre, deciles 1200-12000, reference_ranges ,9000 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName specifies Campylobacter without narrowing to jejuni, while Campylobacter sp IgG candidates are only [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 3443,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no Campylobacter sp or jejuni IgG Ab candidate with [Units/volume] property matching UNIT u/ml and reference_ranges ,20",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3444,
+      "omop_concept_id": "3042731",
+      "omop_concept_name": "Campylobacter jejuni IgG Ab [Titer] in Serum",
+      "reasoning": "Campylobacter jejuni IgG Ab bcs LongName S -Campylobacter, IgG-vasta-aineet ; [Titer] bcs reference_ranges 0,9000 and pos_neg_p BELOW 81% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName does not specify species jejuni"
+        }
+      ]
+    },
+    {
+      "row_id": 3445,
+      "omop_concept_id": "3017617",
+      "omop_concept_name": "Epidermal Allergen Mix 1 (Cat dander+Cow dander+Dog dander+Horse dander) IgE Ab [Units/volume] in Serum by Multidisk",
+      "reasoning": "Epidermal Allergen Mix 1 IgE Ab bcs LongName S -Eläinerittely (ex1), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum ; by Multidisk bcs only candidate for ex1 allergen mix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3446,
+      "omop_concept_id": "3009234",
+      "omop_concept_name": "Ganglioside GM1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Ganglioside GM1 IgG Ab bcs LongName S -Gangliosidi(Gm1), IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 72% indicating quantitative limit reporting ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3447,
+      "omop_concept_id": "3035680",
+      "omop_concept_name": "Ganglioside GM1 IgM Ab [Units/volume] in Serum",
+      "reasoning": "Ganglioside GM1 IgM Ab bcs LongName S -Gangliosidi(Gm1), IgM-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 71% indicating quantitative limit reporting ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3448,
+      "omop_concept_id": "3028520",
+      "omop_concept_name": "Gluten IgE Ab [Units/volume] in Serum",
+      "reasoning": "Gluten IgE Ab bcs LongName S -Gluteeni (f79), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0.01-0.37 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3449,
+      "omop_concept_id": "3037297",
+      "omop_concept_name": "Penicillin G IgE Ab [Units/volume] in Serum",
+      "reasoning": "Penicillin G IgE Ab bcs LongName S -G Penisilliini (c1), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0-0.05 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3450,
+      "omop_concept_id": "3037297",
+      "omop_concept_name": "Penicillin G IgE Ab [Units/volume] in Serum",
+      "reasoning": "Penicillin G IgE Ab bcs LongName S -Penisilliini G, IgE-vasta-aineet ; [Units/volume] bcs standard quantitative reporting for allergen-specific IgE (no qualitative marker) ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3451,
+      "omop_concept_id": "3012932",
+      "omop_concept_name": "Hazelnut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Hazelnut IgE Ab bcs LongName S -Hasselpähkinä (f17), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3452,
+      "omop_concept_id": "3012932",
+      "omop_concept_name": "Hazelnut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Hazelnut IgE Ab bcs LongName S -Hasselpähkinä (f17), IgE-vasta-aineet ; [Units/volume] bcs reference_ranges ,0.35 and pos_neg_p BELOW 58% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3453,
+      "omop_concept_id": "3025365",
+      "omop_concept_name": "Pea IgE Ab [Units/volume] in Serum",
+      "reasoning": "Pea IgE Ab bcs LongName S -Herne (f12), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0-5.03 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3454,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs TEST_NAME s-hevosenhilse(e3),ige-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0-0.91 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3455,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs TEST_NAME s-hevosenhilse(e3),igevasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3456,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs TEST_NAME s-hevosenhilse(e3),igevasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 89% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3457,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs TEST_NAME s-hevosenhilse,igevasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges 0,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3458,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs TEST_NAME s-hevosenhilse,igevasta-aineet ; [Units/volume] bcs reference_ranges 0,0.35 and pos_neg_p BELOW 60% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3459,
+      "omop_concept_id": "3021226",
+      "omop_concept_name": "Shrimp IgE Ab [Units/volume] in Serum",
+      "reasoning": "Shrimp IgE Ab bcs LongName S -Katkarapu (f24), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3460,
+      "omop_concept_id": "3018001",
+      "omop_concept_name": "Oat IgE Ab [Units/volume] in Serum",
+      "reasoning": "Oat IgE Ab bcs LongName S -Kaurajauho (f7), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0.01-0.7 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3461,
+      "omop_concept_id": "3018001",
+      "omop_concept_name": "Oat IgE Ab [Units/volume] in Serum",
+      "reasoning": "Oat IgE Ab bcs LongName S -Kaurajauho (f7), IgE-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 90% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3462,
+      "omop_concept_id": "3035457",
+      "omop_concept_name": "Cefaclor IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cefaclor IgE Ab bcs LongName S -Kefaklori (c7), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0.01-0.07 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3463,
+      "omop_concept_id": "3000936",
+      "omop_concept_name": "Kiwifruit IgE Ab [Units/volume] in Serum",
+      "reasoning": "Kiwifruit IgE Ab bcs LongName S -Kiivi (f84), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0-1 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3464,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs TEST_NAME s-kissanhilse(e1),ige-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3465,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs TEST_NAME s-kissanhilse,igevasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges 0,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3466,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs TEST_NAME s-kissanhilse,igevasta-aineet ; [Units/volume] bcs reference_ranges 0,0.35 and pos_neg_p BELOW 52% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3467,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs TEST_NAME s-koiranhilse(e5),ige-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3468,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs TEST_NAME s-koiranhilse,igevasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges 0,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3469,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs TEST_NAME s-koiranhilse,igevasta-aineet ; [Units/volume] bcs reference_ranges 0,0.35 and pos_neg_p BELOW 50% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3470,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs TEST_NAME s-koivunsiitepöly(t3),igevasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3471,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs TEST_NAME s-koivunsiitepöly,igevasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges 0,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3472,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs TEST_NAME s-koivunsiitepöly,igevasta-aineet ; [Units/volume] bcs reference_ranges 0,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3473,
+      "omop_concept_id": "3019406",
+      "omop_concept_name": "Latex IgE Ab [Units/volume] in Serum",
+      "reasoning": "Latex IgE Ab bcs LongName S -Lateksi (luonnonkumi, k82), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0-0.14 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3474,
+      "omop_concept_id": "3019406",
+      "omop_concept_name": "Latex IgE Ab [Units/volume] in Serum",
+      "reasoning": "Latex IgE Ab bcs LongName S -Lateksi (luonnonkumi, k82), IgE-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 93% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3475,
+      "omop_concept_id": "3028136",
+      "omop_concept_name": "Grey Alder IgE Ab [Units/volume] in Serum",
+      "reasoning": "Grey Alder IgE Ab bcs LongName S -Lepän siitepöly (t2), IgE-vasta-aineet (t2 is Alnus incana / Grey alder) ; [Units/volume] bcs UNIT u/ml and reference_ranges 0,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3476,
+      "omop_concept_id": "3028136",
+      "omop_concept_name": "Grey Alder IgE Ab [Units/volume] in Serum",
+      "reasoning": "Grey Alder IgE Ab bcs LongName S -Lepän siitepöly (t2), IgE-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 4%, BELOW 75% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3477,
+      "omop_concept_id": "3036312",
+      "omop_concept_name": "Salmon IgE Ab [Units/volume] in Serum",
+      "reasoning": "Salmon IgE Ab bcs LongName S -Lohi (f41), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3478,
+      "omop_concept_id": "3036312",
+      "omop_concept_name": "Salmon IgE Ab [Units/volume] in Serum",
+      "reasoning": "Salmon IgE Ab bcs LongName S -Lohi (f41), IgE-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 78% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3479,
+      "omop_concept_id": "3017958",
+      "omop_concept_name": "Strawberry IgE Ab [Units/volume] in Serum",
+      "reasoning": "Strawberry IgE Ab bcs LongName S -Mansikka (f44), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3480,
+      "omop_concept_id": "3016031",
+      "omop_concept_name": "Almond IgE Ab [Units/volume] in Serum",
+      "reasoning": "Almond IgE Ab bcs LongName S -Manteli (f20), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3481,
+      "omop_concept_id": "3016031",
+      "omop_concept_name": "Almond IgE Ab [Units/volume] in Serum",
+      "reasoning": "Almond IgE Ab bcs LongName S -Manteli (f20), IgE-vasta-aineet ; [Units/volume] bcs reference_ranges ,0.35 and pos_neg_p BELOW 70% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3482,
+      "omop_concept_id": "3020655",
+      "omop_concept_name": "Honey bee IgE Ab [Units/volume] in Serum",
+      "reasoning": "Honey bee IgE Ab bcs LongName S -Mehiläisen myrkky (i1), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3483,
+      "omop_concept_id": "3007700",
+      "omop_concept_name": "Barley IgE Ab [Units/volume] in Serum",
+      "reasoning": "Barley IgE Ab bcs LongName S -Ohrajauho (f6), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0.01-0.72 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3484,
+      "omop_concept_id": "3007700",
+      "omop_concept_name": "Barley IgE Ab [Units/volume] in Serum",
+      "reasoning": "Barley IgE Ab bcs LongName S -Ohrajauho (f6), IgE-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 87% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3485,
+      "omop_concept_id": "3033893",
+      "omop_concept_name": "Apple IgE Ab [Units/volume] in Serum",
+      "reasoning": "Apple IgE Ab bcs LongName S -Omena (f49), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3486,
+      "omop_concept_id": "3003843",
+      "omop_concept_name": "Paprika IgE Ab [Units/volume] in Serum",
+      "reasoning": "Paprika IgE Ab bcs LongName S -Paprika (f218), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0-0.15 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3487,
+      "omop_concept_id": "3007315",
+      "omop_concept_name": "Brazil Nut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Brazil Nut IgE Ab bcs LongName S -Parapähkinä (f18), IgE-vasta-aineet ; [Units/volume] bcs reference_ranges ,0.35 and pos_neg_p BELOW 90% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3488,
+      "omop_concept_id": "44816697",
+      "omop_concept_name": "Penicillium sp IgG Ab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Penicillium sp IgG Ab bcs LongName S -Penicillium spp. (Gm27), IgG-vasta-aineet ; [Mass/volume] bcs UNIT mg/l and deciles 3.4-67.4 ; in Serum or Plasma bcs prefix_meaning Serum ; by Immunoassay bcs only [Mass/volume] candidate for Penicillium sp",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3489,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs TEST_NAME s-pujonsiitepöly(w6),ige-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0-1.7 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3490,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs TEST_NAME s-pujonsiitepöly,igevasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges 0,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3491,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs TEST_NAME s-pujonsiitepöly,igevasta-aineet ; [Units/volume] bcs reference_ranges 0,0.35 and pos_neg_p BELOW 55% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3492,
+      "omop_concept_id": "3010054",
+      "omop_concept_name": "Hazelnut Pollen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Hazelnut Pollen IgE Ab bcs LongName S -Pähkinäpensaan siitepöly (t4), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3493,
+      "omop_concept_id": "40760155",
+      "omop_concept_name": "Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Phadiatop inhalant allergen IgE Ab bcs TEST_NAME s-pölyerittely(phadiatop),igevasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3494,
+      "omop_concept_id": "40760155",
+      "omop_concept_name": "Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Phadiatop inhalant allergen IgE Ab bcs TEST_NAME s-pölyerittely(phadiatop),igevasta-aineet ; [Units/volume] bcs standard quantitative Phadiatop reporting (pos_neg_p NEG 20% is under 80% threshold) ; in Serum bcs prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868537",
+          "reason": "value_missing_p is 100 and pos_neg_p has NEG 20%, so some records may be reported qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 3495,
+      "omop_concept_id": "3002670",
+      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Multiple inhalant allergen IgE Ab bcs TEST_NAME s-pölyerittely,ige-vasta-aineet (does not specify Phadiatop) ; [Units/volume] bcs UNIT u/ml and deciles 0.02-8.5 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760155",
+          "reason": "pölyerittely locally often corresponds to Phadiatop inhalant mix"
+        }
+      ]
+    },
+    {
+      "row_id": 3496,
+      "omop_concept_id": "3002670",
+      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Multiple inhalant allergen IgE Ab bcs TEST_NAME s-pölyerittely,igevasta-aineet (does not specify Phadiatop) ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760155",
+          "reason": "pölyerittely locally often corresponds to Phadiatop inhalant mix"
+        }
+      ]
+    },
+    {
+      "row_id": 3497,
+      "omop_concept_id": "3002670",
+      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Multiple inhalant allergen IgE Ab bcs TEST_NAME s-pölyerittely,igevasta-aineet (does not specify Phadiatop) ; [Units/volume] bcs pos_neg_p BELOW 84% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760155",
+          "reason": "pölyerittely locally often corresponds to Phadiatop inhalant mix"
+        }
+      ]
+    },
+    {
+      "row_id": 3498,
+      "omop_concept_id": "3002670",
+      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Multiple inhalant allergen IgE Ab bcs LongName S- Pölyryhmä, IgE-vasta-aineet (does not specify Phadiatop or mix number) ; [Units/volume] bcs UNIT u/ml and reference_ranges 0,0.34 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760155",
+          "reason": "S-PölyRy is often performed with Phadiatop inhalant allergen mix"
+        }
+      ]
+    },
+    {
+      "row_id": 3499,
+      "omop_concept_id": "3002670",
+      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Multiple inhalant allergen IgE Ab bcs LongName S- Pölyryhmä, IgE-vasta-aineet ; [Units/volume] bcs reference_ranges 0,0.34 and pos_neg_p BELOW 92% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760155",
+          "reason": "S-PölyRy is often performed with Phadiatop inhalant allergen mix"
+        }
+      ]
+    },
+    {
+      "row_id": 3500,
+      "omop_concept_id": "3007542",
+      "omop_concept_name": "Rye IgE Ab [Units/volume] in Serum",
+      "reasoning": "Rye IgE Ab bcs LongName S -Ruisjauho (f5), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0.01-0.98 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3501,
+      "omop_concept_id": "3007542",
+      "omop_concept_name": "Rye IgE Ab [Units/volume] in Serum",
+      "reasoning": "Rye IgE Ab bcs LongName S -Ruisjauho (f5), IgE-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 88% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3502,
+      "omop_concept_id": "3004817",
+      "omop_concept_name": "Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk",
+      "reasoning": "Food Allergen Mix 5 IgE Ab bcs LongName S -Ruoka-aineryhmä (fx5), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges 0,0.34 ; in Serum bcs prefix_meaning Serum ; by Multidisk bcs only quantitative candidate for fx5",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3503,
+      "omop_concept_id": "3004817",
+      "omop_concept_name": "Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk",
+      "reasoning": "Food Allergen Mix 5 IgE Ab bcs LongName S -Ruoka-aineryhmä (fx5), IgE-vasta-aineet ; [Units/volume] bcs reference_ranges 0,0.34 and pos_neg_p BELOW 80% ; in Serum bcs prefix_meaning Serum ; by Multidisk bcs only quantitative candidate for fx5",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3504,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs TEST_NAME s-timoteinsiitepöly(g6),igevasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3505,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs TEST_NAME s-timoteinsiitepöly,igevasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges 0,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3506,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs TEST_NAME s-timoteinsiitepöly,igevasta-aineet ; [Units/volume] bcs reference_ranges 0,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3507,
+      "omop_concept_id": "3007518",
+      "omop_concept_name": "Tomato IgE Ab [Units/volume] in Serum",
+      "reasoning": "Tomato IgE Ab bcs LongName S -Tomaatti (f25), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges ,0.35 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3508,
+      "omop_concept_id": "3007518",
+      "omop_concept_name": "Tomato IgE Ab [Units/volume] in Serum",
+      "reasoning": "Tomato IgE Ab bcs LongName S -Tomaatti (f25), IgE-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 87% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3509,
+      "omop_concept_id": "3026029",
+      "omop_concept_name": "Penicillin V IgE Ab [Units/volume] in Serum",
+      "reasoning": "Penicillin V IgE Ab bcs LongName S -V Penisilliini (c2), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and deciles 0-0.18 ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3510,
+      "omop_concept_id": "3026029",
+      "omop_concept_name": "Penicillin V IgE Ab [Units/volume] in Serum",
+      "reasoning": "Penicillin V IgE Ab bcs LongName S -V Penisilliini (c2), IgE-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 83% ; in Serum bcs prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3511,
+      "omop_concept_id": "3026029",
+      "omop_concept_name": "Penicillin V IgE Ab [Units/volume] in Serum",
+      "reasoning": "Penicillin V IgE Ab bcs LongName S -Penisilliini V, IgE-vasta-aineet ; [Units/volume] bcs standard quantitative reporting for allergen-specific IgE (no qualitative marker) ; in Serum bcs prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3512,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs analyte_meaning Timotein siitepöly (g6), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and reference_ranges 0,0.35 ; in Serum bcs no specimen stated in TEST_NAME, standard for specific IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3513,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs analyte_meaning Timotein siitepöly (g6), IgE-vasta-aineet ; [Units/volume] bcs reference_ranges 0,0.35 ; in Serum bcs no specimen stated in TEST_NAME, standard for specific IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3514,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs TEST_NAME veriryhmävasta-aineet ; [Presence] bcs standard screening test form with no numeric values or unit ; in Serum or Plasma bcs no specimen stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764167",
+          "reason": "if used for blood group antibody titer rather than qualitative screen"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 1076 Summary\n\n- **Mapped (84/87 rows):** Almost the entire group consists of allergen-specific IgE antibody tests (foods, pollens, animal danders, venoms, antibiotics, latex, and allergen mixes `ex1`, `fx5`, Phadiatop) plus Ganglioside GM1 IgG/IgM, Penicillium sp IgG, Campylobacter IgA/IgG titers, C1q Ab, and blood group antibody screen. Even rows missing `UNIT` were reliably resolved using `reference_ranges` (`0-0.35` for IgE, `0-2000`/`0-9000` for Campylobacter titers) and `pos_neg_p` (`BELOW` >=50% confirming censored numeric assays).\n- **Unmapped (3/87 rows):**\n  - `3428` (`!pak.maitoigavasta-aineet`, `%`) and `3429` (`!pak.maitoiggvasta-aineet`, `%`): No Cow milk IgA Ab candidate exists at all, and Cow milk IgG Ab candidates are only `[Mass/volume]` (`mg/L`) or `[Units/volume]` (`10*3.[arb'U]/L`), incompatible with `%` (ELISA percentage/ratio).\n  - `3443` (`s-campabg` in `u/ml`, ref `,20`): No `Campylobacter sp IgG Ab [Units/volume]` or `Campylobacter jejuni IgG Ab [Units/volume]` candidate was retrieved (only `[Titer]` and `[Presence]` for IgG, and non-isotype `Campylobacter jejuni Ab [Units/volume]`).\n- **Candidate gaps & guess issues:**\n  - `3440`, `3441`, `3442`, `3444` (`s-campaba`, `s-campabg`): No genus-level `Campylobacter sp IgA/IgG Ab [Titer]` exists in the candidates, forcing mapping to `Campylobacter jejuni` (`42529011`, `3042731`).\n  - `3431` (`p-c1qabg`): No `Complement C1q IgG Ab` or `Plasma` candidate was returned, leaving `3042951` (`Complement C1q Ab [Units/volume] in Serum`) as a low-certainty match.\n  - Earlier guesses missed the allergen codes in `LongName`: for `3475`/`3476` (`s-leppäe`, `t2`), the guess `Alder IgE Ab` had to be refined to `Grey Alder IgE Ab` (`3028136`); for `3493`/`3494`, `TEST_NAME` explicitly named `phadiatop` (`40760155`), whereas `3495`-`3499` did not (`3002670`)."
+}

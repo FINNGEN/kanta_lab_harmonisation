@@ -1,0 +1,185 @@
+{
+  "rows": [
+    {
+      "row_id": 6395,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME 'ekg,pitkäaikaisrekisteröinti' denotes long-term ambulatory EKG recording ; no specimen stated in TEST_NAME (whole-patient physiological study)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6396,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME 'ekg,pitkäaikaisrekisteröinti(12-24-48h)' denotes 12-48h long-term ambulatory EKG recording ; no specimen stated in TEST_NAME (whole-patient physiological study)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6397,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME 'ekg-24a' and LongName 'EKG, pitkäaikaisrekisteröinti (24 h), analysointi, lausunto' denote 24h long-term ambulatory EKG recording with analysis and report ; no specimen stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6398,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME 'ekg-24o' and LongName 'EKG, pitkäaikaisrekisteröinti (24 h), kytkentä, analysointi ilman lausuntoa' denote 24h long-term ambulatory EKG recording and analysis ; no specimen stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6399,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME 'ekg-48a' and LongName 'EKG, pitkäaikaisrekisteröinti (48 h), analysointi, lausunto' denote 48h long-term ambulatory EKG recording with analysis and report ; no specimen stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6400,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME 'ekg-pao' and LongName 'EKG, pitkäaikaisrekisteröinti, oirejohteinen sisältää lausunnon' denote symptom-triggered long-term ambulatory EKG monitoring ; no LOINC event-recorder study concept is in the candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988133",
+          "reason": "Cardiac loop monitor study Document matches an event/loop-triggered ambulatory EKG report, though oirejohteinen usually uses an external event recorder rather than an implantable/loop monitor and 1988133 is a Document concept with 0 records."
+        },
+        {
+          "omop_concept_id": "3013512",
+          "reason": "General EKG study without committing to continuous Holter monitoring."
+        }
+      ]
+    },
+    {
+      "row_id": 6401,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME 'ekg,12kytkentälevossa' specifies 12-lead EKG ; panel bcs standard multi-lead EKG order/bundle ; system Patient bcs prefix 'pt-' and prefix_meaning 'Patient'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6402,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME 'ekg,12kytkentää6tk' specifies 12-lead EKG ; panel bcs standard multi-lead EKG order/bundle ; system Patient bcs prefix 'pt-' and prefix_meaning 'Patient'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6403,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME 'ekg,12kytkentääep-terveyskeskus' specifies 12-lead EKG ; panel bcs standard multi-lead EKG order/bundle ; system Patient bcs prefix 'pt-' and prefix_meaning 'Patient'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6404,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME 'ekg,12kytkentäälevossa(k-pks:n)(ko)' specifies 12-lead EKG ; panel bcs standard multi-lead EKG order/bundle ; system Patient bcs prefix 'pt-' and prefix_meaning 'Patient'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6405,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME 'ekg,12kytkentäälevossa(ot.tk:ssa)' specifies 12-lead EKG ; panel bcs standard multi-lead EKG order/bundle ; system Patient bcs prefix 'pt-' and prefix_meaning 'Patient'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6406,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME 'ekg,12kytkentäälevossaosastolla' specifies 12-lead EKG ; panel bcs standard multi-lead EKG order/bundle ; system Patient bcs prefix 'pt-' and prefix_meaning 'Patient'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6407,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs TEST_NAME 'pt-ekg,15kytkentäälevossa' denotes a 15-lead resting EKG and no 15-lead EKG concept is among the candidates so the general EKG study avoids contradicting the lead count ; system Patient bcs prefix 'pt-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "15 lead EKG panel is missing from the candidate list; 3013512 is accurate but loses the 15-lead specificity."
+        }
+      ]
+    },
+    {
+      "row_id": 6408,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME 'ekg,pitkäaikaisrekisteröinti' denotes long-term ambulatory EKG recording ; system Patient bcs prefix 'pt-' and prefix_meaning 'Patient'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6409,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME 'ekg,pitkäaikaisrekisteröinti(24h),analysointi,lausunto' denotes 24h long-term ambulatory EKG recording with analysis and report ; system Patient bcs prefix 'pt-'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6410,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME 'ekg,pitkäaikaisrekisteröinti(24h),kytkentä,analysointi,lausunto' denotes 24h long-term ambulatory EKG recording with hookup, analysis, and report ; system Patient bcs prefix 'pt-'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6411,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs TEST_NAME 'ekg,pitkäaikaisrekisteröinti(48h),kytkentä,analysointi,lausunto' denotes 48h long-term ambulatory EKG recording with hookup, analysis, and report ; system Patient bcs prefix 'pt-'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6412,
+      "omop_concept_id": "4065263",
+      "omop_concept_name": "Ambulatory blood pressure recording",
+      "reasoning": "Ambulatory blood pressure recording bcs TEST_NAME 'pt-verenpaine,pitkäaikaisrekisteröinti(24h)' denotes 24h long-term blood pressure recording (no LOINC candidate captures ambulatory/24h recording without adding 'mean') ; system Patient bcs prefix 'pt-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616739",
+          "reason": "LOINC Blood pressure panel 24 hour mean captures the 24h BP panel in LOINC, though it specifies 24 hour mean and has 0 records."
+        },
+        {
+          "omop_concept_id": "4194579",
+          "reason": "SNOMED 24 hour blood pressure matches the 24h duration explicitly, though 4065263 has 981,970 records vs 0."
+        }
+      ]
+    },
+    {
+      "row_id": 6413,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs analyte_meaning 'Unenaikainen impedanssipneumografia, pitkäaikaisrekisteröinti, konsultaatio' denotes a nocturnal long-term sleep respiratory recording ; prefix_meaning 'Sperm / semen' is a misdecoding of 'sp-' in 'sp-pak'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Impedance pneumography during sleep is a limited nocturnal respiratory polygraphy rather than a full polysomnography, and no narrower sleep-apnea/polygraphy panel is in the candidates."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 19 rows in group 1142 were mapped, as they represent physiological studies/panels (EKG, Holter, 24h ambulatory blood pressure, and nocturnal sleep respiratory recording) with `evidence_level` = `name` and 100% missing numeric values. The candidate list handled standard 12-lead EKG (`3044889`) and Holter studies (`3010479`) well, but lacked a 15-lead EKG concept for `pt-ekg,15kytkentäälevossa` (mapped to general `EKG study` `3013512`), an external event-recorder EKG concept for `ekg-pao`, a non-mean 24-hour ambulatory blood pressure panel in LOINC for `pt-verenpaine,pitkäaikaisrekisteröinti(24h)` (mapped to high-usage SNOMED `4065263`), and a respiratory polygraphy/impedance pneumography concept for `sp-pak`. Notably, `sp-pak` had a spurious `prefix_meaning` of `Sperm / semen` derived from `sp-`, which was overridden by `analyte_meaning`."
+}

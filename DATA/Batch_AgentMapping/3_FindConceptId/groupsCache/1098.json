@@ -1,0 +1,292 @@
+{
+  "rows": [
+    {
+      "row_id": 4369,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs b12-vitamiini ; [Moles/volume] bcs UNIT pmol/l and values 278-812 with ref AF[145,570] ; in Serum or Plasma bcs no specimen stated in code, standard for serum/plasma cobalamin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME b12-vitamiini, though pmol/l and ref 145-570 fit Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 4370,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs d-vitamiini-25-oh,d3-jad2-muodot ; [Moles/volume] bcs UNIT nmol/l and values 48-107 with ref AF[50,] ; in Serum or Plasma bcs no specimen stated in code, standard for 25-OH vitamin D",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME d-vitamiini-25-oh,d3-jad2-muodot"
+        }
+      ]
+    },
+    {
+      "row_id": 4371,
+      "omop_concept_id": "3006653",
+      "omop_concept_name": "Thiamine [Moles/volume] in Blood",
+      "reasoning": "Thiamine bcs b1-vit and LongName B1-vitamiini ; [Moles/volume] bcs UNIT nmol/l and values 94-186 with ref [60,230] ; in Blood bcs prefix fb (Fasting blood), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44787087",
+          "reason": "Finnish whole-blood B1-vitamiini assays often measure thiamine pyrophosphate specifically, though the code only states B1-vitamiini"
+        }
+      ]
+    },
+    {
+      "row_id": 4372,
+      "omop_concept_id": "3028717",
+      "omop_concept_name": "Thiamine [Mass/volume] in Blood",
+      "reasoning": "Thiamine bcs b1-vit and LongName B1-vitamiini ; [Mass/volume] bcs UNIT ug/l and values 44-82 with ref [28,85] ; in Blood bcs prefix fb (Fasting blood), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Thiamine [Mass/volume] in Blood concept in the candidate list to match prefix fb"
+        }
+      ]
+    },
+    {
+      "row_id": 4373,
+      "omop_concept_id": "3006653",
+      "omop_concept_name": "Thiamine [Moles/volume] in Blood",
+      "reasoning": "Thiamine bcs b1-vit and LongName B1-vitamiini ; [Moles/volume] bcs missing UNIT but values 50-174 and ref [60,230] match nmol/l rather than ug/l ; in Blood bcs prefix fb (Fasting blood), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44787087",
+          "reason": "Finnish whole-blood B1-vitamiini assays often measure thiamine pyrophosphate specifically, though the code only states B1-vitamiini"
+        }
+      ]
+    },
+    {
+      "row_id": 4374,
+      "omop_concept_id": "3006653",
+      "omop_concept_name": "Thiamine [Moles/volume] in Blood",
+      "reasoning": "Thiamine bcs b1-vitamiini ; [Moles/volume] bcs UNIT nmol/l and values 99-176 with ref AF[60,230] ; in Blood bcs prefix fb (Fasting blood), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44787087",
+          "reason": "Finnish whole-blood B1-vitamiini assays often measure thiamine pyrophosphate specifically, though the code only states b1-vitamiini"
+        }
+      ]
+    },
+    {
+      "row_id": 4375,
+      "omop_concept_id": "44787085",
+      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Blood",
+      "reasoning": "Pyridoxal phosphate bcs b6-vit / analyte_meaning B6-vitamiini, where PLP is the active form measured in whole blood at ref [35,110] nmol/l ; [Moles/volume] bcs UNIT nmol/l and values 66-233 ; in Blood bcs prefix fb (Fasting blood), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4038509",
+          "reason": "Generic SNOMED Vitamin B6 measurement matches the analyte name literally, though it lacks Blood specimen and [Moles/volume] property"
+        },
+        {
+          "omop_concept_id": "3042585",
+          "reason": "Pyridoxine [Moles/volume] in Serum or Plasma if not restricted to PLP in whole blood, though specimen differs from fb"
+        }
+      ]
+    },
+    {
+      "row_id": 4376,
+      "omop_concept_id": "44787085",
+      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Blood",
+      "reasoning": "Pyridoxal phosphate bcs b6-vit / analyte_meaning B6-vitamiini measured in whole blood ; [Moles/volume] bcs missing UNIT but values 69-350 and ref [35,110] match nmol/l ; in Blood bcs prefix fb (Fasting blood), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4038509",
+          "reason": "Generic SNOMED Vitamin B6 measurement matches the analyte name literally without specifying PLP, Blood, or [Moles/volume]"
+        },
+        {
+          "omop_concept_id": "3042585",
+          "reason": "Pyridoxine [Moles/volume] in Serum or Plasma if assay targets pyridoxine, though specimen differs from fb"
+        }
+      ]
+    },
+    {
+      "row_id": 4377,
+      "omop_concept_id": "44787085",
+      "omop_concept_name": "Pyridoxal phosphate [Moles/volume] in Blood",
+      "reasoning": "Pyridoxal phosphate bcs b6-vitamiini measured in whole blood ; [Moles/volume] bcs UNIT nmol/l and values 72-321 with ref AF[51,183] ; in Blood bcs prefix fb (Fasting blood), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4038509",
+          "reason": "Generic SNOMED Vitamin B6 measurement matches the analyte name literally without specifying PLP, Blood, or [Moles/volume]"
+        },
+        {
+          "omop_concept_id": "3042585",
+          "reason": "Pyridoxine [Moles/volume] in Serum or Plasma if assay targets pyridoxine, though specimen differs from fb"
+        }
+      ]
+    },
+    {
+      "row_id": 4378,
+      "omop_concept_id": "4308989",
+      "omop_concept_name": "Red cell vitamin B2 level",
+      "reasoning": "vitamin B2 bcs b2-vit and LongName fE-B2-vitamiini ; Red cell bcs prefix fe / fE (Fasting erythrocyte) ; no LOINC candidate in Red Blood Cells or with [Mass/volume] in RBCs for UNIT ug/l",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035423",
+          "reason": "LOINC Riboflavin [Mass/volume] in Blood matches UNIT ug/l and target_unit ug/L, though specimen is Blood instead of Erythrocyte"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "SNOMED Red cell vitamin B2 level lacks [Mass/volume] property and target_unit; Riboflavin [Mass/volume] in Red Blood Cells is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4379,
+      "omop_concept_id": "3008884",
+      "omop_concept_name": "Ascorbate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Ascorbate bcs c-vit and LongName fP-C-vitamiini ; [Moles/volume] bcs pos_neg_p BELOW 67% confirms quantitative censored numbers and Finnish SI reporting uses umol/l ; in Serum or Plasma bcs prefix fp / fP (Fasting plasma), no --fasting concept among candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027476",
+          "reason": "Ascorbate [Mass/volume] in Serum or Plasma if reported in mg/L instead of umol/l, as UNIT and values are absent"
+        }
+      ]
+    },
+    {
+      "row_id": 4380,
+      "omop_concept_id": "3000208",
+      "omop_concept_name": "Alpha tocopherol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Alpha tocopherol bcs e-vit / analyte_meaning E-Vitamiini ; [Moles/volume] bcs UNIT umol/l and values 16.8-35.6 ; in Serum or Plasma bcs prefix fp (Fasting plasma), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006398",
+          "reason": "Tocopherols [Moles/volume] in Serum or Plasma if total tocopherols rather than specifically alpha-tocopherol are measured"
+        }
+      ]
+    },
+    {
+      "row_id": 4381,
+      "omop_concept_id": "3013005",
+      "omop_concept_name": "Retinol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Retinol bcs a-vit and LongName fS-A-vitamiini ; [Moles/volume] bcs UNIT umol/l and values 1-2.9 with ref [0.7,4.2] ; in Serum or Plasma bcs prefix fs / fS (Fasting serum), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Retinol [Moles/volume] in Serum or Plasma concept in the candidate list to match prefix fs"
+        }
+      ]
+    },
+    {
+      "row_id": 4382,
+      "omop_concept_id": "3013005",
+      "omop_concept_name": "Retinol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Retinol bcs a-vit and LongName fS-A-vitamiini ; [Moles/volume] bcs missing UNIT but values 1-2.9 and ref [0.7,4.2] match umol/l ; in Serum or Plasma bcs prefix fs / fS (Fasting serum), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and no --fasting Retinol concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4383,
+      "omop_concept_id": "3009035",
+      "omop_concept_name": "Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cobalamin (Vitamin B12) bcs b12-vit / analyte_meaning B12-vitamiini ; [Moles/volume] bcs UNIT pmol/l and values 219-684 ; in Serum or Plasma bcs prefix fs (Fasting serum), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Cobalamin (Vitamin B12) concept in the candidate list to match prefix fs"
+        }
+      ]
+    },
+    {
+      "row_id": 4384,
+      "omop_concept_id": "3000208",
+      "omop_concept_name": "Alpha tocopherol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Alpha tocopherol bcs e-vit and LongName fS-E-Vitamiini ; [Moles/volume] bcs UNIT umol/l and values 15-40 with ref [12,37] ; in Serum or Plasma bcs prefix fs / fS (Fasting serum), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006398",
+          "reason": "Tocopherols [Moles/volume] in Serum or Plasma if total tocopherols rather than specifically alpha-tocopherol are measured"
+        }
+      ]
+    },
+    {
+      "row_id": 4385,
+      "omop_concept_id": "3000208",
+      "omop_concept_name": "Alpha tocopherol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Alpha tocopherol bcs e-vit and LongName fS-E-Vitamiini ; [Moles/volume] bcs missing UNIT and values but ref [12,37] matches umol/l ; in Serum or Plasma bcs prefix fs / fS (Fasting serum), no --fasting concept among candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006398",
+          "reason": "Tocopherols [Moles/volume] in Serum or Plasma if total tocopherols rather than specifically alpha-tocopherol are measured"
+        }
+      ]
+    },
+    {
+      "row_id": 4386,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs d-vitamiini-oh and nmol/l values 43-126 matching total 25-OH vitamin D ; [Moles/volume] bcs UNIT nmol/l and values 43-126 ; in Serum or Plasma bcs prefix s (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024390",
+          "reason": "25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma if the assay only measures the D3 form rather than D3+D2"
+        }
+      ]
+    },
+    {
+      "row_id": 4387,
+      "omop_concept_id": "3051659",
+      "omop_concept_name": "25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-hydroxyvitamin D2 bcs d2-25 and LongName S -D2-vitamiini-25-OH ; [Moles/volume] bcs UNIT nmol/l and values 10-34 ; in Serum or Plasma bcs prefix s / S (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4388,
+      "omop_concept_id": "3051659",
+      "omop_concept_name": "25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-hydroxyvitamin D2 bcs d2-25 and LongName S -D2-vitamiini-25-OH ; [Moles/volume] bcs pos_neg_p BELOW 77% confirms quantitative censored numbers and Finnish SI reporting uses nmol/l ; in Serum or Plasma bcs prefix s / S (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049536",
+          "reason": "25-hydroxyvitamin D2 [Mass/volume] in Serum or Plasma if reported in ug/l instead of nmol/l, as UNIT is missing"
+        }
+      ]
+    },
+    {
+      "row_id": 4389,
+      "omop_concept_id": "3024390",
+      "omop_concept_name": "25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-hydroxyvitamin D3 bcs d3-25 and LongName S -D3-vitamiini-25-OH ; [Moles/volume] bcs UNIT nmol/l and values 41-108 ; in Serum or Plasma bcs prefix s / S (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4390,
+      "omop_concept_id": "3024390",
+      "omop_concept_name": "25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-hydroxyvitamin D3 bcs d3-25 and LongName S -D3-vitamiini-25-OH ; [Moles/volume] bcs missing UNIT but values 44-101 and ref [20,100] match nmol/l ; in Serum or Plasma bcs prefix s / S (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 22 rows in group 1098 (vitamins B1, B2, B6, B12, C, A, E, and 25-OH-D) were mapped, though several gaps in the candidate list lowered certainty. First, none of the fasting vitamin rows (`fb-b1-vit`, `fb-b6-vit`, `fp-c-vit`, `fp-e-vit`, `fs-a-vit`, `fs-b12-vit`, `fs-e-vit`) had `--fasting` LOINC concepts available in the candidate table, forcing fallback to non-fasting LOINC concepts. Second, `fe-b2-vit` (`fE-B2-vitamiini` in `ug/l`) lacked any LOINC `Riboflavin [Mass/volume] in Red Blood Cells` candidate, leaving only SNOMED `4308989` (`Red cell vitamin B2 level`, without mass/volume property or `target_unit`) or LOINC `3035423` (`Riboflavin [Mass/volume] in Blood`, wrong specimen). Third, `fb-b6-vit` (`B6-vitamiini`) had no LOINC `Vitamin B6 [Moles/volume] in Blood` concept; `44787085` (`Pyridoxal phosphate [Moles/volume] in Blood`) was selected as the biochemically accurate whole-blood B6 analyte matching the `35-110 nmol/l` reference range, alongside SNOMED `4038509` as a less specific alternative. Finally, `fp-c-vit` and `s-d2-25` (row 4388) had no `UNIT` or numeric deciles, but `pos_neg_p` (`BELOW 67%` and `BELOW 77%`) reliably confirmed quantitative reporting censored below a detection limit."
+}

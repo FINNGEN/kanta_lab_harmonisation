@@ -1,0 +1,326 @@
+{
+  "rows": [
+    {
+      "row_id": 3163,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs LongName -Tuma, vasta-aineet and TEST_NAME -ana ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs no specimen stated in the code, Serum is default fallback for ANA",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037522",
+          "reason": "BELOW 43% could reflect a censored titer cutoff (e.g. <80) rather than qualitative presence"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen prefix in -ana, though serum is standard"
+        }
+      ]
+    },
+    {
+      "row_id": 3164,
+      "omop_concept_id": "42868647",
+      "omop_concept_name": "JC virus Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "JC virus Ab bcs analyte_meaning JC-virus, vasta-aineet and TEST_NAME b-jcvab ; [Presence] bcs POS 18%, NEG 52%, A[9], value_missing_p 100 ; in Serum or Plasma bcs only JC virus Ab candidate (code prefix B- states Blood) ; by Immunoassay bcs no methodless JC virus Ab candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "code prefix b- specifies Blood rather than Serum or Plasma, and Immunoassay method is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 3165,
+      "omop_concept_id": "3965644",
+      "omop_concept_name": "Contactin-associated protein 2 Ab [Presence] in Cerebral spinal fluid by Immunofluorescence",
+      "reasoning": "Contactin-associated protein 2 Ab bcs LongName Li-CASPR2, vasta-aineet ; [Presence] bcs NEG 93% and value_missing_p 100 ; in Cerebral spinal fluid bcs prefix Li- ; by Immunofluorescence bcs no methodless CASPR2 Ab candidate in CSF exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175157",
+          "reason": "Cell binding immunofluorescent assay is a more specific immunofluorescence method, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 3166,
+      "omop_concept_id": "3965906",
+      "omop_concept_name": "Leucine-rich glioma-inactivated protein 1 Ab [Presence] in Cerebral spinal fluid by Immunofluorescence",
+      "reasoning": "Leucine-rich glioma-inactivated protein 1 Ab bcs LongName Li-LGI1, vasta-aineet ; [Presence] bcs NEG 91% and value_missing_p 100 ; in Cerebral spinal fluid bcs prefix Li- ; by Immunofluorescence bcs no methodless LGI1 Ab candidate in CSF exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175310",
+          "reason": "Cell binding immunofluorescent assay is a more specific immunofluorescence method, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 3167,
+      "omop_concept_id": "3964668",
+      "omop_concept_name": "Contactin-associated protein 2 Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "Contactin-associated protein 2 Ab bcs LongName S -CASPR2, vasta-aineet ; [Presence] bcs NEG 71%, BELOW 21%, value_missing_p 100 ; in Serum or Plasma bcs prefix S- ; by Immunofluorescence bcs no methodless CASPR2 Ab candidate in Serum exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529110",
+          "reason": "IgG-specific CASPR2 Ab concept has 1,720 records, though IgG is not stated in s-casp2ab"
+        },
+        {
+          "omop_concept_id": "36660199",
+          "reason": "Serum-only IgG by Cell binding immunofluorescent assay has 1,390 records, though neither IgG nor CBA is stated"
+        }
+      ]
+    },
+    {
+      "row_id": 3168,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "analyte Collapsin response mediator protein 5 (CRMP-5/CV2) Ab in Serum is clear from LongName S -CRMP-5/CV2, vasta-aineet, but the candidate list contains no CRMP-5 or CV2 antibody concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3169,
+      "omop_concept_id": "3018803",
+      "omop_concept_name": "Fasciola sp Ab [Units/volume] in Serum",
+      "reasoning": "Fasciola sp Ab bcs LongName S -Fasciola, vasta-aineet does not specify species ; [Units/volume] bcs UNIT od (optical density) and reference_ranges AF[,0.3] with numeric values ; in Serum bcs prefix S-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018268",
+          "reason": "Fasciola hepatica is the clinically tested species in human fascioliasis serology, though the code name only states Fasciola"
+        }
+      ]
+    },
+    {
+      "row_id": 3170,
+      "omop_concept_id": "3050945",
+      "omop_concept_name": "Nuclear pore protein gp210 Ab [Presence] in Serum",
+      "reasoning": "Nuclear pore protein gp210 Ab bcs LongName S -gp210, vasta-aineet ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs prefix S-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031587",
+          "reason": "no unit or values are present to rule out quantitative [Units/volume] reporting by immunoassay"
+        },
+        {
+          "omop_concept_id": "40759835",
+          "reason": "gp210 antibodies are often tested by immunoblot, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 3171,
+      "omop_concept_id": "3020171",
+      "omop_concept_name": "HIV 1+2 Ab [Units/volume] in Serum",
+      "reasoning": "HIV 1+2 Ab bcs LongName S -HI-virus, vasta-aineet ; [Units/volume] bcs value_deciles [0.067..0.091] continuous ratio/index values with value_missing_p 28.57 ; in Serum bcs prefix S-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049147",
+          "reason": "HIV 1+O+2 Ab [Units/volume] in Serum or Plasma has 1,421,390 records and covers group O"
+        },
+        {
+          "omop_concept_id": "40761994",
+          "reason": "modern screening assays may combine HIV 1+2 Ab with HIV1 p24 Ag, though the code s-hivab only states antibodies"
+        }
+      ]
+    },
+    {
+      "row_id": 3172,
+      "omop_concept_id": "42529526",
+      "omop_concept_name": "3-Hydroxy-3-Methylglutaryl-coenzyme A reductase Ab [Presence] in Serum by Line blot",
+      "reasoning": "3-Hydroxy-3-Methylglutaryl-coenzyme A reductase Ab bcs LongName S -HMGCoAR-vasta-aineet ; [Presence] bcs value_missing_p 100, NEG 16%, and BELOW 47% (<50%) ; in Serum bcs prefix S- ; by Line blot bcs no methodless HMGCR Ab [Presence] candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031674",
+          "reason": "BELOW 47% suggests a numeric reporting cutoff (such as <20 U/ml) by immunoassay"
+        },
+        {
+          "omop_concept_id": "1002162",
+          "reason": "IgG Ab [Units/volume] in Serum by Immunoassay has 2,130 records, though IgG is not stated in s-hmgcrab"
+        }
+      ]
+    },
+    {
+      "row_id": 3173,
+      "omop_concept_id": "3030628",
+      "omop_concept_name": "Neuronal nuclear type 1 Ab [Presence] in Serum",
+      "reasoning": "Neuronal nuclear type 1 Ab bcs LongName S -Hu-D, vasta-aineet (Hu = ANNA-1) ; [Presence] bcs NEG 83% and value_missing_p 100 ; in Serum bcs prefix S-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3174,
+      "omop_concept_id": "3016273",
+      "omop_concept_name": "Islet cell 512 Ab [Units/volume] in Serum",
+      "reasoning": "Islet cell 512 Ab bcs LongName S -IA2-vasta-aineet (IA-2 = ICA512) ; [Units/volume] bcs ABOVE 9% + BELOW 75% (>=50%), reference_ranges AM[,15], and H[10] ; in Serum bcs prefix S-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3175,
+      "omop_concept_id": "40769532",
+      "omop_concept_name": "Skin Ab [Titer] in Serum",
+      "reasoning": "Skin Ab bcs TEST_NAME s-iho,vasta-aineet (iho = skin) ; [Titer] bcs only LOINC Skin Ab candidate without IgG/IgA restriction (no Skin Ab [Presence] candidate exists) ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046961",
+          "reason": "Epidermis Ab [Presence] in Serum is a qualitative [Presence] candidate if skin antibodies are reported qualitatively"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "no unit, values, or pos_neg_p to distinguish [Titer] from [Presence], and Skin Ab [Presence] in Serum is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 3176,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "analyte Tissue Ab in Serum is clear from TEST_NAME s-kudosvasta-aineet (kudos = tissue, vasta-aineet = antibodies), but the candidate list contains no general Tissue Ab concept (only Tissue transglutaminase Ab and specific autoantibodies)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3177,
+      "omop_concept_id": "3965665",
+      "omop_concept_name": "Leucine-rich glioma-inactivated protein 1 Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "Leucine-rich glioma-inactivated protein 1 Ab bcs LongName S -LGI1, vasta-aineet ; [Presence] bcs NEG 70%, BELOW 21%, value_missing_p 100 ; in Serum or Plasma bcs prefix S- ; by Immunofluorescence bcs no methodless LGI1 Ab [Presence] candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529109",
+          "reason": "IgG-specific LGI1 Ab concept has 2,890 records, though IgG is not stated in s-lgi1ab"
+        },
+        {
+          "omop_concept_id": "36660141",
+          "reason": "Serum-only IgG by Cell binding immunofluorescent assay has 6,130 records, though neither IgG nor CBA is stated"
+        }
+      ]
+    },
+    {
+      "row_id": 3178,
+      "omop_concept_id": "3966229",
+      "omop_concept_name": "Ma2 Antibody [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "Ma2 Antibody bcs TEST_NAME s-ma2ab and LongName S -Ma2 (Ta), vasta-aineet ; [Presence] bcs NEG 92% and value_missing_p 100 ; in Serum or Plasma bcs prefix S- ; by Immunoassay bcs no methodless Ma2-only candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036703",
+          "reason": "Ma+Ta Ab [Presence] in Serum has 1,260 records, no unstated method, and matches Serum directly, though Ma+Ta may include Ma1"
+        }
+      ]
+    },
+    {
+      "row_id": 3179,
+      "omop_concept_id": "3044866",
+      "omop_concept_name": "Ovary Ab [Titer] in Serum",
+      "reasoning": "Ovary Ab bcs LongName S -Munasarja, vasta-aineet (munasarja = ovary) ; [Titer] bcs BELOW 97% (>=50% censored at lower cutoff, typical of <10 titer) ; in Serum bcs prefix S-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036648",
+          "reason": "no unit or numeric values are present to rule out [Units/volume] instead of [Titer]"
+        }
+      ]
+    },
+    {
+      "row_id": 3180,
+      "omop_concept_id": "3966363",
+      "omop_concept_name": "PML Ab [Presence] in Serum",
+      "reasoning": "PML Ab bcs LongName S -PML, vasta-aineet ; [Presence] bcs NEG 100% and value_missing_p 100 ; in Serum bcs prefix S-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3181,
+      "omop_concept_id": "3034702",
+      "omop_concept_name": "Rabies virus Ab [Units/volume] in Serum",
+      "reasoning": "Rabies virus Ab bcs LongName S -Rabiesvirus, vasta-aineet ; [Units/volume] bcs ABOVE 40% + BELOW 20% (>=50%) and N[24];L[16];H[11] ; in Serum bcs prefix S-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001770",
+          "reason": "no unit or numeric values are present to rule out [Titer] instead of [Units/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 3182,
+      "omop_concept_id": "3010683",
+      "omop_concept_name": "Neuronal nuclear type 2 Ab [Presence] in Serum",
+      "reasoning": "Neuronal nuclear type 2 Ab bcs LongName S -Ri/Nova-1, vasta-aineet (Ri = ANNA-2) ; [Presence] bcs NEG 87% and value_missing_p 100 ; in Serum bcs prefix S-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3183,
+      "omop_concept_id": "3050937",
+      "omop_concept_name": "sp100 Ab [Presence] in Serum",
+      "reasoning": "sp100 Ab bcs LongName S -Sp100, vasta-aineet ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs prefix S-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3184,
+      "omop_concept_id": "3036055",
+      "omop_concept_name": "Teichoate Ab [Presence] in Serum",
+      "reasoning": "Teichoate Ab bcs LongName S -Teikkohappo, vasta-aineet ; [Presence] bcs NEG 66%, BELOW 29% (<50%), and value_missing_p 100 ; in Serum bcs prefix S-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "reference_ranges AF[,2] AM[,2] and BELOW 29% suggest a titer or unit cutoff, but no [Titer] or [Units/volume] candidate for Teichoate Ab is present"
+        }
+      ]
+    },
+    {
+      "row_id": 3185,
+      "omop_concept_id": "3021330",
+      "omop_concept_name": "Testes IgG Ab [Titer] in Serum",
+      "reasoning": "Testes IgG Ab bcs LongName S -Kives, vasta-aineet (kives = testis) and only Testes Ab candidate ; [Titer] bcs only Testes Ab candidate in list ; in Serum bcs prefix S-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME s-testab does not state IgG or [Titer], and no unit, values, or pos_neg_p are available to confirm [Titer] over [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 3186,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs TEST_NAME s-tuma,vasta-aineet (tuma = nuclear) ; [Titer] bcs UNIT titre, value_deciles [80..1280], and reference_ranges AF[0,320] AM[0,320] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3187,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs TEST_NAME s-tuma,vasta-aineet (tuma = nuclear) ; [Titer] bcs reference_ranges AF[0,320] AM[0,320] and BELOW 25% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004616",
+          "reason": "no unit and value_missing_p 100 with POS 1%, NEG 8% could indicate qualitative reporting on some records"
+        }
+      ]
+    },
+    {
+      "row_id": 3188,
+      "omop_concept_id": "3036352",
+      "omop_concept_name": "Purkinje cells Ab [Presence] in Serum",
+      "reasoning": "Purkinje cells Ab bcs LongName S -Yo (PCA1,CDR62), vasta-aineet (Yo/PCA1 = Purkinje cells) ; [Presence] bcs NEG 90% and value_missing_p 100 ; in Serum bcs prefix S-",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "## Group 1070 Reflection\n\n- **Mapped (24/26 rows):** Most serum and CSF autoantibody and viral antibody codes mapped cleanly, notably the paraneoplastic neuronal antibodies (`s-huab`, `s-riab`, `s-yoab`, `li-casp2ab`, `li-lgi1ab`, `s-casp2ab`, `s-lgi1ab`, `s-ma2ab`), PBC nuclear antibodies (`s-gp210ab`, `s-pmlab`, `s-sp100ab`), `s-ia2ab`, `s-tuma,vasta-aineet` (both `titre` and empty-unit rows), `s-hivab`, `s-rabiab`, `s-ovarab`, `s-fascab`, `s-hmgcrab`, `s-teikab`, and `s-testab`.\n- **Unmapped (2/26 rows):**\n  - `3168` (`s-crmp5ab`, `S -CRMP-5/CV2, vasta-aineet`): No CRMP-5 / CV2 antibody candidate was retrieved in the candidate pool.\n  - `3176` (`s-kudosvasta-aineet`, Tissue Ab in Serum): No general `Tissue Ab` concept was retrieved (only `Tissue transglutaminase Ab` and specific tissue autoantibodies).\n- **Candidate list gaps and mismatches:**\n  - `3164` (`b-jcvab`): The code specifies Blood (`B-`), while all Blood candidates in the pool were `JC virus DNA`, leaving only `JC virus Ab [Presence] in Serum or Plasma by Immunoassay` (`42868647`).\n  - `3165`, `3166`, `3167`, `3172`, `3177`, `3178`: No methodless `[Presence]` LOINC candidates were available, forcing selection of immunoassay/immunofluorescence/line-blot concepts despite unstated methods.\n  - `3175` (`s-iho,vasta-aineet`) lacked a `Skin Ab [Presence] in Serum` candidate (only `[Titer]` was in LOINC), and `3184` (`s-teikab`) had reference range `[,2]` and `BELOW 29%` while only `Teichoate Ab [Presence] in Serum` was offered.\n- **Earlier pass guesses:** The guesses were generally accurate for the analyte names, though `3164` guessed `in Blood` which failed to retrieve a Blood antibody concept (retrieving DNA-in-Blood concepts instead), and `3176` (`Tissue Ab [Presence] in Serum`) retrieved no matching general tissue antibody concept."
+}

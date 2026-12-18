@@ -1,0 +1,315 @@
+{
+  "rows": [
+    {
+      "row_id": 3977,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME alfalinoleenihappo with UNIT % and value_deciles [0.5..1.3] measures alpha-linolenic acid as a percentage of total fatty acids, but the candidate list only contains 3031177 Alpha linolenate (C18:3w3) [Moles/volume] in Serum or Plasma (umol/L) and no fraction/% concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3978,
+      "omop_concept_id": "36304692",
+      "omop_concept_name": "Arachidonate (C20:4w6)/Fatty acids.C14-C24 in Serum or Plasma",
+      "reasoning": "Arachidonate (C20:4w6)/Fatty acids.C14-C24 bcs TEST_NAME arakidonihappo and UNIT % with value_deciles [4.3..8.3] indicate percentage of total fatty acids ; [Mass/Molar fraction %] bcs UNIT % and target_unit % ; in Serum or Plasma bcs no specimen stated in the code, inferred as default serum/plasma",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME arakidonihappo, so it could be Blood/Erythrocytes rather than Serum or Plasma, and the denominator C14-C24 is more specific than the code states."
+        }
+      ]
+    },
+    {
+      "row_id": 3979,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME dihomo-gamma-linoleenihappo with UNIT % and value_deciles [0.9..1.8] measures dihomo-gamma-linolenic acid as a percentage of total fatty acids, but the candidate list only offers [Moles/volume] (umol/L) concepts (3051398, 3032635) and no fraction/% concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3980,
+      "omop_concept_id": "36305503",
+      "omop_concept_name": "Docosahexaenoate (C22:6w3)/Fatty acids.C14-C24 in Serum or Plasma",
+      "reasoning": "Docosahexaenoate (C22:6w3)/Fatty acids.C14-C24 bcs TEST_NAME dokosaheksaeenihappo with UNIT % and value_deciles [1.6..3.9] indicate DHA as percentage of fatty acids ; fraction/% bcs UNIT % and target_unit % ; in Serum or Plasma bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME dokosaheksaeenihappo, so Blood or Erythrocytes cannot be excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 3981,
+      "omop_concept_id": "1175697",
+      "omop_concept_name": "Docosapentaenate (C22:5w3)/Fatty acids.C14-C22 in Blood",
+      "reasoning": "Docosapentaenate (C22:5w3)/Fatty acids.C14-C22 bcs TEST_NAME dokosapentaeenihappo with UNIT % and value_deciles [0.5..0.9] indicate DPA percentage of fatty acids ; fraction/% bcs UNIT % and target_unit % ; in Blood bcs no specimen stated in the code and this is the only % DPA candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME (could be Serum/Plasma rather than Blood), and w3 vs total DPA is not specified in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 3982,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME eikosadieenihappo with UNIT % and value_deciles [0.1..0.2] measures eicosadienoic acid as a percentage of fatty acids, but the candidate list only has 21491414 Eicosadienoate (C20:2w6) [Moles/volume] in Serum or Plasma (umol/L) and no fraction/% concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3983,
+      "omop_concept_id": "1175240",
+      "omop_concept_name": "Eicosapentaenoate (C20:5w3)/Fatty acids.C14-C22 in Blood",
+      "reasoning": "Eicosapentaenoate (C20:5w3)/Fatty acids.C14-C22 bcs TEST_NAME eikosapentaeenihappo with UNIT % and value_deciles [0.8..3.8] indicate EPA as percentage of fatty acids ; fraction/% bcs UNIT % and target_unit % ; in Blood bcs no specimen stated in the code and 1175240 has larger record_count (34,940 vs 12,150)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36303532",
+          "reason": "Same analyte and unit (%) in Serum or Plasma (C14-C24 denominator) instead of Blood; TEST_NAME states no specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 3984,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME eikoseenihappo (eicosenoic acid, C20:1) with UNIT % has no matching eicosenoate analyte at all in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3985,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME gamma-linoleenihappo with UNIT % and value_deciles [0.2..0.6] measures gamma-linolenic acid as a percentage of fatty acids, but the candidate list only has 3031167 Gamma Linolenate (C18:3w6) [Moles/volume] in Serum or Plasma (umol/L) and no fraction/% concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3986,
+      "omop_concept_id": "1175841",
+      "omop_concept_name": "Linoleate (C18:2w6)/Fatty acids.C14-C22 in Blood",
+      "reasoning": "Linoleate (C18:2w6)/Fatty acids.C14-C22 bcs value_deciles [24.5..35.8] % match linoleic acid (not linolenic acid, which is <1%, reflecting the common Finnish linoli/linoleeni naming confusion) ; fraction/% bcs UNIT % and target_unit % ; in Blood bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME literally reads linoleenihappo rather than linolihappo (though ~30% values match linoleate C18:2w6), and no specimen is stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 3987,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME myristiinihappo with UNIT % and value_deciles [0.5..1.6] measures myristic acid as a percentage of fatty acids, but the candidate list only has 3032613 Myristate (C14:0) [Moles/volume] in Serum or Plasma (umol/L) and no fraction/% concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3988,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME oleiinihappo with UNIT % and value_deciles [18.6..26.3] measures oleic acid as a percentage of total fatty acids, but the candidate list only has 3031429 Oleate (C18:1w9) [Moles/volume] in Serum or Plasma (umol/L) and generic SNOMED 4020549 Oleate measurement, lacking an oleate/total fatty acids % concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3989,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME omega3-rasvahappojenkokonaismäärä with UNIT % and value_deciles [4.1..9.5] measures total omega-3 fatty acids as a percentage of fatty acids, whereas 36303453 Omega-3 (EPA+DHA) index is narrower (EPA+DHA only) and 3032325 is [Moles/volume] (mmol/L).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3990,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME omega6-rasvahappojenkokonaismäärä with UNIT % and value_deciles [32.4..43.8] measures total omega-6 fatty acids as a percentage of fatty acids, but the candidate list only has 3032337 Omega 6 fatty acids (w6) [Moles/volume] in Serum or Plasma (mmol/L) and omega-6/omega-3 ratios.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3991,
+      "omop_concept_id": "3027653",
+      "omop_concept_name": "Mycophenolate [Mass/volume] in Serum or Plasma",
+      "reasoning": "Mycophenolate bcs TEST_NAME p-mypa and LongName P -Mykofenolihappo ; [Mass/volume] bcs UNIT mg/l and value_deciles [0.63..6.29] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3992,
+      "omop_concept_id": "3027653",
+      "omop_concept_name": "Mycophenolate [Mass/volume] in Serum or Plasma",
+      "reasoning": "Mycophenolate bcs TEST_NAME p-mypa and LongName P -Mykofenolihappo ; [Mass/volume] bcs pos_neg_p BELOW 66% indicating quantitative reporting and Finnish convention (mg/l) for mycophenolate ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Row has evidence_level name with no UNIT or numeric deciles; [Mass/volume] is inferred from Finnish laboratory convention rather than observed values."
+        }
+      ]
+    },
+    {
+      "row_id": 3993,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME palmitiinihappo with UNIT % and value_deciles [20..26.6] measures palmitic acid as a percentage of fatty acids, but the candidate list only has 3031146 Palmitate (C16:0) [Moles/volume] (umol/L) and 40758994 Palmitate/Laurate ratio, lacking a palmitate/total fatty acids % concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3994,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME palmitoleiinihappo with UNIT % and value_deciles [1..3.2] measures palmitoleic acid as a percentage of fatty acids, but the candidate list only has 3031157 Palmitoleate (C16:1w7) [Moles/volume] in Serum or Plasma (umol/L) and no fraction/% concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3995,
+      "omop_concept_id": "36305503",
+      "omop_concept_name": "Docosahexaenoate (C22:6w3)/Fatty acids.C14-C24 in Serum or Plasma",
+      "reasoning": "Docosahexaenoate (C22:6w3)/Fatty acids.C14-C24 bcs TEST_NAME s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih (ratio of DHA to total fatty acids) ; fraction/% bcs UNIT % and value_deciles [2.1..3.2] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3996,
+      "omop_concept_id": "3032884",
+      "omop_concept_name": "Docosahexaenoate (C22:6w3) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Docosahexaenoate (C22:6w3) bcs TEST_NAME s-dokosaheksaeenihappo ; [Moles/volume] bcs UNIT mmol/l, value_deciles [0.258..0.418], and reference_ranges [0.13,0.34] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3997,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-kertatyydyttymättömienrasvahappojensuhdekoko with UNIT % and value_deciles [22.4..28.4] measures monounsaturated fatty acids / total fatty acids (%), but the candidate list only has 3032911 Monounsaturated fatty acids [Moles/volume] in Serum or Plasma (mmol/L) and no % fraction concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3998,
+      "omop_concept_id": "3032911",
+      "omop_concept_name": "Monounsaturated fatty acids [Moles/volume] in Serum or Plasma",
+      "reasoning": "Monounsaturated fatty acids bcs TEST_NAME s-kertatyydyttymättömätrasvahapot ; [Moles/volume] bcs UNIT mmol/l, value_deciles [2.4..4.4], and reference_ranges [1.3,5.8] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3999,
+      "omop_concept_id": "3016103",
+      "omop_concept_name": "Fatty acids [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fatty acids bcs TEST_NAME s-kokonaisrasvahapot (total fatty acids) ; [Moles/volume] bcs UNIT mmol/l, value_deciles [10.5..16.3], and reference_ranges [7.3,16.8] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4000,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-monityydyttymättömienrasvahappojensuhdekerta with value_deciles [1.42..2.1] measures the polyunsaturated/monounsaturated fatty acids ratio in serum, and no candidate in the list represents this ratio.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4001,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-monityydyttymättömienrasvahappojensuhdekokon with UNIT % and value_deciles [39.4..47.4] measures polyunsaturated fatty acids / total fatty acids (%), but the candidate list only has 3032924 Polyunsaturated fatty acids [Moles/volume] in Serum or Plasma (mmol/L) and no % fraction concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4002,
+      "omop_concept_id": "3032924",
+      "omop_concept_name": "Polyunsaturated fatty acids [Moles/volume] in Serum or Plasma",
+      "reasoning": "Polyunsaturated fatty acids bcs TEST_NAME s-monityydyttymättömätrasvahapot ; [Moles/volume] bcs UNIT mmol/l, value_deciles [4.7..6.6], and reference_ranges [3.2,5.8] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4003,
+      "omop_concept_id": "3032325",
+      "omop_concept_name": "Omega 3 fatty acids (w3) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Omega 3 fatty acids (w3) bcs TEST_NAME s-omega-3-rasvahapot ; [Moles/volume] bcs UNIT mmol/l, value_deciles [0.4..0.9], and reference_ranges [0.2,0.5] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4004,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-omega-3-rasvahappojensuhdekokonaisrasvahappoi with UNIT % and value_deciles [3.6..6.8] measures total omega-3 fatty acids / total fatty acids (%), whereas 36303453 Omega-3 (EPA+DHA) index is narrower (EPA+DHA only) and 3032325 is [Moles/volume] (mmol/L).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4005,
+      "omop_concept_id": "3032337",
+      "omop_concept_name": "Omega 6 fatty acids (w6) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Omega 6 fatty acids (w6) bcs TEST_NAME s-omega-6-rasvahapot ; [Moles/volume] bcs UNIT mmol/l, value_deciles [4.2..5.8], and reference_ranges [3,5.4] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4006,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-omega-6-rasvahappojensuhdekokonaisrasvahappoi with UNIT % and value_deciles [34.3..42] measures omega-6 fatty acids / total fatty acids (%), but the candidate list only has 3032337 Omega 6 fatty acids (w6) [Moles/volume] in Serum or Plasma (mmol/L) and no % fraction concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4007,
+      "omop_concept_id": "3053248",
+      "omop_concept_name": "Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) [Molar ratio] in Serum or Plasma",
+      "reasoning": "Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) bcs TEST_NAME s-omega-6-rasvahappojensuhdenomega-3-rasvahappo ; [Molar ratio] bcs unitless value_deciles [5.5..11] and only Serum or Plasma ratio candidate ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4008,
+      "omop_concept_id": "3032897",
+      "omop_concept_name": "Saturated fatty acids [Moles/volume] in Serum or Plasma",
+      "reasoning": "Saturated fatty acids bcs TEST_NAME s-tyydyttyneetrasvahapot ; [Moles/volume] bcs UNIT mmol/l, value_deciles [3.1..5.3], and reference_ranges [2.5,5.5] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4009,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-tyydyttyneidenrasvahappojensuhdekokonaisrasv with UNIT % and value_deciles [29..33.4] measures saturated fatty acids / total fatty acids (%), but the candidate list only has 3032897 Saturated fatty acids [Moles/volume] in Serum or Plasma (mmol/L) and no % fraction concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4010,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME stearidonihappo with UNIT % and value_deciles [0.02..0.07] measures stearidonic acid (C18:4w3) as a percentage of fatty acids, but the candidate list only has 21491415 Octadecatetraenoate (C18:4w3) [Moles/volume] in Serum or Plasma (umol/L) and no fraction/% concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4011,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME steariinihappo (stearic acid, C18:0) with UNIT % has no matching stearate concept in the candidate list (only 3013347 Stearoylcarnitine (C18) [Moles/volume]).",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 1089 Summary\n\n- **Mapped cleanly (11 rows, medium/high certainty):**\n  - Both `p-mypa` rows (`3991` with `mg/l`, `3992` with no unit and `BELOW 66%`) mapped to `3027653` (*Mycophenolate [Mass/volume] in Serum or Plasma*).\n  - All serum fatty acid molar concentration rows (`3996`, `3998`, `3999`, `4002`, `4003`, `4005`, `4008`), serum omega-6/omega-3 molar ratio (`4007`), and serum DHA/total fatty acids `%` (`3995`) mapped cleanly to their LOINC equivalents.\n- **Mapped with low certainty (5 rows):**\n  - Fatty acid `%` rows without a specimen prefix (`3978` arachidonic, `3980` DHA, `3981` DPA, `3983` EPA, `3986` `linoleenihappo`) had matching `%` fraction concepts (`.../Fatty acids.C14-C24 in Serum or Plasma` or `.../Fatty acids.C14-C22 in Blood`), but lacked a specimen in `TEST_NAME`. Notably, `3986` (`linoleenihappo`, median `30.2%`) reflects a Finnish naming confusion between *linolihappo* (linoleic acid, C18:2w6) and *linoleenihappo* (linolenic acid, <1%), so the value distribution was essential to avoid misinterpreting it as linolenate.\n- **Unmapped due to candidate list / LOINC retrieval gaps (19 rows):**\n  - Most unmapped rows are `%` fatty acid fractions (e.g., `3977`, `3979`, `3982`, `3985`, `3987`, `3988`, `3993`, `3994`, `3997`, `4001`, `4006`, `4009`, `4010`) or PUFA/MUFA ratio (`4000`) where the search only retrieved `[Moles/volume]` (`umol/L` or `mmol/L`) concepts, likely because the earlier guesses used `.../Fatty acids.total [Mass Fraction]` or `[Molar fraction]` wording whereas LOINC often names these `.../Fatty acids.C14-C24` or `.../Fatty acids.C14-C22` (or lacks specific LOINC terms for individual ratios).\n  - For `3984` (`eikoseenihappo`) and `4011` (`steariinihappo`), the analyte itself was missing from the candidate pool, and for `3989`/`4004` (total omega-3 `%`), only `Omega-3 (EPA+DHA) index` (`36303453`) was retrieved, which is a narrower panel than total omega-3 fatty acids."
+}

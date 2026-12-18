@@ -1,0 +1,284 @@
+{
+  "rows": [
+    {
+      "row_id": 3765,
+      "omop_concept_id": "3966625",
+      "omop_concept_name": "Legionella sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella sp DNA bcs -leginho and LongName -Legionella, nukleiinihappo (kval) ; [Presence] bcs -o suffix, (kval), N[164];A[19], and NEG 4% ; in Specimen bcs leading hyphen in -leginho means unspecified specimen ; by NAA with probe detection bcs nh in -leginho and nukleiinihappo in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3766,
+      "omop_concept_id": "3966625",
+      "omop_concept_name": "Legionella sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella sp DNA bcs legionella,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs leading hyphen in TEST_NAME indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3767,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs legionellapneumophila,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 100% ; in Specimen bcs leading hyphen in TEST_NAME indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3768,
+      "omop_concept_id": "1091162",
+      "omop_concept_name": "Fungus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Fungus DNA bcs sieni,nukleiinihappo in TEST_NAME (sieni means fungus) ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs leading hyphen indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3769,
+      "omop_concept_id": "1091162",
+      "omop_concept_name": "Fungus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Fungus DNA bcs sieninukleiinihappo in TEST_NAME (sieni means fungus) ; [Presence] bcs qualitative fungal NAA test with value_missing_p 100 ; in Specimen bcs leading hyphen indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME omits (kval), though all available fungal nucleic acid candidates use [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 3770,
+      "omop_concept_id": "36031318",
+      "omop_concept_name": "Borrelia sp DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Borrelia sp DNA bcs borrnh and LongName B -Borrelia, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and NEG 74% ; in Blood bcs b- prefix and prefix_meaning Blood ; by NAA with probe detection bcs nh in b-borrnho and nukleiinihappo in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3771,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches generic Trisomy [Presence] in Chorionic villus sample (cv-trinho / LongName Cv-Trisomia, nukleiinihappo (kval)); candidates only cover specific chromosome trisomies/aneuploidies (e.g. 21, 13, X, 13+18+21+X+Y in Tissue) or Chromosome [Identifier] in Blood or Tissue",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3772,
+      "omop_concept_id": "1469649",
+      "omop_concept_name": "Campylobacter sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Campylobacter sp DNA bcs campylobacter,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 92% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3773,
+      "omop_concept_id": "42868767",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Plesiomonas shigelloides DNA bcs plesiomonasshigelloides,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3774,
+      "omop_concept_id": "1616933",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs salmonella,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3775,
+      "omop_concept_id": "3966163",
+      "omop_concept_name": "Shigella sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Shigella sp DNA bcs shigella,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3776,
+      "omop_concept_id": "1617136",
+      "omop_concept_name": "Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio parahaemolyticus DNA bcs vibrioparahaemolyticusnukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 100% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3777,
+      "omop_concept_id": "1617314",
+      "omop_concept_name": "Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio vulnificus DNA bcs vibriovulnificusnukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 100% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3778,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks Yersinia sp DNA [Presence] in Stool; Stool candidates are all specifically Yersinia enterocolitica while the only Yersinia sp candidate (3050126) is [Identifier] in Specimen rather than [Presence] in Stool",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3779,
+      "omop_concept_id": "3053301",
+      "omop_concept_name": "Helicobacter pylori DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Helicobacter pylori DNA bcs hepynho and analyte_meaning -Helicobacter pylori, nukleiinihappo (kval) ; [Presence] bcs -o suffix and (kval) ; in Specimen bcs no specimen prefix in hepynho ; by NAA with probe detection bcs nh in hepynho and nukleiinihappo in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3780,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs legionellapneumoniaenukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 77% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3781,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs legionellapneumophila,nukleiinihappo in TEST_NAME (osatutkimus indicates single subtest result) ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3782,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs lepnnho and analyte_meaning -Legionella pneumophila, nukleiinihappo (kval) ; [Presence] bcs -o suffix and (kval) ; in Specimen bcs no specimen prefix in lepnnho ; by NAA with probe detection bcs nh in lepnnho and nukleiinihappo in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3783,
+      "omop_concept_id": "3964758",
+      "omop_concept_name": "Microsporum canis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Microsporum canis DNA bcs microsporumcanis,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 100% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3784,
+      "omop_concept_id": "42868425",
+      "omop_concept_name": "Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma genitalium DNA bcs mycoplasmagenitalium,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and POS 6%, NEG 63% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3785,
+      "omop_concept_id": "42870504",
+      "omop_concept_name": "Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma hominis DNA bcs mycoplasmahominis,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 90% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3786,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mycoplasmapneumoniae,nukleiinihaponosoit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 35% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihaponosoit in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3787,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mycoplasmapneumoniae,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval.) in TEST_NAME and NEG 93% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3788,
+      "omop_concept_id": "42868425",
+      "omop_concept_name": "Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma genitalium DNA bcs mygenho and analyte_meaning -Mycoplasma genitalium, nukleiinihappo (kval) ; [Presence] bcs -o suffix and NEG 96% ; in Specimen bcs no specimen prefix in mygenho ; by NAA with probe detection bcs nh in mygenho and nukleiinihappo in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3789,
+      "omop_concept_id": "1091162",
+      "omop_concept_name": "Fungus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Fungus DNA bcs siennho and analyte_meaning -Sieni, nukleiinihappo (kval) ; [Presence] bcs -o suffix and (kval) ; in Specimen bcs no specimen prefix in siennho ; by NAA with probe detection bcs nh in siennho and nukleiinihappo in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3790,
+      "omop_concept_id": "42868427",
+      "omop_concept_name": "Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichomonas vaginalis DNA bcs trichomonasvaginalis,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and NEG 91% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045342",
+          "reason": "nukleiinihappo covers both DNA and RNA, and rRNA NAAT (record_count 1,468,660) is widely used for Trichomonas vaginalis"
+        }
+      ]
+    },
+    {
+      "row_id": 3791,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches generic Trisomy [Presence] in Tissue (ts-trinho / analyte_meaning Trisomia, nukleiinihappo (kval)); Tissue candidates specify Fetal chromosome 13+18+21+X+Y aneuploidy (40760148) or Chromosome [Identifier] (3051038) or single specific trisomies",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3792,
+      "omop_concept_id": "36306032",
+      "omop_concept_name": "Mycoplasma genitalium DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Mycoplasma genitalium DNA bcs u-mygenho and analyte_meaning -Mycoplasma genitalium, nukleiinihappo (kval) ; [Presence] bcs -o suffix and POS 16%, NEG 81% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nh in u-mygenho and nukleiinihappo in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3793,
+      "omop_concept_id": "3039962",
+      "omop_concept_name": "Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma urealyticum DNA bcs ureaplasmaurealyticum,nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and POS 7%, NEG 88% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3794,
+      "omop_concept_id": "3039962",
+      "omop_concept_name": "Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma urealyticum DNA bcs ururnho and analyte_meaning -Ureaplasma urealyticum, nukleiinihappo (kval) ; [Presence] bcs -o suffix and POS 11%, NEG 77% ; in Specimen bcs no specimen prefix in ururnho ; by NAA with probe detection bcs nh in ururnho and nukleiinihappo in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3795,
+      "omop_concept_id": "40764132",
+      "omop_concept_name": "Vibrio cholerae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Vibrio cholerae DNA bcs vibriocholeraenukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3796,
+      "omop_concept_id": "3031357",
+      "omop_concept_name": "Vibrio parahaemolyticus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Vibrio parahaemolyticus DNA bcs vibrioparahaemolyticusnukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3797,
+      "omop_concept_id": "1617314",
+      "omop_concept_name": "Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio vulnificus DNA bcs vibriovulnificusnukleiinihappo in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME ; in Stool bcs only Vibrio vulnificus candidate available (no specimen stated in TEST_NAME) ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME states no specimen, whereas the only Vibrio vulnificus DNA candidate specifies in Stool"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 30 of 33 qualitative nucleic acid amplification (`-NhO` / `nukleiinihappo (kval)`) rows cleanly. Three rows could not be mapped due to candidate gaps: `cv-trinho` (3771) and `ts-trinho` (3791) are generic trisomy nucleic acid tests (`Trisomia, nukleiinihappo (kval)`), for which the candidate list only offered specific chromosome trisomies/aneuploidies or `Chromosome [Identifier]`; and `f-yersinia,nukleiinihappo(kval)` (3778) lacks a `Yersinia sp DNA [Presence] in Stool` candidate (only `Yersinia enterocolitica` in Stool and `Yersinia sp DNA [Identifier]` in Specimen were retrieved). Additionally, `vibriovulnificusnukleiinihappo(kval)` (3797) had no `in Specimen` candidate and had to be mapped with low certainty to `in Stool`, and `trichomonasvaginalis,nukleiinihappo(kval)` (3790) has ambiguity between `DNA` and heavily used `rRNA` (`3045342`) because the Finnish term `nukleiinihappo` does not distinguish DNA from RNA."
+}

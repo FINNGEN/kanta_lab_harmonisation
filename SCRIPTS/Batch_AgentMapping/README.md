@@ -22,7 +22,8 @@ Everything is under `DATA/Batch_AgentMapping/`:
 
 - `settings.yaml` — the settings of the three steps: the codes file and how many of its pairs to take, the
   LLM (`provider`: `claude_code` for the `claude` CLI, `google_vertex` for Gemini on Vertex AI, ...; `model`;
-  `location`, the Vertex location, e.g. `global` for the models served only there; `workers`), the group size (`group_size` names and `max_rows` pairs per group) and how many groups to send (`n_groups`, for a test on part of the pairs), and the
+  `location`, the Vertex location, e.g. `global` for the models served only there; `workers`), the group size (`group_size` names and `max_rows` pairs per group) how many groups to send (`n_groups`, for a test on part of the pairs) and the first `group_id` (`group_id_start`, a
+  range of its own per run, so the cache files of a run are kept), and the
   Hecate search.
 - `codesToMap.tsv` — the pairs to map (`TEST_NAME`, `MEASUREMENT_UNIT`), in priority order.
 - `1_GroupCodes/`, `2_GuessLoincName/`, `3_FindConceptId/` — the results of each step, with its `log.txt`.

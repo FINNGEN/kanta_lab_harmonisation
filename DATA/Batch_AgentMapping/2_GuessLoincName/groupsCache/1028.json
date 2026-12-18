@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "row_id": 1216,
+      "loinc_name_guess": "Scl-70 extractable nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1217,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Fine needle aspirate by Cyto stain"
+    },
+    {
+      "row_id": 1218,
+      "loinc_name_guess": "JC polyomavirus Ab [Presence] in Blood"
+    },
+    {
+      "row_id": 1219,
+      "loinc_name_guess": "Dengue virus Ab in Serum or Plasma"
+    },
+    {
+      "row_id": 1220,
+      "loinc_name_guess": "Urate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1221,
+      "loinc_name_guess": "Urate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1222,
+      "loinc_name_guess": "Ribosomal P Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1223,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 1224,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 1225,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1226,
+      "loinc_name_guess": "Saccharomyces cerevisiae IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1227,
+      "loinc_name_guess": "Dengue virus Ag and Ab panel - Serum"
+    },
+    {
+      "row_id": 1228,
+      "loinc_name_guess": "DNA double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1229,
+      "loinc_name_guess": "DNA double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1230,
+      "loinc_name_guess": "DNA double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1231,
+      "loinc_name_guess": "DNA double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1232,
+      "loinc_name_guess": "Filaria sp Ab in Serum"
+    },
+    {
+      "row_id": 1233,
+      "loinc_name_guess": "Glutamate decarboxylase 65 Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1234,
+      "loinc_name_guess": "Hepatitis B virus core Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1235,
+      "loinc_name_guess": "Hepatitis C virus Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1236,
+      "loinc_name_guess": "Glutamate decarboxylase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1237,
+      "loinc_name_guess": "Parasite Ab panel - Serum"
+    },
+    {
+      "row_id": 1238,
+      "loinc_name_guess": "Mitochondrial Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 1239,
+      "loinc_name_guess": "Rabies virus Ab in Serum"
+    },
+    {
+      "row_id": 1240,
+      "loinc_name_guess": "Ribosomal P Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1241,
+      "loinc_name_guess": "Schistosoma sp Ab in Serum"
+    },
+    {
+      "row_id": 1242,
+      "loinc_name_guess": "Schistosoma sp Ab in Serum"
+    },
+    {
+      "row_id": 1243,
+      "loinc_name_guess": "Scl-70 extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1244,
+      "loinc_name_guess": "Toxocara canis Ab in Serum"
+    },
+    {
+      "row_id": 1245,
+      "loinc_name_guess": "Thyroid peroxidase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1246,
+      "loinc_name_guess": "Trichinella spiralis Ab in Serum"
+    },
+    {
+      "row_id": 1247,
+      "loinc_name_guess": "Thyrotropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1248,
+      "loinc_name_guess": "Thyrotropin [Units/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "This group is heavily dominated by serology and autoantibody tests, with several notable Finnish LIS quirks and ambiguities: (1) **Optical density (`od`) units** appear on five helminth ELISA rows (`s-filaab.`, `s-schiaab`, `s-schimab`, `s-tocaab.`, `s-trspab.`) with deciles of mostly `0`; LOINC rarely maps these cleanly to a specific property, so leaving the property brackets off avoids aiming the search at a wrong unit-based concept. (2) **Ambiguous or transposed local mnemonics** (`p-dnegab` likely a typo for `P-DengAb`, `s-jgadab` for `S-GADAb`, `s-raab` possibly Rabies Ab or another `RA` abbreviation, and `s-tsh-abr` whose suffix looks like TSH receptor Ab but whose `mu/l` unit and `[0.52..4.95]` deciles match plain Thyrotropin on an analyzer suffix). (3) **Pre-analytical/drug-modified variants** (`p-urarasb` = urate for rasburicase patients, where 98% `BELOW` in the unitless row reflects drug-induced undetectable urate) map to standard `Urate` in LOINC, as LOINC has no special rasburicase qualifier. (4) **Trailing periods and missing `LongName`/`analyte_meaning`**: nearly every row here lacked national table resolution (`LongName` empty), often due to missing hyphens (`s-dnanab.`, `s-ancak`, `s-ascaba`) or leading Kuntaliitto numbers (`3990ts-fnab`). Normalizing trailing dots and stripping leading 4-digit code numbers before lookup would recover many national `LongName` entries."
+}

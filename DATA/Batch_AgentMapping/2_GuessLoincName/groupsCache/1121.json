@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "row_id": 5484,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Bone"
+    },
+    {
+      "row_id": 5485,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Breast"
+    },
+    {
+      "row_id": 5486,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Gastrointestinal tract"
+    },
+    {
+      "row_id": 5487,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5488,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5489,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5490,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5491,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Breast"
+    },
+    {
+      "row_id": 5492,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5493,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5494,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5495,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5496,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5497,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5498,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 5499,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    }
+  ],
+  "reflection": "All 16 rows in group 1121 represent anatomical/surgical pathology histological examinations (`histologinen tutkimus`, `pad`), distinguished mainly by Finnish administrative/billing tiers such as specimen count (`1-3 näytettä`, `2 näyt`, `4 tai usea`) and resection extent (`suppea` vs `laaja leikkauspreparaatti`), with `value_missing_p = 100` and no units because pathology results are narrative/diagnostic rather than numeric. Three site-specific codes appear (`bo-pad-4` for bone/soft tissue, `br-rinnan...` / `rinnan...` for breast, and `gi-alueen...` for gastrointestinal tract), while the rest are generic tissue (`Ts` / `kudosnäyte`) requests—including `kudosnäytteet,1-3pientänäytepurkkia` (row 5490), which omits the word `histologinen` but uses the standard small-biopsy jar tiering, and truncated strings like `ts-kudosnäytteenhistologinentutkimus,suppealei` (row 5496). LOINC generally does not split surgical pathology studies by jar count or Finnish complexity tier (e.g. `11529-5 Surgical pathology study` vs `Microscopic observation [Identifier] in Tissue` or `Pathology report`), so multiple Finnish codes collapse to the same LOINC query; having sample report text or narrative snippets in the table would help clarify whether a code maps best to a general study term, a final diagnosis report, or a microscopic observation concept."
+}

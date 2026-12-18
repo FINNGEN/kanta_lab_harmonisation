@@ -1,0 +1,612 @@
+{
+  "rows": [
+    {
+      "row_id": 5868,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory questionnaire/clinical assessment code (1.savuke(min) = time to first cigarette in minutes) and no matching smoking-questionnaire concept was returned in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5869,
+      "omop_concept_id": "3000788",
+      "omop_concept_name": "Lamellar bodies [#/volume] in Amniotic fluid",
+      "reasoning": "Lamellar bodies bcs LongName Am-Lamellaarikappaleet and code am-lamel ; [#/volume] bcs UNIT e9/l and deciles [8..62] ; in Amniotic fluid bcs prefix am- and prefix_meaning Amniotic fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5870,
+      "omop_concept_id": "3042234",
+      "omop_concept_name": "Platelet aggregation ADP induced [Units/volume] in Blood",
+      "reasoning": "Platelet aggregation ADP induced bcs multiplateadp (Multiplate ADP aggregometry) ; [Units/volume] bcs numeric deciles [16..74] without % or concentration qualifier ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Multiplate ADP aggregometry is typically reported in arbitrary U or AUC units rather than [Units/volume] (10*3.[arb'U]/L), and no unit is recorded in the row"
+        }
+      ]
+    },
+    {
+      "row_id": 5871,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code b-nakkrea(na,k,krea),vieritesti(klooni) is a three-analyte panel (Sodium, Potassium, and Creatinine in Blood), and no candidate panel contains those three analytes (only Na+K or Electrolytes panels were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5872,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code b-stenotrophomonasmaltophilia specifies Stenotrophomonas maltophilia in Blood without a method (culture vs NAA) or positive-blood-culture qualifier, and all returned candidates either add DNA/NAA (and Positive blood culture or Specimen) or culture without specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5873,
+      "omop_concept_id": "4152161",
+      "omop_concept_name": "Total body plethysmography",
+      "reasoning": "Total body plethysmography bcs TEST_NAME bodypl and LongName Bodyplethysmografia ; SNOMED procedure/measurement chosen because no LOINC panel for body plethysmography was returned",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4070662",
+          "reason": "Plethysmography is a broader SNOMED term if the local code were not restricted to total body plethysmography, though LongName explicitly states Bodyplethysmografia"
+        }
+      ]
+    },
+    {
+      "row_id": 5874,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName Bronkodilaatiokoe, spirometria tai PEF describes a bronchodilation challenge test using either spirometry or PEF, and no candidate represents a bronchodilation spirometry/PEF panel (only individual post-bronchodilator parameters, plethysmography, or plain spirometry/PFT panels were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5875,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs c-reakt.prot ; [Mass/volume] bcs quantitative assay (pos_neg_p BELOW 58%, value_missing_p 57.98%) and Finnish routine CRP unit mg/l ; in Serum or Plasma bcs no specimen stated in code (default routine chemistry matrix) and no method stated by ,oma",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood avoids committing to Serum or Plasma when ,oma (in-house/POC test) may use whole blood, though it has 0 record_count"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay if ,oma implies a clinic rapid POC immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5876,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crpvastaanotolla ; [Mass/volume] bcs UNIT mg/l and deciles [5..45] (floor at 5 mg/l rules out high-sensitivity) ; in Serum or Plasma bcs no specimen or method explicitly stated by vastaanotolla",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood if clinic measurement (vastaanotolla) is performed on whole or capillary blood"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay if vastaanotolla implies rapid point-of-care immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5877,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crpvastaanotolla ; [Mass/volume] bcs deciles [6..56] (matching mg/l with 40% BELOW detection floor) ; in Serum or Plasma bcs no specimen or method explicitly stated by vastaanotolla",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood if clinic measurement (vastaanotolla) uses whole or capillary blood"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay if vastaanotolla implies rapid point-of-care immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5878,
+      "omop_concept_id": "3023030",
+      "omop_concept_name": "Cortisol Free [Moles/time] in 24 hour Urine",
+      "reasoning": "Cortisol Free bcs kors-v and LongName Cortisoli, vapaa ; [Moles/time] bcs UNIT nmol/24h and reference_ranges [30,144] ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5879,
+      "omop_concept_id": "3023030",
+      "omop_concept_name": "Cortisol Free [Moles/time] in 24 hour Urine",
+      "reasoning": "Cortisol Free bcs kors-v and LongName Cortisoli, vapaa ; [Moles/time] bcs deciles [25..221] and reference_ranges [30,144] matching nmol/24h ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5880,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in ekg,hoitoyksikönottama ; no lead count (12 lead) stated in code so plainer EKG concept chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel if an ECG taken by a care unit (hoitoyksikön ottama) is standardly a 12-lead ECG"
+        }
+      ]
+    },
+    {
+      "row_id": 5881,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in ekgasiakkaanottama ; no lead count stated in code (patient-recorded ECG may be single-lead or multi-lead)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel if the code refers to a standard 12-lead ECG"
+        }
+      ]
+    },
+    {
+      "row_id": 5882,
+      "omop_concept_id": "3019309",
+      "omop_concept_name": "Folate [Moles/volume] in Red Blood Cells",
+      "reasoning": "Folate bcs folaatti(fe-folaat) ; [Moles/volume] bcs UNIT nmol/l and reference_ranges [1187,2854] ; in Red Blood Cells bcs e- in fe-folaat (no --fasting RBC folate candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5883,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs rauta in fp-rauta(osat.) ; [Moles/volume] bcs UNIT umol/l and deciles [9..25] ; in Serum or Plasma bcs prefix fp- (no --fasting Iron candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5884,
+      "omop_concept_id": "3048773",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "Triglyceride bcs triglyseridit ; [Moles/volume] bcs UNIT mmol/l and deciles [0.77..1.96] ; in Serum or Plasma bcs fp- and plasmasta ; --fasting bcs fp- and paastotilassa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5885,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs lipidit,paketti(kol,hdl,trigly,ldl) ; in Serum or Plasma bcs prefix fs- (no --fasting lipid panel candidate exists, and direct LDL is not stated)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010946",
+          "reason": "Lipid 1996 panel - Serum or Plasma is a widely used LOINC panel for Chol, HDL, Triglycerides, and calculated LDL, though Lipid panel - Serum or Plasma is the non-dated equivalent"
+        }
+      ]
+    },
+    {
+      "row_id": 5886,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Tissue Pathology biopsy report bcs gastroskopiakoepalat (koepalat = biopsy tissue samples) ; anatomical site (gastroscopy) not captured in available candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "Pathology report final diagnosis if the code represents the overall final diagnostic pathology report rather than specifically a biopsy report"
+        }
+      ]
+    },
+    {
+      "row_id": 5887,
+      "omop_concept_id": "3013502",
+      "omop_concept_name": "Oxygen saturation in Blood",
+      "reasoning": "Oxygen saturation bcs happisaturaatio ; in Blood bcs no arterial specimen or pulse oximetry method explicitly stated in happisaturaatiovastaanotolla",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762499",
+          "reason": "Oxygen saturation in Arterial blood by Pulse oximetry is clinically how oxygen saturation is measured at an outpatient appointment (vastaanotolla), though not written in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5888,
+      "omop_concept_id": "4036125",
+      "omop_concept_name": "Inhalation bronchial challenge testing",
+      "reasoning": "Inhalation bronchial challenge testing bcs LongName Hengityksen allergeenialtistus (spirometria tai PEF) ; SNOMED chosen as no LOINC allergen challenge panel exists in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4091608",
+          "reason": "Inhalational provocation test is a nearly synonymous SNOMED concept in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5889,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Tissue Pathology biopsy report bcs kolonoskopiakoepalat (koepalat = biopsy tissue samples) ; anatomical site (colonoscopy) not captured in available candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "Pathology report final diagnosis if the code represents the final pathology diagnosis rather than specifically a biopsy report"
+        }
+      ]
+    },
+    {
+      "row_id": 5890,
+      "omop_concept_id": "3014702",
+      "omop_concept_name": "Chromogranin A [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chromogranin A bcs kromograniinia ; [Moles/volume] bcs UNIT nmol/l ; in Serum or Plasma bcs plasmasta (no --fasting Chromogranin A candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5891,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code lisävastaus,patologia denotes a pathology addendum or supplementary report, and no addendum concept exists among the pathology report candidates",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5892,
+      "omop_concept_id": "42870504",
+      "omop_concept_name": "Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma hominis bcs mycoplasmahominis ; [Presence] bcs pos_neg_p POS 9%, NEG 91% ; in Specimen bcs no specimen stated ; by NAA with probe detection bcs no methodless candidate exists and NAA has larger record_count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033621",
+          "reason": "Mycoplasma hominis [Presence] in Specimen by Organism specific culture if the local test is culture rather than PCR/NAA, since the code states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 5893,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code neulanpistopaketti(kohde) is a needlestick source-patient screening panel (Hepatitis B, Hepatitis C, and HIV), and no candidate panel includes HIV or matches this bundle",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5894,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code neulanpistopaketti(kohde)pyydäerikseenp-alat is a needlestick source-patient screening panel (Hepatitis B, Hepatitis C, and HIV), and no candidate panel includes HIV or matches this bundle",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5895,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code nielunag(strepa+adeno) is a dual-antigen panel for Streptococcus pyogenes and Adenovirus in throat, and no candidate combines both antigens (only single-analyte Ag tests or an NAA panel were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5896,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code näyteenlaatu,lipehemoikte,advia is a three-index sample quality panel (lipemia, hemolysis, and icterus indices), and only individual index concepts were returned",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5897,
+      "omop_concept_id": "3044286",
+      "omop_concept_name": "Opiates [Presence] in Specimen",
+      "reasoning": "Opiates bcs opiaatit ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027008",
+          "reason": "Opiates [Presence] in Urine if the unstated specimen is routine urine drug screening"
+        }
+      ]
+    },
+    {
+      "row_id": 5898,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in osastonottamaekg ; no lead count (12 lead) stated in code so plainer EKG concept chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel if an ECG taken on a hospital ward (osaston ottama) is standardly a 12-lead ECG"
+        }
+      ]
+    },
+    {
+      "row_id": 5899,
+      "omop_concept_id": "3026493",
+      "omop_concept_name": "Urate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urate bcs uraatti ; [Moles/volume] bcs UNIT umol/l and deciles [240..487] ; in Serum or Plasma bcs prefix p- and plasma in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5900,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph and deciles [7.3..7.45] ; of Serum or Plasma bcs plasman in paastoplasmanph (no --fasting pH candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5901,
+      "omop_concept_id": "4106714",
+      "omop_concept_name": "Peak expiratory flow measurement",
+      "reasoning": "Peak expiratory flow measurement bcs pef-seuranta in pef-seurantavastaanotolla ; SNOMED chosen because no LOINC PEF candidate exists in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4087260",
+          "reason": "Peak expiratory flow rate is an alternative SNOMED observable concept for PEF with slightly lower record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 5902,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in plasmaninr(k) and deciles [1.2..3.5] ; in Platelet poor plasma by Coagulation assay bcs plasman in name and standard INR coagulation assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5903,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph in plasmanph and deciles [7.33..7.44] (UNIT 1 reflects dimensionless pH entry) ; of Serum or Plasma bcs plasman in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5904,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs rauta in plasmanrauta ; [Moles/volume] bcs UNIT umol/l and deciles [5.2..21.2] ; in Serum or Plasma bcs plasman in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5905,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pot.syönyt(pvm,klo) records the date and time of the patient's last meal, and no matching candidate exists (Time of last oral fluid intake specifies fluids rather than eating)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5906,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory administrative/consultation code (pt-lisälausuntoilmanlaboratoriotyötä = additional statement without laboratory work) with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5907,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Therapeutic procedure code (pt-magneettistimulaatiohoito = magnetic stimulation therapy), not a laboratory test, and no matching candidate in the list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5908,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Therapeutic procedure code (pt-vaativainhalaatiohoito = demanding inhalation therapy), not a laboratory test, and no matching candidate in the list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5909,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori ; [Units/volume] bcs UNIT iu/ml and deciles [13..186] ; in Serum or Plasma bcs seerumista (no --fasting candidate and no method or Ig class stated)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5910,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori ; [Units/volume] bcs Finnish standard reporting unit (IU/ml) for rheumatoid factor ; in Serum or Plasma bcs seerumista (no unit or values in row, no --fasting candidate)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5911,
+      "omop_concept_id": "3009410",
+      "omop_concept_name": "PHENobarbital [Moles/volume] in Serum or Plasma",
+      "reasoning": "PHENobarbital bcs s-fenob and LongName S -Fenobarbitaali ; [Moles/volume] bcs UNIT umol/l ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5912,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs hcgb-alayksikkö,vapaa ; [Mass/volume] bcs UNIT ug/l and deciles [18.94..111.1] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5913,
+      "omop_concept_id": "3017950",
+      "omop_concept_name": "Salicylates [Moles/volume] in Serum or Plasma",
+      "reasoning": "Salicylates bcs s-salis and LongName S -Salisylaatit ; [Moles/volume] bcs quantitative test_outcome L[26] and Finnish SI drug unit convention (mmol/l) ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000787",
+          "reason": "Salicylates [Mass/volume] in Serum or Plasma if this laboratory reports serum salicylate in mass concentration (mg/l) rather than mmol/l; no unit or values are present in this row"
+        }
+      ]
+    },
+    {
+      "row_id": 5914,
+      "omop_concept_id": "36032269",
+      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Testosterone Free bcs testo,vap ; [Moles/volume] bcs UNIT pmol/l and reference_ranges AM[220,800] ; in Serum or Plasma bcs prefix s- ; by calculation bcs lask in laskmassasp",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5915,
+      "omop_concept_id": "3022915",
+      "omop_concept_name": "Valproate Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Valproate Free bcs s-valpr-v and LongName S -Valproaatti, vapaa ; [Moles/volume] bcs UNIT umol/l and reference_ranges [30,60] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5916,
+      "omop_concept_id": "3022915",
+      "omop_concept_name": "Valproate Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Valproate Free bcs s-valpr-v and LongName S -Valproaatti, vapaa ; [Moles/volume] bcs pos_neg_p BELOW 77% and reference_ranges AF[30,60] matching umol/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5917,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory administrative/consultation code (toinenlisälausuntoilmanlaboratoriotyötä = second additional statement without laboratory work) with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5918,
+      "omop_concept_id": "3048773",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "Triglyceride bcs triglyseridit ; [Moles/volume] bcs UNIT mmol/l and deciles [0.66..1.95] ; in Serum or Plasma bcs plasmasta ; --fasting bcs paastotila(ko)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5919,
+      "omop_concept_id": "3004540",
+      "omop_concept_name": "DNA index in Specimen by Flow cytometry (FC)",
+      "reasoning": "DNA index bcs DNA in LongName Ts-DNA, virtaussytometria ; in Specimen bcs no Tissue DNA flow cytometry candidate exists ; by Flow cytometry (FC) bcs fc and virtaussytometria",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is broader than Tissue (prefix ts-), and Ts-DNAfc may represent a broader DNA ploidy/S-phase flow cytometry panel rather than solely DNA index"
+        }
+      ]
+    },
+    {
+      "row_id": 5920,
+      "omop_concept_id": "3043821",
+      "omop_concept_name": "Protein and Glucose panel - Urine by Test strip",
+      "reasoning": "Protein and Glucose panel bcs protjagluk in tth:ssavirtsanprotjagluk ; Urine bcs virtsan ; by Test strip bcs only matching panel candidate and standard dipstick screening in occupational health (tth)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5921,
+      "omop_concept_id": "37021229",
+      "omop_concept_name": "Gastrointestinal viral pathogens panel - Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal viral pathogens panel bcs ripulivirukset ; Stool bcs ulosteen ; by NAA with probe detection bcs nukle (probe vs non-probe not specified in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5922,
+      "omop_concept_id": "3024966",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Mass/mass] in Stool",
+      "reasoning": "Hemoglobin.gastrointestinal bcs veri in ulosteenveri(kvant) ; [Mass/mass] bcs quantitative (kvant and pos_neg_p BELOW 59%) without unstated Immunoassay or .lower qualifiers ; in Stool bcs ulosteen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761554",
+          "reason": "Hemoglobin.gastrointestinal.lower [Mass/volume] in Stool by Immunoassay if this quantitative fecal blood test (FIT) is reported in ug/L buffer rather than ug/g stool"
+        }
+      ]
+    },
+    {
+      "row_id": 5923,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs uniapneatutkimus(yöpolygrafia) (sleep study) ; closest available sleep apnea study panel in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Yöpolygrafia (nocturnal cardiorespiratory polygraphy) typically omits EEG channels compared to full polysomnography"
+        }
+      ]
+    },
+    {
+      "row_id": 5924,
+      "omop_concept_id": "42868423",
+      "omop_concept_name": "Ureaplasma parvum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma parvum bcs ureaplasmaparvum ; [Presence] bcs pos_neg_p POS 27%, NEG 73% ; in Specimen bcs no specimen stated ; by NAA with probe detection bcs only single-organism U. parvum candidate in Specimen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5925,
+      "omop_concept_id": "3039962",
+      "omop_concept_name": "Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma urealyticum bcs ureaplasmaurealyticum ; [Presence] bcs pos_neg_p POS 11%, NEG 89% ; in Specimen bcs no specimen stated ; by NAA with probe detection bcs no methodless candidate exists and NAA has larger record_count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016401",
+          "reason": "Ureaplasma urealyticum [Presence] in Specimen by Organism specific culture if the local test is culture rather than PCR/NAA, since the code states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 5926,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch [Interpretation] bcs verensopivuuskoe(vainlaboratorionkäyttöön) (blood compatibility test, routinely major crossmatch, with no method such as electronic or immediate spin stated)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The Finnish code does not explicitly specify major vs minor crossmatch or the testing method, though standard blood compatibility testing is major crossmatch"
+        }
+      ]
+    },
+    {
+      "row_id": 5927,
+      "omop_concept_id": "36305393",
+      "omop_concept_name": "Pure tone threshold audiometry panel",
+      "reasoning": "Pure tone threshold audiometry panel bcs äänesaudiometria ; LOINC panel preferred over SNOMED procedure concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4091134",
+          "reason": "Pure tone audiometry (SNOMED, record_count 459,010) matches the literal phrase without adding threshold or panel"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 1130 Summary\n\n- **Mapped (48/60 rows):** Routine chemistry and TDM codes with units/reference ranges (`am-lamel`, `du-kors-v`, `folaatti(fe-folaat)`, `fp-rauta(osat.)`, `fp-triglyseridit`, `kromograniinia`, `p-uraatti`, `paastoplasmanph`, `plasmaninr(k)`, `plasmanph`, `plasmanrauta`, `reumafaktori`, `s-fenob`, `s-hcgb-alayksikkö,vapaa`, `s-testo,vap,laskmassasp`, `s-valpr-v`, `triglyseriditplasmasta`) mapped cleanly.\n- **Unmapped (12/60 rows):**\n  - **Non-lab / administrative / therapeutic codes (6):** `1.savuke(min)` (5868), `pot.syönyt(pvm,klo)` (5905), `pt-lisälausuntoilmanlaboratoriotyötä` (5906), `pt-magneettistimulaatiohoito` (5907), `pt-vaativainhalaatiohoito` (5908), `toinenlisälausuntoilmanlaboratoriotyötä` (5917).\n  - **Missing panel or report concepts in candidates (5):** `b-nakkrea(na,k,krea),vieritesti(klooni)` (5871, Na+K+Creatinine panel), `brdil` (5874, bronchodilation test), `lisävastaus,patologia` (5891, pathology addendum), `neulanpistopaketti(kohde)` (5893, 5894, HBV+HCV+HIV panel), `nielunag(strepa+adeno)` (5895, Strep A + Adeno Ag panel), `näyteenlaatu,lipehemoikte,advia` (5896, HIL indices panel). (6 rows across these 5 concepts.)\n  - **Missing un-qualified analyte/specimen concept (1):** `b-stenotrophomonasmaltophilia` (5872), where all LOINC candidates required `DNA ... by NAA` (and mostly `Positive blood culture`) rather than plain presence in Blood.\n- **Over-qualified earlier guesses corrected:** For `ekg,hoitoyksikönottama` (5880), `ekgasiakkaanottama` (5881), and `osastonottamaekg` (5898), the earlier guess assumed `12 lead EKG panel`, whereas the codes state no lead count so `EKG study` (`3013512`) was chosen. Similarly, `happisaturaatiovastaanotolla` (5887) states neither arterial blood nor pulse oximetry, so `Oxygen saturation in Blood` (`3013502`) was preferred over `Oxygen saturation in Arterial blood by Pulse oximetry`, and `ulosteenveri(kvant)` (5922) lacked unit/method details so the plainer `[Mass/mass]` concept (`3024966`) was preferred over `.lower ... by Immunoassay` (`40761554`)."
+}

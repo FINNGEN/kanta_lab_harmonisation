@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "row_id": 1025,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --baseline"
+    },
+    {
+      "row_id": 1026,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --baseline"
+    },
+    {
+      "row_id": 1027,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1028,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 1029,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1030,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1031,
+      "loinc_name_guess": "Glucose [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 1032,
+      "loinc_name_guess": "Glucose [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 1033,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1034,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1035,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood by Test strip"
+    },
+    {
+      "row_id": 1036,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood --fasting"
+    },
+    {
+      "row_id": 1037,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1038,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1039,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1040,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 1041,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1042,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1043,
+      "loinc_name_guess": "pH and Glucose and Lactate panel - Pleural fluid"
+    },
+    {
+      "row_id": 1044,
+      "loinc_name_guess": "Glucose tolerance panel - Serum or Plasma"
+    },
+    {
+      "row_id": 1045,
+      "loinc_name_guess": "Glucose [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 1046,
+      "loinc_name_guess": "Glucose [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 1047,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --baseline"
+    },
+    {
+      "row_id": 1048,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --baseline"
+    },
+    {
+      "row_id": 1049,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 1050,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 1051,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 1052,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    }
+  ],
+  "reflection": "This group contains several Finnish glucose-related codes with non-standard prefixes and suffixes (`ap-`, `vp-`, `cp-`, `mb-`, `oma-`, `-oliuska`, `paa`, `pot`, `-lb`) that were not decoded in `prefix_meaning` or `analyte_meaning`. A systematic ambiguity in Finnish data is the IFCC convention of coding arterial, venous, and capillary blood glucose as plasma-equivalent (`aP-`, `vP-`, `cP-`), whereas LOINC typically models these specimen qualifiers under `Arterial blood`, `Venous blood`, and `Capillary blood` (and uses `Serum or Plasma` for OGTT timepoints like `vp-gluk-1h` and `vp-gluk-2h`). Two likely panel codes (`pf-phglula` for pleural fluid pH/glucose/lactate, and `pt-dehglur` for DEHKO/patient glucose tolerance) lacked `LongName` and had 100% missing numeric values; decoding local abbreviations like `mb-` (microblood/mixed blood) and `deh` in `pt-dehglur` would benefit from a lookup table of regional/historical hospital codes."
+}

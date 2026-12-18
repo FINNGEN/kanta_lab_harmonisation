@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "row_id": 4108,
+      "loinc_name_guess": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4109,
+      "loinc_name_guess": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4110,
+      "loinc_name_guess": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4111,
+      "loinc_name_guess": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4112,
+      "loinc_name_guess": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4113,
+      "loinc_name_guess": "Bordetella pertussis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4114,
+      "loinc_name_guess": "Bordetella pertussis IgM Ab [Ratio] in Serum"
+    },
+    {
+      "row_id": 4115,
+      "loinc_name_guess": "Bordetella pertussis IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 4116,
+      "loinc_name_guess": "Bordetella pertussis IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 4117,
+      "loinc_name_guess": "Bordetella pertussis Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "In this group, rows 4108-4113 are local variations of a *Bordetella pertussis* nucleic acid test without a specimen prefix (e.g., nasopharyngeal swab vs unspecified specimen), so `in Specimen` was used as the fallback; resolving national numeric code hints like `8358` in row 4111 or carrying specimen metadata from order-level tables would help narrow the system. Rows 4114 and 4115 (`s-bopeabm`) show mixed reporting scales: row 4114 has `index` values around 0.9-2.3 (cutoff 1.1) pointing to `[Ratio]` (or arbitrary index units), whereas row 4115 has no unit, a reference range of `[,1.1]` alongside numeric deciles jumping from 2 to 410-1900, and `NEG 30%, BELOW 62%`, indicating multiple labs/assays (index vs quantitative U/ml or titers) pooled under one code without a unit. Similarly, row 4116 mixes `NEG 34%` and `BELOW 26%` without a unit. Having the raw censored threshold texts (e.g., `<1.1` vs `<400`) or assay-level separation would remove the ambiguity between `[Ratio]`, `[Units/volume]`, and `[Presence]`."
+}

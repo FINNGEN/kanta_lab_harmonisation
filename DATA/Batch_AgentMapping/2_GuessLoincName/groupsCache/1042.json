@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "row_id": 1839,
+      "loinc_name_guess": "Intracytoplasmic sperm injection"
+    },
+    {
+      "row_id": 1840,
+      "loinc_name_guess": "Sjogrens syndrome-A 52kD Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1841,
+      "loinc_name_guess": "Sjogrens syndrome-A 52kD Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1842,
+      "loinc_name_guess": "Oxygen saturation in Arterial blood"
+    },
+    {
+      "row_id": 1843,
+      "loinc_name_guess": "Oxygen saturation in Arterial blood"
+    },
+    {
+      "row_id": 1844,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1845,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1846,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1847,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1848,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1849,
+      "loinc_name_guess": "Direct antiglobulin test.C3d [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1850,
+      "loinc_name_guess": "Direct antiglobulin test.IgG [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1851,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1852,
+      "loinc_name_guess": "Direct antiglobulin test [Presence] on Red Blood Cells"
+    },
+    {
+      "row_id": 1853,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 1854,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total [Moles/mole] in Blood"
+    },
+    {
+      "row_id": 1855,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    {
+      "row_id": 1856,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1857,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 1858,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1859,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 1860,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 1861,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 1862,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 1863,
+      "loinc_name_guess": "Monocytes/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 1864,
+      "loinc_name_guess": "Oxygen saturation in Mixed venous blood"
+    },
+    {
+      "row_id": 1865,
+      "loinc_name_guess": "Oxygen saturation in Mixed venous blood"
+    },
+    {
+      "row_id": 1866,
+      "loinc_name_guess": "Diffusion capacity.carbon monoxide in Lung by Single breath"
+    },
+    {
+      "row_id": 1867,
+      "loinc_name_guess": "Intracytoplasmic sperm injection"
+    },
+    {
+      "row_id": 1868,
+      "loinc_name_guess": "Drugs of abuse 4 panel - Urine"
+    },
+    {
+      "row_id": 1869,
+      "loinc_name_guess": "Drugs of abuse 5 panel - Urine"
+    },
+    {
+      "row_id": 1870,
+      "loinc_name_guess": "Drugs of abuse 6 panel - Urine"
+    }
+  ],
+  "reflection": "This group highlights several recurring Finnish local-code ambiguities: (1) locally prefixed or suffixed nurse/POCT codes such as `crp(vo.hoitaja)`, `ghb-a1c(vo.hoitaja)`, `glukoosi(hoitaja)`, `hb(hoitaja)`, and `ekg(hoitaja)` omit the specimen prefix (`S-`/`P-`/`B-`), leaving ambiguity between whole blood POCT and serum/plasma concepts; (2) truncated codes beginning with a hyphen (`-icsi`, `-ro52(ssa)`, `-ro52ssa`) lose their specimen prefix and fail automated prefix/analyte lookup; (3) opaque short local mnemonics (`u-ds4a`, `u-ds5`, `u-ds6`, `pt-dcosb1`, `e-coomspr`, `-icsi`/`pt-icsi`) have empty `LongName` and `analyte_meaning` fields, where `u-ds*` likely represents urine drug screen panels and `pt-dcosb1` likely represents single-breath CO diffusing capacity, while `icsi` appears to be an IVF procedure code rather than a standard lab analyte; and (4) `mb-hbo2sat` uses `mB` (mixed venous blood), which was not recognised in `prefix_meaning` even though `aB` and `L` were."
+}

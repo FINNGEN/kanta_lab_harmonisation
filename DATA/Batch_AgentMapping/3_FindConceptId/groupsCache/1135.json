@@ -1,0 +1,802 @@
+{
+  "rows": [
+    {
+      "row_id": 6077,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta4a ; in Urine bcs no specimen stated in code, Urine is standard for Finnish VAT-taxable workplace drug screening (alv) ; by Screen method bcs seulonta",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4232336",
+          "reason": "SNOMED Drug of abuse screen does not assume Urine specimen, which is unstated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6078,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta5b ; in Urine bcs no specimen stated in code, Urine is standard for Finnish VAT-taxable workplace drug screening (alv) ; by Screen method bcs seulonta",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4232336",
+          "reason": "SNOMED Drug of abuse screen does not assume Urine specimen, which is unstated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6079,
+      "omop_concept_id": "3026402",
+      "omop_concept_name": "Cephalexin [Susceptibility]",
+      "reasoning": "Cephalexin bcs -kefaleksiimi (minor spelling variant of kefaleksiini) ; [Susceptibility] bcs bare antibiotic name with leading hyphen in microbiology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6080,
+      "omop_concept_id": "3042086",
+      "omop_concept_name": "Cefuroxime [Susceptibility]",
+      "reasoning": "Cefuroxime bcs -kefuroksiimi ; [Susceptibility] bcs bare antibiotic name with leading hyphen in microbiology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6081,
+      "omop_concept_id": "37208932",
+      "omop_concept_name": "Kt/V (clearance multiplied by time divided by volume) for haemodialysis",
+      "reasoning": "Kt/V bcs kt/v and values 1.08-1.57 ; for haemodialysis bcs daugirdaksenkaava (Daugirdas formula is specific to hemodialysis)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4089853",
+          "reason": "Generic SNOMED kt/V without dialysis modality"
+        }
+      ]
+    },
+    {
+      "row_id": 6082,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs alvhuumott (truncated huumeseulonta/huumetutkimus) ; in Urine bcs no specimen stated in code, Urine is standard for alv drug screens ; by Screen method bcs inferred for drug screen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4232336",
+          "reason": "SNOMED Drug of abuse screen does not assume Urine specimen or Screen method"
+        }
+      ]
+    },
+    {
+      "row_id": 6083,
+      "omop_concept_id": "1260014",
+      "omop_concept_name": "Dementia evaluation panel - Cerebral spinal fluid",
+      "reasoning": "Dementia evaluation panel bcs alzheimerintaudindiag.merkkiaineet (Alzheimer diagnostic biomarkers panel) ; in Cerebral spinal fluid bcs no specimen stated in code, CSF is standard for Alzheimer biomarkers (Abeta42, Tau, p-Tau)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091801",
+          "reason": "Beta-Amyloid 1-42 and 1-40 panel - Cerebral spinal fluid, though Finnish Alzheimer marker panels usually include Tau and p-Tau"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No candidate specifically represents an Alzheimer disease markers panel (Abeta42, Tau, p-Tau) without naming Dementia evaluation or omitting CSF"
+        }
+      ]
+    },
+    {
+      "row_id": 6084,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks Pseudomonas aeruginosa [Presence] in Blood (or by culture); available blood candidates all require DNA by NAA in Positive blood culture or multidrug resistant isolate in Specimen, none of which match b-pseudomonasaeruginosa with NEG 96%",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6085,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs B -Perusverenkuva component with values 13-15% and reference range <=14-15% ; [Ratio] % bcs UNIT % ; in Red Blood Cells bcs B- prefix and RDW definition",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6086,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs B -Perusverenkuva component with values 4.35-5.35 ; [#/volume] bcs UNIT e12/l ; in Blood bcs prefix B-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6087,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs B -Perusverenkuva component with deciles 10-70% at 4.6-9.4 ; [#/volume] bcs UNIT e9/l ; in Blood bcs prefix B-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Upper deciles (210, 278) show that Platelet counts in e9/l are mixed into this b-pvk+e9/l combination, and no Platelets concept is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6088,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs B -Perusverenkuva component with values 85-93 ; [Entitic mean volume] bcs UNIT fl ; in Red Blood Cells bcs B- prefix and MCV definition",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6089,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs B -Perusverenkuva primary component matching lower deciles 135-159 ; [Mass/volume] bcs UNIT g/l ; in Blood bcs prefix B-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003338",
+          "reason": "Upper deciles (319-344 g/l) are MCHC mixed into the same b-pvk+g/l pair"
+        }
+      ]
+    },
+    {
+      "row_id": 6090,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs B -Perusverenkuva and UNIT paketti ; in Blood bcs prefix B- ; by Automated count bcs only standard CBC without differential in Blood among candidates (method not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood has no method qualifier, though record_count is 0 and B-PVK includes full RBC indices and platelets"
+        }
+      ]
+    },
+    {
+      "row_id": 6091,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs B -Perusverenkuva component with values 28-32 ; [Entitic mass] bcs UNIT pg",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6092,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs B -Perusverenkuva (basic blood count without differential) ; in Blood bcs prefix B- ; by Automated count bcs only standard CBC without differential in Blood among candidates (method not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood has no method qualifier, though record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 6093,
+      "omop_concept_id": "42870592",
+      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
+      "reasoning": "CBC W Differential panel bcs täydellinenverenkuva (complete blood count with differential) ; method unspecified bcs no differential method stated in code ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760140",
+          "reason": "CBC W Auto Differential panel - Blood if (pi) indicates automated differential"
+        }
+      ]
+    },
+    {
+      "row_id": 6094,
+      "omop_concept_id": "4091300",
+      "omop_concept_name": "Dexamethasone suppression test",
+      "reasoning": "Dexamethasone suppression test bcs deksametasoni-koe,lyhyt",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4090967",
+          "reason": "Low dose dexamethasone suppression test corresponds clinically to the short (1 mg overnight) dexamethasone suppression test"
+        },
+        {
+          "omop_concept_id": "44805651",
+          "reason": "Cortisol measurement after overnight dexamethasone if reporting only the post-dexamethasone cortisol"
+        }
+      ]
+    },
+    {
+      "row_id": 6095,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw,kokojakauma and values 12-14 ; [Ratio] % bcs UNIT % ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6096,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw,punasolujenkokojakauma and values 12-17, ref <=14-15 ; [Ratio] % bcs UNIT % ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6097,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw,punasolujenkokojakauma ; [DistWidth] % bcs standard Finnish reporting of E-RDW as percentage (no unit in extract) ; in Red Blood Cells bcs prefix e-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002888",
+          "reason": "Erythrocyte distribution width [Entitic volume] if reported as RDW-SD in fL, though out-of-target"
+        }
+      ]
+    },
+    {
+      "row_id": 6098,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw-vt (E -Punasolujen kokojakauma, vieritutkimus) and values 12-15.3 ; [Ratio] % bcs UNIT % ; in Red Blood Cells bcs prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6099,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta ; in Urine bcs virtsa ; by Screen method bcs seulonta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6100,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta6 ; in Urine bcs no specimen stated in code, Urine is standard for drug screens ; by Screen method bcs seulonta and NEG 48%",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4232336",
+          "reason": "SNOMED Drug of abuse screen does not assume Urine specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 6101,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta6a ; in Urine bcs u-huum6a ; by Screen method bcs seulonta",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6102,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta6pt ; in Urine bcs no specimen stated in code, Urine is standard for drug screens ; by Screen method bcs seulonta",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4232336",
+          "reason": "SNOMED Drug of abuse screen does not assume Urine specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 6103,
+      "omop_concept_id": "3042086",
+      "omop_concept_name": "Cefuroxime [Susceptibility]",
+      "reasoning": "Cefuroxime bcs kefuroks (truncated kefuroksiimi) ; [Susceptibility] bcs bare antibiotic name in microbiology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6104,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakiaseulonta ; in Serum bcs no specimen stated in code, Serum is standard for celiac serology",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6105,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs osavastausgluk ; [Presence] bcs value_missing_p 100 and qualitative dipstick sub-result ; in Urine by Test strip bcs kemiallinenseulonta (standard Finnish term for urine dipstick U-KemSeul)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020650",
+          "reason": "Glucose [Presence] in Urine without test strip method qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 6106,
+      "omop_concept_id": "3026893",
+      "omop_concept_name": "Collection duration of Specimen",
+      "reasoning": "Collection duration bcs keräyksenkesto and values 406-621 min (convertible to h) ; of Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016750",
+          "reason": "Collection duration of Urine if timed collection is specifically urine"
+        }
+      ]
+    },
+    {
+      "row_id": 6107,
+      "omop_concept_id": "46235799",
+      "omop_concept_name": "aPTT.lupus sensitive W excess phospholipid (LA confirm)",
+      "reasoning": "aPTT.lupus sensitive W excess phospholipid (LA confirm) bcs lupusantikoagulantti,aptt,varmistus ; property/unit uncertain bcs no numeric values and NEG 6%",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017427",
+          "reason": "Lupus anticoagulant neutralization dilute phospholipid [Presence] in Platelet poor plasma fits qualitative NEG reporting without aPTT specificity"
+        },
+        {
+          "omop_concept_id": "46235692",
+          "reason": "aPTT.lupus sensitive/aPTT.lupus sensitive W excess phospholipid (screen to confirm ratio) if reported as confirm ratio"
+        }
+      ]
+    },
+    {
+      "row_id": 6108,
+      "omop_concept_id": "3027184",
+      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
+      "reasoning": "Lupus anticoagulant bcs lupusantikoagulantti,hus ; [Interpretation] bcs POS 26%, NEG 58% (84% POS+NEG) ; in Platelet poor plasma bcs no specimen stated in code, plasma is standard for LA",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6109,
+      "omop_concept_id": "3015116",
+      "omop_concept_name": "Methadone [Presence] in Specimen",
+      "reasoning": "Methadone bcs metadoni ; [Presence] bcs kval and POS 10%, NEG 86% ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036180",
+          "reason": "Methadone [Presence] in Urine if specimen is urine in practice"
+        }
+      ]
+    },
+    {
+      "row_id": 6110,
+      "omop_concept_id": "3048518",
+      "omop_concept_name": "aPTT.lupus sensitive actual/normal (normalized LA screen)",
+      "reasoning": "aPTT.lupus sensitive bcs p-luakptt (P -Lupusantikoagulantti, PTT) ; actual/normal (normalized LA screen) bcs UNIT ratio, values 0.97-1.18, and ref <=1.15 ; in Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6111,
+      "omop_concept_id": "3044009",
+      "omop_concept_name": "aPTT.lupus sensitive (LA screen)",
+      "reasoning": "aPTT.lupus sensitive (LA screen) bcs p-luakptt (P -Lupusantikoagulantti, PTT) ; in Plasma bcs prefix p- ; property unconfirmed bcs no unit or values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048518",
+          "reason": "aPTT.lupus sensitive actual/normal (normalized LA screen) if reported as a normalized ratio"
+        }
+      ]
+    },
+    {
+      "row_id": 6112,
+      "omop_concept_id": "3010528",
+      "omop_concept_name": "dRVVT actual/normal (normalized LA screen)",
+      "reasoning": "dRVVT bcs p-luakrvv (P -Lupusantikoagulantti, dRVVT) ; actual/normal (normalized LA screen) bcs UNIT ratio, values 0.89-1.16, and ref <=1.15 ; in Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Target unit of 3010528 is % whereas row UNIT is ratio (1.00 ratio = 100%)"
+        }
+      ]
+    },
+    {
+      "row_id": 6113,
+      "omop_concept_id": "3019174",
+      "omop_concept_name": "dRVVT (LA screen)",
+      "reasoning": "dRVVT (LA screen) bcs p-luakrvv (P -Lupusantikoagulantti, dRVVT) ; in Plasma bcs prefix p- ; property unconfirmed bcs no unit or values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010528",
+          "reason": "dRVVT actual/normal (normalized LA screen) if reported as a normalized ratio"
+        }
+      ]
+    },
+    {
+      "row_id": 6114,
+      "omop_concept_id": "3027184",
+      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
+      "reasoning": "Lupus anticoagulant bcs p-lupusantikoagulantti ; [Interpretation] bcs POS 14%, NEG 67% (81% POS+NEG) ; in Platelet poor plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6115,
+      "omop_concept_id": "46235799",
+      "omop_concept_name": "aPTT.lupus sensitive W excess phospholipid (LA confirm)",
+      "reasoning": "aPTT.lupus sensitive W excess phospholipid (LA confirm) bcs p-lupusantikoagulantti,aptt,varm. ; in Plasma bcs prefix p- ; property unconfirmed bcs no unit or values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017427",
+          "reason": "Lupus anticoagulant neutralization dilute phospholipid [Presence] in Platelet poor plasma if reported qualitatively"
+        },
+        {
+          "omop_concept_id": "46235692",
+          "reason": "aPTT.lupus sensitive/aPTT.lupus sensitive W excess phospholipid (screen to confirm ratio) if reported as ratio"
+        }
+      ]
+    },
+    {
+      "row_id": 6116,
+      "omop_concept_id": "46235799",
+      "omop_concept_name": "aPTT.lupus sensitive W excess phospholipid (LA confirm)",
+      "reasoning": "aPTT.lupus sensitive W excess phospholipid (LA confirm) bcs p-lupusantikoagulantti,aptt,varmistus ; in Plasma bcs prefix p- ; property unconfirmed bcs no unit or values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017427",
+          "reason": "Lupus anticoagulant neutralization dilute phospholipid [Presence] in Platelet poor plasma if reported qualitatively"
+        },
+        {
+          "omop_concept_id": "46235692",
+          "reason": "aPTT.lupus sensitive/aPTT.lupus sensitive W excess phospholipid (screen to confirm ratio) if reported as ratio"
+        }
+      ]
+    },
+    {
+      "row_id": 6117,
+      "omop_concept_id": "40760947",
+      "omop_concept_name": "dRVVT W excess phospholipid (LA confirm)",
+      "reasoning": "dRVVT W excess phospholipid (LA confirm) bcs p-lupusantikoagulantti,drvv,varmistus ; in Plasma bcs prefix p- ; property unconfirmed bcs no unit or values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032493",
+          "reason": "dRVVT/dRVVT W excess phospholipid (screen to confirm ratio) if reported as ratio"
+        },
+        {
+          "omop_concept_id": "40771461",
+          "reason": "dRVVT W excess phospholipid actual/normal (normalized LA confirm) if normalized"
+        }
+      ]
+    },
+    {
+      "row_id": 6118,
+      "omop_concept_id": "40760947",
+      "omop_concept_name": "dRVVT W excess phospholipid (LA confirm)",
+      "reasoning": "dRVVT W excess phospholipid (LA confirm) bcs p-lupusantikoagulantti,drvvt,varm. ; in Plasma bcs prefix p- ; property unconfirmed bcs no unit or values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032493",
+          "reason": "dRVVT/dRVVT W excess phospholipid (screen to confirm ratio) if reported as ratio"
+        },
+        {
+          "omop_concept_id": "40771461",
+          "reason": "dRVVT W excess phospholipid actual/normal (normalized LA confirm) if normalized"
+        }
+      ]
+    },
+    {
+      "row_id": 6119,
+      "omop_concept_id": "3027184",
+      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
+      "reasoning": "Lupus anticoagulant bcs p-lupusantikoagulantti. ; [Interpretation] bcs POS 11%, NEG 67% with value_missing_p 100 ; in Platelet poor plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6120,
+      "omop_concept_id": "4106714",
+      "omop_concept_name": "Peak expiratory flow measurement",
+      "reasoning": "Peak expiratory flow measurement bcs pef-kotiseuranta (PEF home monitoring)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4087260",
+          "reason": "Peak expiratory flow rate if representing the single numeric flow rate result"
+        }
+      ]
+    },
+    {
+      "row_id": 6121,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs perusverenkuvatth (basic blood count for occupational health) ; in Blood bcs perusverenkuva ; by Automated count bcs only standard CBC without differential in Blood among candidates (method not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood has no method qualifier, though record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 6122,
+      "omop_concept_id": "4091300",
+      "omop_concept_name": "Dexamethasone suppression test",
+      "reasoning": "Dexamethasone suppression test bcs pt-deksametasonikoe,lyhyt",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4090967",
+          "reason": "Low dose dexamethasone suppression test corresponds clinically to the short (1 mg overnight) dexamethasone suppression test"
+        },
+        {
+          "omop_concept_id": "44805651",
+          "reason": "Cortisol measurement after overnight dexamethasone if reporting only the post-dexamethasone cortisol"
+        }
+      ]
+    },
+    {
+      "row_id": 6123,
+      "omop_concept_id": "618886",
+      "omop_concept_name": "Peak expiratory flow rate after exercise",
+      "reasoning": "Peak expiratory flow rate after exercise bcs pt-pef-ras (PEF exercise provocation)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106714",
+          "reason": "Peak expiratory flow measurement if representing the overall test rather than specifically post-exercise value"
+        }
+      ]
+    },
+    {
+      "row_id": 6124,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenjakaumaleveys(rdw) and values 12-14 ; [Ratio] % bcs UNIT % ; in Red Blood Cells bcs punasolujen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6125,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkokojakauma,cv and values 12.5-17.9 ; [Ratio] % bcs cv and UNIT % ; in Red Blood Cells bcs punasolujen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6126,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolujenkokojaukauma, values 12-14, and ref <=14-15 ; [Ratio] % bcs UNIT % ; in Red Blood Cells bcs punasolujen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6127,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs punasolut,kokojakauma, values 13-15, and ref <=14-15 ; [Ratio] % bcs UNIT % ; in Red Blood Cells bcs punasolut",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6128,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs rdw (Punasolujen kokojakauma), values 12-15, and ref <=14 ; [Ratio] % bcs UNIT % ; in Red Blood Cells bcs Punasolujen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6129,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs rdw (Punasolujen kokojakauma) ; [Ratio] % bcs values 13-14 match RDW-CV percentage (not RDW-SD in fL) ; in Red Blood Cells bcs Punasolujen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6130,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs suppealeikkausnäyte,kudosnos (small surgical tissue pathology specimen)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "Pathology report final diagnosis if capturing the diagnostic text"
+        },
+        {
+          "omop_concept_id": "3028879",
+          "reason": "Pathologic findings if capturing narrative findings"
+        }
+      ]
+    },
+    {
+      "row_id": 6131,
+      "omop_concept_id": "36305828",
+      "omop_concept_name": "Drugs of abuse screen W Reflex confirm panel - Urine",
+      "reasoning": "Drugs of abuse screen W Reflex confirm panel bcs työpaikanhuumeseulontajavarmistus,4yhdistettä ; in Urine bcs no specimen stated in code, Urine is standard for workplace drug testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method without reflex confirmation"
+        }
+      ]
+    },
+    {
+      "row_id": 6132,
+      "omop_concept_id": "36305828",
+      "omop_concept_name": "Drugs of abuse screen W Reflex confirm panel - Urine",
+      "reasoning": "Drugs of abuse screen W Reflex confirm panel bcs työpaikanhuumeseulontajavarmistus,7yhdistettä ; in Urine bcs no specimen stated in code, Urine is standard for workplace drug testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method without reflex confirmation"
+        }
+      ]
+    },
+    {
+      "row_id": 6133,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs työpaikanhuumetutkimus4a ; in Urine bcs no specimen stated in code, Urine is standard for workplace drug screens ; by Screen method bcs standard initial workplace drug test",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305828",
+          "reason": "Drugs of abuse screen W Reflex confirm panel - Urine if workplace test includes reflex confirmation"
+        },
+        {
+          "omop_concept_id": "4232336",
+          "reason": "SNOMED Drug of abuse screen does not assume Urine specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 6134,
+      "omop_concept_id": "3009956",
+      "omop_concept_name": "Propoxyphene [Presence] in Urine by Screen method",
+      "reasoning": "Propoxyphene bcs dxpro (U -Dekstropropoksifeeni) ; [Presence] bcs suffix -o and (kval) ; in Urine bcs prefix u- ; by Screen method bcs LongName seulonta",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011802",
+          "reason": "Propoxyphene [Presence] in Urine without screen method qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 6135,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta ; in Urine bcs prefix u- ; by Screen method bcs seulonta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6136,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta(kval) ; in Urine bcs prefix u- ; by Screen method bcs seulonta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6137,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta,otsikko,osatutk ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "Urinalysis dipstick panel - Urine by Automated test strip if performed by automated analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 6138,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulontatyks ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "Urinalysis dipstick panel - Urine by Automated test strip if performed by automated analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 6139,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulontatykslab ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "Urinalysis dipstick panel - Urine by Automated test strip if performed by automated analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 6140,
+      "omop_concept_id": "3036180",
+      "omop_concept_name": "Methadone [Presence] in Urine",
+      "reasoning": "Methadone bcs metad (U -Metadoni) ; [Presence] bcs suffix -o, (kval), and UNIT estimate ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028707",
+          "reason": "Methadone [Presence] in Urine by Screen method as LongName also includes seulonta (kval)"
+        }
+      ]
+    },
+    {
+      "row_id": 6141,
+      "omop_concept_id": "3036180",
+      "omop_concept_name": "Methadone [Presence] in Urine",
+      "reasoning": "Methadone bcs metad (U -Metadoni) ; [Presence] bcs suffix -o, (kval), and POS 6%, NEG 91% ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028707",
+          "reason": "Methadone [Presence] in Urine by Screen method as LongName also includes seulonta (kval)"
+        }
+      ]
+    },
+    {
+      "row_id": 6142,
+      "omop_concept_id": "3028707",
+      "omop_concept_name": "Methadone [Presence] in Urine by Screen method",
+      "reasoning": "Methadone bcs metadoni ; [Presence] bcs NEG 89% ; in Urine bcs prefix u- ; by Screen method bcs seulonta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6143,
+      "omop_concept_id": "3027008",
+      "omop_concept_name": "Opiates [Presence] in Urine",
+      "reasoning": "Opiates bcs opiaa (U -Opiaatit) ; [Presence] bcs suffix -o, (kval), and UNIT estimate ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015208",
+          "reason": "Opiates [Presence] in Urine by Screen method as LongName also includes seulonta (kval)"
+        }
+      ]
+    },
+    {
+      "row_id": 6144,
+      "omop_concept_id": "3027008",
+      "omop_concept_name": "Opiates [Presence] in Urine",
+      "reasoning": "Opiates bcs opiaa (U -Opiaatit) ; [Presence] bcs suffix -o, (kval), and POS 2%, NEG 95% ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015208",
+          "reason": "Opiates [Presence] in Urine by Screen method as LongName also includes seulonta (kval)"
+        }
+      ]
+    },
+    {
+      "row_id": 6145,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs työpaikanhuumeseul6 ; in Urine bcs prefix u- ; by Screen method bcs huumeseul",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 1135 Summary\n- **Mapped (68 of 69 rows):** Most rows mapped cleanly to LOINC or SNOMED concepts, including all RDW (`3002385`), urine drug screens/analytes (`42870589`, `3009956`, `3036180`, `3028707`, `3027008`), urine dipstick panels (`3037467`), antibiotic susceptibilities (`3026402`, `3042086`), and lupus anticoagulant screens (`3048518`, `3010528`, `3027184`).\n- **Unmapped (1 row):** `6084` (`b-pseudomonasaeruginosa`, `NEG 96%`) was left unmapped because the candidate list only contained `Pseudomonas aeruginosa DNA [Presence] ... in Positive blood culture` and `multidrug resistant isolate` in `Specimen`, lacking a direct Blood `Pseudomonas aeruginosa [Presence]` concept.\n\n### Data & Process Observations\n- **`b-pvk` panel leakage across units:** Rows `6085`–`6091` show individual CBC component results reported under the panel code `b-pvk`. While `%` (RDW), `e12/l` (RBC), `fl` (MCV), and `pg` (MCH) cleanly isolate single analytes, `b-pvk` + `g/l` (`6089`) mixes Hemoglobin (135–159 g/L) and MCHC (319–344 g/L), and `b-pvk` + `e9/l` (`6087`) mixes Leukocytes (4.6–9.4) with Platelets (upper deciles 210–278).\n- **Missing candidate concepts:** A method-free `CBC panel - Blood` without differential was absent from candidates (forcing fallback to `40761511` `by Automated count` for `b-pvk` and `perusverenkuvatth`), as was a specific Alzheimer CSF panel (Tau/p-Tau/Abeta42) for `6083` (`alzheimerintaudindiag.merkkiaineet`).\n- **Unit harmonization note:** Row `6112` (`p-luakrvv`, unit `ratio`, ref `<=1.15`) maps semantically to `3010528` (`dRVVT actual/normal (normalized LA screen)`), whose `target_unit` in OMOP is `%` rather than `ratio`."
+}

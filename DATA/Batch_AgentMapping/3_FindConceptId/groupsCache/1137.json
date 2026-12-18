@@ -1,0 +1,237 @@
+{
+  "rows": [
+    {
+      "row_id": 6172,
+      "omop_concept_id": "21492990",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine by Rapid immunoassay",
+      "reasoning": "Choriogonadotropin bcs koriongonadotropiini ; [Presence] bcs (kval) ; in Urine bcs virtsasta ; by Rapid immunoassay bcs vieritesti",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018954",
+          "reason": "Plainer concept without method if vieritesti (point-of-care test) is not mapped specifically to Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 6173,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs koriongonadotropiini,b-alayksikko,vapaa ; [Mass/volume] bcs UNIT ug/l and deciles 21-130 ; in Serum or Plasma bcs no specimen stated in code, inferred from routine maternal screening values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6174,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs koriongonadotropiini,ihmisen ; [Units/volume] bcs UNIT u/l and deciles 3-26520 ; in Serum or Plasma bcs plasma in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6175,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs koriongonadotropiini,ihmisen ; [Units/volume] bcs BELOW 98% indicates quantitative limit-censored assay typically reported in U/L ; in Serum or Plasma bcs plasma in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6176,
+      "omop_concept_id": "3046071",
+      "omop_concept_name": "Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.intact+Beta subunit bcs koriongonadotropiini,totaali ; [Units/volume] bcs BELOW 100% indicates quantitative assay typically reported in U/L ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018171",
+          "reason": "Generic Choriogonadotropin [Units/volume] in Serum or Plasma if totaali is treated as unspecified total hCG"
+        }
+      ]
+    },
+    {
+      "row_id": 6177,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs koriongonadotropiinib-alayks.vapaa ; [Mass/volume] bcs UNIT ug/l and deciles 18-119 ; in Serum or Plasma bcs no specimen stated in code, inferred from routine maternal screening values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6178,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs korionkonadotropiini-beta-alayksikko,vapaa ; [Mass/volume] bcs UNIT ug/l and deciles 20-105.4 ; in Serum or Plasma bcs no specimen prefix in code, alkuraskaudennayte implies maternal serum/plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6179,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs p-koriongonadotropiini ; [Units/volume] bcs UNIT u/l and AF[0,5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6180,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs p-koriongonadotropiini ; [Units/volume] bcs BELOW 96% and reference range AF[0,5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6181,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs p-koriongonadotropiini,ihmisen ; [Units/volume] bcs UNIT u/l and AF[0,1] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6182,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs p-koriongonadotropiini,ihmisen ; [Units/volume] bcs reference range AF[0,1] indicates quantitative U/L ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6183,
+      "omop_concept_id": "3046071",
+      "omop_concept_name": "Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.intact+Beta subunit bcs p-koriongonadotropiini,totaali ; [Units/volume] bcs UNIT iu/l and deciles 3.3-31050 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018171",
+          "reason": "Generic Choriogonadotropin [Units/volume] in Serum or Plasma if totaali is treated as unspecified total hCG"
+        }
+      ]
+    },
+    {
+      "row_id": 6184,
+      "omop_concept_id": "3046071",
+      "omop_concept_name": "Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.intact+Beta subunit bcs p-koriongonadotropiini,totaali ; [Units/volume] bcs BELOW 65% indicates quantitative assay typically reported in U/L ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018171",
+          "reason": "Generic Choriogonadotropin [Units/volume] in Serum or Plasma if totaali is treated as unspecified total hCG"
+        }
+      ]
+    },
+    {
+      "row_id": 6185,
+      "omop_concept_id": "3038136",
+      "omop_concept_name": "Choriogonadotropin.beta subunit [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit bcs s-hcg-b and LongName S -Koriongonadotropiini-B-alayksikko ; [Units/volume] bcs BELOW 82% and AF[,5] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6186,
+      "omop_concept_id": "3046071",
+      "omop_concept_name": "Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.intact+Beta subunit bcs s-hcg-tot and LongName S -Koriongonadotropiini, totaali ; [Units/volume] bcs UNIT u/l and deciles 2.3-7550 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018171",
+          "reason": "Generic Choriogonadotropin [Units/volume] in Serum or Plasma if totaali is treated as unspecified total hCG"
+        }
+      ]
+    },
+    {
+      "row_id": 6187,
+      "omop_concept_id": "3046071",
+      "omop_concept_name": "Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.intact+Beta subunit bcs s-hcg-tot and LongName S -Koriongonadotropiini, totaali ; [Units/volume] bcs BELOW 91% indicates quantitative assay typically reported in U/L ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018171",
+          "reason": "Generic Choriogonadotropin [Units/volume] in Serum or Plasma if totaali is treated as unspecified total hCG"
+        }
+      ]
+    },
+    {
+      "row_id": 6188,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs vapaa-b-ketju ; [Mass/volume] bcs UNIT ug/l and deciles 25.04-134.4 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6189,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs b-alayksikko,ihm.vap ; [Mass/volume] bcs UNIT ug/l and deciles 22.2-113.8 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6190,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs b-alayksikko,ihm.vap. ; [Mass/volume] bcs UNIT ug/l and deciles 20-115.8 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6191,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs b-alayksikko,ihmisen,vapaa ; [Mass/volume] bcs UNIT ug/l and deciles 24-129 ; in Serum or Plasma bcs prefix s- (Serum) ; kasvainmerkkiaine qualifier has no matching Mass/volume free-beta concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038624",
+          "reason": "Choriogonadotropin.tumor marker [Units/volume] in Serum or Plasma matches kasvainmerkkiaine, but has wrong property ([Units/volume] vs ug/l) and omits free beta subunit"
+        }
+      ]
+    },
+    {
+      "row_id": 6192,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs b-alayksikko,vapaa ; [Mass/volume] bcs UNIT ug/l and deciles 22.1-123.5 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6193,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs b-alayksikko,vapaa ; [Mass/volume] bcs UNIT ug/l and deciles 25.7-126.3 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6194,
+      "omop_concept_id": "3023511",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Urine",
+      "reasoning": "Choriogonadotropin bcs u-hcg and LongName U -Koriongonadotropiini ; [Units/volume] bcs BELOW 54% (>=50%) and absence of -O qualitative suffix ; in Urine bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018954",
+          "reason": "31% of records were reported as NEG, so some laboratories may use this code qualitatively"
+        }
+      ]
+    },
+    {
+      "row_id": 6195,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs koriongonadotropiini,ihmisen ; [Presence] bcs (kval) and POS 6%, NEG 90% ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 24 rows in group 1137 were mapped to standard in-target LOINC concepts. The earlier pass guesses were generally strong, except that they collapsed totaali hCG codes (rows 6176, 6183, 6184, 6186, 6187) to generic Choriogonadotropin instead of Choriogonadotropin.intact+Beta subunit (3046071) and omitted the rapid immunoassay method on row 6172 (vieritesti). Noticeable ambiguities: row 6191 carries (kasvainmerkkiaine) in its name alongside free beta-subunit and ug/l values matching 1st-trimester maternal screening, while LOINC only has a tumor marker concept in [Units/volume] (3038624); and row 6194 (u-hcg) mixes BELOW 54% and NEG 31% without a unit, requiring a choice between quantitative [Units/volume] and [Presence]."
+}

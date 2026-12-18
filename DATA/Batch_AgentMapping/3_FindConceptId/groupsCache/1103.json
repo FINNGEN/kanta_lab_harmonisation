@@ -1,0 +1,506 @@
+{
+  "rows": [
+    {
+      "row_id": 4590,
+      "omop_concept_id": "3036768",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Specimen",
+      "reasoning": "Bilirubin.total bcs TEST_NAME -bil and LongName -Bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 8-425 ; in Specimen bcs leading hyphen in -bil indicates an unspecified specimen rather than serum/plasma or a specific fluid",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012310",
+          "reason": "Elevated deciles (median 36, up to 425 umol/l) suggest drain or body fluid, where Finnish -Bil is sometimes used as a body fluid code"
+        },
+        {
+          "omop_concept_id": "3006140",
+          "reason": "If -bil represents a truncated serum/plasma bilirubin code rather than an unspecified specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 4591,
+      "omop_concept_id": "3000515",
+      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Antithrombin bcs TEST_NAME antitrombiiniiii,hus ; actual/normal bcs UNIT % and reference ranges AF[85,125] AM[85,125] ; in Platelet poor plasma bcs standard coagulation specimen for antithrombin activity (no specimen stated in code) ; by Chromogenic method bcs only in-target LOINC activity candidate available (method not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4268295",
+          "reason": "SNOMED concept Plasma antithrombin III activity avoids assuming the chromogenic method not stated in the code"
+        },
+        {
+          "omop_concept_id": "3003771",
+          "reason": "If the test measured antithrombin antigen rather than functional activity, though routine AT3 in Finland is functional activity"
+        }
+      ]
+    },
+    {
+      "row_id": 4592,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs pos_neg_p BELOW 82% (>=50%) indicates numeric results censored at a detection limit despite (kval) in name (no unit present) ; in Blood bcs prefix b- (Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "If b-troponiinit(kval) refers to a point-of-care rapid immunoassay, though rapid method is not explicitly stated in the code"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No unit is provided and (kval) reads as qualitative while BELOW 82% indicates quantitative cut-off reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 4593,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME bilirubiini ; [Moles/volume] bcs UNIT umol/l, deciles 5-24, and reference range AF[5,25] ; in Serum or Plasma bcs no specimen stated in code, inferred from routine chemistry reference range AF[5,25]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235782",
+          "reason": "Serum, Plasma or Blood if blood specimens could be included since no specimen prefix is present"
+        }
+      ]
+    },
+    {
+      "row_id": 4594,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME bilirubiini ; [Moles/volume] bcs reference range AF[5,25] fits umol/l and BELOW 6% indicates censored numeric results (no unit present) ; in Serum or Plasma bcs no specimen stated in code, inferred from reference range AF[5,25]",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4595,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs TEST_NAME buprenorfiini ; [Presence] bcs pos_neg_p NEG 77% and value_missing_p 100 ; in Urine bcs no specimen stated in code, inferred from qualitative drug screen reporting",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529510",
+          "reason": "Specimen is not stated in TEST_NAME, so Specimen by Screen method avoids assuming Urine"
+        },
+        {
+          "omop_concept_id": "3052141",
+          "reason": "Routine immunoassay screens often detect both buprenorphine and norbuprenorphine"
+        }
+      ]
+    },
+    {
+      "row_id": 4596,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs ,kval in TEST_NAME and pos_neg_p POS 29%, NEG 68% (97%) ; in Urine bcs no specimen stated in code, inferred from qualitative drug screen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529510",
+          "reason": "Specimen is not stated in TEST_NAME, so Specimen by Screen method avoids assuming Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 4597,
+      "omop_concept_id": "3014603",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine by Confirmatory method",
+      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs pos_neg_p POS 94% (>=80%) and value_missing_p 100 ; in Urine bcs no specimen stated in code, inferred from standard urine drug confirmation ; by Confirmatory method bcs ,varmistus in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21491928",
+          "reason": "Specimen is not stated in TEST_NAME, so Blood by Confirmatory method is possible if serum/blood confirmation"
+        },
+        {
+          "omop_concept_id": "46235087",
+          "reason": "Oral fluid confirmation is another possible specimen since none is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4598,
+      "omop_concept_id": "1616780",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Capillary blood",
+      "reasoning": "Bilirubin.total bcs TEST_NAME cb-bil and LongName cB-Bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 11-214 ; in Capillary blood bcs prefix cb- (Capillary blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4599,
+      "omop_concept_id": "1616780",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Capillary blood",
+      "reasoning": "Bilirubin.total bcs TEST_NAME cb-bil and LongName cB-Bilirubiini ; [Moles/volume] bcs Finnish standard SI unit for bilirubin (no unit or values in row) ; in Capillary blood bcs prefix cb- (Capillary blood)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4600,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME fp-bil and analyte_meaning Bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 5-27.4 ; in Serum or Plasma bcs prefix fp- (Fasting plasma; no --fasting bilirubin candidate available)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4601,
+      "omop_concept_id": "3000515",
+      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Antithrombin bcs TEST_NAME p-antitrombiiniiii ; actual/normal bcs UNIT % and deciles 74-127 ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Chromogenic method bcs only in-target LOINC activity candidate available (method not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4268295",
+          "reason": "SNOMED Plasma antithrombin III activity avoids assuming Chromogenic method not stated in the code"
+        },
+        {
+          "omop_concept_id": "3003771",
+          "reason": "If the assay measured antithrombin antigen rather than functional activity"
+        }
+      ]
+    },
+    {
+      "row_id": 4602,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME p-bilirubiini ; [Moles/volume] bcs UNIT umol/l, deciles 5-26, and reference ranges AF[0,20] AM[0,20] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4603,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME p-bilirubiini ; [Moles/volume] bcs reference ranges AF[0,21] AM[0,21] and pos_neg_p BELOW 58% (no unit present) ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4604,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs TEST_NAME p-bilirubiinikonjugaatit ; [Moles/volume] bcs UNIT umol/l, deciles 3-28, and reference ranges AF[0,5] AM[0,5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4605,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs TEST_NAME p-bilirubiinikonjugaatit ; [Moles/volume] bcs reference ranges AF[0,5] AM[0,5] and pos_neg_p BELOW 90% (no unit present) ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4606,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs TEST_NAME p-tni-o and LongName P -Troponiini I (kval) ; [Mass/volume] bcs pos_neg_p BELOW 71% (>=50%) indicates numeric cut-off reporting despite -o suffix (no unit present) ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469723",
+          "reason": "If p-tni-o is a rapid point-of-care immunoassay, though rapid method is not explicitly stated"
+        }
+      ]
+    },
+    {
+      "row_id": 4607,
+      "omop_concept_id": "3036489",
+      "omop_concept_name": "Thrombin time",
+      "reasoning": "Thrombin time bcs TEST_NAME p-trombiiniaika, UNIT s, deciles 16-22, and reference ranges AF[16,19] AM[16,19] ; plasma specimen bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4608,
+      "omop_concept_id": "36306105",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin I.cardiac bcs troponiinii in TEST_NAME ; [Mass/volume] bcs UNIT ng/l and deciles 1-48 ; in Serum or Plasma bcs prefix p- (Plasma) ; by High sensitivity method bcs ,herkka in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4609,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME p-tyreotropiini ; [Units/volume] bcs UNIT miu/l, deciles 0.62-3.58, and reference ranges AF[0.3,4.2] AM[0.3,4.2] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4610,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME p-tyreotropiini ; [Units/volume] bcs UNIT mu/l, deciles 0.61-4.3, and reference ranges AF[0.5,4.4] AM[0.5,4.5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4611,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME p-tyreotropiini ; [Units/volume] bcs deciles 0.069-9.6 and reference ranges AF[0.4,4.2] AM[0.5,4.2] (no unit present) ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4612,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME p-tyreotropiini(ko) ; [Units/volume] bcs UNIT mu/l, deciles 0.48-3.42, and reference ranges AF[0.3,4.5] AM[0.3,4.5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4613,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME p-tyreotropiini(pi) ; [Units/volume] bcs UNIT mu/l, deciles 0.64-3.64, and reference ranges AF[0.4,4] AM[0.4,4] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4614,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME s-bil and LongName S -Bilirubiini ; [Moles/volume] bcs UNIT umol/l, deciles 5.6-22.3, and reference ranges AF[5,25] AM[5,25] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4615,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs TEST_NAME s-bil and LongName S -Bilirubiini ; [Moles/volume] bcs reference ranges AF[5,25] AM[5,25] and pos_neg_p BELOW 64% (no unit present) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4616,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs TEST_NAME s-bil-kj and LongName S -Bilirubiinikonjugaatit ; [Moles/volume] bcs UNIT umol/l, deciles 2.2-9, and reference ranges AF[,5] AM[,5] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4617,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs TEST_NAME s-bil-kj and LongName S -Bilirubiinikonjugaatit ; [Moles/volume] bcs reference ranges AF[,5] AM[,5] and pos_neg_p BELOW 95% (no unit present) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4618,
+      "omop_concept_id": "3004982",
+      "omop_concept_name": "Buprenorphine [Mass/volume] in Serum or Plasma",
+      "reasoning": "Buprenorphine bcs TEST_NAME s-bupre and LongName S -Buprenorfiini ; [Mass/volume] bcs UNIT ug/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4619,
+      "omop_concept_id": "3004982",
+      "omop_concept_name": "Buprenorphine [Mass/volume] in Serum or Plasma",
+      "reasoning": "Buprenorphine bcs TEST_NAME s-bupre and LongName S -Buprenorfiini ; [Mass/volume] bcs quantitative code without -O suffix and only mass concentration candidates exist (no unit or values) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050904",
+          "reason": "Serum buprenorphine is often measured by confirmatory LC-MS/MS, though confirmatory method is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 4620,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs TEST_NAME s-tni and LongName S -Troponiini I ; [Mass/volume] bcs pos_neg_p BELOW 82% (>=50%) confirms quantitative reporting (no unit present) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4621,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs TEST_NAME s-tnt and LongName S -Troponiini T ; [Mass/volume] bcs UNIT ng/l and deciles 40-383 (floor 40 ng/l and reference range AF[0,40] AM[0,40] indicate conventional non-high-sensitivity TnT) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "UNIT ng/l matches the target_unit of the high-sensitivity concept, though the floor of 40 ng/l and lack of herkka in the name argue against high-sensitivity"
+        }
+      ]
+    },
+    {
+      "row_id": 4622,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs TEST_NAME s-tnt and LongName S -Troponiini T ; [Mass/volume] bcs reference ranges AF[0,40] AM[0,40] MF[,40] (consistent with conventional TnT in ng/l) and pos_neg_p BELOW 98% (no unit present) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "If high-sensitivity TnT was used with a higher reporting threshold, though 40 ng/l fits conventional TnT"
+        }
+      ]
+    },
+    {
+      "row_id": 4623,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME s-tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT miu/l, deciles 0.57-3.6, and reference ranges AF[0.4,4] AM[0.4,4] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4624,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME s-tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT mu/l, deciles 0.61-3.5, and reference ranges AF[0.4,4] AM[0.5,4] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4625,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME s-tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT mu/l (corrected from mlu/l), deciles 0.33-2.9, and reference ranges AF[0.4,4] AM[0.4,4] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4626,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME s-tsh and LongName S -Tyreotropiini ; [Units/volume] bcs deciles 0.46-3.74 fit mU/l (UNIT u/l at 0% unit_share is a missing-milli typo) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4627,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME s-tsh and LongName S -Tyreotropiini ; [Units/volume] bcs reference ranges AF[0.4,4] AM[0.4,4] and pos_neg_p BELOW 57% (no unit present) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4628,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME s-tyreotropiini ; [Units/volume] bcs UNIT miu/l, deciles 0.62-3.51, and reference range AF[0.4,4] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4629,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs TEST_NAME s-tyreotropiini ; [Units/volume] bcs UNIT mu/l, deciles 0.7-4, and reference ranges AF[0.4,4] AM[0.4,4] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4630,
+      "omop_concept_id": "3012310",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Body fluid",
+      "reasoning": "Bilirubin.total bcs TEST_NAME se-bil and analyte_meaning Bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 9-329 ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4631,
+      "omop_concept_id": "3012310",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Body fluid",
+      "reasoning": "Bilirubin.total bcs TEST_NAME se-bil and analyte_meaning Bilirubiini ; [Moles/volume] bcs pos_neg_p BELOW 53% confirms quantitative and Finnish bilirubin uses umol/l (no unit present) ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4632,
+      "omop_concept_id": "3036489",
+      "omop_concept_name": "Thrombin time",
+      "reasoning": "Thrombin time bcs TEST_NAME trombiiniaika,hus, UNIT s, deciles 16-19, and reference ranges AF[16,19] AM[16,19]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4633,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME troponiini does not specify whether the analyte is Troponin I or Troponin T, and no generic cardiac troponin candidate was returned in the candidate list; although reference range AF[0,15] AM[0,15] in ng/l is typical of high-sensitivity Troponin T, choosing I or T would invent an unstated subunit",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4634,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME troponiini does not specify whether the analyte is Troponin I or Troponin T, and no generic cardiac troponin candidate was returned in the candidate list; although reference range AF[0,15] AM[0,15] suggests high-sensitivity Troponin T, choosing I or T would invent an unstated subunit",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4635,
+      "omop_concept_id": "3011258",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine",
+      "reasoning": "Bilirubin.total bcs TEST_NAME u-bil and analyte_meaning Bilirubiini ; [Presence] bcs clinical urine bilirubin in Finland is reported qualitatively despite lacking -O suffix (no unit or values) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868673",
+          "reason": "If u-bil were a quantitative molar concentration in urine since the -O suffix is absent"
+        },
+        {
+          "omop_concept_id": "4230546",
+          "reason": "SNOMED Bilirubin measurement, urine does not commit between qualitative and quantitative"
+        }
+      ]
+    },
+    {
+      "row_id": 4636,
+      "omop_concept_id": "3011258",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine",
+      "reasoning": "Bilirubin.total bcs TEST_NAME u-bil-o and LongName U -Bilirubiini (kval) ; [Presence] bcs -o suffix, LongName (kval), and UNIT estimate ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4637,
+      "omop_concept_id": "3011258",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine",
+      "reasoning": "Bilirubin.total bcs TEST_NAME u-bil-o and LongName U -Bilirubiini (kval) ; [Presence] bcs -o suffix and pos_neg_p POS 2%, NEG 93% ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4638,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs TEST_NAME u-bupre-o and LongName U -Buprenorfiini (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and value_missing_p 100 ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4639,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs TEST_NAME u-bupre-o and LongName U -Buprenorfiini (kval) ; [Presence] bcs -o suffix and pos_neg_p POS 16%, NEG 80% ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4640,
+      "omop_concept_id": "42870560",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Cord blood",
+      "reasoning": "Thyrotropin bcs TEST_NAME us-tsh and LongName uS-Tyreotropiini ; [Units/volume] bcs UNIT mu/l and neonatal deciles 3.6-17 ; in Cord blood bcs prefix us- (Umbilical (blood) serum)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Out of 51 rows in group 1103, 49 were mapped across bilirubin, thyrotropin (TSH), troponin I/T, buprenorphine, antithrombin III, and thrombin time, while 2 rows (`4633` and `4634`, `troponiini`) were left unmapped. For `4633` and `4634`, the earlier guess (`Troponin.cardiac [Mass/volume] in Serum or Plasma`) failed to retrieve a subunit-unspecified cardiac troponin concept, leaving only Troponin I and Troponin T concepts; although `AF[0,15] AM[0,15]` in `ng/l` strongly suggests high-sensitivity Troponin T, choosing T or I would assert a subunit not present in the code. Several notable gaps and edge cases appeared in the candidate list and data: (1) `fp-bil` (`4600`) had no `--fasting` bilirubin candidate, falling back to `Bilirubin.total [Moles/volume] in Serum or Plasma`; (2) `antitrombiiniiii,hus` (`4591`) and `p-antitrombiiniiii` (`4601`) lacked a methodless LOINC activity candidate, requiring `3000515` (`by Chromogenic method`) as the best in-target LOINC option; (3) `4592` (`b-troponiinit(kval)`) and `4606` (`p-tni-o`) carry qualitative names (`kval`, `-o`) yet `pos_neg_p` (`BELOW 82%` and `BELOW 71%`) showed they are reported as numeric values censored at a detection limit; (4) `4621` (`s-tnt` in `ng/l`) has a 40 ng/l detection limit and `AF[0,40]` reference range, demonstrating why `ng/l` alone must not trigger a high-sensitivity LOINC concept; and (5) `4626` (`s-tsh` with `u/l` at 0% share) had normal `mu/l` deciles (`0.46-3.74`), confirming a unit typo. Note also that `42870560` (`Thyrotropin [Units/volume] in Cord blood`) lists `target_unit` `10*-6.[iU]/L` in the candidate table, which appears to be a scaling mismatch against standard `mU/L` (`10*-3.[iU]/L`) for cord blood TSH."
+}

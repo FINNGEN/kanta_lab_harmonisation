@@ -1,0 +1,824 @@
+{
+  "rows": [
+    {
+      "row_id": 287,
+      "omop_concept_id": "3008855",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Peritoneal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsol in code ; [%] bcs UNIT % and deciles 0-42 ; in Peritoneal fluid bcs prefix as- (Ascitic fluid) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234826",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing matching muutsol, though it adds unstated Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 288,
+      "omop_concept_id": "3008855",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Peritoneal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsol in code ; [%] bcs differential cell count in Finnish labs with no unit/values in row ; in Peritoneal fluid bcs prefix as- (Ascitic fluid) ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234826",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing matching muutsol, though adds Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 289,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-fuus-mr names a generic fusion gene/transcript test in blood without specifying a chromosomal translocation; all fusion transcript candidates in the table are specific translocations (e.g. t(4;11), t(12;16))",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 290,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-muubat is too truncated/opaque to identify the cell subset (unknown 'bat' component despite % unit and deciles 1.4-4.6)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 291,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-fuus-mr names a generic fusion gene/transcript test in bone marrow without specifying a translocation; all fusion transcript candidates in the table are specific translocations",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 292,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "l-muuta ('other' with L- prefix) is too generic/truncated to identify any specific analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 293,
+      "omop_concept_id": "3022840",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muut in code ; [%] bcs standard CSF differential format with no unit/values in row ; in Cerebral spinal fluid bcs prefix li- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031314",
+          "reason": "If li-muut reports cell identity qualitatively rather than a percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 294,
+      "omop_concept_id": "3022840",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsol in code ; [%] bcs UNIT % and reference_ranges AF[0,1] AM[0,1] ; in Cerebral spinal fluid bcs prefix li- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234850",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing matching muutsol, though adds Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 295,
+      "omop_concept_id": "3022840",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsol in code ; [%] bcs reference_ranges AF[0,1] AM[0,1] despite missing UNIT ; in Cerebral spinal fluid bcs prefix li- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234850",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing matching muutsol, though adds Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 296,
+      "omop_concept_id": "3022840",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsolut in code ; [%] bcs standard CSF differential format with no unit/values in row ; in Cerebral spinal fluid bcs prefix li- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234850",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing matching muutsolut, though adds Manual count"
+        },
+        {
+          "omop_concept_id": "3031314",
+          "reason": "If li-muutsolut is reported as a qualitative identifier rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 297,
+      "omop_concept_id": "3013727",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Blood",
+      "reasoning": "Leukocytes other/Leukocytes bcs muut in code ; [%] bcs UNIT %, deciles 4-12, and reference_ranges [2,17] ; in Blood bcs no specimen stated in code, Blood inferred from 6246 subjects and leukocyte differential range ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235833",
+          "reason": "If muut refers to body fluid other cells rather than peripheral blood, since specimen is unstated"
+        },
+        {
+          "omop_concept_id": "3041543",
+          "reason": "Uses 'Other cells/Leukocytes in Blood' phrasing, though adds unstated Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 298,
+      "omop_concept_id": "3013727",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Blood",
+      "reasoning": "Leukocytes other/Leukocytes bcs muut in code ; [%] bcs reference_ranges AF[2,17] despite missing UNIT ; in Blood bcs no specimen stated in code, Blood inferred from leukocyte differential range ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235833",
+          "reason": "If muut refers to body fluid other cells rather than blood, since specimen is unstated"
+        },
+        {
+          "omop_concept_id": "3041543",
+          "reason": "Uses 'Other cells/Leukocytes in Blood' phrasing, though adds unstated Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 299,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "muuthav. ('muut havainnot', other observations/findings) is a generic free-text comment code with no identifiable analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 300,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "muuttutk ('muut tutkimukset', other examinations) is an administrative/generic catch-all code with no identifiable analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 301,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in p-kp, deciles 3.4-4.6, and reference_ranges [3.5,4.8] ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 302,
+      "omop_concept_id": "3038692",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Peritoneal dialysis fluid by Manual count",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsol in code ; [%] bcs standard differential format with no unit/values in row ; in Peritoneal dialysis fluid bcs prefix pd- ; by Manual count bcs only peritoneal dialysis fluid Leukocytes other candidate in table",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008855",
+          "reason": "No method qualifier, though broader specimen 'Peritoneal fluid' rather than peritoneal dialysis fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 303,
+      "omop_concept_id": "3015094",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Pleural fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsol in code ; [%] bcs UNIT % and deciles 0-40 ; in Pleural fluid bcs prefix pf- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234832",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing matching muutsol, though adds unstated Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 304,
+      "omop_concept_id": "3015094",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Pleural fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsol in code ; [%] bcs standard pleural differential format with no unit/values in row ; in Pleural fluid bcs prefix pf- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234832",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing matching muutsol, though adds unstated Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 305,
+      "omop_concept_id": "3015094",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Pleural fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsolut in code ; [%] bcs standard pleural differential format with no unit/values in row ; in Pleural fluid bcs prefix pf- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234832",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing matching muutsolut, though adds unstated Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 306,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-luuspeg is a nuclear medicine bone SPECT imaging code (luu = bone, speg = SPECT), and no SPECT or nuclear medicine bone scan concept is in the candidate table (only DXA and CT bone density)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 307,
+      "omop_concept_id": "3051343",
+      "omop_concept_name": "DXA Bone [Mass/Area] Bone density",
+      "reasoning": "Bone density bcs luutih3 (luuntiheys = bone density) and prefix pt- ; [Mass/Area] bcs standard bone densitometry property with no unit/values in row ; by DXA bcs standard clinical method for Pt-Luutih in Finland though DXA not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529473",
+          "reason": "Panel concept matching '3' (3-site measurement) and 100% missing numeric value with N[51]"
+        },
+        {
+          "omop_concept_id": "4195803",
+          "reason": "SNOMED concept without specifying DXA, since method is not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 308,
+      "omop_concept_id": "3051343",
+      "omop_concept_name": "DXA Bone [Mass/Area] Bone density",
+      "reasoning": "Bone density bcs luutil3 likely variant/typo of luutih3 (luuntiheys) and N[40] ; [Mass/Area] bcs standard densitometry property with no unit/values in row ; by DXA bcs standard method though not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529473",
+          "reason": "Panel concept matching '3' and 100% missing numeric values"
+        },
+        {
+          "omop_concept_id": "4195803",
+          "reason": "SNOMED concept without specifying DXA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Doubt whether 'luutil3' means bone density (luutih3) or another bone status ('luutila') study"
+        }
+      ]
+    },
+    {
+      "row_id": 309,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs pulssi in pt-pulssi, UNIT times/min, and deciles 56-88 ; LOINC preferred over SNOMED",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4301868",
+          "reason": "SNOMED 'Pulse rate' matches Finnish 'pulssi' literally if pulse vs heart rate is distinguished"
+        }
+      ]
+    },
+    {
+      "row_id": 310,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-punktio ('punktio', puncture/aspiration) is a clinical procedure/administrative code, not a laboratory measurement, and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 311,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-tutkn-3 is an unidentifiable truncated/local administrative examination code with no named analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 312,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs pujo (mugwort) and deciles 0.05-7.4 with 0.35 positivity threshold ; [Units/volume] bcs UNIT u/ml ; in Serum bcs no specimen stated in code, Serum standard for allergen IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 313,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs pujo (mugwort) and reference_ranges [,0.35] ; [Units/volume] bcs deciles 0-4, reference_ranges [,0.35], and BELOW 82% despite missing UNIT ; in Serum bcs no specimen stated in code, Serum standard for allergen IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 314,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs pulssi in code and deciles 56-88 contradicting erroneous UNIT 'form' ; LOINC preferred over SNOMED",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4301868",
+          "reason": "SNOMED 'Pulse rate' matches Finnish 'pulssi' literally"
+        }
+      ]
+    },
+    {
+      "row_id": 315,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs pulssi in code with no unit/values in row ; LOINC preferred over SNOMED",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4301868",
+          "reason": "SNOMED 'Pulse rate' matches Finnish 'pulssi' literally"
+        }
+      ]
+    },
+    {
+      "row_id": 316,
+      "omop_concept_id": "3020628",
+      "omop_concept_name": "Cytotoxic percent reactive Ab [Presence] in Serum",
+      "reasoning": "Cytotoxic percent reactive Ab bcs leusyto (leukocyte/lymphocyte cytotoxic antibodies) ; [Presence] bcs no numeric values and A[12] ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042733",
+          "reason": "If s-leusyto tests general HLA antibodies rather than lymphocytotoxic PRA"
+        },
+        {
+          "omop_concept_id": "3001307",
+          "reason": "If s-leusyto targets neutrophil antibodies specifically"
+        }
+      ]
+    },
+    {
+      "row_id": 317,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs luust (luusto = bone) in code and deciles 20-63.7 ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 318,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs luusto (bone) in code ; [Enzymatic activity/volume] bcs deciles 26-94 matching U/L rather than ug/L mass despite missing UNIT ; in Serum or Plasma bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018910",
+          "reason": "If s-luusto is reported as mass concentration (ug/L) rather than enzymatic activity (U/L)"
+        }
+      ]
+    },
+    {
+      "row_id": 319,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs pujospe (mugwort specific) and deciles 0.01-2.28 ; [Units/volume] bcs UNIT u/ml ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 320,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs pujospe (mugwort specific) ; [Units/volume] bcs pos_neg_p BELOW 78% (>50% censored numeric limit) despite missing UNIT ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 321,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-puuer is tree pollen specific IgE in serum (puu = tree, u/ml, reference_ranges [,0.35]); the candidate list contains only individual species pollen IgE concepts (pear, plum, olive, chestnut, yew, etc.) and lacks a general tree pollen IgE concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 322,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "sukup.tau1 ('sukupuolitauti 1', STI panel/test 1) names no specific pathogen or specimen and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 323,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "sukup1 is too truncated/ambiguous (STI test 1 or sex code) to identify an analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 324,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "sukup2 is too truncated/ambiguous (STI test 2) to identify an analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 325,
+      "omop_concept_id": "3013794",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muut in code ; [%] bcs standard synovial differential format with no unit/values in row ; in Synovial fluid bcs prefix sy- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029037",
+          "reason": "If sy-muut is reported qualitatively as an identifier rather than a percentage"
+        },
+        {
+          "omop_concept_id": "46234831",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing, though adds unstated Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 326,
+      "omop_concept_id": "3013794",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsolut in code ; [%] bcs UNIT % and deciles 0-1 ; in Synovial fluid bcs prefix sy- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234831",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing matching muutsolut, though adds unstated Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 327,
+      "omop_concept_id": "3013794",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsolut in code ; [%] bcs standard synovial differential format with no unit/values in row ; in Synovial fluid bcs prefix sy- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234831",
+          "reason": "Uses 'Other cells/Leukocytes' phrasing matching muutsolut, though adds unstated Manual count"
+        },
+        {
+          "omop_concept_id": "3029037",
+          "reason": "If sy-muutsolut is reported as a qualitative identifier"
+        }
+      ]
+    },
+    {
+      "row_id": 328,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tutk: ('tutkimus:', examination header) is a generic label/administrative code with no analyte or specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 329,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs bup in u-bup ; [Presence] bcs value_missing_p 100 and common urine drug screen usage though qualitative not stated in code ; in Urine bcs prefix u-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006302",
+          "reason": "If u-bup is reported quantitatively as mass concentration (ug/L), since no -O suffix or pos_neg_p is present"
+        }
+      ]
+    },
+    {
+      "row_id": 330,
+      "omop_concept_id": "40761542",
+      "omop_concept_name": "Other elements in Urine sediment",
+      "reasoning": "Other elements bcs muuta in u-muuta ; in Urine sediment bcs prefix u- and UNIT u/field ; no [#/area] Other elements concept in candidate table",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761543",
+          "reason": "Highly used (24M records) and specifies Light microscopy matching u/field, though uses [Identifier]"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No [#/area] concept for Other elements in Urine sediment exists in the candidate table to match numeric u/field"
+        }
+      ]
+    },
+    {
+      "row_id": 331,
+      "omop_concept_id": "40761542",
+      "omop_concept_name": "Other elements in Urine sediment",
+      "reasoning": "Other elements bcs muuta in u-muuta ; in Urine sediment bcs prefix u- and standard urine sediment context with no unit/values in row ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761543",
+          "reason": "If reported as a microscopic [Identifier] by Light microscopy"
+        },
+        {
+          "omop_concept_id": "21492827",
+          "reason": "If reported on unspun Urine rather than Urine sediment"
+        }
+      ]
+    },
+    {
+      "row_id": 332,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs suhtih (suhteellinen tiheys) in code and deciles 1.01-1.025 ; in Urine bcs prefix u- ; by Test strip bcs suffix -o and 0.005 step increments in deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 333,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhtihu (suhteellinen tiheys) in code ; in Urine bcs prefix u- ; no method stated in code and no values to distinguish strip vs refractometry",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000330",
+          "reason": "If performed by test strip"
+        },
+        {
+          "omop_concept_id": "3019150",
+          "reason": "If performed by refractometry"
+        }
+      ]
+    },
+    {
+      "row_id": 334,
+      "omop_concept_id": "3015023",
+      "omop_concept_name": "Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Epithelial cells.renal bcs tub.ep (tubular epithelial) in code ; [#/area] bcs UNIT u/field and deciles 0 ; in Urine sediment bcs prefix u- and u/field ; by Microscopy high power field bcs u/field implies microscopy and HPF is standard for tubular cells",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091888",
+          "reason": "Same component and unit without stating Microscopy high power field, though 0 record_count"
+        },
+        {
+          "omop_concept_id": "3046825",
+          "reason": "If u/field refers to low power field rather than high power field"
+        }
+      ]
+    },
+    {
+      "row_id": 335,
+      "omop_concept_id": "3015023",
+      "omop_concept_name": "Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Epithelial cells.renal bcs tub.ep in code ; [#/area] bcs common Finnish urine sediment reporting with no unit/values in row ; in Urine sediment bcs prefix u- ; by Microscopy high power field bcs standard microscopy field method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020297",
+          "reason": "If reported per volume (10*3/L or /uL) rather than per microscopic field"
+        },
+        {
+          "omop_concept_id": "1176420",
+          "reason": "If reported qualitatively as [Presence] given 100% missing numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 336,
+      "omop_concept_id": "3015023",
+      "omop_concept_name": "Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Epithelial cells.renal bcs tubulep in code ; [#/area] bcs UNIT u/field and deciles 0-2 ; in Urine sediment bcs prefix u- and u/field ; by Microscopy high power field bcs u/field implies microscopy and HPF is standard for tubular cells",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091888",
+          "reason": "Same component without stating Microscopy high power field, though 0 record_count"
+        },
+        {
+          "omop_concept_id": "3046825",
+          "reason": "If u/field refers to low power field rather than high power field"
+        }
+      ]
+    },
+    {
+      "row_id": 337,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in code ; [Presence] bcs suffix -0 (-O) and POS 47% with 100% missing numeric values ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "If u-tutk-1 is a dipstick panel where urine erythrocyte pads measure hemoglobin/peroxidase activity by Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 338,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs gluk in code ; [Presence] bcs suffix -0 (-O) and 100% missing numeric values ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "If u-tutk-1 implies Test strip method"
+        }
+      ]
+    },
+    {
+      "row_id": 339,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto in code ; [Presence] bcs suffix -0 (-O) and POS 5% with 100% missing numeric values ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "If u-tutk-1 implies Test strip method"
+        }
+      ]
+    },
+    {
+      "row_id": 340,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leuk in code ; [Presence] bcs suffix -0 (-O) and POS 40% with 100% missing numeric values ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "If u-tutk-1 is a dipstick panel measuring leukocyte esterase by Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 341,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitr in code ; [Presence] bcs suffix -0 (-O) and POS 13% with 100% missing numeric values ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "If u-tutk-1 implies Test strip method"
+        }
+      ]
+    },
+    {
+      "row_id": 342,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs prot in code ; [Presence] bcs suffix -0 (-O) and POS 14% with 100% missing numeric values ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "If u-tutk-1 implies Test strip method"
+        }
+      ]
+    },
+    {
+      "row_id": 343,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs u-gluk in code ; [Presence] bcs pos_neg_p NEG 89% (>=80%) ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "If u-tutk-1 implies Test strip method"
+        }
+      ]
+    },
+    {
+      "row_id": 344,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs u-keto in code ; [Presence] bcs pos_neg_p NEG 94% (>=80%) ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "If u-tutk-1 implies Test strip method"
+        }
+      ]
+    },
+    {
+      "row_id": 345,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs u-leuk in code ; [Presence] bcs pos_neg_p NEG 73% and screening panel context ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "If u-tutk-1 is a dipstick panel measuring leukocyte esterase by Test strip"
+        },
+        {
+          "omop_concept_id": "3014749",
+          "reason": "If the ~26% non-missing numeric records are quantitative counts (10*6/L) by Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 346,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs u-nitr in code ; [Presence] bcs pos_neg_p NEG 87% (>=80%) ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "If u-tutk-1 implies Test strip method"
+        }
+      ]
+    },
+    {
+      "row_id": 347,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-omp (ominaispaino) and deciles 1.015-1.025 with reference_ranges [1.01,1.04] ; in Urine bcs prefix u- ; by Test strip bcs discrete 0.005 decile steps and ABOVE 9% upper limit",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 348,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs u-ph and deciles 5.5-7.5 ; in Urine bcs prefix u- ; by Test strip bcs discrete 0.5 pH increments in deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 349,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs u-prot in code ; [Presence] bcs pos_neg_p NEG 76% and screening panel context ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "If u-tutk-1 implies Test strip method"
+        },
+        {
+          "omop_concept_id": "3005897",
+          "reason": "If the ~23% non-missing numeric records are quantitative protein mass concentration by Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 350,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs u-veri (veri = blood) in code ; [Presence] bcs pos_neg_p NEG 63% and screening panel context ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Highly used (39M records) if u-tutk-1 is a dipstick measuring hemoglobin by Test strip"
+        },
+        {
+          "omop_concept_id": "3009105",
+          "reason": "If the ~35% numeric records are quantitative erythrocyte counts by Test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 351,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs u-tutk-1-oma (U-Tutk-1 is chemical/dipstick screening panel, -oma = own/ward test) ; in Urine bcs prefix u-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036941",
+          "reason": "If u-tutk-1-oma also includes microscopic sediment evaluation"
+        }
+      ]
+    },
+    {
+      "row_id": 352,
+      "omop_concept_id": "3036941",
+      "omop_concept_name": "Urinalysis complete panel - Urine",
+      "reasoning": "Urinalysis complete panel bcs u-tutk-ped (general pediatric urinalysis panel without -1 restricting to dipstick) ; in Urine bcs prefix u-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037467",
+          "reason": "If u-tutk-ped is a chemical/dipstick-only urinalysis panel"
+        },
+        {
+          "omop_concept_id": "3029361",
+          "reason": "If performed as an automated test strip dipstick panel"
+        }
+      ]
+    }
+  ],
+  "reflection": "## Group 1009 Reflection\n\n- **Mapped vs. unmapped**: 54 of 66 rows were mapped. Twelve rows were left unmapped:\n  - Generic/administrative/non-lab codes with no identifiable analyte: `l-muuta` (292), `muuthav.` (299), `muuttutk` (300), `pt-punktio` (310), `pt-tutkn-3` (311), `sukup.tau1` (322), `sukup1` (323), `sukup2` (324), `tutk:` (328).\n  - Opaque/truncated hematology code: `b-muubat` (290) could not be reliably decoded despite `%` unit and values 1.4–4.6%.\n  - Candidate-table gaps: `b-fuus-mr` (289) and `bm-fuus-mr` (291) lacked a generic fusion gene transcript concept (only specific translocations were retrieved); `pt-luuspeg` (306) lacked any nuclear medicine bone SPECT concept (only DXA/CT bone density concepts were retrieved); `s-puuer` (321) lacked a mixed/tree pollen IgE concept (only individual plant species pollens were retrieved).\n- **Vocabulary/granularity gaps**: For `u-muuta` (330) with numeric unit `u/field`, LOINC has `Other elements in Urine sediment` (`40761542`) and `Other elements [Identifier] in Urine sediment by Light microscopy` (`40761543`) but no `[#/area]` concept. Similarly, `pd-muutsol` (302) only had a peritoneal dialysis fluid `Leukocytes other/Leukocytes` concept with `by Manual count` (`3038692`).\n- **Process notes**: Two rows had noisy units (`pulssi` 314 with `UNIT = form`) or missing units (`pujo` 313, `s-pujospe` 320, `u-tutk-1,u-omp` 347, `u-tutk-1,u-ph` 348) where `value_deciles`, `reference_ranges`, and `pos_neg_p` (`BELOW`/`ABOVE`) resolved both the scale and the test-strip method (0.005 SG steps and 0.5 pH steps)."
+}

@@ -1,0 +1,330 @@
+{
+  "rows": [
+    {
+      "row_id": 5928,
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs TEST_NAME -amyl ; [Enzymatic activity/volume] bcs UNIT u/l and high deciles 41-7634 ; in Body fluid bcs leading hyphen without standard prefix and elevated deciles typical of drainage/body fluid",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021162",
+          "reason": "Unspecified specimen (-amyl) could alternatively map to Specimen if non-body-fluid samples are included."
+        }
+      ]
+    },
+    {
+      "row_id": 5929,
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs TEST_NAME -amyl ; [Enzymatic activity/volume] bcs pos_neg_p BELOW 65% indicates censored numeric results and amylase is reported in U/L ; in Body fluid bcs leading hyphen without standard specimen prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021162",
+          "reason": "Unspecified specimen (-amyl) with no unit or values could map to Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 5930,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code -em-bl is too truncated to reliably identify the analyte and specimen (no LongName, unit, values, or pos_neg_p; could refer to electron microscopy or an immunoblot/endomysium test).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5931,
+      "omop_concept_id": "3012234",
+      "omop_concept_name": "Amdinocillin [Susceptibility]",
+      "reasoning": "Amdinocillin bcs TEST_NAME -mesillinaami (Finnish for mecillinam/amdinocillin) ; [Susceptibility] bcs bare antimicrobial code with leading hyphen used for susceptibility testing in Finnish lab coding",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5932,
+      "omop_concept_id": "3008691",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Peritoneal fluid",
+      "reasoning": "Amylase bcs TEST_NAME as-amyl and LongName As-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 8-2228 ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5933,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs TEST_NAME e-erybla (erythroblasts) ; [#/volume] bcs UNIT e9/l (10*9/L) ; in Blood bcs cell concentration unit e9/l and no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME carries prefix e- (Erythrocyte) rather than b- (Blood), though 10*9/L is a blood volume concentration."
+        }
+      ]
+    },
+    {
+      "row_id": 5934,
+      "omop_concept_id": "3041060",
+      "omop_concept_name": "Methylenedioxymethamphetamine [Presence] in Specimen",
+      "reasoning": "Methylenedioxymethamphetamine bcs TEST_NAME ekstaasi (ecstasy/MDMA) ; [Presence] bcs qualitative drug screen with no unit or numeric values ; in Specimen bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022551",
+          "reason": "MDMA drug screens are most commonly performed in urine, though no specimen is stated in ekstaasi."
+        }
+      ]
+    },
+    {
+      "row_id": 5935,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME f-elastaasi-1 ; [Mass/mass] bcs UNIT ug/g, deciles 29-598, and reference_ranges AF[200,] AM[200,] ; in Stool bcs prefix f- (Feces)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5936,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME f-elastaasi-1 ; [Mass/mass] bcs value_missing_p 60.25, pos_neg_p ABOVE 47%, L[46] flags, and reference_ranges AF[200,] ; in Stool bcs prefix f- (Feces)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5937,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME f-elastaasi1 ; [Mass/mass] bcs UNIT ug/g, deciles 60-402, and reference_ranges AF[200,] ; in Stool bcs prefix f- (Feces)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5938,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME f-elastaasi1 ; [Mass/mass] bcs pos_neg_p ABOVE 49% and reference_ranges AF[200,] indicating quantitative ug/g reporting ; in Stool bcs prefix f- (Feces)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5939,
+      "omop_concept_id": "40771878",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma --fasting",
+      "reasoning": "Amylase bcs TEST_NAME fp-amyl and analyte_meaning Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 39-101 ; in Serum or Plasma --fasting bcs prefix fp- (Fasting plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5940,
+      "omop_concept_id": "3004905",
+      "omop_concept_name": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Lipase bcs TEST_NAME fp-lipaasi ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs prefix fp- (Fasting plasma) and no fasting lipase concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix fp- specifies a fasting sample, but no --fasting lipase concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5941,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs TEST_NAME l-erblast and UNIT u/100leuk ; [Ratio] bcs UNIT u/100leuk and deciles 1-9 ; in Blood bcs standard blood differential specimen with no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5942,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs TEST_NAME l-erblast ; [Ratio] bcs deciles 1-9 matching per-100-leukocytes ratio ; in Blood bcs standard blood differential specimen with no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5943,
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs TEST_NAME pa-amyl and LongName Pa-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 6-15620 ; in Body fluid bcs prefix pa- (Pancreatic juice) has no exact pancreatic fluid concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies pancreatic juice (Pa-Amylaasi), which is narrower than Body fluid; no Pancreatic fluid concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5944,
+      "omop_concept_id": "3015401",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Amylase bcs TEST_NAME pf-amyl and LongName Pf-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 12-64 ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5945,
+      "omop_concept_id": "3015401",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Amylase bcs TEST_NAME pf-amyl and LongName Pf-Amylaasi ; [Enzymatic activity/volume] bcs pos_neg_p BELOW 6% and routine U/L reporting of amylase ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5946,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-terveystarkastus (Patient health checkup) is a non-laboratory administrative or clinical examination code with no matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5947,
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs TEST_NAME s-amyl and LongName S -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 33-91, and reference_ranges [25,120] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5948,
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs TEST_NAME s-amyl and LongName S -Amylaasi ; [Enzymatic activity/volume] bcs deciles 34-159 and reference_ranges AF[25,120] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5949,
+      "omop_concept_id": "3016278",
+      "omop_concept_name": "Endomysium IgA Ab [Presence] in Serum",
+      "reasoning": "Endomysium IgA Ab bcs TEST_NAME s-ema-aba and suffix_meaning IgA antibodies ; [Presence] bcs pos_neg_p NEG 96% ; in Serum bcs prefix s- (Serum) and no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5950,
+      "omop_concept_id": "3016278",
+      "omop_concept_name": "Endomysium IgA Ab [Presence] in Serum",
+      "reasoning": "Endomysium IgA Ab bcs TEST_NAME s-emaaba (ema = endomysium, aba = IgA antibodies) ; [Presence] bcs pos_neg_p NEG 88% ; in Serum bcs prefix s- (Serum) and no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5951,
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs TEST_NAME se-amyl and LongName Se-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 8-8901 ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5952,
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs TEST_NAME se-amyl and LongName Se-Amylaasi ; [Enzymatic activity/volume] bcs pos_neg_p ABOVE 20%, BELOW 18% indicating censored numbers and routine U/L reporting ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5953,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tark4(paasto) (checkup 4 fasting) is a local administrative or fasting-status code rather than a laboratory analyte, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5954,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "terveystarkeipaastoa (health checkup, not fasting) is a local administrative or fasting-status code rather than a laboratory analyte, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5955,
+      "omop_concept_id": "3019420",
+      "omop_concept_name": "Tryptase [Mass/volume] in Serum or Plasma",
+      "reasoning": "Tryptase bcs TEST_NAME tryptaasi ; [Mass/volume] bcs UNIT ug/l, deciles 2.9-95.1, and reference_ranges [0,13.5] ; in Serum or Plasma bcs routine serum/plasma tryptase reference range [0,13.5] ug/l though no specimen is stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME tryptaasi, though [0,13.5] ug/l matches serum/plasma tryptase."
+        }
+      ]
+    },
+    {
+      "row_id": 5956,
+      "omop_concept_id": "3017281",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Electron microscopy thin sectiion",
+      "reasoning": "Microscopic observation [Identifier] bcs qualitative tissue microscopy code ts-em-valu with no unit or numeric values ; in Tissue bcs prefix ts- (Tissue) ; by Electron microscopy thin sectiion bcs -em- (electron microscopy) and -valu (resin-embedded block/thin section)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044928",
+          "reason": "If -valu denotes embedding rather than thin sectioning, Specimen by Electron microscopy is an alternative, though it loses the Tissue system."
+        }
+      ]
+    },
+    {
+      "row_id": 5957,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ttpaasto (health checkup fasting) is a local administrative or fasting-status code rather than a laboratory analyte, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5958,
+      "omop_concept_id": "3017315",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Urine",
+      "reasoning": "Amylase bcs TEST_NAME u-amyl and LongName U -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 40-543, and reference_ranges [17,580] ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5959,
+      "omop_concept_id": "3017315",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Urine",
+      "reasoning": "Amylase bcs TEST_NAME u-amyl and LongName U -Amylaasi ; [Enzymatic activity/volume] bcs deciles 46-1056 and reference_ranges [17,580] ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5960,
+      "omop_concept_id": "3004959",
+      "omop_concept_name": "Base excess in Arterial cord blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME ua-be and analyte_meaning emäsylimäärä, UNIT mmol/l, and deciles -8.1 to -0.9 ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood) ; by calculation bcs no methodless Arterial cord blood candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5961,
+      "omop_concept_id": "3004959",
+      "omop_concept_name": "Base excess in Arterial cord blood by calculation",
+      "reasoning": "Base excess bcs TEST_NAME ua-be and analyte_meaning emäsylimäärä, UNIT mmol/l, and deciles -8.5 to 1.5 ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood) ; by calculation bcs no methodless Arterial cord blood candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5962,
+      "omop_concept_id": "1092449",
+      "omop_concept_name": "Base excess in Venous cord blood",
+      "reasoning": "Base excess bcs TEST_NAME uv-be and analyte_meaning emäsylimäärä with deciles -7.8 to -1 matching mmol/l ; in Venous cord blood bcs prefix uv- (Umbilical venous blood) and no calculation method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007435",
+          "reason": "Base excess in Venous cord blood by calculation has 114,250 OHDSI records and base excess is typically calculated on blood gas analyzers, though uv-be does not state a method."
+        }
+      ]
+    }
+  ],
+  "reflection": "Most rows in group 1131 could be mapped cleanly, covering amylase across multiple body fluids, fecal pancreatic elastase-1, serum endomysium IgA antibodies, nucleated erythrocytes, tryptase, MDMA, mecillinam susceptibility, tissue electron microscopy, and umbilical cord base excess. Five rows were left unmapped: one truncated code (`-em-bl`, row 5930) and four non-laboratory health-checkup or fasting-status administrative codes (`pt-terveystarkastus`, `tark4(paasto)`, `terveystarkeipaastoa`, `ttpaasto`). Two candidate-list gaps were noted: `fp-lipaasi` (row 5940) lacked a `--fasting` lipase concept, and `pa-amyl` (row 5943) lacked a specific pancreatic fluid amylase concept, forcing fallback to `Body fluid`. Also, `analyte_meaning` on `ua-be`/`uv-be` mixes `Beryllium` with `emäsylimäärä` due to homonymous `be` abbreviations, though the negative deciles and `mmol/l` units unambiguously settle base excess."
+}

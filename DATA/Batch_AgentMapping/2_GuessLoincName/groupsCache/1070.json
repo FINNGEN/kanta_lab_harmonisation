@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "row_id": 3163,
+      "loinc_name_guess": "Nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3164,
+      "loinc_name_guess": "JC polyomavirus Ab [Presence] in Blood"
+    },
+    {
+      "row_id": 3165,
+      "loinc_name_guess": "Contactin-associated protein-like 2 Ab [Presence] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3166,
+      "loinc_name_guess": "Leucine-rich glioma-inactivated protein 1 Ab [Presence] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3167,
+      "loinc_name_guess": "Contactin-associated protein-like 2 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3168,
+      "loinc_name_guess": "Collapsin response mediator protein 5 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3169,
+      "loinc_name_guess": "Fasciola hepatica Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3170,
+      "loinc_name_guess": "Nuclear pore glycoprotein gp210 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3171,
+      "loinc_name_guess": "HIV 1+2 Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3172,
+      "loinc_name_guess": "3-hydroxy-3-methylglutaryl-coenzyme A reductase Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3173,
+      "loinc_name_guess": "Neuronal nuclear Hu Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3174,
+      "loinc_name_guess": "IA-2 Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3175,
+      "loinc_name_guess": "Skin Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3176,
+      "loinc_name_guess": "Tissue Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3177,
+      "loinc_name_guess": "Leucine-rich glioma-inactivated protein 1 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3178,
+      "loinc_name_guess": "Ma2 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3179,
+      "loinc_name_guess": "Ovary Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 3180,
+      "loinc_name_guess": "Promyelocytic leukemia protein Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3181,
+      "loinc_name_guess": "Rabies virus Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3182,
+      "loinc_name_guess": "Neuronal nuclear Ri Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3183,
+      "loinc_name_guess": "Nuclear antigen Sp100 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3184,
+      "loinc_name_guess": "Teichoic acid Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3185,
+      "loinc_name_guess": "Testis Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3186,
+      "loinc_name_guess": "Nuclear Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 3187,
+      "loinc_name_guess": "Nuclear Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 3188,
+      "loinc_name_guess": "Purkinje cell cytoplasmic type 1 Ab [Presence] in Serum"
+    }
+  ],
+  "reflection": "This group consists almost entirely of autoantibody and infectious serology tests, where most rows have `evidence_level` = `name` and missing values (`value_missing_p` = 100). A recurring ambiguity is distinguishing `[Presence]` from `[Titer]` or `[Units/volume]` when `pos_neg_p` mixes `NEG` and `BELOW` (for example `s-casp2ab`, `s-hmgcrab`, `s-lgi1ab`, `s-teikab`), or when only `BELOW` is populated (`-ana`, `s-ovarab`), because censored titer results like `<10` or `<80` are sometimes mixed with text `NEG` in different source systems. Similarly, `s-fascab` reports `od` (optical density) with all deciles at 0 and `AF[,0.3]`, and `s-hivab` reports S/CO-like numbers around `0.07-0.09` without a unit, both of which may correspond to either `[Units/volume]`, `[Ratio]`, or `[Presence]` depending on how LOINC models the specific EIA assay. Also, broad Finnish labels like `s-iho,vasta-aineet` and `s-kudosvasta-aineet` lack `LongName` and could represent immunofluorescence panels or multi-antigen screens rather than single LOINC concepts."
+}

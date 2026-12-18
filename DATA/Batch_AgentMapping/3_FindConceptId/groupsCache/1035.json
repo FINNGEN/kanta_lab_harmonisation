@@ -1,0 +1,686 @@
+{
+  "rows": [
+    {
+      "row_id": 1517,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code '-selvtyö' is truncated or administrative and cannot be identified as a laboratory analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1518,
+      "omop_concept_id": "3053312",
+      "omop_concept_name": "Staphylococcus aureus Panton-Valentine leukocidin gene [Presence] in Isolate or Specimen by Molecular genetics method",
+      "reasoning": "Staphylococcus aureus Panton-Valentine leukocidin gene bcs 'stau' and 'pvl' in TEST_NAME ; [Presence] bcs N/A test_outcome and no numeric values ; in Isolate or Specimen bcs no specimen prefix in TEST_NAME ; by Molecular genetics method bcs PVL is routinely detected as its gene by PCR and this is the only PVL candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly specify gene or molecular method, though PVL testing in Finland is typically PCR for the PVL gene"
+        }
+      ]
+    },
+    {
+      "row_id": 1519,
+      "omop_concept_id": "3017906",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen by Immunoassay",
+      "reasoning": "Streptococcus pyogenes Ag bcs 'stra' (Group A Streptococcus) and 'ag' in TEST_NAME ; [Presence] bcs pos_neg_p shows POS 32% and NEG 68% ; in Specimen bcs no specimen prefix in TEST_NAME ; by Immunoassay bcs '-vt' (vieritesti, rapid point-of-care antigen test) and no Rapid immunoassay in Specimen candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008051",
+          "reason": "Same analyte and specimen without assuming immunoassay method"
+        },
+        {
+          "omop_concept_id": "21491660",
+          "reason": "Has Rapid immunoassay matching '-vt', but narrows specimen to Throat which is not stated in '-straag-vt'"
+        }
+      ]
+    },
+    {
+      "row_id": 1520,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'akustrhino' stands for acoustic rhinometry, and no candidate represents acoustic rhinometry (only unrelated ear/acoustic reflectometry and reflex concepts were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1521,
+      "omop_concept_id": "44816559",
+      "omop_concept_name": "Phosphatidylethanol [Mass/volume] in Blood",
+      "reasoning": "Phosphatidylethanol bcs 'peth' in 'b-hspeth' ; [Mass/volume] bcs only quantitative PEth candidate in Blood (no [Moles/volume] candidate returned) ; in Blood bcs 'b-' prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only and Finnish laboratories typically report PEth in umol/l ([Moles/volume]), which is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1522,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'b-solusäi' refers to blood cell storage or preservation ('solusäilytys'), which is a specimen-handling/administrative code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1523,
+      "omop_concept_id": "1761890",
+      "omop_concept_name": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Staphylococcus aureus bcs 'staf' in Finnish microbiology codes ; [Presence] bcs qualitative culture with A[6] test_outcome ; in Specimen bcs no Stool candidate was returned despite 'f-' (Feces) prefix ; by Organism specific culture bcs 'vi' (viljely) in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Stool/Feces specimen candidate for Staphylococcus culture was returned for the 'f-' prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 1524,
+      "omop_concept_id": "3020321",
+      "omop_concept_name": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Streptococcus agalactiae bcs 'str-b' (Group B Streptococcus) in TEST_NAME ; [Presence] bcs culture presence test with no numeric values ; in Vaginal fluid bcs 'fl-' prefix (Vaginal discharge / Fluor vaginalis) ; by Organism specific culture bcs 'vi' (viljely) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1525,
+      "omop_concept_id": "3020321",
+      "omop_concept_name": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Streptococcus agalactiae bcs 'strb' (Group B Streptococcus) in TEST_NAME ; [Presence] bcs pos_neg_p shows NEG 6% and no numeric values ; in Vaginal fluid bcs 'fl-' prefix (Vaginal discharge) ; by Organism specific culture bcs '-vi' suffix (Culture)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1526,
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs 'l-' (Leukocyte fraction) and 'segm' in TEST_NAME, plus % UNIT and 40-75 reference_ranges ; in Blood bcs Finnish L-differential codes are leukocyte fractions in blood ; no method stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1527,
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs 'l-' (Leukocyte) and 'segm' in TEST_NAME, plus deciles 11-75 and reference_ranges 40-75 matching percentage ; in Blood bcs Finnish L-differential codes are blood leukocyte fractions ; no method stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1528,
+      "omop_concept_id": "3044290",
+      "omop_concept_name": "Cell count panel - Cerebral spinal fluid",
+      "reasoning": "Cell count panel bcs 'solut' (plural cells) with 100% missing values and N[81] test_outcome ; Cerebral spinal fluid bcs 'li-' prefix (Cerebrospinal fluid) ; tube number '1.putki' has no distinct LOINC concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044298",
+          "reason": "CSF cell count panels in Finland often include mononuclear/polymorphonuclear differential"
+        }
+      ]
+    },
+    {
+      "row_id": 1529,
+      "omop_concept_id": "3044290",
+      "omop_concept_name": "Cell count panel - Cerebral spinal fluid",
+      "reasoning": "Cell count panel bcs 'solut' (plural cells) with 100% missing values and N[72] test_outcome ; Cerebral spinal fluid bcs 'li-' prefix (Cerebrospinal fluid) ; tube number '3.putki' has no distinct LOINC concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044298",
+          "reason": "CSF cell count panels in Finland often include mononuclear/polymorphonuclear differential"
+        }
+      ]
+    },
+    {
+      "row_id": 1530,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'li-säilyt' refers to cerebrospinal fluid specimen storage/preservation ('säilytys'), which is a sample-handling/administrative code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1531,
+      "omop_concept_id": "42870529",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
+      "reasoning": "Cholesterol in LDL bcs 'ldl' in TEST_NAME and reference_ranges 0-3 ; [Moles/volume] bcs UNIT mmol/l and deciles 1.5-4.1 ; in Serum or Plasma bcs 'p-' prefix (Plasma) ; by Direct assay bcs 's' in 'sldl' (suora LDL = direct LDL)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001308",
+          "reason": "Methodless LDL cholesterol in Moles/volume if 's' in 'sldl' did not denote suora (direct) assay"
+        }
+      ]
+    },
+    {
+      "row_id": 1532,
+      "omop_concept_id": "42870529",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
+      "reasoning": "Cholesterol in LDL bcs 'ldl' in TEST_NAME ; [Moles/volume] bcs reference_ranges 0-3 fitting mmol/l ; in Serum or Plasma bcs 'p-' prefix (Plasma) ; by Direct assay bcs 's' in 'sldl' (suora LDL = direct LDL)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001308",
+          "reason": "Methodless LDL cholesterol in Moles/volume if 's' did not denote direct assay"
+        }
+      ]
+    },
+    {
+      "row_id": 1533,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs 'str' without group A qualifier in Finnish throat culture codes ; [Presence] bcs pos_neg_p NEG 41% and qualitative culture ; in Throat bcs 'ps-' prefix (Pharyngeal secretion) ; by Organism specific culture bcs '1vrk' (1-day culture incubation)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "If the laboratory only reports Streptococcus pyogenes (Group A) from the 1-day throat culture"
+        }
+      ]
+    },
+    {
+      "row_id": 1534,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs 'stra' (Group A Streptococcus) and Finnish Ps-StrA-O convention for rapid antigen detection (no methodless S. pyogenes [Presence] in Throat candidate exists) ; [Presence] bcs '-o' suffix and POS 15% NEG 78% ; in Throat bcs 'ps-' prefix (Pharyngeal secretion)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092202",
+          "reason": "Does not assume Ag, but loses the Throat specimen specified by 'ps-'"
+        },
+        {
+          "omop_concept_id": "3000924",
+          "reason": "If '-o' were a throat culture rather than antigen detection"
+        }
+      ]
+    },
+    {
+      "row_id": 1535,
+      "omop_concept_id": "21491660",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay",
+      "reasoning": "Streptococcus pyogenes Ag bcs 'stra' and 'ag' in TEST_NAME ; [Presence] bcs pos_neg_p NEG 80% ; in Throat bcs 'ps-' prefix (Pharyngeal secretion) ; by Rapid immunoassay bcs 'p' (pikatesti = rapid test) at end of 'ps-straagp'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1536,
+      "omop_concept_id": "21491660",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay",
+      "reasoning": "Streptococcus pyogenes Ag bcs 'stra' (Group A Strep) where Finnish 'vt' rapid throat tests are typically antigen immunoassays ; [Presence] bcs pos_neg_p NEG 57% ; in Throat bcs 'ps-' prefix ; by Rapid immunoassay bcs 'vt' (vieritesti = rapid POC test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033319",
+          "reason": "No method qualifier if 'vt' is not mapped to Rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "40763543",
+          "reason": "If this local POC test uses nucleic acid amplification rather than antigen immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 1537,
+      "omop_concept_id": "3053028",
+      "omop_concept_name": "Streptococcus sp identified in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus sp identified bcs 'str' and 'tunn' (tunnistus = identification) in TEST_NAME ; in Specimen bcs no Throat candidate for Streptococcus sp identified was returned despite 'ps-' prefix ; by Organism specific culture bcs bacterial identification/grouping follows culture",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024135",
+          "reason": "Has Throat specimen and culture, if 'ps-strtunn' reports beta-hemolytic Streptococcus presence rather than species/group identification"
+        },
+        {
+          "omop_concept_id": "3012475",
+          "reason": "Has Throat specimen by Culture, though broader (Bacteria identified)"
+        }
+      ]
+    },
+    {
+      "row_id": 1538,
+      "omop_concept_id": "3008607",
+      "omop_concept_name": "Semen analysis panel",
+      "reasoning": "Semen analysis panel bcs 'pt-' prefix and 'sperma' in TEST_NAME with 100% missing numeric values indicating a panel/study",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1539,
+      "omop_concept_id": "3000492",
+      "omop_concept_name": "Spirometry study",
+      "reasoning": "Spirometry study bcs 'spir' in 'pt-spirlau' ('lau' = lausunto = interpretation/report; no Spirometry [Interpretation] candidate exists in the table)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4158471",
+          "reason": "SNOMED Respiratory function interpretation captures 'lau' (interpretation) but is broader than spirometry"
+        },
+        {
+          "omop_concept_id": "21493451",
+          "reason": "Spirometry panel if code represents the whole spirometry bundle rather than just the physician report"
+        }
+      ]
+    },
+    {
+      "row_id": 1540,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'pt-sppesu' stands for sperm washing ('sperman pesu'), a laboratory preparation procedure/panel with 100% missing values, and no sperm washing procedure or post-wash panel concept is in the candidates (only individual post-wash count or motility measurements)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1541,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs 'pt-' prefix (Patient) and 'spr' (spirometry) in 'pt-spr/thl' with 100% missing single numeric values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1542,
+      "omop_concept_id": "1091995",
+      "omop_concept_name": "Prostate cancer risk [Likelihood]",
+      "reasoning": "Prostate cancer risk bcs 'sthlm3' (Stockholm3 prostate cancer risk test) ; [Likelihood] bcs closest available property (no Stockholm3-specific concept in candidates) ; no unstated proprietary method like 4Kscore or ExoDx",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048228",
+          "reason": "Same analyte and property with 'by Estimated' and higher record count"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No Stockholm3-specific prostate cancer risk concept exists in the candidate list, and pos_neg_p shows POS/NEG categorical reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 1543,
+      "omop_concept_id": "3019512",
+      "omop_concept_name": "Cardiac stress study Procedure",
+      "reasoning": "Cardiac stress study Procedure bcs 'pt-' prefix, 'syd' (sydän = heart), and 'perg' (polkupyöräergometria / ergometry stress test) in 'pt-sydperg'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4234466",
+          "reason": "Cardiovascular stress test interpretation if only the physician interpretation is recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 1544,
+      "omop_concept_id": "3019512",
+      "omop_concept_name": "Cardiac stress study Procedure",
+      "reasoning": "Cardiac stress study Procedure bcs 'pt-' prefix, 'syd' (heart), and 'ras' (rasitus = stress) in 'pt-sydrasq'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4234466",
+          "reason": "Cardiovascular stress test interpretation if only the interpretation is recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 1545,
+      "omop_concept_id": "40762373",
+      "omop_concept_name": "Cardiac stress echo study",
+      "reasoning": "Cardiac stress echo study bcs 'pt-' prefix, 'syd' (heart), 'r' (rasitus = stress), and 'uä' (ultraääni = ultrasound/echo) in 'pt-sydrtuä'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014424",
+          "reason": "Cardiac echo study Procedure stress method (equivalent stress echo procedure concept)"
+        },
+        {
+          "omop_concept_id": "4236249",
+          "reason": "Stress echocardiography test interpretation if only text interpretation is stored"
+        }
+      ]
+    },
+    {
+      "row_id": 1546,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs 'pt-syke' ('syke' = heart/pulse rate), UNIT 'times/min', and value_deciles 55-89",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1547,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'pt-säil' refers to sample storage/preservation ('säilytys'), an administrative/specimen-handling code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1548,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs 'seerp' (seerumin proteiini = serum protein) in TEST_NAME ; [Mass/volume] bcs Finnish standard g/L reporting for serum total protein ; in Serum or Plasma bcs 's-' prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1549,
+      "omop_concept_id": "42870529",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
+      "reasoning": "Cholesterol in LDL bcs 'ldl' in TEST_NAME and reference_ranges 1.7-4.7 ; [Moles/volume] bcs UNIT mmol/l and deciles 1.7-4.2 ; in Serum or Plasma bcs 's-' prefix (Serum) ; by Direct assay bcs 's' in 'sldl' (suora LDL = direct LDL)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001308",
+          "reason": "Methodless LDL cholesterol in Moles/volume if 's' did not denote direct assay"
+        }
+      ]
+    },
+    {
+      "row_id": 1550,
+      "omop_concept_id": "42870529",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
+      "reasoning": "Cholesterol in LDL bcs 'ldl' in TEST_NAME ; [Moles/volume] bcs Finnish routine cholesterol SI unit (mmol/L) ; in Serum or Plasma bcs 's-' prefix (Serum) ; by Direct assay bcs 's' in 'sldl' (suora LDL = direct LDL)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001308",
+          "reason": "Methodless LDL cholesterol in Moles/volume if 's' did not denote direct assay"
+        },
+        {
+          "omop_concept_id": "3028437",
+          "reason": "Mass/volume variant if unit were mg/L or mg/dL, though unlikely in Finland"
+        }
+      ]
+    },
+    {
+      "row_id": 1551,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs 'suoli' (suolisto = intestinal ALP isoenzyme) with deciles 0-20.1 ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs 's-' prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1552,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs 'suolist' (suolisto = intestinal ALP isoenzyme) with deciles 2-28 ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs 's-' prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1553,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 's-sydämenikä' means heart age (cardiovascular/vascular age in years, deciles 37-69.5), and no heart age concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1554,
+      "omop_concept_id": "3015183",
+      "omop_concept_name": "Erythrocyte sedimentation rate [Velocity] in Red Blood Cells",
+      "reasoning": "Erythrocyte sedimentation rate bcs Swedish 'sänka' (ESR) and reference_ranges AF[0,30] AM[0,25] ; [Velocity] bcs deciles 2-36 matching mm/h ; in Red Blood Cells bcs ESR is a blood/RBC test (local 's-' prefix is erroneous for ESR) ; no method stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1555,
+      "omop_concept_id": "3044039",
+      "omop_concept_name": "Cell count panel - Body fluid",
+      "reasoning": "Cell count panel bcs 'solut' (plural cells) with 100% missing single numeric values and N[23] test_outcome ; Body fluid bcs 'se-' prefix (Secretion)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044045",
+          "reason": "If the body fluid cell count panel includes differential"
+        },
+        {
+          "omop_concept_id": "43054874",
+          "reason": "If 'se-solut' reports a single total cell count rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1556,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs 'solut' (cells) with 100% missing single numeric values and N[53] test_outcome ; Urine sediment bcs 'virtsa' (urine) in 'solut,virtsa'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment (narrower cells-only panel if casts/bacteria are excluded)"
+        }
+      ]
+    },
+    {
+      "row_id": 1557,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Prefix 'sp-' indicates semen/sperm, but the abbreviation 'suld' in 'sp-suld' is too obscure or garbled to identify the analyte or panel reliably",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1558,
+      "omop_concept_id": "3000492",
+      "omop_concept_name": "Spirometry study",
+      "reasoning": "Spirometry study bcs 'spr' (spirometry) in 'spr-nla' ('la' likely lausunto = interpretation; no Spirometry [Interpretation] candidate exists in the table)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4158471",
+          "reason": "SNOMED Respiratory function interpretation if 'nla' denotes interpretation"
+        },
+        {
+          "omop_concept_id": "21493451",
+          "reason": "Spirometry panel if the code represents the full spirometry test bundle"
+        }
+      ]
+    },
+    {
+      "row_id": 1559,
+      "omop_concept_id": "3000492",
+      "omop_concept_name": "Spirometry study",
+      "reasoning": "Spirometry study bcs 'sprv' (virtaustilavuusspirometria = flow-volume spirometry) and 'lau' (lausunto = interpretation; no Spirometry [Interpretation] candidate exists in the table)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4158471",
+          "reason": "SNOMED Respiratory function interpretation captures the report/interpretation aspect"
+        },
+        {
+          "omop_concept_id": "21493451",
+          "reason": "Spirometry panel if the code represents the spirometry test bundle"
+        }
+      ]
+    },
+    {
+      "row_id": 1560,
+      "omop_concept_id": "3000492",
+      "omop_concept_name": "Spirometry study",
+      "reasoning": "Spirometry study bcs 'sprv' (flow-volume spirometry) and 'laus' (lausunto = interpretation; no Spirometry [Interpretation] candidate exists in the table)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4158471",
+          "reason": "SNOMED Respiratory function interpretation captures the report/interpretation aspect"
+        },
+        {
+          "omop_concept_id": "21493451",
+          "reason": "Spirometry panel if the code represents the spirometry test bundle"
+        }
+      ]
+    },
+    {
+      "row_id": 1561,
+      "omop_concept_id": "3017906",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen by Immunoassay",
+      "reasoning": "Streptococcus pyogenes Ag bcs 'stra' (Group A Streptococcus) and 'ag' in TEST_NAME ; [Presence] bcs pos_neg_p NEG 87% ; in Specimen bcs no specimen prefix in TEST_NAME ; by Immunoassay bcs '-vt' (vieritesti = rapid POC test) and no Rapid immunoassay in Specimen candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008051",
+          "reason": "Same analyte and specimen without immunoassay method"
+        },
+        {
+          "omop_concept_id": "21491660",
+          "reason": "Has Rapid immunoassay, but restricts specimen to Throat which is not stated in 'straag-vt'"
+        }
+      ]
+    },
+    {
+      "row_id": 1562,
+      "omop_concept_id": "1092202",
+      "omop_concept_name": "Streptococcus pyogenes [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes bcs 'strepa' in TEST_NAME ; [Presence] bcs pos_neg_p POS 8% NEG 49% and N[167] test_outcome ; in Specimen bcs no specimen prefix in TEST_NAME ; no method or Ag/DNA qualifier stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008051",
+          "reason": "If 'strepa' is a rapid antigen test"
+        },
+        {
+          "omop_concept_id": "3022562",
+          "reason": "If 'strepa' is a culture test"
+        }
+      ]
+    },
+    {
+      "row_id": 1563,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs 'str' without group A qualifier in Finnish culture codes ; [Presence] bcs pos_neg_p POS 4% NEG 64% ; in Specimen bcs no specimen prefix in TEST_NAME ; by Organism specific culture bcs 'vi' (viljely) and '2.vrk' (2-day culture)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024135",
+          "reason": "If specimen is throat, though not stated in 'strvi2.vrk'"
+        }
+      ]
+    },
+    {
+      "row_id": 1564,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs 'suolis' (suolisto = intestinal) and suffix_meaning Isoenzymes with reference_ranges AF[,12] AM[,12] ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 2-29 ; in Serum or Plasma bcs routine ALP isoenzymes are measured in serum/plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1565,
+      "omop_concept_id": "3044539",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Presence] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs 'suolis' (intestinal) and suffix_meaning Isoenzymes ; [Presence] bcs pos_neg_p NEG 90% and value_missing_p 95.11% ; in Serum or Plasma bcs routine ALP isoenzymes are measured in serum/plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1566,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'sydämenuä' means cardiac ultrasound (echocardiography), and no plain echocardiography study concept is in the candidates (only stress echocardiography or specific sub-measurements were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1567,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'u-solut' with UNIT 'e6/l', deciles 0.2-7.8, and reference_ranges <10 represents a quantitative total cell count in urine (Cells [#/volume] in Urine in 10*6/L), which is missing from the candidate list (only panels or specific cell types like Erythrocytes/Epithelial cells in Urine were returned)",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029287",
+          "reason": "Urinalysis microscopic panel [#/volume] - Urine by Automated count, though this is a panel rather than a single numeric result"
+        }
+      ]
+    },
+    {
+      "row_id": 1568,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs LongName 'U -Solut' (standard Finnish urine microscopic cell panel) with 99.98% missing values and N[119353];A[355] test_outcome ; Urine sediment bcs 'u-' prefix (Urine) ; no automated method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment if restricted strictly to cellular elements"
+        },
+        {
+          "omop_concept_id": "3029287",
+          "reason": "If performed as an automated [#/volume] microscopic panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1569,
+      "omop_concept_id": "3038224",
+      "omop_concept_name": "Microscopic observation [Identifier] in Urine sediment by Light microscopy",
+      "reasoning": "Microscopic observation [Identifier] bcs 'solut,muut' (other cellular/microscopic findings) with 88.24% missing numeric values and N[95] test_outcome ; in Urine sediment bcs 'u-' prefix (Urine) ; by Light microscopy bcs no methodless Urine sediment observation candidate exists and light microscopy adds least",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022113",
+          "reason": "Urinalysis microscopic panel - Urine sediment if treated as a panel rather than text observation"
+        }
+      ]
+    },
+    {
+      "row_id": 1570,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs 'solut.' (cells) with 100% missing numeric values ; Urine sediment bcs 'u-' prefix (Urine) ; no automated method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment if restricted strictly to cellular elements"
+        }
+      ]
+    },
+    {
+      "row_id": 1571,
+      "omop_concept_id": "3036941",
+      "omop_concept_name": "Urinalysis complete panel - Urine",
+      "reasoning": "Urinalysis complete panel bcs 'solut' (microscopic) plus 'siskem.seul' (sisältäen kemiallinen seulonta = including chemical dipstick screening) ; Urine bcs 'u-' prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1572,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs 'solut' (cells, with local 'tykslab' lab tag) with 100% missing numeric values and N[176] test_outcome ; Urine sediment bcs 'u-' prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment if restricted strictly to cellular elements"
+        }
+      ]
+    },
+    {
+      "row_id": 1573,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs 'stix' (dipstick) and 'vt' (vieritesti = POC test) with 100% missing single numeric values ; Urine bcs 'u-' prefix (Urine) ; no automated test strip stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "If the POC dipstick is read by an automated test strip reader"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 1035 Summary\n\n**Mapped (47 rows):**\n- **Hematology / Chemistry / Enzymes:** `l-segm` (`1526`, `1527`) mapped cleanly to `3017354` (*Segmented neutrophils/Leukocytes in Blood*); `p-sldl` (`1531`, `1532`) and `s-sldl` (`1549`, `1550`) mapped to `42870529` (*Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay*, with `s` = *suora*/direct); `s-seerp` (`1548`) to `3020630`; `s-sänka` (`1554`, Swedish for ESR despite the `s-` prefix) to `3015183`; `s-suoli`, `s-suolist`, and quantitative `suolis-is` (`1551`, `1552`, `1564`) to `3020013` (*Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma*), while `suolis-is` (`1565`) with `NEG 90%` and 95% missing values mapped to `3044539` (`[Presence]`).\n- **Microbiology & Urinalysis/Fluid panels:** `fl-str-bvi` and `fl-strb-vi` (`1524`, `1525`) to `3020321`; `ps-str1vrk` (`1533`) to `3024135`; `ps-straagp` and `ps-stravt` (`1535`, `1536`) to `21491660`; `strepa` (`1562`) to `1092202`; `strvi2.vrk` (`1563`) to `3024740`; CSF/body fluid/urine panels (`1528`, `1529`, `1555`, `1556`, `1568`–`1573`) to their respective LOINC panel or observation concepts.\n- **Clinical measurements & studies:** `pt-syke` (`1546`) to `3027018` (*Heart rate*); `pt-sperma` (`1538`) to `3008607`; `pt-spr/thl` (`1541`) to `21493451`; `pt-sydrtuä` (`1545`) to `40762373`; `pt-sydperg`/`pt-sydrasq` (`1543`, `1544`) to `3019512`.\n\n**Unmapped (10 rows) and Candidate Gaps:**\n- **Administrative / non-measurement codes:** `-selvtyö` (`1517`), `b-solusäi` (`1522`), `li-säilyt` (`1530`), `pt-säil` (`1547`), `pt-sppesu` (`1540`, sperm washing procedure), and obscure `sp-suld` (`1557`).\n- **Missing candidates for identifiable tests:** `akustrhino` (`1520`, acoustic rhinometry), `s-sydämenikä` (`1553`, heart age), `sydämenuä` (`1566`, plain cardiac ultrasound — only stress echo candidates were retrieved), and quantitative `u-solut` (`1567`, *Cells [#/volume] in Urine* in `10*6/L`, where the search returned only panels or specific cell types).\n- **Partial candidate gaps on low-certainty rows:** `b-hspeth` (`1521`) lacked `[Moles/volume]` in Blood; `f-stafvi` (`1523`) lacked a *Stool* specimen; `ps-strtunn` (`1537`) lacked a *Throat* specimen for *Streptococcus sp identified*; `pt-spirlau`/`spr-nla`/`sprv-helau`/`sprvlaus` (`1539`, `1558`–`1560`) lacked *Spirometry [Interpretation]*; and `pt-sthlm3` (`1542`) lacked a Stockholm3-specific concept."
+}

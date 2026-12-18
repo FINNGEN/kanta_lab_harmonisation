@@ -1,0 +1,535 @@
+{
+  "rows": [
+    {
+      "row_id": 1696,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 60-167 with ref AF[50,90] AM[60,100] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1697,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs deciles 60-155 and ref AF[50,90] fitting umol/l ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1698,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea in b-kreases ; [Moles/volume] bcs UNIT umol/l and deciles 54-198 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1699,
+      "omop_concept_id": "42870364",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs ntprobnp in TEST_NAME ; [Mass/volume] bcs UNIT ng/l and deciles 116-4419 with ref [,125] ; in Blood bcs b- prefix ; by Immunoassay bcs only Blood candidate available and standard assay for NT-proBNP",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1700,
+      "omop_concept_id": "42870364",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs ntprobnp in TEST_NAME ; [Mass/volume] bcs deciles 127-4192 and ref AF[,125] with ABOVE/BELOW censoring fitting ng/l ; in Blood bcs b- prefix ; by Immunoassay bcs only Blood candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1701,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Proteus sp in Blood cannot be safely mapped because all Proteus candidates specify DNA or atpD gene by NAA or Probe in Positive blood culture, whereas b-proteussp. has no -Nh suffix or culture/NAA qualifier",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1702,
+      "omop_concept_id": "3043203",
+      "omop_concept_name": "Urea [Moles/volume] in Dialysis fluid",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName Di-Urea ; [Moles/volume] bcs UNIT mmol/l and deciles 8.7-22.4 ; in Dialysis fluid bcs di- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1703,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs prot. in TEST_NAME ; [Mass/time] bcs UNIT mg/24h and deciles 130-3350 with ref [0,150] ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1704,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs prot. in TEST_NAME ; [Mass/time] bcs Finnish 24-hour urine protein du-prot is routinely reported as 24h excretion rate (no unit/values in row) ; in 24 hour Urine bcs du- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011705",
+          "reason": "Row has no unit or values, so mass concentration [Mass/volume] in 24 hour Urine cannot be excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 1705,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in fp-ureaed ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs fp- prefix (fasting qualifier omitted as no fasting pre-dialysis candidate exists) ; --pre dialysis bcs ed (ennen dialyysia) suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1706,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in fp-ureajd ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs fp- prefix (fasting qualifier omitted as no fasting post-dialysis candidate exists) ; --post dialysis bcs jd (jalkeen dialyysin) suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1707,
+      "omop_concept_id": "46235775",
+      "omop_concept_name": "Erythrocytes [#/volume] in Cerebral spinal fluid by Manual count --1st tube",
+      "reasoning": "Erythrocytes bcs eryt in li-eryt-1 ; [#/volume] bcs standard Finnish CSF cell count reporting in 10*6/L (no unit/values in row) ; in Cerebral spinal fluid bcs li- prefix ; by Manual count bcs only --1st tube candidate carries Manual count ; --1st tube bcs -1 suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027475",
+          "reason": "Methodless Erythrocytes [#/volume] in Cerebral spinal fluid if by Manual count is not warranted, though it loses the explicit -1 tube qualifier and has target_unit 10*9/L."
+        }
+      ]
+    },
+    {
+      "row_id": 1708,
+      "omop_concept_id": "3047130",
+      "omop_concept_name": "Erythrocytes [#/volume] in Cerebral spinal fluid by Manual count --3rd tube",
+      "reasoning": "Erythrocytes bcs eryt in li-eryt-3 ; [#/volume] bcs UNIT e6/l (10*6/L) and deciles 0-131 ; in Cerebral spinal fluid bcs li- prefix ; by Manual count bcs only --3rd tube candidate carries Manual count ; --3rd tube bcs -3 suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027475",
+          "reason": "Methodless Erythrocytes [#/volume] in Cerebral spinal fluid if by Manual count is not warranted, though it loses the explicit -3 tube qualifier and has target_unit 10*9/L."
+        }
+      ]
+    },
+    {
+      "row_id": 1709,
+      "omop_concept_id": "3045262",
+      "omop_concept_name": "Creatinine and Glomerular filtration rate.predicted panel - Serum, Plasma or Blood",
+      "reasoning": "Creatinine and Glomerular filtration rate.predicted panel bcs krea+gfr in TEST_NAME ; in Serum, Plasma or Blood bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1710,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in p-krea-pa ; [Moles/volume] bcs UNIT umol/l and deciles 47-152 with ref [60,100] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1711,
+      "omop_concept_id": "3040495",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Creatinine bcs krea in p-kreaed ; [Moles/volume] bcs UNIT umol/l ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs ed (ennen dialyysia) suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1712,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in p-kreahoi ; [Moles/volume] bcs UNIT umol/l and deciles 51-170 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1713,
+      "omop_concept_id": "3040209",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Creatinine bcs krea in p-kreajd ; [Moles/volume] bcs UNIT umol/l ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs jd (jalkeen dialyysin) suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1714,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in p-kreap ; [Moles/volume] bcs UNIT umol/l and deciles 49-151 with ref AF[50,90] AM[60,100] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1715,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in p-kreapik ; [Moles/volume] bcs UNIT umol/l and deciles 56-128 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1716,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs ntprobnp in TEST_NAME ; [Mass/volume] bcs UNIT ng/l and deciles 162-5293 with ref [0,300] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1717,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs ntprobnp in TEST_NAME ; [Mass/volume] bcs ref AF[0,300] and BELOW 40% censoring fitting ng/l ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1718,
+      "omop_concept_id": "1469712",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs prbnp in p-prbnpvt with ref [,125] ; [Mass/volume] bcs UNIT ng/l and deciles 89-5537 ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs vt (vieritesti, rapid POC test) suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029187",
+          "reason": "Exact Serum or Plasma specimen and 2.86M records if vt is treated as an administrative POC suffix rather than Rapid immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 1719,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs probnp in p-probnp(k with ref [,285] [,486] ; [Mass/volume] bcs UNIT ng/l and deciles 48-2800 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1720,
+      "omop_concept_id": "1469712",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs probnp in p-probnp(pika) with ref [0,352] [0,229] ; [Mass/volume] bcs UNIT ng/l and deciles 143-4372 ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs (pika) rapid test qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029187",
+          "reason": "Exact Serum or Plasma specimen and 2.86M records if Rapid immunoassay is too narrow or broadens specimen unnecessarily."
+        }
+      ]
+    },
+    {
+      "row_id": 1721,
+      "omop_concept_id": "1469712",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs probnp in p-probnpvt with ref [0,125] ; [Mass/volume] bcs UNIT ng/l and deciles 110-3728 ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs vt (vieritesti, rapid POC test) suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029187",
+          "reason": "Exact Serum or Plasma specimen and 2.86M records if vt is treated as an administrative POC suffix rather than Rapid immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 1722,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-prop in % (deciles 85-151) likely represents a prothrombin time / prothrombin-proconvertin activity test, but has no LongName to confirm the exact analyte and the candidate list lacks a plain Prothrombin time (PT) actual/normal concept (offering only PIVKA-sensitive/insensitive variants and Factor VII+X).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1723,
+      "omop_concept_id": "3020287",
+      "omop_concept_name": "Protein C actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Protein C bcs protc in p-protc ; actual/normal bcs UNIT % and deciles 88-153 with ref [73,126] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs highest record_count among methoded Protein C activity candidates (no methodless concept offered and p-protc does not state method or Ag).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037384",
+          "reason": "Chromogenic method is frequently used for functional Protein C activity in Finnish labs."
+        },
+        {
+          "omop_concept_id": "3002022",
+          "reason": "Protein C antigen by Immunoassay is possible, though Finnish antigen tests usually carry -Ag."
+        }
+      ]
+    },
+    {
+      "row_id": 1724,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in p-urea-dj ; [Moles/volume] bcs UNIT mmol/l and low post-dialysis deciles 2.8-8.2 ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs -dj (dialyysin jalkeen) suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1725,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in p-urea-dj ; [Moles/volume] bcs BELOW 38% numeric censoring and Finnish SI mmol/l reporting for urea (no unit/values in row) ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs -dj (dialyysin jalkeen) suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1726,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in p-ureaed ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs ed (ennen dialyysia) suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1727,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in p-ureajd ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs jd (jalkeen dialyysin) suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1728,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs probnp in p-vprobnp ; [Mass/volume] bcs UNIT ng/l ; in Serum or Plasma bcs p- prefix (leading v is ambiguous without LongName, so plain concept chosen).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469712",
+          "reason": "If the v in p-vprobnp stands for vieritesti (rapid POC test)."
+        }
+      ]
+    },
+    {
+      "row_id": 1729,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs prltot (total prolactin) in s-prltot ; [Units/volume] bcs UNIT mu/l and deciles 208-1273 with ref AF[102,496] AM[86,324] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1730,
+      "omop_concept_id": "3023078",
+      "omop_concept_name": "Propylene glycol [Mass/volume] in Serum or Plasma",
+      "reasoning": "Propylene glycol bcs propgly in s-propgly ; [Mass/volume] bcs largest record_count among Serum or Plasma Propylene glycol candidates (no unit or values in row) ; in Serum or Plasma bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002869",
+          "reason": "Finnish clinical chemistry/toxicology labs often report glycols in SI mmol/l [Moles/volume]."
+        },
+        {
+          "omop_concept_id": "3000596",
+          "reason": "Qualitative [Presence] cannot be ruled out since value_missing_p is 100 and test_outcome has N[151]."
+        }
+      ]
+    },
+    {
+      "row_id": 1731,
+      "omop_concept_id": "3004588",
+      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
+      "reasoning": "Protein electrophoresis panel bcs prot+fr (protein and fractions) in s-prot+fr ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1732,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs prot in s-protks ; [Mass/volume] bcs UNIT g/l and deciles 57-75.6 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1733,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt,tk ; [Presence] bcs ordinal dipstick values 0-4 with ref [,0] and POS 36%, NEG 11% ; in Urine bcs u- prefix (by Test strip omitted because no Erythrocytes [Presence] in Urine by Test strip candidate exists).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009105",
+          "reason": "Carries by Test strip matching ,tk, but has property [#/volume] (10*6/L) which contradicts 0-4 and POS/NEG results."
+        },
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip reflects the peroxidase chemistry of dipsticks, though code states eryt."
+        }
+      ]
+    },
+    {
+      "row_id": 1734,
+      "omop_concept_id": "3046030",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine sediment by Light microscopy",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt-fk ; [Presence] bcs value_missing_p 100 and no unit/values ; in Urine sediment bcs u- prefix and -fk (faasikontrasti, microscopy) ; by Light microscopy bcs -fk phase-contrast microscopy",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40771455",
+          "reason": "Unspecific property Erythrocytes by Light microscopy in Urine sediment if u-eryt-fk includes non-presence morphological comments."
+        },
+        {
+          "omop_concept_id": "40761545",
+          "reason": "Erythrocytes.dysmorphic [Presence] in Urine sediment if -fk specifically targets dysmorphic erythrocytes."
+        }
+      ]
+    },
+    {
+      "row_id": 1735,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt-pi ; [Presence] bcs POS 38% + NEG 48% (86%) and ordinal values 1-3 ; in Urine bcs u- prefix (-pi rapid test does not specify test strip).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009105",
+          "reason": "Erythrocytes [#/volume] in Urine by Test strip if -pi is mapped to a dipstick concept, though values are POS/NEG and 1-3."
+        },
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip if the rapid test is a standard peroxidase dipstick."
+        }
+      ]
+    },
+    {
+      "row_id": 1736,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt-pika ; [Presence] bcs POS 32% + NEG 51% (83%) ; in Urine bcs u- prefix (-pika rapid test does not specify test strip).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009105",
+          "reason": "Erythrocytes [#/volume] in Urine by Test strip if -pika is mapped to a dipstick concept."
+        },
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip if the rapid test is a standard peroxidase dipstick."
+        }
+      ]
+    },
+    {
+      "row_id": 1737,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs eryt. in u-eryt. ; [#/volume] bcs continuous decimal deciles 2.6-76.8 (98.75% numeric) fitting 10*6/L ; in Urine bcs u- prefix (no method stated in code).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1738,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs krea in u-kreahu ; [Moles/volume] bcs standard Finnish SI mmol/l reporting for urine creatinine (no unit/values in row) ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017250",
+          "reason": "Mass concentration [Mass/volume] cannot be excluded when unit and values are missing."
+        }
+      ]
+    },
+    {
+      "row_id": 1739,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs krea in u-kreahuu ; [Moles/volume] bcs UNIT mmol/l and deciles 2-19.8 with ref AF[2,] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1740,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot in u-prot,tk ; [Presence] bcs ordinal values 0-2 with ref [,0] and POS 34%, NEG 12% ; in Urine bcs u- prefix ; by Test strip bcs ,tk (tikkutesti) suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1741,
+      "omop_concept_id": "3043821",
+      "omop_concept_name": "Protein and Glucose panel - Urine by Test strip",
+      "reasoning": "Protein and Glucose panel bcs prot and gluk in u-prot,u-gluk ; Urine bcs u- prefixes ; by Test strip bcs combined urine protein+glucose screening dipstick",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p shows NEG 90% and TEST_NAME has no explicit test strip suffix, so this may be a single combined qualitative observation rather than a two-member panel."
+        }
+      ]
+    },
+    {
+      "row_id": 1742,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs prot in u-prot-0 ; [Presence] bcs -0 (-O qualitative) suffix, no extractable numeric deciles, N[167] and POS 10% ; in Urine bcs u- prefix (no method stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "by Test strip is often the underlying method for U-Prot-O, though not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 1743,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Cannot identify analyte/quantity: -de suffix in u-prot-de is unknown with no LongName or unit, and the tight value distribution [1101..1812] contradicts normal urine protein mass concentration (mg/L or g/L).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1744,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs prot in u-prot-pi ; [Presence] bcs POS 29% + NEG 64% (93%) and ordinal values 1-3 ; in Urine bcs u- prefix (-pi rapid test does not explicitly state test strip).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "by Test strip if -pi rapid urine protein test is performed by dipstick."
+        }
+      ]
+    },
+    {
+      "row_id": 1745,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs prot in u-prot-pika ; [Presence] bcs POS 28% + NEG 60% (88%) ; in Urine bcs u- prefix (-pika rapid test does not explicitly state test strip).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "by Test strip if -pika rapid urine protein test is performed by dipstick."
+        }
+      ]
+    },
+    {
+      "row_id": 1746,
+      "omop_concept_id": "3045462",
+      "omop_concept_name": "Protein/Creatinine [Ratio] in Urine",
+      "reasoning": "Protein/Creatinine bcs protkre in u-protkre ; [Ratio] bcs UNIT mg/mmol which harmonises to target_unit kg/mol (unlike [Mass Ratio] /10*3) ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1747,
+      "omop_concept_id": "43534100",
+      "omop_concept_name": "Urea [Moles/volume] in Venous blood",
+      "reasoning": "Urea bcs urea in vb-urea-vt ; [Moles/volume] bcs deciles 3.7-13.9 fitting mmol/l ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Of the 52 rows in group 1038, 49 were mapped and 3 were left unmapped (`b-proteussp.`, `p-prop`, `u-prot-de`). Key candidate-list gaps were: (1) no non-DNA/non-NAA `Proteus sp [Presence] in Blood` or blood-culture organism concept for `b-proteussp.`; (2) no plain `Prothrombin time (PT) actual/normal in Platelet poor plasma` concept for `p-prop` (only PIVKA-sensitive/insensitive variants); (3) no methodless `--1st tube` / `--3rd tube` CSF erythrocyte concepts without `by Manual count` for `li-eryt-1` and `li-eryt-3`; and (4) no `Erythrocytes [Presence] in Urine by Test strip` concept for `u-eryt,tk`. Notably, `u-protkre` (`mg/mmol`) matched `3045462` (`[Ratio]`, `target_unit` `kg/mol`) rather than the higher-count `3001582` (`[Mass Ratio]`, `/10*3`), showing the importance of checking `target_unit` against `UNIT`. Also, `u-prot-de` has a narrow distribution (1101-1812) incompatible with urine protein concentration, likely representing an unencoded local parameter or volume."
+}

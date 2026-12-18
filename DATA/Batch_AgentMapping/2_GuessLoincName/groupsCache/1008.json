@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "row_id": 255,
+      "loinc_name_guess": "3-Hydroxybutyrate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 256,
+      "loinc_name_guess": "Drugs of abuse [Presence]"
+    },
+    {
+      "row_id": 257,
+      "loinc_name_guess": "Drugs of abuse panel - Urine"
+    },
+    {
+      "row_id": 258,
+      "loinc_name_guess": "Amphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 259,
+      "loinc_name_guess": "Buprenorphine [Presence] in Urine"
+    },
+    {
+      "row_id": 260,
+      "loinc_name_guess": "Benzodiazepines [Presence] in Urine"
+    },
+    {
+      "row_id": 261,
+      "loinc_name_guess": "Cocaine [Presence] in Urine"
+    },
+    {
+      "row_id": 262,
+      "loinc_name_guess": "Temperature of Urine"
+    },
+    {
+      "row_id": 263,
+      "loinc_name_guess": "Methylenedioxymethamphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 264,
+      "loinc_name_guess": "Methamphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 265,
+      "loinc_name_guess": "Methadone [Presence] in Urine"
+    },
+    {
+      "row_id": 266,
+      "loinc_name_guess": "Opiates [Presence] in Urine"
+    },
+    {
+      "row_id": 267,
+      "loinc_name_guess": "pH of Urine"
+    },
+    {
+      "row_id": 268,
+      "loinc_name_guess": "Tetrahydrocannabinol [Presence] in Urine"
+    },
+    {
+      "row_id": 269,
+      "loinc_name_guess": "Tramadol [Presence] in Urine"
+    },
+    {
+      "row_id": 270,
+      "loinc_name_guess": "Amphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 271,
+      "loinc_name_guess": "Buprenorphine [Presence] in Urine"
+    },
+    {
+      "row_id": 272,
+      "loinc_name_guess": "Benzodiazepines [Presence] in Urine"
+    },
+    {
+      "row_id": 273,
+      "loinc_name_guess": "Cocaine [Presence] in Urine"
+    },
+    {
+      "row_id": 274,
+      "loinc_name_guess": "Methamphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 275,
+      "loinc_name_guess": "Opiates [Presence] in Urine"
+    },
+    {
+      "row_id": 276,
+      "loinc_name_guess": "pH of Urine"
+    },
+    {
+      "row_id": 277,
+      "loinc_name_guess": "Tetrahydrocannabinol [Presence] in Urine"
+    },
+    {
+      "row_id": 278,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine"
+    },
+    {
+      "row_id": 279,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine by Screen method"
+    },
+    {
+      "row_id": 280,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine"
+    },
+    {
+      "row_id": 281,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine"
+    },
+    {
+      "row_id": 282,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine"
+    },
+    {
+      "row_id": 283,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine"
+    },
+    {
+      "row_id": 284,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine"
+    },
+    {
+      "row_id": 285,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine"
+    },
+    {
+      "row_id": 286,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine by Confirmatory method"
+    }
+  ],
+  "reflection": "This group consists almost entirely of urine drugs-of-abuse screening tests and their multi-panel subcomponents (`u-huum-10,*` and `u-huum-7,*`), plus one ketone meter test (`b-ohbutm`). Main ambiguities: (1) `pt-nohuume` has a `Pt` (Patient) prefix with no specimen, values, or `LongName`, making it unclear whether it represents a point-of-care/rapid drug test (`no` = nopea) or a clinical screening/counseling code; (2) `u-huum-op` could be read either as qualitative rapid drug screen (`-O` + `p` pikatesti) or as an opiate subtest (`op` = opiaatit), and `u-huum-vt` (`vt` = varmistustutkimus) lacks analyte detail to distinguish a general confirmatory screen from specific drug confirmation; (3) `u-huum-10,lämpötila`, `u-huum-10,ph`, and `u-huum-7,ph` clearly have numeric values (`value_missing_p` 2.5-7.8%) yet `evidence_level` is `name` with no `value_deciles` or `MEASUREMENT_UNIT` populated, and `pos_neg_p` is empty for most of the `u-huum-10,*` and `u-huum-7,*` sub-tests despite being qualitative screens. Populating `value_deciles` when `value_missing_p` is low and capturing non-NEG/POS qualitative result texts (e.g., Finnish `NEGAT`/`POSIT`) would reduce guesswork."
+}

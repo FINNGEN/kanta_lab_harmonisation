@@ -1,0 +1,818 @@
+{
+  "rows": [
+    {
+      "row_id": 5040,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs b-cd19,b-solut ; [#/volume] bcs UNIT e9/l and deciles [0..0.25] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5041,
+      "omop_concept_id": "3019724",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood",
+      "reasoning": "CD34 cells bcs cd34 and LongName kantasolut ; [#/volume] bcs UNIT e6/l ; in Blood bcs b- prefix ; no FC method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5042,
+      "omop_concept_id": "3019724",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood",
+      "reasoning": "CD34 cells bcs cd34 and LongName kantasolut ; [#/volume] bcs standard Finnish stem-cell count quantity though UNIT missing ; in Blood bcs b- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023256",
+          "reason": "UNIT is missing; could be percentage CD34 cells/cells in Blood if reported as % rather than absolute count"
+        }
+      ]
+    },
+    {
+      "row_id": 5043,
+      "omop_concept_id": "40758858",
+      "omop_concept_name": "Erythrocytes.fetal/Erythrocytes [Ratio] in Blood by Flow cytometry (FC)",
+      "reasoning": "Erythrocytes.fetal/Erythrocytes bcs LongName fetaalihemoglobiini with -fc ; [Ratio] bcs pos_neg_p BELOW 70% showing censored quantitative fraction ; in Blood bcs b- prefix ; by Flow cytometry (FC) bcs -fc suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is absent so percentage vs ratio vs fetal bleed volume cannot be directly verified from values"
+        }
+      ]
+    },
+    {
+      "row_id": 5044,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs analyte_meaning Immunofenotyypitys, veritauti ; Document bcs qualitative panel/report with value_missing_p 100 ; in Specimen bcs no Blood-specific candidate in pool (code states b- Blood) ; by Flow cytometry (FC) bcs standard method for hematologic immunophenotyping though not in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Blood (b-) and no Blood-specific leukemia/lymphoma immunophenotyping panel exists in candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5045,
+      "omop_concept_id": "1176291",
+      "omop_concept_name": "B-cell phenotyping panel - Blood",
+      "reasoning": "B-cell phenotyping panel bcs LongName Immunofenotyypitys, B-solut alaluokat (b-smb-fc) and value_missing_p 100 ; in Blood bcs b- prefix ; no memory B-cell-specific panel or FC variant in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493686",
+          "reason": "Switched memory B-cells (smb) are typically assessed via CD27 and IgD subsets, though those markers are not named in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5046,
+      "omop_concept_id": "3023993",
+      "omop_concept_name": "Large unstained cells [#/volume] in Blood",
+      "reasoning": "Large unstained cells bcs suuretvärjäytymättömätsolut ; [#/volume] bcs UNIT e9/l and deciles [0.07..0.18] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5047,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs t-cd3,t-solut ; [#/volume] bcs UNIT e9/l and deciles [0.64..2.5] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5048,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 ; [#/volume] bcs UNIT e6/l, deciles [168..1243], and reference_ranges [404,1612] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5049,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 ; [#/volume] bcs UNIT e9/l, deciles [0.168..1.306], and reference_ranges [0.4,1.61] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5050,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 ; [#/volume] bcs deciles [0.203..1.247] (10*9/L) and reference_ranges [404,1612] (10*6/L) ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and deciles are in 10*9/L while reference_ranges are in 10*6/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5051,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4,t-auttajasolut ; [#/volume] bcs UNIT e9/l and deciles [0.19..1.4] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5052,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search failed to return CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood or CD8 cells [#/volume] in Blood; all CD8 [#/volume] candidates in pool are specialized subsets (CD38+, HLA-DR+, CD57+, etc.)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5053,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search failed to return CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood or CD8 cells [#/volume] in Blood; all CD8 [#/volume] candidates in pool are specialized subsets (CD38+, HLA-DR+, CD57+, etc.)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5054,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search failed to return CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood or CD8 cells [#/volume] in Blood; reference_ranges [220,1129] confirm [#/volume] but pool only contains specialized CD8 subsets",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5055,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search failed to return CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood or CD8 cells [#/volume] in Blood; all CD8 [#/volume] candidates in pool are specialized subsets",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5056,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs LongName Bm-Immunofenotyypitys, veritauti ; Document bcs UNIT form ; in Specimen bcs no Bone marrow-specific candidate in pool (code states bm-) ; by Flow cytometry (FC) bcs fc in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Bone marrow (bm-) whereas candidate uses generic Specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 5057,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs LongName Bm-Immunofenotyypitys, veritauti ; Document bcs value_missing_p 100 ; in Specimen bcs no Bone marrow-specific candidate in pool (code states bm-) ; by Flow cytometry (FC) bcs fc in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Bone marrow (bm-) whereas candidate uses generic Specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 5058,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs immunofenotyypitys,veritauti ; Document bcs value_missing_p 100 ; in Specimen bcs no Bone marrow-specific candidate in pool (code states bm- and luuydin) ; by Flow cytometry (FC) bcs standard method though not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is Bone marrow and FC method is not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5059,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs analyte_meaning Immunofenotyypitys, veritauti ; Document bcs value_missing_p 100 ; in Specimen bcs no Bone marrow-specific candidate in pool (code states bm-) ; by Flow cytometry (FC) bcs standard method though not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is Bone marrow and FC method is not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5060,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/non-laboratory code: eitullut means did not arrive / not received in Finnish and carries no analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5061,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit.solut ; [#/volume] bcs deciles [0.1..9.6] matching 10*6/L ; in Urine bcs no specimen stated in code, Urine is routine specimen matching candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Neither specimen nor unit is explicitly stated in the row"
+        }
+      ]
+    },
+    {
+      "row_id": 5062,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs UNIT e6/l, deciles [0.3..19.6], and reference_ranges [0,10] ; in Urine bcs virtsa in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5063,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs reference_ranges [0,10] matching 10*6/L ; in Urine bcs virtsa in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5064,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs UNIT e6/l, deciles [0.1..14.8], and reference_ranges [,10] ; in Urine bcs virtsasta in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5065,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs standard Finnish SI reporting (10*6/L) though UNIT and values missing ; in Urine bcs virtsasta in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091601",
+          "reason": "Without unit or values, could be microscopic area count [#/area] in Urine sediment"
+        }
+      ]
+    },
+    {
+      "row_id": 5066,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelit ; [#/volume] bcs UNIT e6/l, deciles [0.3..18.9], and reference_ranges [0,10] ; in Urine bcs no specimen stated in code, Urine matches values and candidate pool",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME epiteelit"
+        }
+      ]
+    },
+    {
+      "row_id": 5067,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelit ; [#/volume] bcs deciles [0.3..17.1] matching 10*6/L ; in Urine bcs no specimen stated in code, Urine matches values and candidate pool",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Neither specimen nor unit is explicitly stated in the row"
+        }
+      ]
+    },
+    {
+      "row_id": 5068,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs immunofenotyypitys,veritauti ; Document bcs value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by Flow cytometry (FC) bcs standard method for hematologic immunophenotyping though not in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Flow cytometry method and Document format are not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5069,
+      "omop_concept_id": "3010224",
+      "omop_concept_name": "Large unstained cells/Leukocytes in Blood",
+      "reasoning": "Large unstained cells bcs suuretvärjääntymättömätsolut ; /Leukocytes bcs l- prefix (Leukocyte) and UNIT % with deciles [1.2..2.9] ; in Blood bcs standard blood leukocyte differential context",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5070,
+      "omop_concept_id": "3029879",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.squamous bcs levyepiteelit ; [#/volume] bcs UNIT e6/l, deciles [1.1..8.8], reference_ranges [,10], and target_unit 10*6/L ; in Urine bcs no specimen stated in code, Urine matches ref range ; by Automated count bcs only whole-Urine 10*6/L squamous candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009220",
+          "reason": "No method qualifier and higher record_count (4.18M), though specifies Urine sediment and target_unit 10*3/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5071,
+      "omop_concept_id": "3009220",
+      "omop_concept_name": "Epithelial cells.squamous [#/volume] in Urine sediment",
+      "reasoning": "Epithelial cells.squamous bcs levyepiteelit ; [#/volume] bcs standard Finnish volumetric urine reporting though UNIT and values missing ; in Urine sediment bcs no specimen stated in code, preferred methodless candidate with high record_count (4.18M)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029879",
+          "reason": "Whole Urine concept with 10*6/L target_unit, though adds Automated count method"
+        },
+        {
+          "omop_concept_id": "1092204",
+          "reason": "Could be area-based [#/area] in Urine sediment without unit/values"
+        }
+      ]
+    },
+    {
+      "row_id": 5072,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs LongName Li-Immunofenotyypitys, veritauti ; Document bcs value_missing_p 100 ; in Specimen bcs no CSF-specific candidate in pool (code states li-) ; by Flow cytometry (FC) bcs standard method though not in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies CSF (li-) whereas candidate uses generic Specimen and adds Flow cytometry"
+        }
+      ]
+    },
+    {
+      "row_id": 5073,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes bcs most commonly reported CSF differential fraction (85k records) though UNIT missing ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021855",
+          "reason": "UNIT is missing; could be absolute concentration [#/volume] in Cerebral spinal fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 5074,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetvalkosolut ; /Leukocytes bcs valkosolut (leukocytes) and most commonly reported CSF differential fraction (85k records) though UNIT missing ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021855",
+          "reason": "UNIT is missing; could be absolute concentration [#/volume] in Cerebral spinal fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 5075,
+      "omop_concept_id": "3022356",
+      "omop_concept_name": "Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid",
+      "reasoning": "Polymorphonuclear cells bcs polymorfonukleaarisetvalkosolut ; /100 leukocytes bcs valkosolut and higher record_count (102k) though UNIT missing ; in Cerebral spinal fluid bcs li- prefix ; chosen over in_target alternatives because exact Polymorphonuclear component is in_target=FALSE (target gap)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042847",
+          "reason": "in_target=TRUE clinical equivalent (Granulocytes/Leukocytes in Cerebral spinal fluid)"
+        },
+        {
+          "omop_concept_id": "3030884",
+          "reason": "UNIT is missing; could be absolute count [#/volume] in Cerebral spinal fluid (also in_target=FALSE)"
+        }
+      ]
+    },
+    {
+      "row_id": 5076,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells bcs b-cd19 ; /Lymphocytes bcs ly- prefix (Lymphocyte), b-solujenosuus, UNIT %, and deciles [0..11] ; in Blood bcs standard blood lymphocyte subset context",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "CD19 cells/cells in Blood has 204,270 records vs 0 for 1092118 and is the legacy LOINC code often used for % of lymphocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 5077,
+      "omop_concept_id": "1176291",
+      "omop_concept_name": "B-cell phenotyping panel - Blood",
+      "reasoning": "B-cell phenotyping panel bcs LongName Ly-Immunofenotyypitys, B-solut alaluokat, laaja and value_missing_p 100 ; in Blood bcs ly- blood lymphocyte subset panel ; no FC qualifier in candidate name",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493686",
+          "reason": "More specific B-cell subset panel (CD27 and IgD) if those specific markers are the core of the broad panel"
+        },
+        {
+          "omop_concept_id": "1175938",
+          "reason": "Broader Lymphocyte subset and B-cell phenotyping panel - Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5078,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells bcs b-cd19 ; /Lymphocytes bcs ly-lymfosyytit, solujenosuus, UNIT %, and deciles [2..24] ; in Blood bcs standard blood lymphocyte subset context",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "CD19 cells/cells in Blood has 204,270 records vs 0 for 1092118"
+        }
+      ]
+    },
+    {
+      "row_id": 5079,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells bcs b-cd19 ; /Lymphocytes bcs ly-lymfosyytit, solujenosuus, and pos_neg_p BELOW 36% (censored quantitative fraction) ; in Blood bcs standard blood lymphocyte subset context",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "CD19 cells/cells in Blood has 204,270 records vs 0 for 1092118; also UNIT is missing"
+        }
+      ]
+    },
+    {
+      "row_id": 5080,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs nk-solujenosuus ; /cells bcs ly-lymfosyytit, UNIT %, and deciles [4..28] (no NK/Lymphocytes candidate in pool) ; in Blood bcs standard blood lymphocyte subset context",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015455",
+          "reason": "CD16+CD56+ cells/cells in Blood has 206,110 records without specifying CD3- gating"
+        }
+      ]
+    },
+    {
+      "row_id": 5081,
+      "omop_concept_id": "1175426",
+      "omop_concept_name": "CD3 cells/Lymphocytes in Blood",
+      "reasoning": "CD3 cells bcs t-cd3 ; /Lymphocytes bcs ly-lymfosyytit, solujenosuus, UNIT %, and deciles [58..92] ; in Blood bcs standard blood lymphocyte subset context",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022533",
+          "reason": "CD3 cells/cells in Blood has 793,800 records vs 0 for 1175426"
+        }
+      ]
+    },
+    {
+      "row_id": 5082,
+      "omop_concept_id": "21494814",
+      "omop_concept_name": "CD8 cells/Lymphocytes in Specimen",
+      "reasoning": "CD8 cells bcs t-estäjäsolujenosuus (T-suppressor/CD8) ; /Lymphocytes bcs ly-lymfosyytit, UNIT %, and deciles [16..57] ; in Specimen bcs no Blood-specific CD8/Lymphocytes or CD8/cells candidate in pool",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate uses generic Specimen rather than Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5083,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs ly-nk,nk-solujenosuus ; /cells bcs ly- prefix, UNIT %, and deciles [5..30] (no NK/Lymphocytes candidate in pool) ; in Blood bcs standard blood lymphocyte subset context",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015455",
+          "reason": "CD16+CD56+ cells/cells in Blood has 206,110 records without specifying CD3- gating"
+        }
+      ]
+    },
+    {
+      "row_id": 5084,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-auttajasojenosuus (T-helper) ; /cells bcs UNIT % and deciles [17..63] (1.38M records) ; in Blood bcs ly- blood lymphocyte subset context",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494815",
+          "reason": "CD4 cells/Lymphocytes in Specimen matches the /Lymphocytes denominator explicitly, though uses Specimen instead of Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5085,
+      "omop_concept_id": "1175426",
+      "omop_concept_name": "CD3 cells/Lymphocytes in Blood",
+      "reasoning": "CD3 cells bcs t-cd3,t-solujenosuus ; /Lymphocytes bcs ly- prefix (Lymphocyte), UNIT %, and deciles [63..93] ; in Blood bcs standard blood lymphocyte subset context",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022533",
+          "reason": "CD3 cells/cells in Blood has 793,800 records vs 0 for 1175426"
+        }
+      ]
+    },
+    {
+      "row_id": 5086,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+ / CD3+CD8+ bcs t-cd4/cd8,t-auttaja/estäjäsolujen ; [# Ratio] bcs suhde and deciles [0.9..4.3] ; in Blood bcs ly- blood lymphocyte subset context",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5087,
+      "omop_concept_id": "21494814",
+      "omop_concept_name": "CD8 cells/Lymphocytes in Specimen",
+      "reasoning": "CD8 cells bcs ly-t-cd8 and LongName T-estäjäsolujen osuus ; /Lymphocytes bcs ly- prefix, UNIT %, deciles [15..53], and reference_ranges [13,39] ; in Specimen bcs no Blood-specific CD8/Lymphocytes candidate in pool",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate uses generic Specimen rather than Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5088,
+      "omop_concept_id": "21494814",
+      "omop_concept_name": "CD8 cells/Lymphocytes in Specimen",
+      "reasoning": "CD8 cells bcs ly-t-cd8 and LongName T-estäjäsolujen osuus ; /Lymphocytes bcs ly- prefix and reference_ranges [13,39] (%) ; in Specimen bcs no Blood-specific CD8/Lymphocytes candidate in pool",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate uses generic Specimen rather than Blood, and UNIT is missing"
+        }
+      ]
+    },
+    {
+      "row_id": 5089,
+      "omop_concept_id": "36031400",
+      "omop_concept_name": "T-cell naive and memory and activated subsets panel - Blood",
+      "reasoning": "T-cell naive and memory and activated subsets panel bcs LongName Ly-Immunofenotyypitys, T-solut alaluokat, laaja (broad T-cell subset panel) and value_missing_p 100 ; in Blood bcs ly- blood lymphocyte subset panel",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493689",
+          "reason": "T-cell naive and memory and effector (CD27 and CD45RA) subsets panel - Blood"
+        },
+        {
+          "omop_concept_id": "40768448",
+          "reason": "T-cell subsets CD4 and CD8 panel - Blood (has 21,710 records, though narrower than laaja)"
+        }
+      ]
+    },
+    {
+      "row_id": 5090,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes bcs UNIT % and deciles [5..87] ; in Synovial fluid bcs niveln in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5091,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes bcs higher record_count (8,420 vs 6,570) though UNIT missing ; in Synovial fluid bcs niveln in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000541",
+          "reason": "UNIT is missing; could be absolute count Mononuclear cells [#/volume] in Synovial fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 5092,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes bcs UNIT % and deciles [13..96] ; in Pleural fluid bcs pleuraneste in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5093,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes bcs higher record_count (85k vs 4.7k) though UNIT missing ; in Cerebral spinal fluid bcs selkäy in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021855",
+          "reason": "UNIT is missing; could be absolute count Mononuclear cells [#/volume] in Cerebral spinal fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 5094,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes bcs higher record_count (85k vs 4.7k) though UNIT missing ; in Cerebral spinal fluid bcs selkäydinneste in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021855",
+          "reason": "UNIT is missing; could be absolute count Mononuclear cells [#/volume] in Cerebral spinal fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 5095,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes bcs UNIT % and deciles [28..98] ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5096,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetvalkosolut ; /Leukocytes bcs valkosolut, UNIT %, and deciles [30..98] ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5097,
+      "omop_concept_id": "3026051",
+      "omop_concept_name": "Granulocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Granulocytes bcs polymorfonukleaarisetvalkosolut (no Pleural fluid PMN candidate in pool; granulocytes are PMNs) ; /Leukocytes bcs valkosolut, UNIT %, and deciles [2..70] ; in Pleural fluid bcs pf- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025450",
+          "reason": "Polymorphonuclear cells/100 leukocytes in Body fluid matches PMN literally, though in_target=FALSE and specimen is generic Body fluid"
+        },
+        {
+          "omop_concept_id": "3000919",
+          "reason": "Neutrophils/Leukocytes in Pleural fluid (79,580 records) if eosinophils/basophils are excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 5098,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs pienetepiteelisolut (small/non-squamous epithelial cells) ; [#/volume] bcs UNIT e6/l, deciles [1..6], and reference_ranges [,10] ; in Urine bcs no specimen stated in code, ref range matches urine ; by Automated count bcs only non-squamous [#/volume] candidate in pool",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen (Urine) and method (Automated count) are not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 5099,
+      "omop_concept_id": "3030306",
+      "omop_concept_name": "Epithelial cells.non-squamous [#/volume] in Urine by Automated count",
+      "reasoning": "Epithelial cells.non-squamous bcs pienetepiteelisolut ; [#/volume] bcs pos_neg_p BELOW 56% (>=50% censored numeric limit) though UNIT missing ; in Urine bcs no specimen stated in code ; by Automated count bcs only non-squamous [#/volume] candidate in pool",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092007",
+          "reason": "pos_neg_p also has POS 42%, so a substantial share of records were reported qualitatively as Presence"
+        }
+      ]
+    },
+    {
+      "row_id": 5100,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes bcs UNIT % and deciles [6..93] ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5101,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetsolut ; /Leukocytes bcs higher record_count (8,420 vs 6,570) though UNIT missing ; in Synovial fluid bcs sy- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000541",
+          "reason": "UNIT is missing; could be absolute count Mononuclear cells [#/volume] in Synovial fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 5102,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetvalkosolut ; /Leukocytes bcs valkosolut, UNIT %, and deciles [6..92] ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5103,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells bcs mononukleaarisetvalkosolut ; /Leukocytes bcs valkosolut and higher record_count (8,420 vs 6,570) though UNIT missing ; in Synovial fluid bcs sy- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000541",
+          "reason": "UNIT is missing; could be absolute count Mononuclear cells [#/volume] in Synovial fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 5104,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes bcs polymorfonukleaarisetvalkosolut (no Synovial fluid PMN candidate in pool; granulocytes are PMNs) ; /Leukocytes bcs valkosolut, UNIT %, and deciles [8..94] ; in Synovial fluid bcs sy- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025450",
+          "reason": "Polymorphonuclear cells/100 leukocytes in Body fluid matches PMN literally, though in_target=FALSE and specimen is generic Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 5105,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes bcs polymorfonukleaarisetvalkosolut ; /Leukocytes bcs valkosolut and higher record_count (8,120 vs 6,450) though UNIT missing ; in Synovial fluid bcs sy- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031142",
+          "reason": "UNIT is missing; could be absolute count Granulocytes [#/volume] in Synovial fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 5106,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs LongName Ts-Immunofenotyypitys, veritauti ; Document bcs UNIT form ; in Specimen bcs no Tissue-specific candidate in pool (code states ts-) ; by Flow cytometry (FC) bcs fc in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Tissue (ts-) whereas candidate uses generic Specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 5107,
+      "omop_concept_id": "3966204",
+      "omop_concept_name": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC)",
+      "reasoning": "Leukemia and lymphoma immunophenotyping bcs LongName Ts-Immunofenotyypitys, veritauti ; Document bcs value_missing_p 100 ; in Specimen bcs no Tissue-specific candidate in pool (code states ts-) ; by Flow cytometry (FC) bcs fc in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Tissue (ts-) whereas candidate uses generic Specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 5108,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs UNIT e6/l, deciles [0.3..16.1], and reference_ranges [0,10] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5109,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs deciles [0..3.3] and reference_ranges [0,10] matching 10*6/L ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5110,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs UNIT e6/l and deciles [0.2..11.5] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 1111 Summary\n\n- **Mapped (66 / 71 rows):** Most flow cytometry lymphocyte subset counts/ratios (`CD19`, `CD3`, `CD3+CD4+`, `CD4/CD8`, `NK`), large unstained cells (`b-suuretvärjäytymättömätsolut`, `l-suuretvärjääntymättömätsolut`), urinary epithelial cell counts (`u-epiteelisolut`, `epiteelisolut,virtsa`, `levyepiteelit`, `pienetepiteelisolut`), and body-fluid mononuclear/granulocyte differentials (`pf-`, `sy-`, `li-`) mapped cleanly.\n- **Unmapped (5 rows):**\n  - `5052`–`5055` (`b-t-cd8`, `b-t-cd8,t-estäjäsolut`): The earlier pass guessed `CD8 cells [#/volume] in Blood`, whereas LOINC names this `CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood` (or similar); the search returned only specialized CD8 activation/maturation subsets (`CD8+CD38+`, `CD8+HLA-DR+`, `CD8+CD57+`, etc.), leaving no valid candidate.\n  - `5060` (`eitullut`): Local administrative code meaning \"did not arrive\" — not a lab test.\n- **Candidate pool & target gaps:**\n  - `5075` (`li-polymorfonukleaarisetvalkosolut`): Mapped to `3022356` (`Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid`, `in_target = FALSE`), flagging a gap in the target list where `Polymorphonuclear cells` is excluded in favor of `Granulocytes` (`3042847`).\n  - `5082`, `5087`, `5088` (`ly-t-cd8` %): No `in Blood` CD8/Lymphocytes or CD8/cells candidate was returned, forcing fallback to `21494814` (`CD8 cells/Lymphocytes in Specimen`).\n  - `5044`, `5056`–`5059`, `5068`, `5072`, `5106`–`5107` (`*-lmark` / `*-hemafc`): Only `3966204` (`... in Specimen Document by Flow cytometry (FC)`) was available across Blood, Bone marrow, CSF, and Tissue.\n  - `5076`, `5078`–`5081`, `5083`, `5085`: Newer LOINC `/Lymphocytes` concepts (`1092118`, `1175426`) have `record_count = 0` while legacy `/cells` concepts (`3016228`, `3022533`) hold hundreds of thousands of records — reconciling whether OHDSI sites standardize on `/Lymphocytes` or `/cells` would reduce ambiguity.\n- **Data quirks:** `5099` (`pienetepiteelisolut` without unit) has `POS 42%, BELOW 56%`, reflecting mixed qualitative (`POS`) and limit-censored quantitative (`<x`) reporting in source systems."
+}
