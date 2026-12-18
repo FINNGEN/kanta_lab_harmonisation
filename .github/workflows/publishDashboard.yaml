@@ -1,6 +1,7 @@
 # Builds the dashboard (step 7) and publishes it to the gh-pages branch:
 #   development/                    the latest dashboard of the development branch (overwritten on every merge)
-#   master/<DATE_TIME>_<SHA>/       one frozen dashboard per merge into master (a release)
+#   master/<VERSION>/               one frozen dashboard per merge into master (a release); <VERSION> is the
+#                                   first word of the first '# ' heading of NEWS.md (e.g. df13.0)
 #   index.html                      links to both, rebuilt on every publish
 name: Publish dashboard
 
@@ -74,7 +75,16 @@ jobs:
             TARGET="development"
             rm -rf "$TARGET"
           else
-            TARGET="master/${STAMP}_${SHORT_SHA}"
+            VERSION="$(grep -m1 '^# ' "$GITHUB_WORKSPACE/NEWS.md" | sed 's/^# *//' | cut -d' ' -f1)"
+            if [[ ! "$VERSION" =~ ^df[0-9]+\.[0-9]+$ ]]; then
+              echo "NEWS.md must start with a heading '# df<number>.<number>', found: '$VERSION'" >&2
+              exit 1
+            fi
+            TARGET="master/${VERSION}"
+            if [[ -e "$TARGET" ]]; then
+              echo "Release $VERSION already exists in gh-pages: add a new '# df<number>.<number>' heading at the top of NEWS.md" >&2
+              exit 1
+            fi
           fi
           mkdir -p "$TARGET"
           cp "$DASHBOARD" "$TARGET/index.html"

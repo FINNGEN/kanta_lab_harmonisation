@@ -38,7 +38,7 @@ HTML
   echo "<h2>Releases (master)</h2>"
   if compgen -G "master/*/index.html" >/dev/null; then
     echo "<ul>"
-    for d in $(ls -1d master/*/ | sort -r); do
+    for d in $(ls -1d master/*/ | sort -V -r); do
       v="$(basename "$d")"
       echo "<li><a href=\"master/${v}/\">${v}</a></li>"
     done
