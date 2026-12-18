@@ -1,0 +1,11 @@
+Running 1_GroupCodes
+  1_GroupCodes took 3s (log: /Users/javier/Documents/Repos/FINNGEN/kanta_lab_harmonisation_public/SCRIPTS/Batch_AgentMapping/evals/runs/iteration-6/group-size-10/1_GroupCodes/log.txt)
+Running 2_GuessLoincName
+  2_GuessLoincName took 149s (log: /Users/javier/Documents/Repos/FINNGEN/kanta_lab_harmonisation_public/SCRIPTS/Batch_AgentMapping/evals/runs/iteration-6/group-size-10/2_GuessLoincName/log.txt)
+Running 3_FindConceptId
+  3_FindConceptId took 297s (log: /Users/javier/Documents/Repos/FINNGEN/kanta_lab_harmonisation_public/SCRIPTS/Batch_AgentMapping/evals/runs/iteration-6/group-size-10/3_FindConceptId/log.txt)
+Grading /Users/javier/Documents/Repos/FINNGEN/kanta_lab_harmonisation_public/SCRIPTS/Batch_AgentMapping/evals/runs/iteration-6/group-size-10 against /Users/javier/Documents/Repos/FINNGEN/kanta_lab_harmonisation_public/SCRIPTS/Batch_AgentMapping/evals/runs/iteration-6/group-size-10/../../../sets/groupsize-1/codesToMap.tsv
+Exact 73.8%, same_group 4.0% of the pairs; misses 157: retrieval 47, choice 110
+Wrote grading.tsv, grading.json and review.md to /Users/javier/Documents/Repos/FINNGEN/kanta_lab_harmonisation_public/SCRIPTS/Batch_AgentMapping/evals/runs/iteration-6/group-size-10
+Wrote /Users/javier/Documents/Repos/FINNGEN/kanta_lab_harmonisation_public/SCRIPTS/Batch_AgentMapping/evals/runs/iteration-6/group-size-10/grading.tsv, grading.json, review.md
+Next: Rscript /Users/javier/Documents/Repos/FINNGEN/kanta_lab_harmonisation_public/SCRIPTS/Batch_AgentMapping/evals/scripts/aggregate.R /Users/javier/Documents/Repos/FINNGEN/kanta_lab_harmonisation_public/SCRIPTS/Batch_AgentMapping/evals/runs/iteration-6

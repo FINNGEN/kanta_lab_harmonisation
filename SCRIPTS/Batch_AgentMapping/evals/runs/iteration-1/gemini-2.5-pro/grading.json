@@ -1,0 +1,142 @@
+{
+  "run": "gemini-2.5-pro",
+  "set": "mapped-1",
+  "provider": "google_vertex",
+  "model": "gemini-2.5-pro",
+  "n_pairs": 1423,
+  "n_pairs_in_set": 5647,
+  "n_groups": 50,
+  "exact_rate": 0.6332,
+  "same_group_rate": 0.0358,
+  "match": {
+    "exact": {
+      "n": 901,
+      "rate": 0.6332
+    },
+    "same_group": {
+      "n": 51,
+      "rate": 0.0358
+    },
+    "other_detail": {
+      "n": 65,
+      "rate": 0.0457
+    },
+    "other_specimen": {
+      "n": 13,
+      "rate": 0.0091
+    },
+    "other_property": {
+      "n": 44,
+      "rate": 0.0309
+    },
+    "other_component": {
+      "n": 165,
+      "rate": 0.116
+    },
+    "out_of_target": {
+      "n": 1,
+      "rate": 0.0007
+    },
+    "not_found": {
+      "n": 183,
+      "rate": 0.1286
+    }
+  },
+  "expected_in_candidates_rate": 0.8981,
+  "misses": {
+    "n": 522,
+    "retrieval": 145,
+    "choice": 377
+  },
+  "by_confidence": {
+    "high": {
+      "n": 996,
+      "exact": 0.756,
+      "same_group": 0.0412
+    },
+    "low": {
+      "n": 15,
+      "exact": 0.5333,
+      "same_group": 0.1333
+    },
+    "medium": {
+      "n": 229,
+      "exact": 0.6114,
+      "same_group": 0.0349
+    },
+    "(none)": {
+      "n": 183,
+      "exact": 0,
+      "same_group": 0
+    }
+  },
+  "by_concept_source": null,
+  "by_evidence_level": {
+    "name": {
+      "n": 559,
+      "exact": 0.4651,
+      "same_group": 0.0215
+    },
+    "name+unit": {
+      "n": 183,
+      "exact": 0.7541,
+      "same_group": 0.0437
+    },
+    "name+unit+values": {
+      "n": 576,
+      "exact": 0.7552,
+      "same_group": 0.0434
+    },
+    "name+values": {
+      "n": 105,
+      "exact": 0.6476,
+      "same_group": 0.0571
+    }
+  },
+  "by_harmonisation_values_status": {
+    "AGREE": {
+      "n": 201,
+      "exact": 0.7313,
+      "same_group": 0.0647
+    },
+    "DISAGREE": {
+      "n": 2,
+      "exact": 0.5,
+      "same_group": 0
+    },
+    "Error: values with missing units": {
+      "n": 2,
+      "exact": 0,
+      "same_group": 0
+    },
+    "No value: fewer than 1000 values or 60 subjects": {
+      "n": 1088,
+      "exact": 0.6011,
+      "same_group": 0.0322
+    },
+    "No value: value ignored, is qualitative or panel": {
+      "n": 5,
+      "exact": 1,
+      "same_group": 0
+    },
+    "Not compared: only one pair per group": {
+      "n": 99,
+      "exact": 0.7576,
+      "same_group": 0.0101
+    },
+    "WARNING": {
+      "n": 26,
+      "exact": 0.7308,
+      "same_group": 0.0769
+    }
+  },
+  "cost_usd": {
+    "2_GuessLoincName": 3.7613,
+    "3_FindConceptId": 7.112
+  },
+  "timing": {
+    "1_GroupCodes_seconds": 15,
+    "2_GuessLoincName_seconds": 336,
+    "3_FindConceptId_seconds": 554
+  }
+}

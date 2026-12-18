@@ -1,0 +1,42 @@
+# History files
+.Rhistory
+.Rapp.history
+
+renv/
+renv.lock
+.Rprofile
+
+
+output_data/*
+
+
+*.bck
+*.knit.md
+
+.DS_Store
+
+
+.scratchpad
+# Archived previous version
+ARCHIVE/
+
+# Run logs of the steps
+log.txt
+*.log.txt
+
+# The dashboard is rebuilt by 7_BuildDashboard
+DATA/7_BuildDashboard/dashboard.html
+
+# Intermediary table of 5_EvaluateHarmonisedData, all of it is in the evaluated table
+DATA/5_EvaluateHarmonisedData/harmonisedKantaAgregatedTable.tsv
+
+# Option worktrees of the fix-errors skill
+.worktrees/
+
+# Python bytecode cache
+__pycache__/
+
+# Step outputs of the eval runs of Batch_AgentMapping (rebuilt by runEval.sh; the grading is kept)
+SCRIPTS/Batch_AgentMapping/evals/runs/*/*/1_GroupCodes/
+SCRIPTS/Batch_AgentMapping/evals/runs/*/*/2_GuessLoincName/
+SCRIPTS/Batch_AgentMapping/evals/runs/*/*/3_FindConceptId/

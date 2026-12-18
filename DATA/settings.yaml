@@ -1,0 +1,13 @@
+1_Input:
+  n_records_no_value_threshold: 1000 # Pairs with fewer non-missing values than this are considered as having no values
+  n_subjects_no_value_threshold: 60 # Pairs with fewer subjects than this are considered as having no values
+5_EvaluateHarmonisedData:
+  ks_agree_threshold: 0.5 # A pair whose KS with its reference is under this AGREEs
+  ks_disagree_threshold: 0.8 # A pair whose KS is over this DISAGREEs; in between it is a WARNING
+  log10_d5_warning_threshold: 0.3 # A pair whose median is shifted by at least this |log10| (a factor 2) from its reference is a WARNING (only when both distributions are above 0)
+  range_match_margin: 1.5 # A harmonised reference range of a bin matches the reference range of the same bin of the reference when its high bound (else its low bound) is within this factor
+  range_match_pass: 0.8 # The range test passes when at least this share of the pair's records with a range match
+  range_min_records: 30 # The range test needs at least this many records of the pair with a range
+  range_min_coverage: 0.05 # ... and at least this share of the pair's records with a range
+7_BuildDashboard:
+  github_url: https://github.com/FINNGEN/kanta_lab_harmonisation_public # The commits and issues of the Change Log column link to this repository
