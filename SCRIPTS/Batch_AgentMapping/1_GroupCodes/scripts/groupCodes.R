@@ -15,7 +15,8 @@
 #   when known, else the code without its specimen prefix and `-o`). The distinct keys are clustered (Levenshtein
 #   distance normalised by length, Ward linkage) and the dendrogram is walked from the root, cutting each branch
 #   where it has at most `group_size` names and at most `max_rows` pairs (rows of the LLM table). group_path is the
-#   path of child choices (1/2) from the root to the group; group_id numbers the groups in group_path order.
+#   path of child choices (1/2) from the root to the group; group_id numbers the groups in group_path order,
+#   from `group_id_start` (1 when empty), so the groups of another run (and their cache files) keep their own ids.
 # - `n_groups` (optional): keep only that many groups, evenly spaced over the group_ids, to test on part of the pairs.
 #
 
@@ -40,6 +41,7 @@ nCodes <- if (is.null(settings$codes$n_codes)) NA_integer_ else as.integer(setti
 groupSize <- as.integer(settings$`1_GroupCodes`$group_size)
 maxRows <- if (is.null(settings$`1_GroupCodes`$max_rows)) NA_integer_ else as.integer(settings$`1_GroupCodes`$max_rows)
 nGroups <- if (is.null(settings$`1_GroupCodes`$n_groups)) NA_integer_ else as.integer(settings$`1_GroupCodes`$n_groups)
+groupIdStart <- if (is.null(settings$`1_GroupCodes`$group_id_start)) 1L else as.integer(settings$`1_GroupCodes`$group_id_start)
 linkageMethod <- "ward.D2" # average linkage gives one giant cluster and singletons (chaining)
 
 ParallelLogger::clearLoggers()
@@ -50,6 +52,7 @@ ParallelLogger::logInfo("  nCodes = ", if (is.na(nCodes)) "(all)" else nCodes)
 ParallelLogger::logInfo("  groupSize = ", groupSize)
 ParallelLogger::logInfo("  maxRows = ", if (is.na(maxRows)) "(no limit)" else maxRows)
 ParallelLogger::logInfo("  nGroups = ", if (is.na(nGroups)) "(all)" else nGroups)
+ParallelLogger::logInfo("  groupIdStart = ", groupIdStart)
 ParallelLogger::logInfo("  kantaFile = ", kantaFile)
 ParallelLogger::logInfo("  unitFixFile = ", unitFixFile)
 ParallelLogger::logInfo("  sourceLabelingDir = ", sourceLabelingDir)
@@ -300,7 +303,7 @@ if (fits(sum(keys$n_names), sum(keys$n_rows)) || nKeys == 1) {
 }
 nameGroups <- nameKeys |> dplyr::inner_join(keyGroups, by = "group_key")
 nameGroups <- nameGroups |>
-  dplyr::mutate(group_id = match(group_path, sort(unique(group_path))))
+  dplyr::mutate(group_id = groupIdStart - 1L + match(group_path, sort(unique(group_path))))
 groupSizes <- table(nameGroups$group_id)
 groupRows <- table(nameGroups$group_id[match(selected$TEST_NAME, nameGroups$TEST_NAME)])
 nOver <- sum(groupSizes > groupSize | groupRows > rowLimit)
@@ -327,7 +330,7 @@ result <- selected |>
 # dendrogram. The groups, group_id and row_id are those of the full run, so the answers of a group are the same
 # (and cached) whether it is sent alone or with all the others.
 if (!is.na(nGroups) && nGroups < length(groupSizes)) {
-  keep <- unique(round(seq(1, length(groupSizes), length.out = nGroups)))
+  keep <- groupIdStart - 1L + unique(round(seq(1, length(groupSizes), length.out = nGroups)))
   result <- result |> dplyr::filter(group_id %in% keep)
   ParallelLogger::logInfo("Kept ", length(keep), " of ", length(groupSizes), " groups (n_groups): ", nrow(result), " rows")
 }
