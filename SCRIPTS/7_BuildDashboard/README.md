@@ -149,3 +149,16 @@ None required.
 ```
 ./SCRIPTS/7_BuildDashboard/run.sh <PATH_TO_DATA> --env <ENV_NAME>
 ```
+
+## Publishing (GitHub Pages)
+
+The GitHub Action `.github/workflows/publishDashboard.yaml` builds this step from the committed `DATA/` (no earlier
+step is rerun) and publishes it to the `gh-pages` branch, on every push (a merged pull request) to:
+
+- `development`: the dashboard is copied to `development/`, replacing the previous one, so it is always the latest.
+- `master`: the dashboard is copied to a new folder `master/<YYYY-MM-DD_HHMM>_<SHA>/`, so each release is kept.
+
+`index.html` at the root of `gh-pages` links to `development/` and to every release, newest first
+(`.github/scripts/buildPagesIndex.sh`). The action can also be run by hand (`workflow_dispatch`) from either branch.
+Setting up once: in the repository Settings > Pages, set the source to the `gh-pages` branch, root folder
+(the first run creates the branch).
