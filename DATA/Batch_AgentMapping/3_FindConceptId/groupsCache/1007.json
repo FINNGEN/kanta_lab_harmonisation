@@ -1,0 +1,670 @@
+{
+  "rows": [
+    {
+      "row_id": 179,
+      "omop_concept_id": "3044242",
+      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
+      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs UNIT mmol/l, values 5.3-13 and reference_ranges [4,6] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 180,
+      "omop_concept_id": "3044242",
+      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
+      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs reference_ranges [4,6] (standard Finnish mmol/l) ; in Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 181,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi (kval) ; [Moles/volume] bcs value_missing_p 0.78% (<=80%, so quantitative despite -o) and values 5.5-15.8 matching mmol/l ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 182,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs gluk and LongName cB-Glukoosi ; [Moles/volume] bcs UNIT mmol/l, values 4.8-12.7 and reference_ranges [4,6] ; in Capillary blood bcs prefix cb- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 183,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs gluk and LongName cB-Glukoosi ; [Moles/volume] bcs values 5.2-13.9 and reference_ranges [4,6] matching mmol/l ; in Capillary blood bcs prefix cb- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 184,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs gluk in cb-glukr ; [Moles/volume] bcs UNIT mmol/l and values 4.4-6.7 ; in Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing r in glukr likely indicates rasitus (glucose tolerance test), which is not represented among the Capillary blood candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 185,
+      "omop_concept_id": "3020722",
+      "omop_concept_name": "Glucose [Moles/volume] in Dialysis fluid",
+      "reasoning": "Glucose bcs gluk and LongName Di-Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 16.1-77.9 ; in Dialysis fluid bcs prefix di-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 186,
+      "omop_concept_id": "46235168",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Blood",
+      "reasoning": "Fasting glucose bcs gluc and prefix f- (fasting) ; [Moles/volume] bcs UNIT mmol/l and reference_ranges [3.3,5.6] ; in Blood bcs prefix fb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 187,
+      "omop_concept_id": "46235168",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Blood",
+      "reasoning": "Fasting glucose bcs gluk, LongName fB-Glukoosi and prefix f- (fasting) ; [Moles/volume] bcs UNIT mmol/l, values 5-12.7 and reference_ranges [3.3,5.6] ; in Blood bcs prefix fb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 188,
+      "omop_concept_id": "46235168",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Blood",
+      "reasoning": "Fasting glucose bcs gluk, LongName fB-Glukoosi and prefix f- (fasting) ; [Moles/volume] bcs values 4.9-6.6 matching mmol/l ; in Blood bcs prefix fb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 189,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.6-7.2 ; in Serum or Plasma bcs prefix fp- (fasting plasma) ; --baseline bcs suffix -0h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 190,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 4.5-6.4 matching mmol/l ; in Serum or Plasma bcs prefix fp- ; --baseline bcs suffix -0h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 191,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.3-10.8 ; in Serum or Plasma bcs prefix fp- ; --2 hours post dose glucose bcs suffix -2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 192,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs gluk and prefix fp- (fasting) ; [Moles/volume] bcs UNIT mmol/l, value_missing_p 0% (quantitative despite -o) and values 4.6-6.9 ; in Serum or Plasma bcs prefix fp-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 193,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.5-6.9 ; in Serum or Plasma bcs prefix fp- ; --baseline bcs suffix /0",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 194,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, values 4.6-6.5 and reference_ranges [4,6] ; in Serum or Plasma bcs prefix fp- ; --baseline bcs trailing 0",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 195,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 5-7.1 and reference_ranges [4,6] matching mmol/l ; in Serum or Plasma bcs prefix fp- ; --baseline bcs trailing 0",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 196,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs glukoosi and prefix fp- (fasting) ; [Moles/volume] bcs UNIT mmol/l, values 5.1-8.3 and reference_ranges [4,6] ; in Serum or Plasma bcs prefix fp-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 197,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs glukoosi and prefix fp- (fasting) ; [Moles/volume] bcs reference_ranges [4,6] (standard Finnish mmol/l) ; in Serum or Plasma bcs prefix fp-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 198,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in glukr0 ; [Moles/volume] bcs UNIT mmol/l and values 4.6-7.1 ; in Serum or Plasma bcs prefix fp- ; --baseline bcs trailing r0 (rasitus 0h)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 199,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs gluk, LongName fS-Glukoosi and prefix fs- (fasting) ; [Moles/volume] bcs UNIT mmol/l, values 4.8-6.7 and reference_ranges [4,6] ; in Serum or Plasma bcs prefix fs-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 200,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs gluk, LongName fS-Glukoosi and prefix fs- (fasting) ; [Moles/volume] bcs values 4.8-6.7 and reference_ranges [4,6] matching mmol/l ; in Serum or Plasma bcs prefix fs-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 201,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.6-6.7 ; in Serum or Plasma bcs no specimen stated in code (standard for OGTT) ; --baseline bcs trailing 0",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 202,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, values 5.4-11.4 and reference_ranges AF[0,9.9] ; in Serum or Plasma bcs no specimen stated in code (standard for OGTT) ; --1 hour post dose glucose bcs trailing 1h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 203,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, values 4.5-9.4 and reference_ranges AF[0,8.5] ; in Serum or Plasma bcs no specimen stated in code (standard for OGTT) ; --2 hours post dose glucose bcs trailing 2h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 204,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs UNIT mmol/l, values 5-7.1 and reference_ranges [4,6.1] ; in Serum or Plasma bcs no specimen stated in code (standard routine chemistry and [4,6.1] range)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "No specimen is stated in the code, so whole Blood is possible if measured on a blood gas or POC analyser."
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "No specimen is stated in the code, so Serum, Plasma or Blood fits the missing specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 205,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "value_missing_p 100% and pos_neg_p NEG 21% indicate a qualitative glucose test (likely urine dipstick), and the candidate list contains no [Presence] or Urine glucose concept because the guess assumed quantitative Serum or Plasma glucose",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 206,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in glukr-0 ; [Moles/volume] bcs UNIT mmol/l and values 4.8-7.2 ; in Serum or Plasma bcs no specimen stated in code (standard for OGTT) ; --baseline bcs suffix -0",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 207,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in glukr-1h ; [Moles/volume] bcs UNIT mmol/l and values 6.7-14.5 ; in Serum or Plasma bcs no specimen stated in code (standard for OGTT) ; --1 hour post dose glucose bcs suffix -1h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 208,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in glukr-2h ; [Moles/volume] bcs UNIT mmol/l and values 5.3-11.7 ; in Serum or Plasma bcs no specimen stated in code (standard for OGTT) ; --2 hours post dose glucose bcs suffix -2h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 209,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in glukr0 ; [Moles/volume] bcs UNIT mmol/l and values 4.5-6.9 ; in Serum or Plasma bcs no specimen stated in code (standard for OGTT) ; --baseline bcs trailing 0",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 210,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in glukr1h ; [Moles/volume] bcs UNIT mmol/l and values 5.7-10.3 ; in Serum or Plasma bcs no specimen stated in code (standard for OGTT) ; --1 hour post dose glucose bcs trailing 1h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 211,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "glukr1valm (glukoosirasitus 1 valmistelu) with value_missing_p 100% and no unit or reference range appears to be a local patient-preparation or administrative order code rather than a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 212,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in glukras120 ; [Moles/volume] bcs UNIT mmol/l and values 5.1-9.2 ; in Serum or Plasma bcs no specimen stated in code (standard for OGTT) ; --2 hours post dose glucose bcs trailing 120 (minutes)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 213,
+      "omop_concept_id": "3020044",
+      "omop_concept_name": "Glucose [Moles/volume] in Cerebral spinal fluid",
+      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 3-5.5 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 214,
+      "omop_concept_id": "3023436",
+      "omop_concept_name": "Glucagon [Mass/volume] in Serum or Plasma",
+      "reasoning": "Glucagon bcs glkg and LongName P -Glukagoni ; [Mass/volume] bcs UNIT ng/l, values 139-337 and reference_ranges [0,209] ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 215,
+      "omop_concept_id": "3008799",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose",
+      "reasoning": "Glucose bcs glu ; [Moles/volume] bcs UNIT mmol/l and values 6.53-10.96 ; in Serum or Plasma bcs prefix p- ; --30 minutes post dose glucose bcs /30m and elevated post-glucose values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 216,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk and LongName P -Glukoosi ; [Moles/volume] bcs values 5.1-12.1 and reference_ranges [4,11] matching mmol/l (UNIT mmol at 0% unit_share is a missing /l typo) ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 217,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk and LongName P -Glukoosi ; [Moles/volume] bcs UNIT mmol/l, values 5.1-10.8 and reference_ranges [4,6] ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 218,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk and LongName P -Glukoosi ; [Moles/volume] bcs reference_ranges [4.2,6] (standard Finnish mmol/l) ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 219,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, values 4.6-7 and reference_ranges AF[0,5.3] ; in Serum or Plasma bcs prefix p- ; --baseline bcs suffix -0",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 220,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.6-9.9 ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs suffix -1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 221,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 5.8-10.1 matching mmol/l ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs suffix -1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 222,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, values 4.8-10 and reference_ranges [,7.8] ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs suffix -2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 223,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 4.8-8.9 matching mmol/l ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs suffix -2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 224,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi (kval) ; [Moles/volume] bcs UNIT mmol/l, value_missing_p 0.08% (quantitative despite -o) and values 3.8-6.6 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 225,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi (kval) ; [Moles/volume] bcs value_missing_p 26.88% (<=80%, so quantitative despite -o) and standard Finnish SI unit mmol/l ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 226,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.6-11.9 ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs suffix /2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 227,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, values 4.7-6.4 and reference_ranges AF[4,6] ; in Serum or Plasma bcs prefix p- ; --baseline bcs trailing 0",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 228,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 4.9-7.2 matching mmol/l ; in Serum or Plasma bcs prefix p- ; --baseline bcs trailing 0",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 229,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, values 5.5-12.6 and reference_ranges AF[0,11.1] ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs trailing 1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 230,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l, values 4.6-10 and reference_ranges [0,7.8] ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs trailing 2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 231,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 5.4-11.9 matching mmol/l ; in Serum or Plasma bcs prefix p- ; --2 hours post dose glucose bcs trailing 2h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 232,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in p-glukhoi ; [Moles/volume] bcs UNIT mmol/l and values 5.1-15.8 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing hoi likely denotes hoito/hoitoyksikkö (ward or POC setting), which has no specific qualifier among Serum or Plasma candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 233,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in p-glukhoi ; [Moles/volume] bcs values 5.1-13.1 matching mmol/l ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing hoi likely denotes hoito/hoitoyksikkö (ward or POC setting), which has no specific qualifier among Serum or Plasma candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 234,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs UNIT mmol/l, values 5.1-10.9 and reference_ranges [4,6] ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 235,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs values 5.1-13.6 matching mmol/l ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 236,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in p-glukp ; [Moles/volume] bcs UNIT mmol/l and values 4.6-13.1 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The trailing p may indicate pikatesti (rapid/POC test) or postprandial, neither of which has a matching candidate in Serum or Plasma."
+        }
+      ]
+    },
+    {
+      "row_id": 237,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-glukr1h ; [Moles/volume] bcs UNIT mmol/l and values 5.5-9.9 ; in Serum or Plasma bcs prefix p- ; --1 hour post dose glucose bcs trailing r1h",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 238,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs values 4.7-7.6 matching mmol/l ; in Serum or Plasma bcs prefix ps- likely represents P/S (Plasma or Serum) rather than Pharyngeal secretion given physiological plasma glucose values 4.7-7.6",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035729",
+          "reason": "If ps- truly represents Pharyngeal secretion as decoded by prefix_meaning, Body fluid would be the matching specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 239,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs standard Finnish SI unit mmol/l ; in Serum or Plasma bcs prefix pt- (patient OGTT, standardly measured in plasma/serum) ; --baseline bcs ,0",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 240,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.3-6.5 ; in Serum or Plasma bcs prefix pt- (patient OGTT, standardly measured in plasma/serum) ; --baseline bcs suffix -0",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 241,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 4.5-5.8 matching mmol/l ; in Serum or Plasma bcs prefix pt- (patient OGTT, standardly measured in plasma/serum) ; --baseline bcs suffix -0",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 242,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.4-6.5 ; in Serum or Plasma bcs prefix pt- (patient OGTT, standardly measured in plasma/serum) ; --baseline bcs suffix -0h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 243,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 5-6.6 matching mmol/l ; in Serum or Plasma bcs prefix pt- (patient OGTT, standardly measured in plasma/serum) ; --baseline bcs suffix -0h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 244,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.5-9.8 ; in Serum or Plasma bcs prefix pt- (patient OGTT, standardly measured in plasma/serum) ; --2 hours post dose glucose bcs suffix -2h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 245,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 4-9.4 matching mmol/l ; in Serum or Plasma bcs prefix pt- (patient OGTT, standardly measured in plasma/serum) ; --2 hours post dose glucose bcs suffix -2h",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 246,
+      "omop_concept_id": "3008799",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose",
+      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 7-12.2 matching mmol/l ; in Serum or Plasma bcs prefix pt- (patient OGTT, standardly measured in plasma/serum) ; --30 minutes post dose glucose bcs suffix -30",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 247,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoos (truncated glukoosi) ; [Moles/volume] bcs standard Finnish SI unit mmol/l ; in Serum or Plasma bcs prefix pt- (no specimen stated, standard routine chemistry)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054914",
+          "reason": "With 100% missing values and prefix pt-, pt-glukoos could be a truncated Pt-Glukoosirasitus (2-hour OGTT panel)."
+        },
+        {
+          "omop_concept_id": "3006893",
+          "reason": "Specimen is not specified under pt-."
+        }
+      ]
+    },
+    {
+      "row_id": 248,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in pt-glukr-0 ; [Moles/volume] bcs UNIT mmol/l and values 5.4-7.2 ; in Serum or Plasma bcs prefix pt- (patient OGTT, standardly measured in plasma/serum) ; --baseline bcs suffix -0",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 249,
+      "omop_concept_id": "3030997",
+      "omop_concept_name": "Glucose tolerance 3 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 3 hours panel bcs glu (glucose), r3 (3-hour rasitus/tolerance test), -g (glucose), prefix pt- and value_missing_p 100% ; Serum or Plasma bcs standard OGTT specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "If pt-glur3-g reports a single unextracted glucose measurement rather than a panel header."
+        }
+      ]
+    },
+    {
+      "row_id": 250,
+      "omop_concept_id": "3016244",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma",
+      "reasoning": "Insulin bcs -i paired with pt-glur3-g (same n=118, n_subjects=57 in 3h glucose-insulin tolerance test) ; [Units/volume] bcs standard Finnish insulin reporting (mU/l) ; in Serum or Plasma bcs standard OGTT/insulin specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016523",
+          "reason": "Some Finnish laboratories report insulin in pmol/l ([Moles/volume]) rather than mU/l."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "With 100% missing values and pairing with pt-glur3-g, this may be a 3-hour insulin tolerance sub-panel absent from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 251,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk and LongName S -Glukoosi ; [Moles/volume] bcs UNIT mmol/l, values 4.7-10.9 and reference_ranges AF[4,7.8] AM[4,6] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 252,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs UNIT mmol/l, values 4.5-5.8 and reference_ranges [4,6] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 253,
+      "omop_concept_id": "3035729",
+      "omop_concept_name": "Glucose [Moles/volume] in Body fluid",
+      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 7.9-108 ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 254,
+      "omop_concept_id": "3020618",
+      "omop_concept_name": "Glucose [Moles/volume] in Synovial fluid",
+      "reasoning": "Glucose bcs gluk and LongName Sy-Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 1.3-7.8 ; in Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most of the 76 rows in group 1007 mapped cleanly to LOINC glucose, fasting glucose, OGTT time-point, glucagon, and body-fluid glucose concepts, with `value_deciles` and `reference_ranges` cleanly confirming `[Moles/volume]` even where `UNIT` was absent (e.g., rows 180, 183, 188, 190, 195, 200) or mistyped as `mmol` at 0% share (row 216 `p-gluk`). Notably, `-o` codes with low missingness (rows 181 `b-gluk-o`, 192 `fp-gluk-o`, 224–225 `p-gluk-o`) clearly behaved as quantitative measurements and were mapped accordingly.\n\nTwo rows were left unmapped: row 205 (`glukoosi`, empty unit, `value_missing_p` 100%, `NEG 21%`), where the earlier guess (`Glucose [Moles/volume] in Serum or Plasma`) missed that the data reflect a qualitative test (likely urine dipstick) and the candidate pool had no `[Presence]` or `Urine` glucose concepts; and row 211 (`glukr1valm`), which appears to be a patient-preparation/administrative code (`valmistelu`) rather than a lab result. Additionally, `ps-gluk` (row 238) had a misleading decoded prefix (`Pharyngeal secretion`) despite plasma-like values `[4.7..7.6]`, and the paired rows 249–250 (`pt-glur3-g` / `pt-glur3-i`, both `n=118`, `value_missing_p=100`) highlight a candidate gap for a 3-hour glucose-and-insulin tolerance sub-panel for insulin."
+}

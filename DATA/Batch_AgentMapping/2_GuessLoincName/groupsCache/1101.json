@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 4511,
+      "loinc_name_guess": "Albumin [Presence] in Urine"
+    },
+    {
+      "row_id": 4512,
+      "loinc_name_guess": "Albumin [Presence] in Urine"
+    },
+    {
+      "row_id": 4513,
+      "loinc_name_guess": "Amphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 4514,
+      "loinc_name_guess": "Amphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 4515,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 4516,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 4517,
+      "loinc_name_guess": "Ova and parasites [Presence] in Stool"
+    },
+    {
+      "row_id": 4518,
+      "loinc_name_guess": "Candida sp [Presence] in Vaginal fluid by Wet preparation"
+    },
+    {
+      "row_id": 4519,
+      "loinc_name_guess": "Cocaine [Presence] in Urine"
+    },
+    {
+      "row_id": 4520,
+      "loinc_name_guess": "Methamphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 4521,
+      "loinc_name_guess": "Protein [Presence] in Urine"
+    },
+    {
+      "row_id": 4522,
+      "loinc_name_guess": "Amyloid A [Presence] in Tissue"
+    },
+    {
+      "row_id": 4523,
+      "loinc_name_guess": "Albumin [Presence] in Urine"
+    },
+    {
+      "row_id": 4524,
+      "loinc_name_guess": "Albumin [Presence] in Urine"
+    },
+    {
+      "row_id": 4525,
+      "loinc_name_guess": "Albumin [Presence] in Urine"
+    },
+    {
+      "row_id": 4526,
+      "loinc_name_guess": "Amphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 4527,
+      "loinc_name_guess": "Amphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 4528,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 4529,
+      "loinc_name_guess": "Barbiturates [Presence] in Urine"
+    },
+    {
+      "row_id": 4530,
+      "loinc_name_guess": "Hemosiderin [Presence] in Urine"
+    },
+    {
+      "row_id": 4531,
+      "loinc_name_guess": "Isoniazid [Presence] in Urine"
+    },
+    {
+      "row_id": 4532,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 4533,
+      "loinc_name_guess": "Cocaine [Presence] in Urine"
+    },
+    {
+      "row_id": 4534,
+      "loinc_name_guess": "Cocaine [Presence] in Urine"
+    },
+    {
+      "row_id": 4535,
+      "loinc_name_guess": "Methamphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 4536,
+      "loinc_name_guess": "Methylenedioxymethamphetamine [Presence] in Urine"
+    },
+    {
+      "row_id": 4537,
+      "loinc_name_guess": "Protein [Presence] in Urine"
+    }
+  ],
+  "reflection": "This group consists almost entirely of qualitative (`kval` / `-O`) tests, mostly urine dipstick analytes and urine drugs of abuse. Key observations: (1) Placeholder units like `estimate` and `form` appear with all-zero deciles (`[0, 0, ...]`) or low integers (`[1, 1, ..., 2]`) representing ordinal/semi-quantitative dipstick grades, making `evidence_level` look like `name+unit+values` for what is functionally a `[Presence]` test; flagging `estimate` and `form` as non-quantitative markers would prevent misinterpreting them as numeric concentration units. (2) Several local codes (`albumiini(kval)`, `asetoniaineet(kval)`, `proteiini(kval)`, `amfetamiini`, `kokaiini,kval`, `metamfetamiini`) omit the `u-` specimen prefix despite being standard urine screens, and `u-asetoniaineet(kval),eitil` carries a non-clinical administrative tag (`eitil`). (3) `ts-aa-o` has a slight specificity mismatch between its mnemonic (`aa` = Amyloid A) and the generic `LongName` (`Ts-Amyloidi (kval)`), while `fl-candidanatiivi(kval)` encodes both specimen (`fl` = vaginal discharge) and method (`natiivi` = wet mount)."
+}

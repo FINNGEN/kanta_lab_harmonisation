@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "row_id": 579,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 580,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Arterial plasma"
+    },
+    {
+      "row_id": 581,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Arterial plasma"
+    },
+    {
+      "row_id": 582,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 583,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 584,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 585,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 586,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma"
+    },
+    {
+      "row_id": 587,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma"
+    },
+    {
+      "row_id": 588,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Capillary blood"
+    },
+    {
+      "row_id": 589,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Capillary blood"
+    },
+    {
+      "row_id": 590,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Capillary plasma"
+    },
+    {
+      "row_id": 591,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Dialysis fluid"
+    },
+    {
+      "row_id": 592,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 593,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 594,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 595,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 596,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 597,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 598,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 599,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma"
+    },
+    {
+      "row_id": 600,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Mixed venous blood"
+    },
+    {
+      "row_id": 601,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Mixed venous blood"
+    },
+    {
+      "row_id": 602,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Mixed venous blood"
+    },
+    {
+      "row_id": 603,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Mixed venous blood"
+    },
+    {
+      "row_id": 604,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 605,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 606,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 607,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 608,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Venous plasma"
+    },
+    {
+      "row_id": 609,
+      "loinc_name_guess": "Calcium.ionized [Moles/volume] in Venous plasma"
+    }
+  ],
+  "reflection": "This group consists entirely of ionized calcium variants, highlighting several recurring Finnish-to-LOINC ambiguities: (1) Unrecognized prefixes in prefix_meaning such as ap- (arterial plasma), cp- (capillary plasma), vp- (venous plasma), and mb- (mixed venous blood, evident from mb-ca(7.4) and mb-ca-ion having ~50 measurements per patient across 51 subjects); adding these vascular plasma and mixed-venous prefixes to the prefix decoder would prevent missed specimens. (2) Uncoded local suffixes like -vt (actual pH/temperature), -a (aktuaalinen), -hoi (point-of-care/ward), and -pf, as well as the bare ca++ and kalsium(7.4) codes without specimen prefixes, where Serum or Plasma had to be assumed as the default system. (3) The Finnish convention where fP-Ca-Ion (row 592, fp-ca-ion.) often implies pH 7.4 standardization in national practice even without '7.4' in the mnemonic, whereas fp-ca-iona explicitly marks actual pH; because the code itself omits '7.4', both were mapped without the pH 7.4 qualifier, which may require clinical verification during candidate selection."
+}

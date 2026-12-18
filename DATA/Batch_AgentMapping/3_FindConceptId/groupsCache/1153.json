@@ -1,0 +1,729 @@
+{
+  "rows": [
+    {
+      "row_id": 6761,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: local clinical/administrative order bundle for Type 2 diabetes annual check-up (aikuistyypindiabetes,vuosikontrolli), no matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6762,
+      "omop_concept_id": "36204323",
+      "omop_concept_name": "Chromosome analysis in Amniotic fluid or Chorionic villus sample by Microarray",
+      "reasoning": "Chromosome analysis bcs analyte_meaning Molekyylikaryotyypitys, synnynnäiset poikkeavuudet (array) and code mksyn ; in Amniotic fluid or Chorionic villus sample bcs prefix am- (Amniotic fluid) ; by Microarray bcs analyte_meaning (array)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6763,
+      "omop_concept_id": "3049172",
+      "omop_concept_name": "Sequence variation panel - Blood or Tissue by Molecular genetics method",
+      "reasoning": "Sequence variation panel bcs geenipaneelitutkimus ; in Blood or Tissue bcs prefix b- and verestä (Blood) ; by Molecular genetics method bcs gene panel testing uses molecular genetics",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038762",
+          "reason": "Generic Genetic disease DNA analysis panel without adding Sequence variation or Tissue, though lacks Blood specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 6764,
+      "omop_concept_id": "36031851",
+      "omop_concept_name": "Klebsiella aerogenes DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Klebsiella aerogenes DNA bcs klebsiellaaerogenes (DNA not stated) ; [Presence] bcs qualitative organism test ; by NAA with non-probe detection bcs no methodless K. aerogenes blood candidate exists ; in Positive blood culture bcs prefix b- (Blood) and no plain Blood K. aerogenes candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states Blood (b-) rather than Positive blood culture, and does not state DNA or NAA with non-probe detection; plain Blood K. aerogenes [Presence] is missing from candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 6765,
+      "omop_concept_id": "42868508",
+      "omop_concept_name": "Klebsiella oxytoca DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Klebsiella oxytoca DNA bcs klebsiellaoxytoca (DNA not stated) ; [Presence] bcs pos_neg_p NEG 98% ; in Blood bcs prefix b- ; by NAA with probe detection bcs only Blood candidate for K. oxytoca",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203577",
+          "reason": "If the test is performed on a Positive blood culture rather than directly on Blood."
+        },
+        {
+          "omop_concept_id": "1001702",
+          "reason": "If performed on Positive blood culture by NAA with probe detection."
+        }
+      ]
+    },
+    {
+      "row_id": 6766,
+      "omop_concept_id": "36031722",
+      "omop_concept_name": "Klebsiella pneumoniae+Klebsiella variicola+Klebsiella quasipneumoniae DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Klebsiella pneumoniae+Klebsiella variicola+Klebsiella quasipneumoniae DNA bcs klebsiellapneumoniaegroup (Klebsiella pneumoniae complex/group; DNA not stated) ; [Presence] bcs pos_neg_p NEG 92% and A[22] ; by NAA with non-probe detection bcs only K. pneumoniae group candidate ; in Positive blood culture bcs prefix b- (no direct Blood candidate exists for K. pneumoniae group)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204423",
+          "reason": "If the assay targets only Klebsiella pneumoniae rather than the broader K. pneumoniae complex."
+        }
+      ]
+    },
+    {
+      "row_id": 6767,
+      "omop_concept_id": "1091107",
+      "omop_concept_name": "Blood smear finding [Identifier] in Blood",
+      "reasoning": "Blood smear finding bcs LongName B -Solujen morfologinen tarkastelu and morfo ; [Identifier] bcs qualitative morphology examination and UNIT form ; in Blood bcs prefix b-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018760",
+          "reason": "Same concept with by Light microscopy (998,290 records), though method is not stated in code."
+        },
+        {
+          "omop_concept_id": "3031750",
+          "reason": "Smear morphology panel - Blood if b-morfo orders a multi-component morphology panel."
+        }
+      ]
+    },
+    {
+      "row_id": 6768,
+      "omop_concept_id": "1091107",
+      "omop_concept_name": "Blood smear finding [Identifier] in Blood",
+      "reasoning": "Blood smear finding bcs LongName B -Solujen morfologinen tarkastelu and morfo ; [Identifier] bcs qualitative morphology examination and N[677];A[30] ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018760",
+          "reason": "Same concept with by Light microscopy (998,290 records), though method is not stated in code."
+        },
+        {
+          "omop_concept_id": "3031750",
+          "reason": "Smear morphology panel - Blood if b-morfo orders a multi-component morphology panel."
+        }
+      ]
+    },
+    {
+      "row_id": 6769,
+      "omop_concept_id": "1091107",
+      "omop_concept_name": "Blood smear finding [Identifier] in Blood",
+      "reasoning": "Blood smear finding bcs solujenmorfologinentarkastelu ; [Identifier] bcs qualitative morphological examination ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018760",
+          "reason": "Same concept with by Light microscopy (998,290 records), though method is not stated in code."
+        },
+        {
+          "omop_concept_id": "3031750",
+          "reason": "Smear morphology panel - Blood if this code orders a panel."
+        }
+      ]
+    },
+    {
+      "row_id": 6770,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs verensokeri (blood glucose) ; [Moles/volume] bcs value_deciles [5.9..17.3] fit mmol/L ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6771,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp ; [Mass/volume] bcs UNIT mg/l and value_deciles [5..42] ; in Serum or Plasma bcs no specimen stated in code (Serum or Plasma is standard for routine chemistry)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood since specimen is unstated and an appointment-taken occupational health CRP could be whole blood."
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "If taken as a capillary point-of-care test during the appointment."
+        }
+      ]
+    },
+    {
+      "row_id": 6772,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp ; [Mass/volume] bcs pos_neg_p BELOW 82% indicates quantitative numeric reporting cut at detection limit (standard mg/L in Finland) ; in Serum or Plasma bcs no specimen stated in code (Serum or Plasma is standard for routine chemistry)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood since specimen is not stated in code."
+        }
+      ]
+    },
+    {
+      "row_id": 6773,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: local clinical/administrative order bundle for diabetic annual check-up (diabeetikonvuosikontrolli), no matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6774,
+      "omop_concept_id": "37021550",
+      "omop_concept_name": "Renin [Units/volume] in Plasma --upright",
+      "reasoning": "Renin bcs renin and LongName Reniini ; [Units/volume] bcs UNIT mu/l (matches target_unit 10*-3.[iU]/L), value_deciles [5.6..218.4], and reference_ranges AF[4.4,46.1] ; in Plasma bcs prefix fp- (Fasting plasma) ; --upright bcs suffix -p and LongName pysty",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6775,
+      "omop_concept_id": "37021550",
+      "omop_concept_name": "Renin [Units/volume] in Plasma --upright",
+      "reasoning": "Renin bcs renin and LongName Reniini ; [Units/volume] bcs value_deciles [3.3..183.1] and reference_ranges AF[4.4,46.1] AM[4.4,46.1] match mU/L ; in Plasma bcs prefix fp- (Fasting plasma) ; --upright bcs suffix -p and LongName pysty",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6776,
+      "omop_concept_id": "3049172",
+      "omop_concept_name": "Sequence variation panel - Blood or Tissue by Molecular genetics method",
+      "reasoning": "Sequence variation panel bcs geenipaneeli ; in Blood or Tissue bcs veri (Blood) ; by Molecular genetics method bcs gene panel testing uses molecular genetics",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038762",
+          "reason": "Generic Genetic disease DNA analysis panel without adding Tissue or Sequence variation, though lacks Blood specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 6777,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a specific laboratory test: generic genetics request/order (genetiikanyleispyyntö), no matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6778,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: preparation step for oral glucose tolerance test (gluk-r,rasituksenvalmistelut), no matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6779,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpvnho+ainanestepapa (HPV NAA + liquid-based Pap cytology; high-risk genotypes inferred from screening) ; in Cervix bcs gynekologinenirtosolunäyte",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies hpvnho without explicitly stating high-risk genotypes."
+        }
+      ]
+    },
+    {
+      "row_id": 6780,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpvnho+tarvnestepapa (HPV NAA + conditional liquid-based Pap cytology) ; in Cervix bcs gynekologinenirtosolunäyte",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies reflex/conditional cytology (tarvnestepapa) and does not explicitly state high-risk genotypes."
+        }
+      ]
+    },
+    {
+      "row_id": 6781,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini ; [Mass/volume] bcs value_deciles [118..156] fit g/L ; in Blood bcs no specimen stated in code (Blood is standard for Hemoglobin)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6782,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpv+nestepapayhdistelmä (HPV + liquid-based Pap combination) ; in Cervix bcs nestepapa (gynecological cytology)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly state high-risk genotypes."
+        }
+      ]
+    },
+    {
+      "row_id": 6783,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpvjaehdollinennestepapa (HPV and conditional liquid-based Pap) ; in Cervix bcs nestepapa (gynecological cytology)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies conditional/reflex cytology and does not explicitly state high-risk genotypes."
+        }
+      ]
+    },
+    {
+      "row_id": 6784,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpvjanestepapa-yhdistelmä (HPV and liquid-based Pap combination) ; in Cervix bcs nestepapa (gynecological cytology)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly state high-risk genotypes."
+        }
+      ]
+    },
+    {
+      "row_id": 6785,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpvnho,nestepapa (HPV NAA + liquid-based Pap) ; in Cervix bcs nestepapa (gynecological cytology)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly state high-risk genotypes."
+        }
+      ]
+    },
+    {
+      "row_id": 6786,
+      "omop_concept_id": "4213739",
+      "omop_concept_name": "Cardiovascular stress test using treadmill",
+      "reasoning": "Cardiovascular stress test bcs klr and LongName Kliininen rasituskoe, työjohteinen ; using treadmill bcs -tjj and LongName juoksumatto",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098518",
+          "reason": "Progressive exercise test on treadmill if cardiovascular/ECG monitoring is not assumed."
+        }
+      ]
+    },
+    {
+      "row_id": 6787,
+      "omop_concept_id": "4065416",
+      "omop_concept_name": "Exercise tolerance test",
+      "reasoning": "Exercise tolerance test bcs klr-vap and LongName Kliininen rasituskoe, vapaa rasitus (no modality or EKG stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4261794",
+          "reason": "Electrocardiogram with exercise test (220,900 records), as Kliininen rasituskoe routinely includes ECG."
+        },
+        {
+          "omop_concept_id": "4098049",
+          "reason": "Progressive exercise test."
+        }
+      ]
+    },
+    {
+      "row_id": 6788,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis bcs kolonoskopianäyte,suolistosyöpäseulonta (colonoscopy biopsy sample in CRC screening) ; Colon Endoscopy bcs kolonoskopianäyte ; note: chosen out-of-target concept (in_target=FALSE) because no in-target candidate covers general colon endoscopy biopsy histopathology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42527793",
+          "reason": "In-target Cancer pathology panel - Colorectal cancer specimen, though screening biopsies are not necessarily colorectal cancer resection specimens."
+        },
+        {
+          "omop_concept_id": "3034079",
+          "reason": "In-target Colonoscopy Study observation Narrative, though this code is for the tissue sample rather than the endoscopy procedure."
+        }
+      ]
+    },
+    {
+      "row_id": 6789,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA bcs truncated middleeastrespiratorysyndro (RNA not stated) ; [Presence] bcs qualitative organism test ; in Respiratory system specimen bcs no specimen stated in code ; by NAA with probe detection bcs no plain methodless MERS-CoV candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "647635",
+          "reason": "In Specimen (no respiratory specimen assumed), though out-of-target (in_target=FALSE) and specifies non-probe detection."
+        },
+        {
+          "omop_concept_id": "1260096",
+          "reason": "In Specimen, though specifies Neutralization test rather than diagnostic PCR."
+        }
+      ]
+    },
+    {
+      "row_id": 6790,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA bcs middleeastrespiratorysyndromecoronavirus(mers-cov (RNA not stated) ; [Presence] bcs pos_neg_p NEG 2% ; in Respiratory system specimen bcs no specimen stated in code ; by NAA with probe detection bcs no plain methodless MERS-CoV candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "647635",
+          "reason": "In Specimen (no respiratory specimen assumed), though out-of-target (in_target=FALSE) and specifies non-probe detection."
+        },
+        {
+          "omop_concept_id": "1260096",
+          "reason": "In Specimen, though specifies Neutralization test rather than diagnostic PCR."
+        }
+      ]
+    },
+    {
+      "row_id": 6791,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA bcs middleeastrespiratorysyndromecoronavirus(mers-cov) (RNA not stated) ; [Presence] bcs pos_neg_p NEG 96% ; in Respiratory system specimen bcs no specimen stated in code ; by NAA with probe detection bcs no plain methodless MERS-CoV candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "647635",
+          "reason": "In Specimen (no respiratory specimen assumed), though out-of-target (in_target=FALSE) and specifies non-probe detection."
+        },
+        {
+          "omop_concept_id": "1260096",
+          "reason": "In Specimen, though specifies Neutralization test rather than diagnostic PCR."
+        }
+      ]
+    },
+    {
+      "row_id": 6792,
+      "omop_concept_id": "3966310",
+      "omop_concept_name": "Neurofilament light chain [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Neurofilament light chain bcs neurofilamentti,kevytketju ; [Mass/volume] bcs value_deciles [4.99..41.1] fit pg/mL (ng/L) ; in Serum or Plasma bcs prefix p- and plasman ; by Immunoassay bcs only Serum/Plasma NfL LOINC candidate (method unstated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6793,
+      "omop_concept_id": "3043090",
+      "omop_concept_name": "Cervical AndOr vaginal cytology study",
+      "reasoning": "Cervical AndOr vaginal cytology study bcs gynekologinenirtosolunäyte (gynecological cytology sample) and A[83] ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007405",
+          "reason": "General categories [Interpretation] of Cervical or vaginal smear or scraping by Cyto stain (1,660,520 records), adds Cyto stain."
+        },
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Microscopic observation [Identifier] in Cervix by Cyto stain (2,280,550 records)."
+        }
+      ]
+    },
+    {
+      "row_id": 6794,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg,sisältäentietokoneanalyysin and N[226] (12 lead is not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel, as Finnish Pt-EKG is typically a 12-lead resting ECG."
+        }
+      ]
+    },
+    {
+      "row_id": 6795,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekgsis[lt[entietokoneanalyysin (encoding-corrupted sisältäen) and N[183] (12 lead is not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel, as Finnish Pt-EKG is typically a 12-lead resting ECG."
+        }
+      ]
+    },
+    {
+      "row_id": 6796,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekgsisältäentietokoneanalyysin and N[129] (12 lead is not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel, as Finnish Pt-EKG is typically a 12-lead resting ECG."
+        }
+      ]
+    },
+    {
+      "row_id": 6797,
+      "omop_concept_id": "40492338",
+      "omop_concept_name": "Cardiopulmonary exercise test",
+      "reasoning": "Cardiopulmonary exercise test bcs pt-kliininenrasituskoe,spiroergometria (no bicycle/arm modality stated in code; no LOINC equivalent in candidates)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6798,
+      "omop_concept_id": "4094501",
+      "omop_concept_name": "Cardiovascular stress test using bicycle ergometer",
+      "reasoning": "Cardiovascular stress test bcs pt-kliininenrasituskoe,työjohteinen ; using bicycle ergometer bcs pyöräergometria",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098347",
+          "reason": "Progressive exercise test on bicycle if cardiovascular/ECG monitoring is not assumed."
+        }
+      ]
+    },
+    {
+      "row_id": 6799,
+      "omop_concept_id": "3044649",
+      "omop_concept_name": "Blood type and Indirect antibody screen panel - Blood",
+      "reasoning": "Blood type and Indirect antibody screen panel bcs sprneuvolanäytteet (Finnish Red Cross Blood Service maternity clinic blood group and antibody screening) and N[82] ; in Blood bcs standard specimen for blood typing (prefix Pt-)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044630",
+          "reason": "ABO and Rh group panel - Blood if antibody screen is not part of this code."
+        },
+        {
+          "omop_concept_id": "1761394",
+          "reason": "Routine prenatal assessment panel if it represents a broader prenatal order."
+        }
+      ]
+    },
+    {
+      "row_id": 6800,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search did not return the right panel concept: Finnish prenatal infection screen (raskaudenaikaineninfektioseula,seerumista) tests HIV, HBV and Syphilis in Serum; candidates only offer Hep B+C panel (3966606), broad Routine prenatal assessment panel (1761394), or out-of-target Sexually transmitted blood borne infections panel by Immunoassay (646145).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6801,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs ige-2,pölyryhmä,seulonta (house dust allergen group screen) ; [Units/volume] bcs UNIT u/ml and value_deciles [0.01..4.5] matching kU/L ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Finnish code specifies a dust allergen mix/group (pölyryhmä, seulonta) rather than single house dust allergen."
+        }
+      ]
+    },
+    {
+      "row_id": 6802,
+      "omop_concept_id": "36031523",
+      "omop_concept_name": "Indoor respiratory allergen IgE panel - Serum",
+      "reasoning": "Indoor respiratory allergen IgE panel bcs ige-sse,pölyryhmä,seulontajaerittely (dust group screening and differentiation panel) ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041250",
+          "reason": "Core respiratory allergens panel - Serum if broader respiratory allergens are included."
+        },
+        {
+          "omop_concept_id": "3021147",
+          "reason": "If only the quantitative screening result is reported on this row."
+        }
+      ]
+    },
+    {
+      "row_id": 6803,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search did not return the right panel concept: Finnish prenatal infection screen (s-raskaudenaikaisetinfektioseulonnat) tests HIV, HBV and Syphilis in Serum; candidates lack this prenatal infection screening panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6804,
+      "omop_concept_id": "3004501",
+      "omop_concept_name": "Glucose [Mass/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs verensokeri ; [Mass/volume] bcs value_deciles [74..95] fit mg/dL ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6805,
+      "omop_concept_id": "3036551",
+      "omop_concept_name": "Spermatozoa [Morphology] in Semen",
+      "reasoning": "Spermatozoa bcs prefix sp- (Sperm/semen) ; [Morphology] bcs morfo and analyte_meaning Solujen morfologinen tarkastelu ; in Semen bcs prefix sp-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37398286",
+          "reason": "Sperm morphology: % normal if reported quantitatively as percentage normal."
+        },
+        {
+          "omop_concept_id": "3049875",
+          "reason": "Spermatozoa morphology panel if ordered as a multi-part panel."
+        }
+      ]
+    },
+    {
+      "row_id": 6806,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhteellinentiheys ; of Urine bcs value_deciles [1.01..1.025] and reference_ranges [1,1.03] fit urine specific gravity (specimen not stated in code; no method stated)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046619",
+          "reason": "Specific gravity of Specimen, since Urine is not explicitly stated in the code."
+        },
+        {
+          "omop_concept_id": "3000330",
+          "reason": "Specific gravity of Urine by Test strip (125M records) if performed by dipstick."
+        }
+      ]
+    },
+    {
+      "row_id": 6807,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhteellinentiheys(kval) ; of Urine bcs value_deciles [1.011..1.029] and reference_ranges AF[1,1.03] fit urine specific gravity (specimen and strip method not explicitly stated, and 0.001 increments do not fit manual strip)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000330",
+          "reason": "Specific gravity of Urine by Test strip if (kval) denotes dipstick urinalysis."
+        },
+        {
+          "omop_concept_id": "3039919",
+          "reason": "Specific gravity of Urine by Automated test strip, matching 0.001 increments and (kval)."
+        }
+      ]
+    },
+    {
+      "row_id": 6808,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis bcs ts-kolonoskopianäyte,suolistosyöpäseulonta (Tissue prefix ts- + colonoscopy biopsy sample in CRC screening) ; Colon Endoscopy bcs kolonoskopianäyte ; note: chosen out-of-target concept (in_target=FALSE) because no in-target candidate covers general colon endoscopy biopsy histopathology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42527793",
+          "reason": "In-target Cancer pathology panel - Colorectal cancer specimen, though screening biopsies are not necessarily colorectal cancer resection specimens."
+        },
+        {
+          "omop_concept_id": "3034079",
+          "reason": "In-target Colonoscopy Study observation Narrative, though ts- explicitly indicates a Tissue specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 6809,
+      "omop_concept_id": "1002418",
+      "omop_concept_name": "Chromosome analysis in Blood or Tissue by Microarray",
+      "reasoning": "Chromosome analysis bcs LongName Molekyylikaryotyypitys, synnynnäiset poikkeavuudet (array) and code mksyn ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Microarray bcs LongName (array)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6810,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhteellinentiheys(ominaispaino) and value_deciles [1.009..1.025] ; of Urine bcs prefix u- (no method stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6811,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhteellinentiheys,osatutkimus and value_deciles [1.01..1.025] ; of Urine bcs prefix u- (no method stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6812,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: administrative spare/reserve specimen request for cerebrospinal fluid (varanäytepyyntö,likvori).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6813,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: administrative spare/reserve specimen request for serum (varanäytepyyntö,seerumi).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6814,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs verenkuva+konediffi (blood count + automated differential) ; Blood bcs verenkuva",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6815,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: local clinical/administrative order bundle for hypertension check-up (verenpainetauti,laajakontrolli), no matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6816,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs verensokeri ; [Moles/volume] bcs value_deciles [5.1..10.8] fit mmol/L ; in Blood bcs verensokeri and tk:ntekemä (health-center performed POC/whole blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Glucose [Moles/volume] in Serum or Plasma if health center sends/analyzes plasma glucose."
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Glucose [Moles/volume] in Serum, Plasma or Blood if specimen type varies."
+        }
+      ]
+    },
+    {
+      "row_id": 6817,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs virtsatutkimus(vo:nyhteydessäotettu),tth (appointment-taken occupational health urine screening) and N[95] ; Urine bcs virtsatutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036941",
+          "reason": "Urinalysis complete panel - Urine if microscopy is also included."
+        }
+      ]
+    },
+    {
+      "row_id": 6818,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search did not return the right panel concept: Finnish maternity clinic infection screening package (äitiysneuvoloideninfektioseulontapaketti) tests HIV, HBV and Syphilis; candidates lack this prenatal infection screening panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6819,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search did not return the right panel concept: Finnish maternity clinic infection screening package in serum (äitiysneuvoloideninfektioseulontapaketti,seerumista) tests HIV, HBV and Syphilis; candidates lack this prenatal infection screening panel.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 1153, most rows could be mapped cleanly, including routine chemistry with quantitative value validation (such as `s-verensokeri` row 6804 where deciles `[74..95]` proved `mg/dL` `[Mass/volume]` rather than `mmol/L`, and `fp-renin-p` rows 6774-6775 where values/reference ranges `[4.4, 46.1]` confirmed `mU/L` `[Units/volume]`).\n\nSeveral rows were left unmapped because they are non-laboratory clinical check-up bundles or administrative orders (`6761`, `6773`, `6777`, `6778`, `6812`, `6813`, `6815`). Four rows (`6800`, `6803`, `6818`, `6819`) representing the Finnish prenatal infection screening package (HIV, HBV, Syphilis) were left unmapped because the candidate pool lacked a matching prenatal infection panel (offering only Hep B+C, broad prenatal assessment, or an out-of-target STI panel).\n\nTwo colonoscopy biopsy screening rows (`6788`, `6808`) were mapped to an out-of-target (`in_target = FALSE`) LOINC concept (`646837` *Histopathological diagnosis Colon Endoscopy*) because no in-target candidate represents general colonoscopic biopsy histopathology. Candidate gaps also forced low-certainty method/specimen choices for `b-klebsiella*` (`6764`-`6766`) and truncated `MERS-CoV` rows (`6789`-`6791`), where plain methodless `[Presence]` concepts in `Blood` or `Specimen` were absent from the retrieved candidates."
+}

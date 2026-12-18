@@ -1,0 +1,598 @@
+{
+  "rows": [
+    {
+      "row_id": 763,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because no candidate in the table represents a Choriogonadotropin.beta subunit.free/Choriogonadotropin ratio or any Choriogonadotropin ratio reported in % (hcgbsuh = free beta-hCG/hCG ratio, UNIT %, deciles 2-53.8).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 764,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because no candidate in the table represents a Choriogonadotropin.beta subunit.free/Choriogonadotropin ratio (hcgbsuh = free beta-hCG/hCG ratio).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 765,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate (actual) bcs ahco3 in ab-ahco3vt ; [Moles/volume] bcs value_deciles 18.8-29.2 match mmol/l ; in Arterial blood bcs ab prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 766,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st in ab-hco3-st (suffix -st here means standard bicarbonate, not stability) ; [Moles/volume] bcs UNIT mmol/l and ref range 22-26 ; in Arterial blood bcs ab prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 767,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st in ab-hco3-st ; [Moles/volume] bcs Finnish standard bicarbonate is reported in mmol/l (no unit/values in row) ; in Arterial blood bcs ab prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 768,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs shco3 in ab-shco3 ; [Moles/volume] bcs UNIT mmol/l and ref range 22-26 ; in Arterial blood bcs ab prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 769,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs shco3 in ab-shco3 ; [Moles/volume] bcs value_deciles 19.4-31.6 and ref range 22-26 match mmol/l ; in Arterial blood bcs ab prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 770,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs shco3 in ap-shco3 ; [Moles/volume] bcs UNIT mmol/l and deciles 21-29 ; in Arterial blood bcs ap means arterial plasma blood gas (no Arterial plasma standard bicarbonate candidate exists, Arterial blood preserves arterial source and standard calculation over generic Plasma 0-count concept 42868453; cf. ref range behavior of blood gas standard bicarbonate).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868453",
+          "reason": "Matches Plasma specimen and standard bicarbonate, though loses the Arterial specifier from ap-."
+        }
+      ]
+    },
+    {
+      "row_id": 771,
+      "omop_concept_id": "3033236",
+      "omop_concept_name": "Creatine kinase.MB [Mass/volume] in Blood",
+      "reasoning": "Creatine kinase.MB bcs ckmbm in b-ckmbmv ; [Mass/volume] bcs m (mass) in ckmbm and value_deciles 1.1-4.5 (BELOW 34%) match ug/l ; in Blood bcs b prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 772,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in b-hb-hoi ; [Mass/volume] bcs value_deciles 104-149 match g/l ; in Blood bcs b prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 773,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in b-hb-poc ; [Mass/volume] bcs value_deciles 109-145 match g/l ; in Blood bcs b prefix (no POC method candidate exists for Blood Hb, poc denotes point-of-care setting).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 774,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in b-hb-pt ; [Mass/volume] bcs UNIT g/l and ref ranges AF 117-155, AM 134-167 ; in Blood bcs b prefix (no rapid test method candidate exists for Blood Hb).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 775,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in b-hb-pt ; [Mass/volume] bcs value_deciles 102-161 and ref ranges match g/l ; in Blood bcs b prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 776,
+      "omop_concept_id": "3018738",
+      "omop_concept_name": "Hemoglobin F/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin F/Hemoglobin.total bcs hbf in b-hbfvol ; fraction/% bcs quantitative assay indicated by BELOW 94% in pos_neg_p and N[75] (normal adult HbF below reporting limit) ; in Blood bcs b prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix vol is ambiguous (possibly volume/fraction); no unit or numeric values are present in this row."
+        }
+      ]
+    },
+    {
+      "row_id": 777,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in b-hbhoi ; [Mass/volume] bcs UNIT g/l and deciles 98-159 ; in Blood bcs b prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 778,
+      "omop_concept_id": "36659666",
+      "omop_concept_name": "Hemoglobin panel - Blood by HPLC",
+      "reasoning": "Hemoglobin panel bcs hbhplc represents the Hb fractionation panel ; in Blood bcs b prefix ; by HPLC bcs hplc in b-hbhplc",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049862",
+          "reason": "Could apply if b-hbhplc reports only the HPLC pattern interpretation rather than ordering the panel."
+        }
+      ]
+    },
+    {
+      "row_id": 779,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because bm-bpvalm (bone marrow biopsy/smear preparation) states no specific stain, while every Bone marrow candidate requires a specific stain (Giemsa, Wright Giemsa, Iron, etc.) and the generic light microscopy concept is absent from candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 780,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs hb in cb-hb-v ; [Mass/volume] bcs value_deciles 96-153 match total Hb in g/l (contradicting decoded -v suffix free) ; in Capillary blood bcs cb prefix ; no oximetry method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 781,
+      "omop_concept_id": "3004490",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Capillary blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st in cb-hco3-st ; [Moles/volume] bcs UNIT mmol/l and ref range 22-26 ; in Capillary blood bcs cb prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 782,
+      "omop_concept_id": "3004490",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Capillary blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st in cb-hco3-st ; [Moles/volume] bcs ref range AF[22,26] matches mmol/l ; in Capillary blood bcs cb prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 783,
+      "omop_concept_id": "3004490",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Capillary blood",
+      "reasoning": "Bicarbonate standard bcs hco3st in cp-hco3st ; [Moles/volume] bcs UNIT mmol/l and deciles 20-26 ; in Capillary blood bcs cp denotes capillary plasma blood gas (no Capillary plasma candidate exists, Capillary blood preserves capillary specimen over generic Plasma 42868453).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868453",
+          "reason": "Matches Plasma specimen and standard bicarbonate, though loses the Capillary specifier from cp-."
+        }
+      ]
+    },
+    {
+      "row_id": 784,
+      "omop_concept_id": "3012471",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs hb-hum (human hemoglobin in feces, iFOBT) ; [Presence] bcs value_missing_p 100 and NEG 55% ; in Stool bcs f prefix ; by Immunoassay bcs hum specifies human-specific immunochemical hemoglobin assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016251",
+          "reason": "Plainer concept without .lower and Immunoassay if hum is not treated as implying immunochemical method."
+        }
+      ]
+    },
+    {
+      "row_id": 785,
+      "omop_concept_id": "3024622",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Presence] in Stool --2nd specimen",
+      "reasoning": "Hemoglobin.gastrointestinal bcs hb in f-hb-o2 ; [Presence] bcs -o suffix and POS 18%, NEG 82% ; in Stool bcs f prefix ; --2nd specimen bcs 2 in -o2",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 786,
+      "omop_concept_id": "3011473",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Presence] in Stool --3rd specimen",
+      "reasoning": "Hemoglobin.gastrointestinal bcs hb in f-hb-o3 ; [Presence] bcs -o suffix, value_missing_p 100, and NEG 73% ; in Stool bcs f prefix ; --3rd specimen bcs 3 in -o3",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 787,
+      "omop_concept_id": "3012471",
+      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
+      "reasoning": "Hemoglobin.gastrointestinal.lower bcs hhb (human hemoglobin immunochemical assay) in f-hhb-ox3 ; [Presence] bcs -o suffix and value_missing_p 100 ; in Stool bcs f prefix ; by Immunoassay bcs hhb (human Hb FIT); x3 indicates 3-specimen series (no 3-sample panel in candidates).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016251",
+          "reason": "Plainer qualitative stool hemoglobin concept without .lower and Immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 788,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hbsag in hbsag-o/ko ; [Presence] bcs -o suffix and value_missing_p 100 ; in Serum bcs no specimen stated in code (Serum is standard Finnish specimen for HBsAg; /ko denotes exposed person in blood exposure protocol) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019510",
+          "reason": "Serum or Plasma specimen matches unstated specimen better, though adds unstated Immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 789,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hbsag in hbsag-o/lä ; [Presence] bcs -o suffix and value_missing_p 100 ; in Serum bcs no specimen stated in code (/lä denotes source patient in blood exposure protocol) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019510",
+          "reason": "Serum or Plasma specimen matches unstated specimen better, though adds unstated Immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 790,
+      "omop_concept_id": "3042596",
+      "omop_concept_name": "Human coronavirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus RNA bcs hcov ; [Presence] bcs qualitative detection (value_missing_p 100) ; in Specimen bcs no specimen prefix in hcov ; by NAA with probe detection bcs all HCoV candidates carry NAA method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042208",
+          "reason": "Higher record count and [Identifier] scale if hcov outputs coronavirus strain name rather than Presence."
+        }
+      ]
+    },
+    {
+      "row_id": 791,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs hcvab in hcvab-o/ko ; [Presence] bcs -o suffix and value_missing_p 100 ; in Serum bcs no specimen stated in code (/ko denotes exposed person in blood exposure protocol) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013801",
+          "reason": "Serum or Plasma specimen fits unstated specimen, though adds unstated Immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 792,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs hcvab in hcvab-o/lä ; [Presence] bcs -o suffix and value_missing_p 100 ; in Serum bcs no specimen stated in code (/lä denotes source patient in blood exposure protocol) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013801",
+          "reason": "Serum or Plasma specimen fits unstated specimen, though adds unstated Immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 793,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivagab in hivagab/ko ; [Presence] bcs qualitative Ag/Ab screening (value_missing_p 100) ; in Serum or Plasma bcs no specimen prefix stated (/ko denotes exposed person in blood exposure protocol) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "Same component, property and specimen with high record count, though adds Immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 794,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivagab in hivagab/lä ; [Presence] bcs NEG 100% and value_missing_p 100 ; in Serum or Plasma bcs no specimen prefix stated (/lä denotes source patient in blood exposure protocol) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "Same component, property and specimen with high record count, though adds Immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 795,
+      "omop_concept_id": "3025817",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Mixed venous blood",
+      "reasoning": "Bicarbonate (actual) bcs ahco3 in mb-ahco3 ; [Moles/volume] bcs UNIT mmol/l, deciles 20.5-27.7, and ref range 22-27 ; in Mixed venous blood bcs mb prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 796,
+      "omop_concept_id": "3025817",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Mixed venous blood",
+      "reasoning": "Bicarbonate (actual) bcs ahco3 in mb-ahco3 ; [Moles/volume] bcs ref range AF[22,27] AM[22,27] matches mmol/l ; in Mixed venous blood bcs mb prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 797,
+      "omop_concept_id": "3005785",
+      "omop_concept_name": "Creatine kinase.MB [Mass/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs ckmbm in p-ckmbm ; [Mass/volume] bcs m in ckmbm, UNIT ug/l, and deciles 1-9 ; in Serum or Plasma bcs p prefix (Plasma) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 798,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because hb in p-hbcfdna is unclear and no generic Cell-free DNA [Mass/volume] or [Presence] in Plasma candidate exists in the table (all cfDNA candidates are fetal aneuploidy/RhD or post-transplant donor cfDNA).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 799,
+      "omop_concept_id": "3015040",
+      "omop_concept_name": "Creatine kinase.BB/Creatine kinase.total in Serum or Plasma",
+      "reasoning": "Creatine kinase.BB/Creatine kinase.total bcs ck-bb in s-ck-bb ; percentage fraction bcs BELOW 89% confirms quantitative reporting and only % fraction candidates exist for CK-BB ; in Serum or Plasma bcs s prefix (Serum) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027227",
+          "reason": "Same component, property and specimen with Electrophoresis method, which is not stated in s-ck-bb."
+        }
+      ]
+    },
+    {
+      "row_id": 800,
+      "omop_concept_id": "3008558",
+      "omop_concept_name": "Creatine kinase.MM/Creatine kinase.total in Serum or Plasma",
+      "reasoning": "Creatine kinase.MM/Creatine kinase.total bcs ck-mm in s-ck-mm ; fraction/% bcs UNIT % and deciles 91-100 ; in Serum or Plasma bcs s prefix (Serum) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 801,
+      "omop_concept_id": "3016913",
+      "omop_concept_name": "Creatine kinase.MM [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Creatine kinase.MM bcs ck-mm in s-ck-mm ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 56-641 ; in Serum or Plasma bcs s prefix (Serum) ; by Electrophoresis bcs only Serum or Plasma U/L CK-MM candidate carries Electrophoresis",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method by Electrophoresis is not stated in s-ck-mm, though it is the only Serum or Plasma U/L CK-MM candidate."
+        }
+      ]
+    },
+    {
+      "row_id": 802,
+      "omop_concept_id": "3008105",
+      "omop_concept_name": "Epstein Barr virus capsid IgM Ab [Presence] in Serum",
+      "reasoning": "Epstein Barr virus capsid IgM Ab bcs ebvabm in s-ebvabmo (routine EBV IgM targets VCA/capsid) ; [Presence] bcs o suffix and POS 14%, NEG 78% ; in Serum bcs s prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048929",
+          "reason": "Lacks specific capsid antigen not stated in code, though loses IgM specificity (m in ebvabmo)."
+        },
+        {
+          "omop_concept_id": "3012732",
+          "reason": "Nuclear IgM Ab if EBNA IgM rather than VCA IgM were measured (0 record_count, unlikely)."
+        }
+      ]
+    },
+    {
+      "row_id": 803,
+      "omop_concept_id": "40758990",
+      "omop_concept_name": "Choriogonadotropin.beta subunit [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit bcs hcg-b in s-hcg-b/d (/d denotes Delfia/Down screening) ; [Mass/volume] bcs UNIT ug/l and deciles 6.98-38.22 ; in Serum or Plasma bcs s prefix (Serum) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 804,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because no candidate in the table represents a Choriogonadotropin.beta subunit.free/Choriogonadotropin ratio (hcgbsuh = free beta-hCG/hCG ratio).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 805,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs hcgbv in s-hcgbv/d (v = vapaa/free, /d = Delfia/Down screening) ; [Mass/volume] bcs UNIT ug/l and deciles 22.5-124 ; in Serum or Plasma bcs s prefix (Serum) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 806,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs hcgbv in s-hcgbv/d ; [Mass/volume] bcs Finnish S-hCG-B-V/D is reported in ug/l (BELOW 20% confirms quantitative, no unit/values in row) ; in Serum or Plasma bcs s prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011465",
+          "reason": "Same analyte and specimen in [Units/volume] ([iU]/L) if this laboratory reported free beta-hCG in IU/L."
+        },
+        {
+          "omop_concept_id": "3019497",
+          "reason": "Same analyte and specimen in [Moles/volume] (mmol/L) if reported in molar concentration."
+        }
+      ]
+    },
+    {
+      "row_id": 807,
+      "omop_concept_id": "3004376",
+      "omop_concept_name": "Choriogonadotropin [Multiple of the median] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs hcg in s-hcgxmom ; [Multiple of the median] bcs mom in code, UNIT mom, and deciles centered at 1 (0.45-2.16) ; in Serum or Plasma bcs s prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008714",
+          "reason": "Adjusted MoM if x in hcgxmom denotes gestational/weight adjustment."
+        },
+        {
+          "omop_concept_id": "40758989",
+          "reason": "Beta subunit MoM if the assay specifically measures beta subunit."
+        }
+      ]
+    },
+    {
+      "row_id": 808,
+      "omop_concept_id": "3002302",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Hepatitis C virus Ab bcs hcvab in s-hcvabjt ; [Presence] bcs value_missing_p 100 and POS 13% ; in Serum bcs s prefix ; by Immunoblot bcs jt (jatkotutkimus = confirmatory immunoblot assay for HCV Ab in Finland) ",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017143",
+          "reason": "Generic HCV Ab [Presence] in Serum without Immunoblot method if jt denotes another confirmatory workflow."
+        },
+        {
+          "omop_concept_id": "36659788",
+          "reason": "HCV Ab [Interpretation] if jt outputs only an interpretive summary."
+        }
+      ]
+    },
+    {
+      "row_id": 809,
+      "omop_concept_id": "3011325",
+      "omop_concept_name": "HIV 1+2 Ab [Presence] in Serum",
+      "reasoning": "HIV 1+2 Ab bcs hivab in s-hivab+tod (+tod is administrative certificate) ; [Presence] bcs NEG 100% and value_missing_p 100 ; in Serum bcs s prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 810,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because dec in u-hb-dec is opaque and value_deciles 1035-1914 contradict urine hemoglobin in mg/L or qualitative reporting, so neither analyte nor property can be established.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 811,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs hcg in u-hcgo-lb ; [Presence] bcs o in hcgo and POS 10%, NEG 90% ; in Urine bcs u prefix ; no rapid method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 812,
+      "omop_concept_id": "3041008",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial cord blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st in ua-hco3-st ; [Moles/volume] bcs UNIT mmol/l and deciles 16-23 ; in Arterial cord blood bcs ua prefix (Umbilical artery blood) ",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 813,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate (actual) bcs ahco3 in vb-ahco3vt ; [Moles/volume] bcs UNIT mmol/l and deciles 21.2-29.4 ; in Venous blood bcs vb prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 814,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate (actual) bcs ahco3 in vb-ahco3vt ; [Moles/volume] bcs value_deciles 21.5-29.1 match mmol/l ; in Venous blood bcs vb prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 815,
+      "omop_concept_id": "3007628",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Venous blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st in vb-hco3-st ; [Moles/volume] bcs UNIT mmol/l and ref ranges AF/AM 24-28, MF/MM 22-26 ; in Venous blood bcs vb prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 816,
+      "omop_concept_id": "3007628",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Venous blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st in vb-hco3-st ; [Moles/volume] bcs ref range AF[24,28] AM[24,28] matches mmol/l ; in Venous blood bcs vb prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 817,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate (actual) bcs hco3 without st/s in vb-hco3-vt ; [Moles/volume] bcs value_deciles 21.6-29.9 match mmol/l ; in Venous blood bcs vb prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 818,
+      "omop_concept_id": "3007628",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Venous blood",
+      "reasoning": "Bicarbonate standard bcs shco3 in vb-shco3 ; [Moles/volume] bcs UNIT mmol/l and ref range 24-28 ; in Venous blood bcs vb prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 819,
+      "omop_concept_id": "3007628",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Venous blood",
+      "reasoning": "Bicarbonate standard bcs shco3 in vb-shco3 ; [Moles/volume] bcs value_deciles 19-31.5 and ref range 24-28 match mmol/l ; in Venous blood bcs vb prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 820,
+      "omop_concept_id": "3007628",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Venous blood",
+      "reasoning": "Bicarbonate standard bcs hco3st in vp-hco3st ; [Moles/volume] bcs UNIT mmol/l ; in Venous blood bcs vp denotes venous plasma blood gas (no Venous plasma candidate exists, Venous blood preserves venous source over generic Plasma 42868453).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868453",
+          "reason": "Matches Plasma specimen and standard bicarbonate, though loses the Venous specifier from vp-."
+        }
+      ]
+    },
+    {
+      "row_id": 821,
+      "omop_concept_id": "21494565",
+      "omop_concept_name": "Hepatitis C virus core Ab+Ag [Presence] in Serum",
+      "reasoning": "Hepatitis C virus core Ab+Ag bcs hcvkomb (HCV combination Ab+Ag test) in vt-hcvkomb ; [Presence] bcs qualitative screening (value_missing_p 100) ; in Serum bcs no Blood/Rapid Ab+Ag candidate exists (vt = point-of-care test, usually blood/serum/plasma).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055007",
+          "reason": "Matches Serum, Plasma or Blood and Rapid immunoassay (vt), though misses the Ag component of hcvkomb."
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 53 of 59 rows in group 1019, leaving 6 rows unmapped. **Key gaps in the candidate list**: (1) No `Choriogonadotropin.beta subunit.free/Choriogonadotropin` ratio candidate exists for `-hcgbsuh` / `s-hcgbsuh` (rows 763, 764, 804); (2) no generic `Microscopic observation [Identifier] in Bone marrow by Light microscopy` exists without a specific stain for `bm-bpvalm` (row 779); (3) no plain `Cell-free DNA` in Plasma candidate exists for `p-hbcfdna` (row 798); and (4) `u-hb-dec` (row 810) has opaque suffix `dec` and deciles `1035-1914` incompatible with urine hemoglobin concentrations. **Code-decoding pitfalls**: The automated `suffix_meaning` misread `-st` in `ab-hco3-st`, `cb-hco3-st`, `ua-hco3-st`, and `vb-hco3-st` as `Stability` (it means *standard bicarbonate*) and misread `-v` in `cb-hb-v` as `Free or unconjugated` (deciles `96-153` confirm total hemoglobin in `g/L`). Additionally, `ap-shco3`, `cp-hco3st`, and `vp-hco3st` use Finnish blood-gas plasma prefixes (`aP-`, `cP-`, `vP-`) which lack exact arterial/capillary/venous plasma LOINC standard bicarbonate concepts, forcing a trade-off between preserving vascular source (`Arterial/Capillary/Venous blood`) versus phase (`Plasma`). Finally, `/ko` and `/lä` in `hbsag-o`, `hcvab-o`, and `hivagab` represent Finnish blood-exposure protocol roles (*kohde* = exposed, *lähde* = source) rather than specimen or assay differences."
+}

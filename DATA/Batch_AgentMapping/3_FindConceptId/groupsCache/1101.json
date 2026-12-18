@@ -1,0 +1,319 @@
+{
+  "rows": [
+    {
+      "row_id": 4511,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs 'albumiini' in TEST_NAME ; [Presence] bcs '(kval)' in TEST_NAME and UNIT 'estimate' with all-zero deciles ; in Urine bcs no specimen stated in code and urine is the standard clinical specimen for qualitative albumin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029937",
+          "reason": "Test strip method if performed by dipstick, though not stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3046055",
+          "reason": "Body fluid specimen if not urine, since no specimen prefix is present in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4512,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs 'albumiini' in TEST_NAME ; [Presence] bcs '(kval)' in TEST_NAME and pos_neg_p 'POS 88%, NEG 4%' ; in Urine bcs no specimen stated in code and urine is the standard clinical specimen for qualitative albumin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029937",
+          "reason": "Test strip method if ordinal 1/2 deciles reflect dipstick grading, though not stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3046055",
+          "reason": "Body fluid specimen if not urine, since no specimen prefix is present in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4513,
+      "omop_concept_id": "1091049",
+      "omop_concept_name": "Amphetamine [Presence] in Urine",
+      "reasoning": "Amphetamine bcs 'amfetamiini' in TEST_NAME ; [Presence] bcs no unit or numeric values and routine clinical amphetamine testing is qualitative ; in Urine bcs no specimen stated in code and urine is the standard drug screen specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027944",
+          "reason": "Amphetamines class screen if an immunoassay group test, supported by 9,018,420 record_count"
+        },
+        {
+          "omop_concept_id": "3007771",
+          "reason": "Generic Specimen if sample type is not urine, since no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4514,
+      "omop_concept_id": "1091049",
+      "omop_concept_name": "Amphetamine [Presence] in Urine",
+      "reasoning": "Amphetamine bcs 'amfetamiini' in TEST_NAME ; [Presence] bcs 'kval' in TEST_NAME and pos_neg_p 'POS 7%, NEG 90%' ; in Urine bcs no specimen stated in code and urine is the standard drug screen specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027944",
+          "reason": "Amphetamines class screen if an immunoassay group test, supported by 9,018,420 record_count"
+        },
+        {
+          "omop_concept_id": "3007771",
+          "reason": "Generic Specimen if sample type is not urine, since no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4515,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs 'asetoniaineet' in TEST_NAME ; [Presence] bcs '(kval)' in TEST_NAME and UNIT 'estimate' with all-zero deciles ; in Urine bcs no specimen stated in code and urine is the standard specimen for qualitative ketones",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035132",
+          "reason": "Serum or Plasma specimen if blood ketones were tested, since no specimen is stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3035350",
+          "reason": "Test strip method if performed by dipstick, though not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4516,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs 'asetoniaineet' in TEST_NAME ; [Presence] bcs '(kval)' in TEST_NAME, value_missing_p 85.41, and pos_neg_p 'POS 14%, NEG 51%' ; in Urine bcs no specimen stated in code and urine is the standard specimen for qualitative ketones",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035132",
+          "reason": "Serum or Plasma specimen if blood ketones were tested, since no specimen is stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3035350",
+          "reason": "Test strip method if performed by dipstick, though not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4517,
+      "omop_concept_id": "3003327",
+      "omop_concept_name": "Ova and parasites identified in Stool by Light microscopy",
+      "reasoning": "Ova and parasites identified bcs 'parasiitit(kval)' in TEST_NAME and no [Presence] candidate exists ; in Stool bcs 'f-' prefix_meaning Feces ; by Light microscopy bcs no method stated in code and light microscopy adds least among available Stool candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020389",
+          "reason": "Standard Finnish F-Para-O uses formalin-ethyl acetate concentration and has much higher record_count (1,962,380)"
+        }
+      ]
+    },
+    {
+      "row_id": 4518,
+      "omop_concept_id": "3001496",
+      "omop_concept_name": "Yeast [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Yeast bcs 'candida' in TEST_NAME (wet prep identifies yeast morphology) ; [Presence] bcs '(kval)' in TEST_NAME and pos_neg_p 'POS 16%, NEG 80%' ; in Vaginal fluid bcs 'fl-' prefix_meaning Vaginal discharge ; by Wet preparation bcs 'natiivi' in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045744",
+          "reason": "Names Candida sp explicitly, though Cyto stain conflicts with 'natiivi' (wet preparation) and nominal scale conflicts with POS/NEG"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact 'Candida sp [Presence] in Vaginal fluid by Wet preparation' is not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4519,
+      "omop_concept_id": "3016879",
+      "omop_concept_name": "Cocaine [Presence] in Urine",
+      "reasoning": "Cocaine bcs 'kokaiini' in TEST_NAME ; [Presence] bcs 'kval' in TEST_NAME and pos_neg_p 'NEG 96%' ; in Urine bcs no specimen stated in code and urine is the standard drug screen specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040639",
+          "reason": "Generic Specimen if sample type is not urine, since no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4520,
+      "omop_concept_id": "3014814",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine",
+      "reasoning": "Methamphetamine bcs 'metamfetamiini' in TEST_NAME ; [Presence] bcs pos_neg_p 'NEG 100%' ; in Urine bcs no specimen stated in code and urine is the standard drug screen specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039550",
+          "reason": "Generic Specimen if sample type is not urine, since no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4521,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs 'proteiini' in TEST_NAME ; [Presence] bcs '(kval)' in TEST_NAME, value_missing_p 80.99, and pos_neg_p 'POS 40%, NEG 38%' ; in Urine bcs no specimen stated in code and urine is the standard specimen for qualitative protein",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "Test strip method if performed by dipstick, though not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4522,
+      "omop_concept_id": "3011035",
+      "omop_concept_name": "Amyloid A component Ag [Presence] in Tissue by Immune stain",
+      "reasoning": "Amyloid A component Ag bcs 'aa' in TEST_NAME and 'Amyloidi' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative and '(kval)' in LongName ; in Tissue bcs 'ts-' prefix_meaning Tissue ; by Immune stain bcs immunohistochemistry is standard for qualitative tissue AA amyloid and no methodless candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method 'by Immune stain' is inferred from clinical practice rather than explicitly stated in TEST_NAME or LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 4523,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs 'alb' in TEST_NAME and 'Albumiini' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative, UNIT 'estimate', and all-zero deciles ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4524,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs 'alb' in TEST_NAME and 'Albumiini' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative, UNIT 'form', and all-zero deciles ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4525,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs 'alb' in TEST_NAME and 'Albumiini' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative and pos_neg_p 'POS 17%, NEG 80%' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4526,
+      "omop_concept_id": "1091049",
+      "omop_concept_name": "Amphetamine [Presence] in Urine",
+      "reasoning": "Amphetamine bcs 'amfet' in TEST_NAME and 'Amfetamiini' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative and UNIT 'estimate' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027944",
+          "reason": "Amphetamines class screen if an immunoassay group test, supported by 9,018,420 record_count vs 0 for 1091049"
+        }
+      ]
+    },
+    {
+      "row_id": 4527,
+      "omop_concept_id": "1091049",
+      "omop_concept_name": "Amphetamine [Presence] in Urine",
+      "reasoning": "Amphetamine bcs 'amfet' in TEST_NAME and 'Amfetamiini' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative and pos_neg_p 'POS 4%, NEG 93%' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027944",
+          "reason": "Amphetamines class screen if an immunoassay group test, supported by 9,018,420 record_count vs 0 for 1091049"
+        }
+      ]
+    },
+    {
+      "row_id": 4528,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs 'asetoniaineet' in TEST_NAME ; [Presence] bcs '(kval)' in TEST_NAME and value_missing_p 100 ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4529,
+      "omop_concept_id": "3002020",
+      "omop_concept_name": "Barbiturates [Presence] in Urine",
+      "reasoning": "Barbiturates bcs 'barbituraatit' in TEST_NAME ; [Presence] bcs '(kval)' in TEST_NAME and pos_neg_p 'NEG 92%' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4530,
+      "omop_concept_id": "3036265",
+      "omop_concept_name": "Hemosiderin [Presence] in Urine",
+      "reasoning": "Hemosiderin bcs 'hemsi' in TEST_NAME and 'Hemosideriini' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative and pos_neg_p 'POS 5%, NEG 59%' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4531,
+      "omop_concept_id": "3041184",
+      "omop_concept_name": "Isoniazid [Presence] in Urine",
+      "reasoning": "Isoniazid bcs 'inh' in TEST_NAME and 'Isoniatsidi' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative and pos_neg_p 'POS 79%' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4532,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs 'ketoaineet' in TEST_NAME ; [Presence] bcs 'kval' in TEST_NAME and pos_neg_p 'POS 3%, NEG 97%' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4533,
+      "omop_concept_id": "3016879",
+      "omop_concept_name": "Cocaine [Presence] in Urine",
+      "reasoning": "Cocaine bcs 'koka' in TEST_NAME and 'Kokaiini' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative and UNIT 'estimate' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4534,
+      "omop_concept_id": "3016879",
+      "omop_concept_name": "Cocaine [Presence] in Urine",
+      "reasoning": "Cocaine bcs 'koka' in TEST_NAME and 'Kokaiini' in LongName ; [Presence] bcs '-o' suffix_meaning Qualitative and pos_neg_p 'POS <1%, NEG 97%' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4535,
+      "omop_concept_id": "3014814",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine",
+      "reasoning": "Methamphetamine bcs 'metamfetamiini' in TEST_NAME ; [Presence] bcs '(kval)' in TEST_NAME and value_missing_p 100 ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4536,
+      "omop_concept_id": "3022551",
+      "omop_concept_name": "Methylenedioxymethamphetamine [Presence] in Urine",
+      "reasoning": "Methylenedioxymethamphetamine bcs 'metyleenidioksimetamfetamiini' in TEST_NAME ; [Presence] bcs '(kval)' in TEST_NAME and pos_neg_p 'POS 3%, NEG 92%' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4537,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs 'proteiini' in TEST_NAME ; [Presence] bcs 'kval' in TEST_NAME and pos_neg_p 'POS 18%, NEG 82%' ; in Urine bcs 'u-' prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 27 rows in group 1101 were mapped to in-target LOINC `[Presence]` (or `identified`) concepts. Rows with explicit `u-` urine prefixes and corroborating `pos_neg_p` or `estimate`/`form` units (`u-alb-o`, `u-barbituraatit(kval)`, `u-inh-o`, `u-ketoaineet,kval`, `u-koka-o`, `u-metyleenidioksimetamfetamiini(kval)`, `u-proteiinikval`) were mapped with high certainty. Several rows (`4511`-`4516`, `4519`-`4521`) lacked a specimen prefix in `TEST_NAME`; Urine was inferred from clinical practice (with lower certainty and `Specimen`/`Body fluid`/`Serum or Plasma` noted as alternatives). Two candidate-list gaps were noted: for `f-parasiitit(kval)` (`4517`), no methodless `Ova and parasites [Presence] in Stool` or `identified in Stool` concept was present, requiring choice between `by Light microscopy` and `by Concentration`; and for `fl-candidanatiivi(kval)` (`4518`), the guessed `Candida sp [Presence] in Vaginal fluid by Wet preparation` does not exist, so `Yeast [Presence] in Vaginal fluid by Wet preparation` (`3001496`) was chosen instead. For `amfetamiini` / `u-amfet-o` (`4513`, `4514`, `4526`, `4527`), the singular `Amphetamine [Presence] in Urine` (`1091049`, 0 OHDSI records) was selected over the much higher-count `Amphetamines [Presence] in Urine` (`3027944`, 9M records), which was listed as an alternative in case the local assay is a class immunoassay."
+}

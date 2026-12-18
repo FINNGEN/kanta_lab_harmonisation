@@ -1,0 +1,620 @@
+{
+  "rows": [
+    {
+      "row_id": 2396,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Unidentifiable local administrative or diagnostic code (-diagn..); no lab analyte or unit or values present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2397,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative urgency code (-kiiretutk = kiireellinen tutkimus); not a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2398,
+      "omop_concept_id": "4088671",
+      "omop_concept_name": "Time since previous micturition",
+      "reasoning": "Time since previous micturition bcs aika/ed.virt (aika edellisestä virtsaamisesta) ; time in hours bcs UNIT h and value_deciles [2..8]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2399,
+      "omop_concept_id": "4088671",
+      "omop_concept_name": "Time since previous micturition",
+      "reasoning": "Time since previous micturition bcs aika/ed.virt (aika edellisestä virtsaamisesta) ; no unit or values in this row",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2400,
+      "omop_concept_id": "3039594",
+      "omop_concept_name": "Extrinsic coagulation system with fibrinolysis inhibition thromboelastography panel - Blood",
+      "reasoning": "Extrinsic coagulation system with fibrinolysis inhibition thromboelastography panel bcs aptem (ROTEM APTEM = EXTEM + aprotinin fibrinolysis inhibition) ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2401,
+      "omop_concept_id": "3041650",
+      "omop_concept_name": "Intrinsic coagulation system with heparin inhibition thromboelastography panel - Blood",
+      "reasoning": "Intrinsic coagulation system with heparin inhibition thromboelastography panel bcs heptem (ROTEM HEPTEM = INTEM + heparinase) ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870551",
+          "reason": "Thromboelastography after addtion of heparinase panel - Blood is more widely used if not strictly restricted to intrinsic pathway"
+        }
+      ]
+    },
+    {
+      "row_id": 2402,
+      "omop_concept_id": "43533989",
+      "omop_concept_name": "Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free DNA",
+      "reasoning": "Noninvasive prenatal fetal aneuploidy panel bcs niptseu (NIPT seulonta) ; in Plasma cell-free DNA bcs NIPT analyzes cfDNA from maternal blood (prefix b-); no specific chromosomes or sequencing method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236732",
+          "reason": "If the Finnish NIPT screening panel specifically covers trisomies 13, 18, and 21 by sequencing"
+        }
+      ]
+    },
+    {
+      "row_id": 2403,
+      "omop_concept_id": "42870592",
+      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
+      "reasoning": "CBC W Differential panel bcs pvk+neut (basic blood count plus neutrophils; closest panel including neutrophils) ; in Blood bcs prefix b- ; method unspecified bcs no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760140",
+          "reason": "CBC W Auto Differential panel - Blood is much more common if performed by automated analyzer"
+        },
+        {
+          "omop_concept_id": "40761511",
+          "reason": "CBC panel - Blood by Automated count if treated as basic CBC without full differential"
+        }
+      ]
+    },
+    {
+      "row_id": 2404,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pvk+t,leuk (basic blood count + thrombocytes + leukocytes) ; in Blood bcs prefix b- ; by Automated count bcs only automated CBC panel available without differential",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood has no unstated method, though zero network records"
+        }
+      ]
+    },
+    {
+      "row_id": 2405,
+      "omop_concept_id": "40770392",
+      "omop_concept_name": "Thromboelastography panel - Blood",
+      "reasoning": "Thromboelastography panel bcs rotem (rotational thromboelastometry) ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2406,
+      "omop_concept_id": "3018760",
+      "omop_concept_name": "Blood smear finding [Identifier] in Blood by Light microscopy",
+      "reasoning": "Blood smear finding [Identifier] bcs sively (verisively) ; in Blood bcs prefix b- ; by Light microscopy bcs blood smear microscopy",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031750",
+          "reason": "Smear morphology panel - Blood if ordered as a multi-item smear morphology panel"
+        },
+        {
+          "omop_concept_id": "4033233",
+          "reason": "Peripheral blood smear interpretation (SNOMED) if recorded purely as narrative interpretation"
+        }
+      ]
+    },
+    {
+      "row_id": 2407,
+      "omop_concept_id": "40760904",
+      "omop_concept_name": "Newborn screening test results panel - DBS",
+      "reasoning": "Newborn screening test results panel bcs vasseu2 (vastasyntyneiden seulonta) ; in DBS bcs dried blood spot screening with prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050944",
+          "reason": "Newborn screening panel American Health Information Community (AHIC) is an alternative general newborn screening panel"
+        },
+        {
+          "omop_concept_id": "4324051",
+          "reason": "Newborn blood spot screening (SNOMED) without US-specific DBS panel structure"
+        }
+      ]
+    },
+    {
+      "row_id": 2408,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk ; [#/volume] bcs value_deciles [5.2..14.8] matching 10*9/L ; in Blood bcs prefix b- ; no method bcs vt (vieritestaus / POCT) has no specific method concept here",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2409,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank or reserve serum sample code (biopseerum); not a laboratory analyte measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2410,
+      "omop_concept_id": "36659912",
+      "omop_concept_name": "Diabetes risk [Score] Calculated",
+      "reasoning": "Diabetes risk bcs diabetes ; [Score] Calculated bcs UNIT form and value_deciles [3..17]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617190",
+          "reason": "Total risk score FINDRISC if specifically representing the Finnish Diabetes Risk Score form (score range 0-26 matches deciles 3-17)"
+        },
+        {
+          "omop_concept_id": "40481009",
+          "reason": "Finnish diabetes risk score (SNOMED) for the same Finnish form"
+        }
+      ]
+    },
+    {
+      "row_id": 2411,
+      "omop_concept_id": "40758528",
+      "omop_concept_name": "Diabetes tracking panel",
+      "reasoning": "Diabetes tracking panel bcs diabetes-p (-p likely panel; suffix_meaning Upright is a misdecode) ; no unit or values in row",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4064918",
+          "reason": "Diabetes mellitus screening if -p denotes a screening assessment"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code may represent an administrative or patient classification item (diabetes-potilas) rather than a lab panel"
+        }
+      ]
+    },
+    {
+      "row_id": 2412,
+      "omop_concept_id": "3017937",
+      "omop_concept_name": "Magnesium [Moles/time] in 24 hour Urine",
+      "reasoning": "Magnesium bcs du-mg and LongName dU-Magnesium ; [Moles/time] bcs UNIT mmol and reference_ranges [1,12] and value_deciles [2.1..7] ; in 24 hour Urine bcs prefix du- (24-hour urine, LongName dU-Magnesium; meaning 24h collection duration is included in [Moles/time])",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2413,
+      "omop_concept_id": "3017937",
+      "omop_concept_name": "Magnesium [Moles/time] in 24 hour Urine",
+      "reasoning": "Magnesium bcs du-mg and LongName dU-Magnesium ; [Moles/time] bcs reference_ranges AF[0.6,12] and pos_neg_p BELOW 13% indicating quantitative molar 24h excretion ; in 24 hour Urine bcs prefix du-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2414,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs igakeli (IgA keliakia celiac disease antibody, standardly tTG IgA) ; [Units/volume] bcs pos_neg_p ABOVE 18% indicating quantitative values above upper reporting limit ; in Serum bcs no specimen stated in code, Serum is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033171",
+          "reason": "Tissue transglutaminase IgA Ab [Presence] in Serum by Immunoassay if predominantly reported qualitatively"
+        },
+        {
+          "omop_concept_id": "3037820",
+          "reason": "Gliadin IgA Ab [Units/volume] in Serum if representing an older gliadin IgA assay"
+        }
+      ]
+    },
+    {
+      "row_id": 2415,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative or urgency/routing code for genetics laboratory (kiirgenlab = kiireellinen genetiikan laboratorio); not a specific lab test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2416,
+      "omop_concept_id": "3006804",
+      "omop_concept_name": "Neuronal Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Neuronal Ab bcs aitneu (likely abbreviation/typo for antineuronal / autoimmune neuronal Ab) ; [Presence] bcs pos_neg_p POS 6%, NEG 91% and value_missing_p 100 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027260",
+          "reason": "Neuronal nuclear Ab [Presence] in Cerebral spinal fluid if specifically testing antineuronal nuclear antibodies (Hu/Yo/Ri)"
+        }
+      ]
+    },
+    {
+      "row_id": 2417,
+      "omop_concept_id": "3005920",
+      "omop_concept_name": "Turbidity [Presence] of Cerebral spinal fluid Qualitative",
+      "reasoning": "Turbidity bcs samesup (same = sameus = turbidity) ; Qualitative [Presence] bcs value_missing_p 100 ; of Cerebral spinal fluid bcs prefix li-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029810",
+          "reason": "Clarity of Cerebral spinal fluid if -sup reflects clarity/supernatant description"
+        }
+      ]
+    },
+    {
+      "row_id": 2418,
+      "omop_concept_id": "3005920",
+      "omop_concept_name": "Turbidity [Presence] of Cerebral spinal fluid Qualitative",
+      "reasoning": "Turbidity bcs sameus ; Qualitative [Presence] bcs value_missing_p 81.37 (>80%) ; of Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029810",
+          "reason": "Clarity of Cerebral spinal fluid given ~18% numeric ordinal values"
+        }
+      ]
+    },
+    {
+      "row_id": 2419,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blood or organ donor screening code (luov.seul. = luovuttajaseulonta); search returned no donor screening panel concept (Blood screening test and Viral screening miss donor context and specific agents are unstated in code is unclear whether blood/tissue/gamete donor screening panel exists in candidates).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2420,
+      "omop_concept_id": "3000515",
+      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Antithrombin actual/normal bcs p-at3., UNIT %, value_deciles [83..124] and reference_ranges [85,125] matching functional antithrombin III activity ; in Platelet poor plasma bcs prefix p- ; by Chromogenic method bcs only LOINC activity concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37172998",
+          "reason": "Antithrombin III percent activity in plasma (SNOMED) avoids assuming chromogenic method"
+        },
+        {
+          "omop_concept_id": "3003771",
+          "reason": "Antithrombin Ag actual/normal in Platelet poor plasma by Immunoassay if antigen rather than activity"
+        }
+      ]
+    },
+    {
+      "row_id": 2421,
+      "omop_concept_id": "3000515",
+      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Antithrombin actual/normal bcs p-at3., value_deciles [88..123] and reference_ranges AM[85,125] matching % activity ; in Platelet poor plasma bcs prefix p- ; by Chromogenic method bcs only LOINC activity concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37172998",
+          "reason": "Antithrombin III percent activity in plasma (SNOMED) avoids assuming chromogenic method"
+        },
+        {
+          "omop_concept_id": "3003771",
+          "reason": "Antithrombin Ag actual/normal in Platelet poor plasma by Immunoassay if antigen rather than activity"
+        }
+      ]
+    },
+    {
+      "row_id": 2422,
+      "omop_concept_id": "3039651",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Potassium bcs k (kalium) ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs prefix p- ; --pre dialysis bcs ed. (ennen dialyysiä = pre-dialysis, paired with p-kjd.)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2423,
+      "omop_concept_id": "3015066",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Potassium bcs k (kalium) ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs prefix p- ; --post dialysis bcs jd. (jälkeen dialyysin = post-dialysis, paired with p-ked.)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2424,
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs magnesium ; [Moles/volume] bcs UNIT mmol/l, value_deciles [0.63..0.93] and reference_ranges [0.71,0.94] ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2425,
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs magnesium ; [Moles/volume] bcs value_deciles [0.64..0.94] and reference_ranges [0.7,1] matching mmol/l ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2426,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na (natrium) ; [Moles/volume] bcs UNIT mmol/l and value_deciles [134..144] ; in Serum or Plasma bcs prefix p- ; suffix -ses unexplained",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2427,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na (natrium) ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs prefix p- ; --pre dialysis (ed. = ennen dialyysiä) omitted because no pre-dialysis sodium concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Exact concept Sodium [Moles/volume] in Serum or Plasma --pre dialysis is missing from candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2428,
+      "omop_concept_id": "44816586",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Sodium bcs na (natrium) ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs prefix p- ; --post dialysis bcs jd. (jälkeen dialyysin = post-dialysis, paired with p-naed.)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2429,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa (psaleik = PSA leikkauksen jälkeen, post-prostatectomy monitoring) ; [Mass/volume] bcs UNIT ug/l and value_deciles [0.05..0.16] ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2430,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa (psaleik) ; [Mass/volume] bcs standard Finnish PSA reporting in ug/l ; in Serum or Plasma bcs prefix p- ; no unit or values in this row",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2431,
+      "omop_concept_id": "3014891",
+      "omop_concept_name": "Appearance of Pleural fluid",
+      "reasoning": "Appearance bcs sameus (turbidity) ; of Pleural fluid bcs prefix pf- ; no Turbidity of Pleural fluid concept in candidates, values [1..3] reflect ordinal appearance/turbidity scale",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025856",
+          "reason": "Turbidity [Presence] of Body fluid Qualitative matches component Turbidity directly with broader specimen Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 2432,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk ; [#/volume] bcs value_deciles [4.2..14.8] matching 10*9/L ; in Blood bcs no specimen stated in code but values match blood WBC ; no rapid/POCT method concept in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2433,
+      "omop_concept_id": "40758733",
+      "omop_concept_name": "Microscopic observation [Identifier] in Endometrium by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] in Endometrium bcs pipelle (Pipelle endometrial biopsy) ; by Cyto stain bcs closest Endometrium microscopy concept in candidates although Pipelle is typically histology",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain matches histology staining better with broader specimen Tissue"
+        }
+      ]
+    },
+    {
+      "row_id": 2434,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Patient-level diabetes indicator/assessment (pt-diabet) with no values or unit; search returned no Diabetes mellitus [Presence] or general patient diabetes status concept, and code does not specify screening, risk score, or lab panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2435,
+      "omop_concept_id": "4075941",
+      "omop_concept_name": "Well women screening",
+      "reasoning": "Well women screening bcs pt-nainenp (nainen = woman, -p = paketti/paneeli, prefix pt- = Patient) ; no unit or values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4101715",
+          "reason": "General health panel if interpreted as a general health lab bundle"
+        }
+      ]
+    },
+    {
+      "row_id": 2436,
+      "omop_concept_id": "4075941",
+      "omop_concept_name": "Well women screening",
+      "reasoning": "Well women screening bcs pt-naistp (naist = naisten = women's, -p = paketti/paneeli, prefix pt- = Patient) ; no unit or values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4101715",
+          "reason": "General health panel if interpreted as a general health lab bundle"
+        }
+      ]
+    },
+    {
+      "row_id": 2437,
+      "omop_concept_id": "36305393",
+      "omop_concept_name": "Pure tone threshold audiometry panel",
+      "reasoning": "Pure tone threshold audiometry panel bcs pt-äänesk (ääneskynnys = pure tone threshold audiometry, prefix pt- = Patient) ; no unit or values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4091134",
+          "reason": "Pure tone audiometry (SNOMED) if not structured as a LOINC panel"
+        }
+      ]
+    },
+    {
+      "row_id": 2438,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "RhD-negative pregnancy screening code (rhdnegseul); neither Rh D Ab [Presence] in Serum or Plasma nor fetal RHD genotyping from maternal blood is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2439,
+      "omop_concept_id": "1761394",
+      "omop_concept_name": "Routine prenatal assessment panel",
+      "reasoning": "Routine prenatal assessment panel bcs s-aitsu (likely typo for s-äitseu = äitiysseula, maternal/prenatal screening) ; specimen Serum stated by prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029318",
+          "reason": "Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma if specifically fetal abnormality screening"
+        },
+        {
+          "omop_concept_id": "4087235",
+          "reason": "Antenatal screening (SNOMED) as general antenatal screening"
+        }
+      ]
+    },
+    {
+      "row_id": 2440,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs pro.seer ; [Mass/volume] bcs standard Finnish reporting in g/L for serum protein ; in Serum or Plasma bcs prefix s- and seer (seerumi) ; no unit or values in row",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2441,
+      "omop_concept_id": "3029318",
+      "omop_concept_name": "Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma",
+      "reasoning": "Maternal screen for fetal abnormalities panel bcs trseul (trisomia- or triple-seulonta, trimester unspecified) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050129",
+          "reason": "First trimester maternal screen panel - Serum or Plasma if trseul refers to 1st trimester combined trisomy screen"
+        },
+        {
+          "omop_concept_id": "3032628",
+          "reason": "Second trimester triple maternal screen panel - Serum or Plasma if tr refers to triple screen"
+        }
+      ]
+    },
+    {
+      "row_id": 2442,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Reserve/stored serum sample code (s-varseer = varastoseerumi / varaseerumi); administrative sample storage code, not a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2443,
+      "omop_concept_id": "1761394",
+      "omop_concept_name": "Routine prenatal assessment panel",
+      "reasoning": "Routine prenatal assessment panel bcs äit-seula (äitiysseula = maternal prenatal screening) and test_outcome N[55] ; specimen Serum stated by prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4087235",
+          "reason": "Antenatal screening (SNOMED) as general antenatal screening"
+        },
+        {
+          "omop_concept_id": "3029318",
+          "reason": "Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma if fetal abnormality screening"
+        }
+      ]
+    },
+    {
+      "row_id": 2444,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation [Identifier] in Tissue bcs ts-jääleik (prefix ts- = Tissue, jääleik = jääleike = frozen section) ; by Hematoxylin and eosin stain bcs no Frozen section concept in candidates and H&E is standard stain",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091136",
+          "reason": "Microscopic observation [Identifier] in Specimen avoids assuming H&E stain, though loses Tissue specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 2445,
+      "omop_concept_id": "3017400",
+      "omop_concept_name": "Magnesium [Moles/volume] in Urine",
+      "reasoning": "Magnesium bcs u-mg and LongName U -Magnesium ; [Moles/volume] bcs UNIT mmol/l and value_deciles [0.82..6.38] ; in Urine bcs prefix u- and LongName U -Magnesium",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2446,
+      "omop_concept_id": "3044943",
+      "omop_concept_name": "Nickel [Moles/volume] in Urine",
+      "reasoning": "Nickel bcs u-ni and LongName U -Nikkeli ; [Moles/volume] bcs UNIT umol/l, value_deciles [0.01..0.06], reference_ranges [,0.05] ; in Urine bcs prefix u- and LongName U -Nikkeli",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2447,
+      "omop_concept_id": "3044943",
+      "omop_concept_name": "Nickel [Moles/volume] in Urine",
+      "reasoning": "Nickel bcs u-ni and LongName U -Nikkeli ; [Moles/volume] bcs pos_neg_p BELOW 43% (quantitative censored at detection limit) and standard Finnish U-Ni reporting in umol/l ; in Urine bcs prefix u-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025942",
+          "reason": "Nickel [Mass/volume] in Urine if reported in ug/l without unit recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 2448,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs xxneut, UNIT %, value_deciles [45..70], reference_ranges [41,81] ; in Blood bcs no specimen stated in xxneut but values and reference range [41,81]% match blood differential ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014502",
+          "reason": "Neutrophils/Leukocytes in Body fluid if xx prefix came from a non-blood fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 2449,
+      "omop_concept_id": "1761394",
+      "omop_concept_name": "Routine prenatal assessment panel",
+      "reasoning": "Routine prenatal assessment panel bcs äit-seula (äitiysseula = maternal prenatal screening) and test_outcome N[52] ; no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4087235",
+          "reason": "Antenatal screening (SNOMED) as general antenatal screening"
+        },
+        {
+          "omop_concept_id": "3029318",
+          "reason": "Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma if fetal abnormality screening"
+        }
+      ]
+    }
+  ],
+  "reflection": "This heterogeneous group mixed routine chemistry/hematology codes, dialysis timing pairs, panels, clinical/audiometry codes, and local administrative/sample codes. Most electrolyte and chemistry rows (`du-mg`, `p-magnesium`, `p-ked.`, `p-kjd.`, `p-najd.`, `p-psaleik`, `u-mg`, `u-ni`, `p-at3.`, `b-vt-leuk`, `xxneut`) mapped cleanly, as did `aika/ed.virt` (`Time since previous micturition`), `b-rotem`/`b-aptem`/`b-heptem`, and `pt-äänesk`. Several rows could not be mapped because they are administrative/sample-storage codes (`-diagn..`, `-kiiretutk`, `biopseerum`, `kiirgenlab`, `s-varseer`) or because the candidate list lacked the exact concept: `p-naed.` lacked `Sodium [Moles/volume] in Serum or Plasma --pre dialysis` (mapped to plain Serum/Plasma Sodium as a fallback), `rhdnegseul` lacked both `Rh D Ab [Presence] in Serum or Plasma` and fetal RHD screening, `luov.seul.` lacked a donor screening panel, `pt-diabet` lacked `Diabetes mellitus [Presence]`, `pf-sameus` lacked `Turbidity of Pleural fluid`, and `ts-jääleik` lacked `Microscopic observation [Identifier] in Tissue by Frozen section`. The earlier pass's `suffix_meaning` (`Upright (standing)`) on `diabetes-p` was a misleading `-p` decode, and its guess of `Rh D Ab [Presence] in Serum or Plasma` for `rhdnegseul` did not retrieve that concept into the candidate pool."
+}

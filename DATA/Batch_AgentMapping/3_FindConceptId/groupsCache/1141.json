@@ -1,0 +1,557 @@
+{
+  "rows": [
+    {
+      "row_id": 6345,
+      "omop_concept_id": "3049056",
+      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript bcs kroonisenmyeloisenleukemian jäännöstautianalyysi ; [# Ratio] bcs kvantitatiivinen with no unit/values ; in Blood or Tissue bcs prefix b- ; by Molecular genetics method bcs MRD analysis",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40771901",
+          "reason": "CML MRD is commonly reported on the International Scale (%)"
+        },
+        {
+          "omop_concept_id": "3029271",
+          "reason": "MRD can also be reported as a log reduction ratio"
+        }
+      ]
+    },
+    {
+      "row_id": 6346,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi ; [Mass/volume] bcs UNIT ug/l and deciles 4.5-10.4 ; in Blood bcs prefix b- ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6347,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi ; [Mass/volume] bcs Finnish standard ug/l and BELOW 14% ; in Blood bcs prefix b- ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6348,
+      "omop_concept_id": "3032836",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "C peptide bcs c-peptidi,proinsuliinin ; [Moles/volume] bcs UNIT nmol/l and deciles 0.38-1.76 ; in Serum or Plasma bcs no specimen stated in code, standard chemistry specimen ; --fasting bcs paastonaikainen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6349,
+      "omop_concept_id": "3010600",
+      "omop_concept_name": "Phosphate [Moles/time] in 24 hour Urine",
+      "reasoning": "Phosphate bcs LongName Fosfaatti, epäorgaaninen and du-pi ; [Moles/time] bcs UNIT mmol and ref range 20-50 in 24h urine ; in 24 hour Urine bcs prefix du-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6350,
+      "omop_concept_id": "3010600",
+      "omop_concept_name": "Phosphate [Moles/time] in 24 hour Urine",
+      "reasoning": "Phosphate bcs LongName Fosfaatti, epäorgaaninen and du-pi ; [Moles/time] bcs standard 24h urine excretion unit mmol/d ; in 24 hour Urine bcs prefix du-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021916",
+          "reason": "Could be concentration [Moles/volume] in 24 hour urine if reported per liter rather than total daily output"
+        }
+      ]
+    },
+    {
+      "row_id": 6351,
+      "omop_concept_id": "3043849",
+      "omop_concept_name": "Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs epstein-barrvirus(ebv),nh ; [Units/volume] bcs kvantitatiivinen without unit/values, IU/mL standard ; in Serum or Plasma bcs plasmasta ; by NAA with probe detection bcs nh (nucleic acid)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050079",
+          "reason": "If viral load is reported in copies/mL ([# /volume]) rather than IU/mL"
+        },
+        {
+          "omop_concept_id": "1761893",
+          "reason": "If viral load is reported in log10 copies/mL"
+        }
+      ]
+    },
+    {
+      "row_id": 6352,
+      "omop_concept_id": "3018913",
+      "omop_concept_name": "Phosphate [Moles/volume] in Blood",
+      "reasoning": "Phosphate bcs fosfori ; [Moles/volume] bcs UNIT mmol/l and deciles 10.8-13.2 ; in Blood bcs kokoveren",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Values 10.8-13.2 mmol/l represent total whole-blood elemental phosphorus rather than inorganic phosphate"
+        }
+      ]
+    },
+    {
+      "row_id": 6353,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huumeseulonta,kvalitatiivinen ; in Urine bcs virtsasta ; by Screen method bcs huumeseulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011288",
+          "reason": "If reported as a single nominal result naming identified drugs rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 6354,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs UNIT mmol/l and deciles 39.2-49.8 (intracellular+plasma) ; in Blood bcs kokoveren",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6355,
+      "omop_concept_id": "3033836",
+      "omop_concept_name": "Magnesium [Moles/volume] in Blood",
+      "reasoning": "Magnesium bcs magnesium ; [Moles/volume] bcs UNIT mmol/l and deciles 1.33-1.69 ; in Blood bcs kokoveren",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6356,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs analyte_meaning C-peptidi and p-c-pept ; [Moles/volume] bcs UNIT nmol/l and deciles 0.39-3.8 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6357,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs analyte_meaning C-peptidi and p-c-pept ; [Moles/volume] bcs deciles 0.39-3.0 matching nmol/l ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6358,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs LongName C-peptidi ; [Moles/volume] bcs UNIT nmol/l and deciles 0.58-3.11 ; in Serum or Plasma bcs prefix p- ; --post meal bcs LongName aterianjälkeinen and -a suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6359,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs LongName C-peptidi ; [Moles/volume] bcs deciles 0.38-3.74 and ref range 0.7-1.6 matching nmol/l ; in Serum or Plasma bcs prefix p- ; --post meal bcs LongName aterianjälkeinen and -a suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6360,
+      "omop_concept_id": "3012413",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post meal",
+      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs UNIT mmol/l and deciles 5.9-19.1 ; in Serum or Plasma bcs prefix p- ; --2 hours post meal bcs 2tuntiaaterianjälkeen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6361,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs prokalsitoniini ; [Mass/volume] bcs UNIT ug/l and deciles 0.09-8.7 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6362,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-obduktio,aikuinen is an adult autopsy (non-laboratory pathology procedure/report); LOINC Autopsy report is not in the candidates and SNOMED 4239190 is specifically an autopsy review/consultation",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6363,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs LongName Pt-Yöpolygrafia, ambulatorinen, jalkaliikerekisteröinnein",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Yöpolygrafia is an ambulatory cardiorespiratory sleep study typically without EEG rather than full polysomnography; no limited sleep study panel in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 6364,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs LongName Pt-Yöpolygrafia unilaboratoriossa",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Yöpolygrafia may be a cardiorespiratory sleep study without EEG rather than full polysomnography; no limited sleep study panel in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 6365,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-psg and LongName Pt-Unipolygrafia unilaboratoriossa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6366,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-psg-amb and LongName Pt-Unipolygrafia, ambulatorinen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ambulatory setting is not captured in Polysomnography panel"
+        }
+      ]
+    },
+    {
+      "row_id": 6367,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-yöpolygrafia",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Yöpolygrafia may be a cardiorespiratory sleep study without EEG rather than full polysomnography; no limited sleep study panel in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 6368,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-yöpolygrafia,ambulatorinen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ambulatory yöpolygrafia is typically a limited cardiorespiratory sleep study without EEG rather than full polysomnography"
+        }
+      ]
+    },
+    {
+      "row_id": 6369,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-yöpolygrafia,ambulatorinen,jalkaliikerekisteröinnein",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ambulatory yöpolygrafia with leg movement recording typically lacks EEG unlike full polysomnography"
+        }
+      ]
+    },
+    {
+      "row_id": 6370,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-yöpolygrafia,suppea,ambulatorinen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suppea (limited) ambulatory nocturnal polygraphy is a cardiorespiratory sleep apnea study without EEG, narrower than full polysomnography; no limited sleep study panel in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 6371,
+      "omop_concept_id": "3016417",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.pancreatic bcs LongName Amylaasi, haimaperäinen and s-amylp ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 15-142 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6372,
+      "omop_concept_id": "3005685",
+      "omop_concept_name": "Amylase.salivary [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.salivary bcs LongName Amylaasi, sylkiperäinen and s-amyls ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 13-121 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6373,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs c-peptidi,proinsuliinin ; [Moles/volume] bcs UNIT nmol/l and deciles 0.32-2.44 ; in Serum or Plasma bcs prefix s- ; --post meal bcs aterianjälkeen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6374,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs c-peptidi ; [Moles/volume] bcs UNIT nmol/l and deciles 0.5-3.1 ; in Serum or Plasma bcs prefix s- ; --post meal bcs 1haterianjälkeen (exact --1 hour post meal in Moles/volume missing from candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3047586",
+          "reason": "Captures the 1 hour post-challenge timing using generic XXX challenge"
+        },
+        {
+          "omop_concept_id": "3048845",
+          "reason": "Captures 1 hour timing if meal was a standardized glucose challenge"
+        }
+      ]
+    },
+    {
+      "row_id": 6375,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs c-peptidi ; [Moles/volume] bcs UNIT nmol/l and deciles 0.4-2.7 ; in Serum or Plasma bcs prefix s- ; --post meal bcs aterianjälkeen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6376,
+      "omop_concept_id": "40759040",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --post meal",
+      "reasoning": "C peptide bcs c-peptidi ; [Moles/volume] bcs UNIT nmol/l and deciles 0.26-2.17 ; in Serum or Plasma bcs prefix s- ; --post meal bcs kaksituntiaaterianjälkeen (exact --2 hours post meal in Moles/volume missing from candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051148",
+          "reason": "Captures the 2 hours post-challenge timing using generic XXX challenge"
+        },
+        {
+          "omop_concept_id": "3049479",
+          "reason": "Captures 2 hours timing if meal was a standardized glucose challenge"
+        }
+      ]
+    },
+    {
+      "row_id": 6377,
+      "omop_concept_id": "3017446",
+      "omop_concept_name": "Testosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Testosterone bcs testosteroni ; [Moles/volume] bcs UNIT nmol/l and deciles 0.62-6.9 ; in Serum or Plasma bcs prefix s- ; no LOINC [Moles/volume] MS method in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37473899",
+          "reason": "SNOMED concept (out-of-target) that explicitly specifies mass spectrometry in serum"
+        }
+      ]
+    },
+    {
+      "row_id": 6378,
+      "omop_concept_id": "3017446",
+      "omop_concept_name": "Testosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Testosterone bcs testosteroni ; [Moles/volume] bcs UNIT nmol/l and deciles 0.2-8.8 ; in Serum or Plasma bcs prefix s- and seerumista ; no LOINC [Moles/volume] MS method in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37473899",
+          "reason": "SNOMED concept (out-of-target) that explicitly specifies mass spectrometry in serum"
+        }
+      ]
+    },
+    {
+      "row_id": 6379,
+      "omop_concept_id": "21491252",
+      "omop_concept_name": "Selenium [Moles/volume] in Blood",
+      "reasoning": "Selenium bcs seleeni ; [Moles/volume] bcs UNIT umol/l and deciles 1.7-3.6 ; in Blood bcs kokoveren",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6380,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs siklosporiinia ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs veri ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6381,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs no specimen stated in code, standard therapeutic drug monitoring specimen ; by LC/MS/MS bcs massaspektrometrinen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6382,
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs pos_neg_p BELOW 93% (quantitative cut at detection limit despite kvalitatiivinen) ; in Blood bcs verestä",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469858",
+          "reason": "If this whole-blood troponin T test is a rapid point-of-care immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 6383,
+      "omop_concept_id": "3027944",
+      "omop_concept_name": "Amphetamines [Presence] in Urine",
+      "reasoning": "Amphetamines bcs amfetamiini ; [Presence] bcs kvalitatiivinen and value_missing_p 100 ; in Urine bcs prefix u-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023596",
+          "reason": "If performed as an immunoassay screening test"
+        },
+        {
+          "omop_concept_id": "1091049",
+          "reason": "If detecting specifically amphetamine alone rather than amphetamines class"
+        }
+      ]
+    },
+    {
+      "row_id": 6384,
+      "omop_concept_id": "3019396",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Urine",
+      "reasoning": "Amylase.pancreatic bcs LongName Amylaasi, haimaperäinen and u-amylp ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 33-558 ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6385,
+      "omop_concept_id": "3030458",
+      "omop_concept_name": "Arsenic.inorganic [Moles/volume] in Urine",
+      "reasoning": "Arsenic.inorganic bcs LongName Arseeni, epäorgaaninen and u-as-i ; [Moles/volume] bcs BELOW 50% (quantitative) and Finnish SI standard nmol/l ; in Urine bcs prefix u-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013494",
+          "reason": "If reported in mass concentration (ug/L) instead of molar concentration"
+        }
+      ]
+    },
+    {
+      "row_id": 6386,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs buprenorfiini ; [Presence] bcs kvalitatiivinen and NEG 87% ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6387,
+      "omop_concept_id": "3040711",
+      "omop_concept_name": "Drugs identified in Urine",
+      "reasoning": "Drugs identified bcs huume-jalääkeainetutkimus,semikvantitatiivinen ; in Urine bcs prefix u- and virtsasta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042009",
+          "reason": "Comprehensive drug and medication assays in urine are often confirmatory MS methods"
+        },
+        {
+          "omop_concept_id": "3011288",
+          "reason": "If performed as a broad screening method"
+        }
+      ]
+    },
+    {
+      "row_id": 6388,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs u-huumeseulonta,kvalitatiivinen ; in Urine bcs prefix u- ; by Screen method bcs huumeseulonta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011288",
+          "reason": "If reported as a single nominal result listing identified drugs rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 6389,
+      "omop_concept_id": "3011288",
+      "omop_concept_name": "Drugs identified in Urine by Screen method Nominal",
+      "reasoning": "Drugs identified bcs laaja (kvalitatiivinen lc-tof-ms) ; in Urine bcs prefix u- ; by Screen method Nominal bcs huumeseulonta, kvalitatiivinen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "If structured as a multi-component screening panel rather than identified nominal drugs"
+        },
+        {
+          "omop_concept_id": "3042009",
+          "reason": "LC-TOF-MS is an accurate mass spectrometry method comparable to confirmatory identification"
+        }
+      ]
+    },
+    {
+      "row_id": 6390,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs kannabis ; [Presence] bcs kvalitatiivinen and NEG 89% ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6391,
+      "omop_concept_id": "3027008",
+      "omop_concept_name": "Opiates [Presence] in Urine",
+      "reasoning": "Opiates bcs opiaatit ; [Presence] bcs kvalitatiivinen and value_missing_p 100 ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6392,
+      "omop_concept_id": "3018363",
+      "omop_concept_name": "Organic acids [Presence] in Urine",
+      "reasoning": "Organic acids bcs LongName Orgaaniset hapot ; [Presence] bcs semikvantitatiivinen with value_missing_p 100 ; in Urine bcs prefix u-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030613",
+          "reason": "U-OrgAh is often reported as a pattern interpretation for metabolic screening"
+        },
+        {
+          "omop_concept_id": "3049233",
+          "reason": "If U-OrgAh is ordered as a urine organic acids panel"
+        }
+      ]
+    },
+    {
+      "row_id": 6393,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs unipolygrafia,suppea",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suppea unipolygrafia is a limited sleep polygraphy typically without EEG rather than full polysomnography; no limited sleep study panel in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 6394,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "uvb,kapeakaistainen is narrowband UVB phototherapy, a dermatological therapeutic procedure rather than a laboratory measurement; the closest candidate (4091748 PUVA test) is a different modality",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 1141, 48 of 50 rows could be mapped and 2 rows were left unmapped (`6362 pt-obduktio,aikuinen` and `6394 uvb,kapeakaistainen`, which are non-laboratory pathology/phototherapy procedures lacking matching candidates). Strongest mappings were routine chemistry, trace elements, therapeutic drug monitoring, and urine drug qualitative tests with matching units and distributions (`b-takrolimuusi`, `du-pi`, `kalium/magnesium/seleeni kokoveren`, `p-c-pept`, `p-c-pepta`, `p-glukoosi,2tuntiaaterianjälkeen`, `p-prokalsitoniini`, `s-amylp`, `s-amyls`, `u-amylp`, `u-buprenorfiini`, `u-kannabis`, `u-opiaatit`). Key candidate gaps encountered: (1) no LOINC `Testosterone [Moles/volume] in Serum or Plasma by Tandem mass spectrometry` (`6377`, `6378` fell back to plain LOINC `3017446`, while SNOMED `37473899` was out-of-target), (2) no `[Moles/volume]` `C peptide` concepts for `--1 hour post meal` (`6374`) or `--2 hours post meal` (`6376`), which only appeared in `[Mass/volume]`, so both fell back to `--post meal` (`40759040`), and (3) no limited/cardiorespiratory sleep study panel distinct from `Polysomnography panel` (`1002224`) for the seven `yöpolygrafia` / `suppea` sleep study rows (`6363`, `6364`, `6367`-`6370`, `6393`). Notably, `pos_neg_p` (`BELOW 93%` on `6382 troponiinit,kvalitatiivinen,verestä` and `BELOW 50%` on `6385 u-as-i`) was crucial to identify quantitative detection-limit reporting where codes had missing values or even said `kvalitatiivinen`."
+}

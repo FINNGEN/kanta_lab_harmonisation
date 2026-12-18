@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 5148,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 5149,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 5150,
+      "loinc_name_guess": "Borrelia burgdorferi Ab in Serum"
+    },
+    {
+      "row_id": 5151,
+      "loinc_name_guess": "DNA double stranded Ab in Serum by Immunofluorescence"
+    },
+    {
+      "row_id": 5152,
+      "loinc_name_guess": "HE4 [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5153,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 5154,
+      "loinc_name_guess": "Clozapine in Serum or Plasma"
+    },
+    {
+      "row_id": 5155,
+      "loinc_name_guess": "Tissue Ab in Serum"
+    },
+    {
+      "row_id": 5156,
+      "loinc_name_guess": "Leukocyte Ab in Serum"
+    },
+    {
+      "row_id": 5157,
+      "loinc_name_guess": "Mitochondria Ab in Serum"
+    },
+    {
+      "row_id": 5158,
+      "loinc_name_guess": "Myeloperoxidase Ab in Serum"
+    },
+    {
+      "row_id": 5159,
+      "loinc_name_guess": "Normetanephrine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5160,
+      "loinc_name_guess": "Prealbumin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5161,
+      "loinc_name_guess": "Prolactin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5162,
+      "loinc_name_guess": "Proteinase 3 Ab in Serum"
+    },
+    {
+      "row_id": 5163,
+      "loinc_name_guess": "Food Allergen Mix IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 5164,
+      "loinc_name_guess": "Food Allergen Mix IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 5165,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab in Serum"
+    },
+    {
+      "row_id": 5166,
+      "loinc_name_guess": "Testosterone [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5167,
+      "loinc_name_guess": "Testosterone in Serum or Plasma"
+    },
+    {
+      "row_id": 5168,
+      "loinc_name_guess": "Scl-70 extractable nuclear Ab in Serum"
+    },
+    {
+      "row_id": 5169,
+      "loinc_name_guess": "Smith extractable nuclear Ab in Serum"
+    },
+    {
+      "row_id": 5170,
+      "loinc_name_guess": "Nuclear Ab in Serum"
+    },
+    {
+      "row_id": 5171,
+      "loinc_name_guess": "Nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 5172,
+      "loinc_name_guess": "Thyroglobulin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5173,
+      "loinc_name_guess": "Thyrotropin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5174,
+      "loinc_name_guess": ""
+    }
+  ],
+  "reflection": "Most codes in this group are Finnish long-form serum test names concatenated without spaces (`analyte,seerumista`), so `LongName`, `analyte_meaning`, `prefix_meaning`, and `suffix_meaning` were empty across almost every row. Key ambiguities in this group: (1) `keliakia,vasta-ainetutkimus,seerumista` (5153, 5165) is a disease-named antibody test rather than a specific antigen, though 5153's `AF[,7]` reference range strongly points to tissue transglutaminase IgA (`<7` U/ml); (2) `tuma,vasta-aineet,tyypitys,seerumista` (5171) sounds like a pattern/typing test (`tyypitys`), yet `pos_neg_p` is 82% `POS`/`NEG`, forcing `[Presence]`; (3) `varaputki,seerumi` (5174) is an administrative reserve-tube order with no analyte, so it was left empty; and (4) several immunology tests (`5150`, `5155`, `5156`, `5157`, `5158`, `5162`, `5168`, `5169`, `5170`) lack units, values, and `POS`/`NEG` distributions, making it impossible to distinguish `[Units/volume]`, `[Titer]`, or `[Presence]` without seeing the candidate concepts."
+}

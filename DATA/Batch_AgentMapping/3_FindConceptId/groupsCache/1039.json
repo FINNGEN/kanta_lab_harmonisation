@@ -1,0 +1,199 @@
+{
+  "rows": [
+    {
+      "row_id": 1748,
+      "omop_concept_id": "40758436",
+      "omop_concept_name": "Fungus [Presence] in Vaginal fluid by KOH preparation",
+      "reasoning": "Fungus bcs KOH preparation (koh in fl-koh) screens for fungal elements ; [Presence] bcs pos_neg_p is POS 13%, NEG 53% with value_missing_p 100 ; in Vaginal fluid bcs fl- prefix means vaginal discharge ; by KOH preparation bcs koh in fl-koh",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758442",
+          "reason": "Yeast [Presence] in Vaginal fluid by KOH preparation is more commonly used in OHDSI data (record_count 7,100 vs 0) and vaginal KOH preparations primarily target yeast, though fl-koh does not specify yeast."
+        }
+      ]
+    },
+    {
+      "row_id": 1749,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/hdl in fs-kol/hdl/mbo ; [Molar ratio] bcs deciles 2.1-4.0 fit a total/HDL ratio and Finnish lipids use molar SI units ; in Serum or Plasma bcs fs- prefix means fasting serum (no fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma is numerically identical and has much higher record_count (75M vs 1.3M), though Finnish source values are ratios of mmol/L measurements."
+        }
+      ]
+    },
+    {
+      "row_id": 1750,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl in fs-non-hdl/mbo ; [Moles/volume] bcs UNIT is mmol/l and deciles 2.0-4.2 match mmol/L ; in Serum or Plasma bcs fs- prefix means fasting serum (no fasting candidate available)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1751,
+      "omop_concept_id": "42868674",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs kol-hdl/kol ; [Molar ratio] bcs deciles 0.20-0.44 show a ratio rather than mmol/l (UNIT mmol/l contradicts values) and Finnish lipids use molar SI units ; in Serum or Plasma bcs no specimen stated in code, assumed routine serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023884",
+          "reason": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma is numerically identical, uses target_unit 1 rather than /10*3, and has higher record_count (5.1M vs 0)."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as mmol/l which contradicts the observed ratio deciles (0.20-0.44), and no specimen is stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 1752,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/hdl ; [Molar ratio] bcs UNIT is ratio, deciles 2.3-5.0 match total/HDL ratio, and Finnish lipids use molar SI units ; in Serum or Plasma bcs no specimen stated in code, assumed routine serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma is numerically identical, has target_unit 1, and has much higher record_count (75M vs 1.3M)."
+        }
+      ]
+    },
+    {
+      "row_id": 1753,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl in non-hdlvv65 ; [Moles/volume] bcs deciles 2.1-4.5 match mmol/L ; in Serum or Plasma bcs no specimen stated in code, assumed routine serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen or unit is recorded and the meaning of the trailing vv65 suffix is unknown."
+        }
+      ]
+    },
+    {
+      "row_id": 1754,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidates were all the wrong specimen: p-akorsol is plasma cortisol from the inferior vena cava (a- = alaonttolaskimo) during adrenal vein sampling (deciles 472-1035 nmol/l), and the candidate list contains no inferior vena cava cortisol concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1755,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs ko-hdl in p-ko-hdl ; [Moles/volume] bcs UNIT is mmol/l and deciles 0.91-1.91 match HDL in mmol/L ; in Serum or Plasma bcs p- prefix means plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1756,
+      "omop_concept_id": "3042973",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone",
+      "reasoning": "Cortisol bcs kor in p-kor/dxm ; [Moles/volume] bcs UNIT is nmol/l and deciles 22-160 match suppressed nmol/L ; in Serum or Plasma bcs p- prefix means plasma ; --post dose dexamethasone bcs /dxm suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617625",
+          "reason": "Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone PO overnight may fit clinical practice, though PO overnight is not stated in p-kor/dxm."
+        },
+        {
+          "omop_concept_id": "3048821",
+          "reason": "Cortisol [Moles/volume] in Serum or Plasma --post 1 mg dexamethasone PO overnight is the standard screening test, though neither 1 mg nor PO overnight is stated in p-kor/dxm."
+        }
+      ]
+    },
+    {
+      "row_id": 1757,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs kors in p-kors-9h ; [Moles/volume] bcs UNIT is nmol/l ; in Serum or Plasma bcs p- prefix means plasma (9 AM timing omitted because no 9 AM [Moles/volume] candidate exists)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029520",
+          "reason": "Cortisol [Mass/volume] in Serum or Plasma --9 AM specimen captures the -9h timing, but has the wrong property ([Mass/volume], target_unit ug/L) against UNIT nmol/l."
+        },
+        {
+          "omop_concept_id": "3042973",
+          "reason": "Deciles 19-115 nmol/l are suppressed and suggest post-dexamethasone morning sampling rather than basal 9 AM cortisol, although dexamethasone is not stated in p-kors-9h."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks Cortisol [Moles/volume] in Serum or Plasma --9 AM specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 1758,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs korsol in p-korsol. ; [Moles/volume] bcs UNIT is nmol/l ; in Serum or Plasma bcs p- prefix means plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042973",
+          "reason": "Observed deciles (17-129 nmol/l) are strikingly low for random plasma cortisol and suggest post-dexamethasone or late-evening sampling in practice, even though p-korsol. states no qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 1759,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidates were all the wrong specimen: p-okorsol is plasma cortisol from the right adrenal vein (o- = oikea) during adrenal vein sampling (deciles 681-33440 nmol/l), and the candidate list contains no right adrenal vein cortisol concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1760,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidates were all the wrong specimen: p-vkorsol is plasma cortisol from the left adrenal vein (v- = vasen) during adrenal vein sampling (deciles 2880-30600 nmol/l), and the candidate list contains no left adrenal vein cortisol concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1761,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: pt-kons-1 is a patient clinical consultation order/note (kons = konsultaatio), and the only consultation candidate (3024203 Courtesy consultation Document) adds an unsupported Courtesy qualifier.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1762,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs kors in s-kors/r ; [Moles/volume] bcs UNIT is nmol/l ; in Serum or Plasma bcs s- prefix means serum (/r means generic challenge test rasitus, not specifically dexamethasone)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042973",
+          "reason": "Observed deciles (25-208 nmol/l) strongly indicate dexamethasone suppression testing, though /r in Finnish coding only denotes a generic challenge test (rasitus)."
+        }
+      ]
+    },
+    {
+      "row_id": 1763,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs kors in s-kors/r ; [Moles/volume] bcs BELOW 42% shows a quantitative assay censored at a lower limit and Finnish cortisol uses nmol/l ; in Serum or Plasma bcs s- prefix means serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042973",
+          "reason": "The /r suffix denotes a challenge test (rasitus) and BELOW 42% is consistent with dexamethasone suppression testing, though no unit, numeric values, or dexamethasone qualifier are present."
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 1039, 12 of 16 rows were mapped (HDL/non-HDL cholesterol lipids, lipid ratios, vaginal KOH prep, and serum/plasma cortisol), while 4 rows were left unmapped. Three unmapped codes (`p-akorsol`, `p-okorsol`, `p-vkorsol`) are adrenal vein sampling cortisol tests from the inferior vena cava, right adrenal vein, and left adrenal vein (confirmed by deciles up to 33,440 nmol/l), for which no anatomical-site cortisol concepts were present in the candidate list despite accurate guesses. One unmapped code (`pt-kons-1`) is a consultation note rather than a lab measurement, and its only candidate (`Courtesy consultation Document`) was overly specific. Candidate gaps also affected `p-kors-9h` (missing a `[Moles/volume] --9 AM specimen` candidate, leaving only `[Mass/volume] --9 AM specimen`) and fasting lipid codes (`fs-kol/hdl/mbo`, `fs-non-hdl/mbo`). Additionally, `kol-hdl/kol` carries an erroneous `mmol/l` unit in the source data despite clearly showing ratio deciles (0.20-0.44), and `p-kors-9h` and `p-korsol.` show surprisingly suppressed deciles (17-129 nmol/l) suggesting local use in suppression testing despite plain code names."
+}

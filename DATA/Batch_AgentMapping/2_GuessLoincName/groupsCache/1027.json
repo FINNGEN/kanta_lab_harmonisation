@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "row_id": 1195,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 1196,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 1197,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 1198,
+      "loinc_name_guess": "A IgG Ab [Titer] in Serum or Plasma"
+    },
+    {
+      "row_id": 1199,
+      "loinc_name_guess": "A IgG Ab [Titer] in Serum or Plasma"
+    },
+    {
+      "row_id": 1200,
+      "loinc_name_guess": "A IgM Ab [Titer] in Serum or Plasma"
+    },
+    {
+      "row_id": 1201,
+      "loinc_name_guess": "A IgM Ab [Titer] in Serum or Plasma"
+    },
+    {
+      "row_id": 1202,
+      "loinc_name_guess": "B IgG Ab [Titer] in Serum or Plasma"
+    },
+    {
+      "row_id": 1203,
+      "loinc_name_guess": "B IgG Ab [Titer] in Serum or Plasma"
+    },
+    {
+      "row_id": 1204,
+      "loinc_name_guess": "B IgM Ab [Titer] in Serum or Plasma"
+    },
+    {
+      "row_id": 1205,
+      "loinc_name_guess": "B IgM Ab [Titer] in Serum or Plasma"
+    },
+    {
+      "row_id": 1206,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1207,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1208,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1209,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1210,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1211,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1212,
+      "loinc_name_guess": "Borrelia burgdorferi Ab [Interpretation] in Serum"
+    },
+    {
+      "row_id": 1213,
+      "loinc_name_guess": "Coxiella burnetii IgG Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 1214,
+      "loinc_name_guess": "Coxiella burnetii IgM Ab in Serum"
+    },
+    {
+      "row_id": 1215,
+      "loinc_name_guess": "Toxoplasma gondii IgG Ab [Presence] in Serum"
+    }
+  ],
+  "reflection": "Several ambiguities stand out in this group. First, the unexpanded local suffixes on `e-aborhab`, `e-aborhne`, and `e-aborht` (`ab`, `ne`, `t`) have empty `LongName` and `suffix_meaning`, making it unclear whether `e-aborhab` includes an antibody screen panel or all three represent plain ABO/Rh typing variants (e.g. neonatal or confirmation). Second, `s-borrab-l` has 100% missing values and no `pos_neg_p` or `LongName`, so `-L` is ambiguous between a narrative interpretation (`lausunto`) and a confirmatory immunoblot (`lineblot`). Third, `s-bor-abg` (`NEG 73%, BELOW 21%` with `AF[0,10]`) versus `s-bor-abm` (`POS 7%, NEG 82%, BELOW 6%`) illustrates labs mixing qualitative labels and censored numeric cutoffs under the same code, while `s-cobuabg` (`BELOW 93%`) lacks positive numeric deciles or a unit to distinguish `[Titer]` (IFA) from `[Units/volume]` (ELISA), and `s-cobuabm` has `N[95]` outcomes with no captured values or `pos_neg_p` text."
+}

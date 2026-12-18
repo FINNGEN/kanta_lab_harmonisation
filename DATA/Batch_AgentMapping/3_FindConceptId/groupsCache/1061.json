@@ -1,0 +1,502 @@
+{
+  "rows": [
+    {
+      "row_id": 2742,
+      "omop_concept_id": "3964758",
+      "omop_concept_name": "Microsporum canis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Microsporum canis bcs TEST_NAME -microsporumcanis ; [Presence] bcs qualitative organism test with no numeric values (value_missing_p 100) ; in Specimen bcs no specimen stated in TEST_NAME ; DNA and by NAA with probe detection bcs only Microsporum canis concept in candidate list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME does not state DNA or NAA; this could be a fungal culture result rather than molecular detection, and no methodless Microsporum canis LOINC concept was returned."
+        }
+      ]
+    },
+    {
+      "row_id": 2743,
+      "omop_concept_id": "3012789",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Specimen",
+      "reasoning": "Triglyceride bcs TEST_NAME -trigly ; [Moles/volume] bcs UNIT mmol/l and deciles 0.27-5.75 ; in Specimen bcs no specimen prefix stated in -trigly and wide deciles with N[86] and no H flags may include non-serum fluids",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025839",
+          "reason": "Could be routine Serum or Plasma triglycerides with a stripped prefix, though decile 0.27 and lack of H flags up to 5.75 mmol/l argue against standard serum reference limits."
+        },
+        {
+          "omop_concept_id": "3026101",
+          "reason": "Could be a body fluid triglyceride if the local code omitted a fluid prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 2744,
+      "omop_concept_id": "40769111",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Blood by Test strip",
+      "reasoning": "Beta hydroxybutyrate bcs TEST_NAME beeta-hydroksibutyraatti ; [Moles/volume] bcs UNIT mmol/l and deciles 0.1-3.4 ; in Blood bcs b- prefix and verestä ; by Test strip bcs pikatutkimus (point-of-care rapid test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2745,
+      "omop_concept_id": "1092084",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Blood",
+      "reasoning": "Beta hydroxybutyrate bcs TEST_NAME b-ohbutyr and LongName B -Beeta-hydroksibutyraatti ; [Moles/volume] bcs UNIT mmol/l and deciles 0.1-4.1 ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2746,
+      "omop_concept_id": "1001759",
+      "omop_concept_name": "Serratia marcescens DNA [Presence] by NAA with probe detection in Positive blood culture",
+      "reasoning": "Serratia marcescens bcs TEST_NAME b-serratiamarcescens ; [Presence] bcs pos_neg_p NEG 98% ; in Positive blood culture bcs b- prefix (Blood) with 98% negative targeted result typical of blood culture multiplex PCR ; DNA and by NAA with probe detection bcs targeted multiplex PCR pattern and closest blood concept in candidate list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764163",
+          "reason": "Avoids assuming Positive blood culture, but loses the blood specimen information carried by b-."
+        },
+        {
+          "omop_concept_id": "36203580",
+          "reason": "Non-probe NAA detection in positive blood culture if the local assay does not use probe detection."
+        }
+      ]
+    },
+    {
+      "row_id": 2747,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs TEST_NAME syklosporiinia ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs b- prefix ; no timing or method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2748,
+      "omop_concept_id": "3009461",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/time] in 24 hour Urine",
+      "reasoning": "5-Hydroxyindoleacetate bcs TEST_NAME du-5hiaa and LongName dU-Hydroksi-indolyyliasetaatti (5-) ; [Moles/time] bcs UNIT umol in a 24-hour urine collection with deciles 15-52 and AF[10,42] ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2749,
+      "omop_concept_id": "3009461",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/time] in 24 hour Urine",
+      "reasoning": "5-Hydroxyindoleacetate bcs TEST_NAME du-5hiaa and LongName dU-Hydroksi-indolyyliasetaatti (5-) ; [Moles/time] bcs UNIT umol/24h, deciles 12.55-67.26, and AF[,47] ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2750,
+      "omop_concept_id": "3009461",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/time] in 24 hour Urine",
+      "reasoning": "5-Hydroxyindoleacetate bcs TEST_NAME du-5hiaa and LongName dU-Hydroksi-indolyyliasetaatti (5-) ; [Moles/time] bcs Finnish SI reporting convention for 24-hour urinary 5-HIAA when UNIT is missing ; in 24 hour Urine bcs du- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010801",
+          "reason": "Could be molar concentration [Moles/volume] in 24 hour Urine if reported per liter rather than per 24h."
+        }
+      ]
+    },
+    {
+      "row_id": 2751,
+      "omop_concept_id": "3006433",
+      "omop_concept_name": "Cryptosporidium sp Ag [Presence] in Stool",
+      "reasoning": "Cryptosporidium sp Ag bcs TEST_NAME f-crypag and LongName F -Cryptosporidium, antigeeni ; [Presence] bcs pos_neg_p NEG 95% ; in Stool bcs f- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2752,
+      "omop_concept_id": "3001178",
+      "omop_concept_name": "Cryptosporidium sp [Presence] in Stool by Acid fast stain",
+      "reasoning": "Cryptosporidium sp bcs TEST_NAME f-crypvr and LongName F -Cryptosporidium, värjäys ; [Presence] bcs test_outcome N[17];A[18] and NEG 4% with value_missing_p 100 ; in Stool bcs f- prefix ; by Acid fast stain bcs värjäys (stain) for Cryptosporidium",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2753,
+      "omop_concept_id": "3006433",
+      "omop_concept_name": "Cryptosporidium sp Ag [Presence] in Stool",
+      "reasoning": "Cryptosporidium sp bcs TEST_NAME f-gryptosporidium (typo for Cryptosporidium) ; [Presence] bcs pos_neg_p NEG 95% and N[130] ; in Stool bcs f- prefix ; Ag added bcs no methodless non-antigen non-DNA Cryptosporidium sp [Presence] in Stool concept exists in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001178",
+          "reason": "TEST_NAME does not mention antigen; if this local code represents stool staining/microscopy, Acid fast stain would be right."
+        },
+        {
+          "omop_concept_id": "1091403",
+          "reason": "If this local code is reported from a stool parasite nucleic acid panel, Cryptosporidium sp DNA [Presence] in Stool would be right."
+        }
+      ]
+    },
+    {
+      "row_id": 2754,
+      "omop_concept_id": "3048773",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "Triglyceride bcs TEST_NAME fp-triglyseridit ; [Moles/volume] bcs UNIT mmol/l, deciles 0.69-2.3, and AF[,1.7] AM[,1.7] ; in Serum or Plasma bcs fp- prefix (Plasma) ; --fasting bcs f prefix in fp-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2755,
+      "omop_concept_id": "3048773",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "Triglyceride bcs TEST_NAME fp-triglyseridit ; [Moles/volume] bcs reference_ranges AF[,1.7] AM[,1.7] matching mmol/l ; in Serum or Plasma bcs fp- prefix (Plasma) ; --fasting bcs f prefix in fp-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2756,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: TEST_NAME hyperkineettisethäiriöt is a Finnish clinical diagnosis term (hyperkinetic disorders / ADHD) with no matching measurement concept in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2757,
+      "omop_concept_id": "3014117",
+      "omop_concept_name": "Lycopene [Moles/volume] in Plasma",
+      "reasoning": "Lycopene bcs TEST_NAME lykopeeni ; [Moles/volume] bcs UNIT umol/l and deciles 0.14-0.95 ; in Plasma bcs only specimen offered for Lycopene in candidate list (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen (serum vs plasma) is not stated in TEST_NAME lykopeeni."
+        }
+      ]
+    },
+    {
+      "row_id": 2758,
+      "omop_concept_id": "37171787",
+      "omop_concept_name": "Microsporum species culture qualitative result",
+      "reasoning": "Microsporum species bcs TEST_NAME microsporumspp. ; qualitative result bcs test_outcome N[425] with value_missing_p 100 ; culture bcs only Microsporum species candidate available (no specimen or method stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME microsporumspp. does not state culture method or specimen; could be molecular detection rather than culture."
+        }
+      ]
+    },
+    {
+      "row_id": 2759,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Manual Differential panel bcs TEST_NAME mikroskooppidiffi (microscopic leukocyte differential) ; in Blood bcs standard Finnish clinical meaning of diffi (no specimen prefix stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030494",
+          "reason": "If this code only records a binary flag that manual differential was performed rather than ordering the panel."
+        }
+      ]
+    },
+    {
+      "row_id": 2760,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs TEST_NAME p-fiddosoitus and reference_ranges AF[0,0.5] AM[0,0.5] mg/l (standard FEU cutoff) ; [Mass/volume] bcs UNIT mg/l and deciles 0.2-1.8 ; in Platelet poor plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048530",
+          "reason": "FEU vs DDU is not explicitly stated in TEST_NAME, though 0.5 mg/l upper reference limit strongly favors FEU over DDU."
+        },
+        {
+          "omop_concept_id": "3052648",
+          "reason": "Same FEU analyte in plasma with Immunoassay method stated, though method is not explicitly named in p-fiddosoitus."
+        }
+      ]
+    },
+    {
+      "row_id": 2761,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs TEST_NAME p-inrosoitus and deciles 1.0-2.6 ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC INR method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2762,
+      "omop_concept_id": "3003985",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Beta hydroxybutyrate bcs TEST_NAME p-ohbutyr and LongName P -Beeta-hydroksibutyraatti ; [Moles/volume] bcs UNIT mmol/l, deciles 0.13-3.8, and AF[0,0.3] AM[0,0.3] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2763,
+      "omop_concept_id": "3003985",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Beta hydroxybutyrate bcs TEST_NAME p-ohbutyr and LongName P -Beeta-hydroksibutyraatti ; [Moles/volume] bcs pos_neg_p BELOW 87% (quantitative censored at floor) and reference_ranges AF[0,0.3] AM[0,0.3] mmol/l ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2764,
+      "omop_concept_id": "3042010",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Pleural fluid",
+      "reasoning": "Triglyceride bcs TEST_NAME pf-trigly and LongName Pf-Triglyseridit ; [Moles/volume] bcs UNIT mmol/l and deciles 0.16-1.83 ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2765,
+      "omop_concept_id": "3042010",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Pleural fluid",
+      "reasoning": "Triglyceride bcs TEST_NAME pf-trigly and LongName Pf-Triglyseridit ; [Moles/volume] bcs Finnish SI reporting convention for triglycerides when UNIT is missing ; in Pleural fluid bcs pf- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034207",
+          "reason": "Mass concentration [Mass/volume] in Pleural fluid if reported in non-SI units."
+        }
+      ]
+    },
+    {
+      "row_id": 2766,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: TEST_NAME rytmihäiriöt is a Finnish clinical diagnosis term (cardiac arrhythmias) with no matching concept in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2767,
+      "omop_concept_id": "3022725",
+      "omop_concept_name": "Serotonin [Moles/volume] in Serum",
+      "reasoning": "Serotonin bcs TEST_NAME s-5-ht and LongName S -Hydroksitryptamiini (5-) ; [Moles/volume] bcs UNIT nmol/l, deciles 98-1583, and AF[227,1135] AM[230,1135] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2768,
+      "omop_concept_id": "3030136",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma",
+      "reasoning": "5-Hydroxyindoleacetate bcs TEST_NAME s-5hiaa and LongName S-Hydroksi-indolyyliasetaatti (5-) ; [Moles/volume] bcs UNIT nmol/l, deciles 45-554, and AF[0,123] AM[0,123] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2769,
+      "omop_concept_id": "3030136",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma",
+      "reasoning": "5-Hydroxyindoleacetate bcs TEST_NAME s-5hiaa and LongName S-Hydroksi-indolyyliasetaatti (5-) ; [Moles/volume] bcs reference_ranges AF[,123] AM[,123] matching nmol/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2770,
+      "omop_concept_id": "3044532",
+      "omop_concept_name": "9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "9-Hydroxyrisperidone bcs TEST_NAME s-9-hydroksirisperidoni ; [Moles/volume] bcs UNIT nmol/l and deciles 24-118 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2771,
+      "omop_concept_id": "3027880",
+      "omop_concept_name": "Dehydroepiandrosterone (DHEA) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Dehydroepiandrosterone (DHEA) bcs TEST_NAME s-dhea and LongName S -Dehydroepiandrosteroni ; [Moles/volume] bcs UNIT nmol/l, deciles 2.7-35.6, and AF[9,29.5] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2772,
+      "omop_concept_id": "3016616",
+      "omop_concept_name": "Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Dehydroepiandrosterone sulfate (DHEA-S) bcs TEST_NAME s-dheas and LongName S -Dehydroepiandrosteroni, sulfaatti ; [Moles/volume] bcs UNIT umol/l, deciles 1.1-10, and AF[1.7,9.2] AM[3.5,11.6] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2773,
+      "omop_concept_id": "3016616",
+      "omop_concept_name": "Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Dehydroepiandrosterone sulfate (DHEA-S) bcs TEST_NAME s-dheas and LongName S -Dehydroepiandrosteroni, sulfaatti ; [Moles/volume] bcs deciles 1.3-9.5 and reference_ranges AF[1.7,11] matching umol/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2774,
+      "omop_concept_id": "3030136",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma",
+      "reasoning": "5-Hydroxyindoleacetate bcs TEST_NAME s-hydroksi-indolyyliasetaatti(5-) ; [Moles/volume] bcs UNIT nmol/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2775,
+      "omop_concept_id": "40758672",
+      "omop_concept_name": "Hydroxychloroquine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Hydroxychloroquine bcs TEST_NAME s-ohkloro and LongName S -Hydroksiklorokiini ; [Moles/volume] bcs UNIT umol/l and deciles 0.32-1.42 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2776,
+      "omop_concept_id": "3038864",
+      "omop_concept_name": "risperiDONE [Moles/volume] in Serum or Plasma",
+      "reasoning": "risperiDONE bcs TEST_NAME s-risper and LongName S -Risperidoni ; [Moles/volume] bcs UNIT nmol/l and deciles 2.9-68.3 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2777,
+      "omop_concept_id": "3038864",
+      "omop_concept_name": "risperiDONE [Moles/volume] in Serum or Plasma",
+      "reasoning": "risperiDONE bcs TEST_NAME s-risper and LongName S -Risperidoni ; [Moles/volume] bcs deciles 3.9-56.1 (matching nmol/l therapeutic range) and pos_neg_p BELOW 50% ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2778,
+      "omop_concept_id": "1988260",
+      "omop_concept_name": "Cardiovascular disease 10Y risk [Likelihood]",
+      "reasoning": "Cardiovascular disease 10Y risk bcs TEST_NAME s-sydäntautiriski (10Y horizon inferred, not explicit in code) ; [Likelihood] bcs UNIT %, deciles 0.98-18.36, and reference_ranges AF[0,100] AM[0,100] ; serum basis s- not represented in LOINC concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4201940",
+          "reason": "SNOMED Coronary heart disease risk avoids assuming a 10-year horizon, though it lacks the [Likelihood] property."
+        }
+      ]
+    },
+    {
+      "row_id": 2779,
+      "omop_concept_id": "609162",
+      "omop_concept_name": "Atherosclerotic cardiovascular disease risk assessment score",
+      "reasoning": "Atherosclerotic cardiovascular disease risk assessment score bcs TEST_NAME s-sydäntautiriskinpisteytys and deciles 50-87 ; no generic LOINC CVD risk [Score] concept in candidates (LOINC score candidates belong to named SCORE/QRISK calculators with incompatible scales)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "SNOMED concept does not capture serum metabolomics score origin and no generic LOINC Cardiovascular disease risk [Score] exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 2780,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs TEST_NAME s-trigly and LongName S -Triglyseridit ; [Moles/volume] bcs UNIT mmol/l, deciles 0.7-2.4, and AF[,2] AM[,2] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2781,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs TEST_NAME s-trigly and LongName S -Triglyseridit ; [Moles/volume] bcs Finnish SI reporting convention for serum triglycerides when UNIT is missing ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022192",
+          "reason": "Mass concentration [Mass/volume] if reported in non-SI units."
+        }
+      ]
+    },
+    {
+      "row_id": 2782,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs TEST_NAME s-triglyseridit ; [Moles/volume] bcs UNIT mmol/l, deciles 0.6-2.3, and AF[,2] AM[,2] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2783,
+      "omop_concept_id": "36031264",
+      "omop_concept_name": "Diabetes 8Y risk [Likelihood] Calculation",
+      "reasoning": "Diabetes 8Y risk bcs TEST_NAME s-tyypin2diabetesriski (8Y horizon and general diabetes vs T2DM not exact in code) ; [Likelihood] bcs UNIT %, deciles 1.03-11.68, and AF[0,100] AM[0,100] ; Calculation bcs serum-derived calculated risk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44786676",
+          "reason": "Does not assume an 8-year horizon, though loses the Diabetes component."
+        }
+      ]
+    },
+    {
+      "row_id": 2784,
+      "omop_concept_id": "36659912",
+      "omop_concept_name": "Diabetes risk [Score] Calculated",
+      "reasoning": "Diabetes risk bcs TEST_NAME s-tyypin2diabetesriskinpisteytys ; [Score] bcs pisteytys and deciles 60-93 ; Calculated bcs serum-based calculated score (avoids questionnaire scores like FINDRISC)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LOINC concept does not specify Type 2 diabetes or serum metabolomic origin."
+        }
+      ]
+    },
+    {
+      "row_id": 2785,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search failed to return the right analyte: TEST_NAME s-zuklop and LongName S -Zuklopentiksoli identify zuclopenthixol in serum (mmol/nmol/l), whereas the candidate list contains only related thioxanthenes (clopenthixol 40758658, flupenthixol, chlorprothixene) and no zuclopenthixol concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2786,
+      "omop_concept_id": "3026101",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Body fluid",
+      "reasoning": "Triglyceride bcs TEST_NAME se-trigly and LongName Se-Triglyseridit ; [Moles/volume] bcs UNIT mmol/l and deciles 0.3-8.9 ; in Body fluid bcs se- prefix (Secretion)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2787,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: TEST_NAME thoraxinröntgen is a chest X-ray imaging study; candidate list only contains specific chest diameter measurements (XR Chest Diameter.*), not a general chest radiograph.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2788,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs TEST_NAME triglyseridit ; [Moles/volume] bcs UNIT mmol/l, deciles 0.7-2.29, and AF[,1.7] AM[,1.7] ; in Serum or Plasma bcs standard routine chemistry specimen matching reference limits AF[,1.7] AM[,1.7] (though no specimen prefix in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012789",
+          "reason": "Triglyceride [Moles/volume] in Specimen avoids inferring Serum or Plasma since no specimen is written in TEST_NAME."
+        },
+        {
+          "omop_concept_id": "3048773",
+          "reason": "Reference range [,1.7] mmol/l matches the Finnish fasting triglyceride cutoff, though fasting is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 2789,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs TEST_NAME triglyseridit ; [Moles/volume] bcs Finnish SI reporting convention when UNIT is missing ; in Serum or Plasma bcs routine clinical chemistry specimen (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012789",
+          "reason": "Triglyceride [Moles/volume] in Specimen avoids inferring Serum or Plasma when neither specimen nor unit is present."
+        }
+      ]
+    },
+    {
+      "row_id": 2790,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: TEST_NAME unihäiriöt is a Finnish clinical diagnosis term (sleep disorders) with no matching measurement concept in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 1061 (49 rows), 44 rows were mapped and 5 rows were left unmapped. Four unmapped rows are non-laboratory clinical diagnoses or imaging orders (`hyperkineettisethäiriöt`, `rytmihäiriöt`, `thoraxinröntgen`, `unihäiriöt`), and one (`s-zuklop`, zuclopenthixol) could not be mapped because the semantic search returned related thioxanthenes (`Clopenthixol`, `Flupenthixol`, `Chlorprothixene`) but missed `Zuclopenthixol`. Candidate list gaps also forced low-certainty mappings for unmethodized microbiology codes (`-microsporumcanis`, `microsporumspp.`, `b-serratiamarcescens`, `f-gryptosporidium`), where only method-qualified DNA/NAA, culture, or antigen concepts were available, and for the four serum metabolomics risk rows (`s-sydäntautiriski`, `s-sydäntautiriskinpisteytys`, `s-tyypin2diabetesriski`, `s-tyypin2diabetesriskinpisteytys`), which lack exact horizon/serum-origin LOINC matches. The earlier pass's guesses were mostly accurate for routine chemistry (`s-5hiaa`, `s-dhea`, `s-dheas`, `s-risper`, `fp-triglyseridit`, `pf-trigly`, `se-trigly`, `p-ohbutyr`, `b-ohbutyr`, `b-beeta-hydroksibutyraatti,pikatutkimus,verestä`), while `p-fiddosoitus` benefited from checking the `0.5 mg/l` reference range to identify FEU over DDU."
+}

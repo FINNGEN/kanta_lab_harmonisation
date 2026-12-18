@@ -1,0 +1,280 @@
+{
+  "rows": [
+    {
+      "row_id": 1764,
+      "omop_concept_id": "40765161",
+      "omop_concept_name": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human bocavirus DNA bcs bocavirus and nh (nucleic acid) in -bocavirus,nho ; [Presence] bcs o suffix (qualitative) and pos_neg_p NEG 100% ; in Specimen bcs no specimen prefix before leading hyphen ; by NAA with probe detection bcs nho (nucleic acid detection)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1765,
+      "omop_concept_id": "1092311",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid in -covidjt (jt = jatkotutkimus, follow-up test) ; [Presence] bcs qualitative infectious disease follow-up test with test_outcome N[41] ; in Specimen bcs no specimen stated before leading hyphen ; no method stated in -covidjt",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "706170",
+          "reason": "SARS-CoV-2 RNA in Specimen by NAA with probe detection (4.1M records) if -covidjt is a confirmatory PCR test"
+        },
+        {
+          "omop_concept_id": "723477",
+          "reason": "SARS-CoV-2 Ag in Respiratory system specimen if -covidjt represents an antigen test rather than RNA"
+        }
+      ]
+    },
+    {
+      "row_id": 1766,
+      "omop_concept_id": "3038546",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus OC43 RNA bcs koronavirusoc34 (typo for OC43) and nh (nucleic acid) in -koronavirusoc34,nho ; [Presence] bcs o suffix (qualitative) ; in Specimen bcs no specimen prefix before leading hyphen ; by NAA with probe detection bcs nho (nucleic acid detection)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091408",
+          "reason": "Plain Human coronavirus OC43 RNA [Presence] in Specimen without probe method specified"
+        }
+      ]
+    },
+    {
+      "row_id": 1767,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs ncov (2019-nCoV) and nh (nucleic acid) in -ncovnhj ; [Presence] bcs qualitative infectious test with test_outcome N[148] ; in Specimen bcs no specimen prefix before leading hyphen ; by NAA with probe detection bcs nh (nucleic acid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092311",
+          "reason": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen without specifying probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 1768,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -nor90(ib) names NOR-90 autoantibody by immunoblot, but the candidate list contains only other autoantibodies (sp100, PL-7, PML, PL-12, Ma1, PCA-Tr, Mi-2, Ribosomal P, gp210) and no NOR-90 Ab concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1769,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs cv19 and nh (nucleic acid) in -pocabrc,-cv19nho ; [Presence] bcs o suffix (qualitative) ; in Specimen bcs no explicit specimen prefix in code ; by NAA with probe detection bcs nho (nucleic acid detection)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "706163",
+          "reason": "SARS-CoV-2 RNA in Respiratory system specimen (16.8M records), since pocabrc is a respiratory virus POC panel (Flu A/B, RSV, COVID-19)"
+        }
+      ]
+    },
+    {
+      "row_id": 1770,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs infa and nh (nucleic acid) in -pocabrc,-infanho ; [Presence] bcs o suffix (qualitative) ; in Specimen bcs no explicit specimen prefix in code ; by NAA with probe detection bcs nho (nucleic acid detection)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020635",
+          "reason": "Influenza virus A RNA in Respiratory system specimen (10.7M records), since pocabrc is a respiratory virus POC panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1771,
+      "omop_concept_id": "3037818",
+      "omop_concept_name": "Astrovirus Ag [Presence] in Stool",
+      "reasoning": "Astrovirus Ag bcs astrivirus (typo for astrovirus) without nh/RNA suffix ; [Presence] bcs pos_neg_p NEG 98% ; in Stool bcs Astrovirus is an enteric pathogen tested in feces, though specimen is not in code ; no method stated in astrivirus",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020445",
+          "reason": "Astrovirus RNA [Presence] in Stool by NAA with probe detection (10,360 records) if this code represents PCR rather than antigen"
+        },
+        {
+          "omop_concept_id": "4046132",
+          "reason": "SNOMED Astrovirus detection if analyte method (Ag vs RNA) and specimen are kept unspecified"
+        }
+      ]
+    },
+    {
+      "row_id": 1772,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs covid-19ag in covid-19aghoi ; [Presence] bcs pos_neg_p NEG 97% ; in Respiratory system specimen bcs respiratory antigen testing context (no specimen stated in code) ; by Rapid immunoassay bcs hoi (hoitopaikkatesti/POC) and only Respiratory SARS-CoV-2 Ag candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36032419",
+          "reason": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay if hoi does not indicate rapid POC testing"
+        }
+      ]
+    },
+    {
+      "row_id": 1773,
+      "omop_concept_id": "40758035",
+      "omop_concept_name": "Norovirus genogroup I RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Norovirus genogroup I RNA bcs norogi (GI) in f-norogi (genogrouping done by RT-PCR) ; [Presence] bcs qualitative genotyping with test_outcome N[37] ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs genogroup I differentiation via PCR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042198",
+          "reason": "Norovirus genogroup I Ag [Presence] in Stool if tested by antigen assay rather than NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 1774,
+      "omop_concept_id": "40758036",
+      "omop_concept_name": "Norovirus genogroup II RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Norovirus genogroup II RNA bcs norogii (GII) in f-norogii (genogrouping done by RT-PCR) ; [Presence] bcs pos_neg_p NEG 86% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs genogroup II differentiation via PCR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259564",
+          "reason": "Norovirus genogroup II Ag [Presence] in Stool if tested by antigen assay rather than NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 1775,
+      "omop_concept_id": "3043975",
+      "omop_concept_name": "Human coronavirus OC43 Ag [Presence] in Specimen by Immunofluorescence",
+      "reasoning": "Human coronavirus OC43 Ag bcs koronavirus,antigeenioc43(eicovid) ; [Presence] bcs qualitative viral antigen test ; in Specimen bcs no specimen stated in code ; by Immunofluorescence bcs only OC43 Ag candidate available",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1776,
+      "omop_concept_id": "3043975",
+      "omop_concept_name": "Human coronavirus OC43 Ag [Presence] in Specimen by Immunofluorescence",
+      "reasoning": "Human coronavirus OC43 Ag bcs koronavirusoc43,antigeeni ; [Presence] bcs pos_neg_p NEG 95% ; in Specimen bcs no specimen stated in code ; by Immunofluorescence bcs only OC43 Ag candidate available",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1777,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code nor90 (with NEG 96%) names NOR-90 autoantibody, but no NOR-90 Ab concept is present in the candidate list (only unrelated ENA/immunoblot antibodies)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1778,
+      "omop_concept_id": "1616677",
+      "omop_concept_name": "Norovirus genogroup I RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Norovirus genogroup I RNA bcs norogi (genogroup I) ; [Presence] bcs qualitative viral genotyping test ; in Specimen bcs no specimen prefix in norogi ; by NAA with probe detection bcs genogroup I typing via PCR",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758035",
+          "reason": "Norovirus genogroup I RNA [Presence] in Stool by NAA with probe detection (10,430 records) if specimen is stool"
+        },
+        {
+          "omop_concept_id": "3042198",
+          "reason": "Norovirus genogroup I Ag [Presence] in Stool if tested by antigen assay"
+        }
+      ]
+    },
+    {
+      "row_id": 1779,
+      "omop_concept_id": "1616915",
+      "omop_concept_name": "Norovirus genogroup II RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Norovirus genogroup II RNA bcs norogii (genogroup II) ; [Presence] bcs pos_neg_p NEG 85% ; in Specimen bcs no specimen prefix in norogii ; by NAA with probe detection bcs genogroup II typing via PCR",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758036",
+          "reason": "Norovirus genogroup II RNA [Presence] in Stool by NAA with probe detection (10,430 records) if specimen is stool"
+        },
+        {
+          "omop_concept_id": "1259564",
+          "reason": "Norovirus genogroup II Ag [Presence] in Stool if tested by antigen assay"
+        }
+      ]
+    },
+    {
+      "row_id": 1780,
+      "omop_concept_id": "3008909",
+      "omop_concept_name": "Norovirus RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Norovirus RNA bcs norovirus (87.5k records for NAA vs 7.2k for Ag) ; [Presence] bcs pos_neg_p POS 6%, NEG 90% and test_outcome A[21] ; in Stool bcs enteric norovirus testing (no specimen stated in code) ; by NAA with probe detection bcs most common diagnostic method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052592",
+          "reason": "Norovirus Ag [Presence] in Stool (7,250 records) if tested by antigen rather than RNA"
+        },
+        {
+          "omop_concept_id": "1259627",
+          "reason": "Norovirus Ag [Presence] in Specimen if both antigen and unspecified specimen apply"
+        }
+      ]
+    },
+    {
+      "row_id": 1781,
+      "omop_concept_id": "40763091",
+      "omop_concept_name": "Bacteria identified in Peritoneal dialysis fluid by Culture",
+      "reasoning": "Bacteria identified bcs ba (bakteeri) in pd-bavikäs ; in Peritoneal dialysis fluid bcs pd- prefix (Peritoneal dialysis fluid) ; by Culture bcs vi (viljely)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1782,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs covid-19ag in pika-covid-19ag ; [Presence] bcs pos_neg_p POS 2%, NEG 91% ; in Respiratory system specimen bcs COVID-19 rapid antigen respiratory context (no specimen stated in code) ; by Rapid immunoassay bcs pika- prefix (pikatesti = rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay if upper respiratory swab is assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 1783,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel bcs abrc (Flu A, B, RSV, COVID-19) in pocabrc ; Respiratory system specimen bcs respiratory 4-virus panel ; by NAA with probe detection bcs POC multiplex molecular panel",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1784,
+      "omop_concept_id": "3049207",
+      "omop_concept_name": "Fetal Trisomy 21 risk [Likelihood] Based on maternal age",
+      "reasoning": "Fetal Trisomy 21 risk bcs down (Down syndrome) and ri (riski) in pt-downiri ; [Likelihood] bcs risk calculation (evidence_level name) ; Based on maternal age bcs i (ikä = age) in downiri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235244",
+          "reason": "Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age (0 records) as a more specific prior-risk variant"
+        },
+        {
+          "omop_concept_id": "46235246",
+          "reason": "Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age Narrative if reported as text"
+        }
+      ]
+    },
+    {
+      "row_id": 1785,
+      "omop_concept_id": "3043238",
+      "omop_concept_name": "Trisomy 21 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 21 risk bcs down (Down syndrome) and ris (riski) in pt-downris ; [Likelihood] bcs risk calculation (evidence_level name) ; in Fetus bcs fetal trisomy 21 screening (coded under pt- patient prefix in Finnish nomenclature)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050401",
+          "reason": "Trisomy 21 risk based on maternal age+PAPP-A+hCG+NT [Likelihood] in Fetus if specifically combined first-trimester screening"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 20 of 22 rows in group 1040. Two rows (`-nor90(ib)` and `nor90`) could not be mapped because the candidate list lacked any NOR-90 antibody LOINC concept, returning other ENA/immunoblot autoantibodies (sp100, PL-7, PML, Mi-2, gp210) instead. All rows had `evidence_level` = `name` and 100% missing numeric values, though `pos_neg_p` confirmed `[Presence]` for 8 rows. The earlier pass's guesses missed the `i` (ikä = maternal age) distinction in `pt-downiri` (`Trisomy 21 risk in Patient` instead of `Fetal Trisomy 21 risk [Likelihood] Based on maternal age`), and used `Patient` instead of `Fetus` for both Trisomy 21 rows, though pooled search results fortunately still included the exact `Fetal Trisomy 21` concepts. Several codes lacked a specimen prefix (leading hyphen or bare analyte name), creating minor specimen ambiguity between `in Specimen` and `in Stool`/`in Respiratory system specimen`."
+}

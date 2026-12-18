@@ -1,0 +1,706 @@
+{
+  "rows": [
+    {
+      "row_id": 6196,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs c-peptidi ; [Moles/volume] bcs unit nmol/l and deciles 0.48-2.87 ; in Serum or Plasma bcs plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6197,
+      "omop_concept_id": "21494890",
+      "omop_concept_name": "Protein electrophoresis panel - 24 hour Urine",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot ; in 24 hour Urine bcs prefix du (24-hour urine) and no numeric values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6198,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs kalprotektiini ; [Mass/mass] bcs unit ug/g and ref range 0-100 ; in Stool bcs prefix f and ulosteesta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6199,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs kalprotektiini ; [Mass/mass] bcs quantitative pos_neg_p (ABOVE 30%, BELOW 51%) and ref range 0-100 matching ug/g ; in Stool bcs prefix f and ulosteesta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6200,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs humanimmunodeficiencyvirus,antigeenijavasta- (truncated combo Ag/Ab) ; [Presence] bcs NEG 76% ; in Serum or Plasma bcs routine serology specimen (not stated in code) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "Immunoassay variant has 6.8M records vs 0 for the methodless concept, though method is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 6201,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs humanimmunodeficiencyvirus,antigeenijavasta-aineet,yhd ; [Presence] bcs NEG 100% ; in Serum or Plasma bcs routine serology specimen (not stated in code) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "Immunoassay variant has 6.8M records vs 0 for the methodless concept, though method is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 6202,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs standard Finnish SI reporting for electrolytes (no unit or values in row) ; in Serum or Plasma bcs plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6203,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs kalprotektiini ; [Mass/mass] bcs standard Finnish reporting for fecal calprotectin (no unit or deciles in row, BELOW 6% indicates quantitative assay) ; in Stool bcs uloste",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529010",
+          "reason": "Alternative Mass/volume property if reported in mg/L rather than ug/g, as this row lacks unit and numeric values."
+        }
+      ]
+    },
+    {
+      "row_id": 6204,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs kalsium ; [Moles/volume] bcs standard Finnish SI reporting for calcium (no unit or values in row) ; in Serum or Plasma bcs plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6205,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs kloridi ; [Moles/volume] bcs unit mmol/l and deciles 95-110 ; in Serum or Plasma bcs plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6206,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs kloridi ; [Moles/volume] bcs ref range 96-111 matching mmol/l ; in Serum or Plasma bcs plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6207,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs unit mmol/l and deciles 3.3-6 ; in Serum or Plasma bcs plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6208,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs unit mmol/l and deciles 1.6-17.1 ; in Urine bcs u- in (u-maniposat.)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6209,
+      "omop_concept_id": "46235076",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs unit umol/l and deciles 35-110 ; in Serum, Plasma or Blood bcs pika (point-of-care test without stated specimen in name); no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020564",
+          "reason": "Serum or Plasma concept (6.8M records) fits the plasma-calibrated ref ranges AF[50,90] AM[60,100] if POC reports plasma-equivalent creatinine."
+        },
+        {
+          "omop_concept_id": "40762887",
+          "reason": "Blood concept if POC measurement is classified directly as whole blood."
+        }
+      ]
+    },
+    {
+      "row_id": 6210,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs unit umol/l and deciles 54-231 ; in Serum or Plasma bcs plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6211,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs unit mmol/l and deciles 3.8-13.6 ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6212,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory analyte; kroonineninfektio/y translates to chronic infection and likely represents a local clinical or administrative order code with no unit or values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6213,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs standard Finnish SI reporting for sodium (no unit or values in row) ; in Serum or Plasma bcs plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6214,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs unit mmol/l and deciles 135-143 ; in Serum or Plasma bcs plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6215,
+      "omop_concept_id": "3029790",
+      "omop_concept_name": "Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs ck-mb and LongName Kreatiinikinaasi, MB-alayksikko ; [Enzymatic activity/volume] bcs unit u/l and deciles 8-28 ; in Serum or Plasma bcs prefix p",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6216,
+      "omop_concept_id": "3029790",
+      "omop_concept_name": "Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs ck-mb and LongName Kreatiinikinaasi, MB-alayksikko ; [Enzymatic activity/volume] bcs deciles 10-20 and ref range 0-25 matching U/L rather than ug/L or % ; in Serum or Plasma bcs prefix p",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6217,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in p-kreatiniinitykslab(osat.) ; [Moles/volume] bcs unit umol/l and deciles 55-83 ; in Serum or Plasma bcs prefix p",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6218,
+      "omop_concept_id": "3020629",
+      "omop_concept_name": "Protein S Free Ag actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "Protein S Free Ag bcs proteiinis,antigeeni,vapaa ; actual/normal bcs unit % and deciles 82-136 ; in Platelet poor plasma bcs prefix p (plasma, coagulation immunoassay matrix) ; by Immunoassay bcs standard method for free Protein S antigen (not explicitly stated in code, only LOINC % candidate available).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Platelet poor plasma and Immunoassay are inferred from standard assay practice rather than explicitly written in p-proteiinis,antigeeni,vapaa."
+        }
+      ]
+    },
+    {
+      "row_id": 6219,
+      "omop_concept_id": "3020629",
+      "omop_concept_name": "Protein S Free Ag actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "Protein S Free Ag bcs p-ps-agv and LongName Proteiini S, antigeeni, vapaa ; actual/normal bcs unit % and deciles 65-131 ; in Platelet poor plasma bcs prefix p (standard coagulation immunoassay matrix) ; by Immunoassay bcs standard method for free Protein S antigen (not explicitly stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Platelet poor plasma and Immunoassay are inferred from standard assay practice rather than explicitly written in p-ps-agv."
+        }
+      ]
+    },
+    {
+      "row_id": 6220,
+      "omop_concept_id": "3020629",
+      "omop_concept_name": "Protein S Free Ag actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "Protein S Free Ag bcs p-ps-agv and LongName Proteiini S, antigeeni, vapaa ; actual/normal bcs deciles 56-125 and ref ranges AF[56,130] AM[70,145] matching % ; in Platelet poor plasma bcs prefix p ; by Immunoassay bcs standard method for free Protein S antigen (not explicitly stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Platelet poor plasma and Immunoassay are inferred from standard assay practice rather than explicitly written in p-ps-agv."
+        }
+      ]
+    },
+    {
+      "row_id": 6221,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs unit ng/l and deciles 0.094-0.821 ; in Serum or Plasma bcs prefix p ; by Immunoassay bcs only [Mass/volume] LOINC candidate available (method not stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method by Immunoassay is not stated in the code, though 1092155 is the only [Mass/volume] p-tau 217 LOINC candidate."
+        }
+      ]
+    },
+    {
+      "row_id": 6222,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs standard clinical reporting in ng/L (no unit or values in row) ; in Serum or Plasma bcs prefix p ; by Immunoassay bcs only [Mass/volume] LOINC candidate available (method not stated in code).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1470010",
+          "reason": "Alternative if reported as phosphorylated/unphosphorylated mass ratio (%) by LC/MS/MS, since unit and values are missing."
+        }
+      ]
+    },
+    {
+      "row_id": 6223,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Thyroxine (T4) free bcs tyroksiini,vapaa ; [Moles/volume] bcs unit pmol/l and deciles 12.8-20 ; in Serum or Plasma bcs prefix p",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6224,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Thyroxine (T4) free bcs tyroksiini,vapaa ; [Moles/volume] bcs ref range 11-23 matching pmol/l ; in Serum or Plasma bcs prefix p",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6225,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Thyroxine (T4) free bcs tyroksiini,vapaa ; [Moles/volume] bcs unit pmol/l and deciles 13-18 ; in Serum or Plasma bcs prefix p ; suffix (ko) does not specify a LOINC method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6226,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Thyroxine (T4) free bcs tyroksiini,vapaa ; [Moles/volume] bcs unit pmol/l and deciles 8.9-13.3 ; in Serum or Plasma bcs prefix p ; suffix (pi) does not clearly name a LOINC method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529232",
+          "reason": "If (pi) denotes a specific immunoassay platform with lower ref range 7-16 pmol/L."
+        }
+      ]
+    },
+    {
+      "row_id": 6227,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs plasmaproteiinia,raskauteenliittyva ; [Units/volume] bcs unit mu/l and deciles 224-1931 ; in Serum or Plasma bcs standard specimen for PAPP-A (not separately stated as specimen prefix in code).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6228,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealbumiini ; [Mass/volume] bcs unit g/l and deciles 0.08-0.27 ; in Serum or Plasma bcs plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6229,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs prolaktiini ; [Units/volume] bcs unit mu/l and deciles 117-910 ; in Serum or Plasma bcs plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6230,
+      "omop_concept_id": "3004588",
+      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot ; in Serum or Plasma bcs seerumi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6231,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Component is Protein C in Plasma (proteiinic,plasma) reported in % (deciles 80-146), which requires LOINC Protein C actual/normal (%); no candidate has the actual/normal property (LOINC candidates are [Units/volume] in 10*3.[iU]/L or [Mass/volume], and SNOMED 4168929 lacks property and specimen).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6232,
+      "omop_concept_id": "3027108",
+      "omop_concept_name": "Creatinine renal clearance/1.73 sq M in 24 hour Urine and Serum or Plasma",
+      "reasoning": "Creatinine renal clearance/1.73 sq M bcs krea-cl, LongName Kreatiniinin poistuma, and unit ml/s/173 (truncated ml/s/1.73m2) with deciles 0.27-1.9 ; in 24 hour Urine and Serum or Plasma bcs standard 24h collection for Finnish Pt-Krea-Cl (duration not stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "24-hour urine collection duration is standard for Finnish Pt-Krea-Cl but not explicitly written in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 6233,
+      "omop_concept_id": "3027108",
+      "omop_concept_name": "Creatinine renal clearance/1.73 sq M in 24 hour Urine and Serum or Plasma",
+      "reasoning": "Creatinine renal clearance/1.73 sq M bcs krea-cl, LongName Kreatiniinin poistuma, and unit ml/s/173m2 with deciles 0.13-2.42 ; in 24 hour Urine and Serum or Plasma bcs standard 24h collection for Finnish Pt-Krea-Cl (duration not stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "24-hour urine collection duration is standard for Finnish Pt-Krea-Cl but not explicitly written in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 6234,
+      "omop_concept_id": "3027108",
+      "omop_concept_name": "Creatinine renal clearance/1.73 sq M in 24 hour Urine and Serum or Plasma",
+      "reasoning": "Creatinine renal clearance/1.73 sq M bcs krea-cl, LongName Kreatiniinin poistuma, and ref range AF[1.2,2.1] matching mL/s/1.73m2 ; in 24 hour Urine and Serum or Plasma bcs standard 24h collection for Finnish Pt-Krea-Cl (duration not stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005770",
+          "reason": "Unadjusted clearance (mL/min) if not normalized to 1.73 m2, though ref range 1.2-2.1 fits mL/s/1.73m2."
+        }
+      ]
+    },
+    {
+      "row_id": 6235,
+      "omop_concept_id": "3016311",
+      "omop_concept_name": "Creatine kinase.MB/Creatine kinase.total in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB/Creatine kinase.total bcs ck-mb and LongName Kreatiinikinaasi, MB-alayksikko with unit % and deciles 1-6 ; in Serum or Plasma bcs prefix s",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6236,
+      "omop_concept_id": "3029790",
+      "omop_concept_name": "Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs ck-mb and LongName Kreatiinikinaasi, MB-alayksikko ; [Enzymatic activity/volume] bcs unit u/l and deciles 0-12 ; in Serum or Plasma bcs prefix s",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6237,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs pappa and LongName Plasmaproteiini A, raskauteen liittyva ; [Units/volume] bcs deciles 311-2116 matching mU/L (unit form is invalid and distrusted) ; in Serum or Plasma bcs prefix s",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit in source data is invalid (form); [Units/volume] is inferred from observed deciles 311-2116."
+        }
+      ]
+    },
+    {
+      "row_id": 6238,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs pappa and LongName Plasmaproteiini A, raskauteen liittyva ; [Units/volume] bcs unit mu/l and deciles 269.5-2215 ; in Serum or Plasma bcs prefix s",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6239,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs pappa and LongName Plasmaproteiini A, raskauteen liittyva ; [Units/volume] bcs standard Finnish reporting in mU/L for S-PAPPA (no unit or deciles in row) ; in Serum or Plasma bcs prefix s",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014064",
+          "reason": "Multiple of the median if reported as normalized MoM."
+        },
+        {
+          "omop_concept_id": "3051741",
+          "reason": "Mass/volume if reported in ug/L."
+        }
+      ]
+    },
+    {
+      "row_id": 6240,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs plasmaproteiinia,raskauteenliittyva ; [Units/volume] bcs unit mu/l and deciles 316-2193 ; in Serum or Plasma bcs prefix s",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6241,
+      "omop_concept_id": "3004588",
+      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot ; in Serum or Plasma bcs prefix s and seerumi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6242,
+      "omop_concept_id": "3028286",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Albumin bcs albumiinifraktio ; [Mass/volume] bcs unit g/l and deciles 31.5-44 ; in Serum or Plasma bcs prefix s ; by Electrophoresis bcs proteiinifraktioiden",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6243,
+      "omop_concept_id": "3015322",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 1 globulin bcs alfa-1-fraktio ; [Mass/volume] bcs unit g/l and deciles 1.6-3.5 ; in Serum or Plasma bcs prefix s ; by Electrophoresis bcs proteiinifraktioiden",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6244,
+      "omop_concept_id": "3005229",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 2 globulin bcs alfa-2-fraktio ; [Mass/volume] bcs unit g/l and deciles 4.8-8.1 ; in Serum or Plasma bcs prefix s ; by Electrophoresis bcs proteiinifraktioiden",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6245,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs beeta-1-fraktio ; [Mass/volume] bcs unit g/l and deciles 3.2-4.9 ; in Serum or Plasma bcs prefix s ; by Electrophoresis bcs proteiinifraktioiden",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6246,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs beeta-2-fraktio ; [Mass/volume] bcs unit g/l and deciles 1.8-4.2 ; in Serum or Plasma bcs prefix s ; by Electrophoresis bcs proteiinifraktioiden",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6247,
+      "omop_concept_id": "3023465",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Gamma globulin bcs gammafraktio ; [Mass/volume] bcs unit g/l and deciles 5.9-25 ; in Serum or Plasma bcs prefix s ; by Electrophoresis bcs proteiinifraktioiden",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6248,
+      "omop_concept_id": "3029713",
+      "omop_concept_name": "Protein.monoclonal band 1 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 1 bcs m-komponentti1 ; [Mass/volume] bcs unit g/l ; in Serum or Plasma bcs prefix s ; by Electrophoresis bcs proteiinifraktioiden",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6249,
+      "omop_concept_id": "3026989",
+      "omop_concept_name": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triiodothyronine (T3) Free bcs t3-vdi and LongName Trijodityroniini, vapaa, dialyysimenetelma ; [Moles/volume] bcs unit pmol/l and deciles 4.1-6.9 ; in Serum or Plasma bcs prefix s ; candidate list lacks [Moles/volume] by Dialysis",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code specifies dialysis method (di / dialyysimenetelma), but no [Moles/volume] by Dialysis candidate exists in the table (3010657 is [Mass/volume])."
+        }
+      ]
+    },
+    {
+      "row_id": 6250,
+      "omop_concept_id": "3026989",
+      "omop_concept_name": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triiodothyronine (T3) Free bcs t3-vdi and LongName Trijodityroniini, vapaa, dialyysimenetelma ; [Moles/volume] bcs deciles 4-6.4 and ref range 3.5-7.5 matching pmol/l ; in Serum or Plasma bcs prefix s ; candidate list lacks [Moles/volume] by Dialysis",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code specifies dialysis method (di / dialyysimenetelma), but no [Moles/volume] by Dialysis candidate exists in the table (3010657 is [Mass/volume])."
+        }
+      ]
+    },
+    {
+      "row_id": 6251,
+      "omop_concept_id": "42868691",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Dialysis",
+      "reasoning": "Thyroxine (T4) free bcs t4-vdi and LongName Tyroksiini, vapaa ; [Moles/volume] bcs unit pmol/l and deciles 9.7-21 ; in Serum or Plasma bcs prefix s ; by Dialysis bcs di and dialyysimenetelma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6252,
+      "omop_concept_id": "42868691",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Dialysis",
+      "reasoning": "Thyroxine (T4) free bcs t4-vdi and LongName Tyroksiini, vapaa ; [Moles/volume] bcs deciles 9.5-21 and ref range 8-21 matching pmol/l ; in Serum or Plasma bcs prefix s ; by Dialysis bcs di and dialyysimenetelma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6253,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs unit ng/l and deciles 0.106-0.752 ; in Serum or Plasma bcs low values 0.1-0.75 ng/L and ref [,0.19] fit plasma/serum rather than CSF (not stated in code) ; by Immunoassay bcs only [Mass/volume] LOINC candidate available (not stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Neither specimen (Serum or Plasma) nor method (Immunoassay) is stated in tau-proteiini,217-fosforyloitu."
+        }
+      ]
+    },
+    {
+      "row_id": 6254,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs standard clinical p-tau217 reporting (no unit or values in row) ; in Serum or Plasma bcs plasma/serum assay is standard (not stated in code) ; by Immunoassay bcs only [Mass/volume] LOINC candidate available (not stated in code).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1470010",
+          "reason": "Alternative if reported as phosphorylated/unphosphorylated ratio (%) by LC/MS/MS, since specimen, unit, and values are missing."
+        }
+      ]
+    },
+    {
+      "row_id": 6255,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs unit ng/l and deciles 0.108-0.735 ; in Serum or Plasma bcs plasmasta ; by Immunoassay bcs only [Mass/volume] LOINC candidate available (not stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method by Immunoassay is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 6256,
+      "omop_concept_id": "36306105",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin I.cardiac bcs troponiinii ; [Mass/volume] bcs unit ng/l and deciles 3-201 ; in Serum or Plasma bcs plasmasta ; by High sensitivity method bcs ng/L unit and deciles reading down to 3-11 ng/L fit a high-sensitivity assay (not explicitly named in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021337",
+          "reason": "Methodless Troponin I.cardiac concept (16.5M records, target_unit ug/L) if high-sensitivity qualifier should not be inferred from ng/L values alone."
+        }
+      ]
+    },
+    {
+      "row_id": 6257,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs troponiinii ; [Mass/volume] bcs BELOW 92% indicates quantitative troponin reporting (no unit or numeric values in row) ; in Serum or Plasma bcs plasmasta ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36306105",
+          "reason": "High sensitivity Troponin I if this row comes from a hs-cTnI assay, which cannot be verified without units or numeric values."
+        }
+      ]
+    },
+    {
+      "row_id": 6258,
+      "omop_concept_id": "40769783",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs unit ng/l and deciles 5-58 ; in Serum or Plasma bcs plasmasta ; by High sensitivity method bcs ref range [,15] ng/L and lowest decile 5 ng/L fit only high-sensitivity Troponin T.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Methodless Troponin T.cardiac concept (2.5M records, target_unit ug/L) since the code name itself does not state high-sensitivity."
+        }
+      ]
+    },
+    {
+      "row_id": 6259,
+      "omop_concept_id": "40769783",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs ref range [,15] and BELOW 97% (cut at <5 ng/L limit) ; in Serum or Plasma bcs plasmasta ; by High sensitivity method bcs ref range [,15] fits only high-sensitivity Troponin T in ng/L.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Methodless Troponin T.cardiac concept since the code name itself does not state high-sensitivity."
+        }
+      ]
+    },
+    {
+      "row_id": 6260,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs unit mu/l and deciles 1.1-11.1 ; in Serum or Plasma bcs plasmasta ; erimenetelmalla does not specify a distinct LOINC method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6261,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Thyroxine (T4) free bcs tyroksiini,vapaa ; [Moles/volume] bcs unit pmol/l and deciles 12.5-19 ; in Serum or Plasma bcs plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6262,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Thyroxine (T4) free bcs tyroksiini,vapaa ; [Moles/volume] bcs unit pmol/l and deciles 12.8-20.1 ; in Serum or Plasma bcs seerumista",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6263,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs u-kreatiini (local typo for u-kreatiniini in urine intoxication screen u-intp) ; [Moles/volume] bcs unit mmol/l ; in Urine bcs prefix u and virtsasta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code spells kreatiini instead of kreatiniini, though mmol/l in urine for u-intp indicates urine creatinine rather than creatine."
+        }
+      ]
+    },
+    {
+      "row_id": 6264,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs u-kreatiniini ; [Moles/volume] bcs deciles 3.2-15 and ref range AF[1.7,19.4] AM[2.3,23.5] matching mmol/l ; in Urine bcs prefix u and virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6265,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs u-kreatiniini ; [Moles/volume] bcs unit mmol/l and deciles 2.1-16.6 ; in Urine bcs prefix u and virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6266,
+      "omop_concept_id": "3044927",
+      "omop_concept_name": "Protein electrophoresis panel - Urine",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot ; in Urine bcs prefix u",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 1138 had 71 rows, of which 69 were mapped and 2 were left unmapped (`6212` `kroonineninfektio/y`, a non-analyte clinical/administrative string, and `6231` `proteiinic,plasma` in `%`, where the candidate pool lacked the required LOINC `Protein C actual/normal` `%` concept and offered only `[Units/volume]` or `[Mass/volume]`). Two further candidate-pool gaps lowered certainty: for `6249` and `6250` (`s-t3-vdi`), `Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma by Dialysis` was absent (`3010657` is `[Mass/volume]`), requiring fallback to the methodless `[Moles/volume]` concept `3026989`; and for `6221`, `6222`, `6253`-`6255` (p-tau 217), only an `Immunoassay` `[Mass/volume]` concept (`1092155`) was available rather than a methodless one. Note also that `6237` (`s-pappa`) carried an invalid unit `form` (`0%` unit share) whose numeric deciles clearly confirmed `[Units/volume]`, and `6263` (`u-kreatiini`) is a spelling truncation of `u-kreatiniini`."
+}

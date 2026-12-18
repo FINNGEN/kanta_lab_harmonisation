@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row_id": 1764,
+      "loinc_name_guess": "Human bocavirus DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1765,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1766,
+      "loinc_name_guess": "Coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1767,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1768,
+      "loinc_name_guess": "NOR-90 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1769,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1770,
+      "loinc_name_guess": "Influenza virus A RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1771,
+      "loinc_name_guess": "Astrovirus Ag [Presence] in Stool"
+    },
+    {
+      "row_id": 1772,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 1773,
+      "loinc_name_guess": "Norovirus genogroup I RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 1774,
+      "loinc_name_guess": "Norovirus genogroup II RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 1775,
+      "loinc_name_guess": "Coronavirus OC43 Ag [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 1776,
+      "loinc_name_guess": "Coronavirus OC43 Ag [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 1777,
+      "loinc_name_guess": "NOR-90 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1778,
+      "loinc_name_guess": "Norovirus genogroup I RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 1779,
+      "loinc_name_guess": "Norovirus genogroup II RNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 1780,
+      "loinc_name_guess": "Norovirus [Presence] in Stool"
+    },
+    {
+      "row_id": 1781,
+      "loinc_name_guess": "Bacteria identified in Peritoneal dialysis fluid by Culture"
+    },
+    {
+      "row_id": 1782,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 1783,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1784,
+      "loinc_name_guess": "Trisomy 21 risk in Patient"
+    },
+    {
+      "row_id": 1785,
+      "loinc_name_guess": "Trisomy 21 risk in Patient"
+    }
+  ],
+  "reflection": "Group 1040 consists entirely of `evidence_level = name` rows with `value_missing_p = 100` and empty `LongName` / `analyte_meaning`, mostly infectious-disease microbiology and point-of-care tests where a missing prefix (leading `-`) leaves the exact respiratory specimen ambiguous (e.g., nasopharyngeal swab vs unspecified specimen). Several local abbreviations and typos create pitfalls: `-koronavirusoc34,nho` (`oc34` typo for `OC43`), `astrivirus` (typo for `astrovirus`), `nor90` / `-nor90(ib)` (the NOR-90 nucleolar autoantibody grouped by string similarity alongside norovirus `norogi`/`norogii` codes), and `pocabrc` (a local rapid multiplex respiratory PCR abbreviation for Influenza A/B, RSV, and COVID-19). Similarly, `pt-downiri` and `pt-downris` share identical record/subject counts (481 / 455) and likely represent paired trisomy 21 risk outputs (such as risk ratio vs qualitative interpretation, or biochemical vs age/combined risk), which cannot be disambiguated without sample text results or units. Including representative non-numeric text values (beyond POS/NEG counts) would resolve both the Down risk output scale and ambiguous local suffixes such as `-covidjt`, `-ncovnhj`, and `pd-bavikäs`."
+}

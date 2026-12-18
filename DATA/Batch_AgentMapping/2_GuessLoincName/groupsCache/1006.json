@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "row_id": 153,
+      "loinc_name_guess": "Glucose below target range [Time Fraction] in Interstitial fluid"
+    },
+    {
+      "row_id": 154,
+      "loinc_name_guess": "Glucose in target range [Time Fraction] in Interstitial fluid"
+    },
+    {
+      "row_id": 155,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood by Glucometer"
+    },
+    {
+      "row_id": 156,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood by Glucometer"
+    },
+    {
+      "row_id": 157,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 158,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 159,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood by Glucometer"
+    },
+    {
+      "row_id": 160,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood by Glucometer"
+    },
+    {
+      "row_id": 161,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 162,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 163,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 164,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 165,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 166,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 167,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose"
+    },
+    {
+      "row_id": 168,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 169,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post meal"
+    },
+    {
+      "row_id": 170,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post meal"
+    },
+    {
+      "row_id": 171,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 172,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 173,
+      "loinc_name_guess": "Glucose tolerance 2 hour panel - Serum or Plasma"
+    },
+    {
+      "row_id": 174,
+      "loinc_name_guess": "Glucose tolerance panel - Serum or Plasma"
+    },
+    {
+      "row_id": 175,
+      "loinc_name_guess": "Glucose tolerance gestational panel - Serum or Plasma"
+    },
+    {
+      "row_id": 176,
+      "loinc_name_guess": "Glucose in Urine"
+    },
+    {
+      "row_id": 177,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 178,
+      "loinc_name_guess": "Leukocytes in Urine"
+    }
+  ],
+  "reflection": "This glucose group shows several recurring Finnish local-code pitfalls. First, `suffix_meaning` produced false positives on local non-standard suffixes: `-v` in `cb-gluk-v` was decoded as `Free or unconjugated` (likely a truncated `-vt` vieritutkimus/POC code), and `-p` in `fp-gluk-p` was decoded as `Upright (standing)` even though the values and reference range `[4,6.1]` mmol/l match routine fasting plasma glucose. Second, some abbreviations cross languages or omit prefixes, such as `-gluk-tbr`/`-gluk-tir` (CGM time below/in range without a specimen prefix) and `glukbel-vp` (Swedish *glukosbelastning* in venous plasma, where the reference ranges `[0,7.7]` and `[0,8.6]` mmol/l confirm a 2-hour post-load glucose). Third, `u-gluk-de` and `u-leuk-de` both have numeric values tightly clustered around 1000-1400 with no unit, which does not match standard urine glucose or leukocyte concentrations (likely raw analyzer/reflectance or density-related values), so omitting the bracketed property avoids forcing an unsupported unit. Including local suffix glossaries (e.g., `-vt` = vieritutkimus, `-a2` = 2h postprandial, `-pi` = pikatesti, `-rg` = gestational OGTT) and flagging Swedish-derived stems would further sharpen candidate retrieval."
+}

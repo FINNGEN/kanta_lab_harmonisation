@@ -1,0 +1,253 @@
+{
+  "rows": [
+    {
+      "row_id": 3745,
+      "omop_concept_id": "36304745",
+      "omop_concept_name": "Adenovirus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Adenovirus DNA bcs TEST_NAME starts with adenovirus ; [Presence] bcs (kval) in TEST_NAME and NEG 83% in pos_neg_p ; in Stool bcs uloste in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME (probe vs non-probe not stated, only generic Adenovirus in Stool candidate uses probe detection, and 36304745 is in_target with 3,220 records while non-probe candidate 21493477 restricts to 40+41).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3746,
+      "omop_concept_id": "37020445",
+      "omop_concept_name": "Astrovirus RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Astrovirus RNA bcs TEST_NAME starts with astrovirus ; [Presence] bcs (kval) in TEST_NAME and NEG 84% in pos_neg_p ; in Stool bcs uloste in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME (probe vs non-probe not stated, non-probe candidate 21493478 adds unstated subtypes 1-8).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3747,
+      "omop_concept_id": "37020445",
+      "omop_concept_name": "Astrovirus RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Astrovirus RNA bcs TEST_NAME starts with astrovirus ; [Presence] bcs (kval) in TEST_NAME and NEG 95% in pos_neg_p ; in Stool bcs ulosteesta in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME (probe vs non-probe not stated, non-probe candidate 21493478 adds unstated subtypes 1-8).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3748,
+      "omop_concept_id": "21493355",
+      "omop_concept_name": "Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs TEST_NAME starts with cytomegalovirus ; [Presence] bcs (kval) in TEST_NAME and NEG 34% in pos_neg_p ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with non-probe detection bcs nukleiinihappo in TEST_NAME and higher record_count (8,860 vs 5,260 for probe detection 3011927) when probe vs non-probe is unstated.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011927",
+          "reason": "Same component, property, and specimen by NAA with probe detection (record_count 5,260); TEST_NAME says nukleiinihappo without specifying probe vs non-probe."
+        }
+      ]
+    },
+    {
+      "row_id": 3749,
+      "omop_concept_id": "21493360",
+      "omop_concept_name": "Enterovirus RNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Enterovirus RNA bcs TEST_NAME starts with enterovirus ; [Presence] bcs (kval) in TEST_NAME and NEG 58% in pos_neg_p ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with non-probe detection bcs nukleiinihappo in TEST_NAME and higher record_count (8,850 vs 5,000 for probe detection 3002433) when probe vs non-probe is unstated.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002433",
+          "reason": "Same component, property, and specimen by NAA with probe detection (record_count 5,000); TEST_NAME says nukleiinihappo without specifying probe vs non-probe."
+        }
+      ]
+    },
+    {
+      "row_id": 3750,
+      "omop_concept_id": "21493348",
+      "omop_concept_name": "Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Escherichia coli K1 DNA bcs TEST_NAME starts with escherichiacolik1 ; [Presence] bcs (kval) in TEST_NAME and NEG 92% in pos_neg_p ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with non-probe detection bcs nukleiinihappo in TEST_NAME and higher record_count (8,850 vs 0 for probe detection 1988643) when probe vs non-probe is unstated.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988643",
+          "reason": "Same component, property, and specimen by NAA with probe detection (record_count 0); TEST_NAME says nukleiinihappo without specifying probe vs non-probe."
+        }
+      ]
+    },
+    {
+      "row_id": 3751,
+      "omop_concept_id": "21493348",
+      "omop_concept_name": "Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Escherichia coli K1 DNA bcs TEST_NAME starts with eschericiacolik1 (typo for Escherichia coli K1) ; [Presence] bcs (kval) in TEST_NAME and NEG 23% in pos_neg_p ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with non-probe detection bcs nukleiinihappo (spelled nukeliinihappo) and higher record_count (8,850 vs 0 for probe detection 1988643).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988643",
+          "reason": "Same component, property, and specimen by NAA with probe detection (record_count 0); TEST_NAME does not specify probe vs non-probe."
+        }
+      ]
+    },
+    {
+      "row_id": 3752,
+      "omop_concept_id": "3023671",
+      "omop_concept_name": "Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 1 DNA bcs TEST_NAME starts with herpessimplex-virus1 ; [Presence] bcs (kval) in TEST_NAME and NEG 58% in pos_neg_p ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME and higher record_count (12,870 vs 8,850 for non-probe detection 21493356) when probe vs non-probe is unstated.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493356",
+          "reason": "Same component, property, and specimen by NAA with non-probe detection (record_count 8,850); TEST_NAME says nukleiinihappo without specifying probe vs non-probe."
+        }
+      ]
+    },
+    {
+      "row_id": 3753,
+      "omop_concept_id": "3033564",
+      "omop_concept_name": "Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 2 DNA bcs TEST_NAME starts with herpessimplex-virus2 ; [Presence] bcs (kval) in TEST_NAME and NEG 58% in pos_neg_p ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME and higher record_count (12,340 vs 8,850 for non-probe detection 21493357) when probe vs non-probe is unstated.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493357",
+          "reason": "Same component, property, and specimen by NAA with non-probe detection (record_count 8,850); TEST_NAME says nukleiinihappo without specifying probe vs non-probe."
+        }
+      ]
+    },
+    {
+      "row_id": 3754,
+      "omop_concept_id": "21493358",
+      "omop_concept_name": "Herpes virus 6 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Herpes virus 6 DNA bcs TEST_NAME starts with humanherpesvirus6 ; [Presence] bcs (kval) in TEST_NAME and NEG 42% in pos_neg_p ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with non-probe detection bcs nukleiinihappo in TEST_NAME and higher record_count (8,850 vs 1,200 for probe detection 3046896) when probe vs non-probe is unstated.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046896",
+          "reason": "Same component, property, and specimen by NAA with probe detection (record_count 1,200); TEST_NAME says nukleiinihappo without specifying probe vs non-probe."
+        }
+      ]
+    },
+    {
+      "row_id": 3755,
+      "omop_concept_id": "21493350",
+      "omop_concept_name": "Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Listeria monocytogenes DNA bcs TEST_NAME starts with listeriamonocytogenes ; [Presence] bcs (kval) in TEST_NAME and NEG 58% in pos_neg_p ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with non-probe detection bcs nukleiinihappo in TEST_NAME and higher record_count (14,420 vs 0 for probe detection 1988744) when probe vs non-probe is unstated.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988744",
+          "reason": "Same component, property, and specimen by NAA with probe detection (record_count 0); TEST_NAME says nukleiinihappo without specifying probe vs non-probe."
+        }
+      ]
+    },
+    {
+      "row_id": 3756,
+      "omop_concept_id": "645166",
+      "omop_concept_name": "Meningitis+Encephalitis pathogens [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Meningitis+Encephalitis pathogens bcs mikrobit (microbes) tested in CSF (no broader CSF microorganism NAA candidate exists, and 645166 has in_target FALSE) ; [Presence] bcs (kval) in TEST_NAME ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with non-probe detection bcs nukleiinihappo in TEST_NAME (only CSF multi-pathogen NAA candidates use non-probe detection).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "648982",
+          "reason": "Meningitis+Encephalitis pathogens [Identifier] in Cerebral spinal fluid by NAA with non-probe detection (also in_target FALSE); pos_neg_p is empty so results may list identified organisms rather than only Presence."
+        }
+      ]
+    },
+    {
+      "row_id": 3757,
+      "omop_concept_id": "21492668",
+      "omop_concept_name": "Gastrointestinal pathogens identified in Stool by NAA with probe detection",
+      "reasoning": "Gastrointestinal pathogens identified bcs mikrobit (microbes) in stool (only Stool multi-pathogen NAA candidate) ; in Stool bcs uloste in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME (probe vs non-probe unstated).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME has (kval) and pos_neg_p has NEG 35%, so a [Presence] concept for GI pathogens in Stool (not in candidate list) could fit better than identified."
+        }
+      ]
+    },
+    {
+      "row_id": 3758,
+      "omop_concept_id": "3008909",
+      "omop_concept_name": "Norovirus RNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Norovirus RNA bcs TEST_NAME starts with norovirus ; [Presence] bcs (kval) in TEST_NAME and NEG 79% in pos_neg_p ; in Stool bcs uloste in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME (no non-probe generic Norovirus in Stool candidate).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3759,
+      "omop_concept_id": "40759867",
+      "omop_concept_name": "Norovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Norovirus RNA bcs TEST_NAME starts with norovirus ; [Presence] assumed from Norovirus NAA despite missing (kval) and empty pos_neg_p ; in Specimen bcs no specimen is stated in TEST_NAME (norovirus,nukleiinihappoosatutk8905) ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008909",
+          "reason": "Norovirus RNA [Presence] in Stool by NAA with probe detection (record_count 87,530) if local sub-test code 8905 specifically denotes a stool specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 3760,
+      "omop_concept_id": "21493359",
+      "omop_concept_name": "Parechovirus A RNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Parechovirus A RNA bcs TEST_NAME starts with parechovirus (Human parechovirus belongs to Parechovirus A) ; [Presence] bcs (kval) in TEST_NAME and NEG 58% in pos_neg_p ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with non-probe detection bcs nukleiinihappo in TEST_NAME and higher record_count (8,850 vs 0 for probe detection 36204305).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204305",
+          "reason": "Same component, property, and specimen by NAA with probe detection (record_count 0); TEST_NAME says nukleiinihappo without specifying probe vs non-probe."
+        }
+      ]
+    },
+    {
+      "row_id": 3761,
+      "omop_concept_id": "3009161",
+      "omop_concept_name": "Rotavirus dsRNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Rotavirus dsRNA bcs TEST_NAME starts with rotavirus (Rotavirus genome is dsRNA, and 3009161 is in_target TRUE with 75,520 records whereas generic Rotavirus RNA 647461 is in_target FALSE with 0 records) ; [Presence] bcs (kval) in TEST_NAME and POS 4%, NEG 80% in pos_neg_p ; in Stool bcs uloste in TEST_NAME ; by NAA with probe detection bcs nukeliinihappo (typo for nukleiinihappo) in TEST_NAME.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "647461",
+          "reason": "Rotavirus RNA [Presence] in Stool by NAA with probe detection matches without specifying dsRNA, though it is in_target FALSE with 0 records."
+        },
+        {
+          "omop_concept_id": "21493480",
+          "reason": "Rotavirus A RNA [Presence] in Stool by NAA with non-probe detection (record_count 159,770) if the assay specifically targets Rotavirus A via non-probe detection."
+        }
+      ]
+    },
+    {
+      "row_id": 3762,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs TEST_NAME starts with rs-virus ; [Presence] bcs (kval) in TEST_NAME and NEG 94% in pos_neg_p ; in Specimen bcs no specimen is stated in TEST_NAME (rs-virus,nukleiinihappo(kval),osatutkimus) ; by NAA with probe detection bcs nukleiinihappo in TEST_NAME (in_target TRUE with 666,060 records vs in_target FALSE for non-probe 648689).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021152",
+          "reason": "Respiratory syncytial virus RNA [Presence] in Respiratory system specimen by NAA with probe detection (record_count 1,529,540) if this sub-test is restricted to respiratory specimens."
+        }
+      ]
+    },
+    {
+      "row_id": 3763,
+      "omop_concept_id": "42869862",
+      "omop_concept_name": "Sapovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Sapovirus RNA bcs TEST_NAME starts with sapovirus (no generic Sapovirus RNA in Stool candidate exists, so avoided inventing genogroups) ; [Presence] bcs (kval) in TEST_NAME and NEG 84% in pos_neg_p ; in Specimen bcs generic Sapovirus in Stool is absent from candidates despite uloste in TEST_NAME ; by NAA with probe detection bcs nukeliinihappo (typo for nukleiinihappo).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493481",
+          "reason": "Sapovirus genogroups I+II+IV+V RNA [Presence] in Stool by NAA with non-probe detection (record_count 69,620) matches Stool in TEST_NAME but adds unstated genogroups I+II+IV+V and non-probe detection."
+        },
+        {
+          "omop_concept_id": "37020957",
+          "reason": "Sapovirus genogroups I+II+IV+V RNA [Presence] in Stool by NAA with probe detection matches Stool in TEST_NAME but adds unstated genogroups I+II+IV+V."
+        }
+      ]
+    },
+    {
+      "row_id": 3764,
+      "omop_concept_id": "21493354",
+      "omop_concept_name": "Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Varicella zoster virus DNA bcs TEST_NAME starts with vesirokkovirus (varicella-zoster virus) ; [Presence] bcs (kval) in TEST_NAME and NEG 57% in pos_neg_p ; in Cerebral spinal fluid bcs likvori in TEST_NAME ; by NAA with non-probe detection bcs nukleiinihappo in TEST_NAME and higher record_count (8,850 vs 6,000 for probe detection 3016894) when probe vs non-probe is unstated.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016894",
+          "reason": "Same component, property, and specimen by NAA with probe detection (record_count 6,000); TEST_NAME says nukleiinihappo without specifying probe vs non-probe."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 20 rows in group 1083 were mapped, as the full-text Finnish names clearly identify the pathogen, nucleic acid amplification, qualitative scale (supported by NEG shares in pos_neg_p for most rows), and usually the specimen. Notable challenges and gaps: (1) CSF pathogens (rows 3748-3755, 3760, 3764) each have competing in_target candidates for NAA with probe detection versus NAA with non-probe detection (e.g., BioFire FilmArray ME), and since the Finnish codes only state nukleiinihappo, ties were broken by record_count with the other method placed in alternatives. (2) Row 3756 (mikrobit,nukleiinihappo(kval),likvori) required choosing an out-of-target concept (645166, Meningitis+Encephalitis pathogens [Presence] in CSF by NAA with non-probe detection) because no in_target CSF multi-pathogen candidate was present. (3) Row 3763 (sapovirus,nukeliinihappo(kval),uloste) lacked a generic Sapovirus RNA [Presence] in Stool candidate, forcing a trade-off between generic component in Specimen (42869862) and Stool with specific genogroups I+II+IV+V (21493481 / 37020957). (4) Row 3761 (rotavirus) had generic Rotavirus RNA in Stool marked in_target=FALSE (647461), so the biologically equivalent in_target Rotavirus dsRNA concept (3009161) was used. (5) Rows 3759 and 3762 had guesses pointing to Specimen, which rightly matched the absence of a specimen in TEST_NAME."
+}

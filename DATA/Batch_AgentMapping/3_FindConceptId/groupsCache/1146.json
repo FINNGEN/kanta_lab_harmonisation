@@ -1,0 +1,356 @@
+{
+  "rows": [
+    {
+      "row_id": 6507,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and post-dialysis deciles 3.1-8.9 ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs dialyysinjälkeen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6508,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and pre-dialysis deciles 12-25.5 ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs ennendialyysiä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6509,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria identified bcs Hygienianäyte in LongName (hygiene screening culture) ; in Specimen bcs no specimen stated in code or LongName ; by Culture bcs -hygvi and viljely in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "Hygiene sample culture could target microorganisms generally rather than bacteria specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 6510,
+      "omop_concept_id": "3048921",
+      "omop_concept_name": "Eosinophils [Presence] in Specimen by Light microscopy",
+      "reasoning": "Eosinophils bcs eos and analyte_meaning Eosinofiilit ; [Presence] bcs pos_neg_p NEG 54% and 100% missing numeric values ; in Specimen bcs no Bronchial specimen [Presence] candidate available for bf- prefix ; by Light microscopy bcs no methodless [Presence] candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Bronchial fluid (bf-) and states no microscopy method, but no Eosinophils [Presence] in Bronchial specimen concept is in candidates."
+        },
+        {
+          "omop_concept_id": "3000121",
+          "reason": "Matches Bronchial specimen if percentage differential were ever reported, though NEG 54% indicates qualitative reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 6511,
+      "omop_concept_id": "40760949",
+      "omop_concept_name": "Eosinophils/Leukocytes in Dialysis fluid by Manual count",
+      "reasoning": "Eosinophils/Leukocytes bcs eos and UNIT % ; in Dialysis fluid bcs di- prefix ; by Manual count bcs no methodless Dialysis fluid candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not state Manual count, which is added because no methodless Dialysis fluid concept is in candidates."
+        },
+        {
+          "omop_concept_id": "3038413",
+          "reason": "If the dialysis fluid is specifically peritoneal dialysis fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 6512,
+      "omop_concept_id": "40760949",
+      "omop_concept_name": "Eosinophils/Leukocytes in Dialysis fluid by Manual count",
+      "reasoning": "Eosinophils/Leukocytes bcs eos and routine leukocyte differential reporting in % ; in Dialysis fluid bcs di- prefix ; by Manual count bcs no methodless Dialysis fluid candidate is available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values are present to confirm percentage vs absolute count, and Manual count is not stated in the code."
+        },
+        {
+          "omop_concept_id": "3021453",
+          "reason": "Methodless Body fluid concept, though less specific in specimen than Dialysis fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 6513,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eos, UNIT %, deciles 0-7, and reference_ranges 1-5 ; in Blood bcs routine blood differential reference_ranges AF/AM/MF/MM [1,5] (no specimen prefix in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6514,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eos ; [#/volume] bcs UNIT e9/l, deciles 0-0.41, and reference_ranges [0.01,0.4] ; in Blood bcs routine blood count reference_ranges [0.01,0.4] (no specimen prefix in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6515,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eos and reference_ranges AF/AM [0,6] matching percentage scale ; in Blood bcs routine blood differential reference_ranges [0,6] (no specimen prefix in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and evidence_level is name, though reference_ranges [0,6] strongly indicate % rather than 10*9/L."
+        }
+      ]
+    },
+    {
+      "row_id": 6516,
+      "omop_concept_id": "3000494",
+      "omop_concept_name": "Fungus identified in Specimen by Culture",
+      "reasoning": "Fungus identified bcs hiiva (yeast, a fungus) in TEST_NAME ; in Specimen bcs limakalvo (mucous membrane) has no dedicated candidate ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1761571",
+          "reason": "Mentions Yeast specifically, though it is a panel with Candida sp and Organism specific culture."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No candidate matches Yeast identified in Mucous membrane by Culture."
+        }
+      ]
+    },
+    {
+      "row_id": 6517,
+      "omop_concept_id": "1469856",
+      "omop_concept_name": "Bacteria identified in Mother's milk by Culture",
+      "reasoning": "Bacteria identified bcs hygienianäyte (microbiological hygiene screening) in TEST_NAME ; in Mother's milk bcs äidinmaito in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "If hygiene culture reports microorganisms broadly rather than bacteria specifically, though without Mother's milk specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 6518,
+      "omop_concept_id": "3022640",
+      "omop_concept_name": "Eosinophils/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Eosinophils/Leukocytes bcs eos, UNIT %, and deciles 0-7 ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6519,
+      "omop_concept_id": "1469856",
+      "omop_concept_name": "Bacteria identified in Mother's milk by Culture",
+      "reasoning": "Bacteria identified bcs hygienianäyte in TEST_NAME ; in Mother's milk bcs mm- prefix and äidinmaito in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "If hygiene culture reports microorganisms broadly rather than bacteria specifically, though without Mother's milk specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 6520,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs alkalinenfosfataasi in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 47-148, and reference_ranges [35,105] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6521,
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amylaasi in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 31-109, and reference_ranges [25,120] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6522,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, deciles 5.4-11.4, and reference_ranges [4,6] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6523,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs glutamyyliransferaasi in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 16-170, and reference_ranges [,40] and [,60] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6524,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs 10mindialyysinjälkeen (closest available timing)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies 10 minutes post dialysis (10mindialyysinjälkeen), which is absent from candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 6525,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs dialyysinjälkeen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6526,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs ennendialyysiä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6527,
+      "omop_concept_id": "3038413",
+      "omop_concept_name": "Eosinophils/Leukocytes in Peritoneal dialysis fluid by Manual count",
+      "reasoning": "Eosinophils/Leukocytes bcs eos and UNIT % ; in Peritoneal dialysis fluid bcs pd- prefix ; by Manual count bcs no methodless Peritoneal dialysis fluid candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not state Manual count, which is added because no methodless Peritoneal dialysis fluid concept is in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 6528,
+      "omop_concept_id": "3001893",
+      "omop_concept_name": "Eosinophils/Leukocytes in Pleural fluid",
+      "reasoning": "Eosinophils/Leukocytes bcs eos, UNIT %, and deciles 0-7 ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6529,
+      "omop_concept_id": "3001893",
+      "omop_concept_name": "Eosinophils/Leukocytes in Pleural fluid",
+      "reasoning": "Eosinophils/Leukocytes bcs eos and standard pleural fluid differential reporting in % ; in Pleural fluid bcs pf- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032072",
+          "reason": "No unit or values are present to rule out absolute count (#/volume) in Pleural fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 6530,
+      "omop_concept_id": "37208932",
+      "omop_concept_name": "Kt/V (clearance multiplied by time divided by volume) for haemodialysis",
+      "reasoning": "Kt/V bcs hemodialyysinteho(daugirdas) (hemodialysis adequacy by Daugirdas formula) ; for haemodialysis bcs hemodialyysin in TEST_NAME and pt- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "SNOMED concept does not specify the Daugirdas formula and no LOINC Kt/V candidate was returned."
+        }
+      ]
+    },
+    {
+      "row_id": 6531,
+      "omop_concept_id": "3000494",
+      "omop_concept_name": "Fungus identified in Specimen by Culture",
+      "reasoning": "Fungus identified bcs sieni in TEST_NAME ; in Specimen bcs syvänäyte (deep sample, unspecified tissue/fluid/aspirate) ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019439",
+          "reason": "If the deep sample specifically refers to Tissue."
+        },
+        {
+          "omop_concept_id": "3000186",
+          "reason": "If the deep sample specifically refers to an Aspirate."
+        }
+      ]
+    },
+    {
+      "row_id": 6532,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code names a combined fungal culture and native direct microscopy test (sieni,viljelyjanatiivi); no LOINC fungal microscopy and culture panel is in candidates, SNOMED 4296649 adds unstated sensitivities, and 3000494 covers only culture",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6533,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus identified bcs sieni and pintasieni in TEST_NAME plus pos_neg_p NEG 64% ; in Skin bcs sk- prefix ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6534,
+      "omop_concept_id": "3035611",
+      "omop_concept_name": "Eosinophils/Leukocytes in Synovial fluid",
+      "reasoning": "Eosinophils/Leukocytes bcs eos, UNIT %, and deciles 0-1.9 ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6535,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs routine post-dialysis urea specimen (no specimen stated in code) ; --post dialysis bcs dialyysinjälkee",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in the code and is inferred as Serum or Plasma."
+        }
+      ]
+    },
+    {
+      "row_id": 6536,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs plasmasta in TEST_NAME ; --post dialysis bcs dialyysinjälkeen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6537,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs plasmasta in TEST_NAME ; --pre dialysis bcs ennendialyysia",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6538,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs routine pre-dialysis urea specimen (no specimen stated in code) ; --pre dialysis bcs ennendialyysiä",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in the code and is inferred as Serum or Plasma."
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 31 of 32 rows in group 1146, leaving only row 6532 (`sieni,viljelyjanatiivi`) unmapped. Most plasma chemistry dry-chemistry tests (6520–6523), pre/post-dialysis ureas (6507–6508, 6525–6526, 6536–6537), skin fungal culture (6533), and eosinophil percentage/count tests in blood, CSF, pleural fluid, and synovial fluid (6513–6514, 6518, 6528, 6534) had clean, high-certainty LOINC matches. Several gaps in the candidate list forced lower-certainty compromises: `bf-eos` (6510) shows `NEG 54%` qualitative reporting with 100% missing numeric values, but no `Eosinophils [Presence] in Bronchial specimen` concept was returned (only generic `Specimen by Light microscopy` 3048921); `di-eos` (6511, 6512) and `pd-eos` (6527) lacked methodless LOINC concepts so `by Manual count` had to be accepted; `p-urea,10mindialyysinjälkeen` (6524) lacked a 10-minute post-dialysis qualifier; `pt-hemodialyysinteho(daugirdas)` (6530) had no LOINC Kt/V candidate and fell back to SNOMED `37208932`; and `sieni,viljelyjanatiivi` (6532) had no LOINC fungal microscopy-and-culture panel (the available SNOMED candidate `4296649` adds unstated sensitivities, while `3000494` drops direct microscopy)."
+}

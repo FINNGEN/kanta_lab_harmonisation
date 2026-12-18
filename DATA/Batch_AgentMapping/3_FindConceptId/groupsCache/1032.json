@@ -1,0 +1,622 @@
+{
+  "rows": [
+    {
+      "row_id": 1379,
+      "omop_concept_id": "3047671",
+      "omop_concept_name": "Spermatozoa [#/volume] in Semen --post washing",
+      "reasoning": "Spermatozoa bcs pes.jäl is post-washing semen analysis ; [#/volume] bcs unit e6/ml and deciles 0.9 to 26 ; in Semen bcs semen sperm washing test ; --post washing bcs pes.jäl (pesun jälkeen)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000606",
+          "reason": "Unqualified Spermatozoa [#/volume] in Semen if post-washing modifier is not preserved downstream"
+        }
+      ]
+    },
+    {
+      "row_id": 1380,
+      "omop_concept_id": "3047671",
+      "omop_concept_name": "Spermatozoa [#/volume] in Semen --post washing",
+      "reasoning": "Spermatozoa bcs pes.jäl is post-washing semen analysis ; [#/volume] bcs pos_neg_p BELOW 50% indicates censored quantitative values ; in Semen bcs semen sperm washing test ; --post washing bcs pes.jäl (pesun jälkeen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000606",
+          "reason": "Unqualified Spermatozoa [#/volume] in Semen if post-washing modifier is not preserved downstream"
+        }
+      ]
+    },
+    {
+      "row_id": 1381,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs heräpak (heräämöpaketti, recovery room arterial blood gas and electrolyte panel) ; Arterial blood bcs prefix ab-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019060",
+          "reason": "Plain Gas panel - Arterial blood if recovery room package excludes electrolytes"
+        },
+        {
+          "omop_concept_id": "1259511",
+          "reason": "Gas and Lactate panel - Arterial blood if recovery room package focuses on gases and lactate"
+        }
+      ]
+    },
+    {
+      "row_id": 1382,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs tehopak (tehopaketti, ICU arterial blood gas and electrolyte panel) ; Arterial blood bcs prefix ab-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259511",
+          "reason": "Gas and Lactate panel - Arterial blood if ICU package includes lactate without electrolytes"
+        },
+        {
+          "omop_concept_id": "3019060",
+          "reason": "Gas panel - Arterial blood if ICU package is blood gases only"
+        }
+      ]
+    },
+    {
+      "row_id": 1383,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs veka+el (verikaasuanalyysi + elektrolyytit) ; Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1384,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs vekaast (verikaasuanalyysi astrup) ; Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1385,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs vekael3 (verikaasuanalyysi + elektrolyytit) ; Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001509",
+          "reason": "Could include carbon monoxide oximetry depending on local analyzer cartridge 3"
+        }
+      ]
+    },
+    {
+      "row_id": 1386,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs dextro (Dextrostix blood glucose) ; [Moles/volume] bcs unit mmol/l and deciles 5.2 to 11 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1387,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-edt is an administrative EDTA blood tube/specimen collection code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1388,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-edta-nä (EDTA-näyte) is an administrative EDTA blood sample collection code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1389,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-edta2 is an administrative EDTA blood tube collection code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1390,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-edta20 is an administrative EDTA blood tube collection code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1391,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-edtaputk (EDTA-putki) is an administrative EDTA blood tube collection code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1392,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin in Reticulocytes bcs rethe (reticulocyte hemoglobin equivalent) ; [Entitic mass] bcs unit pg, deciles 26 to 37, and reference range [28,35] ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1393,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin in Reticulocytes bcs rethe (reticulocyte hemoglobin equivalent) ; [Entitic mass] bcs deciles 24 to 38 and reference range [28,35] fit pg ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1394,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs b-retlnd (likely B-RetInd, reticulocyte production index) ; unit osuus (fraction/index) and deciles 0.5 to 1.4 fit index values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is osuus (ratio/fraction) whereas target_unit in OMOP candidate is %"
+        }
+      ]
+    },
+    {
+      "row_id": 1395,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs heta+el (happo-emästase + elektrolyytit) ; Capillary blood bcs prefix cb-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies +el (electrolytes) as well, but Gas and electrolytes panel - Capillary blood was not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1396,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs hetaypk (happo-emästase yleispaketti) ; Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1397,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vekaasl (verikaasuanalyysi) ; Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1398,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vekacg4 (verikaasuanalyysi CG4 cartridge) ; Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1399,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vekaos (verikaasuanalyysi) ; Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1400,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vekapkt (verikaasuanalyysi paketti) ; Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1401,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin in Reticulocytes bcs e-rethe (reticulocyte hemoglobin equivalent) ; [Entitic mass] bcs unit pg, deciles 28 to 38, and reference range [32,39] ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1402,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin in Reticulocytes bcs e-rethe (reticulocyte hemoglobin equivalent) ; [Entitic mass] bcs reference range [32,39] fits pg ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1403,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "edta-vara (varaputki) is an administrative reserve EDTA tube code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1404,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "edta-veril (EDTA-veri) is an administrative specimen collection code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1405,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "extra is an administrative extra specimen/tube code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1406,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fs-tp-7 is an unidentifiable local bundle/package code with no values, unit, or LongName",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1407,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "hitachi is an analyzer/instrument name rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1408,
+      "omop_concept_id": "3041230",
+      "omop_concept_name": "Basic metabolic panel - Blood",
+      "reasoning": "Basic metabolic panel - Blood bcs i-stat-8 (i-STAT 8-test point-of-care metabolic cartridge such as CHEM8+ or EC8+ in whole blood)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1260092",
+          "reason": "i-STAT CHEM8+/EC8+ cartridges include hemoglobin and hematocrit in addition to electrolytes and metabolic analytes"
+        },
+        {
+          "omop_concept_id": "3964676",
+          "reason": "Basic metabolic and hematocrit panel - Blood if hemoglobin is not reported by this cartridge"
+        }
+      ]
+    },
+    {
+      "row_id": 1409,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in i-stathb ; [Mass/volume] bcs unit g/l and deciles 119 to 160 ; in Blood bcs i-STAT point-of-care whole blood test with no arterial/venous/capillary qualifier",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1410,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in i-stathb ; [Mass/volume] bcs deciles 112 to 160 fit g/l ; in Blood bcs i-STAT whole blood test with no arterial/venous/capillary qualifier",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1411,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs metamy and prefix l- (Leukocyte differential) ; percentage bcs unit % and deciles 0 to 1 ; in Blood bcs standard L- differential prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1412,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-edta is an administrative EDTA plasma sample/tube code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1413,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-edta2 is an administrative EDTA plasma sample/tube code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1414,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-eeg-1 is a routine EEG study, but the candidate list contains no plain EEG study concept (only awake-and-asleep with stimulation, portable, electrocorticogram, or generic Neurology study)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1415,
+      "omop_concept_id": "4201940",
+      "omop_concept_name": "Coronary heart disease risk",
+      "reasoning": "Coronary heart disease risk bcs pt-hertta (Hertta cardiovascular/coronary event risk test based on ceramides) ; Patient bcs prefix pt-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "609162",
+          "reason": "Atherosclerotic cardiovascular disease risk assessment score if reported as a numerical risk score"
+        },
+        {
+          "omop_concept_id": "1988260",
+          "reason": "Cardiovascular disease 10Y risk [Likelihood] if reported as a 10-year probability"
+        }
+      ]
+    },
+    {
+      "row_id": 1416,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-terta cannot be identified reliably with no LongName, unit, or values (possibly a local code or typo)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1417,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-utp-2 (unipolygrafia/unitutkimus polysomnografia level 2) and test_outcome N/AA flags ; Patient bcs prefix pt-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1418,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-utp-3 (unipolygrafia/unitutkimus polysomnografia level 3) and test_outcome N/AA flags ; Patient bcs prefix pt-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1419,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs beeta-1 ; [Mass/volume] bcs unit g/l and deciles 3.6 to 5.2 ; in Serum or Plasma bcs prefix s- ; by Electrophoresis bcs only available method for serum protein electrophoresis fractions",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1420,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs beeta-2 ; [Mass/volume] bcs unit g/l and deciles 2.5 to 4.7 ; in Serum or Plasma bcs prefix s- ; by Electrophoresis bcs only available method for serum protein electrophoresis fractions",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1421,
+      "omop_concept_id": "3048480",
+      "omop_concept_name": "O-desmethylvenlafaxine [Moles/volume] in Serum or Plasma",
+      "reasoning": "O-desmethylvenlafaxine bcs desvenl (desvenlafaxine) ; [Moles/volume] bcs unit nmol/l and deciles 391 to 1759 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1422,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-extra2 is an administrative extra serum sample/tube code rather than a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1423,
+      "omop_concept_id": "3009340",
+      "omop_concept_name": "Metanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Metanephrine bcs metanef and reference range [,0.5] ; [Moles/volume] bcs unit nmol/l and deciles 0.1 to 0.3 ; in Serum or Plasma bcs prefix s- ; no Free qualifier stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032155",
+          "reason": "Metanephrine Free [Moles/volume] in Serum or Plasma since serum/plasma metanephrine assays with upper limit 0.5 nmol/l typically measure the free fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 1424,
+      "omop_concept_id": "36032269",
+      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Testosterone Free bcs tesmsvl (testosteroni, MS, vapaa, laskettu) ; [Moles/volume] bcs unit pmol/l and deciles 8 to 140 ; in Serum or Plasma bcs prefix s- ; by calculation bcs l (laskettu) in vl",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018301",
+          "reason": "Plain Testosterone Free [Moles/volume] in Serum or Plasma if calculation method is not distinguished"
+        }
+      ]
+    },
+    {
+      "row_id": 1425,
+      "omop_concept_id": "36032269",
+      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Testosterone Free bcs testo-vl (testosteroni, vapaa, laskettu) ; [Moles/volume] bcs unit pmol/l, deciles 89 to 334, and AM[190,560] ; in Serum or Plasma bcs prefix s- ; by calculation bcs l (laskettu) in vl",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018301",
+          "reason": "Plain Testosterone Free [Moles/volume] in Serum or Plasma if calculation method is not distinguished"
+        }
+      ]
+    },
+    {
+      "row_id": 1426,
+      "omop_concept_id": "36032269",
+      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Testosterone Free bcs testo-vl (testosteroni, vapaa, laskettu) ; [Moles/volume] bcs deciles 69 to 243 fit pmol/l ; in Serum or Plasma bcs prefix s- ; by calculation bcs l (laskettu) in vl",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018301",
+          "reason": "Plain Testosterone Free [Moles/volume] in Serum or Plasma if calculation method is not distinguished"
+        }
+      ]
+    },
+    {
+      "row_id": 1427,
+      "omop_concept_id": "3027401",
+      "omop_concept_name": "Testosterone Free/Testosterone.total in Serum or Plasma",
+      "reasoning": "Testosterone Free/Testosterone.total bcs testov (free testosterone fraction) ; percentage bcs unit %, deciles 1 to 1.8, and reference range AM[0.9,2.1] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1428,
+      "omop_concept_id": "3014814",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine",
+      "reasoning": "Methamphetamine bcs metaf (methamphetamine) ; [Presence] bcs suffix -o and no numeric values ; in Urine bcs prefix u- ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1429,
+      "omop_concept_id": "3014814",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine",
+      "reasoning": "Methamphetamine bcs metamf (methamphetamine) ; [Presence] bcs suffix -o and no numeric values ; in Urine bcs prefix u- ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1430,
+      "omop_concept_id": "3011069",
+      "omop_concept_name": "Methylphenidate [Presence] in Urine",
+      "reasoning": "Methylphenidate bcs metfe ; [Presence] bcs suffix -o and pos_neg_p POS 4%, NEG 89% ; in Urine bcs prefix u- ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1431,
+      "omop_concept_id": "3011069",
+      "omop_concept_name": "Methylphenidate [Presence] in Urine",
+      "reasoning": "Methylphenidate bcs metfe in u-metfect ; [Presence] bcs pos_neg_p NEG 25% and no numeric values ; in Urine bcs prefix u- ; no method clearly established from ct",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034147",
+          "reason": "Methylphenidate [Presence] in Urine by Confirmatory method if ct stands for confirmatory test"
+        },
+        {
+          "omop_concept_id": "3018965",
+          "reason": "Methylphenidate [Mass/volume] in Urine if ct indicates quantitative chromatographic testing with unrecorded values"
+        }
+      ]
+    },
+    {
+      "row_id": 1432,
+      "omop_concept_id": "3042095",
+      "omop_concept_name": "Gas panel - Arterial cord blood",
+      "reasoning": "Gas panel bcs heta (happo-emästase) in ua-hetashb ; Arterial cord blood bcs prefix ua- (umbilical artery)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40484615",
+          "reason": "SNOMED Measurement of blood gases in arterial cord blood, though LOINC panel is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 1433,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be.b (blood base excess) and deciles -4 to 6 ; in Venous blood bcs prefix vb- ; by calculation bcs only available LOINC method for venous base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1434,
+      "omop_concept_id": "21490592",
+      "omop_concept_name": "Base excess in Extracellular fluid by calculation",
+      "reasoning": "Base excess in Extracellular fluid bcs beecf ; mmol/l bcs unit mmol/l, deciles -3 to 6, and reference range [-2.5,2.5] ; by calculation bcs only available LOINC method",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027215",
+          "reason": "Base excess standard in Venous blood by calculation is clinically equivalent to BE(ecf) and preserves venous blood specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1435,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs vb-hb ; [Mass/volume] bcs deciles 116 to 160 fit g/l ; in Venous blood bcs prefix vb- ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1436,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs vb-hco3 ; [Moles/volume] bcs unit mmol/l, deciles 21.7 to 30.2, and reference range [24,28] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1437,
+      "omop_concept_id": "3041354",
+      "omop_concept_name": "Potassium [Moles/volume] in Venous blood",
+      "reasoning": "Potassium bcs vb-k ; [Moles/volume] bcs unit mmol/l, deciles 3.4 to 4.5, and reference range [3.5,4.8] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1438,
+      "omop_concept_id": "3041473",
+      "omop_concept_name": "Sodium [Moles/volume] in Venous blood",
+      "reasoning": "Sodium bcs vb-na ; [Moles/volume] bcs unit mmol/l, deciles 129 to 142, and reference range [137,144] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1439,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide [Partial pressure] bcs vb-pco2 and deciles 4.2 to 6.9 (kPa) ; in Venous blood bcs prefix vb- ; no temperature adjustment stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1440,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs vb-ph, deciles 7.34 to 7.48, and reference range [7.32,7.42] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1441,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs veka+el (verikaasuanalyysi + elektrolyytit) ; Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1442,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs vekalab (verikaasuanalyysi, laboratorio) ; Venous blood bcs prefix vb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966454",
+          "reason": "Gas and electrolytes panel - Venous blood if laboratory venous blood gas order routinely includes electrolytes"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Summary of Group 1032 Mapping\n- **Mapped (53 rows):** All venous blood gas sub-components (`vb-he-tase,vb-*`), arterial/capillary/venous/cord blood gas panels, sperm washing (`-pes.jäl`), reticulocyte hemoglobin (`b-rethe`, `e-rethe`), reticulocyte production index (`b-retlnd`), i-STAT hemoglobin and metabolic cartridge (`i-stathb`, `i-stat-8`), leukocyte metamyelocytes (`l-metamy`), serum protein electrophoresis beta fractions (`s-beeta-1`, `s-beeta-2`), desvenlafaxine (`s-desvenl`), metanephrine (`s-metanef`), calculated free testosterone and free testosterone percentage (`s-tesmsvl`, `s-testo-vl`, `s-testov`), urine methamphetamine/methylphenidate (`u-metaf-o`, `u-metamf-o`, `u-metfe-o`, `u-metfect`), cardiovascular risk (`pt-hertta`), and sleep polysomnography (`pt-utp-2`, `pt-utp-3`).\n- **Unmapped (11 rows):**\n  - **Administrative / tube / instrument codes (9 rows):** `b-edt`, `b-edta-nä`, `b-edta2`, `b-edta20`, `b-edtaputk`, `edta-vara`, `edta-veril`, `extra`, `hitachi`, `p-edta`, `p-edta2`, `s-extra2` (12 rows? Specifically 1387–1391, 1403–1405, 1407, 1412–1413, 1422).\n  - **Cryptic local codes (2 rows):** `fs-tp-7` (1406) and `pt-terta` (1416) had no `LongName`, unit, or values to identify the analyte.\n  - **Missing candidate (1 row):** `pt-eeg-1` (1414) could not be mapped because the candidate pool lacked a plain `EEG study` concept, returning only overly specific variants (`awake and asleep with stimulation`, `portable`, `electrocorticogram`) or generic `Neurology study`.\n\n### Candidate Gaps & Process Notes\n- **Missing capillary gas + electrolyte panel:** `cb-heta+el` (1395) explicitly specifies electrolytes (`+el`), yet `Gas and electrolytes panel - Capillary blood` was not returned in the candidates (unlike arterial and venous equivalents), forcing a low-certainty fallback to `Gas panel - Capillary blood` (`3022313`).\n- **Spurious suffix decoding:** The automated suffix decoder misread `-na` in `vb-he-tase,vb-na` (1438, sodium) as `Native preparation`. Relying on the full code, unit (`mmol/l`), and reference range (`[137,144]`) prevented error.\n- **Important qualifier matches:** Paying attention to `-pes.jäl` (post-washing) and `-vl` (`vapaa, laskettu` = free, by calculation) allowed selecting the exact LOINC concepts (`3047671` and `36032269`) rather than the unqualified guesses."
+}

@@ -1,0 +1,329 @@
+{
+  "rows": [
+    {
+      "row_id": 4707,
+      "omop_concept_id": "3045178",
+      "omop_concept_name": "Pathology report final diagnosis",
+      "reasoning": "Pathology report final diagnosis bcs -pad stands for patologisanatominen diagnoosi ; no specimen stated bcs leading prefix before hyphen is empty",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report if -pad specifically represents a tissue biopsy histology order"
+        },
+        {
+          "omop_concept_id": "4098214",
+          "reason": "Histopathology test (SNOMED) if specifically denoting histopathology rather than general pathology report"
+        }
+      ]
+    },
+    {
+      "row_id": 4708,
+      "omop_concept_id": "3045142",
+      "omop_concept_name": "Bone marrow Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs histologinentutkimus denotes histological tissue examination ; in Bone marrow bcs bm- prefix and luuytimen mean bone marrow",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4709,
+      "omop_concept_id": "40768797",
+      "omop_concept_name": "Stomach Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs näytteenhistologinentutkimus denotes histological examination of a biopsy sample ; in Stomach bcs gastroskopia refers to gastric endoscopy",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "648335",
+          "reason": "Histopathological diagnosis Stomach Endoscopy explicitly captures gastroscopy (endoscopy) alongside histopathology, though it is out-of-target"
+        }
+      ]
+    },
+    {
+      "row_id": 4710,
+      "omop_concept_id": "1091136",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen",
+      "reasoning": "Microscopic observation [Identifier] bcs immunohistokemiallinentutkimus is a microscopic stained tissue exam ; in Specimen bcs no specimen is stated in code ; no Immune stain method candidate present in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021269",
+          "reason": "Microscopic observation [Identifier] in Tissue by Other stain captures the stained microscopic nature if Tissue specimen is assumed"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact LOINC concept Microscopic observation [Identifier] in Tissue by Immune stain is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4711,
+      "omop_concept_id": "40768796",
+      "omop_concept_name": "Uterus Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs histologinentutkimus denotes histological tissue examination ; in Uterus bcs kohdunlimakalvon means endometrium (lining of uterus) and no Endometrium biopsy report is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report if Uterus is too broad for endometrium"
+        }
+      ]
+    },
+    {
+      "row_id": 4712,
+      "omop_concept_id": "40768796",
+      "omop_concept_name": "Uterus Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs histologisenmateriaalintutkimus denotes histological examination of tissue material ; in Uterus bcs kohdunlimakalvon means endometrium and no Endometrium biopsy report is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report if Uterus is too broad for endometrium"
+        }
+      ]
+    },
+    {
+      "row_id": 4713,
+      "omop_concept_id": "40768796",
+      "omop_concept_name": "Uterus Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs kudosnäyte means tissue sample submitted for pathology ; in Uterus bcs kohdunlimakalvon means endometrium",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report as general tissue sample pathology report"
+        }
+      ]
+    },
+    {
+      "row_id": 4714,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs histologinentutkimus denotes histological examination ; in Tissue bcs kudosnäytteen means tissue sample",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4715,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs histologinentutkimus denotes histological examination ; in Tissue bcs kudosnäytteen means tissue sample (4 is a local level/sample suffix)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4716,
+      "omop_concept_id": "40768441",
+      "omop_concept_name": "Liver Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs histologinentutkimus denotes histological examination ; in Liver bcs lr- prefix and maksan mean liver",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4717,
+      "omop_concept_id": "3045142",
+      "omop_concept_name": "Bone marrow Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs histologinentutkimus denotes histological examination ; in Bone marrow bcs luuytimen means bone marrow",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4718,
+      "omop_concept_id": "3045178",
+      "omop_concept_name": "Pathology report final diagnosis",
+      "reasoning": "Pathology report final diagnosis bcs pad stands for patologisanatominen diagnoosi ; no single specimen stated bcs analyte_meaning lists multiple organs and autopsy specimens",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report if used specifically for histological tissue biopsy exams"
+        },
+        {
+          "omop_concept_id": "4098214",
+          "reason": "Histopathology test (SNOMED) as analyte_meaning describes histological examinations"
+        }
+      ]
+    },
+    {
+      "row_id": 4719,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs paksuneulabiopsianhistologinentutkimus means histological examination of core needle biopsy ; in Tissue bcs no specific organ is stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4720,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs LongName says histologinen tutkimus ; in Tissue bcs Pi-Aivolisäkkeen means pituitary gland tissue and no pituitary pathology concept is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "Pathology report final diagnosis if matching PAD without assuming Tissue"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No Pituitary gland pathology report concept exists in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4721,
+      "omop_concept_id": "40768800",
+      "omop_concept_name": "Prostate Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs biopsianhistologinentutkimus means histological examination of biopsy ; in Prostate bcs prostata means prostate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4722,
+      "omop_concept_id": "40768800",
+      "omop_concept_name": "Prostate Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs biopsianäytteidenhistologinentutkimus means histological examination of biopsy samples ; in Prostate bcs prostata means prostate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4723,
+      "omop_concept_id": "3037320",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Microscopic observation [Identifier] bcs tissue microscopy observation ; in Specimen bcs sk-iho means skin and no Skin by Immunofluorescence concept is in candidates ; by Immunofluorescence bcs immunofluoresenssitutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is generalized to Specimen because Microscopic observation [Identifier] in Skin by Immunofluorescence is absent from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4724,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs näytteenhistologinentutkimus means histological examination of sample ; in Tissue bcs suun means mouth and no mouth pathology concept is in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098214",
+          "reason": "Histopathology test (SNOMED) if avoiding Tissue generalization for oral sample"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No Mouth/Oral pathology biopsy report concept exists in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4725,
+      "omop_concept_id": "40768797",
+      "omop_concept_name": "Stomach Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs ts- and näytteenhistologinentutkimus mean tissue histological examination ; in Stomach bcs gastroskopia refers to gastric endoscopy",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "648335",
+          "reason": "Histopathological diagnosis Stomach Endoscopy explicitly captures endoscopy alongside histopathology, though it is out-of-target"
+        }
+      ]
+    },
+    {
+      "row_id": 4726,
+      "omop_concept_id": "40768796",
+      "omop_concept_name": "Uterus Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs ts- and histologisenmateriaalintutkimus mean tissue histological examination ; in Uterus bcs kohdunlimakalvon means endometrium and no Endometrium biopsy report is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report matching ts- prefix without generalizing endometrium to uterus"
+        }
+      ]
+    },
+    {
+      "row_id": 4727,
+      "omop_concept_id": "3021269",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Other stain",
+      "reasoning": "Microscopic observation [Identifier] bcs immunohistochemical microscopy exam ; in Tissue bcs ts-kudosnäyte means tissue sample ; by Other stain bcs immunohistokemiallinentutkimus uses immune staining and no by Immune stain candidate is present",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091136",
+          "reason": "Microscopic observation [Identifier] in Specimen avoids Other stain fallback"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact LOINC concept Microscopic observation [Identifier] in Tissue by Immune stain is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4728,
+      "omop_concept_id": "3017281",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Electron microscopy thin sectiion",
+      "reasoning": "Microscopic observation [Identifier] bcs microscopic pathology study ; in Tissue bcs ts- and LongName Kudosnäyte ; by Electron microscopy thin sectiion bcs -em and LongName elektronimikroskooppinen tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044928",
+          "reason": "Microscopic observation [Identifier] in Specimen by Electron microscopy does not add the unstated thin section qualifier, though it loses the Tissue system"
+        }
+      ]
+    },
+    {
+      "row_id": 4729,
+      "omop_concept_id": "3037320",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Microscopic observation [Identifier] bcs microscopic pathology study ; in Specimen bcs ts- and LongName Kudosnäyte mean tissue and no Tissue by Immunofluorescence candidate exists ; by Immunofluorescence bcs -if and LongName immunofluoresenssitutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Tissue-specific immunofluorescence LOINC concept is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4730,
+      "omop_concept_id": "40768800",
+      "omop_concept_name": "Prostate Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs ts- and biopsianhistologinentutkimus mean tissue biopsy histological examination ; in Prostate bcs prostata means prostate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4731,
+      "omop_concept_id": "40768793",
+      "omop_concept_name": "Breast Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs ts- and paksuneulabiopsianhistologinentutkimus mean tissue core needle biopsy histological examination ; in Breast bcs rinnan means breast",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4732,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs yksinkertainenhistologinentutkimus means simple histological examination ; in Tissue bcs ts- prefix means tissue",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4733,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs yksinkertainenhistologinentutkimus means simple histological examination ; in Tissue bcs histological examination applies to tissue even without explicit ts- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098214",
+          "reason": "Histopathology test (SNOMED) does not assume Tissue"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "Pathology report final diagnosis is specimen-agnostic"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 27 rows in group 1105 are anatomic pathology and histology examination codes (`evidence_level` = `name`, 100% missing numeric values). Organ-specific biopsy codes for bone marrow (`4708`, `4717`), liver (`4716`), prostate (`4721`, `4722`, `4730`), breast (`4731`), stomach/gastroscopy (`4709`, `4725`), and general tissue histology (`4714`, `4715`, `4719`, `4732`, `4733`) mapped cleanly to LOINC `... Pathology biopsy report` concepts. Several gaps in the candidate list lowered certainty on the remaining rows: (1) `Microscopic observation [Identifier] in Tissue by Immune stain` was missing for the immunohistochemistry codes (`4710`, `4727`), forcing fallback to `in Specimen` or `by Other stain`; (2) `in Tissue by Immunofluorescence` and `in Skin by Immunofluorescence` were missing for `4723` and `4729`, requiring `in Specimen by Immunofluorescence`; and (3) no Pituitary gland (`4720`), Mouth (`4724`), or Endometrium-specific (`4711`, `4712`, `4713`, `4726`) pathology biopsy report concepts were present, requiring generalization to `Tissue` or `Uterus`. Note also that for `4728` (`ts-pad-em`), the OMOP candidate name `3017281` contains a typo (`sectiion`), and for `4711`/`4712`/`4713`/`4726` the retrieved Endometrium candidate (`40758733`) was `by Cyto stain` (cytology) rather than histology."
+}

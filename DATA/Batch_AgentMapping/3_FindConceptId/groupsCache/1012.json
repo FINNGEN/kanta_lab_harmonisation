@@ -1,0 +1,452 @@
+{
+  "rows": [
+    {
+      "row_id": 446,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte and susceptibility panel (-bakt-he = bacteria antibiotic sensitivity) cannot be mapped because the candidate list only contains susceptibilities for individual antibiotics and no generic bacteria susceptibility concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 447,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory administrative code (-labkulj = laboratory transport) with no unit, values, or matching candidate concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 448,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-specific administrative code (-labtutk = laboratory examination) with no identifiable analyte, unit, or values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 449,
+      "omop_concept_id": "3018405",
+      "omop_concept_name": "Lactate [Moles/volume] in Arterial blood",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs UNIT mmol/l, deciles [0.6..2.7], and reference range AM[0.5,1.6] ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 450,
+      "omop_concept_id": "3018405",
+      "omop_concept_name": "Lactate [Moles/volume] in Arterial blood",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs reference range [0.5,1.6] matching mmol/l ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 451,
+      "omop_concept_id": "3020410",
+      "omop_concept_name": "Lactate [Moles/volume] in Arterial plasma",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs UNIT mmol/l, deciles [0.7..2.6], and reference ranges [0.5,1.6] ; in Arterial plasma bcs ap- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 452,
+      "omop_concept_id": "3020410",
+      "omop_concept_name": "Lactate [Moles/volume] in Arterial plasma",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs reference ranges [0.5,1.6] matching mmol/l and ABOVE 14% numeric censoring ; in Arterial plasma bcs ap- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 453,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs lakt in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, deciles [0.5..2.4], and reference ranges [0.5,2.2] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 454,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs lakt in TEST_NAME ; [Moles/volume] bcs standard Finnish SI reporting unit mmol/l for lactate (no unit or values in row) ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 455,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and LongName B -Laktaatti ; [Moles/volume] bcs UNIT mmol/l and deciles [0.61..2.79] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 456,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and LongName B -Laktaatti ; [Moles/volume] bcs standard Finnish SI reporting unit mmol/l for lactate (no unit or values in row) ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 457,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs lakt in b-lakteh ; [Moles/volume] bcs UNIT mmol/l and deciles [0.9..2.8] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 458,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs lakt in b-laktevt ; [Moles/volume] bcs UNIT mmol/l and deciles [0.74..2.88] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 459,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs lakt in b-laktevt ; [Moles/volume] bcs deciles [0.72..2.85] fitting mmol/l ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 460,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pvkt (perusverenkuva + trombosyytit, basic blood count with platelets without differential) ; in Blood bcs b- prefix ; by Automated count bcs no methodless standard CBC panel exists in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood has no Automated count qualifier, though PVKT typically includes RBC indices"
+        }
+      ]
+    },
+    {
+      "row_id": 461,
+      "omop_concept_id": "40757578",
+      "omop_concept_name": "FLT3 gene targeted mutation analysis in Bone marrow by Molecular genetics method",
+      "reasoning": "FLT3 gene targeted mutation analysis bcs flt3 in bm-flt3-d without specifying ITD only ; in Bone marrow bcs bm- prefix ; by Molecular genetics method bcs -d DNA test suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42527977",
+          "reason": "FLT3 gene internal tandem duplication [Presence] in Bone marrow by Molecular genetics method if this local code tests ITD alone"
+        }
+      ]
+    },
+    {
+      "row_id": 462,
+      "omop_concept_id": "3028271",
+      "omop_concept_name": "Lactate [Moles/volume] in Capillary blood",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs UNIT mmol/l, deciles [0.9..2.9], and reference ranges [0.5,1.6] ; in Capillary blood bcs cb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 463,
+      "omop_concept_id": "3028271",
+      "omop_concept_name": "Lactate [Moles/volume] in Capillary blood",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs reference ranges [0.5,1.6] fitting mmol/l ; in Capillary blood bcs cb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 464,
+      "omop_concept_id": "3014111",
+      "omop_concept_name": "Lactate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Lactate bcs laktaat in cp-laktaat ; [Moles/volume] bcs UNIT mmol/l and deciles [0.9..3.1] ; in Serum or Plasma bcs p in cp- indicates plasma and no Capillary plasma candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028271",
+          "reason": "Lactate [Moles/volume] in Capillary blood captures the capillary collection site (c in cp-) though in whole blood rather than plasma"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No Lactate [Moles/volume] in Capillary plasma concept is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 465,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fp-gastpan is the fasting plasma GastroPanel (Gastrin-17, Pepsinogen I and II, and H. pylori Ab) and no matching multi-analyte panel concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 466,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "gastro denotes gastroscopy, an endoscopic procedure rather than a laboratory measurement, and no suitable Measurement candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 467,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in laimtsh ; [Units/volume] bcs standard Finnish reporting property for TSH (no unit or values in row) ; in Serum or Plasma bcs no specimen stated in code, standard specimen for TSH",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023399",
+          "reason": "Thyrotropin [Units/volume] in Blood if whole blood was used, since no specimen prefix is clear"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Meaning of the laim- prefix (possibly laimennettu/diluted or a local clinic prefix) is uncertain"
+        }
+      ]
+    },
+    {
+      "row_id": 468,
+      "omop_concept_id": "3035999",
+      "omop_concept_name": "Lactate [Moles/volume] in Cerebral spinal fluid",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and LongName Li-Laktaatti ; [Moles/volume] bcs UNIT mmol/l, deciles [1.4..3.3], and reference ranges [0.6,2.7] ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 469,
+      "omop_concept_id": "3035999",
+      "omop_concept_name": "Lactate [Moles/volume] in Cerebral spinal fluid",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and LongName Li-Laktaatti ; [Moles/volume] bcs deciles [1.49..3] and reference ranges [0.6,2.7] fitting mmol/l ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 470,
+      "omop_concept_id": "3035999",
+      "omop_concept_name": "Lactate [Moles/volume] in Cerebral spinal fluid",
+      "reasoning": "Lactate bcs lakt in li-laktteh ; [Moles/volume] bcs UNIT mmol/l and deciles [1.4..4] ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 471,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory administrative/specimen-handling code (li-talt.kn = CSF sample saved/archived) with no analyte or matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 472,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory administrative/specimen-handling code (li-talteen = CSF sample saved/archived) with no analyte or matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 473,
+      "omop_concept_id": "3005949",
+      "omop_concept_name": "Lactate [Moles/volume] in Mixed venous blood",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs UNIT mmol/l ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 474,
+      "omop_concept_id": "3005949",
+      "omop_concept_name": "Lactate [Moles/volume] in Mixed venous blood",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs standard Finnish SI reporting unit mmol/l for lactate (no unit or values in row) ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 475,
+      "omop_concept_id": "3002568",
+      "omop_concept_name": "Complement factor B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement factor B bcs fakb in p-fakb and LongName P -Faktori B ; [Mass/volume] bcs UNIT g/l and deciles [0.14..0.3] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 476,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code p-laite (laite = device/instrument) does not identify a known laboratory analyte despite UNIT ug/l and values [2.9..8]",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 477,
+      "omop_concept_id": "3014111",
+      "omop_concept_name": "Lactate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs UNIT mmol/l, deciles [0.7..2.7], and reference ranges [0.6,2.4] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 478,
+      "omop_concept_id": "3014111",
+      "omop_concept_name": "Lactate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs reference ranges [0.6,2.4] matching mmol/l ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 479,
+      "omop_concept_id": "3014111",
+      "omop_concept_name": "Lactate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Lactate bcs lakt in p-lakthoi ; [Moles/volume] bcs deciles [0.75..2.56] matching mmol/l ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 480,
+      "omop_concept_id": "40770918",
+      "omop_concept_name": "von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).activity bcs vwf-aktt in p-vwf-aktt ; actual/normal bcs UNIT % and deciles [37..218] ; in Platelet poor plasma bcs p- prefix ; by Immunoassay bcs no methodless vWF activity candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469953",
+          "reason": "von Willebrand factor activity.ristocetin cofactor (GPIbR) actual/normal in Platelet poor plasma by Turbidimetry if the local assay specifically uses GPIbR/ristocetin cofactor"
+        }
+      ]
+    },
+    {
+      "row_id": 481,
+      "omop_concept_id": "3023383",
+      "omop_concept_name": "Lactate [Moles/volume] in Pleural fluid",
+      "reasoning": "Lactate bcs laktaatti in pf-laktaatti ; [Moles/volume] bcs UNIT mmol/l and deciles [1.2..7.3] ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 482,
+      "omop_concept_id": "3023383",
+      "omop_concept_name": "Lactate [Moles/volume] in Pleural fluid",
+      "reasoning": "Lactate bcs lakt in pf-laktteh ; [Moles/volume] bcs UNIT mmol/l and deciles [1.1..5.9] ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 483,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-galt1/2 is galactose half-life in minutes (UNIT min, deciles [9..46]) and the candidate list contains no galactose half-life or [Time] concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 484,
+      "omop_concept_id": "42870553",
+      "omop_concept_name": "Lactose tolerance panel [Moles/volume] in Serum or Plasma",
+      "reasoning": "Lactose tolerance panel bcs lakt in pt-lakt-r1 and LongName Pt-Laktoosi-koe ; [Moles/volume] bcs standard Finnish SI glucose reporting unit mmol/l in tolerance tests ; in Serum or Plasma bcs code prefix pt- does not state specimen, plasma/serum is standard for the panel",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4145299",
+          "reason": "SNOMED Lactose tolerance test makes no specimen or molar/mass property assumption"
+        },
+        {
+          "omop_concept_id": "42870552",
+          "reason": "Lactose tolerance [Interpretation] in Serum or Plasma Narrative if the test reports a qualitative interpretation rather than ordering the panel"
+        }
+      ]
+    },
+    {
+      "row_id": 485,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory physiological code (pt-valtim = arterial study) too truncated/vague to identify which arterial study or measurement is performed",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 486,
+      "omop_concept_id": "3014111",
+      "omop_concept_name": "Lactate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Lactate bcs laktaatti in s-laktaatti ; [Moles/volume] bcs UNIT mmol/l, deciles [1.3..2.4], and reference ranges [0.5,2.2] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 487,
+      "omop_concept_id": "44816654",
+      "omop_concept_name": "Soluble fms-like tyrosine kinase-1 [Mass/volume] in Serum",
+      "reasoning": "Soluble fms-like tyrosine kinase-1 bcs sflt-1 in s-sflt-1 ; [Mass/volume] bcs UNIT ng/l and deciles [1290..9201] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 488,
+      "omop_concept_id": "3021253",
+      "omop_concept_name": "Trimethoprim+Sulfamethoxazole [Susceptibility]",
+      "reasoning": "Trimethoprim+Sulfamethoxazole bcs sul/trim in TEST_NAME ; [Susceptibility] bcs antibiotic code in microbiology susceptibility context (no unit or values) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 489,
+      "omop_concept_id": "3009015",
+      "omop_concept_name": "Lactate [Moles/volume] in Synovial fluid",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and LongName Sy-Laktaatti ; [Moles/volume] bcs UNIT mmol/l and deciles [2.8..11.6] ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 490,
+      "omop_concept_id": "3009015",
+      "omop_concept_name": "Lactate [Moles/volume] in Synovial fluid",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and LongName Sy-Laktaatti ; [Moles/volume] bcs standard Finnish SI reporting unit mmol/l for lactate (no unit or values in row) ; in Synovial fluid bcs sy- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 491,
+      "omop_concept_id": "1091200",
+      "omop_concept_name": "Bacteria [#/volume] in Urine",
+      "reasoning": "Bacteria bcs bakt in u-baktb ; [#/volume] bcs numeric deciles [1.7..10880] consistent with 10*6/L urine particle counts ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031040",
+          "reason": "Bacteria [#/volume] in Urine by Automated count if u-baktb specifically represents automated flow cytometry counting"
+        }
+      ]
+    },
+    {
+      "row_id": 492,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs baktnim (bakteerin nimi/tunnistus) in u-baktnim ; in Urine bcs u- prefix ; by Culture bcs no methodless Bacteria identified in Urine candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 493,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory administrative/specimen-handling code (u-talt.kt = urine sample saved/archived) with no analyte or matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 494,
+      "omop_concept_id": "3005491",
+      "omop_concept_name": "Lactate [Moles/volume] in Plasma venous",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs UNIT mmol/l, deciles [0.9..2.9], and reference ranges [0.5,2.2] ; in Plasma venous bcs vp- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 495,
+      "omop_concept_id": "3005491",
+      "omop_concept_name": "Lactate [Moles/volume] in Plasma venous",
+      "reasoning": "Lactate bcs laktaat in TEST_NAME and analyte_meaning ; [Moles/volume] bcs reference range AM[0.5,2.2] fitting mmol/l ; in Plasma venous bcs vp- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most of the 50 rows in group 1012 were lactate measurements across arterial, venous, mixed venous, capillary, whole blood, plasma, serum, CSF, pleural fluid, and synovial fluid specimens (27 rows), plus several distinct single tests (`p-fakb`, `p-vwf-aktt`, `s-sflt-1`, `sul/trim`, `bm-flt3-d`, `b-pvkt-vt`, `pt-lakt-r1`, `laimtsh`, `u-baktb`, `u-baktnim`) that mapped cleanly to `in_target` LOINC concepts. Ten rows were left unmapped: six non-laboratory or specimen-handling codes (`-labkulj`, `-labtutk`, `gastro`, `li-talt.kn`, `li-talteen`, `pt-valtim`, `u-talt.kt` — seven if counting `pt-valtim` as physiological), one unidentifiable local code (`p-laite` despite having `ug/l` values), and three genuine lab tests whose concepts were absent from the candidate list (`-bakt-he` generic bacterial susceptibility, `fp-gastpan` GastroPanel, and `pt-galt1/2` galactose half-life in minutes). Additionally, `cp-laktaat` lacked a capillary plasma lactate candidate and fell back to `Lactate [Moles/volume] in Serum or Plasma`, while `b-pvkt-vt`, `p-vwf-aktt`, and `u-baktnim` had to adopt concepts with a method (`Automated count`, `Immunoassay`, `Culture`) because methodless LOINC candidates were absent."
+}

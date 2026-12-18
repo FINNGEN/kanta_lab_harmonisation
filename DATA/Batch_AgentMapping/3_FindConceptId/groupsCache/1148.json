@@ -1,0 +1,224 @@
+{
+  "rows": [
+    {
+      "row_id": 6560,
+      "omop_concept_id": "4020116",
+      "omop_concept_name": "Transketolase measurement",
+      "reasoning": "Transketolase bcs b1-vitentsyymiaktiivisuus measures the vitamin B1-dependent enzyme transketolase ; measurement bcs value_deciles [0.85..0.98] are a dimensionless activity ratio and no LOINC ratio candidate exists (LOINC candidates have U/L or 10*3.U/kg) ; no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4196840",
+          "reason": "Vitamin B1 enzyme activity is clinically performed in red blood cells, though RBC is not stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "A LOINC Transketolase [Ratio] or activation coefficient concept in Red Blood Cells is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6561,
+      "omop_concept_id": "649524",
+      "omop_concept_name": "Glutathione reductase [Measurement] in Red Blood Cells",
+      "reasoning": "Glutathione reductase bcs b2-vitentsyymiaktiivisuus measures the vitamin B2-dependent enzyme glutathione reductase ; [Measurement] bcs value_deciles [0.69..0.97] are a dimensionless ratio and all in_target LOINC candidates have wrong properties (10*3.U/L, 10*3.U/kg, Presence, or Interpretation), making this out-of-target concept the only non-conflicting LOINC fit ; in Red Blood Cells bcs clinically an erythrocyte assay though no specimen is stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "in_target=FALSE and no Glutathione reductase [Ratio] or activation coefficient concept is present in the candidate list; specimen is also unstated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 6562,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b6-vitentsyymiaktiivisuus measures vitamin B6-dependent erythrocyte aspartate aminotransferase activation as a dimensionless ratio (value_deciles [0.43..0.78]), whereas the only matching LOINC candidate (3005435) has property [Enzymatic activity/volume] with target_unit U/L, which cannot represent a ratio",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6563,
+      "omop_concept_id": "3045942",
+      "omop_concept_name": "Benzodiazepines [Presence] in Specimen",
+      "reasoning": "Benzodiazepines bcs TEST_NAME is bentsodiatsepiini ; [Presence] bcs pos_neg_p is POS 38%, NEG 62% (100% POS+NEG) ; in Specimen bcs no specimen or method is stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000764",
+          "reason": "Urine is the most common specimen for unspecified qualitative benzodiazepine tests, though not stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3012728",
+          "reason": "Serum or plasma is also possible if this was a blood-based test, though not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 6564,
+      "omop_concept_id": "3045942",
+      "omop_concept_name": "Benzodiazepines [Presence] in Specimen",
+      "reasoning": "Benzodiazepines bcs TEST_NAME starts with bentsodiatsepiinit ; [Presence] bcs pos_neg_p is POS 71%, NEG 21% (92% POS+NEG) ; in Specimen bcs no specimen is stated in TEST_NAME ; confirmatory method from varmistus is omitted because no in Specimen by Confirmatory method [Presence] candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035732",
+          "reason": "Captures by Confirmatory method from varmistus, but assumes Urine which is not stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Benzodiazepines [Presence] in Specimen by Confirmatory method is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6565,
+      "omop_concept_id": "3045942",
+      "omop_concept_name": "Benzodiazepines [Presence] in Specimen",
+      "reasoning": "Benzodiazepines bcs TEST_NAME starts with bentsodiatsepiinit ; [Presence] bcs kval in TEST_NAME and pos_neg_p POS 29%, NEG 67% (96% POS+NEG) ; in Specimen bcs no specimen or method is stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000764",
+          "reason": "Urine is the most common specimen for qualitative benzodiazepine tests, though not stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "3012728",
+          "reason": "Serum or plasma is possible if serum-based, though not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 6566,
+      "omop_concept_id": "40770918",
+      "omop_concept_name": "von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).activity bcs TEST_NAME is p-vonwillebrand-tekijä,aktiivisuus(t) ; actual/normal bcs UNIT is % ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs no methodless LOINC vWf.activity actual/normal candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037533",
+          "reason": "Could be ristocetin cofactor activity if an older aggregation assay was used"
+        },
+        {
+          "omop_concept_id": "1469900",
+          "reason": "Could be a GPIbM turbidimetric activity assay, not specified in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 6567,
+      "omop_concept_id": "3036035",
+      "omop_concept_name": "von Willebrand factor (vWf) Ag actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf) Ag bcs TEST_NAME p-vwf-ag and LongName P -von Willebrand-tekijä, antigeeni ; actual/normal bcs UNIT is % with value_deciles [48..249] and reference_ranges [50,190] ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs only LOINC actual/normal candidate for vWf Ag",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6568,
+      "omop_concept_id": "3036035",
+      "omop_concept_name": "von Willebrand factor (vWf) Ag actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf) Ag bcs TEST_NAME p-vwf-ag and LongName P -von Willebrand-tekijä, antigeeni ; actual/normal bcs value_deciles [42..221] and reference_ranges [50,190] match % scale ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs only LOINC actual/normal candidate for vWf Ag",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6569,
+      "omop_concept_id": "40770918",
+      "omop_concept_name": "von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).activity bcs TEST_NAME p-vwf-akt and LongName aktiivisuus (GPIb sitoutuminen) ; actual/normal bcs UNIT is %, value_deciles [39..244], and reference_ranges [50,190] ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs LongName states GPIb binding without distinguishing GPIbM vs GPIbR so the general vWf activity concept avoids picking the wrong GPIb subtype",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469900",
+          "reason": "LongName specifies GPIb binding (GPIb sitoutuminen), which in modern Finnish labs is often a GPIbM turbidimetric assay"
+        },
+        {
+          "omop_concept_id": "1469953",
+          "reason": "LongName specifies GPIb binding, which could alternatively be a GPIbR ristocetin cofactor turbidimetric assay"
+        }
+      ]
+    },
+    {
+      "row_id": 6570,
+      "omop_concept_id": "40770918",
+      "omop_concept_name": "von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).activity bcs TEST_NAME p-vwf-akt and LongName aktiivisuus (GPIb sitoutuminen) ; actual/normal bcs value_deciles [56..220] and reference_ranges [50,190] fit % scale ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs LongName states GPIb binding without distinguishing GPIbM vs GPIbR so the general vWf activity concept avoids picking the wrong GPIb subtype",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469900",
+          "reason": "LongName specifies GPIb binding, which could be a GPIbM turbidimetric assay"
+        },
+        {
+          "omop_concept_id": "1469953",
+          "reason": "LongName specifies GPIb binding, which could be a GPIbR turbidimetric assay"
+        }
+      ]
+    },
+    {
+      "row_id": 6571,
+      "omop_concept_id": "3029847",
+      "omop_concept_name": "von Willebrand factor (vWf).collagen binding activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).collagen binding activity bcs TEST_NAME p-vwfcb and LongName kollageenin sitomiskyky ; actual/normal bcs UNIT is % and value_deciles [20..94] ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Immunoassay bcs only LOINC candidate for collagen binding activity in %",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6572,
+      "omop_concept_id": "3018993",
+      "omop_concept_name": "Complement total hemolytic CH100 [Units/volume] in Serum or Plasma",
+      "reasoning": "Complement total hemolytic CH100 bcs TEST_NAME s-ch100 and LongName Komplementti, kokonaisaktiivisuus ; [Units/volume] bcs standard reporting for CH100 activity in the absence of observed UNIT or values ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No UNIT or values are present to verify [Units/volume] against % activity or titer"
+        }
+      ]
+    },
+    {
+      "row_id": 6573,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs TEST_NAME u-bendi-o and LongName U -Bentsodiatsepiinit (kval) ; [Presence] bcs -o suffix, (kval) in LongName, UNIT estimate, and value_missing_p 100 ; in Urine bcs u- prefix (Urine) ; no method stated in TEST_NAME or LongName",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007682",
+          "reason": "Qualitative urine benzodiazepine tests are commonly screening assays, though no screen method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6574,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs TEST_NAME u-bendi-o and LongName U -Bentsodiatsepiinit (kval) ; [Presence] bcs -o suffix, (kval) in LongName, and pos_neg_p POS 16%, NEG 80% (96% POS+NEG) ; in Urine bcs u- prefix (Urine) ; no method stated in TEST_NAME or LongName",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007682",
+          "reason": "Qualitative urine benzodiazepine tests are commonly screening assays, though no screen method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6575,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs TEST_NAME u-bentsodiatsepiinit,kvalitatiivinen ; [Presence] bcs kvalitatiivinen in TEST_NAME and pos_neg_p POS 8%, NEG 84% (92% POS+NEG) ; in Urine bcs u- prefix (Urine) ; no method stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6576,
+      "omop_concept_id": "3035732",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine by Confirmatory method",
+      "reasoning": "Benzodiazepines bcs TEST_NAME u-bentsodiatsepiinit,varmistus ; [Presence] bcs pos_neg_p POS 72%, NEG 18% (90% POS+NEG) ; in Urine bcs u- prefix (Urine) ; by Confirmatory method bcs varmistus in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 1148 Reflection\n\n- **Mapped cleanly**: The urine benzodiazepine rows (`6573`–`6576`), the von Willebrand factor antigen and collagen-binding rows (`6567`, `6568`, `6571`), and the specimen-unspecified plain/qualitative benzodiazepine rows (`6563`, `6565`) mapped well. Complement `s-ch100` (`6572`) also had a direct LOINC match (`3018993`), though lacking unit/value data.\n- **Partial / uncertain mappings**:\n  - `6569` and `6570` (`p-vwf-akt`) state `GPIb sitoutuminen` (GPIb binding) in `LongName`, but LOINC splits GPIb-binding activity into `GPIbM` (`1469900`) and `GPIbR` (`1469953`). Without assay details, these were mapped to the general `vWf.activity actual/normal` concept (`40770918`) with the two GPIb subtypes as alternatives.\n  - `6564` (`bentsodiatsepiinit,varmistus`) lacked a `Benzodiazepines [Presence] in Specimen by Confirmatory method` candidate, forcing a choice between keeping the specimen accurate (`3045942`, `in Specimen`) vs. capturing the confirmatory method (`3035732`, `in Urine`).\n- **Candidate gaps on B-vitamin enzyme activity tests (`6560`–`6562`)**: All three rows (`b1-`, `b2-`, `b6-vitentsyymiaktiivisuus`) report dimensionless activation ratios (`0.43`–`0.98`). The LOINC candidates retrieved were enzyme concentrations (`U/L` or `10*3.U/kg`), which have the wrong property. Consequently, `6562` had to be left unmapped, `6560` fell back to a generic SNOMED measurement (`4020116`), and `6561` fell back to an out-of-target generic LOINC `[Measurement]` concept (`649524`)."
+}

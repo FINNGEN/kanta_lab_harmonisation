@@ -1,0 +1,797 @@
+{
+  "rows": [
+    {
+      "row_id": 4894,
+      "omop_concept_id": "3023487",
+      "omop_concept_name": "Leukocytes [#/volume] in Peritoneal fluid",
+      "reasoning": "Leukocytes bcs as-leuk and LongName As-Leukosyytit ; [#/volume] bcs UNIT e6/l and values 60-2312 ; in Peritoneal fluid bcs prefix As- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4895,
+      "omop_concept_id": "3023487",
+      "omop_concept_name": "Leukocytes [#/volume] in Peritoneal fluid",
+      "reasoning": "Leukocytes bcs as-leuk and LongName As-Leukosyytit ; [#/volume] bcs reference_ranges AF[,1000] AM[,1000] fitting e6/l ; in Peritoneal fluid bcs prefix As- (Ascitic fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing, though reference range [,1000] strongly supports cell concentration [#/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 4896,
+      "omop_concept_id": "3008838",
+      "omop_concept_name": "Granulocytes/Leukocytes in Peritoneal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs liuskatumaiset (polymorphonuclear/granulocytic leukocytes) ; % property bcs UNIT % ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004995",
+          "reason": "Neutrophils/Leukocytes in Peritoneal fluid is closely related, though liuskatumaiset denotes all polymorphonuclear granulocytes"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Polymorphonuclear cells/100 leukocytes in Peritoneal fluid is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4897,
+      "omop_concept_id": "3022764",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Peritoneal fluid",
+      "reasoning": "Mononuclear cells/Leukocytes bcs yksitumaiset (mononuclear leukocytes) ; % property bcs UNIT % ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4898,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-diffi and LongName B -Leukosyytit, erittelylaskenta name a differential panel, while UNIT % and reference_ranges AF[18,52] indicate a single quantitative leukocyte subset that cannot be identified from the code",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4899,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-diffi and LongName B -Leukosyytit, erittelylaskenta name a differential panel, while UNIT e9/l and value_missing_p 0 indicate a single quantitative count without identifying total leukocytes or a specific subtype",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4900,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs b-diffi and LongName B -Leukosyytit, erittelylaskenta and value_missing_p 100 ; method unspecified bcs no manual or automated method stated ; - Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4901,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs b-diffi,erittelylaskenta and value_missing_p 100 ; method unspecified bcs no method stated ; - Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The qualifier klooni (clone) has unclear local meaning and could indicate a specialized clonal evaluation rather than a routine differential"
+        }
+      ]
+    },
+    {
+      "row_id": 4902,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs b-diffi-o and value_missing_p 100 ; method unspecified bcs no method stated ; - Blood bcs prefix b-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030494",
+          "reason": "Suffix -o denotes a qualitative/presence observation, which could correspond to whether a manual differential was performed"
+        }
+      ]
+    },
+    {
+      "row_id": 4903,
+      "omop_concept_id": "3019724",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood",
+      "reasoning": "CD34 cells bcs b-lcd34 and LongName B -Leukosyytit, CD34 alaluokka ; [#/volume] bcs UNIT e6/l and values 3-64 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4904,
+      "omop_concept_id": "3019724",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood",
+      "reasoning": "CD34 cells bcs b-lcd34 and LongName B -Leukosyytit, CD34 alaluokka ; [#/volume] bcs UNIT e9/l and values 0.006-0.131 (convertible to 10*6/L) ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4905,
+      "omop_concept_id": "40760142",
+      "omop_concept_name": "Auto Differential panel - Blood",
+      "reasoning": "Auto Differential panel bcs erittelylaskenta,koneellinen (automated differential count) and value_missing_p 100 ; - Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4906,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Manual Differential panel bcs erittelylaskentamikroskoopilla (differential count by microscopy) and value_missing_p 100 ; - Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4907,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Manual Differential panel bcs erittelylaskentamikroskoopilla (differential count by microscopy) and value_missing_p 100 ; - Blood bcs prefix b- and verestä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4908,
+      "omop_concept_id": "40762156",
+      "omop_concept_name": "Lymphocyte proliferation panel - Blood",
+      "reasoning": "Lymphocyte proliferation panel bcs b-ly-s and LongName B -Lymfosyytit, stimulaatiokoe and value_missing_p 100 ; - Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040037",
+          "reason": "Test flags N[44] could indicate a single qualitative interpretation result rather than a multi-test panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4909,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs b-cd19-solut ; [#/volume] bcs UNIT e6/l and values 16-441 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4910,
+      "omop_concept_id": "3010503",
+      "omop_concept_name": "CD19 cells [#/volume] in Blood",
+      "reasoning": "CD19 cells bcs b-cd19-solut ; [#/volume] bcs pos_neg_p BELOW 92% indicating censored numeric counts and L[37] flags (no unit in extract) ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing, so censored values could theoretically represent % of lymphocytes rather than concentration [#/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 4911,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymfosyytit ; [#/volume] bcs lukumäärä, UNIT e9/l, and values 0.7-7.6 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4912,
+      "omop_concept_id": "3003215",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood by Manual count",
+      "reasoning": "Lymphocytes bcs lymfosyytit ; [#/volume] bcs lukumäärä and values 0.8-8.4 (10*9/L) ; in Blood bcs prefix b- ; by Manual count bcs mikroskoopissa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4913,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs t-cd3-solut ; [#/volume] bcs UNIT e6/l and values 460-2352 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4914,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4-solut (T-lymphocytes CD4) ; [#/volume] bcs UNIT e6/l and values 195-1354 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4915,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-lymfosyytit,t-cd8-solut with UNIT e6/l clearly measures CD3+CD8+ (or CD8) cells [#/volume] in Blood, but neither CD3+CD8+ cells [#/volume] in Blood nor CD8 cells [#/volume] in Blood is present in the candidate list (only double-marker CD8 subsets, ratios, and panels were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4916,
+      "omop_concept_id": "21493690",
+      "omop_concept_name": "Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood",
+      "reasoning": "Lymphocyte T-cell and B-cell and Natural killer subsets panel bcs lymfosyyttienerittely and value_missing_p 100 ; - Blood bcs prefix b-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4293725",
+          "reason": "SNOMED Lymphocyte subsets does not specify T/B/NK breakdown, which is unstated in the Finnish code"
+        },
+        {
+          "omop_concept_id": "40768448",
+          "reason": "T-cell subsets CD4 and CD8 panel - Blood if the test only covers T-cell subsets"
+        }
+      ]
+    },
+    {
+      "row_id": 4917,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk and analyte_meaning Leukosyytit (kval) ; [#/volume] bcs value_missing_p 0 and deciles [5, 5, 6, 6, 7, 8, 8, 10, 10] (10*9/L, floor 5) ; in Blood bcs prefix cb- (Capillary blood, closest broader specimen in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Capillary blood (cb-), which is absent from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4918,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs value_missing_p 0 and deciles 4.8-10.5 (10*9/L) despite (kval) label ; in Blood bcs prefix cb- (Capillary blood, closest broader specimen in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Capillary blood (cb-), which is absent from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4919,
+      "omop_concept_id": "3051232",
+      "omop_concept_name": "Leukocytes [#/volume] in Dialysis fluid",
+      "reasoning": "Leukocytes bcs di-leuk and LongName Di-Leukosyytit ; [#/volume] bcs UNIT e6/l and values 5-3298 ; in Dialysis fluid bcs prefix di-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029856",
+          "reason": "Leukocytes [#/volume] in Peritoneal dialysis fluid is more commonly used in OHDSI if Di- clinically refers to peritoneal dialysis effluent"
+        }
+      ]
+    },
+    {
+      "row_id": 4920,
+      "omop_concept_id": "3051232",
+      "omop_concept_name": "Leukocytes [#/volume] in Dialysis fluid",
+      "reasoning": "Leukocytes bcs di-leuk and LongName Di-Leukosyytit ; [#/volume] bcs value_missing_p 7.69 (quantitative, unit missing) ; in Dialysis fluid bcs prefix di-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029856",
+          "reason": "Leukocytes [#/volume] in Peritoneal dialysis fluid if Di- represents peritoneal dialysis effluent"
+        }
+      ]
+    },
+    {
+      "row_id": 4921,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs UNIT e9/l, values 4.5-10.3, and ref ranges [3.4,8.2] ; in Blood bcs prefix fb- (fasting blood, no fasting WBC concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix fb- indicates fasting blood, which is not represented in the chosen concept"
+        }
+      ]
+    },
+    {
+      "row_id": 4922,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs reference_ranges AF[3.4,8.2] AM[3.4,8.2] fitting 10*9/L ; in Blood bcs prefix fb- (fasting blood, no fasting WBC concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and fasting qualifier (fb-) is not represented in the concept"
+        }
+      ]
+    },
+    {
+      "row_id": 4923,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs UNIT e9/l, values 4.2-8.4, and ref range [3.4,8.2] ; in Blood bcs prefix fb- (fasting blood, no fasting WBC concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix /ima is an unclear local qualifier and fasting status (fb-) is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 4924,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs l-lymfosyytit(l-ly) (prefix l- denotes leukocyte denominator) ; % property bcs UNIT %, values 19-45, ref range [20,45] ; in Blood bcs Finnish L- differential convention and values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4925,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs l-monosyytit(l-mono) (prefix l- denotes leukocyte denominator) ; % property bcs UNIT %, values 6-12, ref range [2,12] ; in Blood bcs Finnish L- differential convention and values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4926,
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs l-neutrofiilit,liuskatumaiset (segmented neutrophils, prefix l- denotes leukocyte denominator) ; % property bcs UNIT %, values 19-84, ref range [41,81] ; in Blood bcs Finnish L- differential convention",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4927,
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs l-neutrofiilit,liuskatumaiset ; % property bcs reference_ranges AF[41,81] AM[41,81] ; in Blood bcs Finnish L- differential convention",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing, though reference range [41,81] supports %"
+        }
+      ]
+    },
+    {
+      "row_id": 4928,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs leukosyytit,erittelylaskenta and value_missing_p 100 ; method unspecified bcs no method stated ; - Blood bcs inferred default specimen (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037799",
+          "reason": "Differential panel - Body fluid if used for non-blood fluids when specimen is unspecified"
+        }
+      ]
+    },
+    {
+      "row_id": 4929,
+      "omop_concept_id": "3021788",
+      "omop_concept_name": "Differential panel - Synovial fluid",
+      "reasoning": "Differential panel bcs leukosyytit,erittelylaskenta and value_missing_p 100 ; - Synovial fluid bcs nivelneste",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4930,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs leukosyytit,erittelylaskenta and value_missing_p 100 ; method unspecified bcs no method stated ; - Blood bcs verestä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4931,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Manual Differential panel bcs erittelylaskentamanuaalisesti and value_missing_p 100 ; - Blood bcs inferred default specimen (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 4932,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs UNIT e9/l and values 5.2-13.6 ; in Blood bcs veri ; rapid test method (pikatesti) not in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Point-of-care / rapid test method (pikatesti) is not captured in this concept"
+        }
+      ]
+    },
+    {
+      "row_id": 4933,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs UNIT e9/l and values 4.5-10.9 ; in Blood bcs ref range AF[3.4,8.2] (no specimen stated in code) ; POC method (vieritesti) not in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in the code (inferred from ref range) and POC method vieritesti is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 4934,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs UNIT e6/l, values 0.6-589.4, and ref ranges [0,10] ; in Urine bcs virtsa ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4935,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs reference_ranges AF[0,10] fitting e6/l ; in Urine bcs virtsa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing, though ref range [0,10] supports [#/volume] in e6/l"
+        }
+      ]
+    },
+    {
+      "row_id": 4936,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs value_missing_p 0 and deciles 4.84-13.1 fitting 10*9/L ; in Blood bcs values (no specimen stated in code) ; rapid test method (pikatesti) not in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and specimen are unstated in the row (inferred from values) and rapid test method is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 4937,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytti ; [#/volume] bcs UNIT e9/l and values 4.6-13.4 ; in Blood bcs veri ; rapid test method (pikatesti) not in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Rapid test method (pikatesti) is not captured in this concept"
+        }
+      ]
+    },
+    {
+      "row_id": 4938,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs leukosyyttienerittelylaskenta(diffi) and value_missing_p 100 ; method unspecified bcs no method stated ; - Blood bcs inferred default specimen (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 4939,
+      "omop_concept_id": "3035516",
+      "omop_concept_name": "HLA Ab [Presence]",
+      "reasoning": "HLA Ab bcs leukosyyttivasta-aineet,elinsiirtoaodottava (transplant-waitlist leukocyte/HLA antibodies) ; [Presence] bcs value_missing_p 100 and N[44] ; no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042733",
+          "reason": "HLA Ab [Presence] in Serum if serum specimen is assumed as standard for HLA antibody screening"
+        },
+        {
+          "omop_concept_id": "3049683",
+          "reason": "HLA Ab panel - Serum if ordered as a panel rather than a single presence result"
+        }
+      ]
+    },
+    {
+      "row_id": 4940,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME li-hemafc and LongName Li-Leukosyyttien pintamarkkerit, likvor denote a CSF flow cytometry leukocyte immunophenotyping panel, which is missing from the candidate list (only T/B/NK lymphocyte subsets panel or differential panels in CSF were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4941,
+      "omop_concept_id": "3016543",
+      "omop_concept_name": "Leukocytes [#/volume] in Cerebral spinal fluid",
+      "reasoning": "Leukocytes bcs li-leukosyytit ; [#/volume] bcs UNIT e6/l and values 0-79 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4942,
+      "omop_concept_id": "3016018",
+      "omop_concept_name": "Differential panel - Cerebral spinal fluid",
+      "reasoning": "Differential panel bcs erittelylaskenta and value_missing_p 100 ; - Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4943,
+      "omop_concept_id": "3042847",
+      "omop_concept_name": "Granulocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs liuskatumaiset (polymorphonuclear/granulocytic leukocytes) ; % property bcs standard CSF differential reporting (UNIT missing, value_missing_p 100) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022356",
+          "reason": "Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid (in_target=FALSE) is a more literal match to liuskatumaiset and has higher record_count"
+        },
+        {
+          "omop_concept_id": "3030862",
+          "reason": "Granulocytes [#/volume] in Cerebral spinal fluid if reported as an absolute count rather than %"
+        }
+      ]
+    },
+    {
+      "row_id": 4944,
+      "omop_concept_id": "3033306",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Mononuclear cells/Leukocytes bcs yksitumaiset ; % property bcs standard CSF differential reporting (UNIT missing, value_missing_p 100) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021855",
+          "reason": "Mononuclear cells [#/volume] in Cerebral spinal fluid if reported as an absolute count rather than %"
+        }
+      ]
+    },
+    {
+      "row_id": 4945,
+      "omop_concept_id": "3020073",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen",
+      "reasoning": "CD3+CD4+/CD3+CD8+ bcs t-cd4/cd8 ; [# Ratio] bcs -suhde and deciles 0.5-2.8 ; in Specimen bcs prefix ly- (Lymphocyte, does not specify blood vs BAL/other fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757349",
+          "reason": "CD3+CD4+/CD3+CD8+ [# Ratio] in Blood has much higher usage if ly- implies blood lymphocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 4946,
+      "omop_concept_id": "21493690",
+      "omop_concept_name": "Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood",
+      "reasoning": "Lymphocyte T-cell and B-cell and Natural killer subsets panel bcs lymfosyytit,erittely and value_missing_p 100 ; - Blood bcs inferred default specimen (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4293725",
+          "reason": "SNOMED Lymphocyte subsets avoids assuming Blood and T/B/NK panel composition"
+        },
+        {
+          "omop_concept_id": "40768448",
+          "reason": "T-cell subsets CD4 and CD8 panel - Blood if only CD4/CD8 subsets are tested"
+        }
+      ]
+    },
+    {
+      "row_id": 4947,
+      "omop_concept_id": "3023199",
+      "omop_concept_name": "Leukocytes [#/volume] in Pleural fluid",
+      "reasoning": "Leukocytes bcs pf-leuk and LongName Pf-Leukosyytit ; [#/volume] bcs UNIT e6/l, values 133-4999, and ref ranges [0,1000] ; in Pleural fluid bcs prefix pf-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4948,
+      "omop_concept_id": "3023199",
+      "omop_concept_name": "Leukocytes [#/volume] in Pleural fluid",
+      "reasoning": "Leukocytes bcs pf-leuk and LongName Pf-Leukosyytit ; [#/volume] bcs values 113-2490 and ref ranges [,1000] fitting e6/l ; in Pleural fluid bcs prefix pf-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4949,
+      "omop_concept_id": "3026051",
+      "omop_concept_name": "Granulocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs liuskatumaiset (polymorphonuclear/granulocytic leukocytes) ; % property bcs UNIT % and values 3-82 ; in Pleural fluid bcs prefix pf-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000919",
+          "reason": "Neutrophils/Leukocytes in Pleural fluid is closely related, though liuskatumaiset denotes all polymorphonuclear granulocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 4950,
+      "omop_concept_id": "3034459",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Pleural fluid",
+      "reasoning": "Mononuclear cells/Leukocytes bcs yksitumaiset ; % property bcs UNIT % and values 18-97 ; in Pleural fluid bcs prefix pf-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4951,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs s-leuabco and LongName S-Leukosyyttivasta-aineet, sytotoksiset, seulonta ; [Presence] bcs seulonta (screening) and value_missing_p 100 ; in Serum bcs prefix s- ; cytotoxicity method not in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "HLA Ab [Presence] in Serum by Cytotoxicity is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4952,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs s-leuabpr and LongName S- Leukosyyttivasta-aineet, paneelireaktiiviset, IgG ; [Presence] bcs UNIT form and value_missing_p 100 ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049683",
+          "reason": "HLA Ab panel - Serum if reported as a panel rather than a single screening presence"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Specific HLA panel reactive IgG Ab [Presence] in Serum is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4953,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs s-leuabpr and LongName S- Leukosyyttivasta-aineet, paneelireaktiiviset, IgG ; [Presence] bcs value_missing_p 100 and N[2635] ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043889",
+          "reason": "HLA Ab in Serum (%) if PRA percentage is reported numerically in other settings"
+        },
+        {
+          "omop_concept_id": "3049683",
+          "reason": "HLA Ab panel - Serum if structured as a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4954,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs leukosyyttivasta-aineet,elinsiirtoaodottava ; [Presence] bcs value_missing_p 100 and N[91] ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049683",
+          "reason": "HLA Ab panel - Serum if ordered as an antibody panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4955,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs leukosyyttivasta-aineet,paneelireaktiiviset,igg ; [Presence] bcs value_missing_p 100 ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043889",
+          "reason": "HLA Ab in Serum (%) if panel-reactive IgG is reported as % PRA"
+        },
+        {
+          "omop_concept_id": "3049683",
+          "reason": "HLA Ab panel - Serum if structured as a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4956,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-leuxcdc and LongName S -Leukosyyttien sopivuuskoe, sytotoksiset vasta-aineet denote a general leukocyte/HLA cytotoxic crossmatch in Serum, which is missing from the candidate list (only T-cell or B-cell specific crossmatch in Blood or by Flow cytometry were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4957,
+      "omop_concept_id": "3037799",
+      "omop_concept_name": "Differential panel - Body fluid",
+      "reasoning": "Differential panel bcs se-diffi and analyte_meaning Solut, erittelylaskenta; Leukosyytit, erittelylaskenta and value_missing_p 100 ; - Body fluid bcs prefix se- (Secretion / body fluid)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4958,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME sy-diffi and LongName Sy-Leukosyytit, erittelylaskenta name a differential panel, while UNIT % indicates a single cell percentage without identifying which leukocyte subtype is reported",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4959,
+      "omop_concept_id": "3021788",
+      "omop_concept_name": "Differential panel - Synovial fluid",
+      "reasoning": "Differential panel bcs sy-diffi and LongName Sy-Leukosyytit, erittelylaskenta and value_missing_p 99.72 ; - Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4960,
+      "omop_concept_id": "3000475",
+      "omop_concept_name": "Leukocytes [#/volume] in Synovial fluid",
+      "reasoning": "Leukocytes bcs sy-leukosyytit ; [#/volume] bcs UNIT e6/l and values 130-33100 ; in Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4961,
+      "omop_concept_id": "3021788",
+      "omop_concept_name": "Differential panel - Synovial fluid",
+      "reasoning": "Differential panel bcs erittelylaskenta and value_missing_p 100 ; - Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4962,
+      "omop_concept_id": "3021788",
+      "omop_concept_name": "Differential panel - Synovial fluid",
+      "reasoning": "Differential panel bcs erittelylaskenta and value_missing_p 100 ; - Synovial fluid bcs prefix sy- and nivelneste",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4963,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs liuskatumaiset (polymorphonuclear/granulocytic leukocytes) ; % property bcs UNIT % and values 11-94 ; in Synovial fluid bcs prefix sy-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013166",
+          "reason": "Neutrophils/Leukocytes in Synovial fluid is closely related, though liuskatumaiset denotes all polymorphonuclear granulocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 4964,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells/Leukocytes bcs yksitumaiset ; % property bcs UNIT % and values 6-89 ; in Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4965,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs partikkelienperuslaskenta=u-sakka and value_missing_p 100 ; - Urine sediment bcs prefix u- and u-sakka",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment if restricted strictly to urine sediment cells"
+        },
+        {
+          "omop_concept_id": "3039353",
+          "reason": "Urinalysis microscopic panel - Urine Qualitative by Automated if performed by automated particle counter"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 1109 Summary\n\n- **Mapped rows (65/72):** Most leukocyte counts, body fluid differentials (ascitic/peritoneal, pleural, synovial, CSF, dialysis fluid), lymphocyte subset counts (CD3, CD4, CD19, CD34), and differential panels mapped cleanly. Notably, rows `4917` (`cb-leuk-o`) and `4918` (`cb-leukosyytit(kval)`) had `(kval)`/`-o` qualitative labels but 0% missing values with deciles around 5–10 x 10^9/L, so they were mapped quantitatively rather than as `[Presence]`.\n- **Unmapped rows (7/72):**\n  - **Missing from candidate table (3 rows):** `4915` (`b-lymfosyytit,t-cd8-solut` — neither `CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood` nor `CD8 cells [#/volume] in Blood` was retrieved, only double-marker CD8 subsets), `4940` (`li-hemafc` — no CSF leukemia/lymphoma immunophenotyping panel was retrieved), and `4956` (`s-leuxcdc` — no general leukocyte/HLA cytotoxic crossmatch in Serum was retrieved, only T-cell/B-cell specific crossmatches in Blood or by Flow cytometry).\n  - **Panel codes with single-component units (3 rows):** `4898` (`b-diffi` with `%` and `AF[18,52]`), `4899` (`b-diffi` with `e9/l`), and `4958` (`sy-diffi` with `%`) carry single-measurement units under a panel test name without naming which leukocyte subset is being reported.\n- **Vocabulary / candidate gaps:** Capillary blood (`cb-`), fasting (`fb-`), rapid/POC (`pikatesti`/`vieritesti`), and cytotoxicity (`s-leuabco`) qualifiers were not present on the respective leukocyte or HLA candidates, requiring broader concepts (`Blood`, plain `HLA Ab [Presence] in Serum`). Additionally, `Polymorphonuclear cells/100 leukocytes` in CSF (`3022356`) is `in_target = FALSE` and missing altogether for peritoneal/pleural/synovial fluids, so `liuskatumaiset` was mapped to `Granulocytes/Leukocytes` (`in_target = TRUE`)."
+}

@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "row_id": 3146,
+      "loinc_name_guess": "Jo-1 extractable nuclear Ab in Serum"
+    },
+    {
+      "row_id": 3147,
+      "loinc_name_guess": "EJ Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3148,
+      "loinc_name_guess": "Jo-1 extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3149,
+      "loinc_name_guess": "Ku Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3150,
+      "loinc_name_guess": "MDA5 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3151,
+      "loinc_name_guess": "Mi-2 alpha Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3152,
+      "loinc_name_guess": "Mi-2 beta Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3153,
+      "loinc_name_guess": "NXP2 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3154,
+      "loinc_name_guess": "OJ Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3155,
+      "loinc_name_guess": "PL-12 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3156,
+      "loinc_name_guess": "PL-7 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3157,
+      "loinc_name_guess": "PM-Scl 100kD Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3158,
+      "loinc_name_guess": "PM-Scl 75kD Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3159,
+      "loinc_name_guess": "Sjogrens syndrome-A 52kD Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3160,
+      "loinc_name_guess": "SAE1 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3161,
+      "loinc_name_guess": "Signal recognition particle Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3162,
+      "loinc_name_guess": "TIF1 gamma Ab [Presence] in Serum"
+    }
+  ],
+  "reflection": "All 17 rows represent myositis-specific and myositis-associated autoantibodies (`vasta-aine` / `vasta-aineet`), with `evidence_level` = `name` and no `UNIT` or numeric values. Several systematic data issues appeared here: (1) false prefix decoding in `pl-12,vasta-aine` and `pl-7,vasta-aine` where `pl-` was misread as `Placenta` instead of the PL-12/PL-7 tRNA synthetase antigens; (2) OCR/character-confusion typos in `pm-sc1100` and `pm-sc175` (`1` replacing `l` in `Scl100`/`Scl75`) and `tif1y` (`y` standing in for gamma); (3) missing specimen prefixes across the whole group, requiring `Serum` to be inferred from the autoantibody class rather than stated in `TEST_NAME`; and (4) missing `pos_neg_p` data on roughly half the rows (e.g., `ej-ab`, `mda5`, `nxp2`, `oj-ab`, `sae1`, `srp`) despite `n` and `n_subjects` matching the rest of the myositis blot cohort, likely because non-POS/NEG qualitative text strings such as borderline or negative equivalents were not captured by `pos_neg_p`."
+}

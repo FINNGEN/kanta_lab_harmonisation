@@ -1,0 +1,133 @@
+{
+  "rows": [
+    {
+      "row_id": 142,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in gluk0min ; [Moles/volume] bcs value_deciles 4.9-7.2 fit mmol/l ; in Serum or Plasma bcs no specimen stated in the code and Serum or Plasma is standard for routine chemistry ; --baseline bcs 0min in gluk0min",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME; Serum or Plasma is assumed over whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 143,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in gluk120min ; [Moles/volume] bcs value_deciles 4.2-13.3 fit mmol/l ; in Serum or Plasma bcs no specimen stated in the code and Serum or Plasma is standard for routine chemistry ; --2 hours post dose glucose bcs 120min in gluk120min",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME; Serum or Plasma is assumed over whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 144,
+      "omop_concept_id": "3008799",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose",
+      "reasoning": "Glucose bcs gluk in gluk30min ; [Moles/volume] bcs value_deciles 7-12.5 fit mmol/l ; in Serum or Plasma bcs no specimen stated in the code and Serum or Plasma is standard for routine chemistry ; --30 minutes post dose glucose bcs 30min in gluk30min",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME; Serum or Plasma is assumed over whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 145,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in gluk60min ; [Moles/volume] bcs value_deciles 5.9-14.7 fit mmol/l ; in Serum or Plasma bcs no specimen stated in the code and Serum or Plasma is standard for routine chemistry ; --1 hour post dose glucose bcs 60min in gluk60min",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME; Serum or Plasma is assumed over whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 146,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs glukoosi in glukoosi-0min ; [Moles/volume] bcs value_deciles 4.6-6.7 fit mmol/l ; in Serum or Plasma bcs no specimen stated in the code and Serum or Plasma is standard for routine chemistry ; --baseline bcs 0min in glukoosi-0min",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME; Serum or Plasma is assumed over whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 147,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs glukoosi in glukoosi-120min ; [Moles/volume] bcs value_deciles 4.6-9.5 fit mmol/l ; in Serum or Plasma bcs no specimen stated in the code and Serum or Plasma is standard for routine chemistry ; --2 hours post dose glucose bcs 120min in glukoosi-120min",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME; Serum or Plasma is assumed over whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 148,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs glukoosi in glukoosi-60min ; [Moles/volume] bcs value_deciles 5.8-10.3 fit mmol/l ; in Serum or Plasma bcs no specimen stated in the code and Serum or Plasma is standard for routine chemistry ; --1 hour post dose glucose bcs 60min in glukoosi-60min",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME; Serum or Plasma is assumed over whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 149,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs glukoosi in glukoosi120min ; [Moles/volume] bcs UNIT mmol/l and value_deciles 4.6-12.5 ; in Serum or Plasma bcs no specimen stated in the code and Serum or Plasma is standard for routine chemistry ; --2 hours post dose glucose bcs 120min in glukoosi120min",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME; Serum or Plasma is assumed over whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 150,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in p-gluk.-0min ; [Moles/volume] bcs value_deciles 4.5-6.7 fit mmol/l ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma ; --baseline bcs 0min in p-gluk.-0min",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 151,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk.-120min ; [Moles/volume] bcs value_deciles 4.6-9.5 fit mmol/l ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma ; --2 hours post dose glucose bcs 120min in p-gluk.-120min",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 152,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk.-60min ; [Moles/volume] bcs value_deciles 5.2-9.6 fit mmol/l ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma ; --1 hour post dose glucose bcs 60min in p-gluk.-60min",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 11 rows in group 1005 represent oral glucose tolerance test timepoints (`0min`, `30min`, `60min`, `120min`) and could be mapped cleanly to `in_target` LOINC `[Moles/volume]` concepts in `Serum or Plasma`. Although 10 of the 11 rows lacked `UNIT`, their `value_deciles` (4.2-14.7) unambiguously confirmed `mmol/l`. Certainty is `high` for rows 150-152 where the `p-` prefix specifies plasma, and `medium` for rows 142-149 because no specimen prefix is present in `TEST_NAME`."
+}

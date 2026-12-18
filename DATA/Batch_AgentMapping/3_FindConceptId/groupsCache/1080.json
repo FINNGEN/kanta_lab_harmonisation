@@ -1,0 +1,479 @@
+{
+  "rows": [
+    {
+      "row_id": 3623,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs TEST_NAME beeta-2-glykoproteiini,iggvasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [1..7] ; in Serum or Plasma bcs TEST_NAME plasma ; by Immunoassay bcs no methodless Plasma/Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Has no unstated by Immunoassay method, though specimen is Serum rather than Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 3624,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs TEST_NAME beeta-2-glykoproteiini,iggvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 85% indicating censored numeric results ; in Serum or Plasma bcs TEST_NAME plasma ; by Immunoassay bcs no methodless Plasma/Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Has no unstated by Immunoassay method, though specimen is Serum rather than Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 3625,
+      "omop_concept_id": "3046171",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs TEST_NAME beeta-2-glykoproteiini,igmvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 91% indicating censored numeric results ; in Serum or Plasma bcs TEST_NAME plasma ; by Immunoassay bcs no methodless Plasma/Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014300",
+          "reason": "Has no unstated by Immunoassay method, though specimen is Serum rather than Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 3626,
+      "omop_concept_id": "3035544",
+      "omop_concept_name": "Cardiolipin IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cardiolipin IgG Ab bcs TEST_NAME kardiolipiini,iggvasta-aineet ; [Units/volume] bcs UNIT gpl and value_deciles [1..8] ; in Serum or Plasma bcs TEST_NAME plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3627,
+      "omop_concept_id": "3035544",
+      "omop_concept_name": "Cardiolipin IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cardiolipin IgG Ab bcs TEST_NAME kardiolipiini,iggvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 87% indicating censored numeric results ; in Serum or Plasma bcs TEST_NAME plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3628,
+      "omop_concept_id": "3037492",
+      "omop_concept_name": "Cardiolipin IgM Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cardiolipin IgM Ab bcs TEST_NAME kardiolipiini,igmvasta-aineet ; [Units/volume] bcs UNIT mpl and value_deciles [1..8] ; in Serum or Plasma bcs TEST_NAME plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3629,
+      "omop_concept_id": "3037492",
+      "omop_concept_name": "Cardiolipin IgM Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cardiolipin IgM Ab bcs TEST_NAME kardiolipiini,igmvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 83% indicating censored numeric results ; in Serum or Plasma bcs TEST_NAME plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3630,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,iga-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 56% indicating censored numeric results ; in Serum bcs TEST_NAME seerumista",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3631,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [1..6.8] ; in Serum bcs TEST_NAME seerumista",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3632,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs routine quantitative reporting for tTG IgA with no unit or values in extract ; in Serum bcs TEST_NAME seerumista",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030555",
+          "reason": "Qualitative [Presence] is possible since neither unit nor numeric values are present"
+        }
+      ]
+    },
+    {
+      "row_id": 3633,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME kudostransglutaminaasi,igg-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 29% and routine quantitative reporting for tTG IgG ; in Serum bcs no specimen stated in the code, Serum is standard for tTG",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041421",
+          "reason": "BELOW is 29% (<50%) and no unit or numeric values are recorded, so [Presence] is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 3634,
+      "omop_concept_id": "3002446",
+      "omop_concept_name": "Reagin Ab [Presence] in Cerebral spinal fluid by VDRL",
+      "reasoning": "Reagin Ab bcs TEST_NAME kardab and LongName Kardiolipiini, vasta-aineet (VDRL) ; [Presence] bcs pos_neg_p NEG 67% and test_outcome N[9] with no numeric values ; in Cerebral spinal fluid bcs TEST_NAME li- and prefix_meaning Cerebrospinal fluid ; by VDRL bcs LongName (VDRL)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006157",
+          "reason": "pos_neg_p includes BELOW 25%, which could reflect [Titer] cutoff reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 3635,
+      "omop_concept_id": "3046171",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs TEST_NAME p-b2gpabm and LongName P -Beeta-2-glykoproteiini, IgM-vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [3..29] ; in Serum or Plasma bcs TEST_NAME p- and prefix_meaning Plasma ; by Immunoassay bcs no methodless Plasma/Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014300",
+          "reason": "Has no unstated by Immunoassay method, though specimen is Serum rather than Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 3636,
+      "omop_concept_id": "3046171",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs TEST_NAME p-b2gpabm and LongName P -Beeta-2-glykoproteiini, IgM-vasta-aineet ; [Units/volume] bcs reference_ranges [,7] and pos_neg_p BELOW 96% ; in Serum or Plasma bcs TEST_NAME p- and prefix_meaning Plasma ; by Immunoassay bcs no methodless Plasma/Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014300",
+          "reason": "Has no unstated by Immunoassay method, though specimen is Serum rather than Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 3637,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs TEST_NAME p-beeta-2-glykoproteiini,iggvasta-aine ; [Units/volume] bcs UNIT u/ml and value_deciles [1..6] ; in Serum or Plasma bcs TEST_NAME p- and prefix_meaning Plasma ; by Immunoassay bcs no methodless Plasma/Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Has no unstated by Immunoassay method, though specimen is Serum rather than Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 3638,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs TEST_NAME p-beeta-2-glykoproteiini,iggvasta-aine ; [Units/volume] bcs pos_neg_p BELOW 65% indicating censored numeric results ; in Serum or Plasma bcs TEST_NAME p- and prefix_meaning Plasma ; by Immunoassay bcs no methodless Plasma/Serum or Plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Has no unstated by Immunoassay method, though specimen is Serum rather than Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 3639,
+      "omop_concept_id": "3035544",
+      "omop_concept_name": "Cardiolipin IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cardiolipin IgG Ab bcs TEST_NAME p-kardiolipiini,iggvasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [1..21] ; in Serum or Plasma bcs TEST_NAME p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3640,
+      "omop_concept_id": "3035544",
+      "omop_concept_name": "Cardiolipin IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cardiolipin IgG Ab bcs TEST_NAME p-kardiolipiini,iggvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 52% indicating censored numeric results ; in Serum or Plasma bcs TEST_NAME p- and prefix_meaning Plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3641,
+      "omop_concept_id": "3018658",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs TEST_NAME s-b2gpabg and LongName S -Beeta-2-glykoproteiini, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [1..26] ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3642,
+      "omop_concept_id": "3018658",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs TEST_NAME s-b2gpabg and LongName S -Beeta-2-glykoproteiini, IgG-vasta-aineet ; [Units/volume] bcs reference_ranges [0,7] and pos_neg_p BELOW 85% ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3643,
+      "omop_concept_id": "3014300",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs TEST_NAME s-b2gpabm and LongName S -Beeta-2-glykoproteiini, IgM-vasta-aineet ; [Units/volume] bcs UNIT u/ml ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3644,
+      "omop_concept_id": "3014300",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs TEST_NAME s-b2gpabm and LongName S -Beeta-2-glykoproteiini, IgM-vasta-aineet ; [Units/volume] bcs reference_ranges [0,7] and pos_neg_p BELOW 78% ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3645,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs TEST_NAME s-borreliaburgdorferi,iggvasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 2% + BELOW 48% (50%) indicating censored numeric limits ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020518",
+          "reason": "30% of records are reported as NEG with no unit or numeric values in the extract"
+        }
+      ]
+    },
+    {
+      "row_id": 3646,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs TEST_NAME s-borreliaburgdorferi,igmvasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 44% indicating censored numeric cutoffs ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021623",
+          "reason": "BELOW is 44% (<50%) and NEG is 33% with no unit or numeric values, so [Presence] is also plausible"
+        }
+      ]
+    },
+    {
+      "row_id": 3647,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME s-borreliaburgdorferi,vasta-aineet(lyme) ; [Presence] bcs no unit or values and screening antibody tests without isotype default to [Presence] ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025090",
+          "reason": "Could be quantitative [Units/volume] since neither unit nor pos_neg_p is available"
+        },
+        {
+          "omop_concept_id": "3964800",
+          "reason": "Could represent a reflex panel ordering both IgG and IgM"
+        }
+      ]
+    },
+    {
+      "row_id": 3648,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME s-borreliaburgdorferi,vasta-aineet,jatkotutkim ; [Presence] bcs no unit or values and confirmatory follow-up antibody tests are typically qualitative ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964800",
+          "reason": "jatkotutkim means follow-up/reflex study, which could correspond to a reflex IgG/IgM panel"
+        },
+        {
+          "omop_concept_id": "3025090",
+          "reason": "Quantitative [Units/volume] cannot be ruled out without unit or values"
+        }
+      ]
+    },
+    {
+      "row_id": 3649,
+      "omop_concept_id": "3020518",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs TEST_NAME s-borreliaburgdorferii,iggvasta-aineet ; [Presence] bcs pos_neg_p NEG 79% and test_outcome N[74] with no numeric values ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3650,
+      "omop_concept_id": "3021623",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs TEST_NAME s-borreliaburgdorferii,igmvasta-aineet ; [Presence] bcs pos_neg_p NEG 77% and test_outcome N[74] with no numeric values ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3651,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME s-borreliaburgdorferii,vasta-aineet ; [Presence] bcs test_outcome N[62] with no unit or numeric values ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025090",
+          "reason": "Quantitative [Units/volume] cannot be excluded without unit or values"
+        },
+        {
+          "omop_concept_id": "3013859",
+          "reason": "Total Borrelia Ab in this system may measure combined IgG+IgM [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 3652,
+      "omop_concept_id": "3035544",
+      "omop_concept_name": "Cardiolipin IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cardiolipin IgG Ab bcs TEST_NAME s-kardabg and LongName S -Kardiolipiini, IgG-vasta-aineet ; [Units/volume] bcs UNIT gpl and value_deciles [6..40] ; in Serum or Plasma bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009041",
+          "reason": "Matches Serum specifically and has target_unit [GPL'U], though it adds unstated by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 3653,
+      "omop_concept_id": "3035544",
+      "omop_concept_name": "Cardiolipin IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cardiolipin IgG Ab bcs TEST_NAME s-kardabg and LongName S -Kardiolipiini, IgG-vasta-aineet ; [Units/volume] bcs value_deciles [1..25], reference_ranges [0,10], and pos_neg_p BELOW 79% ; in Serum or Plasma bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009041",
+          "reason": "Matches Serum specifically, though it adds unstated by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 3654,
+      "omop_concept_id": "3037492",
+      "omop_concept_name": "Cardiolipin IgM Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cardiolipin IgM Ab bcs TEST_NAME s-kardabm and LongName S -Kardiolipiini, IgM-vasta-aineet ; [Units/volume] bcs UNIT mpl, value_deciles [10..52], and reference_ranges [,41] ; in Serum or Plasma bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015813",
+          "reason": "Matches Serum specifically and has target_unit [MPL'U], though it adds unstated by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 3655,
+      "omop_concept_id": "3037492",
+      "omop_concept_name": "Cardiolipin IgM Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cardiolipin IgM Ab bcs TEST_NAME s-kardabm and LongName S -Kardiolipiini, IgM-vasta-aineet ; [Units/volume] bcs reference_ranges [0,41] and pos_neg_p BELOW 81% ; in Serum or Plasma bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015813",
+          "reason": "Matches Serum specifically, though it adds unstated by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 3656,
+      "omop_concept_id": "3019428",
+      "omop_concept_name": "Reagin Ab [Presence] in Serum by VDRL",
+      "reasoning": "Reagin Ab bcs TEST_NAME s-kardiolipiini,vasta-aineet(vdrl) ; [Presence] bcs test_outcome N[10] with no unit or values and standard VDRL screening ; in Serum bcs TEST_NAME s- and prefix_meaning Serum ; by VDRL bcs TEST_NAME (vdrl)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029634",
+          "reason": "Could be [Titer] if quantitative dilutions are reported without units"
+        }
+      ]
+    },
+    {
+      "row_id": 3657,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-kudostransglutaminaasi,iga-vasta-aineet ; [Units/volume] bcs reference_ranges [,7] and pos_neg_p BELOW 95% ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3658,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-kudostransglutaminaasi,igavasta-aineet(keliakia) ; [Units/volume] bcs pos_neg_p BELOW 95% indicating censored numeric results ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3659,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-kudostransglutaminaasi,igavasta-aineet,keliakiatutkimus ; [Units/volume] bcs routine quantitative reporting for tTG IgA with no unit or values in extract ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030555",
+          "reason": "Qualitative [Presence] cannot be ruled out since no unit, values, or pos_neg_p are available"
+        }
+      ]
+    },
+    {
+      "row_id": 3660,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME s-kudostransglutaminaasi,iggva(keliakia) ; [Units/volume] bcs routine quantitative reporting for tTG IgG with no unit or values in extract ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041421",
+          "reason": "Qualitative [Presence] cannot be ruled out since no unit, values, or pos_neg_p are available"
+        }
+      ]
+    },
+    {
+      "row_id": 3661,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-ttgaba and LongName S -Kudostransglutaminaasi, IgA-vasta-aineet ; [Units/volume] bcs UNIT eliau/ml, value_deciles [0.6..2.1], and reference_ranges [,7] ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3662,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-ttgaba and LongName S -Kudostransglutaminaasi, IgA-vasta-aineet ; [Units/volume] bcs value_deciles [0.2..2.1] and reference_ranges [0,7] overriding garbled UNIT form ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3663,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-ttgaba and LongName S -Kudostransglutaminaasi, IgA-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.2..1.9], and reference_ranges [0,7] ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3664,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-ttgaba and LongName S -Kudostransglutaminaasi, IgA-vasta-aineet ; [Units/volume] bcs reference_ranges [,7] and pos_neg_p BELOW 96% ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3665,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME s-ttgabg and LongName S -Kudostransglutaminaasi, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.7..98], and reference_ranges [0,7] ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3666,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME s-ttgabg and LongName S -Kudostransglutaminaasi, IgG-vasta-aineet ; [Units/volume] bcs value_deciles [0.7..3.8] and reference_ranges [0,7]/[0,10] ; in Serum bcs TEST_NAME s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 44 rows in group 1080 (covering Beta-2-glycoprotein 1 IgG/IgM, Cardiolipin IgG/IgM, Tissue transglutaminase IgA/IgG, VDRL Reagin Ab, and Borrelia burgdorferi antibodies) were mapped to `in_target` LOINC concepts.\n\n**Candidate gaps and trade-offs:**\n- For plasma Beta-2-glycoprotein 1 IgG and IgM rows (`3623`–`3625`, `3635`–`3638`), the candidate list lacks a methodless `Serum or Plasma` concept: the methodless concepts (`3018658`, `3014300`) are `in Serum` only, whereas the `in Serum or Plasma` concepts (`3044355`, `3046171`) add `by Immunoassay`. We chose `3044355` and `3046171` to preserve the Plasma specimen and listed the methodless Serum concepts as alternatives.\n- For `s-borreliaburgdorferi,vasta-aineet,jatkotutkim` (`3648`, follow-up/confirmatory Borrelia antibodies), there is no `Borrelia burgdorferi Ab [Presence] in Serum by Immunoblot` candidate (only IgM by Immunoblot `3037859`), so it was mapped with low certainty to `3004072` (`Borrelia burgdorferi Ab [Presence] in Serum`).\n\n**Data and guess issues:**\n- The earlier pass guessed `Units/volume` for `s-borreliaburgdorferi,vasta-aineet` and omitted `[Presence]` for the qualitative `s-borreliaburgdorferii` IgG/IgM rows (`3649`–`3650` have 77–79% `NEG` and no numeric values), and guessed `Serum or Plasma` for `s-ttgaba` / `s-ttgabg` / `s-b2gpabg` / `s-b2gpabm` where LOINC only provides `in Serum` without a method.\n- Row `3662` (`s-ttgaba`) had a garbled unit `form` (`0%` share), which was overridden by its `[0.2..2.1]` deciles and `[0,7]` reference range."
+}

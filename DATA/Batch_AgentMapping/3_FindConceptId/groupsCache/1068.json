@@ -1,0 +1,750 @@
+{
+  "rows": [
+    {
+      "row_id": 3078,
+      "omop_concept_id": "40765199",
+      "omop_concept_name": "Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A+B RNA bcs inabnh in -inabnhoho ; [Presence] bcs nho suffix (-NhO qualitative) ; in Specimen bcs leading - prefix with no specimen stated ; by NAA with probe detection bcs nho (-Nh nucleic acid amplification)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617384",
+          "reason": "-inabnhoho has value_missing_p 100 and no pos_neg_p while sibling -inanhoho/-inbnhoho have similar counts and NEG results, so it may be an order panel, though 1617384 adds subtypes not in the code"
+        },
+        {
+          "omop_concept_id": "3048504",
+          "reason": "Alternative if reported as an [Identifier] string naming A or B rather than combined A+B [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 3079,
+      "omop_concept_id": "648704",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Influenza A+B and RSV RNA panel bcs inabrsnho and value_missing_p 100 ; in Specimen bcs leading - prefix with no specimen stated ; by NAA with probe detection bcs nho (-NhO nucleic acid) ; note in_target is FALSE (target gap)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203320",
+          "reason": "in_target=TRUE alternative with 13,580 records if Upper respiratory specimen is assumed despite unspecified - prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 3080,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs ina and nho in -inanhoho ; [Presence] bcs nho and pos_neg_p NEG 82% and test_outcome A[70] ; in Specimen bcs leading - prefix ; by NAA with probe detection bcs nho (-NhO nucleic acid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3081,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs inb and nho in -inbnhoho ; [Presence] bcs nho and pos_neg_p NEG 92% and test_outcome A[30] ; in Specimen bcs leading - prefix ; by NAA with probe detection bcs nho (-NhO nucleic acid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3082,
+      "omop_concept_id": "3032731",
+      "omop_concept_name": "Influenza virus A H3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H3 RNA bcs infah03 ; [Presence] bcs value_missing_p 100 and H3 subtyping assay ; in Specimen bcs leading - prefix ; by NAA with probe detection bcs standard PCR method for H3 subtyping (not explicitly in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly include -NhO suffix for RNA/NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 3083,
+      "omop_concept_id": "3032731",
+      "omop_concept_name": "Influenza virus A H3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H3 RNA bcs infah3 ; [Presence] bcs pos_neg_p NEG 97% ; in Specimen bcs leading - prefix ; by NAA with probe detection bcs standard PCR method for H3 subtyping (not explicitly in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly include -NhO suffix for RNA/NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 3084,
+      "omop_concept_id": "3002523",
+      "omop_concept_name": "Influenza virus A Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus A Ag bcs infl.a (Ag assumed as bare test without -NhO/-Vi) ; [Presence] bcs pos_neg_p POS 20%, NEG 80% ; in Specimen bcs leading - prefix ; no method bcs none stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044938",
+          "reason": "If -infl.a is actually an RNA NAA test despite lacking -NhO"
+        },
+        {
+          "omop_concept_id": "3048858",
+          "reason": "If -infl.a is Influenza A viral culture"
+        }
+      ]
+    },
+    {
+      "row_id": 3085,
+      "omop_concept_id": "3003740",
+      "omop_concept_name": "Influenza virus B Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus B Ag bcs infl.b (Ag assumed as bare test without -NhO/-Vi) ; [Presence] bcs value_missing_p 100 and qualitative pathogen code ; in Specimen bcs leading - prefix ; no method bcs none stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038288",
+          "reason": "If -infl.b is an RNA NAA test despite lacking -NhO"
+        },
+        {
+          "omop_concept_id": "3048627",
+          "reason": "If -infl.b is Influenza B viral culture"
+        }
+      ]
+    },
+    {
+      "row_id": 3086,
+      "omop_concept_id": "3001684",
+      "omop_concept_name": "Respiratory syncytial virus Ag [Presence] in Specimen",
+      "reasoning": "Respiratory syncytial virus Ag bcs infrsv (Ag assumed as bare test without -NhO/-Vi) ; [Presence] bcs value_missing_p 100 and qualitative pathogen code ; in Specimen bcs leading - prefix ; no method bcs none stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044254",
+          "reason": "If -infrsv is an RNA NAA test despite lacking -NhO"
+        },
+        {
+          "omop_concept_id": "40758230",
+          "reason": "If -infrsv is RSV viral culture"
+        }
+      ]
+    },
+    {
+      "row_id": 3087,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs rsv and nho in -infrsvnho ; [Presence] bcs nho (-NhO qualitative) and test_outcome N[7];A[47] ; in Specimen bcs leading - prefix ; by NAA with probe detection bcs nho (-NhO nucleic acid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3088,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "-ivf-bl is a local IVF embryology/procedure code (blastocyst stage); no LOINC or Measurement concept for IVF blastocyst is in the candidate list (only CPT4 oocyte/embryo culture billing codes)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3089,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "-ivf-et is a clinical IVF procedure code (embryo transfer), not a laboratory measurement; no matching concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3090,
+      "omop_concept_id": "3010464",
+      "omop_concept_name": "Parainfluenza virus 1 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 1 Ag bcs pinf1ag in -pinf1ag ; [Presence] bcs pos_neg_p NEG 94% ; in Specimen bcs leading - prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3091,
+      "omop_concept_id": "3021578",
+      "omop_concept_name": "Parainfluenza virus 2 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 2 Ag bcs pinf2ag in -pinf2ag ; [Presence] bcs pos_neg_p NEG 93% ; in Specimen bcs leading - prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3092,
+      "omop_concept_id": "3005880",
+      "omop_concept_name": "Parainfluenza virus 3 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 3 Ag bcs pinf3ag in -pinf3ag ; [Presence] bcs pos_neg_p NEG 94% ; in Specimen bcs leading - prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3093,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-igshm denotes IGHV gene somatic hypermutation in blood; the candidate list only contains IGH translocation/rearrangement FISH concepts (21492159, 3003380, 3020893) and lacks somatic hypermutation",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3094,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in b-inr-oma ; [Ratio] bcs INR is dimensionless ; in Blood bcs b- prefix (Blood) ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051593",
+          "reason": "-oma (home self-monitoring) often uses capillary fingerstick blood despite the b- prefix"
+        },
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Covers platelet poor plasma or blood"
+        }
+      ]
+    },
+    {
+      "row_id": 3095,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in b-inr-pt ; dimensionless ratio bcs UNIT inr and value_deciles [1..1.3] ; in Blood bcs b- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3096,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bi-inflamm denotes inflammation in bile; no candidate concept represents inflammation in bile (3044020 is specifically leukocytes by light microscopy)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3097,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in cb-inr-hoi ; dimensionless ratio bcs UNIT inr and value_deciles [1.9..3.4] ; in Capillary blood bcs cb- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3098,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in cb-inr-hoi ; dimensionless ratio bcs value_deciles [1.9..3.5] ; in Capillary blood bcs cb- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3099,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inrati (INR ratio) in cb-inrati ; dimensionless ratio bcs reference_ranges AM[2,3] ; in Capillary blood bcs cb- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3100,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inratio in cb-inratio ; dimensionless ratio bcs INR is always a ratio ; in Capillary blood bcs cb- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3101,
+      "omop_concept_id": "40482001",
+      "omop_concept_name": "Geriatric depression scale short form",
+      "reasoning": "Geriatric depression scale short form bcs gds-15 (15-item GDS is the short form; analyte_meaning EKG 15 kytkentaa is spurious from -15); SNOMED concept chosen bcs no LOINC GDS-15 candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4159706",
+          "reason": "Generic Geriatric depression scale without form length"
+        }
+      ]
+    },
+    {
+      "row_id": 3102,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "iga+g+m is an IgA, IgG, and IgM immunoglobulin panel; no IgA+IgG+IgM panel concept is present in the candidate list (only light-chain, IgA subclass, or autoantibody panels)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3103,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs igehevonen (IgE + horse; dander e3 is standard) ; [Units/volume] bcs UNIT u/ml and value_deciles [0.14..6.7] ; in Serum bcs routine specimen for allergen IgE (not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035633",
+          "reason": "Code says hevonen (horse) without specifying dander vs hair+dander"
+        },
+        {
+          "omop_concept_id": "3022101",
+          "reason": "Code does not distinguish dander vs epithelium"
+        }
+      ]
+    },
+    {
+      "row_id": 3104,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs igehevonen (IgE + horse; dander e3 is standard) ; [Units/volume] bcs standard reporting for allergen-specific IgE (no unit/values) ; in Serum bcs routine specimen (not stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035633",
+          "reason": "Code says hevonen without specifying dander vs hair+dander"
+        },
+        {
+          "omop_concept_id": "3022101",
+          "reason": "Code does not distinguish dander vs epithelium"
+        }
+      ]
+    },
+    {
+      "row_id": 3105,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs igekoira (IgE + dog; dander e5 is standard) ; [Units/volume] bcs UNIT u/ml and value_deciles [0.16..8.59] ; in Serum bcs routine specimen for allergen IgE (not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008136",
+          "reason": "Code says koira (dog) without specifying dander vs epithelium"
+        },
+        {
+          "omop_concept_id": "40759832",
+          "reason": "Code does not exclude combined dander+epithelium"
+        }
+      ]
+    },
+    {
+      "row_id": 3106,
+      "omop_concept_id": "3027300",
+      "omop_concept_name": "Silver Birch IgE Ab [Units/volume] in Serum",
+      "reasoning": "Silver Birch IgE Ab bcs igekoivu (IgE + birch; Silver Birch t3 is standard in Finland) ; [Units/volume] bcs UNIT u/ml and value_deciles [0.28..43.9] ; in Serum bcs routine specimen (not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034683",
+          "reason": "Code says koivu (birch) without specifying Silver vs White Birch"
+        }
+      ]
+    },
+    {
+      "row_id": 3107,
+      "omop_concept_id": "3005719",
+      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgG bcs igg-summa (total IgG) ; [Mass/volume] bcs UNIT g/l and value_deciles [7.03..16.25] matching normal serum/plasma IgG ; in Serum or Plasma bcs routine specimen for total IgG (not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in igg-summa"
+        }
+      ]
+    },
+    {
+      "row_id": 3108,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs infliksimabi ; [Mass/volume] bcs UNIT mg/l and value_deciles [3.12..17.3] ; in Serum or Plasma bcs routine TDM specimen (not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in infliksimabi"
+        }
+      ]
+    },
+    {
+      "row_id": 3109,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs infliksimabi ; [Mass/volume] bcs standard reporting for infliximab drug level (no unit/values) ; in Serum or Plasma bcs routine TDM specimen (not stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only and no specimen prefix is given"
+        }
+      ]
+    },
+    {
+      "row_id": 3110,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no/an is too truncated and cryptic to identify any analyte; no LongName, unit, or values exist",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3111,
+      "omop_concept_id": "36203320",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection",
+      "reasoning": "Influenza A+B and RSV panel bcs infab/r and value_missing_p 100 ; Upper respiratory specimen bcs ns- prefix (Nasal secretion) ; RNA by NAA bcs only matching 3-virus panel in candidate list (not explicitly in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "648704",
+          "reason": "General Specimen version (in_target=FALSE)"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code ns-infab/r does not state RNA/NAA vs Ag immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 3112,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ns-infab/rsv/maripoc is a 3-virus rapid antigen panel (mariPOC immunoassay for Influenza A+B and RSV); candidate list lacks an Influenza A+B+RSV Ag panel without SARS-CoV-2 (21492987 omits RSV, 646531 adds SARS-CoV-2, 36203320 is RNA NAA)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3113,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-iga+g+m is a plasma IgA, IgG, and IgM panel; no IgA+IgG+IgM panel concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3114,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr ; dimensionless ratio bcs INR is always a ratio (UNIT form at 0% unit_share is spurious) ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as form (0% share), likely a data artifact"
+        }
+      ]
+    },
+    {
+      "row_id": 3115,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr ; dimensionless ratio bcs UNIT inr, value_deciles [1.5..3.3], and reference_ranges [2,3] ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3116,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr ; dimensionless ratio bcs INR is always a ratio (UNIT ng at 0% unit_share is spurious) ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as ng (0% share), likely a typo/artifact"
+        }
+      ]
+    },
+    {
+      "row_id": 3117,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr ; dimensionless ratio bcs reference_ranges [2,3]/[2,3.5] and pos_neg_p ABOVE/BELOW ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3118,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr-avh ; dimensionless ratio bcs value_deciles [1..3.2] ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3119,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr-oma ; dimensionless ratio bcs INR test ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Covers plasma or blood if -oma home monitoring uses whole blood"
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "Home INR self-monitoring often uses capillary blood despite p- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 3120,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr-poc ; dimensionless ratio bcs INR test ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Point-of-care INR often uses whole blood despite p- prefix"
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "Point-of-care INR often uses capillary blood despite p- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 3121,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr-pt ; dimensionless ratio bcs UNIT inr and value_deciles [1.3..3.4] ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3122,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inr-pt ; dimensionless ratio bcs INR test ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "If -pt denotes point-of-care whole blood despite p- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 3123,
+      "omop_concept_id": "43055246",
+      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
+      "reasoning": "INR time in therapeutic range bcs inr-ttr in p-inr-ttr ; [Ratio] bcs target_unit % and TTR is a percentage ; LOINC chosen over SNOMED 44810004 per vocabulary preference",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44810004",
+          "reason": "SNOMED International normalized ratio time in therapeutic range expressed as percentage matches Rosendaal TTR without assuming Days INR result determined denominator"
+        }
+      ]
+    },
+    {
+      "row_id": 3124,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-inrhoit ; dimensionless ratio bcs INR test ; in Platelet poor plasma bcs p- prefix (Plasma) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3125,
+      "omop_concept_id": "3966310",
+      "omop_concept_name": "Neurofilament light chain [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Neurofilament light chain bcs nfl in p-nfl ; [Mass/volume] bcs UNIT ng/l and value_deciles [7..61.9] ; in Serum or Plasma bcs p- prefix (Plasma) ; by Immunoassay bcs only Serum or Plasma Mass/volume NfL candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3126,
+      "omop_concept_id": "3042605",
+      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
+      "reasoning": "INR bcs inr in ps-inr ; dimensionless ratio bcs INR test (95% numeric) ; in Platelet poor plasma or blood bcs ps- is likely a plasma/serum/whole-blood local code (decoded Pharyngeal secretion is clinically impossible) ; by Coagulation assay bcs standard LOINC method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022217",
+          "reason": "If ps- stands for plasma/serum"
+        },
+        {
+          "omop_concept_id": "3032080",
+          "reason": "If ps- stands for whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 3127,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-ivfal is a clinical IVF treatment/initiation code (not a laboratory measurement); no matching concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3128,
+      "omop_concept_id": "4089620",
+      "omop_concept_name": "Nasal resistance",
+      "reasoning": "Nasal resistance bcs rinoman in pt-rinoman (rhinomanometry measures nasal airway resistance) ; SNOMED chosen bcs no LOINC Nasal resistance / rhinomanometry concept is in the candidate list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4088664",
+          "reason": "Rhinomanometry also records nasal pressure"
+        },
+        {
+          "omop_concept_id": "4088663",
+          "reason": "Rhinomanometry also records nasal air flow"
+        }
+      ]
+    },
+    {
+      "row_id": 3129,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-iga+g+m is a serum IgA, IgG, and IgM panel; no IgA+IgG+IgM panel concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3130,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs ige and pol (poly = house dust) in s-ige2pöl ; [Units/volume] bcs UNIT u/ml and value_deciles [0.01..10] ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002670",
+          "reason": "2pöl likely denotes a multi-allergen house dust mix (e.g. hx2)"
+        }
+      ]
+    },
+    {
+      "row_id": 3131,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs ige and pol (poly = house dust) in s-ige2pöl ; [Units/volume] bcs reference_ranges [,0.35], BELOW 34%, and value_deciles [0.01..25.2] ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002670",
+          "reason": "2pöl likely denotes a multi-allergen house dust mix (e.g. hx2)"
+        }
+      ]
+    },
+    {
+      "row_id": 3132,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-ige2ruo is a serum food allergen mix IgE Ab (ruo = ruoka); candidate list has no food allergen mix / Multiple food allergen IgE concept (only individual foods, Multiple inhalant allergen, and Miscellaneous allergen)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3133,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-ige2ruo is a serum food allergen mix IgE Ab (ruo = ruoka); candidate list has no food allergen mix / Multiple food allergen IgE concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3134,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs ige and pol (poly = house dust) in s-ige3pöl ; [Units/volume] bcs standard reporting for allergen IgE (no unit/values) ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002670",
+          "reason": "3pöl likely denotes a multi-allergen house dust/inhalant mix"
+        }
+      ]
+    },
+    {
+      "row_id": 3135,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-igesiru is a combined pollen (si = siitepöly) and food (ru = ruoka) allergen IgE screen in serum; no matching pollen+food allergen mix IgE concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3136,
+      "omop_concept_id": "3014326",
+      "omop_concept_name": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma",
+      "reasoning": "Insulin-like growth factor-I bcs igf-1 in s-igf-1 ; [Moles/volume] bcs UNIT nmol/l, value_deciles [8..33], and reference_ranges [6,23] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3137,
+      "omop_concept_id": "40760888",
+      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
+      "reasoning": "Immunoglobulin light chains.free panel bcs iglcv (Ig light chains vapaa/free) and value_missing_p 100 in s-iglcvex ; - Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091698",
+          "reason": "Serum or Plasma variant (0 records)"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "ex suffix meaning (likely external/send-out) is not confirmed by LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 3138,
+      "omop_concept_id": "3018204",
+      "omop_concept_name": "Influenza virus A Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Influenza virus A Ab bcs infa in s-infacf ; [Titer] bcs UNIT titre and value_deciles [8..32] ; in Serum bcs s- prefix ; by Complement fixation bcs cf suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3139,
+      "omop_concept_id": "3018204",
+      "omop_concept_name": "Influenza virus A Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Influenza virus A Ab bcs infa in s-infacf ; [Titer] bcs pos_neg_p BELOW 91% indicating censored titer limits (<8) ; in Serum bcs s- prefix ; by Complement fixation bcs cf suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3140,
+      "omop_concept_id": "3013622",
+      "omop_concept_name": "Influenza virus B Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Influenza virus B Ab bcs infb in s-infbcf ; [Titer] bcs UNIT titre and value_deciles [8..32] ; in Serum bcs s- prefix ; by Complement fixation bcs cf suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3141,
+      "omop_concept_id": "3013622",
+      "omop_concept_name": "Influenza virus B Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Influenza virus B Ab bcs infb in s-infbcf ; [Titer] bcs pos_neg_p BELOW 84% indicating censored titer limits (<8) ; in Serum bcs s- prefix ; by Complement fixation bcs cf suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3142,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs infliks in s-infliks ; [Mass/volume] bcs UNIT mg/l and value_deciles [1.8..19] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3143,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs infliks in s-infliks ; [Mass/volume] bcs value_deciles [1.3..9.1] matching mg/L and BELOW 13% ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3144,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-ivfseul is a serum IVF screening panel (likely infectious disease serology prior to IVF); no IVF screening panel concept is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3145,
+      "omop_concept_id": "3966310",
+      "omop_concept_name": "Neurofilament light chain [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Neurofilament light chain bcs nfl in s-nfl ; [Mass/volume] bcs UNIT ng/l and value_deciles [8.75..64.2] ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs only Serum or Plasma Mass/volume NfL candidate",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 1068 Reflection\n\n- **Mapped cleanly:** All INR variants (`b-inr-*`, `cb-inr*`, `p-inr*`), complement-fixation influenza serologies (`s-infacf`, `s-infbcf`), single respiratory PCR/Ag targets (`-inanhoho`, `-inbnhoho`, `-infah03`, `-infah3`, `-infrsvnho`, `-pinf1ag`, `-pinf2ag`, `-pinf3ag`), infliximab (`infliksimabi`, `s-infliks`), `igg-summa`, `s-igf-1`, `p-nfl`, `s-nfl`, `s-iglcvex`, `gds-15`, and specific allergen IgEs (`igehevonen`, `igekoira`, `igekoivu`, `s-ige2pöl`, `s-ige3pöl`) could be mapped.\n- **Target gap:** Row `3079` (`-inabrsnho`) matched `648704` (`Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection`), which has `in_target = FALSE` (only the `Upper respiratory specimen` variant `36203320` is in target).\n- **Missing from candidate list / unmapped:**\n  - `iga+g+m`, `p-iga+g+m`, `s-iga+g+m` (`3102`, `3113`, `3129`): No `IgA and IgG and IgM panel` concept was retrieved; only light-chain, IgA subclass, and autoantibody panels appeared.\n  - `ns-infab/rsv/maripoc` (`3112`): A 3-virus rapid antigen panel (mariPOC), whereas the candidate list lacks an Influenza A+B+RSV Ag panel without SARS-CoV-2.\n  - `s-ige2ruo` (`3132`, `3133`) and `s-igesiru` (`3135`): Food allergen mix (`fx2`/`fx5`) and combined pollen+food allergen IgE mix concepts were absent from the candidate list.\n  - `b-igshm` (`3093`): IGHV somatic hypermutation was not retrieved (only IGH FISH translocation/rearrangement concepts).\n  - `bi-inflamm` (`3096`), `s-ivfseul` (`3144`), `no/an` (`3110`), and non-lab IVF procedure codes (`-ivf-bl`, `-ivf-et`, `pt-ivfal`) had no matching Measurement concepts.\n- **Data/preprocessing issues:** In `3101` (`gds-15`), `analyte_meaning` erroneously matched `EKG, 15 kytkentää` from the `-15` suffix. In `3126` (`ps-inr`), `prefix_meaning` decoded `ps-` as `Pharyngeal secretion`, which is clinically impossible for a numeric INR. Rows `3114` (`form`) and `3116` (`ng`) on `p-inr` show 0%-share spurious unit strings."
+}

@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "row_id": 5282,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5283,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5284,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5285,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5286,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5287,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5288,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5289,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5290,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5291,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5292,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5293,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5294,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5295,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5296,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5297,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5298,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5299,
+      "loinc_name_guess": "Prostate specific Ag.free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5300,
+      "loinc_name_guess": "Prostate specific Ag.free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5301,
+      "loinc_name_guess": "Prostate specific Ag.free [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5302,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5303,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5304,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5305,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5306,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5307,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5308,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 5309,
+      "loinc_name_guess": "Prostate specific Ag [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5310,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total [Mass Ratio] in Serum or Plasma"
+    }
+  ],
+  "reflection": "This group covers total PSA, free PSA, and free/total PSA ratio (`osuus`/`suhde`) with several notable data quirks. First, rows 5291 (`p-psa-suh`) and 5309 (`s-psa-suh`) carry `ug/l` with values `0.19-2.9` and `H` flags, contradicting their ratio code name and indicating that some source systems logged a `ug/l` PSA concentration (either total or free PSA) under the ratio code; distinguishing whether those misfiled rows are total vs. free PSA is ambiguous without knowing which sub-test they came from. Second, row 5290 (`p-psa-suh`) has a corrupted unit `form` (`0%` share) alongside values `10-35` and reference range `AM[18,]`, clearly representing `%`. Third, row 5285 (`p-prostataspesifinenantigeeni,suh.sis.paketin`) is ambiguous between a ratio test included in a package versus a package/panel order, and having `test_outcome` alone (`N[152]`) without numeric values or panel child links makes that distinction harder. Finally, many ratio rows (`5287`, `5292`, `5306`, `5307`, `5310`) have 99-100% missing numeric values despite high counts, suggesting `%`-formatted results were frequently dropped during numeric extraction."
+}

@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "row_id": 3515,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 3516,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 3517,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 3518,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab in Serum"
+    },
+    {
+      "row_id": 3519,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3520,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 3521,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 3522,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 3523,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear 70kD Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3524,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear 70kD Ab in Serum"
+    },
+    {
+      "row_id": 3525,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear 70kD Ab in Serum"
+    },
+    {
+      "row_id": 3526,
+      "loinc_name_guess": "U1 ribonucleoprotein Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3527,
+      "loinc_name_guess": "Ribonucleoprotein extractable nuclear Ab in Serum"
+    }
+  ],
+  "reflection": "This group mixes two autoantibody families—ANCA and nuclear/U1/70kDa RNP antibodies—mostly with local Finnish long-form strings that are frequently truncated (e.g., `vasta-ainee`, `vasta-ain`, or missing `vasta-aineet` altogether in `s-neutrofiiliensytoplasma-antigeeni`). Only one row (3526) carries a unit and numeric deciles; almost all other rows have `value_missing_p = 100` and no unit, leaving `[Presence]` vs. `[Titer]` vs. `[Units/volume]` unresolved except where `pos_neg_p` shows high `BELOW` percentages (rows 3517, 3519, 3523), indicating quantitative censored reporting. Row 3517 (`p-anca`) is a notable ambiguity: `prefix_meaning` decodes `p-` as Plasma, which aligns with Finnish `P-ANCA`, whereas clinically `p-ANCA` can also denote perinuclear ANCA (often MPO); having `LongName` or raw censored text (e.g., `<1:20` vs. `<2 U/ml`) would distinguish titer from concentration and plasma-ANCA from perinuclear-ANCA."
+}

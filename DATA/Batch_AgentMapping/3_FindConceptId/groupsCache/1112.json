@@ -1,0 +1,432 @@
+{
+  "rows": [
+    {
+      "row_id": 5111,
+      "omop_concept_id": "36306118",
+      "omop_concept_name": "Systemic sclerosis panel - Serum by Immunoassay",
+      "reasoning": "Systemic sclerosis panel bcs sklerodermatutkimus means scleroderma investigation panel ; in Serum bcs no specimen stated in the code so standard autoantibody specimen assumed ; by Immunoassay bcs closest available method to immunoblottaus since no immunoblot systemic sclerosis panel was in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code states immunoblottaus (immunoblot) and omits the specimen, whereas the candidate specifies Serum by Immunoassay; no Systemic sclerosis panel by Immunoblot was retrieved."
+        },
+        {
+          "omop_concept_id": "36303714",
+          "reason": "Connective tissue autoimmune Ab panel - Serum is a broader panel without the Immunoassay method qualifier, though less specific than systemic sclerosis."
+        }
+      ]
+    },
+    {
+      "row_id": 5112,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs punasoluvasta-aineidentunnistus means red cell antibody identification ; in Serum or Plasma bcs standard specimen for blood group antibody identification although prefix b- says Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix b- states Blood and the code notes prenatal clinic (neuvola), whereas the chosen concept is in Serum or Plasma and no plain Blood group antibodies identified in Blood candidate exists."
+        }
+      ]
+    },
+    {
+      "row_id": 5113,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs veriryhmä,vasta-aineet,tunnistus means blood group antibody identification ; in Serum or Plasma bcs standard specimen for blood group antibody identification although prefix b- says Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix b- states Blood rather than Serum or Plasma, and no unmethoded Blood group antibodies identified in Blood candidate exists."
+        }
+      ]
+    },
+    {
+      "row_id": 5114,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs veriryhmävasta-aineet,raskaudenaikaiset,seurantatutkimus indicates follow-up study of pregnancy blood group antibodies ; in Serum or Plasma bcs standard testing specimen although prefix b- says Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001079",
+          "reason": "If raskaudenaikaiset,seurantatutkimus represents routine pregnancy antibody screening rather than follow-up identification of a known antibody."
+        },
+        {
+          "omop_concept_id": "3029549",
+          "reason": "Follow-up of pregnancy blood group antibodies frequently includes antibody titration."
+        }
+      ]
+    },
+    {
+      "row_id": 5115,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs veriryhmävasta-aineet,tunnistus means blood group antibody identification ; in Serum or Plasma bcs standard testing specimen although prefix b- says Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix b- states Blood rather than Serum or Plasma, and no unmethoded Blood group antibodies identified in Blood candidate exists."
+        }
+      ]
+    },
+    {
+      "row_id": 5116,
+      "omop_concept_id": "3000458",
+      "omop_concept_name": "DNA double strand Ab [Presence] in Serum by Immunofluorescence",
+      "reasoning": "DNA double strand Ab bcs dna,vasta-aineet by immunofluorescence clinically tests dsDNA antibodies ; [Presence] bcs no values or unit reported ; in Serum bcs no specimen stated in the code so standard autoantibody specimen assumed ; by Immunofluorescence bcs immunofluor in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044946",
+          "reason": "DNA double strand Ab [Titer] in Serum by Immunofluorescence (IF) Crithidia luciliae could apply if results are reported as titers, though no titer unit or values are present."
+        },
+        {
+          "omop_concept_id": "3002426",
+          "reason": "Crithidia luciliae is the standard substrate for dsDNA IF, though the code does not state the substrate."
+        }
+      ]
+    },
+    {
+      "row_id": 5117,
+      "omop_concept_id": "3000458",
+      "omop_concept_name": "DNA double strand Ab [Presence] in Serum by Immunofluorescence",
+      "reasoning": "DNA double strand Ab bcs dna,vasta-aineet by immunofluorescence clinically tests dsDNA antibodies ; [Presence] bcs no values or unit reported ; in Serum bcs no specimen stated in the code so standard autoantibody specimen assumed ; by Immunofluorescence bcs immunofluoresenssi in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044946",
+          "reason": "Could be reported as a titer if numeric titer values were omitted from this extract."
+        },
+        {
+          "omop_concept_id": "3002426",
+          "reason": "Crithidia luciliae is the standard substrate for dsDNA IF, though the code does not state the substrate."
+        }
+      ]
+    },
+    {
+      "row_id": 5118,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dna,vasta-aineet,natiivi means native double-stranded DNA antibodies ; [Units/volume] bcs UNIT kiu/l and deciles 0.8 to 28 with reference range 0 to 10 ; in Serum bcs no specimen stated in the code so standard autoantibody specimen assumed",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5119,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs veriryhmäjarhspr means blood group and Rh ; [Type] bcs blood group typing ; in Blood bcs prefix e- indicates erythrocyte blood typing performed on blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5120,
+      "omop_concept_id": "46236098",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood by Confirmatory method",
+      "reasoning": "ABO and Rh group bcs veriryhmätarkistus is the pre-transfusion ABO and Rh verification ; [Type] bcs blood group typing ; in Blood bcs prefix e- indicates erythrocyte blood typing on blood ; by Confirmatory method bcs tarkistus means check or confirmation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003694",
+          "reason": "ABO and Rh group [Type] in Blood is the plainer concept if tarkistus is regarded as an order context rather than a LOINC method."
+        },
+        {
+          "omop_concept_id": "3002529",
+          "reason": "Rh is not explicitly stated in veriryhmätarkistus, though Finnish verification testing routinely includes both ABO and Rh."
+        }
+      ]
+    },
+    {
+      "row_id": 5121,
+      "omop_concept_id": "3029075",
+      "omop_concept_name": "Extractable nuclear Ab panel - Serum",
+      "reasoning": "Extractable nuclear Ab panel bcs ena,vasta-aineet,spesifit refers to the panel of specific ENA antibodies ; in Serum bcs no specimen stated in the code so standard autoantibody specimen assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005135",
+          "reason": "Extractable nuclear Ab identified in Serum could fit if the code reports identified ENA specificities as a single result rather than a panel."
+        },
+        {
+          "omop_concept_id": "1176189",
+          "reason": "Extractable nuclear antigen Ab.IgG panel - Serum if the test is IgG-specific, though IgG is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5122,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName P -Veriryhmä, isoagglutiniinit, IgG tests anti-A and anti-B IgG isoagglutinins in plasma; no candidate covers combined A and B IgG antibodies in Serum or Plasma (only single A or B, Blood product unit, IgA IgG meaning anti-IgA, or XXX blood group placeholders were retrieved).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5123,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName P -Veriryhmä, isoagglutiniinit, IgM tests anti-A and anti-B IgM isoagglutinins in plasma; no candidate covers combined A and B IgM antibodies in Serum or Plasma (only single B IgM, IgA IgM meaning anti-IgA, or XXX blood group placeholders were retrieved).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5124,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta ; [Presence] bcs kval and NEG 7% in pos_neg_p ; in Serum or Plasma bcs prefix p- says Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5125,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta ; [Presence] bcs POS 8%, NEG 92% in pos_neg_p ; in Serum or Plasma bcs prefix p- says Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5126,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs analyte_meaning Veriryhmä, vasta-aineet, tunnistus and vrabtu1 ; in Serum or Plasma bcs prefix p- says Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5127,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs borrelia,vasta-aineetigg ; [Units/volume] bcs UNIT au/ml and deciles 9 to 176 with ref range up to 10 ; in Serum bcs prefix s- says Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001463",
+          "reason": "Has target_unit 10*3.[arb'U]/L matching au/ml directly whereas 3016888 lists target_unit 1, though varmistustutkimus does not explicitly state by Immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 5128,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs borrelia,vasta-aineetigg ; [Units/volume] bcs pos_neg_p ABOVE 18%, BELOW 77% (95% censored quantitative) and H[17] flags ; in Serum bcs prefix s- says Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001463",
+          "reason": "Has target_unit 10*3.[arb'U]/L matching AU/mL whereas 3016888 lists target_unit 1, though varmistustutkimus does not explicitly state by Immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 5129,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs borrelia,vasta-aineetigm ; [Units/volume] bcs UNIT au/ml matching target_unit 10*3.[arb'U]/L and deciles 4 to 52 with ref range up to 18 ; in Serum bcs prefix s- says Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5130,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs borrelia,vasta-aineetigm ; [Units/volume] bcs deciles 4 to 102 with ref range up to 18 and pos_neg_p ABOVE 16%, BELOW 59% ; in Serum bcs prefix s- says Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5131,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dna,vasta-aineet(natiivi) means native dsDNA antibodies ; [Units/volume] bcs BELOW 8% indicates censored quantitative values and Finnish S-DNAnAb is routinely reported in IU/mL or kIU/L ; in Serum bcs prefix s- says Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012718",
+          "reason": "DNA double strand Ab [Presence] in Serum could fit if the assay is qualitative, since this extract has no unit or numeric values."
+        }
+      ]
+    },
+    {
+      "row_id": 5132,
+      "omop_concept_id": "3011325",
+      "omop_concept_name": "HIV 1+2 Ab [Presence] in Serum",
+      "reasoning": "HIV 1+2 Ab bcs hi-virus,vasta-aineet means HIV antibodies ; [Presence] bcs HIV antibody screening is qualitative ; in Serum bcs prefix s- says Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091714",
+          "reason": "Stat HIV testing (päivystystutkimus) in modern labs often uses a 4th-generation HIV 1+2 Ab + p24 Ag combo assay even when abbreviated vasta-aineet."
+        },
+        {
+          "omop_concept_id": "3053246",
+          "reason": "HIV 1+O+2 Ab [Presence] in Serum or Plasma if group O is explicitly covered."
+        }
+      ]
+    },
+    {
+      "row_id": 5133,
+      "omop_concept_id": "40759836",
+      "omop_concept_name": "Histone Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Histone Ab bcs histoni,vasta-aineet ; [Presence] bcs qualitative immunoblot with no numeric values ; in Serum bcs prefix s- says Serum ; by Immunoblot bcs immunoblotting-tekniikka",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5134,
+      "omop_concept_id": "40759850",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs jo1,vasta-aineet ; [Presence] bcs qualitative immunoblot with no numeric values ; in Serum bcs prefix s- says Serum ; by Immunoblot bcs immunoblotting-tekniikka",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5135,
+      "omop_concept_id": "3001686",
+      "omop_concept_name": "Cold agglutinin [Titer] in Serum or Plasma",
+      "reasoning": "Cold agglutinin bcs LongName S -Kylmähemagglutiniinit ; [Titer] bcs UNIT titre and power-of-two deciles 8 to 1024 ; in Serum or Plasma bcs prefix s- says Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5136,
+      "omop_concept_id": "3001686",
+      "omop_concept_name": "Cold agglutinin [Titer] in Serum or Plasma",
+      "reasoning": "Cold agglutinin bcs LongName S -Kylmähemagglutiniinit ; [Titer] bcs ref range AF[,16], H[68] flags, and ABOVE 16% BELOW 33% indicating titer cutoffs ; in Serum or Plasma bcs prefix s- says Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5137,
+      "omop_concept_id": "40760849",
+      "omop_concept_name": "Centromere Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Centromere Ab bcs sentromeeri,vasta-aineet ; [Presence] bcs POS 4%, NEG 96% in pos_neg_p ; in Serum bcs prefix s- says Serum ; by Immunoblot bcs immunoblotting-tekni",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5138,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs skleroderma70,vasta-aineet ; [Presence] bcs qualitative immunoblot with no numeric values ; in Serum bcs prefix s- says Serum ; by Immunoblot bcs immunoblotting-te",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5139,
+      "omop_concept_id": "36306118",
+      "omop_concept_name": "Systemic sclerosis panel - Serum by Immunoassay",
+      "reasoning": "Systemic sclerosis panel bcs sklerodermatutkimus means scleroderma investigation panel ; in Serum bcs prefix s- says Serum ; by Immunoassay bcs closest available method to immunoblottaus since no immunoblot systemic sclerosis panel was in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code specifies immunoblottaus (immunoblot) whereas the candidate specifies by Immunoassay; no Systemic sclerosis panel by Immunoblot was retrieved."
+        }
+      ]
+    },
+    {
+      "row_id": 5140,
+      "omop_concept_id": "40759849",
+      "omop_concept_name": "Smith extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Smith extractable nuclear Ab bcs sm(smith),vasta-aineet ; [Presence] bcs qualitative immunoblot with no numeric values ; in Serum bcs prefix s- says Serum ; by Immunoblot bcs immunoblotting-teknii",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5141,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs tuma,vasta-aineet,analyysi means antinuclear antibody analysis ; [Presence] bcs no unit or numeric values present so qualitative screen assumed ; in Serum bcs prefix s- says Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037522",
+          "reason": "Nuclear Ab [Titer] in Serum if the analysis reports ANA titers."
+        },
+        {
+          "omop_concept_id": "3021587",
+          "reason": "Nuclear Ab [Units/volume] in Serum if performed as a quantitative immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 5142,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-vaskuliittivasta-aineet,pakettitutkimus is a vasculitis antibody panel (typically ANCA and anti-GBM) in serum; no vasculitis or ANCA antibody panel concept was returned in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5143,
+      "omop_concept_id": "36306118",
+      "omop_concept_name": "Systemic sclerosis panel - Serum by Immunoassay",
+      "reasoning": "Systemic sclerosis panel bcs sklerodermatutkimus means scleroderma investigation panel ; in Serum bcs no specimen stated in the code so standard autoantibody specimen assumed ; by Immunoassay bcs closest available method to immunoblottaus since no immunoblot systemic sclerosis panel was in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code states immunoblottaus (immunoblot) and omits the specimen, whereas the candidate specifies Serum by Immunoassay; no Systemic sclerosis panel by Immunoblot was retrieved."
+        }
+      ]
+    },
+    {
+      "row_id": 5144,
+      "omop_concept_id": "46236098",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood by Confirmatory method",
+      "reasoning": "ABO and Rh group bcs veriryhmä,tarkistus is the pre-transfusion blood group verification ; [Type] bcs blood group typing ; in Blood bcs no specimen stated in code so standard blood group specimen assumed ; by Confirmatory method bcs tarkistus means check or confirmation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003694",
+          "reason": "ABO and Rh group [Type] in Blood is the plainer concept if tarkistus is regarded as an order context rather than a LOINC method."
+        },
+        {
+          "omop_concept_id": "3002529",
+          "reason": "Rh is not explicitly stated in veriryhmä,tarkistus, though Finnish verification testing routinely includes both ABO and Rh."
+        }
+      ]
+    },
+    {
+      "row_id": 5145,
+      "omop_concept_id": "46236098",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood by Confirmatory method",
+      "reasoning": "ABO and Rh group bcs veriryhmäjarh explicitly names blood group and Rh ; [Type] bcs blood group typing ; in Blood bcs no specimen stated in code so standard blood group specimen assumed ; by Confirmatory method bcs tarkistus means check or confirmation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003694",
+          "reason": "ABO and Rh group [Type] in Blood is the plainer concept if tarkistus is regarded as an order context rather than a LOINC method."
+        }
+      ]
+    },
+    {
+      "row_id": 5146,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset represents routine pregnancy blood group antibody screening ; [Presence] bcs N[74] abnormality flags and qualitative screening ; in Serum or Plasma bcs no specimen stated in code so standard antibody screen specimen assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036472",
+          "reason": "Blood group antibodies identified in Serum or Plasma if this code also covers antibody identification when a screen is positive."
+        }
+      ]
+    },
+    {
+      "row_id": 5147,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs veriryhmävasta-aineet,tunnistus means blood group antibody identification ; in Serum or Plasma bcs no specimen stated in code so standard blood bank testing specimen assumed",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 1112, 34 of 37 rows were mapped and 3 were left unmapped. The unmapped rows were clear vocabulary/retrieval gaps: `p-aboabg` (5122) and `p-aboabm` (5123) for combined A,B IgG/IgM isoagglutinins in plasma (where only single A or B, blood product unit, `XXX blood group` placeholders, or unrelated anti-IgA concepts were present), and `s-vaskuliittivasta-aineet,pakettitutkimus` (5142) for a vasculitis/ANCA antibody panel (no vasculitis panel was retrieved). A notable candidate gap also affected `sklerodermatutkimus,immunoblottaus` (5111, 5139, 5143): only `Systemic sclerosis panel - Serum by Immunoassay` (36306118) was available rather than an immunoblot panel. For `s-borrelia,vasta-aineetiggvarmistustutkimus` (5127, 5128) and `s-borrelia,vasta-aineetigmvarmistustutkimus` (5129, 5130), `pos_neg_p` (`ABOVE`/`BELOW` shares of 95% and 75%) decisively settled the un-united rows as quantitative `[Units/volume]`, while `3016888` (`Borrelia burgdorferi IgG Ab [Units/volume] in Serum`) carries an anomalous `target_unit` of `1` compared to `10*3.[arb'U]/L` on `3008230` and `3001463`. Several blood bank codes prefixed with `b-` (5112-5115) or lacking a specimen (5146, 5147) had to map to `Serum or Plasma` because LOINC models blood group antibody screens/identifications on serum or plasma rather than whole blood, and `veriryhmä` verification codes (`tarkistus`: 5120, 5144, 5145) highlight an ambiguity between `ABO and Rh group [Type] in Blood by Confirmatory method` (46236098) and the plain `ABO and Rh group [Type] in Blood` (3003694)."
+}

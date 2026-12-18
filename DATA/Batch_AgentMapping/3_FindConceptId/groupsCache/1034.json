@@ -1,0 +1,390 @@
+{
+  "rows": [
+    {
+      "row_id": 1488,
+      "omop_concept_id": "36203821",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 1 IgG Ab bcs stpn1 names pneumococcal serotype 1 antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT is mg/l and deciles 0.056-6.1 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203819",
+          "reason": "Non-isotype-specific Ab concept if the local code does not restrict to IgG, as IgG is not explicitly stated in s-stpn1"
+        }
+      ]
+    },
+    {
+      "row_id": 1489,
+      "omop_concept_id": "36203821",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 1 IgG Ab bcs stpn1 names pneumococcal serotype 1 antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs deciles 0.039-6.2 and pos_neg_p ABOVE 6%, BELOW 57% match quantitative mg/L concentrations ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203819",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn1; UNIT is also absent"
+        }
+      ]
+    },
+    {
+      "row_id": 1490,
+      "omop_concept_id": "36204178",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 10A IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 10A IgG Ab bcs stpn10a names pneumococcal serotype 10A antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT ug/mlgmc represents ug/mL ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG is not explicitly stated in s-stpn10a, and ug/mlgmc is a non-standard unit string interpreted as ug/mL (mass/volume)"
+        }
+      ]
+    },
+    {
+      "row_id": 1491,
+      "omop_concept_id": "36204278",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 11A IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 11A IgG Ab bcs stpn11a names pneumococcal serotype 11A antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT ug/mlgmc represents ug/mL ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG is not explicitly stated in s-stpn11a, and ug/mlgmc is a non-standard unit string interpreted as ug/mL (mass/volume)"
+        }
+      ]
+    },
+    {
+      "row_id": 1492,
+      "omop_concept_id": "36203231",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 12F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 12F IgG Ab bcs stpn12f names pneumococcal serotype 12F antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs pos_neg_p BELOW 85% shows censored quantitative results and mass/volume is the standard reporting property ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203906",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn12f"
+        },
+        {
+          "omop_concept_id": "36203229",
+          "reason": "Units/volume concept cannot be ruled out since UNIT and value_deciles are both missing"
+        }
+      ]
+    },
+    {
+      "row_id": 1493,
+      "omop_concept_id": "36203922",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 14 IgG Ab bcs stpn14 names pneumococcal serotype 14 antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT is mg/l and deciles 0.18-12 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203920",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn14"
+        }
+      ]
+    },
+    {
+      "row_id": 1494,
+      "omop_concept_id": "36203922",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 14 IgG Ab bcs stpn14 names pneumococcal serotype 14 antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs pos_neg_p ABOVE 20%, BELOW 54% shows censored quantitative results and mass/volume is the standard reporting property ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203920",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn14"
+        },
+        {
+          "omop_concept_id": "36203924",
+          "reason": "Units/volume concept cannot be ruled out since UNIT and value_deciles are both missing"
+        }
+      ]
+    },
+    {
+      "row_id": 1495,
+      "omop_concept_id": "3042065",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 15B IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 15B IgG Ab bcs stpn15b names pneumococcal serotype 15B antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT ug/mlgmc represents ug/mL ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG is not explicitly stated in s-stpn15b, and ug/mlgmc is a non-standard unit string interpreted as ug/mL (mass/volume)"
+        }
+      ]
+    },
+    {
+      "row_id": 1496,
+      "omop_concept_id": "36203990",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 17F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 17F IgG Ab bcs stpn17f names pneumococcal serotype 17F antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT ug/mlgmc represents ug/mL ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG is not explicitly stated in s-stpn17f, and ug/mlgmc is a non-standard unit string interpreted as ug/mL (mass/volume)"
+        }
+      ]
+    },
+    {
+      "row_id": 1497,
+      "omop_concept_id": "3006665",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 18C IgG Ab bcs stpn18c names pneumococcal serotype 18C antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT is mg/l and deciles 0.054-7 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026908",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn18c"
+        }
+      ]
+    },
+    {
+      "row_id": 1498,
+      "omop_concept_id": "3006665",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 18C IgG Ab bcs stpn18c names pneumococcal serotype 18C antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs deciles 0.038-4.6 and pos_neg_p ABOVE 7%, BELOW 43% match quantitative mg/L concentrations ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026908",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn18c; UNIT is also absent"
+        }
+      ]
+    },
+    {
+      "row_id": 1499,
+      "omop_concept_id": "36204005",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 19F IgG Ab bcs stpn19f names pneumococcal serotype 19F antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT is mg/l and deciles 0.1-9.5 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204001",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn19f"
+        }
+      ]
+    },
+    {
+      "row_id": 1500,
+      "omop_concept_id": "36204005",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 19F IgG Ab bcs stpn19f names pneumococcal serotype 19F antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs deciles 0.078-5.8 and pos_neg_p ABOVE 10%, BELOW 51% match quantitative mg/L concentrations ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204001",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn19f; UNIT is also absent"
+        }
+      ]
+    },
+    {
+      "row_id": 1501,
+      "omop_concept_id": "36204016",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 2 IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 2 IgG Ab bcs stpn2 names pneumococcal serotype 2 antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT ug/mlgmc represents ug/mL ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG is not explicitly stated in s-stpn2, and ug/mlgmc is a non-standard unit string interpreted as ug/mL (mass/volume)"
+        }
+      ]
+    },
+    {
+      "row_id": 1502,
+      "omop_concept_id": "36204022",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 20A IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 20A IgG Ab bcs stpn20a names pneumococcal serotype 20A antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT ug/mlgmc represents ug/mL ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG is not explicitly stated in s-stpn20a, and ug/mlgmc is a non-standard unit string interpreted as ug/mL (mass/volume)"
+        }
+      ]
+    },
+    {
+      "row_id": 1503,
+      "omop_concept_id": "36204094",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 23F IgG Ab bcs stpn23f names pneumococcal serotype 23F antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT is mg/l and deciles 0.046-8.7 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204090",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn23f"
+        }
+      ]
+    },
+    {
+      "row_id": 1504,
+      "omop_concept_id": "36204094",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 23F IgG Ab bcs stpn23f names pneumococcal serotype 23F antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs deciles 0.037-4.4 and pos_neg_p ABOVE 10%, BELOW 48% match quantitative mg/L concentrations ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204090",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn23f; UNIT is also absent"
+        }
+      ]
+    },
+    {
+      "row_id": 1505,
+      "omop_concept_id": "3038232",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 33F IgG Ab bcs stpn33f names pneumococcal serotype 33F antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT ug/mlgmc represents ug/mL ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG is not explicitly stated in s-stpn33f, and ug/mlgmc is a non-standard unit string interpreted as ug/mL (mass/volume)"
+        }
+      ]
+    },
+    {
+      "row_id": 1506,
+      "omop_concept_id": "36204187",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 4 IgG Ab bcs stpn4 names pneumococcal serotype 4 antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT is mg/l and deciles 0.055-3.2 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204185",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn4"
+        }
+      ]
+    },
+    {
+      "row_id": 1507,
+      "omop_concept_id": "36204187",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 4 IgG Ab bcs stpn4 names pneumococcal serotype 4 antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs deciles 0.05-2.2 and pos_neg_p ABOVE 3%, BELOW 68% match quantitative mg/L concentrations ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204185",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn4; UNIT is also absent"
+        }
+      ]
+    },
+    {
+      "row_id": 1508,
+      "omop_concept_id": "36204286",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 5 IgG Ab bcs stpn5 names pneumococcal serotype 5 antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT is mg/l and deciles 0.077-5 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG is inferred from standard pneumococcal serotype assay practice rather than explicitly written in s-stpn5"
+        }
+      ]
+    },
+    {
+      "row_id": 1509,
+      "omop_concept_id": "36204286",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 5 IgG Ab bcs stpn5 names pneumococcal serotype 5 antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs pos_neg_p ABOVE 5%, BELOW 76% shows censored quantitative results and mass/volume is standard ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Both UNIT and value_deciles are absent, and IgG is not explicitly written in s-stpn5"
+        }
+      ]
+    },
+    {
+      "row_id": 1510,
+      "omop_concept_id": "3005665",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 6B IgG Ab bcs stpn6b names pneumococcal serotype 6B antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT is mg/l and deciles 0.04-5.6 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045758",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn6b"
+        }
+      ]
+    },
+    {
+      "row_id": 1511,
+      "omop_concept_id": "3005665",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 6B IgG Ab bcs stpn6b names pneumococcal serotype 6B antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs deciles 0.038-3.5 and pos_neg_p ABOVE 8%, BELOW 57% match quantitative mg/L concentrations ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045758",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn6b; UNIT is also absent"
+        }
+      ]
+    },
+    {
+      "row_id": 1512,
+      "omop_concept_id": "3000899",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 7F IgG Ab bcs stpn7f names pneumococcal serotype 7F antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT is mg/l and deciles 0.071-5.1 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026606",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn7f"
+        }
+      ]
+    },
+    {
+      "row_id": 1513,
+      "omop_concept_id": "3000899",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 7F IgG Ab bcs stpn7f names pneumococcal serotype 7F antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs deciles 0.069-5.5 and pos_neg_p ABOVE 6%, BELOW 42% match quantitative mg/L concentrations ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026606",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn7f; UNIT is also absent"
+        }
+      ]
+    },
+    {
+      "row_id": 1514,
+      "omop_concept_id": "36204351",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 8 IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 8 IgG Ab bcs stpn8 names pneumococcal serotype 8 antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT ug/mlgmc represents ug/mL ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204350",
+          "reason": "Non-isotype-specific Ab concept because IgG is not explicitly written in s-stpn8; ug/mlgmc is also non-standard"
+        }
+      ]
+    },
+    {
+      "row_id": 1515,
+      "omop_concept_id": "3005260",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 9V IgG Ab bcs stpn9v names pneumococcal serotype 9V antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs UNIT is mg/l and deciles 0.038-3.4 ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG is inferred from standard pneumococcal serotype assay practice rather than explicitly written in s-stpn9v"
+        }
+      ]
+    },
+    {
+      "row_id": 1516,
+      "omop_concept_id": "3005260",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 9V IgG Ab bcs stpn9v names pneumococcal serotype 9V antibodies (standardly IgG, though IgG is not explicit in the code) ; [Mass/volume] bcs deciles 0.035-4.2 and pos_neg_p ABOVE 3%, BELOW 59% match quantitative mg/L concentrations ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "IgG is inferred rather than explicitly written in s-stpn9v, and UNIT is absent"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 29 rows in group 1034 (representing 19 *Streptococcus pneumoniae* serotypes with `s-stpn*` codes) were mapped to the corresponding `in_target` LOINC `IgG Ab [Mass/volume] in Serum` concepts without a method qualifier. Every serotype had an appropriate methodless `IgG Ab` candidate in the pooled list. The main uncertainty across the group is that the short codes (`s-stpn1`, `s-stpn10a`, etc.) lack `LongName` metadata and do not explicitly state `IgG` or `Ab`, so total `Ab` concepts (present in the candidate pool for serotypes 1, 4, 6B, 7F, 8, 12F, 14, 18C, 19F, and 23F) remain plausible alternatives, though IgG is standard for pneumococcal serotype panels in Finland. Additionally, eight rows carried the non-standard unit string `ug/mlgmc` (interpreted as ug/mL = mg/L), and three rows (1492, 1494, 1509) lacked both units and value deciles, though their high `BELOW`/`ABOVE` shares in `pos_neg_p` confirmed quantitative censored reporting. Providing `LongName` from the national table or clarifying `ug/mlgmc` upstream would allow high certainty across these codes."
+}

@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "row_id": 3053,
+      "loinc_name_guess": "Differential panel - Blood"
+    },
+    {
+      "row_id": 3054,
+      "loinc_name_guess": "Manual Differential panel - Blood"
+    },
+    {
+      "row_id": 3055,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3056,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3057,
+      "loinc_name_guess": "Monocytes/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3058,
+      "loinc_name_guess": "Lymphocytes/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3059,
+      "loinc_name_guess": "Monocytes/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3060,
+      "loinc_name_guess": "Segmented neutrophils/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3061,
+      "loinc_name_guess": "Band form neutrophils/100 leukocytes in Blood by Manual count"
+    },
+    {
+      "row_id": 3062,
+      "loinc_name_guess": "Auto Differential panel - Blood"
+    },
+    {
+      "row_id": 3063,
+      "loinc_name_guess": "Differential panel - Blood"
+    },
+    {
+      "row_id": 3064,
+      "loinc_name_guess": "Auto Differential panel - Blood"
+    },
+    {
+      "row_id": 3065,
+      "loinc_name_guess": "Basophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3066,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3067,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3068,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3069,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 3070,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3071,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3072,
+      "loinc_name_guess": "Lymphocytes/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3073,
+      "loinc_name_guess": "Monocytes/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3074,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood by Automated count"
+    },
+    {
+      "row_id": 3075,
+      "loinc_name_guess": "T-cell subsets panel - Blood by Flow cytometry (FC)"
+    },
+    {
+      "row_id": 3076,
+      "loinc_name_guess": "Cell differential panel - Body fluid"
+    },
+    {
+      "row_id": 3077,
+      "loinc_name_guess": "Cell differential panel - Body fluid"
+    }
+  ],
+  "reflection": "This group consists of leukocyte differential panels and their individual component measurements. Several gotchas stood out: (1) `b-diffi,*` vs `b-kdiffi,*` split cleanly into manual vs automated counts, confirmed both by the `k` (koneellinen) modifier and by the integer-rounded deciles and segmented/band neutrophil splits (`nlt`, `nst`) in `b-diffi,*`; (2) `b-diffi,l-mon` uses the Finnish `L-` (leukocyte denominator) sub-prefix for monocytes alongside `b-diffi,mon`, both sharing the 2-10% reference range; (3) non-standard or undeciphered prefixes like `afer-` (apheresis), `bu-`, and `hc-` had empty `prefix_meaning`, and `b-tdif-fc` had no `LongName` or `analyte_meaning` to disambiguate T-cell subsets vs a flow-cytometric leukocyte differential. Including a dictionary of rare/local specimen prefixes (`afer`, `bu`, `hc`) or parent panel/child linkage in the table would make these non-standard prefixes much easier to resolve."
+}

@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "row_id": 4094,
+      "loinc_name_guess": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4095,
+      "loinc_name_guess": "Trichophyton benhamiae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4096,
+      "loinc_name_guess": "Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4097,
+      "loinc_name_guess": "Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4098,
+      "loinc_name_guess": "Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4099,
+      "loinc_name_guess": "Trichophyton rubrum [Presence] in Specimen"
+    },
+    {
+      "row_id": 4100,
+      "loinc_name_guess": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4101,
+      "loinc_name_guess": "Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4102,
+      "loinc_name_guess": "Trichophyton verrucosum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4103,
+      "loinc_name_guess": "Trichophyton violaceum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4104,
+      "loinc_name_guess": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4105,
+      "loinc_name_guess": "Trichophyton mentagrophytes complex [Presence] in Specimen"
+    },
+    {
+      "row_id": 4106,
+      "loinc_name_guess": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4107,
+      "loinc_name_guess": "Trichophyton rubrum complex [Presence] in Specimen"
+    }
+  ],
+  "reflection": "All 14 rows in group 1092 represent dermatophyte sub-tests (Epidermophyton and Trichophyton species) lacking a specimen prefix in TEST_NAME (many start with a bare hyphen indicating a panel sub-component, e.g., -epidermophytonfloccosum,nukleiinihappo), and all have empty LongName, prefix_meaning, suffix_meaning, and UNIT columns. Two main ambiguities arise here: first, because the Finnish codes give no anatomical site (skin, nail, or hair), the generic LOINC system 'Specimen' had to be used, whereas real LOINC terms for dermatophyte PCR panels sometimes specify 'Skin or Hair or Nail' or 'Specimen'. Second, rows 4099 (-trichophytonrubrum), 4105 (trichophytonmentagrophytescomplex), and 4107 (trichophytonrubrumcomplex) omit any method indicator such as 'nukleiinihappo' or 'nho', even though their n and subject counts suggest they are likely part of the same dermatophyte PCR panel (e.g., 493 results / 467 subjects for both complex rows, and 128 results / 113 subjects across most of the nucleic acid rows); method was omitted for those three to avoid guessing between NAA and culture. Knowing the parent order code (such as Sk-DermaNhO) or the specimen source from the order header would immediately resolve both the specimen and method ambiguities."
+}

@@ -1,0 +1,827 @@
+{
+  "rows": [
+    {
+      "row_id": 877,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -lab-läh is too truncated/administrative (likely laboratorio lähete, lab referral) to identify a laboratory analyte, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 878,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -tb-lh is too truncated/cryptic to identify a specific laboratory analyte, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 879,
+      "omop_concept_id": "3021583",
+      "omop_concept_name": "Cardiolipin Ab [Presence] in Serum",
+      "reasoning": "Cardiolipin Ab bcs acl in 7-acl ; [Presence] bcs no unit or numeric values and no quantitative Cardiolipin Ab U/mL candidate exists ; in Serum bcs standard autoantibody specimen, though no specimen stated in 7-acl",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The 7- prefix and absence of unit, values, or pos_neg_p leave uncertainty about whether the test is quantitative (e.g. IgG/IgM GPL/MPL units) or qualitative."
+        }
+      ]
+    },
+    {
+      "row_id": 880,
+      "omop_concept_id": "3021583",
+      "omop_concept_name": "Cardiolipin Ab [Presence] in Serum",
+      "reasoning": "Cardiolipin Ab bcs acl ; [Presence] bcs no unit or numeric values and no quantitative Cardiolipin Ab U/mL candidate exists ; in Serum bcs standard autoantibody specimen, though no specimen stated in acl",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit, values, or pos_neg_p are present to confirm qualitative [Presence] vs quantitative units."
+        }
+      ]
+    },
+    {
+      "row_id": 881,
+      "omop_concept_id": "3015322",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 1 globulin bcs alfa1-glob ; [Mass/volume] bcs UNIT g/l, value_deciles [1.3..3.1], and reference_ranges AF[1,2] AM[1,2] ; in Serum or Plasma bcs reference range and g/l values fit serum/plasma, though no specimen prefix in code ; by Electrophoresis bcs alpha-1 globulin is an electrophoretic protein fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 882,
+      "omop_concept_id": "3015322",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 1 globulin bcs alfa1-glob ; [Mass/volume] bcs reference_ranges AF[1,2] AM[1,2] matching g/L ; in Serum or Plasma bcs reference range fits serum/plasma, though no specimen prefix in code ; by Electrophoresis bcs alpha-1 globulin is an electrophoretic protein fraction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091762",
+          "reason": "Methodless LOINC candidate since electrophoresis is not explicitly written in alfa1-glob, though it has 0 records."
+        }
+      ]
+    },
+    {
+      "row_id": 883,
+      "omop_concept_id": "3005229",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 2 globulin bcs alfa2-glob ; [Mass/volume] bcs UNIT g/l, value_deciles [5.5..8.8], and reference_ranges AF[5,7] AM[5,7] ; in Serum or Plasma bcs reference range and g/l values fit serum/plasma, though no specimen prefix in code ; by Electrophoresis bcs alpha-2 globulin is an electrophoretic protein fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 884,
+      "omop_concept_id": "3005229",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 2 globulin bcs alfa2-glob ; [Mass/volume] bcs reference_ranges AF[5,7] AM[5,7] matching g/L ; in Serum or Plasma bcs reference range fits serum/plasma, though no specimen prefix in code ; by Electrophoresis bcs alpha-2 globulin is an electrophoretic protein fraction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092292",
+          "reason": "Methodless LOINC candidate since electrophoresis is not explicitly written in alfa2-glob, though it has 0 records."
+        }
+      ]
+    },
+    {
+      "row_id": 885,
+      "omop_concept_id": "37172964",
+      "omop_concept_name": "6-TGN (thioguanine nucleotide) molar concentration in red blood cells",
+      "reasoning": "6-TGN (thioguanine nucleotide) bcs 6-tgn in b-6-tgn ; molar concentration bcs UNIT pmol/02ml (moles per 0.2 ml volume) and no LOINC candidate has [Moles/volume] ; in red blood cells bcs 6-TGN is an intracellular erythrocyte metabolite measured from blood (b- prefix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030951",
+          "reason": "Preferred LOINC concept for RBC 6-TGN if pmol/02ml is a local equivalent for pmol/8x10^8 RBCs ([Entitic substance]), matching deciles 77-363."
+        }
+      ]
+    },
+    {
+      "row_id": 886,
+      "omop_concept_id": "37172964",
+      "omop_concept_name": "6-TGN (thioguanine nucleotide) molar concentration in red blood cells",
+      "reasoning": "6-TGN (thioguanine nucleotide) bcs 6-tgn in b-6-tgn ; molar concentration bcs UNIT umol/l and value_deciles [1.5..6.1], no LOINC candidate has [Moles/volume] ; in red blood cells bcs 6-TGN is measured in erythrocytes from whole blood (b- prefix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44809312",
+          "reason": "Generic SNOMED concept without RBC specimen if the umol/l measurement represents whole blood concentration rather than packed red blood cells."
+        }
+      ]
+    },
+    {
+      "row_id": 887,
+      "omop_concept_id": "3030951",
+      "omop_concept_name": "6-Thioguanine [Entitic substance] in Red Blood Cells",
+      "reasoning": "6-Thioguanine bcs 6-tgn in b-6-tgn ; [Entitic substance] bcs value_deciles [79..386] matching pmol/8x10^8 RBC scale and LOINC preference when unit is absent ; in Red Blood Cells bcs 6-TGN is an intracellular RBC analyte measured from blood (b- prefix)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37172964",
+          "reason": "SNOMED molar concentration concept if the missing unit is pmol/0.2 ml rather than pmol/8x10^8 RBCs."
+        }
+      ]
+    },
+    {
+      "row_id": 888,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs t-cd3 in b-t-cd3 ; [#/volume] bcs UNIT e6/l, value_deciles [368..2255], and reference_ranges AF[742,2750] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 889,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs t-cd3 in b-t-cd3 ; [#/volume] bcs UNIT e9/l, value_deciles [0.43..2.61], and reference_ranges AF[0.7,2.1] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 890,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs t-cd3 in b-t-cd3 ; [#/volume] bcs reference_ranges AF[742,2750] AM[742,2750] matching 10*6/L ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit and 82.24% missing values, though the reference range confirms 10*6/L."
+        }
+      ]
+    },
+    {
+      "row_id": 891,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs beta1-glob ; [Mass/volume] bcs UNIT g/l, value_deciles [3.4..5.1], and reference_ranges AF[4,6] AM[4,6] ; in Serum or Plasma bcs reference range and g/l values fit serum/plasma, though no specimen prefix in code ; by Electrophoresis bcs beta-1 globulin is an electrophoretic protein fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 892,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs beta1-glob ; [Mass/volume] bcs reference_ranges AF[4,6] AM[4,6] matching g/L ; in Serum or Plasma bcs reference range fits serum/plasma, though no specimen prefix in code ; by Electrophoresis bcs beta-1 globulin is an electrophoretic protein fraction",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 893,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs beta2-glob ; [Mass/volume] bcs UNIT g/l, value_deciles [1.7..3.8], and reference_ranges AF[1,3] AM[1,3] ; in Serum or Plasma bcs reference range and g/l values fit serum/plasma, though no specimen prefix in code ; by Electrophoresis bcs beta-2 globulin is an electrophoretic protein fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 894,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs beta2-glob ; [Mass/volume] bcs reference_ranges AF[1,3] AM[1,3] matching g/L ; in Serum or Plasma bcs reference range fits serum/plasma, though no specimen prefix in code ; by Electrophoresis bcs beta-2 globulin is an electrophoretic protein fraction",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 895,
+      "omop_concept_id": "3046294",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anca and analyte_meaning Neutrofiilien sytoplasma-antigeeni, vasta-aineet ; [Titer] bcs pos_neg_p BELOW 87% indicating numeric cutoff limit (e.g. <20 titer) ; in Serum bcs standard ANCA specimen, though no specimen stated in c-anca",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004383",
+          "reason": "c-ANCA titer is typically performed by indirect immunofluorescence, though the method is not stated in c-anca."
+        },
+        {
+          "omop_concept_id": "3036073",
+          "reason": "Possible qualitative [Presence] if results are not reported as titers, though BELOW 87% strongly indicates a quantitative cutoff."
+        }
+      ]
+    },
+    {
+      "row_id": 896,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs vr-ty2 (veriryhmätyypitys, standard blood group typing) in e-vr-ty2 ; [Type] bcs blood group typing test ; in Blood bcs e- prefix (Erythrocyte)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002529",
+          "reason": "If e-vr-ty2 covers ABO grouping without RhD."
+        },
+        {
+          "omop_concept_id": "3015789",
+          "reason": "If e-vr-ty2 represents extended blood group antigen typing."
+        }
+      ]
+    },
+    {
+      "row_id": 897,
+      "omop_concept_id": "3023465",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Gamma globulin bcs gamma-glob ; [Mass/volume] bcs UNIT g/l, value_deciles [2.5..17.9], and reference_ranges AF[5,11] AM[5,11] ; in Serum or Plasma bcs reference range and g/l values fit serum/plasma, though no specimen prefix in code ; by Electrophoresis bcs gamma globulin is an electrophoretic protein fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 898,
+      "omop_concept_id": "3023465",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Gamma globulin bcs gamma-glob ; [Mass/volume] bcs reference_ranges AF[5,11] AM[5,11] matching g/L ; in Serum or Plasma bcs reference range fits serum/plasma, though no specimen prefix in code ; by Electrophoresis bcs gamma globulin is an electrophoretic protein fraction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091526",
+          "reason": "Methodless LOINC candidate since electrophoresis is not explicitly written in gamma-glob, though it has 0 records."
+        }
+      ]
+    },
+    {
+      "row_id": 899,
+      "omop_concept_id": "40759850",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs jo-1 in jo-1-ib ; [Presence] bcs pos_neg_p NEG 100% ; in Serum bcs standard autoantibody specimen, though not stated in code ; by Immunoblot bcs -ib suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 900,
+      "omop_concept_id": "3045723",
+      "omop_concept_name": "Viable cells/cells in Specimen",
+      "reasoning": "Viable cells/cells bcs viabil in ks-viabil (kantasolut, viabiliteetti) ; in Specimen bcs ks- refers to stem cell / progenitor cell specimen rather than plain peripheral blood or marrow",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493667",
+          "reason": "If ks-viabil specifically measures viability of CD34+ cells rather than total nucleated cells in the stem cell product."
+        }
+      ]
+    },
+    {
+      "row_id": 901,
+      "omop_concept_id": "42870555",
+      "omop_concept_name": "Ku Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ku Ab bcs ku-ab in ku-ab(ib) ; [Presence] bcs immunoblot assay with value_missing_p 100 ; in Serum bcs standard autoantibody specimen, though not stated in code ; by Immunoblot bcs (ib) in ku-ab(ib)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No pos_neg_p or unit to verify qualitative vs semi-quantitative reporting, and specimen is unstated in code."
+        }
+      ]
+    },
+    {
+      "row_id": 902,
+      "omop_concept_id": "46236971",
+      "omop_concept_name": "CD34 dose in hematopoietic progenitor cell transfusion [#/mass] per recipient body mass",
+      "reasoning": "CD34 dose in hematopoietic progenitor cell transfusion bcs la-cd34 (leukapheresis CD34) ; [#/mass] per recipient body mass bcs UNIT e6/kg and value_deciles [0.6..4.9]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 903,
+      "omop_concept_id": "3045389",
+      "omop_concept_name": "CD34 cells [#/volume] in Blood from Blood product unit",
+      "reasoning": "CD34 cells bcs cd34 in la-cd34 ; [#/volume] bcs UNIT e9/l and value_deciles [0.352..2.978] ; in Blood from Blood product unit bcs la- prefix (leukapheresis product)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44816730",
+          "reason": "More generic Specimen system if leukapheresis product is not strictly mapped as Blood from Blood product unit."
+        }
+      ]
+    },
+    {
+      "row_id": 904,
+      "omop_concept_id": "36032071",
+      "omop_concept_name": "CD34 cells [#] in Blood product unit",
+      "reasoning": "CD34 cells bcs cd34 in la-cd34-ks ; [#] bcs -ks suffix (kokonaissolumäärä/kokonaissaanto, total cell yield) ; in Blood product unit bcs la- prefix (leukapheresis product)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values are present to confirm total count [#] vs concentration."
+        }
+      ]
+    },
+    {
+      "row_id": 905,
+      "omop_concept_id": "3030044",
+      "omop_concept_name": "CD34 cells/cells in Blood from Blood product unit",
+      "reasoning": "CD34 cells/cells bcs cd34-os (-os = osuus, fraction) in la-cd34-os and UNIT % with value_deciles [0.22..1.75] ; in Blood from Blood product unit bcs la- prefix (leukapheresis product)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026696",
+          "reason": "More generic Specimen system if leukapheresis product is mapped as Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 906,
+      "omop_concept_id": "1470003",
+      "omop_concept_name": "CD3 cells [#/volume] in Hematopoietic progenitor cells from Blood product unit",
+      "reasoning": "CD3 cells bcs t-cd3 in la-t-cd3 ; [#/volume] bcs UNIT e9/l and value_deciles [27.67..60.55] ; in Hematopoietic progenitor cells from Blood product unit bcs la- prefix (leukapheresis HPC product) and high concentrated cell counts",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 907,
+      "omop_concept_id": "3001694",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Specimen",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 in la-t-cd4 and analyte_meaning T-auttajasolujen ; [#/volume] bcs UNIT e9/l and value_deciles [15.35..37.07] ; in Specimen bcs la- (leukapheresis product, concentrated counts not peripheral blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028167",
+          "reason": "in Blood has higher usage, though la- denotes leukapheresis product rather than peripheral blood."
+        }
+      ]
+    },
+    {
+      "row_id": 908,
+      "omop_concept_id": "3038211",
+      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells [#/volume] in Specimen",
+      "reasoning": "CD3+CD8+ (T8 suppressor) cells bcs t-cd8 in la-t-cd8 and analyte_meaning T-estäjäsolujen ; [#/volume] bcs UNIT e9/l and value_deciles [10.77..25.95] ; in Specimen bcs la- (leukapheresis product)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 909,
+      "omop_concept_id": "1175426",
+      "omop_concept_name": "CD3 cells/Lymphocytes in Blood",
+      "reasoning": "CD3 cells/Lymphocytes bcs ly-t-cd3 (ly- = Lymphocyte denominator), UNIT %, value_deciles [56..92], and reference_ranges AF[56,86] ; in Blood bcs standard peripheral blood lymphocyte subset percentage",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022533",
+          "reason": "Much higher OHDSI record_count (793,800 vs 0), though /cells is less specific than /Lymphocytes for ly-t-cd3."
+        }
+      ]
+    },
+    {
+      "row_id": 910,
+      "omop_concept_id": "1175426",
+      "omop_concept_name": "CD3 cells/Lymphocytes in Blood",
+      "reasoning": "CD3 cells/Lymphocytes bcs ly-t-cd3 (ly- = Lymphocyte denominator) and reference_ranges AF[56,86] AM[56,86] matching % of lymphocytes ; in Blood bcs standard peripheral blood lymphocyte subset",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022533",
+          "reason": "Widely used LOINC concept (793,800 records) for CD3 % in Blood, though less specific on the lymphocyte denominator."
+        }
+      ]
+    },
+    {
+      "row_id": 911,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+/CD3+CD8+ cells bcs t-cd4/8 in ly-t-cd4/8 ; [# Ratio] bcs UNIT ratio, value_deciles [0.5..3.6], and reference_ranges AF[0.6,2.8] ; in Blood bcs standard peripheral blood lymphocyte subset ratio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 912,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+/CD3+CD8+ cells bcs t-cd4/8 in ly-t-cd4/8 ; [# Ratio] bcs reference_ranges AF[0.6,2.8] AM[0.6,2.8] ; in Blood bcs standard peripheral blood lymphocyte subset ratio",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 913,
+      "omop_concept_id": "3007302",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Mixed venous blood",
+      "reasoning": "Hemoglobin bcs hb in mb-hb and analyte_meaning Hemoglobiini ; [Mass/volume] bcs UNIT g/l and value_deciles [90..127] ; in Mixed venous blood bcs mb- prefix (mixed venous blood, frequent repeat tests per subject ~11.6)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000963",
+          "reason": "Generic in Blood if mb- is a non-standard local blood prefix rather than mixed venous blood."
+        }
+      ]
+    },
+    {
+      "row_id": 914,
+      "omop_concept_id": "3007302",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Mixed venous blood",
+      "reasoning": "Hemoglobin bcs hb in mb-hb and analyte_meaning Hemoglobiini ; [Mass/volume] bcs standard Finnish hemoglobin unit g/L, though no unit or values in row ; in Mixed venous blood bcs mb- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000963",
+          "reason": "Generic in Blood if mb- is a local blood prefix rather than mixed venous blood."
+        }
+      ]
+    },
+    {
+      "row_id": 915,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in oma-b-hb ; [Mass/volume] bcs UNIT g/l and value_deciles [91..147] ; in Blood bcs -b- in oma-b-hb",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 916,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in oma-b-hb ; [Mass/volume] bcs value_deciles [96..148] matching g/L ; in Blood bcs -b- in oma-b-hb",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 917,
+      "omop_concept_id": "40759864",
+      "omop_concept_name": "PL-12 Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "PL-12 Ab bcs pl-12-ab in pl-12-ab(ib) (ignoring erroneous Placenta prefix_meaning) ; [Presence] bcs immunoblot assay with value_missing_p 100 ; in Serum bcs standard autoantibody specimen, though unstated in code ; by Immunoblot bcs (ib) in pl-12-ab(ib)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 918,
+      "omop_concept_id": "40759863",
+      "omop_concept_name": "PL-7 Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "PL-7 Ab bcs pl-7-ab in pl-7-ab(ib) (ignoring erroneous Placenta prefix_meaning) ; [Presence] bcs pos_neg_p NEG 95% ; in Serum bcs standard autoantibody specimen, though unstated in code ; by Immunoblot bcs (ib) in pl-7-ab(ib)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 919,
+      "omop_concept_id": "3046294",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anc in s-c-anca ; [Titer] bcs UNIT titre, value_deciles [20..320], and reference_ranges AF[0,20] ; in Serum bcs s- prefix ; no method stated in s-c-anca",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 920,
+      "omop_concept_id": "3046294",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anc in s-c-anca ; [Titer] bcs reference_ranges AF[0,20] AM[0,20] and pos_neg_p BELOW 38% (e.g. <20 titer) ; in Serum bcs s- prefix ; no method stated in s-c-anca",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036073",
+          "reason": "16% of records are reported as NEG with 99.68% missing numeric values, though the reference range [0,20] is a titer."
+        }
+      ]
+    },
+    {
+      "row_id": 921,
+      "omop_concept_id": "3036073",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-ancab in s-c-ancab ; [Presence] bcs pos_neg_p NEG 67% with no ABOVE/BELOW and no reference range ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046294",
+          "reason": "If s-c-ancab is reported quantitatively as a titer when positive."
+        }
+      ]
+    },
+    {
+      "row_id": 922,
+      "omop_concept_id": "3004383",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anc in s-c-ancif ; [Titer] bcs UNIT titre, value_deciles [20..1280], and reference_ranges AF[,20] ; in Serum bcs s- prefix ; by Immunofluorescence bcs if suffix in s-c-ancif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 923,
+      "omop_concept_id": "3004383",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anc in s-c-ancif ; [Titer] bcs pos_neg_p BELOW 99% and reference_ranges AF[,20] ; in Serum bcs s- prefix ; by Immunofluorescence bcs if suffix in s-c-ancif",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 924,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code s-kb-lop specifies Serum (s-) but the analyte kb-lop cannot be identified and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 925,
+      "omop_concept_id": "3036588",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-ancab in s-p-ancab ; [Presence] bcs pos_neg_p POS 11%, NEG 46% (57% qualitative) ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043453",
+          "reason": "BELOW 39% indicates many results have a numeric detection limit such as <20 titer."
+        },
+        {
+          "omop_concept_id": "3018030",
+          "reason": "BELOW 39% could also reflect a numeric cutoff in Units/volume (e.g. <2 U/mL)."
+        }
+      ]
+    },
+    {
+      "row_id": 926,
+      "omop_concept_id": "3041067",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ssa-52 in s-ssa-52 ; [Units/volume] bcs UNIT u/ml and value_deciles [1.3..150] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 927,
+      "omop_concept_id": "3041067",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ssa-52 in s-ssa-52 ; [Units/volume] bcs reference_ranges AF[0,7] AM[0,7] and pos_neg_p ABOVE 5%, BELOW 21% matching U/mL ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 928,
+      "omop_concept_id": "3041423",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 60kD Ab bcs ssa-60 in s-ssa-60 ; [Units/volume] bcs UNIT u/ml and value_deciles [2..173] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 929,
+      "omop_concept_id": "3041423",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 60kD Ab bcs ssa-60 in s-ssa-60 ; [Units/volume] bcs reference_ranges AF[0,7] AM[0,7] and pos_neg_p ABOVE 6%, BELOW 23% matching U/mL ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 930,
+      "omop_concept_id": "3021820",
+      "omop_concept_name": "Salmonella paratyphi B H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella paratyphi B H Ab bcs h:b in s-w-h:b ; [Titer] bcs UNIT titre, value_deciles [160..2500], and reference_ranges AF[,320] ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal agglutination test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000250",
+          "reason": "Methodless LOINC concept if w- is treated only as the panel name rather than explicitly stating Agglutination."
+        }
+      ]
+    },
+    {
+      "row_id": 931,
+      "omop_concept_id": "3021820",
+      "omop_concept_name": "Salmonella paratyphi B H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella paratyphi B H Ab bcs h:b in s-w-h:b ; [Titer] bcs reference_ranges AF[,320] and pos_neg_p BELOW 92% ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal agglutination test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000250",
+          "reason": "Methodless LOINC concept if w- is treated only as the panel name rather than explicitly stating Agglutination."
+        }
+      ]
+    },
+    {
+      "row_id": 932,
+      "omop_concept_id": "3044613",
+      "omop_concept_name": "Salmonella typhi H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella typhi H Ab bcs h:d in s-w-h:d ; [Titer] bcs UNIT titre, value_deciles [160..2500], and reference_ranges AF[,320] ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal agglutination test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037615",
+          "reason": "Methodless LOINC concept with 13,150 records if w- is not treated as stating Agglutination."
+        },
+        {
+          "omop_concept_id": "3052884",
+          "reason": "Explicitly names H D antigen (h:d), though 0 records."
+        }
+      ]
+    },
+    {
+      "row_id": 933,
+      "omop_concept_id": "3044613",
+      "omop_concept_name": "Salmonella typhi H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella typhi H Ab bcs h:d in s-w-h:d ; [Titer] bcs reference_ranges AF[,320] and pos_neg_p BELOW 95% ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal agglutination test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037615",
+          "reason": "Methodless LOINC concept with 13,150 records if w- is not treated as stating Agglutination."
+        },
+        {
+          "omop_concept_id": "3052884",
+          "reason": "Explicitly names H D antigen (h:d)."
+        }
+      ]
+    },
+    {
+      "row_id": 934,
+      "omop_concept_id": "3045186",
+      "omop_concept_name": "Salmonella enteritidis H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella enteritidis H Ab bcs h:g.m in s-w-h:g.m ; [Titer] bcs UNIT titre, value_deciles [160..1280], and reference_ranges AF[,320] ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal agglutination test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044323",
+          "reason": "Methodless LOINC concept if w- is treated only as the panel name rather than explicitly stating Agglutination."
+        }
+      ]
+    },
+    {
+      "row_id": 935,
+      "omop_concept_id": "3045186",
+      "omop_concept_name": "Salmonella enteritidis H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella enteritidis H Ab bcs h:g.m in s-w-h:g.m ; [Titer] bcs reference_ranges AF[,320] and pos_neg_p BELOW 96% ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal agglutination test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044323",
+          "reason": "Methodless LOINC concept if w- is treated only as the panel name rather than explicitly stating Agglutination."
+        }
+      ]
+    },
+    {
+      "row_id": 936,
+      "omop_concept_id": "3045198",
+      "omop_concept_name": "Salmonella typhimurium H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella typhimurium H Ab bcs h:i in s-w-h:i ; [Titer] bcs UNIT titre, value_deciles [160..640], and reference_ranges AF[,320] ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal agglutination test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044332",
+          "reason": "Methodless LOINC concept if w- is treated only as the panel name rather than explicitly stating Agglutination."
+        }
+      ]
+    },
+    {
+      "row_id": 937,
+      "omop_concept_id": "3045198",
+      "omop_concept_name": "Salmonella typhimurium H Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella typhimurium H Ab bcs h:i in s-w-h:i ; [Titer] bcs reference_ranges AF[,320] and pos_neg_p BELOW 95% ; in Serum bcs s- prefix ; by Agglutination bcs w- (Widal agglutination test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044332",
+          "reason": "Methodless LOINC concept if w- is treated only as the panel name rather than explicitly stating Agglutination."
+        }
+      ]
+    },
+    {
+      "row_id": 938,
+      "omop_concept_id": "3051553",
+      "omop_concept_name": "Smith extractable nuclear B Ab [Presence] in Serum",
+      "reasoning": "Smith extractable nuclear B Ab bcs sm-b in sm-b-ib ; [Presence] bcs immunoblot assay with value_missing_p 100 ; in Serum bcs standard autoantibody specimen, though unstated in code ; no Immunoblot candidate for Smith B Ab exists so methodless chosen over narrower Line blot",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36303954",
+          "reason": "by Line blot if -ib (immunoblot) is specifically a line blot assay."
+        }
+      ]
+    },
+    {
+      "row_id": 939,
+      "omop_concept_id": "3051565",
+      "omop_concept_name": "Smith extractable nuclear D Ab [Presence] in Serum",
+      "reasoning": "Smith extractable nuclear D Ab bcs sm-d in sm-d-ib ; [Presence] bcs immunoblot assay with value_missing_p 100 ; in Serum bcs standard autoantibody specimen, though unstated in code ; no Immunoblot candidate for Smith D Ab exists so methodless chosen over narrower Line blot",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36303881",
+          "reason": "by Line blot if -ib (immunoblot) is specifically a line blot assay."
+        }
+      ]
+    },
+    {
+      "row_id": 940,
+      "omop_concept_id": "3022533",
+      "omop_concept_name": "CD3 cells/cells in Blood",
+      "reasoning": "CD3 cells/cells bcs t-cd3 in so-t-cd3, UNIT %, and value_deciles [17.2..48.5] (fraction of total cells/leukocytes, not lymphocytes) ; in Blood bcs closest LOINC system available, though so- prefix does not state Blood and no in Specimen candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The so- prefix may represent an apheresis/cell product specimen rather than peripheral blood."
+        }
+      ]
+    },
+    {
+      "row_id": 941,
+      "omop_concept_id": "3014037",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells/cells bcs t-cd4 in so-t-cd4, analyte_meaning T-auttajasolujen, UNIT %, and value_deciles [9.4..23.2] ; in Blood bcs closest LOINC system available, though so- prefix does not state Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The so- prefix may represent an apheresis/cell product specimen rather than peripheral blood."
+        }
+      ]
+    },
+    {
+      "row_id": 942,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "so-t-cd8 with UNIT % and value_deciles [6.1..19.9] (all normal N[68]) measures CD8+ T cells as a percentage of total cells/leukocytes, but the candidate list lacks CD3+CD8+ cells/cells or CD8 cells/Leukocytes (only offering CD8 cells/Lymphocytes in Specimen 21494814, which has the wrong denominator).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 943,
+      "omop_concept_id": "40766175",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ss-a-52 in ss-a-52-ib ; [Presence] bcs pos_neg_p POS 8%, NEG 92% ; in Serum bcs standard autoantibody specimen, though unstated in code ; by Immunoblot bcs -ib suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 944,
+      "omop_concept_id": "40762107",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 60kD Ab bcs ss-a-60 in ss-a-60-ib ; [Presence] bcs pos_neg_p POS 5%, NEG 95% ; in Serum bcs standard autoantibody specimen, though unstated in code ; by Immunoblot bcs -ib suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 945,
+      "omop_concept_id": "40759844",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs ss-b in ss-b-ib ; [Presence] bcs immunoblot assay with value_missing_p 100 ; in Serum bcs standard autoantibody specimen, though unstated in code ; by Immunoblot bcs -ib suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 946,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-vgh-ml indicates a tissue specimen (ts-) but vgh-ml is too truncated/cryptic to identify the analyte, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 947,
+      "omop_concept_id": "3011258",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine",
+      "reasoning": "Bilirubin.total bcs bil in u.-bil-o ; [Presence] bcs -o suffix and pos_neg_p POS 21%, NEG 79% ; in Urine bcs u. prefix ; no method stated in u.-bil-o",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 948,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs hb in v-hb and analyte_meaning Hemoglobiini ; [Mass/volume] bcs value_deciles [109..163] matching g/L ; in Venous blood bcs v- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 949,
+      "omop_concept_id": "42869584",
+      "omop_concept_name": "Hematocrit [Pure volume fraction] of Venous blood by calculation",
+      "reasoning": "Hematocrit bcs hct in v-hct ; [Pure volume fraction] bcs value_deciles [0.33..0.49] (dimensionless fraction 0-1 rather than %) ; of Venous blood bcs v- prefix ; by calculation bcs only venous blood hematocrit candidates in list carry calculation method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034976",
+          "reason": "Much higher OHDSI record_count (232,970 vs 5,970) and target_unit %, if [Volume Fraction] is preferred over [Pure volume fraction]."
+        }
+      ]
+    },
+    {
+      "row_id": 950,
+      "omop_concept_id": "3033705",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Venous blood",
+      "reasoning": "Calcium.ionized bcs ica in v-ica ; [Moles/volume] bcs value_deciles [1.08..1.27] matching mmol/L ; in Venous blood bcs v- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 951,
+      "omop_concept_id": "3041473",
+      "omop_concept_name": "Sodium [Moles/volume] in Venous blood",
+      "reasoning": "Sodium bcs na in v-na and analyte_meaning Natrium ; [Moles/volume] bcs value_deciles [130..142] matching mmol/L ; in Venous blood bcs v- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 952,
+      "omop_concept_id": "3028269",
+      "omop_concept_name": "Bacteria identified in Vaginal fluid by Aerobe culture",
+      "reasoning": "Bacteria identified bcs routine vaginal culture vagicul ; in Vaginal fluid bcs vagi- in vagicul ; by Aerobe culture bcs cul in vagicul and standard LOINC vaginal culture concept (no generic Microorganism identified in Vaginal fluid by Culture candidate)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4056388",
+          "reason": "SNOMED concept Organism isolated in vaginal swab by culture avoids assuming aerobe bacteria specifically."
+        },
+        {
+          "omop_concept_id": "3024461",
+          "reason": "LOINC Microorganism identified in Specimen by Culture avoids assuming aerobe bacteria, though loses vaginal specimen."
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 1021 Reflection\n\n- **Mapped vs. unmapped:** Out of 76 rows, 72 were mapped and 4 were left unmapped (`877 -lab-läh`, `878 -tb-lh`, `924 s-kb-lop`, `946 ts-vgh-ml`, and `942 so-t-cd8`). Three of the unmapped codes (`-lab-läh`, `-tb-lh`, `ts-vgh-ml`, plus `s-kb-lop`) are cryptic/local administrative or truncated abbreviations whose analytes cannot be identified.\n- **Candidate list gaps:**\n  - `942 so-t-cd8` (`%`, deciles 6.1–19.9, all normal) could not be mapped safely because the pooled candidate list contained `CD8 cells/Lymphocytes in Specimen` (`21494814`) but lacked `CD3+CD8+ (T8 suppressor) cells/cells` or `CD8 cells/Leukocytes` (`%`). Mapping a leukocyte-denominator percentage to a lymphocyte-denominator concept would misclassify normal results as low.\n  - `885`/`886 b-6-tgn` (`pmol/02ml`, `umol/l`) had no LOINC `[Moles/volume]` candidate in RBCs/Blood, requiring fallback to SNOMED (`37172964`), while `887` (no unit) mapped to LOINC `[Entitic substance]` (`3030951`).\n  - `938 sm-b-ib` and `939 sm-d-ib` lacked `by Immunoblot` LOINC candidates (only `by Line blot` or methodless).\n  - `952 vagicul` lacked a generic LOINC `Microorganism identified in Vaginal fluid by Culture` candidate.\n- **Misleading automated annotations:** `prefix_meaning` misdecoded `pl-7-ab(ib)` and `pl-12-ab(ib)` as `Placenta`, and `suffix_meaning` misdecoded `v-na` as `Native preparation`. These were properly overridden by the code names and value distributions."
+}

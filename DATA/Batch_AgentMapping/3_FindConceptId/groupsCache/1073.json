@@ -1,0 +1,739 @@
+{
+  "rows": [
+    {
+      "row_id": 3288,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Adenovirus IgG Ab concept in Cerebral spinal fluid; candidates only include Adenovirus Ab [Units/volume] in Cerebral spinal fluid (3038217, missing IgG) or Adenovirus IgG Ab in Serum (3010959, wrong specimen), while BELOW 93% indicates quantitative reporting.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3289,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Coxsackievirus B5 IgG Ab concept in Cerebral spinal fluid; candidates only include un-subtyped Coxsackievirus B5 Ab [Units/volume] in Cerebral spinal fluid (3023555) without IgG specificity.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3290,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Enterovirus IgG Ab [Units/volume] in Cerebral spinal fluid; only Enterovirus IgG Ab [Presence] in Cerebral spinal fluid by Immunoassay (42868499) is present, which conflicts with quantitative BELOW 95% reporting.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3291,
+      "omop_concept_id": "3001651",
+      "omop_concept_name": "Herpes virus 6 IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes virus 6 IgG Ab bcs LongName 'Human herpesvirus-6, IgG-vasta-aineet' ; [Units/volume] bcs pos_neg_p 'BELOW 96%' indicating censored quantitative values ; in Cerebral spinal fluid bcs prefix 'li-' and LongName 'Li-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3292,
+      "omop_concept_id": "3034368",
+      "omop_concept_name": "Herpes virus 6 IgM Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Herpes virus 6 IgM Ab bcs LongName 'Human herpesvirus-6, IgM-vasta-aineet' ; [Presence] bcs pos_neg_p 'NEG 98%' ; in Cerebral spinal fluid bcs prefix 'li-' and LongName 'Li-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3293,
+      "omop_concept_id": "3003400",
+      "omop_concept_name": "Herpes simplex virus IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus IgG Ab bcs LongName 'Herpes simplex -virus, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'eiu' and deciles [1..5] ; in Cerebral spinal fluid bcs prefix 'li-' and LongName 'Li-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3294,
+      "omop_concept_id": "3003400",
+      "omop_concept_name": "Herpes simplex virus IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus IgG Ab bcs LongName 'Herpes simplex -virus, IgG-vasta-aineet' ; [Units/volume] bcs pos_neg_p 'BELOW 88%' indicating censored quantitative values ; in Cerebral spinal fluid bcs prefix 'li-' and LongName 'Li-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3295,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Influenza virus A IgG Ab [Units/volume] in Cerebral spinal fluid; candidate 3048553 is [Mass/volume] (target_unit g/L) which is incompatible with viral IgG EIU censoring (BELOW 87%), and 3014742 lacks IgG.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3296,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Influenza virus B IgG Ab [Units/volume] in Cerebral spinal fluid; candidate 3048901 is [Mass/volume] (target_unit g/L) which is incompatible with viral IgG EIU censoring (BELOW 90%), and 3015828 lacks IgG.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3297,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Parainfluenza virus 1 IgG Ab in Cerebral spinal fluid; candidates in CSF lack IgG (3046808 [Titer], 3043512 [Titer] by CF), while BELOW 85% indicates quantitative units/volume reporting.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3298,
+      "omop_concept_id": "3013027",
+      "omop_concept_name": "Respiratory syncytial virus IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Respiratory syncytial virus IgG Ab bcs LongName 'RS-virus, IgG-vasta-aineet' ; [Units/volume] bcs pos_neg_p 'BELOW 86%' indicating censored quantitative values ; in Cerebral spinal fluid bcs prefix 'li-' and LongName 'Li-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3299,
+      "omop_concept_id": "3010959",
+      "omop_concept_name": "Adenovirus IgG Ab [Units/volume] in Serum",
+      "reasoning": "Adenovirus IgG Ab bcs LongName 'Adenovirus, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'eiu' and deciles [29..123] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3300,
+      "omop_concept_id": "3020215",
+      "omop_concept_name": "Chikungunya virus Ab [Presence] in Serum",
+      "reasoning": "Chikungunya virus Ab bcs LongName 'Chikungunya-virus, vasta-aineet' ; [Presence] bcs no unit or values and N[7] flags with [Presence] most common in OHDSI ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031880",
+          "reason": "Evidence_level is name with no pos_neg_p or values, so titer reporting cannot be excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 3301,
+      "omop_concept_id": "3015635",
+      "omop_concept_name": "Cytomegalovirus IgM Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgM Ab bcs LongName 'Cytomegalovirus, IgM-vasta-aineet' ; [Units/volume] bcs UNIT 'u/ml' and deciles [6.02..53] ; in Serum or Plasma bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3302,
+      "omop_concept_id": "3013332",
+      "omop_concept_name": "Cytomegalovirus IgM Ab [Presence] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgM Ab bcs LongName 'Cytomegalovirus, IgM-vasta-aineet' ; [Presence] bcs pos_neg_p 'POS 7%, NEG 81%' (88% qualitative) and value_missing_p 99.04 ; in Serum or Plasma bcs prefix 's-' and LongName 'S -'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015635",
+          "reason": "0.96% of records have numeric values [5.28..29.5], BELOW 5%, and reference range AF[,18]."
+        }
+      ]
+    },
+    {
+      "row_id": 3303,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Coxsackievirus B5 IgG Ab concept in Serum; candidate 3025154 is un-subtyped Coxsackievirus B5 Ab [Units/volume] in Serum without IgG specificity.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3304,
+      "omop_concept_id": "3010130",
+      "omop_concept_name": "Cytomegalovirus IgG Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgG Ab bcs TEST_NAME 'iggvasta-aineet' and 'cytomegalovirus' ; [Units/volume] bcs standard Finnish quantitative reporting for CMV IgG and pos_neg_p 'ABOVE 6%, BELOW 20%' (only 15% POS+NEG) ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016816",
+          "reason": "No unit or numeric values are present (value_missing_p 100) and 15% of results are POS/NEG with A[12] flags."
+        }
+      ]
+    },
+    {
+      "row_id": 3305,
+      "omop_concept_id": "3013332",
+      "omop_concept_name": "Cytomegalovirus IgM Ab [Presence] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus IgM Ab bcs TEST_NAME 'igmvasta-aineet' and 'cytomegalovirus' ; [Presence] bcs pos_neg_p 'POS 4%, NEG 71%', value_missing_p 100, and N/A flags only ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015635",
+          "reason": "POS+NEG is 75% (below 80%) and BELOW 2% indicates occasional numeric cutoff results."
+        }
+      ]
+    },
+    {
+      "row_id": 3306,
+      "omop_concept_id": "3016472",
+      "omop_concept_name": "Cytomegalovirus Ab [Presence] in Serum or Plasma",
+      "reasoning": "Cytomegalovirus Ab bcs TEST_NAME 'cytomegalovirus,vasta-aineet' ; [Presence] bcs no unit or values (value_missing_p 100) and highest OHDSI usage among total Ab concepts ; in Serum or Plasma bcs prefix 's-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009594",
+          "reason": "Evidence_level is name with no pos_neg_p, so quantitative units/volume cannot be excluded."
+        },
+        {
+          "omop_concept_id": "3022158",
+          "reason": "Total CMV antibodies may also be reported as a titer."
+        }
+      ]
+    },
+    {
+      "row_id": 3307,
+      "omop_concept_id": "3009677",
+      "omop_concept_name": "Dengue virus Ab [Presence] in Serum",
+      "reasoning": "Dengue virus Ab bcs LongName 'Denguevirus, vasta-aineet' ; [Presence] bcs no unit or values (value_missing_p 100), N[10] flags, and only concept with OHDSI usage ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002484",
+          "reason": "Evidence_level is name with no pos_neg_p, so quantitative units/volume cannot be excluded."
+        },
+        {
+          "omop_concept_id": "3029206",
+          "reason": "Antibody screening may also be reported as a titer."
+        }
+      ]
+    },
+    {
+      "row_id": 3308,
+      "omop_concept_id": "3007635",
+      "omop_concept_name": "Dengue virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "Dengue virus IgG Ab bcs LongName 'Denguevirus, IgG-vasta-aineet' ; [Units/volume] bcs pos_neg_p 'ABOVE 3%, BELOW 84%' (87% censored quantitative) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025799",
+          "reason": "No unit is recorded, so censored titer reporting cannot be completely ruled out."
+        }
+      ]
+    },
+    {
+      "row_id": 3309,
+      "omop_concept_id": "3027721",
+      "omop_concept_name": "Dengue virus IgM Ab [Presence] in Serum",
+      "reasoning": "Dengue virus IgM Ab bcs LongName 'Denguevirus, IgM-vasta-aineet' ; [Presence] bcs pos_neg_p 'POS 7%, NEG 89%' (96% qualitative) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3310,
+      "omop_concept_id": "3016284",
+      "omop_concept_name": "Epstein Barr virus nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Epstein Barr virus nuclear Ab bcs LongName 'Epstein-Barrin virus, tuma-antigeeni, vasta-aineet' ; [Units/volume] bcs UNIT 'u/ml' and deciles [53..514] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3311,
+      "omop_concept_id": "3001820",
+      "omop_concept_name": "Epstein Barr virus nuclear Ab [Presence] in Serum",
+      "reasoning": "Epstein Barr virus nuclear Ab bcs LongName 'Epstein-Barrin virus, tuma-antigeeni, vasta-aineet' ; [Presence] bcs value_missing_p 97.66, A[95] flags without H/L, and POS 14%, NEG 6% ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016284",
+          "reason": "pos_neg_p also shows ABOVE 7%, BELOW 3% and 2.34% of records have numeric values."
+        }
+      ]
+    },
+    {
+      "row_id": 3312,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code specifies EBV IgM ('S -Epstein-Barrin virus, IgM-vasta-aineet') without naming the target antigen (capsid, nuclear, or early), and no generic Epstein Barr virus IgM Ab concept exists in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3313,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code specifies EBV IgM ('S -Epstein-Barrin virus, IgM-vasta-aineet') without naming the target antigen (capsid, nuclear, or early), and no generic Epstein Barr virus IgM Ab concept exists in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3314,
+      "omop_concept_id": "3007080",
+      "omop_concept_name": "Epstein Barr virus nuclear IgG Ab [Units/volume] in Serum",
+      "reasoning": "Epstein Barr virus nuclear IgG Ab bcs LongName 'Eppstein-Barrin virus, tuma-antigeeni, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'u/ml' and deciles [24.7..490] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3315,
+      "omop_concept_id": "3007080",
+      "omop_concept_name": "Epstein Barr virus nuclear IgG Ab [Units/volume] in Serum",
+      "reasoning": "Epstein Barr virus nuclear IgG Ab bcs LongName 'Eppstein-Barrin virus, tuma-antigeeni, IgG-vasta-aineet' ; [Units/volume] bcs pos_neg_p 'ABOVE 54%, BELOW 36%' (90% quantitative) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3316,
+      "omop_concept_id": "3048929",
+      "omop_concept_name": "Epstein Barr virus Ab [Presence] in Serum",
+      "reasoning": "Epstein Barr virus Ab bcs TEST_NAME 'epstein-barrinvirus,vasta-aineet' ; [Presence] bcs no unit or values (value_missing_p 100), N[39] flags, and highest OHDSI usage ; in Serum bcs prefix 's-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022222",
+          "reason": "Evidence_level is name with no pos_neg_p, so quantitative units/volume cannot be excluded."
+        },
+        {
+          "omop_concept_id": "3053307",
+          "reason": "Total EBV antibodies may also be reported as a titer."
+        }
+      ]
+    },
+    {
+      "row_id": 3317,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code specifies EBV IgG ('epstein-barrvirus,iggvasta-aineet') without naming the target antigen (capsid, nuclear, or early), and no generic Epstein Barr virus IgG Ab concept exists in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3318,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code specifies EBV IgM ('epstein-barrvirus,igmvasta-aineet') without naming the target antigen (capsid, nuclear, or early), and no generic Epstein Barr virus IgM Ab concept exists in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3319,
+      "omop_concept_id": "3048929",
+      "omop_concept_name": "Epstein Barr virus Ab [Presence] in Serum",
+      "reasoning": "Epstein Barr virus Ab bcs TEST_NAME 'epstein-barrvirus,vasta-aineet' ; [Presence] bcs no unit or values (value_missing_p 100) and highest OHDSI usage ; in Serum bcs prefix 's-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022222",
+          "reason": "Evidence_level is name with no pos_neg_p, so quantitative units/volume cannot be excluded."
+        },
+        {
+          "omop_concept_id": "3053307",
+          "reason": "Total EBV antibodies may also be reported as a titer."
+        }
+      ]
+    },
+    {
+      "row_id": 3320,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Enterovirus IgG Ab [Units/volume] in Serum; candidate 3007647 lacks IgG and candidate 42868500 is [Presence] by Immunoassay which is incompatible with UNIT 'eiu' and deciles [13..90].",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3321,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Enterovirus IgG Ab [Units/volume] in Serum; candidate 3007647 lacks IgG and candidate 42868500 is [Presence] by Immunoassay which conflicts with BELOW 82% quantitative reporting.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3322,
+      "omop_concept_id": "3003122",
+      "omop_concept_name": "Herpes virus 6 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes virus 6 IgG Ab bcs LongName 'Human herpesvirus-6, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'eiu' and deciles [26..149] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3323,
+      "omop_concept_id": "3003122",
+      "omop_concept_name": "Herpes virus 6 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes virus 6 IgG Ab bcs LongName 'Human herpesvirus-6, IgG-vasta-aineet' ; [Units/volume] bcs pos_neg_p 'ABOVE 29%, BELOW 39%' (68% quantitative) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3324,
+      "omop_concept_id": "3012208",
+      "omop_concept_name": "Herpes simplex virus 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 1 IgG Ab bcs LongName 'Herpes simplex -virus tyyppi 1, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'eiu' and deciles [38..154] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3325,
+      "omop_concept_id": "3012208",
+      "omop_concept_name": "Herpes simplex virus 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 1 IgG Ab bcs LongName 'Herpes simplex -virus tyyppi 1, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'index' (arbitrary immunoassay units vs cutoff AF[,0.9], as available [Ratio] candidates specify --1st specimen/2nd specimen) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is 'index' (calibrator ratio), whereas no plain [Ratio] candidate without '--1st specimen/2nd specimen' is available."
+        }
+      ]
+    },
+    {
+      "row_id": 3326,
+      "omop_concept_id": "3012208",
+      "omop_concept_name": "Herpes simplex virus 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 1 IgG Ab bcs LongName 'Herpes simplex -virus tyyppi 1, IgG-vasta-aineet' ; [Units/volume] bcs numeric deciles [0.1..54] and pos_neg_p 'ABOVE 8%, BELOW 36%' (44% censored quantitative, POS+NEG only 41%) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009088",
+          "reason": "value_missing_p is 86.56 and 41% of records are reported as POS/NEG."
+        }
+      ]
+    },
+    {
+      "row_id": 3327,
+      "omop_concept_id": "3025146",
+      "omop_concept_name": "Herpes simplex virus 2 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 2 IgG Ab bcs LongName 'Herpes simplex -virus tyyppi 2, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'eiu' and deciles [34..152] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3328,
+      "omop_concept_id": "3025146",
+      "omop_concept_name": "Herpes simplex virus 2 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 2 IgG Ab bcs LongName 'Herpes simplex -virus tyyppi 2, IgG-vasta-aineet' ; [Units/volume] bcs numeric deciles [0.84..84] and pos_neg_p 'ABOVE 2%, BELOW 54%' (56% censored quantitative) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3329,
+      "omop_concept_id": "3015147",
+      "omop_concept_name": "Influenza virus A IgG Ab [Units/volume] in Serum",
+      "reasoning": "Influenza virus A IgG Ab bcs LongName 'Influenssa A -virus, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'eiu' and deciles [44..151] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3330,
+      "omop_concept_id": "3016413",
+      "omop_concept_name": "Influenza virus B IgG Ab [Units/volume] in Serum",
+      "reasoning": "Influenza virus B IgG Ab bcs LongName 'Influenssa B -virus, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'eiu' and deciles [28..146] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3331,
+      "omop_concept_id": "3013927",
+      "omop_concept_name": "Measles virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "Measles virus IgG Ab bcs LongName 'Tuhkarokkovirus, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'au/ml' and deciles [12.1..215] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3332,
+      "omop_concept_id": "3013137",
+      "omop_concept_name": "Measles virus IgG Ab [Titer] in Serum",
+      "reasoning": "Measles virus IgG Ab bcs LongName 'Tuhkarokkovirus, IgG-vasta-aineet' ; [Titer] bcs UNIT 'titre' and serial-dilution deciles [320..10240] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3333,
+      "omop_concept_id": "3013339",
+      "omop_concept_name": "Measles virus IgG Ab [Presence] in Serum",
+      "reasoning": "Measles virus IgG Ab bcs LongName 'Tuhkarokkovirus, IgG-vasta-aineet' ; [Presence] bcs pos_neg_p 'POS 63%, NEG 6%' (69%), value_missing_p 98.53, and N/A flags only ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013927",
+          "reason": "pos_neg_p includes ABOVE 19%, BELOW 2% indicating some quantitative results without unit."
+        },
+        {
+          "omop_concept_id": "3013137",
+          "reason": "ABOVE 19% could also reflect upper-censored antibody titers."
+        }
+      ]
+    },
+    {
+      "row_id": 3334,
+      "omop_concept_id": "3035903",
+      "omop_concept_name": "Mumps virus Ab [Presence] in Serum",
+      "reasoning": "Mumps virus Ab bcs LongName 'Sikotautivirus, vasta-aineet' ; [Presence] bcs no unit or values (value_missing_p 100), N[58] flags, and highest OHDSI usage ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027119",
+          "reason": "Evidence_level is name with no pos_neg_p, so titer reporting cannot be excluded."
+        },
+        {
+          "omop_concept_id": "3018027",
+          "reason": "Evidence_level is name with no pos_neg_p, so units/volume reporting cannot be excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 3335,
+      "omop_concept_id": "3028498",
+      "omop_concept_name": "Mumps virus IgG Ab [Presence] in Serum",
+      "reasoning": "Mumps virus IgG Ab bcs LongName 'Sikotautivirus, IgG-vasta-aineet' ; [Presence] bcs pos_neg_p 'POS 37%, NEG 16%' (53% qualitative), value_missing_p 92.39, and N/A flags only ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018867",
+          "reason": "pos_neg_p includes ABOVE 14%, BELOW 20% and 7.61% of records carry numeric values."
+        },
+        {
+          "omop_concept_id": "3024981",
+          "reason": "Quantitative subset could also represent titers."
+        }
+      ]
+    },
+    {
+      "row_id": 3336,
+      "omop_concept_id": "3011268",
+      "omop_concept_name": "Mumps virus IgM Ab [Presence] in Serum",
+      "reasoning": "Mumps virus IgM Ab bcs LongName 'Sikotautivirus, IgM-vasta-aineet' ; [Presence] bcs pos_neg_p 'POS 3%, NEG 85%' (88% qualitative) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3337,
+      "omop_concept_id": "3006120",
+      "omop_concept_name": "Parvovirus B19 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Parvovirus B19 IgG Ab bcs LongName 'Parvovirus, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'index' with deciles [10..43] above cutoff AF[0,0.9] (available [Ratio] candidates specify --1st specimen/2nd specimen) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is 'index', whereas no plain [Ratio] candidate without '--1st specimen/2nd specimen' is available."
+        }
+      ]
+    },
+    {
+      "row_id": 3338,
+      "omop_concept_id": "3009550",
+      "omop_concept_name": "Parvovirus B19 IgG Ab [Titer] in Serum",
+      "reasoning": "Parvovirus B19 IgG Ab bcs LongName 'Parvovirus, IgG-vasta-aineet' ; [Titer] bcs UNIT 'titre' and serial-dilution deciles [200..1600] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3339,
+      "omop_concept_id": "3006120",
+      "omop_concept_name": "Parvovirus B19 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Parvovirus B19 IgG Ab bcs LongName 'Parvovirus, IgG-vasta-aineet' ; [Units/volume] bcs pos_neg_p 'ABOVE 11%, BELOW 48%' (59% quantitative) and reference range AF[0,0.9] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009550",
+          "reason": "Upper deciles [200..1600] suggest a mixture including titer values."
+        },
+        {
+          "omop_concept_id": "3006410",
+          "reason": "29% of records are reported as POS/NEG."
+        }
+      ]
+    },
+    {
+      "row_id": 3340,
+      "omop_concept_id": "3006120",
+      "omop_concept_name": "Parvovirus B19 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Parvovirus B19 IgG Ab bcs TEST_NAME 'parvovirus,iggvasta-aineet' ; [Units/volume] bcs numeric reference range AF[,2] and pos_neg_p 'ABOVE 4%, BELOW 21%' ; in Serum bcs prefix 's-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006410",
+          "reason": "value_missing_p is 100 and 58% of records are reported as POS/NEG."
+        }
+      ]
+    },
+    {
+      "row_id": 3341,
+      "omop_concept_id": "3008321",
+      "omop_concept_name": "Parvovirus B19 IgM Ab [Presence] in Serum",
+      "reasoning": "Parvovirus B19 IgM Ab bcs TEST_NAME 'parvovirus,igmvasta-aineet' ; [Presence] bcs pos_neg_p 'NEG 74%' and value_missing_p 100 ; in Serum bcs prefix 's-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026515",
+          "reason": "NEG is 74% (below 80%) and no unit is recorded, so quantitative reporting cannot be excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 3342,
+      "omop_concept_id": "3007221",
+      "omop_concept_name": "Parvovirus B19 Ab [Units/volume] in Serum",
+      "reasoning": "Parvovirus B19 Ab bcs TEST_NAME 'parvovirus,vasta-aineet' ; [Units/volume] bcs only plain total-Ab candidate without method in Serum (no unit or values in row) ; in Serum bcs prefix 's-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Evidence_level is name with N[9] flags and no pos_neg_p, so qualitative [Presence] may be right though not in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 3343,
+      "omop_concept_id": "3035523",
+      "omop_concept_name": "Parainfluenza virus 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Parainfluenza virus 1 IgG Ab bcs LongName 'Parainfluenssa 1 -virus, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'eiu' and deciles [51..146] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3344,
+      "omop_concept_id": "42868545",
+      "omop_concept_name": "Hantavirus puumala IgG Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "Hantavirus puumala IgG Ab bcs TEST_NAME 'puumalavirus,iggvasta-aineet' ; [Presence] bcs pos_neg_p 'POS 16%, NEG 55%' (71% qualitative) and value_missing_p 100 ; in Serum or Plasma bcs prefix 's-' ; by Immunofluorescence bcs only LOINC [Presence] candidates include a method (IFT is standard in Finland)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007471",
+          "reason": "pos_neg_p includes BELOW 9% and no method is stated in TEST_NAME."
+        },
+        {
+          "omop_concept_id": "37173653",
+          "reason": "SNOMED qualitative concept fits 71% POS/NEG without specifying Immunofluorescence (though it mentions immunoassay)."
+        }
+      ]
+    },
+    {
+      "row_id": 3345,
+      "omop_concept_id": "42868544",
+      "omop_concept_name": "Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Immunofluorescence",
+      "reasoning": "Hantavirus puumala IgM Ab bcs TEST_NAME 'puumalavirus,igmvasta-aineet' ; [Presence] bcs pos_neg_p 'POS 12%, NEG 79%' (91% qualitative) ; in Serum or Plasma bcs prefix 's-' ; by Immunofluorescence bcs no method-free LOINC [Presence] candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964760",
+          "reason": "Method is not stated in TEST_NAME, so Line blot is also a candidate for [Presence]."
+        }
+      ]
+    },
+    {
+      "row_id": 3346,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no un-subtyped Hantavirus puumala Ab concept; candidates only include IgG, IgM, or IgG+IgM Ab (3021990), while the row has no unit, values, or pos_neg_p.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3347,
+      "omop_concept_id": "3028479",
+      "omop_concept_name": "European tick borne encephalitis virus Ab [Units/volume] in Serum",
+      "reasoning": "European tick borne encephalitis virus Ab bcs TEST_NAME 'puutiaisenkefaliittivirus,vasta-aineet' ; [Units/volume] bcs standard Finnish TBE serology reporting when no unit/values are present ; in Serum bcs prefix 's-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017588",
+          "reason": "Evidence_level is name with no values or pos_neg_p, so titer reporting cannot be excluded."
+        },
+        {
+          "omop_concept_id": "1469824",
+          "reason": "Qualitative/interpretive reporting is also possible when no numeric values are present."
+        }
+      ]
+    },
+    {
+      "row_id": 3348,
+      "omop_concept_id": "3028491",
+      "omop_concept_name": "Respiratory syncytial virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "Respiratory syncytial virus IgG Ab bcs analyte_meaning 'RS-virus, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'eiu' and deciles [37..89] ; in Serum bcs prefix 's-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3349,
+      "omop_concept_id": "3010937",
+      "omop_concept_name": "Rubella virus Ab [Presence] in Serum",
+      "reasoning": "Rubella virus Ab bcs LongName 'Vihurirokkovirus, vasta-aineet' ; [Presence] bcs no unit or values (value_missing_p 100), N[112] flags, and highest OHDSI usage ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016461",
+          "reason": "Evidence_level is name with no pos_neg_p, so quantitative units/volume cannot be excluded."
+        },
+        {
+          "omop_concept_id": "3028572",
+          "reason": "Total rubella antibodies may also be reported as a titer."
+        }
+      ]
+    },
+    {
+      "row_id": 3350,
+      "omop_concept_id": "3016999",
+      "omop_concept_name": "Rubella virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "Rubella virus IgG Ab bcs LongName 'Vihurirokkovirus, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'iu/ml' and deciles [16..180] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3351,
+      "omop_concept_id": "3016999",
+      "omop_concept_name": "Rubella virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "Rubella virus IgG Ab bcs LongName 'Vihurirokkovirus, IgG-vasta-aineet' ; [Units/volume] bcs pos_neg_p 'ABOVE 23%, BELOW 40%' (63% censored quantitative) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3352,
+      "omop_concept_id": "3009308",
+      "omop_concept_name": "Rubella virus IgM Ab [Presence] in Serum",
+      "reasoning": "Rubella virus IgM Ab bcs LongName 'Vihurirokkovirus, IgM-vasta-aineet' ; [Presence] bcs pos_neg_p 'NEG 89%' (89% qualitative) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3353,
+      "omop_concept_id": "3017889",
+      "omop_concept_name": "European tick borne encephalitis virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "European tick borne encephalitis virus IgG Ab bcs LongName 'Puutiaisaivokuumevirus, IgG-vasta-aineet' ; [Units/volume] bcs UNIT 'ru/ml' and deciles [19..160] ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3354,
+      "omop_concept_id": "3017889",
+      "omop_concept_name": "European tick borne encephalitis virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "European tick borne encephalitis virus IgG Ab bcs LongName 'Puutiaisaivokuumevirus, IgG-vasta-aineet' ; [Units/volume] bcs reference_ranges 'AF[,16] AM[,16]' and pos_neg_p 'ABOVE 3%, BELOW 43%' (46% censored quantitative vs 27% POS/NEG) ; in Serum bcs prefix 's-' and LongName 'S -'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3355,
+      "omop_concept_id": "3016065",
+      "omop_concept_name": "Varicella zoster virus IgM Ab [Presence] in Serum",
+      "reasoning": "Varicella zoster virus IgM Ab bcs TEST_NAME 'vesirokkovirus,igmvasta-aineet' ; [Presence] bcs pos_neg_p 'NEG 30%' (no ABOVE/BELOW) and value_missing_p 100 ; in Serum bcs prefix 's-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005245",
+          "reason": "NEG is only 30% (below 80%) and [Units/volume] is equally used in OHDSI."
+        },
+        {
+          "omop_concept_id": "3037456",
+          "reason": "VZV IgM may also be reported as a titer."
+        }
+      ]
+    },
+    {
+      "row_id": 3356,
+      "omop_concept_id": "3004655",
+      "omop_concept_name": "Varicella zoster virus Ab [Presence] in Serum",
+      "reasoning": "Varicella zoster virus Ab bcs TEST_NAME 'vesirokkovirus,vasta-aineet' ; [Presence] bcs no unit or values (value_missing_p 100), N[16] flags, and highest OHDSI usage ; in Serum bcs prefix 's-'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019014",
+          "reason": "Evidence_level is name with no pos_neg_p, so quantitative units/volume cannot be excluded."
+        },
+        {
+          "omop_concept_id": "3014148",
+          "reason": "Total VZV antibodies may also be reported as a titer."
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 1073 Summary\n\n- **Mapped (56 / 69 rows):** Most serum viral serologies (`s-adenabg`, `s-cmvabm`, `s-dengabg/m`, `s-ebnaab`, `s-ebvnabg`, `s-hhv6abg`, `s-hsv1abg`, `s-hsv2abg`, `s-infaabg`, `s-infbabg`, `s-morbabg`, `s-paroabm`, `s-parvabg`, `s-pin1abg`, `s-rsvabg`, `s-rubeabg/m`, `s-tbeabg`) and selected CSF viral serologies (`li-hhv6abg`, `li-hhv6abm`, `li-hsvabg`, `li-rsvabg`) mapped cleanly. `pos_neg_p` (`POS`/`NEG` >=80% vs `ABOVE`/`BELOW` >=50%) was critical for separating qualitative `[Presence]` rows from unitless quantitative `[Units/volume]` rows (e.g., `s-cmvabm` 3301 vs 3302, `s-hsv2abg` 3328, `s-rubeabg` 3351).\n\n- **Unmapped due to missing exact concepts (13 / 69 rows):**\n  - **CSF IgG `[Units/volume]` gaps:** `li-adenabg` (3288), `li-cob5abg` (3289), `li-evirabg` (3290), `li-infaabg` (3295), `li-infbabg` (3296), and `li-pin1abg` (3297) all represent quantitative (`BELOW 85-95%`) CSF IgG assays, but the candidate list only offered total `Ab` (missing IgG), `[Mass/volume]` (`g/L`, wrong property for viral EIU), or `[Presence] by Immunoassay`.\n  - **Serum Coxsackie B5 / Enterovirus IgG gaps:** `s-cob5abg` (3303) and `s-evirabg` (3320, 3321) lacked `IgG Ab [Units/volume] in Serum`.\n  - **EBV antigen specificity:** `s-ebvabm` (3312, 3313), `s-epstein-barrvirus,iggvasta-aineet` (3317), and `s-epstein-barrvirus,igmvasta-aineet` (3318) do not name a target EBV antigen (capsid vs nuclear vs early), whereas LOINC only provides antigen-specific EBV IgG/IgM concepts.\n  - **Total Puumala virus Ab:** `s-puumalavirus,vasta-aineet` (3346) lacked an un-subtyped `Hantavirus puumala Ab` concept (only IgG, IgM, and IgG+IgM were present).\n\n- **Process & Vocabulary Notes:**\n  - `loinc_name_guess` repeatedly generated `[Ratio]` for `UNIT = index` (`s-hsv1abg` 3325, `s-parvabg` 3337), which only retrieved paired-serum `--1st specimen/2nd specimen` LOINC concepts rather than arbitrary immunoassay unit concepts.\n  - For `Hantavirus puumala` `[Presence]` (3344, 3345), LOINC candidates all included unstated methods (`by Immunofluorescence` or `by Line blot`), forcing a method assumption."
+}

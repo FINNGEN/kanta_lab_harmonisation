@@ -1,0 +1,763 @@
+{
+  "rows": [
+    {
+      "row_id": 631,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code -kvhku1 is too truncated/garbled to identify an analyte or procedure; no unit, values, LongName, or guess present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 632,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs TEST_NAME album ; [Mass/volume] bcs UNIT g/l and deciles 35.2-47.3 ; in Serum or Plasma bcs no specimen stated in code but values 35.2-47.3 g/l fit routine serum or plasma albumin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002000",
+          "reason": "No specimen is stated in TEST_NAME album, so generic in Specimen could apply"
+        }
+      ]
+    },
+    {
+      "row_id": 633,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs TEST_NAME album ; [Mass/volume] bcs UNIT mg/l ; in Serum or Plasma bcs no specimen stated in code and no urine/CSF albumin candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002000",
+          "reason": "No specimen stated in TEST_NAME album and mg/l could represent a non-serum specimen"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT mg/l with no values often indicates urine or CSF albumin, neither of which is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 634,
+      "omop_concept_id": "3027944",
+      "omop_concept_name": "Amphetamines [Presence] in Urine",
+      "reasoning": "Amphetamines bcs TEST_NAME amp ; [Presence] bcs pos_neg_p POS 11% and NEG 79% (90% total) ; in Urine bcs no specimen stated in code, urine assumed for amphetamine screening",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007771",
+          "reason": "No specimen is stated in TEST_NAME amp, so in Specimen avoids assuming Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 635,
+      "omop_concept_id": "3042234",
+      "omop_concept_name": "Platelet aggregation ADP induced [Units/volume] in Blood",
+      "reasoning": "Platelet aggregation ADP induced bcs TEST_NAME b-adp (Multiplate ADP test) ; [Units/volume] bcs UNIT auc and deciles 9-83 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT auc (area under curve) is reported per Multiplate arbitrary units rather than strictly [Units/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 636,
+      "omop_concept_id": "3039998",
+      "omop_concept_name": "Platelet aggregation arachidonate induced [Units/volume] in Blood",
+      "reasoning": "Platelet aggregation arachidonate induced bcs TEST_NAME b-aspi (Multiplate ASPI test) ; [Units/volume] bcs UNIT auc and deciles 7-105 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT auc (area under curve) is reported per Multiplate arbitrary units rather than strictly [Units/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 637,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs kalium in TEST_NAME b-kalium ; [Moles/volume] bcs UNIT mmol/l, deciles 3.5-5.1, and reference_ranges 3.5-4.8 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 638,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs kalium in TEST_NAME b-kalium ; [Moles/volume] bcs deciles 3.6-4.6 and reference_ranges 3.5-4.8 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 639,
+      "omop_concept_id": "3033966",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus (MRSA) DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "MRSA DNA bcs meca/cjamrej (mecA/mecC and MREJ genes) in TEST_NAME b-meca/cjamrej ; [Presence] bcs qualitative gene detection with value_missing_p 100 ; in Specimen bcs no Blood-specific MRSA DNA candidate in list despite prefix b- ; by NAA with probe detection bcs molecular gene target assay",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a Blood-specific MRSA/mecA+mecC+MREJ DNA concept"
+        }
+      ]
+    },
+    {
+      "row_id": 640,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs natrium in TEST_NAME b-natrium ; [Moles/volume] bcs UNIT mmol/l, deciles 131-144, and reference_ranges 137-144 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 641,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs natrium in TEST_NAME b-natrium ; [Moles/volume] bcs deciles 134-143 and reference_ranges 137-144 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 642,
+      "omop_concept_id": "1616714",
+      "omop_concept_name": "Lymphocyte T-cell and B-cell and Natural killer subsets panel - Lower respiratory specimen by Flow cytometry (FC)",
+      "reasoning": "Lymphocyte subsets panel bcs bal in TEST_NAME bl-balfc and value_missing_p 100 ; in Lower respiratory specimen bcs prefix bl- (Bronchoalveolar lavage) ; by Flow cytometry (FC) bcs fc in balfc",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "bl-balfc may represent a broader BAL flow cytometry panel than T/B/NK subsets alone, and no exact BAL panel is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 643,
+      "omop_concept_id": "3002190",
+      "omop_concept_name": "Sodium [Moles/volume] in Dialysis fluid",
+      "reasoning": "Sodium bcs na in TEST_NAME di-na and LongName Di-Natrium ; [Moles/volume] bcs UNIT mmol/l ; in Dialysis fluid bcs prefix di- and prefix_meaning Dialysis fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 644,
+      "omop_concept_id": "3010838",
+      "omop_concept_name": "Calcium [Moles/time] in 24 hour Urine",
+      "reasoning": "Calcium bcs ca in TEST_NAME du-ca and LongName dU-Kalsium ; [Moles/time] bcs UNIT mmol/24h, deciles 1.77-10.71, and reference_ranges 1.3-6.5 ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 645,
+      "omop_concept_id": "3010838",
+      "omop_concept_name": "Calcium [Moles/time] in 24 hour Urine",
+      "reasoning": "Calcium bcs ca in TEST_NAME du-ca and LongName dU-Kalsium ; [Moles/time] bcs UNIT mmol/24h, deciles 1.72-10.8, and reference_ranges 2.5-7.5 ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 646,
+      "omop_concept_id": "3010838",
+      "omop_concept_name": "Calcium [Moles/time] in 24 hour Urine",
+      "reasoning": "Calcium bcs ca in TEST_NAME du-ca and LongName dU-Kalsium ; [Moles/time] bcs reference_ranges 1.2-5.5 and 1.3-6.5 (daily mmol output) ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 647,
+      "omop_concept_id": "3010838",
+      "omop_concept_name": "Calcium [Moles/time] in 24 hour Urine",
+      "reasoning": "Calcium bcs kalsium in TEST_NAME du-kalsium ; [Moles/time] bcs deciles 1.67-9.2 and reference_ranges 1.25-7.5 (24h molar output despite UNIT mmol) ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 648,
+      "omop_concept_id": "3034655",
+      "omop_concept_name": "Protein.monoclonal [Mass/time] in 24 hour Urine by Electrophoresis",
+      "reasoning": "Protein.monoclonal bcs parprot (paraprotein) in TEST_NAME du-parprot ; [Mass/time] bcs typical Finnish 24h urine paraprotein excretion ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine ; by Electrophoresis bcs only LOINC 24h paraprotein concept in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4135426",
+          "reason": "SNOMED 24 hour urine paraprotein output avoids adding Electrophoresis method not stated in code"
+        },
+        {
+          "omop_concept_id": "3029390",
+          "reason": "Without unit or values, mass concentration ([Mass/volume]) cannot be ruled out"
+        }
+      ]
+    },
+    {
+      "row_id": 649,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs calpro2 in TEST_NAME f-calpro2 ; [Mass/mass] bcs UNIT ug/g and deciles 29-1258 ; in Stool bcs prefix f- and prefix_meaning Feces",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 650,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs ca in TEST_NAME fp-ca and LongName fP-Kalsium ; [Moles/volume] bcs UNIT mmol/l, deciles 2.2-2.51, and reference_ranges 2.15-2.51 ; in Serum or Plasma bcs prefix fp- (no --fasting calcium candidate in list)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 651,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs ca in TEST_NAME fp-ca and LongName fP-Kalsium ; [Moles/volume] bcs reference_ranges 2.15-2.51 ; in Serum or Plasma bcs prefix fp- (no --fasting calcium candidate in list)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 652,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME fs-apot is the Finnish fasting serum Apolipoprotein A-I and B panel, but the candidate list contains no Apolipoprotein A-I and B panel (only an A-I, A-II, B, and C panel 40758853)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 653,
+      "omop_concept_id": "42869590",
+      "omop_concept_name": "Oxygen/Gas total [Pure volume fraction] Inhaled gas",
+      "reasoning": "Oxygen/Gas total bcs TEST_NAME happi (oxygen) ; [Pure volume fraction] bcs UNIT % and deciles 26-85 ; Inhaled gas bcs inspired oxygen percentage values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020716",
+          "reason": "Inhaled oxygen concentration is heavily used in OMOP for FiO2 %"
+        },
+        {
+          "omop_concept_id": "3024882",
+          "reason": "Could represent ventilator O2 setting if recorded from a ventilator"
+        }
+      ]
+    },
+    {
+      "row_id": 654,
+      "omop_concept_id": "3005629",
+      "omop_concept_name": "Inhaled oxygen flow rate",
+      "reasoning": "Inhaled oxygen flow rate bcs TEST_NAME happi (oxygen), UNIT l, and deciles 1-6 (typical L/min O2 flow rates)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 655,
+      "omop_concept_id": "3020716",
+      "omop_concept_name": "Inhaled oxygen concentration",
+      "reasoning": "Inhaled oxygen concentration bcs TEST_NAME happi (oxygen) ; no unit or values present to distinguish concentration (%) from flow rate (L/min)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005629",
+          "reason": "Without unit or values, happi could represent oxygen flow rate"
+        },
+        {
+          "omop_concept_id": "42869590",
+          "reason": "Alternative LOINC concept for inspired oxygen fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 656,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs TEST_NAME kalsium ; [Moles/volume] bcs UNIT mmol/l, deciles 2.21-2.49, and reference_ranges 2.15-2.51 ; in Serum or Plasma bcs no specimen stated in code but values and ref range match serum/plasma calcium",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013806",
+          "reason": "No specimen is stated in TEST_NAME kalsium"
+        }
+      ]
+    },
+    {
+      "row_id": 657,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs TEST_NAME kalsium ; [Moles/volume] bcs routine Finnish chemistry SI unit for calcium ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013806",
+          "reason": "No specimen is stated in TEST_NAME kalsium"
+        },
+        {
+          "omop_concept_id": "3005162",
+          "reason": "Could be whole blood calcium (e.g. blood gas)"
+        }
+      ]
+    },
+    {
+      "row_id": 658,
+      "omop_concept_id": "1260014",
+      "omop_concept_name": "Dementia evaluation panel - Cerebral spinal fluid",
+      "reasoning": "Dementia evaluation panel bcs alz in TEST_NAME li-alz (Alzheimer biomarker panel) and value_missing_p 100 ; Cerebral spinal fluid bcs prefix li- and prefix_meaning Cerebrospinal fluid",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091801",
+          "reason": "More specific to amyloid beta 1-42 and 1-40 panel, though lacks Tau/p-Tau"
+        },
+        {
+          "omop_concept_id": "1616462",
+          "reason": "Apolipoprotein E and beta amyloid panel, though ApoE is not usually in Li-Alz"
+        }
+      ]
+    },
+    {
+      "row_id": 659,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME p-apot is the Finnish plasma Apolipoprotein A-I and B panel, but the candidate list contains no Apolipoprotein A-I and B panel (only an A-I, A-II, B, and C panel 40758853)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 660,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in TEST_NAME p-k and LongName P -Kalium ; [Moles/volume] bcs UNIT mmol/l, deciles 3.5-4.6, and reference_ranges 3.3-4.8 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 661,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in TEST_NAME p-k and LongName P -Kalium ; [Moles/volume] bcs deciles 3.3-4.5 and reference_ranges 3.5-4.8 (contradicting UNIT mmol/mol at 0% share) ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 662,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in TEST_NAME p-k and LongName P -Kalium ; [Moles/volume] bcs reference_ranges 3.5-4.8 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 663,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium in TEST_NAME p-kalium ; [Moles/volume] bcs UNIT mmol/l, deciles 3.5-4.6, and reference_ranges 3.3-4.8 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 664,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium in TEST_NAME p-kalium ; [Moles/volume] bcs deciles 3.3-4.5 and reference_ranges 3.3-4.8 (contradicting UNIT mmol/mol at 0% share) ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 665,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium in TEST_NAME p-kalium ; [Moles/volume] bcs reference_ranges 3.3-4.8 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 666,
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel bcs kalium+natrium in TEST_NAME p-kalium+natrium and value_missing_p 100 ; [Moles/volume] bcs standard electrolyte unit ; Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 667,
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel bcs natrium,kalium in TEST_NAME p-natrium,kalium and value_missing_p 100 ; [Moles/volume] bcs standard electrolyte unit ; Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 668,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME pf-ada/s-ada is Pleural fluid to Serum Adenosine deaminase ratio (deciles 0.3-1.8), but no Adenosine deaminase pleural fluid/serum ratio concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 669,
+      "omop_concept_id": "46235078",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Potassium bcs kalium in TEST_NAME pika-kalium ; [Moles/volume] bcs UNIT mmol/l and deciles 3.4-4.5 ; in Serum, Plasma or Blood bcs pika- (rapid/POC) states no specific specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005456",
+          "reason": "Rapid/POC potassium is frequently performed on whole blood"
+        },
+        {
+          "omop_concept_id": "3023103",
+          "reason": "Could be plasma if spun or reported as plasma-equivalent"
+        }
+      ]
+    },
+    {
+      "row_id": 670,
+      "omop_concept_id": "46235784",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Sodium bcs natrium in TEST_NAME pika-natrium ; [Moles/volume] bcs UNIT mmol/l and deciles 133-145 ; in Serum, Plasma or Blood bcs pika- (rapid/POC) states no specific specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000285",
+          "reason": "Rapid/POC sodium is frequently performed on whole blood"
+        },
+        {
+          "omop_concept_id": "3019550",
+          "reason": "Could be plasma if reported as plasma-equivalent"
+        }
+      ]
+    },
+    {
+      "row_id": 671,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME pt-kauvduä is a Carotid artery duplex ultrasound imaging procedure, and the candidate list only contains unilateral pulse waveform measurements or disease screening, not carotid duplex ultrasound",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 672,
+      "omop_concept_id": "37311267",
+      "omop_concept_name": "Weight loss",
+      "reasoning": "Weight loss bcs laihdu (laihtuminen) in TEST_NAME pt-laihdu and prefix_meaning Patient ; no unit or numeric values present to specify amount or percentage",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4181042",
+          "reason": "Could be Weight loss (amount) if numeric values were recorded elsewhere"
+        },
+        {
+          "omop_concept_id": "4086522",
+          "reason": "General Weight change if both gain and loss were recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 673,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME pt-valvot is an ambiguous clinical/administrative code (e.g. supervised collection or monitoring) with no unit, values, LongName, or matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 674,
+      "omop_concept_id": "3001788",
+      "omop_concept_name": "Aldosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Aldosterone bcs aldos in TEST_NAME s-aaldos ; [Moles/volume] bcs UNIT pmol/l and deciles 507-2210 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum (no inferior vena cava sampling-site candidate in list)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix a- in s-aaldos denotes inferior vena cava (alaonttolaskimo) during adrenal vein sampling, which is not captured by plain Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 675,
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs adalimu in TEST_NAME s-adalimu ; [Mass/volume] bcs UNIT mg/l and deciles 3.5-16.96 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 676,
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs adalimu in TEST_NAME s-adalimu ; [Mass/volume] bcs deciles 2.1-10 and reference_ranges 5-8 (mg/l) ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 677,
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs adalip (adalimumab concentration/pitoisuus) in TEST_NAME s-adalip ; [Mass/volume] bcs standard reporting for adalimumab ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "44786773",
+          "reason": "With 100% missing values, s-adalip could potentially relate to anti-adalimumab antibodies"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix p in s-adalip could indicate a bundle/panel (paketti) rather than single drug concentration"
+        }
+      ]
+    },
+    {
+      "row_id": 678,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs afp in TEST_NAME s-afp/d ; [Units/volume] bcs UNIT u/ml and deciles 15.1-39.4 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038911",
+          "reason": "If /d denotes tumor marker rather than prenatal/Down screening, though deciles 15.1-39.4 fit maternal serum screening"
+        }
+      ]
+    },
+    {
+      "row_id": 679,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs ca in TEST_NAME s-ca and LongName S -Kalsium ; [Moles/volume] bcs UNIT mmol/l, deciles 2.22-2.48, and reference_ranges 2.15-2.51 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 680,
+      "omop_concept_id": "3015377",
+      "omop_concept_name": "Calcium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium bcs ca in TEST_NAME s-ca and LongName S -Kalsium ; [Moles/volume] bcs deciles 2.11-2.5 and reference_ranges 2.15-2.51 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 681,
+      "omop_concept_id": "3007015",
+      "omop_concept_name": "Cashew nut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cashew nut IgE Ab bcs caspähe (cashew-pähkinä IgE) in TEST_NAME s-caspähe ; [Units/volume] bcs UNIT u/ml and deciles 0-1.29 ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 682,
+      "omop_concept_id": "3007015",
+      "omop_concept_name": "Cashew nut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cashew nut IgE Ab bcs caspähe (cashew-pähkinä IgE) in TEST_NAME s-caspähe ; [Units/volume] bcs pos_neg_p ABOVE 5% + BELOW 65% (70% censored numeric) ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 683,
+      "omop_concept_id": "36304010",
+      "omop_concept_name": "Dehydroaripiprazole [Mass/volume] in Serum or Plasma by Confirmatory method",
+      "reasoning": "Dehydroaripiprazole bcs dharipi in TEST_NAME s-dharipi ; [Mass/volume] bcs UNIT ug/l and deciles 38-175 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; by Confirmatory method bcs only Dehydroaripiprazole candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method Confirmatory method is not explicitly stated in TEST_NAME s-dharipi"
+        }
+      ]
+    },
+    {
+      "row_id": 684,
+      "omop_concept_id": "36305723",
+      "omop_concept_name": "Liver fibrosis score in Serum or Plasma by Calculated by ELF",
+      "reasoning": "Liver fibrosis score by Calculated by ELF bcs elf in TEST_NAME s-elf and deciles 8.93-11.5 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 685,
+      "omop_concept_id": "3012932",
+      "omop_concept_name": "Hazelnut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Hazelnut IgE Ab bcs hasspäe (hasselpähkinä IgE) in TEST_NAME s-hasspäe ; [Units/volume] bcs UNIT u/ml, deciles 0-30.5, and reference_ranges ,0.35 ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 686,
+      "omop_concept_id": "3014389",
+      "omop_concept_name": "HTLV I+II Ab [Presence] in Serum",
+      "reasoning": "HTLV I+II Ab bcs htlv in TEST_NAME s-htlvjt ; [Presence] bcs value_missing_p 100 and test_outcome N[186] ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008200",
+          "reason": "Suffix jt (jatkotutkimus, confirmatory test) in s-htlvjt typically refers to HTLV immunoblot confirmation"
+        }
+      ]
+    },
+    {
+      "row_id": 687,
+      "omop_concept_id": "3026610",
+      "omop_concept_name": "Fish IgE Ab [Units/volume] in Serum",
+      "reasoning": "Fish IgE Ab bcs kalatue (kala-tutkimus IgE) in TEST_NAME s-kalatue ; [Units/volume] bcs pos_neg_p BELOW 100% (100% censored numeric) ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 688,
+      "omop_concept_id": "3011897",
+      "omop_concept_name": "Casein IgE Ab [Units/volume] in Serum",
+      "reasoning": "Casein IgE Ab bcs kaseiie in TEST_NAME s-kaseiie ; [Units/volume] bcs UNIT u/ml and deciles 0.01-23.4 ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 689,
+      "omop_concept_id": "3009795",
+      "omop_concept_name": "Cola IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cola IgE Ab bcs kolaige in TEST_NAME s-kolaige ; [Units/volume] bcs standard allergen IgE reporting despite value_missing_p 100 ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 690,
+      "omop_concept_id": "3001788",
+      "omop_concept_name": "Aldosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Aldosterone bcs aldos in TEST_NAME s-oaldos ; [Moles/volume] bcs UNIT pmol/l and deciles 617-200000 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum (no right adrenal vein sampling-site candidate in list)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix o- in s-oaldos denotes right adrenal vein (oikea lisämunuaislaskimo) during AVS, not captured by plain Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 691,
+      "omop_concept_id": "3014064",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs papp in TEST_NAME s-pappmom ; [Multiple of the median] bcs mom in TEST_NAME, UNIT mom, and deciles 0.48-2.13 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 692,
+      "omop_concept_id": "3001788",
+      "omop_concept_name": "Aldosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Aldosterone bcs aldos in TEST_NAME s-valdos ; [Moles/volume] bcs UNIT pmol/l and deciles 3420-194000 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum (no left adrenal vein sampling-site candidate in list)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix v- in s-valdos denotes left adrenal vein (vasen lisämunuaislaskimo) during AVS, not captured by plain Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 693,
+      "omop_concept_id": "3009466",
+      "omop_concept_name": "Valproate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Valproate bcs valpro in TEST_NAME s-valpro ; [Moles/volume] bcs UNIT umol/l ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 694,
+      "omop_concept_id": "3027944",
+      "omop_concept_name": "Amphetamines [Presence] in Urine",
+      "reasoning": "Amphetamines bcs amf in TEST_NAME u-amf-o ; [Presence] bcs suffix -o and suffix_meaning Qualitative test with value_missing_p 100 ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 695,
+      "omop_concept_id": "3027944",
+      "omop_concept_name": "Amphetamines [Presence] in Urine",
+      "reasoning": "Amphetamines bcs amp in TEST_NAME u-amp ; [Presence] bcs qualitative urine amphetamine test with value_missing_p 100 ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091049",
+          "reason": "Amphetamine [Presence] in Urine if testing specific amphetamine rather than class"
+        }
+      ]
+    },
+    {
+      "row_id": 696,
+      "omop_concept_id": "3018133",
+      "omop_concept_name": "Calcium [Moles/volume] in Urine",
+      "reasoning": "Calcium bcs ca in TEST_NAME u-ca and LongName U -Kalsium ; [Moles/volume] bcs UNIT mmol/l and deciles 0.73-6.41 ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 697,
+      "omop_concept_id": "3018133",
+      "omop_concept_name": "Calcium [Moles/volume] in Urine",
+      "reasoning": "Calcium bcs ca in TEST_NAME u-ca and LongName U -Kalsium ; [Moles/volume] bcs deciles 1.03-5 and pos_neg_p BELOW 51% (>=50% numeric) ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 698,
+      "omop_concept_id": "3016038",
+      "omop_concept_name": "Potassium [Moles/volume] in Urine",
+      "reasoning": "Potassium bcs k in TEST_NAME u-k and LongName U -Kalium ; [Moles/volume] bcs UNIT mmol/l and deciles 12-71 ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 699,
+      "omop_concept_id": "3016038",
+      "omop_concept_name": "Potassium [Moles/volume] in Urine",
+      "reasoning": "Potassium bcs k in TEST_NAME u-k and LongName U -Kalium ; [Moles/volume] bcs deciles 13-59 ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 700,
+      "omop_concept_id": "3003181",
+      "omop_concept_name": "Sodium [Moles/volume] in Urine",
+      "reasoning": "Sodium bcs natrium in TEST_NAME u-natrium ; [Moles/volume] bcs UNIT mmol/l and deciles 25-101 ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 701,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs Swedish odling (urine culture) in TEST_NAME u-odling ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs odling (culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 702,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph in TEST_NAME u-phhu ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761501",
+          "reason": "hu in u-phhu denotes drug-screening specimen validity (huumausaine), where acceptability may be reported"
+        }
+      ]
+    },
+    {
+      "row_id": 703,
+      "omop_concept_id": "3022551",
+      "omop_concept_name": "Methylenedioxymethamphetamine [Presence] in Urine",
+      "reasoning": "Methylenedioxymethamphetamine bcs xtc/mdm in TEST_NAME xtc/mdm500 ; [Presence] bcs pos_neg_p NEG 100% ; in Urine bcs no specimen stated in code, 500 ng/ml cutoff typical for urine MDMA screen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041060",
+          "reason": "No specimen is stated in TEST_NAME xtc/mdm500"
+        },
+        {
+          "omop_concept_id": "3002148",
+          "reason": "500 ng/ml cutoff typically represents an immunoassay screen method"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 1017 Summary\n\n- **Mapped rows (67 of 73):** Most routine chemistry (`b-kalium`, `b-natrium`, `p-k`, `p-kalium`, `s-ca`, `du-ca`, `u-ca`, `u-k`, `u-natrium`, `di-na`), drug monitoring (`s-adalimu`, `s-dharipi`, `s-valpro`), allergen IgE (`s-caspähe`, `s-hasspäe`, `s-kalatue`, `s-kaseiie`, `s-kolaige`), urine drug screens (`u-amf-o`, `u-amp`, `xtc/mdm500`), and Finnish/Swedish codes (`u-odling`, `s-elf`, `s-pappmom`, `s-afp/d`, `f-calpro2`, `b-adp`, `b-aspi`, `p-kalium+natrium`, `p-natrium,kalium`) mapped cleanly.\n- **Data quality catches:** Rows 661 (`p-k`) and 664 (`p-kalium`) carried `UNIT = mmol/mol` at `0%` share, which was directly contradicted by their deciles (`3.3-4.5`) and reference ranges (`3.3-4.8`), confirming `Potassium [Moles/volume] in Serum or Plasma`. Similarly, row 647 (`du-kalsium`) had `UNIT = mmol` without `/24h`, but the `dU-` prefix and `[1.25, 7.5]` reference range confirmed `[Moles/time] in 24 hour Urine`. In row 643 (`di-na`), the prefix/suffix parser misread `-na` (Natrium) as `Native preparation`.\n- **Unmapped rows (6 of 73) & candidate gaps:**\n  - `631` (`-kvhku1`) and `673` (`pt-valvot`): unidentifiable/ambiguous local codes.\n  - `652` (`fs-apot`) and `659` (`p-apot`): Finnish `Apolipoprotein A-I and B` panels, missing from candidates (only `A-I, A-II, B, and C panel` `40758853` was returned).\n  - `668` (`pf-ada/s-ada`): Pleural fluid / serum ADA ratio, missing from candidates.\n  - `671` (`pt-kauvduä`): Carotid artery duplex ultrasound procedure, missing from candidates (only unilateral Doppler waveform concepts were returned).\n- **Granularity gaps on mapped rows:** Adrenal vein sampling aldosterone codes (`s-aaldos` IVC, `s-oaldos` right adrenal vein, `s-valdos` left adrenal vein) had to fall back to plain `Aldosterone [Moles/volume] in Serum or Plasma` (`3001788`) with low certainty; `b-meca/cjamrej` fell back to MRSA DNA `in Specimen` (`3033966`); `bl-balfc` fell back to T/B/NK subsets in lower respiratory specimen (`1616714`); `li-alz` fell back to `Dementia evaluation panel - Cerebral spinal fluid` (`1260014`) because no `Abeta42 + Tau + pTau` panel was returned."
+}

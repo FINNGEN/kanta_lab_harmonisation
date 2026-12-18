@@ -1,0 +1,324 @@
+{
+  "rows": [
+    {
+      "row_id": 2636,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code '-patlis2' is too truncated and lacks specimen or LongName to distinguish whether it is a pathology addendum report, an additional stain/block, or an administrative code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2637,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte is DNA isolation/extraction in Blood ('b-dnaex', analyte_meaning '-DNA, eristys'), which is a specimen-preparation procedure; no DNA isolation or extraction concept was returned in the candidate table.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2638,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte is DNA isolation/extraction in Blood ('b-dnaex', analyte_meaning '-DNA, eristys'), which is a specimen-preparation procedure; no DNA isolation or extraction concept was returned in the candidate table.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2639,
+      "omop_concept_id": "3030703",
+      "omop_concept_name": "Everolimus [Mass/volume] in Blood",
+      "reasoning": "Everolimus bcs 'everoli' and LongName 'B -Everolimuusi' ; [Mass/volume] bcs UNIT 'ug/l' ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2640,
+      "omop_concept_id": "3030703",
+      "omop_concept_name": "Everolimus [Mass/volume] in Blood",
+      "reasoning": "Everolimus bcs 'everolimuusi' ; [Mass/volume] bcs UNIT 'ug/l' ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2641,
+      "omop_concept_id": "3030728",
+      "omop_concept_name": "Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative",
+      "reasoning": "Chromosome analysis.interphase bcs 'kllfish' (CLL FISH panel, typically interphase) ; [Interpretation] Narrative bcs test_outcome 'N[84]' and no numeric values ; in Blood bcs 'b-' prefix ; by FISH bcs 'fish' in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765086",
+          "reason": "If 'b-kllfish' represents an orderable CLL interphase FISH panel rather than a single interpreted result."
+        },
+        {
+          "omop_concept_id": "40760911",
+          "reason": "Higher record count alternative, though it widens the system to Blood or Marrow."
+        }
+      ]
+    },
+    {
+      "row_id": 2642,
+      "omop_concept_id": "3021374",
+      "omop_concept_name": "Sirolimus [Mass/volume] in Blood",
+      "reasoning": "Sirolimus bcs 'sirolim' and LongName 'B -Sirolimuusi' ; [Mass/volume] bcs UNIT 'ug/l' ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2643,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte is DNA isolation/extraction in Bone marrow ('bm-dnaex', analyte_meaning '-DNA, eristys'), which is a specimen-preparation procedure; no DNA isolation or extraction concept was returned in the candidate table.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2644,
+      "omop_concept_id": "40771570",
+      "omop_concept_name": "Coagulation specialist review of results",
+      "reasoning": "Coagulation specialist review of results bcs 'hyytlaus' (hyytymistutkimus, lausunto = coagulation study interpretation/statement) and test_outcome 'N[159]' ; no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "2212703",
+          "reason": "CPT4 concept for coagulopathy screen interpretation and report with higher record count, though non-LOINC."
+        },
+        {
+          "omop_concept_id": "4339098",
+          "reason": "SNOMED concept for special blood coagulation test explain by report."
+        }
+      ]
+    },
+    {
+      "row_id": 2645,
+      "omop_concept_id": "3008561",
+      "omop_concept_name": "Activated protein C resistance [Time Ratio] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Activated protein C resistance bcs 'apcres' and LongName 'P -APC-resistenssi' ; [Time Ratio] bcs value_deciles 1.8-3.5 and reference_ranges '>=2.2' ; in Platelet poor plasma bcs 'p-' prefix ; by Coagulation assay bcs clotting time ratio magnitudes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2646,
+      "omop_concept_id": "3032321",
+      "omop_concept_name": "Pathology report addendum in Specimen Narrative",
+      "reasoning": "Pathology report addendum Narrative bcs 'patlislaus' (patologian lisalausunto = pathology addendum report) ; in Specimen bcs no specific specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027805",
+          "reason": "Pathology report supplemental reports Narrative has much higher record_count and covers supplemental pathology statements without specifying Specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 2647,
+      "omop_concept_id": "3029143",
+      "omop_concept_name": "Chylomicrons [Presence] in Pleural fluid",
+      "reasoning": "Chylomicrons bcs 'chylus' ; [Presence] bcs test_outcome 'N[39]' and typical qualitative reporting of pleural chylomicrons in Finnish labs (no unit/values recorded) ; in Pleural fluid bcs 'pf-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000588",
+          "reason": "If 'pf-chylus' is reported quantitatively in mg/L rather than qualitatively."
+        }
+      ]
+    },
+    {
+      "row_id": 2648,
+      "omop_concept_id": "607590",
+      "omop_concept_name": "Body height",
+      "reasoning": "Body height bcs 'pituus', UNIT 'cm', and value_deciles 160-183 ; in Patient bcs 'pt-' prefix ; no measurement method (measured vs stated) stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023540",
+          "reason": "LOINC concept 'Body height Measured' has higher record_count and is LOINC, though 'pt-pituus' does not specify whether height was measured or stated."
+        }
+      ]
+    },
+    {
+      "row_id": 2649,
+      "omop_concept_id": "3014761",
+      "omop_concept_name": "Prosthetic cardiac pacemaker [Interpretation] by EKG",
+      "reasoning": "Prosthetic cardiac pacemaker [Interpretation] bcs 'pt-tahdist' (potilaan tahdistin) and test_outcome 'N[73]' ; by EKG is the closest evaluation method offered among LOINC candidates though not explicitly stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015175",
+          "reason": "Narrative version of pacemaker EKG interpretation."
+        },
+        {
+          "omop_concept_id": "1988411",
+          "reason": "If 'pt-tahdist' orders a pacemaker interrogation panel rather than an EKG interpretation."
+        }
+      ]
+    },
+    {
+      "row_id": 2650,
+      "omop_concept_id": "3044532",
+      "omop_concept_name": "9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "9-Hydroxyrisperidone bcs '9-hrisp' ; [Moles/volume] bcs UNIT 'nmol/l' and value_deciles 20-141 ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2651,
+      "omop_concept_id": "3044532",
+      "omop_concept_name": "9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "9-Hydroxyrisperidone bcs '9-hrisp' ; [Moles/volume] bcs quantitative reporting (value_missing_p 21.28%, pos_neg_p BELOW 14%) and standard Finnish SI molar unit (nmol/l) for TDM ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023194",
+          "reason": "No unit is recorded on this row, so mass concentration (ug/L) cannot be ruled out."
+        }
+      ]
+    },
+    {
+      "row_id": 2652,
+      "omop_concept_id": "3044532",
+      "omop_concept_name": "9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "9-Hydroxyrisperidone bcs '9hrispe' ; [Moles/volume] bcs UNIT 'nmol/l' and value_deciles 23.2-107.6 ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2653,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 's-aridhas' represents the sum of aripiprazole and dehydroaripiprazole in serum (ug/l, deciles 141-645); the candidate list only contains separate ARIPiprazole and Dehydroaripiprazole concepts and lacks the combined sum concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2654,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 's-diabetesresistenssi' with 0-100 score values (deciles 60-93, matching row 2657 sample counts) is a wellness/NMR 'diabetes resistance' index score; no matching concept exists in the candidate list (Lipoprotein insulin resistance score and Diabetes risk measure opposite polarity).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2655,
+      "omop_concept_id": "3038267",
+      "omop_concept_name": "risperiDONE+9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "risperiDONE+9-Hydroxyrisperidone bcs 'sumrisp' (sum of risperidone and metabolite) ; [Moles/volume] bcs UNIT 'nmol/l' and value_deciles 33-195.2 ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2656,
+      "omop_concept_id": "3038267",
+      "omop_concept_name": "risperiDONE+9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma",
+      "reasoning": "risperiDONE+9-Hydroxyrisperidone bcs 'sumrisp' ; [Moles/volume] bcs standard Finnish SI molar unit (nmol/l) for risperidone TDM (missing values are not evidence of qualitative scale) ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002082",
+          "reason": "No unit or numeric values are available on this row, so mass concentration (ug/L) is also possible."
+        }
+      ]
+    },
+    {
+      "row_id": 2657,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 's-tulehdus' with 0-100 score values (deciles 58-85, matching row 2654 sample counts) is a general serum inflammation score/index; the candidate list has no serum inflammation score concept (only mRNA severity score, RA disease activity, or individual cytokines/CRP).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2658,
+      "omop_concept_id": "40761863",
+      "omop_concept_name": "Trisomy 13 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 13 risk bcs 'tr13risuh' (trisomia 13 riskisuhde) ; [Likelihood] bcs 'risuh' (risk ratio) ; in Fetus bcs fetal trisomy screening context",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2659,
+      "omop_concept_id": "3047352",
+      "omop_concept_name": "Trisomy 18 risk [Likelihood] in Fetus",
+      "reasoning": "Trisomy 18 risk bcs 'tr18risuh' (trisomia 18 riskisuhde) ; [Likelihood] bcs 'risuh' (risk ratio) ; in Fetus bcs fetal trisomy screening context",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2660,
+      "omop_concept_id": "40762143",
+      "omop_concept_name": "Chromosome analysis.interphase [Interpretation] in Specimen by FISH Narrative",
+      "reasoning": "Chromosome analysis.interphase [Interpretation] Narrative bcs 'padfish' (pathology tissue FISH, typically interphase) ; in Specimen bcs 'ts-' prefix (tissue, no exact Tissue-only general FISH interpretation in candidates) ; by FISH bcs 'fish' in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762358",
+          "reason": "Specifies 'Blood or Tissue' directly, though phrased as Karyotype [Identifier]."
+        },
+        {
+          "omop_concept_id": "40765108",
+          "reason": "If 'ts-padfish' is an orderable FISH panel rather than an interpreted result."
+        }
+      ]
+    },
+    {
+      "row_id": 2661,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'ts-patlask' is too truncated/ambiguous to identify the analyte ('lask' could mean a specific tissue count 'laskenta' or an administrative/billing code 'laskutus').",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2662,
+      "omop_concept_id": "36659738",
+      "omop_concept_name": "Gene fusion transcript details in Blood or Tissue by Molecular genetics method Narrative",
+      "reasoning": "Gene fusion transcript details Narrative bcs 'tmrfuus' (tumor gene fusion) and test_outcome 'N[120]' ; in Blood or Tissue bcs 'ts-' prefix ; by Molecular genetics method bcs molecular detection of gene fusion transcripts",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2663,
+      "omop_concept_id": "40759151",
+      "omop_concept_name": "Karyotype [Identifier] in Urine by FISH Narrative",
+      "reasoning": "Karyotype [Identifier] Narrative bcs 'tu-fish' and analyte_meaning 'Fluoresenssi in situ hybridisaatiotutkimus, virtsan solut' (UNIT 'form' indicates structured/narrative report) ; in Urine bcs 'virtsan solut' in analyte_meaning ; by FISH bcs 'fish'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765108",
+          "reason": "General chromosome analysis panel by FISH without specifying Karyotype or Urine."
+        },
+        {
+          "omop_concept_id": "40762143",
+          "reason": "Interphase FISH interpretation in Specimen, avoiding the 'Karyotype' phrasing."
+        }
+      ]
+    },
+    {
+      "row_id": 2664,
+      "omop_concept_id": "40759151",
+      "omop_concept_name": "Karyotype [Identifier] in Urine by FISH Narrative",
+      "reasoning": "Karyotype [Identifier] Narrative bcs 'tu-fish' and analyte_meaning 'Fluoresenssi in situ hybridisaatiotutkimus, virtsan solut' ; in Urine bcs 'virtsan solut' in analyte_meaning ; by FISH bcs 'fish'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765108",
+          "reason": "General chromosome analysis panel by FISH without specifying Karyotype or Urine."
+        },
+        {
+          "omop_concept_id": "40762143",
+          "reason": "Interphase FISH interpretation in Specimen, avoiding the 'Karyotype' phrasing."
+        }
+      ]
+    },
+    {
+      "row_id": 2665,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'tunnistus' ('identification') has no specimen, LongName, units, or values, so it is too generic/unidentifiable to map to any specific test.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 1058, 21 of 30 rows could be mapped, including clear therapeutic drug monitoring tests (`b-everoli`, `b-everolimuusi`, `b-sirolim`, `s-9-hrisp`, `s-9hrispe`, `s-sumrisp`), APC resistance (`p-apcres`), body height (`pt-pituus`), pleural chylomicrons (`pf-chylus`), fetal trisomy 13/18 risks (`tr13risuh`, `tr18risuh`), pathology addendum (`patlislaus`), coagulation review (`hyytlaus`), and FISH/fusion studies (`b-kllfish`, `ts-padfish`, `ts-tmrfuus`, `tu-fish`). Nine rows were left unmapped due to concrete gaps:\n\n- **Missing target concepts in candidate list:** `b-dnaex` and `bm-dnaex` (DNA isolation/extraction procedures), `s-aridhas` (aripiprazole + dehydroaripiprazole sum, where only the separate parent and metabolite concepts were retrieved), and `s-diabetesresistenssi` / `s-tulehdus` (paired 0–100 serum health index scores, likely Nightingale NMR wellness indices, for which no matching LOINC score exists in the pool).\n- **Unidentifiable/ambiguous local codes:** `-patlis2`, `ts-patlask`, and `tunnistus` lacked sufficient context (no LongName, units, or values) to safely determine the exact analyte or distinguish clinical tests from administrative entries.\n- **Vocabulary/qualifier gaps:** For `pt-pituus`, LOINC plain `Body height` (8302-2) was absent from the candidate pool, forcing a choice between SNOMED `Body height` and LOINC `Body height Measured`; adding plain `Body height` to the retrieval pool would avoid unnecessary SNOMED vs LOINC ambiguity."
+}

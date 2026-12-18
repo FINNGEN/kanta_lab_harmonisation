@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 2636,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2637,
+      "loinc_name_guess": "DNA isolation in Blood"
+    },
+    {
+      "row_id": 2638,
+      "loinc_name_guess": "DNA isolation in Blood"
+    },
+    {
+      "row_id": 2639,
+      "loinc_name_guess": "Everolimus [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2640,
+      "loinc_name_guess": "Everolimus [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2641,
+      "loinc_name_guess": "Chromosome analysis [Interpretation] in Blood by FISH"
+    },
+    {
+      "row_id": 2642,
+      "loinc_name_guess": "Sirolimus [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2643,
+      "loinc_name_guess": "DNA isolation in Bone marrow"
+    },
+    {
+      "row_id": 2644,
+      "loinc_name_guess": "Coagulation study [Interpretation]"
+    },
+    {
+      "row_id": 2645,
+      "loinc_name_guess": "Activated protein C resistance [Ratio] in Plasma"
+    },
+    {
+      "row_id": 2646,
+      "loinc_name_guess": "Surgical pathology report addendum"
+    },
+    {
+      "row_id": 2647,
+      "loinc_name_guess": "Chylomicrons [Presence] in Pleural fluid"
+    },
+    {
+      "row_id": 2648,
+      "loinc_name_guess": "Body height"
+    },
+    {
+      "row_id": 2649,
+      "loinc_name_guess": "Cardiac pacemaker evaluation [Interpretation]"
+    },
+    {
+      "row_id": 2650,
+      "loinc_name_guess": "9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2651,
+      "loinc_name_guess": "9-Hydroxyrisperidone in Serum or Plasma"
+    },
+    {
+      "row_id": 2652,
+      "loinc_name_guess": "9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2653,
+      "loinc_name_guess": "Aripiprazole+Dehydroaripiprazole [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2654,
+      "loinc_name_guess": "Diabetes resistance [Score] in Serum or Plasma"
+    },
+    {
+      "row_id": 2655,
+      "loinc_name_guess": "Risperidone+9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2656,
+      "loinc_name_guess": "Risperidone+9-Hydroxyrisperidone in Serum or Plasma"
+    },
+    {
+      "row_id": 2657,
+      "loinc_name_guess": "Inflammation [Score] in Serum or Plasma"
+    },
+    {
+      "row_id": 2658,
+      "loinc_name_guess": "Trisomy 13 risk [Likelihood]"
+    },
+    {
+      "row_id": 2659,
+      "loinc_name_guess": "Trisomy 18 risk [Likelihood]"
+    },
+    {
+      "row_id": 2660,
+      "loinc_name_guess": "Chromosome analysis [Interpretation] in Tissue by FISH"
+    },
+    {
+      "row_id": 2661,
+      "loinc_name_guess": "Pathology study in Tissue"
+    },
+    {
+      "row_id": 2662,
+      "loinc_name_guess": "Gene fusion [Identifier] in Tissue"
+    },
+    {
+      "row_id": 2663,
+      "loinc_name_guess": "Chromosome analysis [Interpretation] in Urine by FISH"
+    },
+    {
+      "row_id": 2664,
+      "loinc_name_guess": "Chromosome analysis [Interpretation] in Urine by FISH"
+    },
+    {
+      "row_id": 2665,
+      "loinc_name_guess": ""
+    }
+  ],
+  "reflection": "Group 1058 mixes several very different test families: therapeutic drug monitoring (`b-everoli`, `b-sirolim`, `s-9-hrisp`, `s-sumrisp`, `s-aridhas`), molecular/cytogenetic workflows (`b-dnaex`, `bm-dnaex`, `b-kllfish`, `ts-padfish`, `ts-tmrfuus`, `tu-fish`), prenatal trisomy risk ratios (`tr13risuh`, `tr18risuh`), proprietary serum wellness/metabolomic risk scores (`s-diabetesresistenssi`, `s-tulehdus` sharing identical `n=267`), and administrative/narrative pathology codes (`-patlis2`, `patlislaus`, `ts-patlask`, `tunnistus`). Key gotchas and ambiguities: (1) `s-aridhas` (`Aripiprazole+Dehydroaripiprazole` sum) and `s-sumrisp` (`Risperidone+9-Hydroxyrisperidone` sum) lack `LongName` and `analyte_meaning`, so decoding them relies on recognizing Finnish TDM sum-metabolite abbreviations alongside the `ug/l` / `nmol/l` reference magnitudes; (2) `s-diabetesresistenssi` and `s-tulehdus` appear to be 0-100 proprietary wellness indices rather than standard LOINC clinical chemistry analytes, which may not have exact LOINC matches; (3) `form` appears as `MEASUREMENT_UNIT` on `b-dnaex` and `tu-fish`, representing a structured report/form rather than a physical unit; (4) `ts-patlask` is ambiguous between pathology billing (`laskutus`) and cell counting (`laskenta`), while `-patlis2` and `tunnistus` are purely administrative or context-free labels. Having the Finnish `LongName` or laboratory department/category for local codes like `s-aridhas`, `ts-patlask`, `s-diabetesresistenssi`, and `s-tulehdus` would reduce guesswork considerably."
+}

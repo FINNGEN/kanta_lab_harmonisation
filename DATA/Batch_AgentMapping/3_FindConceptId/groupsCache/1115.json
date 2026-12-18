@@ -1,0 +1,561 @@
+{
+  "rows": [
+    {
+      "row_id": 5228,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME -crp-o ; [Mass/volume] bcs value_missing_p is 9.86% (<=80%) with numeric deciles 1.8 to 111 overriding -o suffix ; in Serum or Plasma bcs no specimen prefix stated in -crp-o, default routine chemistry specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated in -crp-o and could include whole blood"
+        },
+        {
+          "omop_concept_id": "3000965",
+          "reason": "Qualitative [Presence] if -o suffix were intended, though 90% of records carry numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 5229,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs TEST_NAME b-c-reaktiivinenproteiini ; [Mass/volume] bcs deciles 5 to 82 and reference range [,10] indicate mg/L and standard (non-hs) CRP ; in Serum, Plasma or Blood bcs b- prefix states Blood and plain in Blood concept is absent from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "C reactive protein [Mass/volume] in Blood (without High sensitivity method) is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5230,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME b-c-reaktiivinenproteiini,vieritesti ; [Mass/volume] bcs deciles 5 to 86 and reference range [0,10] indicate mg/L ; in Serum, Plasma or Blood bcs b- prefix states Blood ; by Rapid immunoassay bcs vieritesti indicates bedside POCT CRP rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "vieritesti states point-of-care setting rather than explicitly naming rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5231,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME b-c-reaktiivinenproteiinipika ; [Mass/volume] bcs deciles 7 to 99 indicate mg/L ; in Serum, Plasma or Blood bcs b- prefix states Blood ; by Rapid immunoassay bcs pika states rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "If no rapid method qualifier were applied, though pika explicitly states rapid test"
+        }
+      ]
+    },
+    {
+      "row_id": 5232,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini(4594p-crp) ; [Mass/volume] bcs UNIT mg/l, deciles 1 to 13, and AM[0,10] ; in Serum or Plasma bcs 4594p-crp states plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5233,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini(crp) ; [Mass/volume] bcs UNIT mg/l, deciles 1.2 to 21.2, and reference range [0,10] ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5234,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini(crp) ; [Mass/volume] bcs BELOW 79% (>=50%) and reference range [0,10] indicate quantitative mg/L ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5235,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini(p-crp) ; [Mass/volume] bcs UNIT mg/l, deciles 1 to 18.8, and reference range [0,10] ; in Serum or Plasma bcs (p-crp) states plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5236,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini(p-crp) ; [Mass/volume] bcs reference range AF[0,10] indicates mg/L ; in Serum or Plasma bcs (p-crp) states plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5237,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,herkka ; [Mass/volume] bcs UNIT mg/l and deciles 0.25 to 6.3 ; in Serum or Plasma bcs no specimen stated in code, routine chemistry default ; by High sensitivity method bcs herkka states high sensitivity and ref ranges [0,3]/[0,5]",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5238,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,herkka,seerumista ; [Mass/volume] bcs UNIT mg/l and deciles 0.3 to 4.5 ; in Serum or Plasma bcs seerumista states serum ; by High sensitivity method bcs herkka states high sensitivity and ref range [,5]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5239,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,herkka,seerumista ; [Mass/volume] bcs Finnish CRP is reported in mg/L (no unit or values present) ; in Serum or Plasma bcs seerumista states serum ; by High sensitivity method bcs herkka states high sensitivity",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5240,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,pika ; [Mass/volume] bcs UNIT mg/l and deciles 5 to 56 ; in Serum, Plasma or Blood bcs no specimen stated in code, covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pika states rapid test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5241,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,pikatesti,veri ; [Mass/volume] bcs UNIT mg/l and deciles 6 to 94 ; in Serum, Plasma or Blood bcs veri states blood ; by Rapid immunoassay bcs pikatesti states rapid test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5242,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,pikatesti,veri ; [Mass/volume] bcs deciles 6.4 to 108 indicate mg/L ; in Serum, Plasma or Blood bcs veri states blood ; by Rapid immunoassay bcs pikatesti states rapid test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5243,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,pikatesti,veri(23318b-crp-pt) ; [Mass/volume] bcs UNIT mg/l, deciles 5 to 75, and ref [0,10] ; in Serum, Plasma or Blood bcs veri and b- state blood ; by Rapid immunoassay bcs pikatesti and -pt state rapid test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5244,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,pikatesti,veri(23318b-crp-pt) ; [Mass/volume] bcs BELOW 97% and ref range [0,10] indicate quantitative mg/L ; in Serum, Plasma or Blood bcs veri and b- state blood ; by Rapid immunoassay bcs pikatesti and -pt state rapid test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5245,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,pikatutkimus ; [Mass/volume] bcs UNIT mg/l and deciles 7 to 110 ; in Serum, Plasma or Blood bcs no specimen stated in code, covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pikatutkimus states rapid test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5246,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,pikatutkimus ; [Mass/volume] bcs Finnish CRP is reported in mg/L (no unit or values present) ; in Serum, Plasma or Blood bcs no specimen stated in code, covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pikatutkimus states rapid test",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 5247,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,plasmasta,vieritesti ; [Mass/volume] bcs UNIT mg/l, deciles 5 to 100, and ref AF[0,10] ; in Serum, Plasma or Blood bcs plasmasta states plasma ; by Rapid immunoassay bcs vieritesti indicates bedside POCT CRP rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "vieritesti states point-of-care setting rather than explicitly naming rapid immunoassay, and plasmasta matches Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 5248,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,plasmasta,vieritesti ; [Mass/volume] bcs ABOVE 4%, BELOW 90% and ref AF[0,10] indicate quantitative mg/L ; in Serum, Plasma or Blood bcs plasmasta states plasma ; by Rapid immunoassay bcs vieritesti indicates bedside POCT CRP rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "vieritesti states point-of-care setting rather than explicitly naming rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5249,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,vieritutkimus,plasmasta ; [Mass/volume] bcs UNIT mg/l and deciles 3.1 to 97 ; in Serum, Plasma or Blood bcs plasmasta states plasma ; by Rapid immunoassay bcs vieritutkimus indicates bedside POCT CRP rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "vieritutkimus states point-of-care setting rather than explicitly naming rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5250,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini,vieritutkimus,plasmasta ; [Mass/volume] bcs ABOVE 9%, BELOW 84% (>=50%) indicates quantitative mg/L ; in Serum, Plasma or Blood bcs plasmasta states plasma ; by Rapid immunoassay bcs vieritutkimus indicates bedside POCT CRP rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "vieritutkimus states point-of-care setting rather than explicitly naming rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5251,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME c-reaktiivinenproteiini-pika(4594crp-pika) ; [Mass/volume] bcs UNIT mg/l, deciles 5 to 49, and ref [0,10] ; in Serum, Plasma or Blood bcs no specimen prefix in 4594crp-pika, covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pika states rapid test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5252,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME crp-vt ; [Mass/volume] bcs deciles 8 to 118 indicate mg/L ; in Serum, Plasma or Blood bcs no specimen stated in crp-vt ; by Rapid immunoassay bcs -vt stands for vieritesti (POCT rapid CRP test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "If -vt (vieritesti) is treated as POCT setting without a rapid immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 5253,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME fs-c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l ; in Serum or Plasma bcs fs- prefix states Fasting serum and no --fasting candidate is in the candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting serum (fs-), but no --fasting CRP concept is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5254,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME fs-c-reaktiivinenproteiini ; [Mass/volume] bcs BELOW 100% confirms quantitative mg/L ; in Serum or Plasma bcs fs- prefix states Fasting serum and no --fasting candidate is in the candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting serum (fs-), but no --fasting CRP concept is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5255,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiininenproteiini,vieritutkimus (typo for reaktiivinen) ; [Mass/volume] bcs UNIT mg/l and deciles 6 to 102 ; in Serum, Plasma or Blood bcs p- prefix states Plasma ; by Rapid immunoassay bcs vieritutkimus indicates bedside POCT CRP rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "vieritutkimus states point-of-care setting rather than explicitly naming rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5256,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiininenproteiini,vieritutkimus (typo for reaktiivinen) ; [Mass/volume] bcs ABOVE 3%, BELOW 95% confirms quantitative mg/L ; in Serum, Plasma or Blood bcs p- prefix states Plasma ; by Rapid immunoassay bcs vieritutkimus indicates bedside POCT CRP rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "vieritutkimus states point-of-care setting rather than explicitly naming rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5257,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini(kval) ; [Mass/volume] bcs UNIT mg/l and 100% numeric deciles 6 to 100 override (kval) ; in Serum or Plasma bcs p- prefix states Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5258,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini(kval) ; [Mass/volume] bcs ABOVE 2%, BELOW 59% (61% >= 50%) and ref [10,120] indicate quantitative mg/L overriding (kval) ; in Serum or Plasma bcs p- prefix states Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000965",
+          "reason": "Code includes (kval) and 39% are neither ABOVE nor BELOW, though >50% cut-at-limit dictates quantitative"
+        }
+      ]
+    },
+    {
+      "row_id": 5259,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini(pikanayte) ; [Mass/volume] bcs deciles 1.5 to 80 indicate mg/L ; in Serum, Plasma or Blood bcs p- prefix states Plasma ; by Rapid immunoassay bcs pikanayte indicates rapid test sample",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "pikanayte can mean urgent/STAT sample transport rather than rapid immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 5260,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,crp ; [Mass/volume] bcs UNIT mg/l ; in Serum or Plasma bcs p- prefix states Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5261,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,hoitoyksikko ; [Mass/volume] bcs deciles 7 to 110 indicate mg/L and contradict UNIT 1 (unit_share 23%) ; in Serum or Plasma bcs p- prefix states Plasma ; no method bcs hoitoyksikko states care unit location rather than assay method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "If care-unit testing (hoitoyksikko) implies a rapid immunoassay POCT analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 5262,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,hoitoyksikko ; [Mass/volume] bcs UNIT mg/l, deciles 7 to 115, and ref [0,10] ; in Serum or Plasma bcs p- prefix states Plasma ; no method bcs hoitoyksikko states care unit location rather than assay method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "If care-unit testing (hoitoyksikko) implies a rapid immunoassay POCT analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 5263,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,hoitoyksikko ; [Mass/volume] bcs deciles 5 to 107, ref [0,10], and ABOVE+BELOW 63% indicate mg/L ; in Serum or Plasma bcs p- prefix states Plasma ; no method bcs hoitoyksikko states care unit location rather than assay method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "If care-unit testing (hoitoyksikko) implies a rapid immunoassay POCT analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 5264,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,pikatesti ; [Mass/volume] bcs UNIT mg/l and deciles 6 to 86 ; in Serum, Plasma or Blood bcs p- prefix states Plasma ; by Rapid immunoassay bcs pikatesti states rapid test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5265,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,pikatesti ; [Mass/volume] bcs deciles 6 to 97 indicate mg/L ; in Serum, Plasma or Blood bcs p- prefix states Plasma ; by Rapid immunoassay bcs pikatesti states rapid test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5266,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,pikatutkimus ; [Mass/volume] bcs UNIT mg/l and deciles 6 to 94 ; in Serum, Plasma or Blood bcs p- prefix states Plasma ; by Rapid immunoassay bcs pikatutkimus states rapid test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5267,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,pikatutkimus ; [Mass/volume] bcs BELOW 96% confirms quantitative mg/L ; in Serum, Plasma or Blood bcs p- prefix states Plasma ; by Rapid immunoassay bcs pikatutkimus states rapid test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5268,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,vieritutkimus ; [Mass/volume] bcs BELOW 49% and remaining numeric records indicate quantitative mg/L ; in Serum, Plasma or Blood bcs p- prefix states Plasma ; by Rapid immunoassay bcs vieritutkimus indicates bedside POCT CRP rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "vieritutkimus states point-of-care setting rather than explicitly naming rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5269,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,vieritutkimus,plasmasta ; [Mass/volume] bcs UNIT mg/l, deciles 3 to 98, and ref AF[,10] ; in Serum, Plasma or Blood bcs p- and plasmasta state Plasma ; by Rapid immunoassay bcs vieritutkimus indicates bedside POCT CRP rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "vieritutkimus states point-of-care setting rather than explicitly naming rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5270,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiini,vieritutkimus,plasmasta ; [Mass/volume] bcs ABOVE 6%, BELOW 57% confirms quantitative mg/L ; in Serum, Plasma or Blood bcs p- and plasmasta state Plasma ; by Rapid immunoassay bcs vieritutkimus indicates bedside POCT CRP rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "vieritutkimus states point-of-care setting rather than explicitly naming rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5271,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME p-c-reaktiivinenproteiinipikamittari ; [Mass/volume] bcs deciles 7 to 121 indicate mg/L ; in Serum, Plasma or Blood bcs p- prefix states Plasma ; by Rapid immunoassay bcs pikamittari states rapid analyzer test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5272,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME pikatesti,c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l and deciles 6 to 94 ; in Serum, Plasma or Blood bcs no specimen stated in code, covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pikatesti states rapid test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5273,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME pikatesti,c-reaktiivinenproteiini ; [Mass/volume] bcs Finnish CRP is reported in mg/L (no unit or values present) ; in Serum, Plasma or Blood bcs no specimen stated in code, covered by Serum, Plasma or Blood ; by Rapid immunoassay bcs pikatesti states rapid test",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 5274,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs TEST_NAME s-c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l ; in Serum or Plasma bcs s- prefix states Serum ; by High sensitivity method bcs deciles 0.4 to 17.1 and ref range AF[0,3] AM[0,3] fit only high-sensitivity CRP",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Name does not state herkka or hs, though ref range [0,3] and 0.4 mg/L floor strongly indicate high-sensitivity CRP"
+        }
+      ]
+    },
+    {
+      "row_id": 5275,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME s-c-reaktiivinenproteiini ; [Mass/volume] bcs BELOW 93% and ref range [0,10] indicate standard quantitative mg/L ; in Serum or Plasma bcs s- prefix states Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5276,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs TEST_NAME s-c-reaktiivinenproteiini,pika ; [Mass/volume] bcs BELOW 63% (>=50%) confirms quantitative mg/L ; in Serum, Plasma or Blood bcs s- prefix states Serum ; by Rapid immunoassay bcs pika states rapid test",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5277,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs TEST_NAME s-c-reaktiivinenproteiini/ ; [Mass/volume] bcs UNIT mg/l ; in Serum or Plasma bcs s- prefix states Serum ; by High sensitivity method bcs deciles 0.3 to 9.7 and ref range AF[0,3] AM[0,3] fit only high-sensitivity CRP",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Name does not state herkka or hs, though ref range [0,3] and 0.3 mg/L floor strongly indicate high-sensitivity CRP"
+        }
+      ]
+    },
+    {
+      "row_id": 5278,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME s-crp-o and LongName S -C-reaktiivinen proteiini (kval) ; [Mass/volume] bcs 100% numeric deciles 5 to 80 and ref AF[0,10] override UNIT form (unit_share 4%) and -o suffix ; in Serum or Plasma bcs s- prefix states Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000965",
+          "reason": "If UNIT form and -o suffix indicated qualitative reporting, though all records have numeric mg/L values"
+        }
+      ]
+    },
+    {
+      "row_id": 5279,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME s-crp-o and LongName S -C-reaktiivinen proteiini (kval) ; [Mass/volume] bcs UNIT mg/l, 100% numeric deciles 5 to 76, and ref [0,10] override -o suffix ; in Serum or Plasma bcs s- prefix states Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5280,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs TEST_NAME s-crp-o and LongName S -C-reaktiivinen proteiini (kval) ; [Mass/volume] bcs ABOVE 1%, BELOW 91% (>=50%) and ref [0,10] indicate quantitative mg/L overriding -o suffix ; in Serum or Plasma bcs s- prefix states Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5281,
+      "omop_concept_id": "3010156",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "C reactive protein bcs TEST_NAME s-hs-c-reaktiivinenproteiini ; [Mass/volume] bcs UNIT mg/l, deciles 0.25 to 4.17, and ref [0,3]/[0,2.5] ; in Serum or Plasma bcs s- prefix states Serum ; by High sensitivity method bcs hs states high sensitivity",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 54 rows in group 1115 represent C-reactive protein (CRP) tests and could be mapped. Candidate gaps were noted for two qualifiers: plain `C reactive protein [Mass/volume] in Blood` (without High sensitivity method) is absent from the candidate list, affecting row 5229 (`b-c-reaktiivinenproteiini`), which fell back to `1091617` (`Serum, Plasma or Blood`); and no `--fasting` CRP concept was in the candidate list, affecting rows 5253 and 5254 (`fs-c-reaktiivinenproteiini`), which fell back to `3020460`. The earlier pass's guesses (`loinc_name_guess`) missed the rapid immunoassay concept (`1469985`) on all `pika`/`pikatesti`/`vieritesti` rows and missed high-sensitivity vs standard CRP distinction except where `herkka`/`hs` or low ref ranges were obvious; meanwhile, value deciles and reference ranges (`[0,3]` vs `[0,10]`) were decisive for identifying high-sensitivity assays on rows 5274 and 5277 and for overriding erroneous or missing units (`1` in row 5261, `form` in row 5278) as well as qualitative suffixes (`-o`, `kval`) when numeric values or `ABOVE+BELOW` limit-censored results predominated."
+}

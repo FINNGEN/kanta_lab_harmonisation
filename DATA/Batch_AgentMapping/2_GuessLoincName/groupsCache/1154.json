@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "row_id": 6820,
+      "loinc_name_guess": "M-protein [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 6821,
+      "loinc_name_guess": "Bicarbonate [Moles/volume] in Arterial blood"
+    },
+    {
+      "row_id": 6822,
+      "loinc_name_guess": "Bicarbonate [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 6823,
+      "loinc_name_guess": "Bicarbonate [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 6824,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 6825,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 6826,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 6827,
+      "loinc_name_guess": "Bacteria [Presence] in Urine by Automated count"
+    },
+    {
+      "row_id": 6828,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 6829,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 6830,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine by Automated count"
+    },
+    {
+      "row_id": 6831,
+      "loinc_name_guess": "Erythrocytes [#/volume] in Urine by Automated count"
+    },
+    {
+      "row_id": 6832,
+      "loinc_name_guess": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 6833,
+      "loinc_name_guess": "pH of Arterial blood"
+    },
+    {
+      "row_id": 6834,
+      "loinc_name_guess": "pH of Venous blood"
+    },
+    {
+      "row_id": 6835,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Arterial blood"
+    },
+    {
+      "row_id": 6836,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Venous blood"
+    },
+    {
+      "row_id": 6837,
+      "loinc_name_guess": "Casts [#/volume] in Urine by Automated count"
+    },
+    {
+      "row_id": 6838,
+      "loinc_name_guess": "Osmolality of Urine"
+    }
+  ],
+  "reflection": "This group consists entirely of long descriptive Finnish sub-test strings (`osatutk.`) rather than Kuntaliitto short codes, leaving `LongName`, `analyte_meaning`, `prefix_meaning`, and `suffix_meaning` empty for every row. Key ambiguities encountered: (1) `aktuaalibikarbonaatti,venaverestä,pikatesti` (row 6823) specifies a point-of-care test (`pikatesti`), which is dropped in the LOINC query because LOINC typically does not encode POC as a separate method for venous blood gas bicarbonate, though it could share or differ from row 6822 in local systems; (2) `-m-komponentti-1` (row 6820) specifies the first M-protein band, whereas standard LOINC uses `M-protein` (or numbered peak variants if present); (3) `osmolaliteetti,virtsasta,partikkelinlaskijalla` (row 6838) carries the particle-counter suffix from its parent urinalysis panel (like Sysmex UF-series conductivity-derived osmolality), so `by Automated count` was omitted in favor of `Osmolality of Urine`; and (4) `bakteerit,virtsasta,partikkelinlaskijalla` (row 6827) is resolved as `[Presence]` solely via `pos_neg_p` (`POS 14%, NEG 83%`). Adding parent panel codes (e.g., `2522` is visible in the electrophoresis strings) or analyzer/method metadata would clarify whether `pikatesti` or automated urine osmolality require distinct method-qualified terms."
+}

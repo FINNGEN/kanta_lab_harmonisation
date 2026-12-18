@@ -1,0 +1,672 @@
+{
+  "rows": [
+    {
+      "row_id": 5963,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; administrative or mortuary code meaning storage of deceased body (-vainajansailytys in Finnish means deceased storage; test_outcome N[66] with no values or lab analyte confirms administrative use).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5964,
+      "omop_concept_id": "3017569",
+      "omop_concept_name": "Oxygen content in Arterial blood",
+      "reasoning": "Oxygen content bcs ab-o2-sis / aB-Happisisalto (sisalto = content, values 11.6-19.9 and ref [18,23] match volume percent rather than capacity or saturation) ; [Volume Fraction] bcs UNIT % and values 11.6-19.9 represent vol% (mL/dL) ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % (vol%) and values 11.6-19.9 match mL/dL volume fraction, whereas candidate target_unit is mol/L; no [Volume Fraction] concept for arterial oxygen content is in candidates (40762366 is Oxygen capacity, not content)"
+        }
+      ]
+    },
+    {
+      "row_id": 5965,
+      "omop_concept_id": "3017569",
+      "omop_concept_name": "Oxygen content in Arterial blood",
+      "reasoning": "Oxygen content bcs ab-o2-sis / aB-Happisisalto (sisalto = content, values 119-202 ml/l match 10x vol% arterial oxygen content) ; [Volume Fraction] bcs UNIT ml/l ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is ml/l (volume fraction) whereas candidate target_unit is mol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5966,
+      "omop_concept_id": "3017569",
+      "omop_concept_name": "Oxygen content in Arterial blood",
+      "reasoning": "Oxygen content bcs ab-o2-sis / aB-Happisisalto and ref [18,23] ; no unit or values present, ref [18,23] indicates vol% ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values in row, and ref [18,23] represents vol% while candidate target_unit is mol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5967,
+      "omop_concept_id": "42868511",
+      "omop_concept_name": "Candida albicans DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Candida albicans DNA bcs b-candidaalbicans (ordered alongside 5 other Candida species on the same 313 subjects, indicating a multiplex PCR panel) ; [Presence] bcs no values or unit and test_outcome N[9] ; in Blood bcs prefix b- (Blood) ; by NAA with probe detection bcs only blood-specimen candidate for this species",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020017",
+          "reason": "Positive blood culture specimen if b- represents blood culture bottle rather than whole blood"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code b-candidaalbicans does not explicitly state DNA or NAA method"
+        }
+      ]
+    },
+    {
+      "row_id": 5968,
+      "omop_concept_id": "36031488",
+      "omop_concept_name": "Candida auris DNA [Presence] in Blood by NAA with non-probe detection",
+      "reasoning": "Candida auris DNA bcs b-candidaauris (part of same 6-species Candida panel on 313 subjects) ; [Presence] bcs no values or unit and test_outcome N[8] ; in Blood bcs prefix b- (Blood) ; by NAA with non-probe detection bcs only Blood-specimen candidate for C. auris in candidate list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020248",
+          "reason": "Positive blood culture by NAA with probe detection if panel is run on positive blood cultures rather than whole blood"
+        },
+        {
+          "omop_concept_id": "1616908",
+          "reason": "NAA with probe detection in unspecified Specimen, consistent with probe-detection candidates for the other five Candida species"
+        }
+      ]
+    },
+    {
+      "row_id": 5969,
+      "omop_concept_id": "42868515",
+      "omop_concept_name": "Candida glabrata DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Candida glabrata DNA bcs b-candidaglabrata (part of same 6-species Candida panel on 312-313 subjects) ; [Presence] bcs no values or unit ; in Blood bcs prefix b- (Blood) ; by NAA with probe detection bcs only Blood-specimen candidate for this species",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019716",
+          "reason": "Positive blood culture specimen if panel is run on positive blood cultures"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code b-candidaglabrata does not explicitly state DNA or NAA method"
+        }
+      ]
+    },
+    {
+      "row_id": 5970,
+      "omop_concept_id": "42868514",
+      "omop_concept_name": "Candida krusei DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Candida krusei DNA bcs b-candidakrusei (part of same 6-species Candida panel on 313 subjects) ; [Presence] bcs no values or unit and test_outcome N[8] ; in Blood bcs prefix b- (Blood) ; by NAA with probe detection bcs only Blood-specimen candidate for this species",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020838",
+          "reason": "Positive blood culture specimen if panel is run on positive blood cultures"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code b-candidakrusei does not explicitly state DNA or NAA method"
+        }
+      ]
+    },
+    {
+      "row_id": 5971,
+      "omop_concept_id": "42868513",
+      "omop_concept_name": "Candida parapsilosis DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Candida parapsilosis DNA bcs b-candidaparapsilosis (part of same 6-species Candida panel on 313 subjects) ; [Presence] bcs no values or unit and test_outcome N[8] ; in Blood bcs prefix b- (Blood) ; by NAA with probe detection bcs only Blood-specimen candidate for this species",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020785",
+          "reason": "Positive blood culture specimen if panel is run on positive blood cultures"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code b-candidaparapsilosis does not explicitly state DNA or NAA method"
+        }
+      ]
+    },
+    {
+      "row_id": 5972,
+      "omop_concept_id": "42868512",
+      "omop_concept_name": "Candida tropicalis DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Candida tropicalis DNA bcs b-candidatropicalis (part of same 6-species Candida panel on 313 subjects) ; [Presence] bcs no values or unit and test_outcome N[8] ; in Blood bcs prefix b- (Blood) ; by NAA with probe detection bcs only Blood-specimen candidate for this species",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020000",
+          "reason": "Positive blood culture specimen if panel is run on positive blood cultures"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code b-candidatropicalis does not explicitly state DNA or NAA method"
+        }
+      ]
+    },
+    {
+      "row_id": 5973,
+      "omop_concept_id": "3027315",
+      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
+      "reasoning": "Oxygen bcs happi in b-happiosapaine ; [Partial pressure] bcs osapaine and UNIT kpa ; in Blood bcs prefix b- (Blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5974,
+      "omop_concept_id": "3047178",
+      "omop_concept_name": "Yeast [Presence] in Specimen by Wet preparation",
+      "reasoning": "Yeast bcs cand (Candida; LOINC classifies Candida on wet prep under Yeast) ; [Presence] bcs pos_neg_p POS 9% NEG 86% ; in Specimen bcs no specimen stated in cand.nativ ; by Wet preparation bcs nativ (native wet preparation microscopy in Finnish lab codes = natiivitutkimus = wet prep).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code names Candida specifically rather than general Yeast, though microscopy wet preparation cannot definitively speciate Candida"
+        }
+      ]
+    },
+    {
+      "row_id": 5975,
+      "omop_concept_id": "3028626",
+      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
+      "reasoning": "Oxygen bcs happi in cb-happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and values 6.6-11.5 kPa ; in Capillary blood bcs prefix cb- (Capillary blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5976,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs happoemastase (acid-base balance = blood gas panel) ; no unit or values as expected for a panel order (test_outcome N[100]) ; in Capillary blood bcs prefix cb- (Capillary blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only and local acid-base balance panel composition may vary"
+        }
+      ]
+    },
+    {
+      "row_id": 5977,
+      "omop_concept_id": "3023024",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Capillary blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi in cb-hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and values 4.2-6.0 kPa ; in Capillary blood bcs prefix cb- (Capillary blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5978,
+      "omop_concept_id": "3004097",
+      "omop_concept_name": "Oxygen content in Capillary blood",
+      "reasoning": "Oxygen content bcs cb-o2-sis / cB-Happisisalto (values 11.8-20.2 match vol% rather than saturation) ; [Volume Fraction] bcs UNIT % and values 11.8-20.2 ; in Capillary blood bcs prefix cb- (Capillary blood) ; no method stated (plain concept chosen over by calculation 40767503 bcs calculation is not stated in code).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40767503",
+          "reason": "Has target_unit % matching UNIT %, but adds unstated method by calculation"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % (vol%) whereas chosen concept target_unit is mol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5979,
+      "omop_concept_id": "3004097",
+      "omop_concept_name": "Oxygen content in Capillary blood",
+      "reasoning": "Oxygen content bcs cb-o2-sis / cB-Happisisalto and values 136-203 ml/l ; [Volume Fraction] bcs UNIT ml/l ; in Capillary blood bcs prefix cb- (Capillary blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is ml/l (volume fraction) whereas chosen concept target_unit is mol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5980,
+      "omop_concept_id": "3004097",
+      "omop_concept_name": "Oxygen content in Capillary blood",
+      "reasoning": "Oxygen content bcs cb-o2-sis / cB-Happisisalto ; no unit or values present ; in Capillary blood bcs prefix cb- (Capillary blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values in row, and candidate target_unit is mol/L while Finnish o2-sis uses volume fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 5981,
+      "omop_concept_id": "3039180",
+      "omop_concept_name": "pH of Dialysis fluid",
+      "reasoning": "pH bcs -ph and LongName Di-Happamuusaste ; no unit or deciles in row ; in Dialysis fluid bcs prefix di- (Dialysis fluid) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5982,
+      "omop_concept_id": "3049433",
+      "omop_concept_name": "pH of Vaginal fluid",
+      "reasoning": "pH bcs -ph and values 4.0-5.8 ; [pH] bcs values 4.0-5.8 ; in Vaginal fluid bcs prefix fl- (Vaginal discharge / fluor) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5983,
+      "omop_concept_id": "3009471",
+      "omop_concept_name": "Fatty acids.nonesterified [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fatty acids.nonesterified bcs ffa and LongName fS-Rasvahapot, vapaat ; [Moles/volume] bcs UNIT mmol/l and values 0.17-0.9 ; in Serum or Plasma bcs prefix fs- (Fasting serum) ; no method stated (plain concept chosen bcs only 1st-10th specimen fasting series concepts exist in candidates, not plain --fasting).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix fs- specifies fasting serum, which is not represented in 3009471 because candidates lack a plain --fasting concept (3029555 is --1st specimen fasting)"
+        }
+      ]
+    },
+    {
+      "row_id": 5984,
+      "omop_concept_id": "3034274",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum --fasting",
+      "reasoning": "Bile acid bcs sappihapot in fs-sappihapot ; [Moles/volume] bcs UNIT umol/l, values 1.4-9.2, and ref AF[,6] ; in Serum --fasting bcs prefix fs- (Fasting serum) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5985,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs happamuusaste, UNIT ph, values 7.32-7.45, and ref [7.32,7.42] ; in Venous blood bcs laskimoveri ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5986,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs happamuusaste and ref [7.32,7.42] ; in Venous blood bcs laskimoveri ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5987,
+      "omop_concept_id": "3024354",
+      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
+      "reasoning": "Oxygen bcs happi in happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, values 2.7-7.4, and ref [4,6.7] ; in Venous blood bcs laskimoveri ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5988,
+      "omop_concept_id": "3024354",
+      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
+      "reasoning": "Oxygen bcs happi in happiosapaine ; [Partial pressure] bcs osapaine and ref [4,6.7] (kPa) ; in Venous blood bcs laskimoveri ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5989,
+      "omop_concept_id": "3027801",
+      "omop_concept_name": "Oxygen [Partial pressure] in Arterial blood",
+      "reasoning": "Oxygen bcs happi in happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and values 5.9-13.5 ; in Arterial blood bcs valtimoveri ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5990,
+      "omop_concept_id": "3011648",
+      "omop_concept_name": "Oxygen content in Venous blood",
+      "reasoning": "Oxygen content bcs happisisalto (values 4.2-15.8 and ref [13,18] fit vol% venous oxygen content rather than saturation) ; [Volume Fraction] bcs UNIT % and values 4.2-15.8 ; in Venous blood bcs laskimoveri ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % (vol%) whereas candidate target_unit is mol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5991,
+      "omop_concept_id": "3011648",
+      "omop_concept_name": "Oxygen content in Venous blood",
+      "reasoning": "Oxygen content bcs happisisalto and ref [13,18] ; no unit or values present, ref [13,18] indicates vol% ; in Venous blood bcs laskimoveri ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values in row, and ref [13,18] represents vol% while candidate target_unit is mol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5992,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi in hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, values 4.6-6.8, and ref [5.3,7.3] ; in Venous blood bcs laskimoveri ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5993,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi in hiilidioksidiosapaine ; [Partial pressure] bcs osapaine and ref [5.3,7.3] (kPa) ; in Venous blood bcs laskimoveri ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5994,
+      "omop_concept_id": "3027946",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi in hiilidioksidiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, and values 3.7-7.0 ; in Arterial blood bcs valtimoveri ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5995,
+      "omop_concept_id": "3045280",
+      "omop_concept_name": "Tetrahydrocannabinol [Presence] in Specimen",
+      "reasoning": "Tetrahydrocannabinol bcs kannab (cannabis/cannabinoids; no plain Cannabinoids [Presence] in Specimen candidate exists in table) ; [Presence] bcs pos_neg_p POS 34% NEG 54% ; in Specimen bcs no specimen stated in kannab ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028300",
+          "reason": "Cannabinoids [Presence] in Urine matches the drug class if samples are urine, though no specimen is stated in kannab"
+        },
+        {
+          "omop_concept_id": "3052961",
+          "reason": "Cannabinoids [Presence] in Specimen by Confirmatory method matches analyte and specimen but adds unstated confirmatory method"
+        }
+      ]
+    },
+    {
+      "row_id": 5996,
+      "omop_concept_id": "3045280",
+      "omop_concept_name": "Tetrahydrocannabinol [Presence] in Specimen",
+      "reasoning": "Tetrahydrocannabinol bcs kannabis (no plain Cannabinoids [Presence] in Specimen candidate exists in table) ; [Presence] bcs no unit or values indicating standard qualitative cannabis test ; in Specimen bcs no specimen stated in kannabis ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028300",
+          "reason": "Cannabinoids [Presence] in Urine matches the drug class if samples are urine, though no specimen is stated"
+        },
+        {
+          "omop_concept_id": "3053288",
+          "reason": "Cannabinoids [Mass/volume] in Specimen if quantitative, though no unit or values are present"
+        }
+      ]
+    },
+    {
+      "row_id": 5997,
+      "omop_concept_id": "3045280",
+      "omop_concept_name": "Tetrahydrocannabinol [Presence] in Specimen",
+      "reasoning": "Tetrahydrocannabinol bcs kannabis (no plain Cannabinoids [Presence] in Specimen candidate exists in table) ; [Presence] bcs kval in name and pos_neg_p POS 10% NEG 87% ; in Specimen bcs no specimen stated in kannabis,kval ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028300",
+          "reason": "Cannabinoids [Presence] in Urine matches the drug class if samples are urine, though no specimen is stated"
+        },
+        {
+          "omop_concept_id": "3052961",
+          "reason": "Cannabinoids [Presence] in Specimen by Confirmatory method matches analyte and specimen but adds unstated confirmatory method"
+        }
+      ]
+    },
+    {
+      "row_id": 5998,
+      "omop_concept_id": "3029810",
+      "omop_concept_name": "Clarity of Cerebral spinal fluid",
+      "reasoning": "Clarity bcs same in li-samenat (likely sameus, natiivi = clarity/turbidity of unspun CSF) ; no numeric unit or values ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid) ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023410",
+          "reason": "Appearance of Cerebral spinal fluid if li-samenat reports overall appearance rather than clarity/turbidity alone"
+        }
+      ]
+    },
+    {
+      "row_id": 5999,
+      "omop_concept_id": "3042943",
+      "omop_concept_name": "Fatty acid essential (C12-C22) panel - Serum or Plasma",
+      "reasoning": "Fatty acid essential panel bcs p-efa and LongName P -Rasvahapot, valttamattomat (valttamattomat = essential) ; no unit or values as expected for panel (test_outcome N[37]) ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Carbon chain range (C12-C22) is not explicitly specified in LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 6000,
+      "omop_concept_id": "3035880",
+      "omop_concept_name": "pH of Pleural fluid",
+      "reasoning": "pH bcs happamuusaste and values 7.23-7.53 ; [pH] bcs values 7.23-7.53 ; in Pleural fluid bcs prefix pf- (Pleural fluid) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6001,
+      "omop_concept_id": "3045669",
+      "omop_concept_name": "Fatty acid comprehensive (C8-C26) panel - Serum or Plasma",
+      "reasoning": "Fatty acid comprehensive panel bcs rasvahappoprofiili (fatty acid profile) and UNIT paketti with values all 1 ; in Serum or Plasma bcs no specimen stated in code (no specimen-free panel candidate exists) ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492381",
+          "reason": "Fatty acid comprehensive (C8-C26) panel - Red Blood Cells if erythrocyte fatty acid profile is ordered"
+        },
+        {
+          "omop_concept_id": "3042943",
+          "reason": "Fatty acid essential (C12-C22) panel - Serum or Plasma if profile only covers essential fatty acids"
+        }
+      ]
+    },
+    {
+      "row_id": 6002,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no suitable concept for s-rasvahappotasapaino (serum fatty acid balance); values 52-89 (value_missing_p 0) show a single numeric ratio, percentage, or index rather than a panel or [Interpretation] (3046052), and none of the candidate LOINC fatty acid ratios (C26/C22, C24/C22, C16:0/C12:0) fits values 52-89.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6003,
+      "omop_concept_id": "3028110",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bile acid bcs sappihapot ; [Moles/volume] bcs UNIT umol/l, values 3-39, and ref [0,6] ; in Serum or Plasma bcs ref [0,6] umol/l fits serum/plasma bile acids though no specimen prefix in code ; no method stated (plain concept chosen bcs fasting not stated).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in sappihapot, inferred as Serum or Plasma from ref [0,6] umol/l"
+        }
+      ]
+    },
+    {
+      "row_id": 6004,
+      "omop_concept_id": "40761543",
+      "omop_concept_name": "Other elements [Identifier] in Urine sediment by Light microscopy",
+      "reasoning": "Other elements bcs annat in u-annat (Swedish annat = other) ; [Identifier] bcs no [#/area] candidate for Other elements in Urine sediment exists despite UNIT u/field ; in Urine sediment by Light microscopy bcs prefix u- (Urine) and UNIT u/field (microscopic field).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761542",
+          "reason": "Other elements in Urine sediment without method or identifier property, though 0 records and also lacks [#/area]"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT u/field indicates a [#/area] concentration per microscopic field, which is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 6005,
+      "omop_concept_id": "40761542",
+      "omop_concept_name": "Other elements in Urine sediment",
+      "reasoning": "Other elements bcs annat in u-annat (Swedish annat = other) ; no unit or values present (test_outcome N[2048]) ; in Urine sediment bcs prefix u- (Urine) and sediment context ; no method stated in u-annat",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761543",
+          "reason": "Other elements [Identifier] in Urine sediment by Light microscopy (24M records) is standard for urine sediment microscopy, though microscopy is not explicitly stated in u-annat"
+        },
+        {
+          "omop_concept_id": "21492827",
+          "reason": "Other elements in Urine if not restricted to sediment"
+        }
+      ]
+    },
+    {
+      "row_id": 6006,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs canna and LongName U -Kannabis (kval) ; [Presence] bcs suffix -o, (kval), and UNIT estimate ; in Urine bcs prefix u- (Urine) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6007,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs canna and LongName U -Kannabis (kval) ; [Presence] bcs suffix -o, (kval), and pos_neg_p POS 5% NEG 91% ; in Urine bcs prefix u- (Urine) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6008,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs happamuus and values 6.5-8.0 ; [pH] bcs values 6.5-8.0 ; in Urine bcs prefix u- (Urine) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6009,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs happamuusaste, values 5.5-7.0, and ref AF[5,9] ; [pH] bcs UNIT 1 and values 5.5-7.0 ; in Urine bcs prefix u- (Urine) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6010,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs happamuusaste, values 5.5-7.5, and ref [5,7] ; [pH] bcs values 5.5-7.5 ; in Urine bcs prefix u- (Urine) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6011,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph, LongName U -Happamuusaste, and values 5.0-7.0 ; [pH] bcs UNIT 1 and values 5.0-7.0 ; in Urine bcs prefix u- (Urine) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6012,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph, LongName U -Happamuusaste, UNIT ph, values 5.0-7.5, and ref [5,7] ; in Urine bcs prefix u- (Urine) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6013,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph, LongName U -Happamuusaste, UNIT ph, values 5.0-7.0, and ref [5,9] ; in Urine bcs prefix u- (Urine) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6014,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph, LongName U -Happamuusaste, and ref [5,9] ; in Urine bcs prefix u- (Urine) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6015,
+      "omop_concept_id": "3003932",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial cord blood",
+      "reasoning": "Carbon dioxide bcs pco2 and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, and values 5.0-9.5 ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6016,
+      "omop_concept_id": "3006598",
+      "omop_concept_name": "pH of Arterial cord blood",
+      "reasoning": "pH bcs -ph and values 7.14-7.37 ; [pH] bcs values 7.14-7.37 ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6017,
+      "omop_concept_id": "3021706",
+      "omop_concept_name": "Oxygen [Partial pressure] in Arterial cord blood",
+      "reasoning": "Oxygen bcs po2 and analyte_meaning Happiosapaine ; [Partial pressure] bcs po2, UNIT kpa, and values 1.9-5.0 ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6018,
+      "omop_concept_id": "3007696",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous cord blood",
+      "reasoning": "Carbon dioxide bcs pco2 and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, and values 4.5-7.9 ; in Venous cord blood bcs prefix uv- (Umbilical venous blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6019,
+      "omop_concept_id": "3022670",
+      "omop_concept_name": "pH of Venous cord blood",
+      "reasoning": "pH bcs -ph and values 7.17-7.41 ; [pH] bcs values 7.17-7.41 ; in Venous cord blood bcs prefix uv- (Umbilical venous blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6020,
+      "omop_concept_id": "3026677",
+      "omop_concept_name": "Oxygen [Partial pressure] in Venous cord blood",
+      "reasoning": "Oxygen bcs po2 and analyte_meaning Happiosapaine ; [Partial pressure] bcs po2, UNIT kpa, and values 2.5-5.3 ; in Venous cord blood bcs prefix uv- (Umbilical venous blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6021,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "not a laboratory test; administrative code meaning deceased person (vainaja in Finnish means deceased person).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6022,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs happoemastase (acid-base balance = blood gas panel) ; no unit or values as expected for panel (test_outcome N[15]) ; in Venous blood bcs prefix vb- (Venous blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name only and local acid-base balance panel composition may vary"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 57 of 60 rows in group 1132. Unmapped rows were 5963 (`-vainajansailytys`) and 6021 (`vainaja`), which are mortuary/administrative codes rather than lab tests, and 6002 (`s-rasvahappotasapaino`), which reports numeric values 52-89 for a fatty acid balance/ratio index not represented among the candidate LOINC concepts. Several candidate-list gaps lowered certainty on mapped rows: (1) oxygen content concepts (`3017569`, `3004097`, `3011648`) have `target_unit` `mol/L` even though Finnish `o2-sis` / `happisisalto` values (`%` vol% and `ml/l`) are volume fractions; (2) no plain `Cannabinoids [Presence] in Specimen` candidate was returned for `kannab`/`kannabis`/`kannabis,kval` (5995-5997), requiring fallback to `3045280` (`Tetrahydrocannabinol [Presence] in Specimen`); (3) `fs-ffa` (5983) lacked a plain `--fasting` nonesterified fatty acid candidate (only 1st-10th specimen fasting series concepts were retrieved); (4) `u-annat` with `u/field` (6004) lacked an `Other elements [#/area] in Urine sediment` candidate; and (5) `b-candidaauris` (5968) lacked a `Blood` + `probe detection` candidate matching the other five `b-candida*` rows. Note also that row 5998 (`li-samenat`) had a guess of `Appearance of Cerebral spinal fluid`, whereas `same` points to clarity/turbidity (`Clarity of Cerebral spinal fluid`)."
+}
