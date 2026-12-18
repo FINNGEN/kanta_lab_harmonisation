@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "row_id": 5094,
+      "loinc_name_guess": "Fungi [Presence] in Specimen by Stain"
+    },
+    {
+      "row_id": 5095,
+      "loinc_name_guess": "Fungi [Presence] in Specimen by Stain"
+    },
+    {
+      "row_id": 5096,
+      "loinc_name_guess": "Albumin [Presence] in Urine"
+    },
+    {
+      "row_id": 5097,
+      "loinc_name_guess": "Albumin [Presence] in Urine"
+    },
+    {
+      "row_id": 5098,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5099,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5100,
+      "loinc_name_guess": "Fungus identified in Sputum by Culture"
+    },
+    {
+      "row_id": 5101,
+      "loinc_name_guess": "7-Aminoclonazepam [Presence] in Urine"
+    },
+    {
+      "row_id": 5102,
+      "loinc_name_guess": "Casts [#/volume] in Urine"
+    },
+    {
+      "row_id": 5103,
+      "loinc_name_guess": "Casts [#/volume] in Urine"
+    },
+    {
+      "row_id": 5104,
+      "loinc_name_guess": "Methylphenidate [Presence] in Urine"
+    },
+    {
+      "row_id": 5105,
+      "loinc_name_guess": "Fungi [Presence] in Specimen by Stain"
+    },
+    {
+      "row_id": 5106,
+      "loinc_name_guess": "Fungus identified in Skin by Culture"
+    },
+    {
+      "row_id": 5107,
+      "loinc_name_guess": "Fungus identified in Skin by Culture"
+    }
+  ],
+  "reflection": "In this group, most codes are locally formatted descriptive Finnish strings (e.g. `epiteelisolut,virtsa` vs `epiteelisolut,virtsasta`, `lieriöt,virtsa` vs `lieriöt,virtsasta`, `sieni,värjäys` vs `-sienvr`) rather than standard Kuntaliitto mnemonic codes, so `LongName` and `prefix_meaning` were missing for most rows. Two key ambiguities stood out: first, `albumiini,osoitus,virtsa` appears both with `UNIT = estimate` (deciles all `0`) and without a unit (deciles `1–2` and `POS 66%, NEG 26%`), which looks like the same semi-quantitative/qualitative dipstick test encoded differently across systems rather than a true quantitative albumin concentration. Second, `sk-sieni,viljely(pintasieniviljely,sisältäävärjäyksen)` explicitly states that the superficial fungal culture includes staining, raising the question of whether it maps to a single culture concept or a combined culture-and-stain panel. Additionally, for `-sieni,värjäys`, `-sienvr`, and `sieni,värjäys`, the specific fungal stain (e.g. KOH vs Calcofluor white) and anatomical specimen are not specified, which will need to be resolved when selecting among real LOINC candidates."
+}

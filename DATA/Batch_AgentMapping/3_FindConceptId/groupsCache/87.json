@@ -1,0 +1,328 @@
+{
+  "rows": [
+    {
+      "row_id": 3988,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName fP-kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 0.96-2.05 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting plasma (fp-), but no --fasting HDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3989,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName fP-kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs ref ranges AF[1.2,] AM[1,] indicating mmol/l despite missing UNIT and values ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing, and no --fasting HDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3990,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName fP-kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.5-4.1 and ref range [,3] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting plasma (fp-), but no --fasting LDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3991,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName fP-kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs ref ranges AF[0,3] AM[0,3] indicating mmol/l despite missing UNIT and values ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing, and no --fasting LDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3992,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 0.96-1.99 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting plasma (fp-), but no --fasting HDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3993,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoprotein ; [Moles/volume] bcs UNIT mmol/l and deciles 1.03-2.02 ; in Serum or Plasma bcs fp- prefix and plasmasta, though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting plasma (fp-), but no --fasting HDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3994,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.2-3.8 and ref range [,3] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting plasma (fp-), but no --fasting LDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3995,
+      "omop_concept_id": "42870529",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.2-3.7 and ref range AF[,3] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available ; by Direct assay bcs suora in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting plasma (fp-), but no --fasting direct LDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3996,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoprotein ; [Moles/volume] bcs UNIT mmol/l and deciles 1.3-3.9 and ref range [,3] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting plasma (fp-), but no --fasting LDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3997,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName fS-kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1-2 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs fs- prefix (fasting serum), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting serum (fs-), but no --fasting HDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3998,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName fS-kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.9-4.5 and ref range [,3] ; in Serum or Plasma bcs fs- prefix (fasting serum), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting serum (fs-), but no --fasting LDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3999,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.07-2.04 and ref ranges AF[1.2,99999] AM[1,99999] ; in Serum or Plasma bcs fs- prefix (fasting serum), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting serum (fs-), but no --fasting HDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 4000,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 2-4.3 and ref ranges AF[0,3] AM[0,3] ; in Serum or Plasma bcs fs- prefix (fasting serum), though no --fasting candidate is available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting serum (fs-), but no --fasting LDL cholesterol concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 4001,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1-2 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4002,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.06-2.1 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4003,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit/lipidit (sub-result of lipid panel) ; [Moles/volume] bcs UNIT mmol/l and deciles 0.97-2.01 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4004,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit/lipiditosatutkimus (osatutkimus = sub-test) ; [Moles/volume] bcs UNIT mmol/l and deciles 0.96-1.94 ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4005,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.3-3.9 and ref range [,3] ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4006,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit(ldl)/lipidit (sub-result of lipid panel) ; [Moles/volume] bcs UNIT mmol/l and deciles 2-4.3 ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4007,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit(ldl)/lipiditosatutkimus (osatutkimus = sub-test) ; [Moles/volume] bcs UNIT mmol/l and deciles 1.8-4.1 and ref ranges AF[0,3] AM[0,3] ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4008,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.2-3.5 and ref range AF[,3] ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4009,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiniit (typo for lipoproteiinit) ; [Moles/volume] bcs UNIT mmol/l and deciles 2.1-4.2 ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4010,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName P -Kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 0.96-2.03 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4011,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName P -Kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs ref ranges AF[1.2,2.7] AM[1,2.1] indicating mmol/l despite missing UNIT and values ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing, although reference ranges strongly support mmol/l."
+        }
+      ]
+    },
+    {
+      "row_id": 4012,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName P -Kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.3-3.8 and ref range [,3] ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4013,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName P -Kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs ref ranges AF[,3] AM[,3] indicating mmol/l despite missing UNIT and values ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric values are missing, although reference ranges strongly support mmol/l."
+        }
+      ]
+    },
+    {
+      "row_id": 4014,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.04-2.05 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4015,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit,osa (sub-test) ; [Moles/volume] bcs deciles 1.02-2.09 indicating mmol/l despite missing UNIT ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4016,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.2-3.6 and ref range [,3] ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4017,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName S -Kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1-2 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs s- prefix (serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4018,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName S -Kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.7-4.1 and ref range [,3] ; in Serum or Plasma bcs s- prefix (serum)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 31 rows in group 87 were mapped to `in_target` LOINC concepts for HDL cholesterol (`3023602`) or LDL cholesterol (`3001308` plain, and `42870529` by Direct assay for row 3995 `fp-kolesteroli,lowdensitylipoproteiinit,suora`). **Gap in the candidate list:** 13 rows (`3988`-`4000`) carry fasting prefixes (`fp-`, `fs-`) and `loinc_name_guess` requested `--fasting` concepts, but no `--fasting` HDL or LDL cholesterol concepts appeared in the candidate table (LOINC typically lacks standard fasting-specific HDL/LDL cholesterol concepts, or they were not retrieved/in target), so these rows were mapped to the plain concepts with `medium` certainty and a documented doubt. Even for rows with missing units (`3989`, `3991`, `4011`, `4013`, `4015`), the deciles or reference ranges cleanly confirmed `mmol/l` (`[Moles/volume]`)."
+}

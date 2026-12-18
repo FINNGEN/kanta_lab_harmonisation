@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 4211,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 4212,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4213,
+      "loinc_name_guess": "Glucose [Presence]"
+    },
+    {
+      "row_id": 4214,
+      "loinc_name_guess": "Glucose [Presence]"
+    },
+    {
+      "row_id": 4215,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4216,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4217,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4218,
+      "loinc_name_guess": "Glucose tolerance 2 hours gestational panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4219,
+      "loinc_name_guess": "Glucose tolerance 2 hours panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4220,
+      "loinc_name_guess": "Glucose tolerance 2 hours gestational panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4221,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 4222,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 4223,
+      "loinc_name_guess": "Glucose tolerance panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4224,
+      "loinc_name_guess": "Glucose tolerance 2 hours panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4225,
+      "loinc_name_guess": "Glucose tolerance 2 hours gestational panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4226,
+      "loinc_name_guess": "Glucose tolerance 2 hours panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4227,
+      "loinc_name_guess": "Glucose tolerance 2 hours panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4228,
+      "loinc_name_guess": "Glucose tolerance 2 hours panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4229,
+      "loinc_name_guess": "Glucose tolerance 2 hours gestational panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4230,
+      "loinc_name_guess": "Glucose tolerance panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4231,
+      "loinc_name_guess": "Glucose tolerance 2 hours panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4232,
+      "loinc_name_guess": "Glucose tolerance 2 hours panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4233,
+      "loinc_name_guess": "Prenatal infectious disease screening panel - Serum"
+    },
+    {
+      "row_id": 4234,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 4235,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 4236,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 4237,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 4238,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 4239,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 4240,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    }
+  ],
+  "reflection": "Several data issues stood out in this glucose/screening group: (1) Placeholder units such as `estimate` and `form` (rows 4213, 4234, 4235, 4237) have low `value_missing_p` with numeric deciles of `[0..0]` or `[0..1]` and reference ranges `[0,0]`, representing numerically encoded qualitative/ordinal dipstick findings (0 = negative, 1-3 = positive grades) rather than true quantitative measurements. Treating `value_missing_p <= 80` mechanically as quantitative would misclassify these; recognizing `estimate`/`form` as qualitative unit indicators would improve automation. (2) Row 4221 (`glukoosinpikamittaus`) carries the erroneous unit `1` while its deciles `[5.4..11.4]` clearly reflect `mmol/l`. (3) Rows 4213-4214 (`glukoosi(kval)`) omit a specimen prefix even though clinically they almost certainly represent urine qualitative glucose, and rows 4212, 4215, 4217, 4221 reflect nurse/POCT glucose measurements where whole blood (`in Blood`) vs. capillary blood (`in Capillary blood`) is ambiguous without method metadata. (4) Rows 4218-4220 and 4223-4232 are oral glucose tolerance test (OGTT) order/panel codes (`pt-gluk-r*`), where Finnish distinguishes standard 2-hour (`lyhyt`) from gestational (`raskaudenaikainen`) 0/1/2h protocols; row 4224 unusually has `AF[0,6.4]` despite 99.94% missing values, likely an occasional fasting cutoff attached to the panel header. Finally, row 4233 (`s-infektioseulonta,raskaudenaikainen`) ended up in this group by string similarity on `raskaudenaikainen` and requires mapping as a prenatal infectious screening panel rather than a single analyte."
+}

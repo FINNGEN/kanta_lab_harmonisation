@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 152,
+      "loinc_name_guess": "Platelet aggregation.adenosine diphosphate induced [Units] in Blood"
+    },
+    {
+      "row_id": 153,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 154,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 155,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 156,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 157,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Cervix by Cyto stain"
+    },
+    {
+      "row_id": 158,
+      "loinc_name_guess": "Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma"
+    },
+    {
+      "row_id": 159,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Cervix by Cyto stain"
+    },
+    {
+      "row_id": 160,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Cervix by Cyto stain"
+    },
+    {
+      "row_id": 161,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Cervix by Cyto stain"
+    },
+    {
+      "row_id": 162,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 163,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 164,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 165,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 166,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 167,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 168,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 169,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 170,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 171,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 172,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 173,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 174,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 175,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 176,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    },
+    {
+      "row_id": 177,
+      "loinc_name_guess": "Pathology report.gross observation in Tissue"
+    },
+    {
+      "row_id": 178,
+      "loinc_name_guess": "Surgical pathology study [Interpretation] in Tissue"
+    }
+  ],
+  "reflection": "This group consists mostly of Finnish anatomical pathology (`Ts-PAD` variants and `pad1`) and cervical cytology (`pt-papa` variants) codes, all missing `LongName` and `analyte_meaning` despite high record counts (e.g., `ts-pad-tk` with 20,920 records). Because pathology sub-codes (`-0`, `-1co`, `-1tu` through `-5tu`, `-tk`, `-ev`, `-y`) reflect billing/complexity tiers, specimen counts, or local site/service qualifiers rather than distinct LOINC components, they all collapse onto general surgical pathology study queries, with `ts-padmakr` distinguishing macroscopic/gross examination. Three `fs-pak-*` codes and `s-pakast5` had to be left empty because they appear to be opaque local packages (`paketti`) or serum freezing/storage (`pakastus`) administrative codes without any identifiable analyte; providing the local Finnish `LongName` or component breakdown for `pak` panels would make those mappable. For `b-mpadp` (Multiplate ADP platelet aggregation), the numeric deciles (15-80) and `u` unit clearly distinguish it as an impedance aggregometry U/AUC result rather than a percentage aggregation."
+}

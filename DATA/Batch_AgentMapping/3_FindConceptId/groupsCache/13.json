@@ -1,0 +1,417 @@
+{
+  "rows": [
+    {
+      "row_id": 494,
+      "omop_concept_id": "3049514",
+      "omop_concept_name": "Human papilloma virus genotype [Identifier] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus genotype bcs hhpvgt (high-risk HPV genotyping) ; [Identifier] bcs gt (genotyping) and value_missing_p 100 ; in Specimen bcs leading hyphen states no specimen ; by NAA with probe detection bcs standard molecular method for HPV genotyping though not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031337",
+          "reason": "Specifies high-risk genotypes (hhpv) as a panel in Cervix, if this code orders a panel rather than reporting a single genotype identifier."
+        },
+        {
+          "omop_concept_id": "37019482",
+          "reason": "Same component and method in Genital specimen, if specimen is known to be genital."
+        }
+      ]
+    },
+    {
+      "row_id": 495,
+      "omop_concept_id": "3049514",
+      "omop_concept_name": "Human papilloma virus genotype [Identifier] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus genotype bcs hhpvty (high-risk HPV typing) ; [Identifier] bcs ty (tyypitys/typing) and value_missing_p 100 ; in Specimen bcs leading hyphen states no specimen ; by NAA with probe detection bcs standard molecular method for HPV typing though not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031337",
+          "reason": "Specifies high-risk genotypes (hhpv) as a panel in Cervix, if this code orders a panel rather than reporting a genotype identifier."
+        },
+        {
+          "omop_concept_id": "37019482",
+          "reason": "Same component and method in Genital specimen, if specimen is known to be genital."
+        }
+      ]
+    },
+    {
+      "row_id": 496,
+      "omop_concept_id": "40764133",
+      "omop_concept_name": "Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 16 DNA bcs hpv16 ; [Presence] bcs pos_neg_p POS 2% NEG 98% ; in Specimen bcs leading hyphen states no specimen ; by NAA with probe detection bcs standard molecular assay for HPV DNA though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236100",
+          "reason": "In Cervix; likely the intended specimen if part of cervical screening alongside -hpvpapa, though the code itself omits a specimen prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 497,
+      "omop_concept_id": "40764134",
+      "omop_concept_name": "Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 18 DNA bcs hpv18 ; [Presence] bcs pos_neg_p POS <1% NEG 99% ; in Specimen bcs leading hyphen states no specimen ; by NAA with probe detection bcs standard molecular assay for HPV DNA though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236101",
+          "reason": "In Cervix; likely the intended specimen if part of cervical screening alongside -hpvpapa, though the code itself omits a specimen prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 498,
+      "omop_concept_id": "46236080",
+      "omop_concept_name": "Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA bcs hpvohr (HPV other high-risk types beyond 16 and 18) ; [Presence] bcs pos_neg_p POS 12% NEG 88% ; in Specimen bcs leading hyphen states no specimen ; by NAA with probe detection bcs standard molecular assay for HPV DNA though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870370",
+          "reason": "In Cervix; likely the intended specimen if part of cervical screening alongside -hpvpapa, though the code itself omits a specimen prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 499,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "hpvpapa indicates a Papanicolaou cervical cytology test (papa) performed in the HPV screening pathway alongside -hpv16, -hpv18, and -hpvohr (and pos_neg_p only accounts for 12%, unlike HPV DNA tests); no Pap smear or cytology concept is present in the candidate list because the search query guessed HPV DNA",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 500,
+      "omop_concept_id": "40757376",
+      "omop_concept_name": "Respiratory virus Ag [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Respiratory virus Ag bcs hvag (hengitystievirus antigeeni) ; [Identifier] bcs multiplex respiratory virus antigen identification with value_missing_p 100 ; in Specimen bcs leading hyphen states no specimen ; by Immunofluorescence bcs only Respiratory virus Ag candidate available though method is not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method Immunofluorescence is not stated in -hvag and [Presence] vs [Identifier] cannot be verified from the row."
+        }
+      ]
+    },
+    {
+      "row_id": 501,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c ; % NGSP scale bcs UNIT % and deciles [5.2..8.1] and reference_ranges [4,6] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 502,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c ; IFCC protocol (mmol/mol) bcs UNIT mmol/mol and deciles [37..68] and reference_ranges [20,42] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 503,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c ; % NGSP scale bcs reference_ranges [4,6] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 504,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c,tk ; % NGSP scale bcs UNIT % and deciles [5.4..9.3] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 505,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghba1c ; % NGSP scale bcs UNIT % and deciles [5.4..8.3] and reference_ranges [4,6] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 506,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghba1c/ ; % NGSP scale bcs UNIT % and deciles [5.6..7.7] and reference_ranges [4,6] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 507,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghba1c/p ; % NGSP scale bcs UNIT % and deciles [5.9..9.4] and reference_ranges [4,6] ; in Blood bcs b- prefix ; no method bcs p (pikatesti) has no POC HbA1c candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 508,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghba1c/pika ; % NGSP scale bcs UNIT % and deciles [5.7..8.8] and reference_ranges [4,6] ; in Blood bcs b- prefix ; no method bcs pika (pikatesti) has no POC HbA1c candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 509,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghba1cp ; % NGSP scale bcs UNIT % and deciles [6..8.9] and reference_ranges [4,6] ; in Blood bcs b- prefix ; no method bcs p (pikatesti) has no POC HbA1c candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 510,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c,t ; IFCC protocol (mmol/mol) bcs deciles [33..78] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 511,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c,tk ; IFCC protocol (mmol/mol) bcs UNIT mmol/mol and deciles [36..76] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 512,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c-p (-p is pikatesti, not upright posture) ; IFCC protocol (mmol/mol) bcs UNIT mmol/mol and deciles [44..84] and reference_ranges [20,39] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 513,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c/p ; IFCC protocol (mmol/mol) bcs UNIT mmol/mol and deciles [38..61] and reference_ranges [20,42] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 514,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c/p ; IFCC protocol (mmol/mol) bcs reference_ranges AM[20,42] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 515,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c/pi ; IFCC protocol (mmol/mol) bcs deciles [40..76] and reference_ranges [20,42] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 516,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c/pika ; IFCC protocol (mmol/mol) bcs deciles [39..74] and reference_ranges [20,42] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 517,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1cp ; % NGSP scale bcs UNIT % and deciles [5.8..8.4] and reference_ranges AM[4,6] ; in Blood bcs b- prefix ; no method bcs p (pikatesti) has no POC HbA1c candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 518,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1cp ; IFCC protocol (mmol/mol) bcs UNIT mmol/mol and deciles [41..72] and reference_ranges [20,42] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 519,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1cpi ; IFCC protocol (mmol/mol) bcs UNIT mmol/mol and deciles [38..70] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 520,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs vthba1c ; IFCC protocol (mmol/mol) bcs UNIT mmol/mol and deciles [46..77] and reference_ranges AM[20,42] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 521,
+      "omop_concept_id": "3001496",
+      "omop_concept_name": "Yeast [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Yeast bcs hiiva (yeast) ; [Presence] bcs pos_neg_p POS 14% NEG 85% ; in Vaginal fluid bcs fl- prefix (Fluor vaginalis) ; by Wet preparation bcs na (natiivi/direct microscopy)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 522,
+      "omop_concept_id": "3042263",
+      "omop_concept_name": "Yeast identified in Genital specimen by Organism specific culture",
+      "reasoning": "Yeast identified bcs hiiva (yeast) and culture identification ; in Genital specimen bcs fl- prefix (vaginal discharge is a genital specimen, closest match with Yeast component) ; by Organism specific culture bcs vi (viljely) targeting yeast",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469798",
+          "reason": "Exact specimen Vaginal fluid and plain Culture, but broader component Fungus instead of Yeast."
+        },
+        {
+          "omop_concept_id": "3034456",
+          "reason": "Yeast [Presence] in Genital specimen by Organism specific culture has 14,660 records if reported solely as positive/negative rather than species identified."
+        }
+      ]
+    },
+    {
+      "row_id": 523,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c-pika ; IFCC protocol (mmol/mol) bcs UNIT mmol/mol and deciles [41..72] ; in Blood bcs no specimen prefix stated in code but HbA1c is measured in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 524,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1cpika ; IFCC protocol (mmol/mol) bcs deciles [33..74] ; in Blood bcs no specimen prefix stated in code but HbA1c is measured in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 525,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hoihba1c ; IFCC protocol (mmol/mol) bcs deciles [45..80] ; in Blood bcs no specimen prefix stated in code but HbA1c is measured in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 526,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "hpvpapa indicates a Papanicolaou cervical cytology test (papa) in the HPV screening pathway (pos_neg_p accounts for only 11% of records); no Pap smear or cytology concept is present in the candidate list because the search query guessed HPV DNA",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 527,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "li-hhvnh2 is a cerebrospinal fluid human herpesvirus nucleic acid group-2/panel test (hhv = human herpesvirus, nh = nucleic acid, 2 = panel 2, not HSV-2 alone); no human herpesvirus panel or generic human herpesvirus DNA concept in CSF is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 528,
+      "omop_concept_id": "3021125",
+      "omop_concept_name": "Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs hcv (Hepatitis C) + nh (nukleiinihappo) ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 1% and jt (jatkotutkimus/reflex test) ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018447",
+          "reason": "Quantitative viral load if jt in some source systems denotes a reflex quantitative HCV RNA assay, though no numeric values are present here."
+        }
+      ]
+    },
+    {
+      "row_id": 529,
+      "omop_concept_id": "3016650",
+      "omop_concept_name": "Hepatitis A virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus Ab bcs havtot (HAV total antibodies) ; [Presence] bcs pos_neg_p POS 57% NEG 43% ; in Serum bcs s- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039319",
+          "reason": "IgG+IgM Ab [Presence] in Serum explicitly captures total antibodies (tot), though Ab [Presence] (3016650) is more widely used."
+        }
+      ]
+    },
+    {
+      "row_id": 530,
+      "omop_concept_id": "46237023",
+      "omop_concept_name": "Hepatitis B virus core and surface Ab and surface Ag panel - Serum",
+      "reasoning": "Hepatitis B virus core and surface Ab and surface Ag panel bcs hbvpak (Finnish S-HBVPak standard serology package: HBsAg, HBcAb, HBsAb) ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020905",
+          "reason": "Includes HBeAg and HBeAb in Serum or Plasma, if the local S-HBVPak includes e-antigen/antibody markers."
+        }
+      ]
+    },
+    {
+      "row_id": 531,
+      "omop_concept_id": "46237023",
+      "omop_concept_name": "Hepatitis B virus core and surface Ab and surface Ag panel - Serum",
+      "reasoning": "Hepatitis B virus core and surface Ab and surface Ag panel bcs hbvtut (HBV tutkimus/workup panel) ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020905",
+          "reason": "Includes HBeAg and HBeAb if s-hbvtut represents a broader HBV serology panel."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "tut (tutkimus) is generic and pos_neg_p NEG 39% may indicate a single screening/summary line rather than the exact 3-marker panel."
+        }
+      ]
+    },
+    {
+      "row_id": 532,
+      "omop_concept_id": "21494565",
+      "omop_concept_name": "Hepatitis C virus core Ab+Ag [Presence] in Serum",
+      "reasoning": "Hepatitis C virus core Ab+Ag bcs hcvagab (HCV antigen and antibody combo) ; [Presence] bcs pos_neg_p POS 3% NEG 95% ; in Serum bcs s- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 533,
+      "omop_concept_id": "3003867",
+      "omop_concept_name": "Hepatitis E virus IgG Ab [Presence] in Serum",
+      "reasoning": "Hepatitis E virus IgG Ab bcs hevabg ; [Presence] bcs pos_neg_p POS 9% NEG 87% ; in Serum bcs s- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 534,
+      "omop_concept_id": "3002222",
+      "omop_concept_name": "Hepatitis E virus IgM Ab [Presence] in Serum",
+      "reasoning": "Hepatitis E virus IgM Ab bcs hevabm ; [Presence] bcs pos_neg_p POS 2% NEG 93% ; in Serum bcs s- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 535,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivagab (4th-generation HIV antigen+antibody combo) ; [Presence] bcs qualitative serology with value_missing_p 100 ; in Serum or Plasma bcs s- prefix (Serum) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "Same component and specimen with by Immunoassay (6.8M records), if immunoassay method is acceptable though unstated in code."
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 13, 39 of 42 rows were mapped and 3 were left unmapped (`499` `-hpvpapa`, `526` `hpvpapa`, `527` `li-hhvnh2`).\n\n- **HbA1c (rows 501-520, 523-525):** All 23 HbA1c rows mapped cleanly using units, observed deciles, and reference ranges to separate `%` NGSP (`3004410`) from `mmol/mol` IFCC (`40762352`). Note that `suffix_meaning` misdecoded `-p` on `b-hba1c-p` (`512`) as `Upright (standing)`, whereas `-p` is `pikatesti` (POC). Also, no POC/rapid-test HbA1c LOINC candidate was present.\n- **HPV and Pap (rows 494-499, 526):** `-hpv16`, `-hpv18`, and `-hpvohr` lacked specimen prefixes so they were mapped to `in Specimen` (`40764133`, `40764134`, `46236080`) rather than adopting the guesser's `in Cervix`. `-hpvpapa` and `hpvpapa` appear to be the Pap cytology component of the HPV screening pathway rather than an HPV DNA test; because the guesser searched for HPV DNA, no Pap/cytology concepts were retrieved. `-hhpvgt` and `-hhpvty` mapped to `3049514`, though a high-risk HPV genotype identifier concept without `Cervix` is missing.\n- **Virology & Microbiology (rows 500, 521-522, 527-535):** `li-hhvnh2` is a Finnish CSF herpesvirus nucleic-acid panel/group-2 test rather than HSV-2, and no suitable CSF human herpesvirus panel concept was in the candidate pool. `fl-hiivavi` (`522`) lacked an exact `Yeast identified in Vaginal fluid by Culture` candidate, forcing a trade-off between `Yeast` (`3042263`, `Genital specimen`) and `Vaginal fluid` (`1469798`, `Fungus`)."
+}

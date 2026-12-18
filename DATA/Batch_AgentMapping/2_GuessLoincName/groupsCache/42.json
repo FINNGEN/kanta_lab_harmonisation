@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row_id": 1921,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1922,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1923,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1924,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1925,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1926,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1927,
+      "loinc_name_guess": "Leukocyte esterase [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1928,
+      "loinc_name_guess": "Leukocyte esterase [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1929,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1930,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1931,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 1932,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 1933,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1934,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1935,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1936,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1937,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1938,
+      "loinc_name_guess": "Leukocyte esterase [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1939,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1940,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 1941,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 1942,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    }
+  ],
+  "reflection": "All 22 rows in this group are individual sub-results reported under the Finnish urine chemical screening panel (`u-kemseul`, i.e., urinalysis by test strip), formatted as `u-kemseul,<subtest>`. Several gotchas stood out: (1) local sub-test abbreviations vary widely (`bld`, `eryt`, `u-hb-o`; `omin.p`, `u-suhti`), and the parser's `suffix_meaning` only triggered when the national sub-code had `-o` at the end (`u-gluk-o`), missing the un-suffixed local aliases (`glu`, `gluk`, `ket`, `keto`, `leuk`); (2) rows like `u-kemseul,leuk` and `u-kemseul,u-leuk-o` have `value_missing_p` slightly below 80% (~77-79%) because semi-quantitative dipstick grades (`+`, `++`, `+++`, `++++`) were parsed as numeric deciles `[1, 1, 2, 2, 2, 3, 3, 3, 4]` alongside `POS`/`NEG` strings, which could mislead a strict >80% threshold into treating an ordinal dipstick test as quantitative; and (3) `u-kemseul,eryt` has reference ranges `AF[5,7] AM[5,7]` that look anomalous for a dipstick ordinal scale, likely inherited from a microscopy or instrument artifact."
+}

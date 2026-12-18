@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "row_id": 3690,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Specimen by Acid fast stain"
+    },
+    {
+      "row_id": 3691,
+      "loinc_name_guess": "Mycobacterium sp identified in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 3692,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 3693,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Specimen by Acid fast stain"
+    },
+    {
+      "row_id": 3694,
+      "loinc_name_guess": "Mycobacterium sp identified in Blood by Organism specific culture"
+    },
+    {
+      "row_id": 3695,
+      "loinc_name_guess": "Campylobacter sp [Presence] in Specimen"
+    },
+    {
+      "row_id": 3696,
+      "loinc_name_guess": "Campylobacter sp DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 3697,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Sputum by Organism specific culture"
+    },
+    {
+      "row_id": 3698,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Sputum by Acid fast stain"
+    },
+    {
+      "row_id": 3699,
+      "loinc_name_guess": "Campylobacter sp [Presence] in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 3700,
+      "loinc_name_guess": "Helicobacter pylori Ag [Presence] in Stool"
+    },
+    {
+      "row_id": 3701,
+      "loinc_name_guess": "Helicobacter pylori Ag [Presence] in Stool"
+    },
+    {
+      "row_id": 3702,
+      "loinc_name_guess": "Helicobacter pylori Ag [Presence] in Specimen"
+    },
+    {
+      "row_id": 3703,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Susceptibility] in Isolate"
+    },
+    {
+      "row_id": 3704,
+      "loinc_name_guess": "Helicobacter pylori [Presence] in Breath by Urea breath test"
+    },
+    {
+      "row_id": 3705,
+      "loinc_name_guess": "Campylobacter sp Ab in Serum"
+    },
+    {
+      "row_id": 3706,
+      "loinc_name_guess": "Campylobacter sp IgA Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 3707,
+      "loinc_name_guess": "Campylobacter sp IgG Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 3708,
+      "loinc_name_guess": "Campylobacter sp IgM Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 3709,
+      "loinc_name_guess": "Campylobacter sp IgM Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 3710,
+      "loinc_name_guess": "Helicobacter pylori IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3711,
+      "loinc_name_guess": "Helicobacter pylori Ab in Serum"
+    },
+    {
+      "row_id": 3712,
+      "loinc_name_guess": "Helicobacter pylori IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3713,
+      "loinc_name_guess": "Helicobacter pylori IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3714,
+      "loinc_name_guess": "Helicobacter pylori IgG Ab [Ratio] in Serum"
+    },
+    {
+      "row_id": 3715,
+      "loinc_name_guess": "Helicobacter pylori IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3716,
+      "loinc_name_guess": "Helicobacter pylori IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3717,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 3718,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Specimen by Acid fast stain"
+    },
+    {
+      "row_id": 3719,
+      "loinc_name_guess": "Helicobacter pylori [Presence] in Tissue by Organism specific culture"
+    },
+    {
+      "row_id": 3720,
+      "loinc_name_guess": "Mycobacterium tuberculosis [Presence] in Urine by Organism specific culture"
+    }
+  ],
+  "reflection": "This group contains microbiology tests for *Mycobacterium tuberculosis*, *Campylobacter*, and *Helicobacter pylori*. Main gotchas and ambiguities: (1) Several codes omit the specimen prefix (`-tbvi`, `-tbvr`, `tbvi`, `tbvr`, `campylobacter`, `campylobakteerinho`, `helicobacterpylori,antigeeni`), which maps to generic `Specimen` even though clinically many are respiratory or stool samples; (2) `mycobakteriumtuberculosis-her` (`row_id` 3703) represents antimicrobial susceptibility testing (`-her` = *herkkyys*) with `BELOW 74%`, suggesting MIC results rather than an S/I/R interpretation, making it ambiguous between a general susceptibility panel and an individual MIC concept; (3) `s-campab` (`row_id` 3705) and `s-hepyab` (`row_id` 3711) could be either single total-antibody assays or order panels bundling IgA/IgG/IgM; and (4) `s-hepyabg` (`row_id` 3714, `UNIT` = `index`, ref `[0,0.8]`) and `s-helicobacterpylori,iggvasta-aineet` (`row_id` 3710, ref `[0,0.8]`) use an EIA index/ratio rather than `U/ml`, which is an awkward boundary in LOINC between `[Ratio]` and `[Units/volume]`. Providing sample text values (e.g. whether `NEG` rows in `s-campaba`/`s-hepyaba` are cut-off values like `<400` or `<10`) would make distinguishing titers from `U/ml` easier when `UNIT` is missing."
+}

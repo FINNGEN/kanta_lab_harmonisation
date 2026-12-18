@@ -1,0 +1,288 @@
+{
+  "rows": [
+    {
+      "row_id": 5069,
+      "omop_concept_id": "1761775",
+      "omop_concept_name": "Enterobacteriaceae.extended spectrum beta lactamase resistance phenotype [Identifier] in Specimen by Organism specific culture",
+      "reasoning": "Enterobacteriaceae.extended spectrum beta lactamase resistance phenotype bcs -esblvi and LongName -Bakteeri, laajakirjoista beta-laktamaasia tuottava ; [Identifier] bcs no quantitative values and NEG 2% in pos_neg_p (no [Presence] candidate in Specimen by culture available) ; in Specimen bcs leading hyphen with no specimen prefix ; by Organism specific culture bcs -vi suffix and viljely in LongName",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092259",
+          "reason": "Beta lactamase.extended spectrum [Presence] has [Presence] matching NEG 2%, but lacks both Specimen and culture method."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The code states Bacteria broadly rather than Enterobacteriaceae specifically, and NEG 2% suggests [Presence] rather than [Identifier]."
+        }
+      ]
+    },
+    {
+      "row_id": 5070,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: -lisämaksukiireellisenäpyydetyllenäytteelle is an administrative/billing surcharge code for an urgent sample request.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5071,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: -lisävastaus2laskutuskuitatullenäytteelle is an administrative/billing code for an additional result on a billing-acknowledged sample.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5072,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: -lisävastauslaskutuskuitatullenäytteelle is an administrative/billing code for an additional result on a billing-acknowledged sample.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5073,
+      "omop_concept_id": "21491103",
+      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
+      "reasoning": "Multiple drug resistant gram negative organism bcs -mdrsvi and LongName Moniresistentit gramnegatiiviset sauvat ; [Identifier] bcs qualitative result with NEG 23% in pos_neg_p (no [Presence] candidate available) ; in Specimen bcs leading hyphen with no specimen prefix ; by Culture bcs -vi suffix and viljely in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "NEG 23% in pos_neg_p points toward [Presence] rather than [Identifier], though no [Presence] candidate exists for MDR gram-negative organisms."
+        }
+      ]
+    },
+    {
+      "row_id": 5074,
+      "omop_concept_id": "3023601",
+      "omop_concept_name": "Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Vancomycin resistant enterococcus bcs -vrevi and LongName Enterokokki, vankomysiiniresistentti ; [Presence] bcs value_missing_p 100 and NEG 12% in pos_neg_p ; in Specimen bcs leading hyphen with no specimen prefix ; by Organism specific culture bcs -vi suffix and viljely in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5075,
+      "omop_concept_id": "1091107",
+      "omop_concept_name": "Blood smear finding [Identifier] in Blood",
+      "reasoning": "Blood smear finding bcs b-morfo and LongName Solujen morfologinen tarkastelu ; [Identifier] bcs qualitative morphological examination with value_missing_p 100 ; in Blood bcs b- prefix and prefix_meaning Blood ; no method stated in code or LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018760",
+          "reason": "Blood smear finding [Identifier] in Blood by Light microscopy is widely used (998,290 records), though microscopy is not explicitly stated in b-morfo."
+        },
+        {
+          "omop_concept_id": "3031750",
+          "reason": "Smear morphology panel - Blood would fit if b-morfo is used as a multi-observation panel rather than a single narrative finding."
+        },
+        {
+          "omop_concept_id": "4033233",
+          "reason": "Peripheral blood smear interpretation (SNOMED) is heavily used (2,052,220 records) for narrative morphology review."
+        }
+      ]
+    },
+    {
+      "row_id": 5076,
+      "omop_concept_id": "4195642",
+      "omop_concept_name": "Thrombophilia screening test",
+      "reasoning": "Thrombophilia screening test bcs b-trombot and LongName B -Tromboositaipumuksen selvittely ; Blood specimen from b- prefix is not captured by available SNOMED candidates (no LOINC thrombophilia panel candidate was retrieved)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106876",
+          "reason": "Coagulation panel for thrombosis could fit, though b-trombot uses whole blood (often including DNA tests) rather than only coagulation assays."
+        }
+      ]
+    },
+    {
+      "row_id": 5077,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: lisävastauslaskutuskuitatullenäytteelle is an administrative/billing code for an additional result on a billing-acknowledged sample.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5078,
+      "omop_concept_id": "4106876",
+      "omop_concept_name": "Coagulation panel for thrombosis",
+      "reasoning": "Coagulation panel for thrombosis bcs p-trombot and LongName P -Tromboositaipumuksen selvittely in Plasma (p- prefix indicates plasma coagulation workup; no LOINC thrombophilia panel candidate was retrieved)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4195642",
+          "reason": "Thrombophilia screening test matches Tromboositaipumuksen selvittely literally without restricting to coagulation tests."
+        }
+      ]
+    },
+    {
+      "row_id": 5079,
+      "omop_concept_id": "4150222",
+      "omop_concept_name": "Blood coagulation panel",
+      "reasoning": "Blood coagulation panel bcs p-vuotot and LongName P -Vuototaipumuksen selvittely ; Plasma specimen from p- prefix is only broadly represented as Blood coagulation panel (no LOINC bleeding disorder panel candidate was retrieved)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048268",
+          "reason": "PT and aPTT and Fibrinogen panel - Platelet poor plasma by Coagulation assay specifies plasma, though p-vuotot typically covers a broader bleeding workup."
+        }
+      ]
+    },
+    {
+      "row_id": 5080,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: pt-meeting (LongName Pt-Potilastapauksen kliinispatologinen käsittely) is an administrative/clinical conference code for reviewing a patient case.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5081,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: pt-näytteensaapuminenjakäsittely is a pre-analytical/administrative tracking code for sample arrival and processing.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5082,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri and jatkoviljely in u-bakteeri,virtsanäytteenjatkoviljely ; in Urine bcs u- prefix and virtsanäytteen ; by Culture bcs jatkoviljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5083,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeriviljely in u-bakteeriviljely,seulottunäyte,jatkoviljely ; in Urine bcs u- prefix ; by Culture bcs viljely and jatkoviljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5084,
+      "omop_concept_id": "3029287",
+      "omop_concept_name": "Urinalysis microscopic panel [#/volume] - Urine by Automated count",
+      "reasoning": "Urinalysis microscopic panel bcs partikkelienperuslaskenta ; [#/volume] bcs peruslaskenta (particle count) ; in Urine bcs u- prefix ; by Automated count bcs koneellinen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039353",
+          "reason": "Urinalysis microscopic panel - Urine Qualitative by Automated if the automated particle panel reports ordinal/qualitative results rather than [#/volume]."
+        },
+        {
+          "omop_concept_id": "3041668",
+          "reason": "Urinalysis microscopic panel [#/area] - Urine sediment by Automated count if results are reported per microscopic area (/HPF) rather than per volume."
+        }
+      ]
+    },
+    {
+      "row_id": 5085,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs alb/krea in virtsanalb/kreasuhde ; [Ratio] bcs suhde, UNIT mg/mmol (= g/mol target_unit), value_deciles [0.4..10.9] and reference_ranges [0,3] ; in Urine bcs virtsan",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5086,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs alb/krea in virtsanalb/kreasuhde ; [Ratio] bcs suhde and standard Finnish SI reporting in mg/mmol (= g/mol) with no UNIT present on this row ; in Urine bcs virtsan",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034485",
+          "reason": "Albumin/Creatinine [Mass Ratio] in Urine would apply if reported in mg/g, which cannot be ruled out since UNIT and values are missing on this row."
+        },
+        {
+          "omop_concept_id": "3022826",
+          "reason": "Microalbumin/Creatinine [Ratio] in Urine is a near-synonym if the assay was termed microalbumin."
+        }
+      ]
+    },
+    {
+      "row_id": 5087,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeriviljely in virtsanbakteeriviljely and NEG 37% in pos_neg_p ; in Urine bcs virtsan ; by Culture bcs viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5088,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeriviljely in virtsanbakteeriviljely,erikoisviljely ; in Urine bcs virtsan ; by Culture bcs viljely and erikoisviljely",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5089,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs partikkelienlaskenta(solut) ; in Urine sediment bcs virtsan (closest methodless panel candidate for urine cell/particle count)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment matches (solut) specifically, though it has 0 records in the network."
+        },
+        {
+          "omop_concept_id": "3029287",
+          "reason": "Urinalysis microscopic panel [#/volume] - Urine by Automated count if this particle count is performed on an automated analyzer."
+        }
+      ]
+    },
+    {
+      "row_id": 5090,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs partikkelienperuslaskenta ; in Urine sediment bcs virtsan (closest methodless panel candidate for basic urine particle count)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029287",
+          "reason": "Urinalysis microscopic panel [#/volume] - Urine by Automated count if performed by automated analyzer, though no method is stated in the name."
+        },
+        {
+          "omop_concept_id": "40761535",
+          "reason": "Cells panel - Urine sediment if restricted purely to cells."
+        }
+      ]
+    },
+    {
+      "row_id": 5091,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches both the analyte and specimen: virtsansolujenhl7-siirtoon reports single numeric cell counts (e6/l, deciles [0.1..12.6], ref [0,10]) in Urine, while the only generic Cells [#/volume] candidate (43054874) is in Body fluid (target_unit 10*9/L) and the Urine cell candidates are either specific cell types (Erythrocytes, Epithelial cells, Tubular cells) or panels.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5092,
+      "omop_concept_id": "3023601",
+      "omop_concept_name": "Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Vancomycin resistant enterococcus bcs vrevi and analyte_meaning -Enterokokki, vankomysiiniresistentti ; [Presence] bcs value_missing_p 100 and NEG 2% in pos_neg_p ; in Specimen bcs no specimen prefix in vrevi ; by Organism specific culture bcs -vi suffix and viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5093,
+      "omop_concept_id": "3023419",
+      "omop_concept_name": "Bacteria identified in Sputum by Culture",
+      "reasoning": "Bacteria identified bcs kolonisaatioviljely in ysköksenkolonisaatioviljely ; in Sputum bcs ysköksen ; by Culture bcs viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025099",
+          "reason": "Bacteria identified in Sputum by Respiratory culture if the colonization culture is specifically a respiratory culture protocol."
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 113, 18 of 25 rows were mappable while 7 were left unmapped: 6 are non-laboratory administrative, billing, or clinical meeting codes (`5070`, `5071`, `5072`, `5077`, `5080`, `5081`), and 1 (`5091` `virtsansolujenhl7-siirtoon`) lacked a suitable candidate because LOINC/the candidate pool had no generic `Cells [#/volume] in Urine` concept (only `Body fluid`, specific urine cell types, or panels). Key candidate gaps include a LOINC thrombophilia panel (`5076`, `5078`) and bleeding disorder panel (`5079`), forcing reliance on broader SNOMED concepts, as well as `[Presence]`-scaled Specimen culture concepts for ESBL (`5069`) and MDR gram-negative rods (`5073`). The earlier guesses were generally helpful for microbiology and albumin/creatinine (`5085` clearly resolved to `3020682` via `mg/mmol` and `target_unit: g/mol`), though for `5075` (`b-morfo`) we preferred the methodless LOINC candidate `1091107` over more specific method/panel concepts."
+}

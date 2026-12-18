@@ -1,0 +1,652 @@
+{
+  "rows": [
+    {
+      "row_id": 291,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code '-agglut' is too truncated and ambiguous to identify the analyte: it states no specimen and does not distinguish cold agglutinins from erythrocyte agglutination or other agglutinins, and no generic agglutinin concept exists in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 292,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs 'gluk' in '0hp-gluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.3-7.1 ; in Serum or Plasma bcs 'p' (plasma) in '0hp-gluk' ; --baseline bcs '0h' (0-hour OGTT baseline)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 293,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs 'gluk' in '0mgluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 4.5-6.3 ; in Serum or Plasma bcs standard OGTT specimen (no specimen stated in code) ; --baseline bcs '0m' (0-minute OGTT baseline)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in '0mgluk', so Serum or Plasma is inferred from standard Finnish OGTT practice."
+        }
+      ]
+    },
+    {
+      "row_id": 294,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs 'gluk' in '120mgluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 4.8-8.8 ; in Serum or Plasma bcs standard OGTT specimen (no specimen stated in code) ; --2 hours post dose glucose bcs '120m' (120 minutes)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in '120mgluk', so Serum or Plasma is inferred from standard Finnish OGTT practice."
+        }
+      ]
+    },
+    {
+      "row_id": 295,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs 'gluk' in '120mp-gluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5-12 ; in Serum or Plasma bcs 'p' (plasma) in '120mp-gluk' ; --2 hours post dose glucose bcs '120m' (120 minutes)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 296,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs 'gluk' in '2hgluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 4.6-11.4 ; in Serum or Plasma bcs standard OGTT specimen (no specimen stated in code) ; --2 hours post dose glucose bcs '2h' (2 hours)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in '2hgluk', so Serum or Plasma is inferred from standard Finnish OGTT practice."
+        }
+      ]
+    },
+    {
+      "row_id": 297,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs 'gluk' in '60mgluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.5-10.2 ; in Serum or Plasma bcs standard OGTT specimen (no specimen stated in code) ; --1 hour post dose glucose bcs '60m' (60 minutes)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in '60mgluk', so Serum or Plasma is inferred from standard Finnish OGTT practice."
+        }
+      ]
+    },
+    {
+      "row_id": 298,
+      "omop_concept_id": "1091762",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 1 globulin bcs 'alfa1-glob' ; [Mass/volume] bcs UNIT 'g/l', values 1.3-3.1 and ref ranges [1,2] ; in Serum or Plasma bcs reference ranges and values fit serum/plasma (no specimen stated in code) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015322",
+          "reason": "Same component, property and specimen with 'by Electrophoresis', which has 2,246,980 records vs 0 and matches the 5-fraction protein panel, though electrophoresis is not stated in 'alfa1-glob'."
+        }
+      ]
+    },
+    {
+      "row_id": 299,
+      "omop_concept_id": "1092292",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 2 globulin bcs 'alfa2-glob' ; [Mass/volume] bcs UNIT 'g/l', values 5.5-8.8 and ref ranges [5,7] ; in Serum or Plasma bcs reference ranges and values fit serum/plasma (no specimen stated in code) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005229",
+          "reason": "Same component, property and specimen with 'by Electrophoresis', which has 2,244,770 records vs 0 and matches the 5-fraction protein panel, though electrophoresis is not stated in 'alfa2-glob'."
+        }
+      ]
+    },
+    {
+      "row_id": 300,
+      "omop_concept_id": "3044242",
+      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
+      "reasoning": "Glucose bcs 'gluk' in 'ap-gluk' and analyte_meaning 'Glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.1-12.6 ; in Arterial blood bcs 'a' (arterial) in 'ap-gluk' (no Arterial plasma concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Matches the 'p' (plasma) part of 'ap-gluk' and has 1,504,690 records, but loses the arterial ('a') specimen distinction."
+        }
+      ]
+    },
+    {
+      "row_id": 301,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs 'beta1-glob' ; [Mass/volume] bcs UNIT 'g/l', values 3.4-5.1 and ref ranges [4,6] ; in Serum or Plasma bcs values and ref ranges fit serum/plasma (no specimen stated in code) ; by Electrophoresis bcs only Beta 1 globulin in Serum or Plasma candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Neither serum/plasma specimen nor electrophoresis method is explicitly stated in 'beta1-glob'."
+        }
+      ]
+    },
+    {
+      "row_id": 302,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs 'beta2-glob' ; [Mass/volume] bcs UNIT 'g/l', values 1.7-3.8 and ref ranges [1,3] ; in Serum or Plasma bcs values and ref ranges fit serum/plasma (no specimen stated in code) ; by Electrophoresis bcs only Beta 2 globulin in Serum or Plasma candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Neither serum/plasma specimen nor electrophoresis method is explicitly stated in 'beta2-glob'."
+        }
+      ]
+    },
+    {
+      "row_id": 303,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs 'f' (fasting) and 'glucos' in 'cfp-glucos' ; [Moles/volume] bcs UNIT 'mmol/l', values 5.8-9.7 and ref ranges [0,6] ; in Serum or Plasma bcs 'p' (plasma) in 'cfp-glucos' (no Capillary plasma concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017703",
+          "reason": "Matches 'c' (capillary) and 'f' (fasting), but changes plasma to blood and adds unstated 'by Glucometer' (0 records)."
+        },
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Matches 'c' (capillary) without adding a method, but loses the 'f' (fasting) qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 304,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs 'glucos' in 'cp-glucos' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.9-13.4 ; in Capillary blood bcs 'c' (capillary) in 'cp-glucos' (no Capillary plasma concept in candidates) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Matches the 'p' (plasma) part of 'cp-glucos' (1,504,690 records), as Finnish cP-Gluk reports plasma-equivalent glucose, but loses capillary ('c')."
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Capillary glucose concept with 15,729,290 records, but adds 'by Glucometer' which is not stated in 'cp-glucos'."
+        }
+      ]
+    },
+    {
+      "row_id": 305,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs 'glucos' in 'cp-glucos' ; [Moles/volume] bcs standard Finnish SI unit for glucose (no UNIT or values in row) ; in Capillary blood bcs 'c' (capillary) in 'cp-glucos' (no Capillary plasma concept in candidates)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Matches the 'p' (plasma) part of 'cp-glucos' instead of 'c' (capillary)."
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Matches capillary glucose with high usage, but adds unstated 'by Glucometer'."
+        }
+      ]
+    },
+    {
+      "row_id": 306,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs 'gluk' in 'cp-gluk' and analyte_meaning 'Glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l', values 5.6-19.2 and ref ranges [4,6] ; in Capillary blood bcs 'c' (capillary) in 'cp-gluk' (no Capillary plasma concept in candidates) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Matches the 'p' (plasma) part of 'cp-gluk' (1,504,690 records), but loses capillary ('c')."
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Capillary glucose with 15,729,290 records, but adds unstated 'by Glucometer'."
+        }
+      ]
+    },
+    {
+      "row_id": 307,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs 'gluk' in 'cp-gluk-hy' ; [Moles/volume] bcs UNIT 'mmol/l', values 5.3-15.6 and ref ranges [4,11] ; in Capillary blood bcs 'c' (capillary) in 'cp-gluk-hy' (no Capillary plasma concept in candidates) ; no method bcs none clearly stated by '-hy'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Matches 'p' (plasma) instead of 'c' (capillary)."
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Matches capillary glucose with high record count, but adds unstated 'by Glucometer'."
+        }
+      ]
+    },
+    {
+      "row_id": 308,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs 'gluk' in 'cp-gluk-lb' ; [Moles/volume] bcs UNIT 'mmol/l', values 5-14 and ref ranges [4,11] ; in Capillary blood bcs 'c' (capillary) in 'cp-gluk-lb' (no Capillary plasma concept in candidates) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Matches 'p' (plasma) instead of 'c' (capillary), especially if '-lb' denotes laboratory analysis."
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Matches capillary glucose with high record count, but adds unstated 'by Glucometer'."
+        }
+      ]
+    },
+    {
+      "row_id": 309,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs 'gluk' in 'cp-gluk-po' ; [Moles/volume] bcs UNIT 'mmol/l', values 4.7-18.1 and ref ranges [4,11] ; in Capillary blood bcs 'c' (capillary) in 'cp-gluk-po' (no Capillary plasma concept in candidates) ; no method bcs '-po' (point-of-care) does not specify glucometer vs other POC analyzer",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "If '-po' (point-of-care) in 'cp-gluk-po' specifically denotes a capillary glucometer, this has 15,729,290 records."
+        },
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Matches 'p' (plasma) instead of 'c' (capillary)."
+        }
+      ]
+    },
+    {
+      "row_id": 310,
+      "omop_concept_id": "1091526",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Gamma globulin bcs 'gamma-glob' ; [Mass/volume] bcs UNIT 'g/l', values 2.5-17.9 and ref ranges [5,11] ; in Serum or Plasma bcs values and ref ranges fit serum/plasma (no specimen stated in code) ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023465",
+          "reason": "Same component, property and specimen with 'by Electrophoresis', which has 2,355,980 records vs 0 and matches the 5-fraction protein panel, though electrophoresis is not stated in 'gamma-glob'."
+        }
+      ]
+    },
+    {
+      "row_id": 311,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs 'gluk' in 'mb-gluk' and analyte_meaning 'Glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'b' in 'mb-gluk'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Prefix 'mB-' can mean micro-blood (capillary blood) in Finnish hospital practice."
+        }
+      ]
+    },
+    {
+      "row_id": 312,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs 'f' (fasting) and 'glu' in 'oma-fp-glu' ; [Moles/volume] bcs values 5.2-8.2 fit mmol/l ; in Serum or Plasma bcs 'p' (plasma) in 'oma-fp-glu'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 313,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs 'f' (fasting) and 'gluk' in 'oma-fp-gluk' ; [Moles/volume] bcs values 5.1-8.9 fit mmol/l ; in Serum or Plasma bcs 'p' (plasma) in 'oma-fp-gluk'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 314,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs 'gluk' in 'oma-gluk' and analyte_meaning 'Glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.4-14.6 ; in Blood bcs 'oma-gluk' denotes self-measured blood glucose (no 'p' plasma prefix, unlike 'oma-p-gluk')",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Self-measured glucose ('omamittaus') is commonly capillary blood by glucometer (15,729,290 records), though neither capillary nor glucometer is stated in 'oma-gluk'."
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Specimen-agnostic 'Serum, Plasma or Blood' avoids inferring Blood when no specimen character appears in 'oma-gluk'."
+        }
+      ]
+    },
+    {
+      "row_id": 315,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs 'gluk' in 'oma-p-gluk' ; [Moles/volume] bcs values 5.4-13.2 fit mmol/l ; in Serum or Plasma bcs 'p' (plasma) in 'oma-p-gluk'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 316,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs 'gluk' in 'p-omagluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.5-12 ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 317,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs 'gluk' in 'p-omagluk' ; [Moles/volume] bcs standard Finnish SI unit for glucose (no UNIT or values in row) ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Row has no UNIT and no numeric values, so [Moles/volume] is inferred from Finnish laboratory convention."
+        }
+      ]
+    },
+    {
+      "row_id": 318,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg,tk' ('pt-' patient investigation, 'ekg' electrocardiogram); local qualifier ',tk' specifies no lead count or Holter",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Qualifier ',tk' (likely health center 'terveyskeskus') is local and its exact scope is not verified."
+        }
+      ]
+    },
+    {
+      "row_id": 319,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs 'pt-ekg-12' ('pt-' patient, 'ekg' electrocardiogram, '-12' 12 leads)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 320,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg-15' ('pt-' patient, 'ekg' electrocardiogram); mapped to general EKG study because no 15-lead EKG concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies 15 leads ('-15'), which is lost when mapping to general 'EKG study' because no 15-lead concept exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 321,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs 'pt-ekg-24a' ('24a' = 24-hour ambulatory EKG recording)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013512",
+          "reason": "Plain EKG study if '-24a' does not specifically indicate a Holter monitor."
+        }
+      ]
+    },
+    {
+      "row_id": 322,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs 'pt-ekg-24h' ('24h' = 24-hour continuous EKG recording, standard Holter study)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013512",
+          "reason": "Plain EKG study if 24-hour recording was non-ambulatory/inpatient rather than Holter."
+        }
+      ]
+    },
+    {
+      "row_id": 323,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg-6tk' ('pt-' patient, 'ekg' electrocardiogram); mapped to general EKG study because no 6-lead EKG concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Qualifier '6tk' (likely 6-lead / health center) is not preserved in 'EKG study'."
+        }
+      ]
+    },
+    {
+      "row_id": 324,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg-atk' ('pt-' patient, 'ekg' electrocardiogram); '-atk' (computer/automated) has no distinct concept in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 325,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg-mon' ('pt-' patient, 'ekg' electrocardiogram, '-mon' monitor); no bedside continuous EKG monitor study concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042945",
+          "reason": "If 'pt-ekg-mon' records only the narrative interpretation of a cardiac monitor rather than the study."
+        },
+        {
+          "omop_concept_id": "3010479",
+          "reason": "If '-mon' refers to an ambulatory cardiac rhythm monitor (Holter)."
+        }
+      ]
+    },
+    {
+      "row_id": 326,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg-oma' ('pt-' patient, 'ekg' electrocardiogram, '-oma' own/local)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 327,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg-os' ('pt-' patient, 'ekg' electrocardiogram, '-os' ward/osasto)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Ward EKGs are often 12-lead, though lead count is not stated in 'pt-ekg-os'."
+        }
+      ]
+    },
+    {
+      "row_id": 328,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs 'pt-ekg-pa' (official Finnish code Pt-EKG-Pa for long-term ambulatory/Holter EKG) and suffix_meaning 'Long-term / prolonged'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 329,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg-te' ('pt-' patient, 'ekg' electrocardiogram); '-te' is an ambiguous local suffix (e.g. ICU/telemetry/health center)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 330,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg-tk' ('pt-' patient, 'ekg' electrocardiogram); '-tk' is a local setting suffix (likely health center)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 331,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg/päi' ('pt-' patient, 'ekg' electrocardiogram); '/päi' (emergency/day) is a local context qualifier",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 332,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg/päiv' ('pt-' patient, 'ekg' electrocardiogram); '/päiv' (emergency/day) is a local context qualifier",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 333,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs 'pt-ekg12os' ('pt-' patient, 'ekg' electrocardiogram, '12' 12 leads; 'os' ward setting)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 334,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekg15' ('pt-' patient, 'ekg' electrocardiogram); mapped to general EKG study because no 15-lead EKG concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies 15 leads ('15'), which is not captured by general 'EKG study'."
+        }
+      ]
+    },
+    {
+      "row_id": 335,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs 'pt-ekghoi' ('pt-' patient, 'ekg' electrocardiogram); 'hoi' (nurse/care) is a local workflow qualifier",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 336,
+      "omop_concept_id": "3020019",
+      "omop_concept_name": "EKG impression",
+      "reasoning": "EKG impression bcs 'pt-ekgkons' ('ekg' + 'kons' consultation/interpretation); no Narrative qualifier stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004451",
+          "reason": "EKG impression Narrative has 259,260 records vs 0 for EKG impression and fits a free-text consultation report."
+        },
+        {
+          "omop_concept_id": "3013512",
+          "reason": "General EKG study if 'kons' orders the study rather than reporting only the impression."
+        }
+      ]
+    },
+    {
+      "row_id": 337,
+      "omop_concept_id": "1091762",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 1 globulin bcs 'a1glob' in 's-a1glob' ; [Mass/volume] bcs UNIT 'g/l' and values 1.4-3.5 ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015322",
+          "reason": "Same concept with 'by Electrophoresis', which has 2,246,980 records vs 0 and matches the 5-fraction serum protein panel, though electrophoresis is not stated in 's-a1glob'."
+        }
+      ]
+    },
+    {
+      "row_id": 338,
+      "omop_concept_id": "1092292",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 2 globulin bcs 'a2glob' in 's-a2glob' ; [Mass/volume] bcs UNIT 'g/l' and values 5.6-9.2 ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005229",
+          "reason": "Same concept with 'by Electrophoresis', which has 2,244,770 records vs 0 and matches the 5-fraction serum protein panel, though electrophoresis is not stated in 's-a2glob'."
+        }
+      ]
+    },
+    {
+      "row_id": 339,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs 'b1glob' in 's-b1glob' ; [Mass/volume] bcs UNIT 'g/l' and values 3.4-5.6 ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; by Electrophoresis bcs only Beta 1 globulin in Serum or Plasma candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Electrophoresis method is not stated in 's-b1glob', though no methodless Beta 1 globulin concept is in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 340,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs 'b2glob' in 's-b2glob' ; [Mass/volume] bcs UNIT 'g/l' and values 1.9-5.1 ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; by Electrophoresis bcs only Beta 2 globulin in Serum or Plasma candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Electrophoresis method is not stated in 's-b2glob', though no methodless Beta 2 globulin concept is in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 341,
+      "omop_concept_id": "1091526",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Gamma globulin bcs 'gglobul' in 's-gglobul' ; [Mass/volume] bcs UNIT 'g/l' and values 3.6-16.2 ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023465",
+          "reason": "Same concept with 'by Electrophoresis', which has 2,355,980 records vs 0 and matches the 5-fraction serum protein panel, though electrophoresis is not stated in 's-gglobul'."
+        }
+      ]
+    },
+    {
+      "row_id": 342,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs 'gluk' in 'vp-gluk' and analyte_meaning 'Glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l', values 5.3-12.9 and ref ranges [3,10] ; in Serum or Plasma bcs 'p' (plasma) in 'vp-gluk' (routine plasma is venous; no Venous plasma concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038515",
+          "reason": "Matches the 'v' (venous) qualifier in 'vp-gluk', though it specifies Venous blood rather than plasma."
+        }
+      ]
+    },
+    {
+      "row_id": 343,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs 'gluk' in 'vp-gluk-0h' ; [Moles/volume] bcs UNIT 'mmol/l' and values 4.7-7.2 ; in Serum or Plasma bcs 'p' (plasma) in 'vp-gluk-0h' (routine plasma is venous) ; --baseline bcs '0h' (0-hour OGTT baseline)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 344,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs 'gluk' in 'vp-gluk-2h' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5-12.5 ; in Serum or Plasma bcs 'p' (plasma) in 'vp-gluk-2h' (routine plasma is venous) ; --2 hours post dose glucose bcs '2h' (2-hour OGTT)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 9 contains 54 rows spanning glucose measurements (including OGTT timepoints, self-monitoring `oma-*`, and capillary/arterial/venous plasma codes), 5-fraction serum protein globulins (`alfa1-glob` through `gamma-glob` and `s-*glob`), EKG studies/panels (`pt-ekg*`), and one unmappable code (`-agglut`). Only row 291 (`-agglut`) was left unmapped because the code lacks both a specimen and an agglutinin subtype (cold vs erythrocyte) and no generic agglutinin concept was present in the candidate list. Several vocabulary/candidate gaps stood out: (1) Finnish lab codes distinguish plasma calibrated from specific vascular sites (`aP-`, `cP-`, `vP-`, and `cfP-`) whereas LOINC candidates lack `Arterial plasma`, `Capillary plasma`, `Venous plasma`, and a non-glucometer `Fasting glucose in Capillary blood`, forcing a trade-off between preserving the vascular site (`Arterial blood`, `Capillary blood`) and preserving `Serum or Plasma`; (2) `pt-ekg-15` and `pt-ekg15` (15-lead EKG) and `pt-ekg-6tk` (6-lead) had no matching lead-count candidates and had to fall back to `EKG study`, while `pt-ekg-24h` and `pt-ekg-24a` mapped to `Ambulatory cardiac rhythm monitor (Holter) study` because no plain 24-hour EKG study concept was retrieved; (3) for `alfa1-glob`, `alfa2-glob`, `gamma-glob`, `s-a1glob`, `s-a2glob`, and `s-gglobul`, methodless LOINC concepts (`1091762`, `1092292`, `1091526`) exist with 0 record counts while `by Electrophoresis` concepts have over 2 million records, and for Beta 1 and Beta 2 globulin only `by Electrophoresis` concepts were available—because all five fractions clearly come from the same electrophoresis panel, standardizing how unstated-method panel fractions are handled would improve consistency."
+}

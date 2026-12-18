@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 5218,
+      "loinc_name_guess": "Basophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 5219,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 5220,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5221,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5222,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5223,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5224,
+      "loinc_name_guess": "CD3 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 5225,
+      "loinc_name_guess": "CD4 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 5226,
+      "loinc_name_guess": "CD8 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 5227,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 5228,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5229,
+      "loinc_name_guess": "24 hour EKG panel"
+    },
+    {
+      "row_id": 5230,
+      "loinc_name_guess": "48 hour EKG panel"
+    },
+    {
+      "row_id": 5231,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 5232,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 5233,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 5234,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 5235,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 5236,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 5237,
+      "loinc_name_guess": "EKG study"
+    },
+    {
+      "row_id": 5238,
+      "loinc_name_guess": "24 hour EKG panel"
+    },
+    {
+      "row_id": 5239,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 5240,
+      "loinc_name_guess": "12 lead EKG panel"
+    }
+  ],
+  "reflection": "Several specific gotchas appeared in this group: (1) The Finnish `L-` prefix in `l-baso` and `l-basofiilisetleukosyytit` decodes to `Leukocyte`, indicating the denominator (percentage of leukocytes in blood) rather than the LOINC specimen, which remains `Blood`; (2) `l-baso` row 5233 carries `e9/l` and `[0,0.09]` reference ranges despite the `L-` prefix, matching an absolute count; (3) `-baso` (5218) has `%` corrected to `ratio` with values 0.001-0.007, distinguishing `Basophils/Leukocytes` from `Basophils/100 leukocytes`; (4) `b-baso` (5221) and `l-baso` (5234) are labeled `evidence_level=name` (missing both unit and numeric values), but their `reference_ranges` (`[0.01,0.09]` vs `[0,1]`) still disambiguate concentration from percentage; (5) `ekg-atk` (5231) shows 99.96% missing values with spurious large integers (`10820` to `90320`, likely timestamps or study numbers) in the remaining 0.04%; and (6) the monitoring EKG codes (`pt-ekg,eteisvärinänseulonta,valvontamonitori-ekg` and its `lisätallenne`) have no clear single LOINC panel equivalent compared to 12-lead or 24h/48h Holter studies."
+}

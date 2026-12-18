@@ -1,0 +1,823 @@
+{
+  "rows": [
+    {
+      "row_id": 3251,
+      "omop_concept_id": "3036048",
+      "omop_concept_name": "Francisella tularensis Ab [Titer] in Serum",
+      "reasoning": "Francisella tularensis Ab bcs LongName -Francisella tularensis, vasta-aineet ; [Titer] bcs BELOW 70% in pos_neg_p indicates quantitative limit-censored results typical of agglutination titers, though no unit or values are present ; in Serum bcs no specimen stated in the code (-frtuab), Serum is standard for serology",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010614",
+          "reason": "Francisella tularensis Ab [Units/volume] in Serum if assay is reported in arbitrary units rather than titer"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME -frtuab and no reference range or values to distinguish Titer from Units/volume"
+        }
+      ]
+    },
+    {
+      "row_id": 3252,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs LongName P -Beeta-2-glykoproteiini, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [1..11] within ref range [,10] ; in Serum or Plasma bcs P- prefix indicates Plasma ; by Immunoassay bcs no method stated in code, only Plasma-compatible candidate adds Immunoassay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum avoids unstated Immunoassay method and has higher record_count, if Plasma and Serum are treated interchangeably"
+        }
+      ]
+    },
+    {
+      "row_id": 3253,
+      "omop_concept_id": "3044355",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs LongName P -Beeta-2-glykoproteiini, IgG-vasta-aineet ; [Units/volume] bcs BELOW 94% and values [1..22] with ref range [,10] ; in Serum or Plasma bcs P- prefix indicates Plasma ; by Immunoassay bcs no method stated in code, only Plasma-compatible candidate adds Immunoassay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018658",
+          "reason": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum avoids unstated Immunoassay method and has higher record_count, if Plasma and Serum are treated interchangeably"
+        }
+      ]
+    },
+    {
+      "row_id": 3254,
+      "omop_concept_id": "3046171",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs LongName P -Beeta-2-glykoproteiini, IgM-vasta-aineet ; [Units/volume] bcs BELOW 96% and ref range [,7] ; in Serum or Plasma bcs P- prefix indicates Plasma ; by Immunoassay bcs no method stated in code, only Plasma-compatible candidate adds Immunoassay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014300",
+          "reason": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum avoids unstated Immunoassay method and has higher record_count, if Plasma and Serum are treated interchangeably"
+        }
+      ]
+    },
+    {
+      "row_id": 3255,
+      "omop_concept_id": "3027238",
+      "omop_concept_name": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyroperoxidase Ab bcs LongName P -Tyreoideaperoksidaasi, vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [11..340] against ref range [0,34] ; in Serum or Plasma bcs P- prefix indicates Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3256,
+      "omop_concept_id": "3027238",
+      "omop_concept_name": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyroperoxidase Ab bcs LongName P -Tyreoideaperoksidaasi, vasta-aineet ; [Units/volume] bcs BELOW 72% and values [7..229] against ref range [0,34] ; in Serum or Plasma bcs P- prefix indicates Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3257,
+      "omop_concept_id": "3006257",
+      "omop_concept_name": "Acetylcholine receptor Ab [Moles/volume] in Serum",
+      "reasoning": "Acetylcholine receptor Ab bcs LongName S -Asetyylikoliinireseptori, vasta-aineet ; [Moles/volume] bcs UNIT nmol/l and values [0.07..13.84] with ref range [,0.25] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3258,
+      "omop_concept_id": "3006257",
+      "omop_concept_name": "Acetylcholine receptor Ab [Moles/volume] in Serum",
+      "reasoning": "Acetylcholine receptor Ab bcs LongName S -Asetyylikoliinireseptori, vasta-aineet ; [Moles/volume] bcs BELOW 93% and values [0.07..14.2] with ref range [,0.25] matching nmol/L ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3259,
+      "omop_concept_id": "3030313",
+      "omop_concept_name": "Adrenal Ab [Titer] in Serum",
+      "reasoning": "Adrenal Ab bcs LongName S -Lisämunuainen, vasta-aineet ; [Titer] bcs BELOW 78% and NEG 17% without unit or values suggests limit-censored IIF titer ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019784",
+          "reason": "Adrenal cortex Ab [Units/volume] in Serum if quantitative arbitrary units are used instead of titer"
+        },
+        {
+          "omop_concept_id": "3011628",
+          "reason": "Adrenal Ab [Presence] in Serum if reported qualitatively despite BELOW 78%"
+        },
+        {
+          "omop_concept_id": "3011219",
+          "reason": "Adrenal cortex Ab [Titer] in Serum by Immunofluorescence if specifically adrenal cortex IIF titer"
+        }
+      ]
+    },
+    {
+      "row_id": 3260,
+      "omop_concept_id": "3011951",
+      "omop_concept_name": "Aspergillus fumigatus IgE Ab [Units/volume] in Serum",
+      "reasoning": "Aspergillus fumigatus IgE Ab bcs LongName S -Aspergillus fumigatus (m3), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [0..7.03] with ref range [,0.35] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3261,
+      "omop_concept_id": "3011951",
+      "omop_concept_name": "Aspergillus fumigatus IgE Ab [Units/volume] in Serum",
+      "reasoning": "Aspergillus fumigatus IgE Ab bcs LongName S -Aspergillus fumigatus (m3), IgE-vasta-aineet ; [Units/volume] bcs BELOW 80% and values [0..13.9] with ref range [,0.35] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3262,
+      "omop_concept_id": "3018658",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Beta 2 glycoprotein 1 IgG Ab bcs LongName S -Beeta-2-glykoproteiini, IgG-vasta-aineet ; [Units/volume] bcs BELOW 85% and ref range [0,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3263,
+      "omop_concept_id": "3014300",
+      "omop_concept_name": "Beta 2 glycoprotein 1 IgM Ab [Units/volume] in Serum",
+      "reasoning": "Beta 2 glycoprotein 1 IgM Ab bcs LongName S -Beeta-2-glykoproteiini, IgM-vasta-aineet ; [Units/volume] bcs BELOW 78% and ref range [0,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3264,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs LongName S -Sitrulliinipeptidi, vasta-aineet ; [Units/volume] bcs UNIT eliau/ml and values [0.6..2.3] with ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3265,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs LongName S -Sitrulliinipeptidi, vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [0.6..16] with ref range [0.4,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3266,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs LongName S -Sitrulliinipeptidi, vasta-aineet ; [Units/volume] bcs ABOVE 4% and BELOW 92% with ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3267,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs LongName S -Cladosporium herbarum (m2), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [0..0.42] with ref range [,0.35] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3268,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs LongName S -Cladosporium herbarum (m2), IgE-vasta-aineet ; [Units/volume] bcs BELOW 92% and values [0..0.92] with ref range [,0.35] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3269,
+      "omop_concept_id": "3045439",
+      "omop_concept_name": "Clostridium tetani toxoid Ab [Units/volume] in Serum",
+      "reasoning": "Clostridium tetani toxoid Ab bcs LongName S -Clostridium tetani, vasta-aineet and protective ref range [0.1,] iu/ml correspond to tetanus toxoid antibodies ; [Units/volume] bcs UNIT iu/ml and values [0.28..3.7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013924",
+          "reason": "Clostridium tetani IgG Ab [Units/volume] in Serum matches Clostridium tetani without adding toxoid, though it adds IgG and lacks IU target unit"
+        }
+      ]
+    },
+    {
+      "row_id": 3270,
+      "omop_concept_id": "3024869",
+      "omop_concept_name": "Neuronal Ab [Presence] in Serum",
+      "reasoning": "Neuronal Ab bcs LongName S -Neuronaaliset vasta-aineet ; [Presence] bcs 100% missing values, no ref range, and NEG 4% in pos_neg_p ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025275",
+          "reason": "Neuronal Ab [Units/volume] in Serum if reported quantitatively"
+        },
+        {
+          "omop_concept_id": "3025879",
+          "reason": "Neuronal nuclear Ab [Presence] in Serum if restricted to antineuronal nuclear antibodies (ANNA)"
+        }
+      ]
+    },
+    {
+      "row_id": 3271,
+      "omop_concept_id": "3965091",
+      "omop_concept_name": "Gliadin peptide IgA+IgG Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "Gliadin peptide IgA+IgG Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, vasta-aineet without IgA/IgG suffix ; [Units/volume] bcs standard DGP serology reporting, though no unit or values present ; in Serum bcs S- prefix indicates Serum ; by Immunoassay bcs only Gliadin peptide Ab candidate without single Ig class adds Immunoassay",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017726",
+          "reason": "Gliadin Ab [Units/volume] in Serum lacks Ig class restriction but targets native gliadin rather than deamidated peptide"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME s-dgpab does not specify IgA+IgG vs a panel ordering IgA and IgG separately, and has 100% missing values"
+        }
+      ]
+    },
+    {
+      "row_id": 3272,
+      "omop_concept_id": "40761803",
+      "omop_concept_name": "Gliadin peptide IgA Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgA Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgA-vasta-aineet ; [Units/volume] bcs UNIT eliau/ml and values [0.4..3.2] with ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3273,
+      "omop_concept_id": "40761803",
+      "omop_concept_name": "Gliadin peptide IgA Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgA Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgA-vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [0.4..15] with ref range [0,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3274,
+      "omop_concept_id": "40761803",
+      "omop_concept_name": "Gliadin peptide IgA Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgA Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgA-vasta-aineet ; [Units/volume] bcs BELOW 93% and values [0.8..157] with ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3275,
+      "omop_concept_id": "40761804",
+      "omop_concept_name": "Gliadin peptide IgG Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgG Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet ; [Units/volume] bcs UNIT au and values [2..50] with ref range [,150] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3276,
+      "omop_concept_id": "40761804",
+      "omop_concept_name": "Gliadin peptide IgG Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgG Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet ; [Units/volume] bcs UNIT eliau/ml and values [0.4..4.4] with ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3277,
+      "omop_concept_id": "40761804",
+      "omop_concept_name": "Gliadin peptide IgG Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgG Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [0.6..47] with ref range [0,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3278,
+      "omop_concept_id": "40761804",
+      "omop_concept_name": "Gliadin peptide IgG Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgG Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet ; [Units/volume] bcs BELOW 94% and values [2..75] with ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3279,
+      "omop_concept_id": "3036048",
+      "omop_concept_name": "Francisella tularensis Ab [Titer] in Serum",
+      "reasoning": "Francisella tularensis Ab bcs analyte_meaning -Francisella tularensis, vasta-aineet ; [Titer] bcs BELOW 80% and ref ranges [0,40] and [0,20] typical of agglutination titers ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3280,
+      "omop_concept_id": "3020148",
+      "omop_concept_name": "Glutamate decarboxylase 65 Ab [Units/volume] in Serum",
+      "reasoning": "Glutamate decarboxylase 65 Ab bcs LongName S -Glutamaattidekarboksylaasi (GAD), vasta-aineet ; [Units/volume] bcs UNIT iu/ml and values [1..233] with ref range [0,10] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3281,
+      "omop_concept_id": "3020148",
+      "omop_concept_name": "Glutamate decarboxylase 65 Ab [Units/volume] in Serum",
+      "reasoning": "Glutamate decarboxylase 65 Ab bcs LongName S -Glutamaattidekarboksylaasi (GAD), vasta-aineet ; [Units/volume] bcs BELOW 78% and values [0.1..55] with ref range [0,10] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3282,
+      "omop_concept_id": "3032700",
+      "omop_concept_name": "Glomerular basement membrane Ab [Units/volume] in Serum",
+      "reasoning": "Glomerular basement membrane Ab bcs LongName S -Glomerulustyvikalvo, vasta-aineet ; [Units/volume] bcs BELOW 93% and ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3283,
+      "omop_concept_id": "3015302",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs TEST_NAME s-histidyyli-trna-syntetaasi,vasta-aineet ; [Units/volume] bcs routine quantitative Jo-1 reporting and BELOW 11% without POS/NEG ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013023",
+          "reason": "Jo-1 extractable nuclear Ab [Presence] in Serum if reported qualitatively without numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 3284,
+      "omop_concept_id": "3014389",
+      "omop_concept_name": "HTLV I+II Ab [Presence] in Serum",
+      "reasoning": "HTLV I+II Ab bcs LongName S -Human T-cell leukemiavirus, vasta-aineet ; [Presence] bcs NEG 99% in pos_neg_p ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3285,
+      "omop_concept_id": "3049645",
+      "omop_concept_name": "Basement membrane zone Ab [Titer] in Serum",
+      "reasoning": "Basement membrane zone Ab bcs LongName S -Ihon epiteelin tyvikalvon vasta-aineet (skin epithelial BMZ) ; [Titer] bcs BELOW 58%, NEG 38%, and ref range [,10] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002044",
+          "reason": "Basement membrane Ab [Titer] in Serum is a broader non-zone concept with higher record_count"
+        },
+        {
+          "omop_concept_id": "3021865",
+          "reason": "Basement membrane Ab [Units/volume] in Serum if [,10] represents arbitrary units instead of IIF titer"
+        }
+      ]
+    },
+    {
+      "row_id": 3286,
+      "omop_concept_id": "3004861",
+      "omop_concept_name": "Intercellular substance Ab [Titer] in Serum",
+      "reasoning": "Intercellular substance Ab bcs LongName S -Ihon epiteelin väliaineen vasta-aineet ; [Titer] bcs BELOW 61%, NEG 37%, and ref range [,10] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008980",
+          "reason": "Intercellular substance Ab [Units/volume] in Serum if [,10] represents arbitrary units instead of IIF titer"
+        }
+      ]
+    },
+    {
+      "row_id": 3287,
+      "omop_concept_id": "3015302",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs LongName S -Histidyyli-tRNA -syntetaasi, vasta-aineet ; [Units/volume] bcs values [0.3..8.7] with ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3288,
+      "omop_concept_id": "3013023",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs TEST_NAME s-jo1ab-o ; [Presence] bcs -o suffix and POS 2%, NEG 98% ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3289,
+      "omop_concept_id": "3018870",
+      "omop_concept_name": "Pancreatic islet cell Ab [Units/volume] in Serum",
+      "reasoning": "Pancreatic islet cell Ab bcs LongName S -Langerhansin saareke, vasta-aineet ; [Units/volume] bcs BELOW 98% and JDF units convention for islet cell antibodies ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030880",
+          "reason": "Pancreatic islet cell Ab [Moles/volume] in Serum if reported in nmol/L rather than JDF units"
+        }
+      ]
+    },
+    {
+      "row_id": 3290,
+      "omop_concept_id": "3003265",
+      "omop_concept_name": "Liver kidney microsomal Ab [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Liver kidney microsomal Ab bcs LongName S -Maksa- ja munuaismikrosomi, vasta-aineet ; [Titer] bcs BELOW 62%, NEG 35%, and ref range [,10] ; in Serum bcs S- prefix indicates Serum ; by Immunofluorescence bcs no method stated in code, only plain LKM Ab [Titer] candidate includes Immunofluorescence",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019307",
+          "reason": "Liver kidney microsomal Ab [Units/volume] in Serum if [,10] represents arbitrary units rather than IIF titer"
+        }
+      ]
+    },
+    {
+      "row_id": 3291,
+      "omop_concept_id": "3009731",
+      "omop_concept_name": "Liver kidney microsomal Ab [Presence] in Serum",
+      "reasoning": "Liver kidney microsomal Ab bcs TEST_NAME s-lkmab-o ; [Presence] bcs -o suffix and 100% missing values ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3292,
+      "omop_concept_id": "37020271",
+      "omop_concept_name": "Myelin oligodendrocyte glycoprotein Ab [Titer] in Serum by Cell binding immunofluorescent assay",
+      "reasoning": "Myelin oligodendrocyte glycoprotein Ab bcs LongName S -Myeliinioligodendrosyyttiglykoproteiini, vasta-aineet ; [Titer] bcs BELOW 74% and NEG 23% ; in Serum bcs S- prefix indicates Serum ; by Cell binding immunofluorescent assay bcs no method stated in code, only plain MOG Ab [Titer] candidate includes this method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021531",
+          "reason": "Myelin oligodendrocyte glycoprotein Ab [Presence] in Serum by Cell binding immunofluorescent assay if reported qualitatively despite BELOW 74%"
+        },
+        {
+          "omop_concept_id": "42529447",
+          "reason": "Myelin oligodendrocyte glycoprotein IgG Ab [Titer] in Serum or Plasma by Immunofluorescence if IgG-specific standard IIF"
+        }
+      ]
+    },
+    {
+      "row_id": 3293,
+      "omop_concept_id": "3023150",
+      "omop_concept_name": "Myeloperoxidase Ab [Units/volume] in Serum",
+      "reasoning": "Myeloperoxidase Ab bcs LongName S -Myeloperoksidaasi, vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [5..60] with ref range [0,3.5] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3294,
+      "omop_concept_id": "3023150",
+      "omop_concept_name": "Myeloperoxidase Ab [Units/volume] in Serum",
+      "reasoning": "Myeloperoxidase Ab bcs LongName S -Myeloperoksidaasi, vasta-aineet ; [Units/volume] bcs BELOW 92% and values [3.1..28] with ref range [0,3.5] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3295,
+      "omop_concept_id": "3049804",
+      "omop_concept_name": "Myeloperoxidase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Myeloperoxidase IgG Ab bcs LongName S -Myeloperoksidaasi, IgG-vasta-aineet ; [Units/volume] bcs UNIT iu/ml and values [3.9..53] with ref range [,3.5] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3296,
+      "omop_concept_id": "3049804",
+      "omop_concept_name": "Myeloperoxidase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Myeloperoxidase IgG Ab bcs LongName S -Myeloperoksidaasi, IgG-vasta-aineet ; [Units/volume] bcs BELOW 97% and values [4.2..58] with ref range [,3.5] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3297,
+      "omop_concept_id": "3041276",
+      "omop_concept_name": "Muscle specific receptor tyrosine kinase Ab [Moles/volume] in Serum",
+      "reasoning": "Muscle specific receptor tyrosine kinase Ab bcs LongName S -Lihasspesifinen tyrosiinikinaasi, vasta-aineet ; [Moles/volume] bcs BELOW 96% indicates quantitative assay without unit or values, RIA nmol/L is standard with no unstated method ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760548",
+          "reason": "Muscle specific receptor tyrosine kinase Ab [Units/volume] in Serum by Immunoassay if ELISA in U/ml is used"
+        },
+        {
+          "omop_concept_id": "3039955",
+          "reason": "Muscle specific receptor tyrosine kinase Ab [Titer] in Serum or Plasma if reported as a titer"
+        }
+      ]
+    },
+    {
+      "row_id": 3298,
+      "omop_concept_id": "3023150",
+      "omop_concept_name": "Myeloperoxidase Ab [Units/volume] in Serum",
+      "reasoning": "Myeloperoxidase Ab bcs TEST_NAME s-myeloperoksidaasi,vasta-aineet ; [Units/volume] bcs BELOW 50% and ref range [,3.5] ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3299,
+      "omop_concept_id": "647280",
+      "omop_concept_name": "Myositis specific Ab panel - Serum or Plasma",
+      "reasoning": "Myositis specific Ab panel bcs LongName S -Myosiittitutkimus, vasta-aineet indicates a myositis antibody panel (in_target FALSE, gap in target, chosen over narrower Necrotizing myopathy panel) ; in Serum or Plasma bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616512",
+          "reason": "Necrotizing myopathy autoimmune Ab panel - Serum is in_target TRUE, though clinically narrower than general myositis panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3300,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-pdhab-o is qualitative Pyruvate dehydrogenase Ab in Serum (-o suffix and POS 5%, NEG 94%), but candidate list contains only quantitative PDH Ab concepts (42868723, 37172647) or broader Mitochondria Ab [Presence] (3018517), lacking Pyruvate dehydrogenase Ab [Presence] in Serum",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3301,
+      "omop_concept_id": "43533761",
+      "omop_concept_name": "Phospholipase A2 receptor IgG Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "Phospholipase A2 receptor IgG Ab bcs LongName S -Fosfolipaasi-A2-reseptori, vasta-aineet (IgG not stated in code, no plain LOINC Ab candidate) ; [Units/volume] bcs BELOW 99% and ref range [,10] ; in Serum bcs S- prefix indicates Serum ; by Immunoassay bcs no method stated in code, only LOINC [Units/volume] candidate includes Immunoassay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494860",
+          "reason": "Phospholipase A2 receptor IgG Ab [Titer] in Serum by Immunofluorescence if [,10] represents IIF titer"
+        },
+        {
+          "omop_concept_id": "37172723",
+          "reason": "SNOMED concept PLA2R antibody arbitrary concentration in serum without IgG or Immunoassay qualifiers"
+        }
+      ]
+    },
+    {
+      "row_id": 3302,
+      "omop_concept_id": "3009445",
+      "omop_concept_name": "Proteinase 3 Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 Ab bcs LongName S -Proteinaasi 3, vasta-aineet ; [Units/volume] bcs UNIT iu/ml and values [2.5..71] with ref range [,2] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3303,
+      "omop_concept_id": "3009445",
+      "omop_concept_name": "Proteinase 3 Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 Ab bcs LongName S -Proteinaasi 3, vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [2.5..57] with ref range [0,2] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3304,
+      "omop_concept_id": "3009445",
+      "omop_concept_name": "Proteinase 3 Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 Ab bcs LongName S -Proteinaasi 3, vasta-aineet ; [Units/volume] bcs BELOW 93% and values [2.6..67] with ref range [,2] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3305,
+      "omop_concept_id": "3009445",
+      "omop_concept_name": "Proteinase 3 Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 Ab bcs TEST_NAME s-proteinaasi3,vasta-aineet ; [Units/volume] bcs BELOW 40% and ref range [,2] ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3306,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs TEST_NAME s-ribonukeliiniproteiini70,vasta-aineet (typo for ribonukleiiniproteiini 70) ; [Units/volume] bcs BELOW 11% without POS/NEG and standard quantitative reporting ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041131",
+          "reason": "U1 small nuclear ribonucleoprotein 70kD Ab [Presence] in Serum if reported qualitatively without numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 3307,
+      "omop_concept_id": "3006999",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs TEST_NAME s-ribonukleoproteiini,nukleaarinen,vasta-aineet ; [Units/volume] bcs BELOW 16% and ref range [,5] ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3308,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs LongName S -Ribonukleoproteiini, 70 kDa -antigeeni, vasta-aineet ; [Units/volume] bcs BELOW 30% and ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3309,
+      "omop_concept_id": "3006999",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs LongName S -Ribonukleoproteiini, nukleaarinen, vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [1..22] with ref range [,5] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3310,
+      "omop_concept_id": "3006999",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs LongName S -Ribonukleoproteiini, nukleaarinen, vasta-aineet ; [Units/volume] bcs BELOW 35% and values [1..6] with ref range [,5] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3311,
+      "omop_concept_id": "3010645",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs LongName S -Skleroderma 70, vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [1..7] with ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3312,
+      "omop_concept_id": "3010645",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs LongName S -Skleroderma 70, vasta-aineet ; [Units/volume] bcs BELOW 37% and values [0.8..2.4] with ref range [,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3313,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs LongName S -Sentromeeri, vasta-aineet ; [Units/volume] bcs BELOW 59% and values [0.4..33] with ref range [0,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3314,
+      "omop_concept_id": "3039162",
+      "omop_concept_name": "Centromere protein B Ab [Units/volume] in Serum",
+      "reasoning": "Centromere protein B Ab bcs LongName S -Sentromeeri (CENP-B), vasta-aineet ; [Units/volume] bcs ABOVE 2%, BELOW 34%, and ref range [0,7] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3315,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs TEST_NAME s-sentromeerip,vasta-aineet (sentromeeriproteiini, without B) ; [Units/volume] bcs ABOVE 1% and BELOW 20% indicating numeric limit-censored results ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039162",
+          "reason": "Centromere protein B Ab [Units/volume] in Serum if sentromeerip is truncated from sentromeeriproteiini B"
+        }
+      ]
+    },
+    {
+      "row_id": 3316,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME s-sitrulliinipeptidi,vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [0.7..19] with ref range [0,7] ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3317,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME s-sitrulliinipeptidi,vasta-aineet ; [Units/volume] bcs ABOVE 5% and BELOW 57% with ref range [0,7] ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3318,
+      "omop_concept_id": "3010645",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs TEST_NAME s-skleroderma70,vasta-aineet ; [Units/volume] bcs BELOW 17% and ref range [,7] ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3319,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME s-syklinensitrullinoitupeptidi,vasta-aineet ; [Units/volume] bcs BELOW 99% and ref range [,7] ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3320,
+      "omop_concept_id": "3027238",
+      "omop_concept_name": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyroperoxidase Ab bcs LongName S -Tyreoideaperoksidaasi, vasta-aineet ; [Units/volume] bcs UNIT iu/ml and values [4..630] with ref range [,25] ; in Serum or Plasma bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3321,
+      "omop_concept_id": "3027238",
+      "omop_concept_name": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyroperoxidase Ab bcs LongName S -Tyreoideaperoksidaasi, vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [2..478.2] with ref range [,60] ; in Serum or Plasma bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3322,
+      "omop_concept_id": "3027238",
+      "omop_concept_name": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyroperoxidase Ab bcs LongName S -Tyreoideaperoksidaasi, vasta-aineet ; [Units/volume] bcs ABOVE 8% and BELOW 86% with ref range [,25] ; in Serum or Plasma bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3323,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs TEST_NAME s-tsh-reseptori,vasta-aineet ; [Units/volume] bcs UNIT iu/l and values [1.8..11] with ref range [,2.9] ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3324,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs TEST_NAME s-tsh-reseptori,vasta-aineet ; [Units/volume] bcs BELOW 66% and ref range [,2.9] ; in Serum bcs s- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3325,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs LongName S -TSH-reseptori, vasta-aineet ; [Units/volume] bcs UNIT iu/l and values [1.7..14] with ref range [0,2.9] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3326,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs LongName S -TSH-reseptori, vasta-aineet ; [Units/volume] bcs UNIT u/l and values [0.5..10] with ref range [,0.4] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3327,
+      "omop_concept_id": "3017044",
+      "omop_concept_name": "Thyrotropin receptor Ab [Units/volume] in Serum",
+      "reasoning": "Thyrotropin receptor Ab bcs LongName S -TSH-reseptori, vasta-aineet ; [Units/volume] bcs ABOVE 2% and BELOW 95% with ref range [0,2.9] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3328,
+      "omop_concept_id": "3035302",
+      "omop_concept_name": "Yersinia sp Ab panel - Serum",
+      "reasoning": "Yersinia sp Ab panel bcs LongName S -Yersinia, vasta-aineet with 100% missing values, no ref range, and no BELOW/ABOVE (unlike single-class IgA/IgG tests) ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042033",
+          "reason": "Yersinia sp Ab [Presence] in Serum if a single qualitative result rather than a panel"
+        },
+        {
+          "omop_concept_id": "3026236",
+          "reason": "Yersinia sp Ab [Units/volume] in Serum if a single quantitative total antibody assay"
+        },
+        {
+          "omop_concept_id": "3040606",
+          "reason": "Yersinia sp Ab [Titer] in Serum if reported as an agglutination titer"
+        }
+      ]
+    },
+    {
+      "row_id": 3329,
+      "omop_concept_id": "3008722",
+      "omop_concept_name": "Yersinia sp IgA Ab [Units/volume] in Serum",
+      "reasoning": "Yersinia sp IgA Ab bcs LongName S -Yersinia, IgA-vasta-aineet ; [Units/volume] bcs BELOW 67% and ref range [0,0.9] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3330,
+      "omop_concept_id": "3007604",
+      "omop_concept_name": "Yersinia sp IgG Ab [Units/volume] in Serum",
+      "reasoning": "Yersinia sp IgG Ab bcs LongName S -Yersinia, IgG-vasta-aineet ; [Units/volume] bcs BELOW 61% and ref range [0,9] ; in Serum bcs S- prefix indicates Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3331,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME sitruliinipeptidi,vasta-aineet (typo for sitrulliinipeptidi) ; [Units/volume] bcs UNIT u/ml and values [0.6..1.7] with ref range [,7] ; in Serum bcs no specimen stated in code, Serum is standard for CCP Ab",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME sitruliinipeptidi,vasta-aineet"
+        }
+      ]
+    },
+    {
+      "row_id": 3332,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME sitrulliinipeptidi,vasta-aineet ; [Units/volume] bcs UNIT u/ml and values [0.7..2.1] with ref range [0.4,] ; in Serum bcs no specimen stated in code, Serum is standard for CCP Ab",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME sitrulliinipeptidi,vasta-aineet"
+        }
+      ]
+    },
+    {
+      "row_id": 3333,
+      "omop_concept_id": "3041942",
+      "omop_concept_name": "Cyclic citrullinated peptide Ab [Units/volume] in Serum",
+      "reasoning": "Cyclic citrullinated peptide Ab bcs TEST_NAME sitrulliinipeptidi,vasta-aineet,seerumista ; [Units/volume] bcs UNIT u/ml and values [0.6..2.3] ; in Serum bcs seerumista means from serum",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 70 consists of 83 serum/plasma autoantibody and infectious serology rows, of which 82 could be mapped and 1 (`3300`, `s-pdhab-o`) was left unmapped. Key candidate gaps: `s-pdhab-o` (`POS 5%, NEG 94%`) had no `[Presence]` concept for Pyruvate dehydrogenase Ab in the candidate list (only quantitative `[Units/volume]` or broader `Mitochondria Ab [Presence]`); `s-myosab` (`3299`) required using an out-of-target concept (`647280`, `Myositis specific Ab panel - Serum or Plasma`, `in_target = FALSE`) because the only `in_target` myositis panel (`1616512`) was restricted to necrotizing myopathy; `p-b2gpabg` (`3252`, `3253`) and `p-b2gpabm` (`3254`) had no methodless `Serum or Plasma` candidates, requiring a trade-off between matching Plasma (`by Immunoassay`) vs avoiding an unstated method (`in Serum`); and `s-dgpab` (`3271`) lacked an Ig-unspecified `Gliadin peptide Ab` concept. Several earlier guesses omitted properties (`[Presence]`/`[Units/volume]`/`[Titer]`) or missed the panel nature of `s-yersab`, while Finnish `pos_neg_p` (`BELOW` vs `POS/NEG`) and `reference_ranges` (`[,10]` for titers vs `[,7]` for U/ml) were decisive for disambiguating rows without units."
+}

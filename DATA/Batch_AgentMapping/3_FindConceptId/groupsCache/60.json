@@ -1,0 +1,479 @@
+{
+  "rows": [
+    {
+      "row_id": 2789,
+      "omop_concept_id": "3030939",
+      "omop_concept_name": "PL-12 Ab [Presence] in Serum",
+      "reasoning": "PL-12 Ab bcs pl-12 in TEST_NAME ; [Presence] bcs NEG 99% in pos_neg_p ; in Serum bcs no specimen stated in the code and serum is standard for autoantibodies",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2790,
+      "omop_concept_id": "3030635",
+      "omop_concept_name": "PL-7 Ab [Presence] in Serum",
+      "reasoning": "PL-7 Ab bcs pl-7 in TEST_NAME ; [Presence] bcs POS 3%, NEG 97% in pos_neg_p ; in Serum bcs no specimen stated in the code and serum is standard for autoantibodies",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2791,
+      "omop_concept_id": "43054874",
+      "omop_concept_name": "Cells [#/volume] in Body fluid",
+      "reasoning": "Cells bcs solut in TEST_NAME ; [#/volume] bcs Finnish -solut tests are cell concentrations, though no unit or values are present ; in Body fluid bcs no specimen prefix stated in -solut",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005792",
+          "reason": "Qualitative or cell-identification result in Body fluid, since value_missing_p is 100 and no unit is present"
+        }
+      ]
+    },
+    {
+      "row_id": 2792,
+      "omop_concept_id": "3008109",
+      "omop_concept_name": "Cells [#/volume] in Peritoneal fluid by Manual count",
+      "reasoning": "Cells bcs solut in TEST_NAME and As-Solut in LongName ; [#/volume] bcs UNIT e6/l and value_deciles [64..1350] ; in Peritoneal fluid bcs prefix as- (Ascitic fluid) ; by Manual count bcs no method stated in code and no methodless Cells [#/volume] in Peritoneal fluid candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Avoids adding unstated Manual count method at the cost of generalizing Peritoneal fluid to Body fluid"
+        },
+        {
+          "omop_concept_id": "3040145",
+          "reason": "Nucleated cells in Peritoneal fluid if As-Solut excludes erythrocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 2793,
+      "omop_concept_id": "3008109",
+      "omop_concept_name": "Cells [#/volume] in Peritoneal fluid by Manual count",
+      "reasoning": "Cells bcs solut in TEST_NAME and As-Solut in LongName ; [#/volume] bcs As-Solut is a cell count and ABOVE <1% indicates numeric cutoffs despite missing unit ; in Peritoneal fluid bcs prefix as- (Ascitic fluid) ; by Manual count bcs no method stated in code and no methodless candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Avoids adding unstated Manual count method by using Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 2794,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs nk in TEST_NAME and B -NK-solut in LongName ; [#/volume] bcs UNIT e6/l, value_deciles [59..504], and reference_ranges AF[90,590] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2795,
+      "omop_concept_id": "3025271",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs nk in TEST_NAME and B -NK-solut in LongName ; [#/volume] bcs UNIT e9/l and value_deciles [0.05..0.46] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2796,
+      "omop_concept_id": "3016228",
+      "omop_concept_name": "CD19 cells/cells in Blood",
+      "reasoning": "CD19 cells bcs b-solujenosuus (B-cell proportion, measured by CD19 in flow cytometry) and values [0..25] ; /cells bcs UNIT % and deciles [0..25] matching B-cell % of lymphocytes ; in Blood bcs prefix b- (Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022878",
+          "reason": "CD20 cells/cells in Blood is an alternative pan-B-cell marker when CD19 is not specified"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Generic B cells/100 cells in Blood without a CD marker was not among the candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 2797,
+      "omop_concept_id": "43054874",
+      "omop_concept_name": "Cells [#/volume] in Body fluid",
+      "reasoning": "Cells bcs solut in TEST_NAME and Solut in analyte_meaning ; [#/volume] bcs UNIT e6/l and value_deciles [92..917] ; in Body fluid bcs bl- (Bronchoalveolar lavage) is generalized to Body fluid as no Cells [#/volume] in Bronchoalveolar lavage candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1989460",
+          "reason": "Matches Bronchoalveolar lavage specimen and [#/volume], though narrows component to Leukocytes and adds Manual count"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact concept Cells [#/volume] in Bronchoalveolar lavage is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2798,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code c-solubl is too abbreviated to identify an analyte; it has no LongName, unit, values, pos_neg_p, or decoded prefix/analyte, and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2799,
+      "omop_concept_id": "43054874",
+      "omop_concept_name": "Cells [#/volume] in Body fluid",
+      "reasoning": "Cells bcs solut in TEST_NAME and Di-Solut in LongName ; [#/volume] bcs Di-Solut is a fluid cell count despite missing unit and values ; in Body fluid bcs Dialysis fluid (prefix di-) has no Cells [#/volume] candidate in the list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051232",
+          "reason": "Matches Dialysis fluid system and [#/volume] without a method, though specifies Leukocytes rather than Cells"
+        },
+        {
+          "omop_concept_id": "44816705",
+          "reason": "Matches Dialysis fluid system and [#/volume], though specifies Nucleated cells and adds Manual count"
+        }
+      ]
+    },
+    {
+      "row_id": 2800,
+      "omop_concept_id": "3014792",
+      "omop_concept_name": "Clue cells [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Clue cells bcs clue in TEST_NAME and Fl-Clue-solut (kval) in LongName ; [Presence] bcs -o suffix and POS 22%, NEG 74% in pos_neg_p ; in Vaginal fluid bcs prefix fl- (Vaginal discharge) ; by Wet preparation bcs no method stated in code and Wet preparation is the only in-target method among Vaginal fluid candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Method Wet preparation is not explicitly stated in fl-clue-o and no methodless LOINC candidate was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 2801,
+      "omop_concept_id": "40761570",
+      "omop_concept_name": "Nucleated cells [#/volume] in Cerebral spinal fluid",
+      "reasoning": "Nucleated cells bcs solut in TEST_NAME and Li-Solut in LongName with no CSF Cells [#/volume] candidate ; [#/volume] bcs Finnish Li-Solut is a concentration despite missing unit and values ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016543",
+          "reason": "Leukocytes [#/volume] in Cerebral spinal fluid if Li-Solut reports only leukocytes"
+        },
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Preserves exact component Cells [#/volume] by generalizing CSF to Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 2802,
+      "omop_concept_id": "3027831",
+      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
+      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells bcs nk in TEST_NAME and NK-solut in analyte_meaning ; /cells bcs UNIT %, deciles [4..29], reference_ranges AF[5,26], and prefix ly- (Lymphocyte) ; in Blood bcs NK lymphocyte % is a blood test, though Blood is not explicitly in ly-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034432",
+          "reason": "Uses unspecified Specimen instead of Blood since ly- does not explicitly name Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 2803,
+      "omop_concept_id": "3010015",
+      "omop_concept_name": "Selenium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Selenium bcs se in TEST_NAME and P -Seleeni in LongName ; [Moles/volume] bcs UNIT umol/l, deciles [0.92..1.7], and reference_ranges [0.64,1.52] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2804,
+      "omop_concept_id": "43054874",
+      "omop_concept_name": "Cells [#/volume] in Body fluid",
+      "reasoning": "Cells bcs solut in TEST_NAME and Pd-Solut in LongName ; [#/volume] bcs UNIT e6/l and value_deciles [14..2905] ; in Body fluid bcs Peritoneal dialysis fluid (prefix pd-) has no Cells [#/volume] candidate in the list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029856",
+          "reason": "Matches Peritoneal dialysis fluid system and [#/volume], though narrows Cells to Leukocytes"
+        },
+        {
+          "omop_concept_id": "4133662",
+          "reason": "SNOMED Peritoneal dialysis fluid cell count matches specimen and component, but lacks [#/volume] property"
+        }
+      ]
+    },
+    {
+      "row_id": 2805,
+      "omop_concept_id": "43054874",
+      "omop_concept_name": "Cells [#/volume] in Body fluid",
+      "reasoning": "Cells bcs solut in TEST_NAME and Pd-Solut in LongName ; [#/volume] bcs ABOVE 7%, BELOW 2% in pos_neg_p shows censored quantitative concentration despite missing unit ; in Body fluid bcs Peritoneal dialysis fluid (prefix pd-) has no Cells [#/volume] candidate in the list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029856",
+          "reason": "Matches Peritoneal dialysis fluid system and [#/volume], though narrows Cells to Leukocytes"
+        },
+        {
+          "omop_concept_id": "4133662",
+          "reason": "SNOMED Peritoneal dialysis fluid cell count matches specimen and component, but lacks [#/volume] property"
+        }
+      ]
+    },
+    {
+      "row_id": 2806,
+      "omop_concept_id": "3018425",
+      "omop_concept_name": "Cells [#/volume] in Pleural fluid by Manual count",
+      "reasoning": "Cells bcs solut in TEST_NAME and Pf-Solut in LongName ; [#/volume] bcs UNIT e6/l and value_deciles [125..3701] ; in Pleural fluid bcs prefix pf- (Pleural fluid) ; by Manual count bcs no method stated in code and no methodless Cells [#/volume] in Pleural fluid candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Avoids unstated Manual count method by generalizing Pleural fluid to Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 2807,
+      "omop_concept_id": "3018425",
+      "omop_concept_name": "Cells [#/volume] in Pleural fluid by Manual count",
+      "reasoning": "Cells bcs solut in TEST_NAME and Pf-Solut in LongName ; [#/volume] bcs Pf-Solut is a fluid cell count despite missing unit and values ; in Pleural fluid bcs prefix pf- (Pleural fluid) ; by Manual count bcs no method stated in code and no methodless candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Avoids unstated Manual count method by generalizing Pleural fluid to Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 2808,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-pol-as is an abbreviated patient-level code with no LongName, unit, values, or pos_neg_p; its analyte/procedure cannot be identified and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2809,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-pol-eil is an abbreviated patient-level code with no LongName, unit, values, or pos_neg_p; its analyte/procedure cannot be identified and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2810,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs pulssi (Finnish for pulse/heart rate) in TEST_NAME and value_deciles [56..88] matching beats per minute despite anomalous UNIT form",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "4301868",
+          "reason": "SNOMED Pulse rate matches pulssi literally, whereas LOINC Heart rate is preferred by vocabulary priority"
+        }
+      ]
+    },
+    {
+      "row_id": 2811,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pvlisäm appears to be a local add-on/administrative code with no LongName, unit, values, or pos_neg_p; no analyte can be identified and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2812,
+      "omop_concept_id": "3030939",
+      "omop_concept_name": "PL-12 Ab [Presence] in Serum",
+      "reasoning": "PL-12 Ab bcs pl12 in TEST_NAME ; [Presence] bcs -o suffix and NEG 99% in pos_neg_p ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2813,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-scl-t is too ambiguous to map safely: it lacks 70 to confirm SCL-70 vs PM-SCL or a scleroderma panel, has an unexplained -t suffix, and has no LongName, values, test_outcome, or pos_neg_p to resolve analyte or property",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2814,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl70 in TEST_NAME ; [Presence] bcs bl (immunoblot) and POS <1%, NEG 99% in pos_neg_p ; in Serum bcs prefix s- (Serum) ; by Immunoblot bcs bl suffix in s-scl70bl",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2815,
+      "omop_concept_id": "3039429",
+      "omop_concept_name": "Cortisol [Moles/volume] in Saliva (oral fluid)",
+      "reasoning": "Cortisol bcs korsol in TEST_NAME and Sa-Syljen kortisoli in LongName ; [Moles/volume] bcs UNIT nmol/l, deciles [0.5..8.6], and reference_ranges [,3] ; in Saliva (oral fluid) bcs prefix sa- and Syljen in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2816,
+      "omop_concept_id": "3039429",
+      "omop_concept_name": "Cortisol [Moles/volume] in Saliva (oral fluid)",
+      "reasoning": "Cortisol bcs korsol in TEST_NAME and Sa-Syljen kortisoli in LongName ; [Moles/volume] bcs deciles [0.5..5.6], reference_ranges [,3], and BELOW 44% matching nmol/l ; in Saliva (oral fluid) bcs prefix sa- and Syljen in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2817,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl-70 in TEST_NAME ; [Presence] bcs -ib (immunoblot) and NEG 99% in pos_neg_p ; in Serum bcs no specimen stated in code and serum is standard for autoantibodies ; by Immunoblot bcs -ib suffix in scl-70-ib",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2818,
+      "omop_concept_id": "1091284",
+      "omop_concept_name": "Glucose [Moles/volume] in Interstitial fluid",
+      "reasoning": "Glucose bcs sensori (glucose sensor) with deciles [5.6..13.9] ; [Moles/volume] bcs UNIT mmol/l and deciles [5.6..13.9] ; in Interstitial fluid bcs sensori denotes interstitial CGM sensor",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091681",
+          "reason": "Reporting Period mean Interstitial fluid if sensori logs period summary averages rather than point readings"
+        }
+      ]
+    },
+    {
+      "row_id": 2819,
+      "omop_concept_id": "1091284",
+      "omop_concept_name": "Glucose [Moles/volume] in Interstitial fluid",
+      "reasoning": "Glucose bcs sensori denotes glucose sensor monitoring in Finnish clinical data ; [Moles/volume] bcs no unit or values present, Finnish glucose measurements use mmol/l ; in Interstitial fluid bcs sensori denotes interstitial CGM sensor",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 2820,
+      "omop_concept_id": "3021253",
+      "omop_concept_name": "Trimethoprim+Sulfamethoxazole [Susceptibility]",
+      "reasoning": "Trimethoprim+Sulfamethoxazole bcs sul-trim in TEST_NAME ; [Susceptibility] bcs antibiotic combination name with no unit or numeric values in microbiology testing",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2821,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs suolis-is (suolisto-isoentsyymi) with reference_ranges [,12] and deciles [2..29] matching intestinal ALP ; [Enzymatic activity/volume] bcs UNIT u/l ; in Serum or Plasma bcs no specimen prefix stated in code, serum/plasma is standard for ALP isoenzymes",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2822,
+      "omop_concept_id": "3015187",
+      "omop_concept_name": "Cells [#/volume] in Synovial fluid by Manual count",
+      "reasoning": "Cells bcs solut in TEST_NAME and Sy-Solut in LongName ; [#/volume] bcs UNIT e6/l, deciles [100..31020], and reference_ranges [0,200] ; in Synovial fluid bcs prefix sy- ; by Manual count bcs no method stated in code and no methodless Cells [#/volume] in Synovial fluid candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Avoids unstated Manual count method by generalizing Synovial fluid to Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 2823,
+      "omop_concept_id": "3015187",
+      "omop_concept_name": "Cells [#/volume] in Synovial fluid by Manual count",
+      "reasoning": "Cells bcs solut in TEST_NAME and Sy-Solut in LongName ; [#/volume] bcs deciles [90..18340] and reference_ranges [0,200] matching e6/l despite missing unit ; in Synovial fluid bcs prefix sy- ; by Manual count bcs no method stated in code and no methodless candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43054874",
+          "reason": "Avoids unstated Manual count method by generalizing Synovial fluid to Body fluid"
+        }
+      ]
+    },
+    {
+      "row_id": 2824,
+      "omop_concept_id": "3022533",
+      "omop_concept_name": "CD3 cells/cells in Blood",
+      "reasoning": "CD3 cells bcs t-solujenosuus (T-cell proportion, measured by CD3 in flow cytometry; prefix_meaning Thrombocyte is a false match on t-) ; /cells bcs UNIT % and deciles [47..92] matching T-cell % of lymphocytes ; in Blood bcs blood is standard for lymphocyte subsets though not explicitly stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175426",
+          "reason": "Explicitly uses /Lymphocytes denominator instead of /cells, though has 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 2825,
+      "omop_concept_id": "40761535",
+      "omop_concept_name": "Cells panel - Urine sediment",
+      "reasoning": "Cells panel bcs u-solu (truncated U-Solut) with 100% missing numeric values and N[753] ; in Urine sediment bcs prefix u- (Urine) and no generic Urine cell count LOINC candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine if u-solu is a single urine cell count rather than a panel"
+        },
+        {
+          "omop_concept_id": "4042254",
+          "reason": "SNOMED Urine microscopy for cells if qualitative microscopy findings are recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 2826,
+      "omop_concept_id": "40761535",
+      "omop_concept_name": "Cells panel - Urine sediment",
+      "reasoning": "Cells panel bcs u-solu. (truncated U-Solut) with 99.97% missing numeric values and N[127] ; in Urine sediment bcs prefix u- (Urine) and no generic Urine cell count LOINC candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine if u-solu. is a single urine cell count rather than a panel"
+        },
+        {
+          "omop_concept_id": "4042254",
+          "reason": "SNOMED Urine microscopy for cells if qualitative microscopy findings are recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 2827,
+      "omop_concept_id": "40761535",
+      "omop_concept_name": "Cells panel - Urine sediment",
+      "reasoning": "Cells panel bcs U -Solut in LongName (Finnish urine cells order/panel) with value_missing_p 99.98 across 603516 records and N[119353];A[355] ; in Urine sediment bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine, consistent with reference_ranges AM[0,15.1] seen on a subset"
+        },
+        {
+          "omop_concept_id": "4042254",
+          "reason": "SNOMED Urine microscopy for cells if reported as qualitative microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 2828,
+      "omop_concept_id": "40761535",
+      "omop_concept_name": "Cells panel - Urine sediment",
+      "reasoning": "Cells panel bcs u-solutla (U-Solut laskenta/lausunto) with 100% missing numeric values ; in Urine sediment bcs prefix u- (Urine) and no generic Urine cell count LOINC candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014489",
+          "reason": "SNOMED Cell count, urine if -la denotes laskenta (cell count)"
+        },
+        {
+          "omop_concept_id": "4042254",
+          "reason": "SNOMED Urine microscopy for cells if -la denotes lausunto (microscopy statement)"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 60 Summary - **Mapped (35 of 40 rows):** Autoantibodies (`-pl-12`, `-pl-7`, `s-pl12-o`, `s-scl70bl`, `scl-70-ib`), lymphocyte subsets (`b-nk`, `ly-nk`, `b-solujenosuus`, `t-solujenosuus`), chemistry/enzymes/other (`p-se`, `sa-korsol`, `sensori`, `suolis-is`, `pulssi`, `sul-trim`, `fl-clue-o`), and fluid cell tests (`-solut`, `as-solut`, `bl-solut`, `di-solut`, `li-solut`, `pd-solut`, `pf-solut`, `sy-solut`, `u-solu`, `u-solu.`, `u-solut`, `u-solutla`). - **Unmapped (5 rows):** `c-solubl` (2798), `pt-pol-as` (2808), `pt-pol-eil` (2809), `pvlisäm` (2811), and `s-scl-t` (2813) could not be mapped because they are truncated, local, or administrative codes without LongName, units, or values, and `s-scl-t` lacked `70` or any supporting data to distinguish SCL-70 from PM-SCL or a panel. - **Candidate gaps and methodless concepts:** Several Finnish fluid cell counts lacked exact methodless LOINC matches in the candidate pool: `Cells [#/volume] in Peritoneal fluid`, `Pleural fluid`, and `Synovial fluid` only appeared with `by Manual count`, forcing unstated methods; `Cells [#/volume]` in `Bronchoalveolar lavage`, `Dialysis fluid`, and `Peritoneal dialysis fluid` were absent altogether (requiring fallback to `Body fluid` `43054874`), and `li-solut` lacked `Cells [#/volume] in Cerebral spinal fluid` (requiring fallback to `Nucleated cells`). Similarly, `b-solujenosuus` and `t-solujenosuus` lacked generic `B cells` / `T cells` `%` candidates and had to map to `CD19` (`3016228`) and `CD3` (`3022533`). - **Prefix/unit traps:** `t-solujenosuus` (2824) had `prefix_meaning = Thrombocyte`, which was wrong (`t-` here means T-cells, confirmed by deciles `[47..92]`% and pairing with `b-solujenosuus`). `pulssi` (2810) carried an invalid unit `form` while its deciles `[56..88]` clearly confirmed heart rate in bpm."
+}

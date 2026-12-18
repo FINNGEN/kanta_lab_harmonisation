@@ -1,0 +1,401 @@
+{
+  "rows": [
+    {
+      "row_id": 2829,
+      "omop_concept_id": "3009008",
+      "omop_concept_name": "Bacteria identified in Burn by Culture",
+      "reasoning": "Bacteria identified bcs bacterial culture code palovvi ; in Burn bcs palov (palovamma = burn) ; by Culture bcs vi (viljely = culture) suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2830,
+      "omop_concept_id": "1761890",
+      "omop_concept_name": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Staphylococcus aureus bcs stau in -stauvi ; [Presence] bcs qualitative culture with NEG 9% in pos_neg_p ; in Specimen bcs no specimen prefix (-) ; by Organism specific culture bcs vi (viljely) suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2831,
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tb (mycobacteria), vr (varjays = stain) and vi (viljely = culture) in -tbvrvi ; in Specimen bcs no specimen prefix (-tbvrvi); LongName absent",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030526",
+          "reason": "Covers Mycobacterium culture in Specimen if the local code only reports culture rather than a stain and culture panel"
+        }
+      ]
+    },
+    {
+      "row_id": 2832,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs cl in b-cl-vt ; [Moles/volume] bcs UNIT mmol/l, deciles [98..112] and reference_ranges [99,111] ; in Blood bcs b- prefix (Blood); -vt denotes point-of-care",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2833,
+      "omop_concept_id": "3050388",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells bcs tb1 (QuantiFERON-TB Gold Plus TB1 tube) ; [Units/volume] bcs IGRA quantitative assay (BELOW 5% in pos_neg_p) ; in Blood bcs b- prefix (Blood); background correction not stated in name or evidence",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "Many Finnish labs report TB1-Nil (background-corrected) under B-TB1, though this row lacks values or reference ranges to confirm"
+        }
+      ]
+    },
+    {
+      "row_id": 2834,
+      "omop_concept_id": "36304997",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells bcs tb2 (QuantiFERON-TB Gold Plus TB2 tube) ; [Units/volume] bcs IGRA quantitative assay (BELOW 5% in pos_neg_p) ; in Blood bcs b- prefix (Blood); background correction not stated in name or evidence",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305335",
+          "reason": "Many Finnish labs report TB2-Nil (background-corrected) under B-TB2, though this row lacks values or reference ranges to confirm"
+        }
+      ]
+    },
+    {
+      "row_id": 2835,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-mrd-vs means minimal residual disease in bone marrow by flow cytometry, but no generic MRD in Bone marrow by Flow cytometry LOINC candidate was returned (all LOINC candidates restrict to a specific malignancy such as AML, myeloma, ALL or CLL, and 1633488 is a Cancer Modifier without specimen or method).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2836,
+      "omop_concept_id": "3023419",
+      "omop_concept_name": "Bacteria identified in Sputum by Culture",
+      "reasoning": "Bacteria identified bcs kolonvi (colonization/bacterial culture) ; in Sputum bcs ex- prefix (Expectorate/sputum) ; by Culture bcs vi (viljely) suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025099",
+          "reason": "Respiratory culture variant if sputum bacterial culture is coded as respiratory culture"
+        }
+      ]
+    },
+    {
+      "row_id": 2837,
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tb (mycobacteria), vi (viljely) and vr (varjays = stain) in ex-tbvivr ; Specimen is generic because no Sputum-specific stain and culture panel candidate is available, though ex- states Expectorate (sputum).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027544",
+          "reason": "Captures Sputum specimen and Mycobacterium culture, though it omits the stain/panel aspect (vr)"
+        },
+        {
+          "omop_concept_id": "4270018",
+          "reason": "SNOMED concept covering microscopy and culture, though it adds sensitivities and omits Sputum"
+        }
+      ]
+    },
+    {
+      "row_id": 2838,
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tb (mycobacteria), vr (varjays = stain) and vi (viljely = culture) in ex-tbvrvi ; Specimen is generic because no Sputum-specific stain and culture panel candidate is available, though ex- states Expectorate (sputum).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027544",
+          "reason": "Captures Sputum specimen and Mycobacterium culture, though it omits the stain/panel aspect (vr)"
+        },
+        {
+          "omop_concept_id": "4270018",
+          "reason": "SNOMED concept covering microscopy and culture, though it adds sensitivities and omits Sputum"
+        }
+      ]
+    },
+    {
+      "row_id": 2839,
+      "omop_concept_id": "3004716",
+      "omop_concept_name": "Salmonella sp identified in Stool by Organism specific culture",
+      "reasoning": "Salmonella sp identified bcs salm in f-salm-vi ; in Stool bcs f- prefix (Feces) ; by Organism specific culture bcs -vi suffix (Culture) and NEG 18% in pos_neg_p",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2840,
+      "omop_concept_id": "4089853",
+      "omop_concept_name": "kt/V",
+      "reasoning": "kt/V bcs TEST_NAME kt/v and value_deciles [1.15..1.64] typical of dialysis Kt/V ; no LOINC Kt/V candidate returned and code does not state dialysis modality",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37208932",
+          "reason": "Deciles [1.15..1.64] fit single-session hemodialysis Kt/V, though hemodialysis is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 2841,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs l- prefix (Leukocyte) and sauv (sauvat = band neutrophils) ; [%] property bcs UNIT % and deciles [0..6] matching reference_ranges [0,5] ; in Blood bcs standard leukocyte differential specimen; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2842,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs l- prefix (Leukocyte) and sauva (band neutrophils) ; [%] property bcs UNIT % and deciles [0..6] matching reference_ranges [1,6] ; in Blood bcs standard leukocyte differential specimen; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2843,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils/Leukocytes bcs l- prefix (Leukocyte) and sauvat (band neutrophils) ; [%] property bcs UNIT % and deciles [0..4] matching reference_ranges [1,6] ; in Blood bcs standard leukocyte differential specimen; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2844,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "nottocovid is an unidentifiable local/administrative COVID-related code with no LongName, no specimen, no method (RNA vs antigen vs antibody) and no numeric or pos/neg results.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2845,
+      "omop_concept_id": "1761890",
+      "omop_concept_name": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Staphylococcus aureus bcs staur in ns-staurvi ; [Presence] bcs qualitative culture ; in Specimen bcs no Nose-specific plain S. aureus culture candidate returned (ns- means Nasal secretion) ; by Organism specific culture bcs vi (viljely) suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is Nasal secretion (ns-), which is broader here as Specimen because the only Nose culture candidate (3039355) is MRSA rather than plain S. aureus"
+        }
+      ]
+    },
+    {
+      "row_id": 2846,
+      "omop_concept_id": "1092311",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen",
+      "reasoning": "SARS-CoV-2 (COVID-19) bcs covid in oma-covid-o ; [Presence] bcs -o suffix and POS 19%, NEG 78% in pos_neg_p ; in Specimen bcs no anatomical specimen stated in oma- (self-collected/home test) ; RNA assumed as no analyte-only SARS-CoV-2 [Presence] candidate exists without RNA or Ag",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36032419",
+          "reason": "oma-covid-o may represent a self-performed COVID-19 rapid antigen immunoassay rather than RNA testing"
+        },
+        {
+          "omop_concept_id": "1259611",
+          "reason": "Respiratory system specimen if self-collected respiratory swab for SARS-CoV-2 RNA"
+        }
+      ]
+    },
+    {
+      "row_id": 2847,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Thyroxine (T4) free bcs t4v (vapaa tyroksiini) ; [Moles/volume] bcs UNIT pmol/l, deciles [12.6..20] and reference_ranges [11,22] ; in Serum or Plasma bcs p- prefix (Plasma); no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2848,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Thyroxine (T4) free bcs t4v (vapaa tyroksiini) ; [Moles/volume] bcs reference_ranges [11,22] matching pmol/l and ABOVE/BELOW flags indicating quantitative assay ; in Serum or Plasma bcs p- prefix (Plasma); no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2849,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str in Finnish code ps-str-vi ; [Presence] bcs qualitative culture with POS <1%, NEG 3% ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs -vi suffix (Culture); LongName absent",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "If the local lab only reports Streptococcus pyogenes (Group A) rather than all beta-hemolytic streptococci under ps-str-vi"
+        }
+      ]
+    },
+    {
+      "row_id": 2850,
+      "omop_concept_id": "4089853",
+      "omop_concept_name": "kt/V",
+      "reasoning": "kt/V bcs pt-kt/v and value_deciles [1.18..1.53] typical of dialysis Kt/V ; pt- prefix (Patient); no LOINC Kt/V candidate returned and code does not state dialysis modality",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37208932",
+          "reason": "Deciles [1.18..1.53] match single-session hemodialysis Kt/V, though hemodialysis is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 2851,
+      "omop_concept_id": "4089853",
+      "omop_concept_name": "kt/V",
+      "reasoning": "kt/V bcs pt-kt/v1 and value_deciles [1.107..2.025] typical of Kt/V ; pt- prefix (Patient); no LOINC Kt/V candidate returned and code does not state dialysis modality",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37208932",
+          "reason": "May represent single-pool hemodialysis Kt/V (kt/v1)"
+        },
+        {
+          "omop_concept_id": "37208931",
+          "reason": "Higher upper deciles up to 2.025 can also occur with weekly peritoneal dialysis Kt/V"
+        }
+      ]
+    },
+    {
+      "row_id": 2852,
+      "omop_concept_id": "4087260",
+      "omop_concept_name": "Peak expiratory flow rate",
+      "reasoning": "Peak expiratory flow rate bcs pef in pt-pef-vrk with pt- prefix (Patient); no LOINC candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106714",
+          "reason": "SNOMED Peak expiratory flow measurement has higher record_count and is also a valid Measurement concept for PEF"
+        }
+      ]
+    },
+    {
+      "row_id": 2853,
+      "omop_concept_id": "3008486",
+      "omop_concept_name": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Thyroxine (T4) free bcs t4v (vapaa tyroksiini) ; [Moles/volume] bcs UNIT pmol/l, deciles [13..18] and reference_ranges [10.2,21] ; in Serum or Plasma bcs s- prefix (Serum); no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2854,
+      "omop_concept_id": "36032269",
+      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Testosterone Free bcs tes-v (vapaa testosteroni) ; [Moles/volume] bcs UNIT pmol/l, deciles [132..327] and AM[220,800] ; in Serum or Plasma bcs s- prefix (Serum) ; by calculation bcs lik (laskettu/laskennallinen = calculated) in vlik",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018301",
+          "reason": "Method-free Free Testosterone [Moles/volume] if -vlik does not denote calculation"
+        }
+      ]
+    },
+    {
+      "row_id": 2855,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str in strvi1.vrk ; [Presence] bcs POS 7%, NEG 59% in pos_neg_p ; in Specimen bcs no specimen prefix in code ; by Organism specific culture bcs vi (viljely) in strvi1.vrk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022562",
+          "reason": "If the test specifically targets Streptococcus pyogenes rather than all beta-hemolytic streptococci"
+        }
+      ]
+    },
+    {
+      "row_id": 2856,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str in strvi1vrk ; [Presence] bcs NEG 82% in pos_neg_p ; in Specimen bcs no specimen prefix in code ; by Organism specific culture bcs vi (viljely) in strvi1vrk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022562",
+          "reason": "If the test specifically targets Streptococcus pyogenes rather than all beta-hemolytic streptococci"
+        }
+      ]
+    },
+    {
+      "row_id": 2857,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str in strvi2vrk ; [Presence] bcs NEG 87% in pos_neg_p ; in Specimen bcs no specimen prefix in code ; by Organism specific culture bcs vi (viljely) in strvi2vrk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022562",
+          "reason": "If the test specifically targets Streptococcus pyogenes rather than all beta-hemolytic streptococci"
+        }
+      ]
+    },
+    {
+      "row_id": 2858,
+      "omop_concept_id": "40766800",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells bcs tb1 (QuantiFERON-TB Gold Plus TB1 tube) ; [Units/volume] and corrected for background bcs reference_ranges [,0.35] (the TB1-Nil cutoff), BELOW 80% and numeric deciles [0.43..6.35] ; in Blood bcs IGRA assay (specimen not stated in code tb1, inferred from assay type).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050388",
+          "reason": "Uncorrected TB1 interferon-gamma if background Nil is not subtracted, though the 0.35 cutoff implies TB1-Nil"
+        }
+      ]
+    },
+    {
+      "row_id": 2859,
+      "omop_concept_id": "36305335",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells bcs tb2 (QuantiFERON-TB Gold Plus TB2 tube) ; [Units/volume] and corrected for background bcs reference_ranges [,0.35] (the TB2-Nil cutoff), BELOW 81% and numeric deciles [0.4..5.12] ; in Blood bcs IGRA assay (specimen not stated in code tb2, inferred from assay type).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304997",
+          "reason": "Uncorrected TB2 interferon-gamma if background Nil is not subtracted, though the 0.35 cutoff implies TB2-Nil"
+        }
+      ]
+    },
+    {
+      "row_id": 2860,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in vb-be-vt and deciles [-3.3..3.2] (mmol/L) ; in Venous blood bcs vb- prefix (Venous blood) ; by calculation bcs blood gas BE is calculated and no methodless Venous blood BE candidate exists",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027215",
+          "reason": "Standard base excess in Venous blood if the analyzer reports SBE under vb-be-vt"
+        }
+      ]
+    },
+    {
+      "row_id": 2861,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide [Partial pressure] bcs pco2 in vb-pco2-vt and deciles [4.42..7.17] fitting kPa venous pCO2 ; in Venous blood bcs vb- prefix (Venous blood); -vt denotes point-of-care",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2862,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs ph in vb-ph-vt and deciles [7.345..7.457] matching [pH] ; in Venous blood bcs vb- prefix (Venous blood); -vt denotes point-of-care",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2863,
+      "omop_concept_id": "3023601",
+      "omop_concept_name": "Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Vancomycin resistant enterococcus bcs vre in vre-vi ; [Presence] bcs qualitative culture with NEG 1% in pos_neg_p ; in Specimen bcs no specimen prefix in code ; by Organism specific culture bcs -vi suffix (Culture); LongName absent",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 61 Mapping Reflection\n\n- **Mapped rows (33 of 35):** Routine chemistry, blood gases, leukocyte differentials, thyroid/hormone tests, and most microbiology cultures mapped cleanly. High-certainty mappings include `b-cl-vt` (`3018572`), `l-sauv`/`l-sauva`/`l-sauvat` (`3004809`), `p-t4v`/`s-t4v` (`3008486`), `vb-be-vt` (`3002032`), `vb-pco2-vt` (`3021447`), and `vb-ph-vt` (`3012544`).\n- **Unmapped rows (2 of 35):**\n  - `bm-mrd-vs` (row 2835): Minimal residual disease in bone marrow by flow cytometry has no generic LOINC candidate in the table; all LOINC MRD candidates require a specific malignancy (AML, multiple myeloma, B-ALL, T-ALL, CLL), while `1633488` (`Minimal residual disease`) is a `Cancer Modifier` without specimen or method.\n  - `nottocovid` (row 2844): Appears to be a local administrative/ambiguous code with no `LongName`, `UNIT`, values, or `loinc_name_guess`.\n- **Candidate list gaps:**\n  - **Nasal `S. aureus` culture (`ns-staurvi`, row 2845):** Only MRSA in Nose (`3039355`) was present, forcing fallback to generic `Specimen` (`1761890`).\n  - **Sputum mycobacterial stain + culture panel (`ex-tbvivr`, `ex-tbvrvi`, rows 2837-2838):** Only a `Specimen`-level panel (`36659777`) was available; Sputum-level concepts only covered culture (`3027544`).\n  - **COVID-19 self-test (`oma-covid-o`, row 2846):** No analyte-level `SARS-CoV-2 [Presence]` concept without specifying RNA or Antigen.\n  - **Dialysis adequacy (`kt/v`, `pt-kt/v`, `pt-kt/v1`) and `pt-pef-vrk`:** No LOINC candidates were returned, requiring SNOMED concepts.\n- **Earlier guess / data notes:** Every row in this group lacked `LongName`, which lowered certainty on microbiology and IGRA codes (`b-tb1`, `b-tb2`, `tb1`, `tb2`). For `tb1`/`tb2` (rows 2858-2859), the `0.35` upper reference limit and `BELOW 80-81%` censoring clearly identified them as background-corrected (`TB1-Nil`/`TB2-Nil`), whereas `b-tb1`/`b-tb2` (rows 2833-2834) lacked reference ranges and values."
+}

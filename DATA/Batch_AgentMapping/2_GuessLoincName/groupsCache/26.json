@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 1152,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) and Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1153,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Specimen by Light microscopy"
+    },
+    {
+      "row_id": 1154,
+      "loinc_name_guess": "Fibrin D-dimer FEU [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1155,
+      "loinc_name_guess": "Differential and Morphology panel - Blood"
+    },
+    {
+      "row_id": 1156,
+      "loinc_name_guess": "Fibrin D-dimer FEU [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1157,
+      "loinc_name_guess": "Coagulation factor V Leiden and Prothrombin G20210A [Presence] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 1158,
+      "loinc_name_guess": "INR in Blood"
+    },
+    {
+      "row_id": 1159,
+      "loinc_name_guess": "Chimerism [Ratio] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 1160,
+      "loinc_name_guess": "Fetal RhD [Presence] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 1161,
+      "loinc_name_guess": "INR in Capillary blood"
+    },
+    {
+      "row_id": 1162,
+      "loinc_name_guess": "INR in Capillary blood"
+    },
+    {
+      "row_id": 1163,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1164,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1165,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1166,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1167,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1168,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) and Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1169,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 1170,
+      "loinc_name_guess": "Hemoglobin A1c/Hemoglobin.total [Moles/mole] in Blood"
+    },
+    {
+      "row_id": 1171,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1172,
+      "loinc_name_guess": "INR in Blood"
+    },
+    {
+      "row_id": 1173,
+      "loinc_name_guess": "INR in Blood"
+    },
+    {
+      "row_id": 1174,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus Ag panel - Nasopharynx by Rapid immunoassay"
+    },
+    {
+      "row_id": 1175,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Nasopharynx by Rapid immunoassay"
+    },
+    {
+      "row_id": 1176,
+      "loinc_name_guess": "Fibrinogen [Mass/volume] in Plasma"
+    },
+    {
+      "row_id": 1177,
+      "loinc_name_guess": "Fibrin D-dimer FEU [Mass/volume] in Plasma"
+    },
+    {
+      "row_id": 1178,
+      "loinc_name_guess": "Coagulation factor VIII activity actual/normal in Plasma"
+    },
+    {
+      "row_id": 1179,
+      "loinc_name_guess": "Coagulation factor VIII activity actual/normal in Plasma"
+    },
+    {
+      "row_id": 1180,
+      "loinc_name_guess": "Coagulation factor XIII activity actual/normal in Plasma"
+    },
+    {
+      "row_id": 1181,
+      "loinc_name_guess": "Fibrosis-4 index"
+    },
+    {
+      "row_id": 1182,
+      "loinc_name_guess": "Myocardial perfusion [Interpretation]"
+    },
+    {
+      "row_id": 1183,
+      "loinc_name_guess": "Streptococcus agalactiae [Presence] in Specimen"
+    },
+    {
+      "row_id": 1184,
+      "loinc_name_guess": "Macrophages in Urine"
+    },
+    {
+      "row_id": 1185,
+      "loinc_name_guess": "Erythrocytes.dysmorphic [Presence] in Urine"
+    }
+  ],
+  "reflection": "This group contains many local point-of-care (`-vieri`, `vieritesti`, `-vt`) and locally coined codes lacking `LongName` or `analyte_meaning` entries. Several ambiguities stand out: (1) local suffixes like `-hy` (`cp-inr-hy`), `-lb` (`p-fidd-lb`), `si` (`np-pkorsi`), and `P` in `np-pinfrsv` / `np-pkorsi` (likely indicating `pikatesti` rapid antigen testing vs. PCR panel) make it uncertain whether molecular or rapid immunoassay LOINC terms are expected; (2) heavily truncated codes ending in dots (`p-fibr.`, `u-makrof.`) or cryptic abbreviations (`-mikrx`, `b-mkimer`, `pt-sydperq`) lack official Finnish long names, forcing reliance on clinical guesswork; and (3) `b-fvfii-d` represents two genetic variants (Factor V Leiden and Factor II) yet has `POS`/`NEG` results on 80% of records, making it ambiguous whether it maps to a single combined qualitative concept or a panel. Adding a lookup of regional hospital-district lab code tables (e.g., HUSLAB, Siun sote, Fimlab) or preserving local suffixes/site identifiers would substantially improve disambiguation of these non-national codes."
+}

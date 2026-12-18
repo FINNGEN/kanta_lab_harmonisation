@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "row_id": 5108,
+      "loinc_name_guess": "CD3+CD4+ (T4) cells/CD3+CD8+ (T8) cells [# Ratio] in Blood"
+    },
+    {
+      "row_id": 5109,
+      "loinc_name_guess": "Bronchoalveolar lavage panel - Bronchoalveolar lavage"
+    },
+    {
+      "row_id": 5110,
+      "loinc_name_guess": "Cell count and differential panel - Bronchoalveolar lavage"
+    },
+    {
+      "row_id": 5111,
+      "loinc_name_guess": "CD3+CD4+ (T4) cells/CD3+CD8+ (T8) cells [# Ratio] in Blood"
+    },
+    {
+      "row_id": 5112,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 5113,
+      "loinc_name_guess": "Vibrio sp DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 5114,
+      "loinc_name_guess": "Human papillomavirus DNA and Cervical cytology panel - Cervix"
+    },
+    {
+      "row_id": 5115,
+      "loinc_name_guess": "Kappa light chains.free/Lambda light chains.free [Ratio] in Serum"
+    },
+    {
+      "row_id": 5116,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5117,
+      "loinc_name_guess": "CD3+CD4+ (T4) cells/CD3+CD8+ (T8) cells [# Ratio] in Blood"
+    },
+    {
+      "row_id": 5118,
+      "loinc_name_guess": "pH of Serum or Plasma"
+    },
+    {
+      "row_id": 5119,
+      "loinc_name_guess": "Spirometry Pre and Post bronchodilation panel"
+    },
+    {
+      "row_id": 5120,
+      "loinc_name_guess": "Kappa light chains.free/Lambda light chains.free [Ratio] in Serum"
+    },
+    {
+      "row_id": 5121,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 5122,
+      "loinc_name_guess": "Vibrio sp [Presence] in Specimen"
+    }
+  ],
+  "reflection": "This group highlighted several recurring data quirks: (1) Truncated or omitted prefixes, such as `-cd4-solujensuhdecd8-soluihin` (row 5108) and `vibriospp.(vulnificus/parahaemolyticus/cholerae)` (row 5122), where the specimen and method (`in Stool`, `by NAA`) present in sibling-like rows (`f-vibriospp...nukl.haponos`) are missing and cannot be assumed safely without risking over-specification. (2) Urine dipstick sub-tests (`leukosyytit,virtsasta,osoitus,osatutk.` and `veri,virtsasta(osoitus),osatutk.`) show both ~98% `POS`/`NEG` text results and integer deciles `[1, 2, 3]` representing semi-quantitative `+` grades, making `[Presence]` appropriate despite partial numeric extraction. (3) For `kappa-lambda-suhde,kevytketju` (row 5115), the code does not state 'free' (`vapaa`), unlike row 5120, but the reference range `[0.31, 1.56]` clearly identifies it as free light chains rather than total kappa/lambda. (4) Orderable bundles with variable or hospital-specific contents (`bl-bal`, `hpvnhojarefnestepapa`, `pt-brdil`) require broad LOINC panel queries, and including the sub-components reported under `bl-bal` or `pt-brdil` would help disambiguate the exact panel scope."
+}

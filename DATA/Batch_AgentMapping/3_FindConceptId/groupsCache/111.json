@@ -1,0 +1,103 @@
+{
+  "rows": [
+    {
+      "row_id": 5039,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs TEST_NAME ekg,12kytkentäälevossa names 12-lead ECG at rest",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5040,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs TEST_NAME ekg,12kytkentäälevossa(asi names 12-lead ECG at rest (truncated suffix)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5041,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs TEST_NAME ekg,12kytkentäälevossa(asiakkaanottama) names 12-lead ECG at rest",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5042,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs TEST_NAME ekg,12kytkentäälevossa(asiakkanottama) names 12-lead ECG at rest",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5043,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs TEST_NAME ekg-12 and LongName EKG, 12 kytkentää levossa name 12-lead ECG at rest",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5044,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs TEST_NAME ekg-12kytkentäälevossa names 12-lead ECG at rest",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5045,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs TEST_NAME ekg-15 and LongName EKG, 15 kytkentää name an ECG study, though the 15-lead qualifier is lost because no 15-lead candidate was retrieved",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies 15 leads (ekg-15), which is more specific than EKG study; no 15-lead EKG concept is present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5046,
+      "omop_concept_id": "3030939",
+      "omop_concept_name": "PL-12 Ab [Presence] in Serum",
+      "reasoning": "PL-12 Ab bcs TEST_NAME pl-12 (ignoring misleading analyte_meaning EKG, 12 kytkentää levossa and prefix_meaning Placenta) ; [Presence] bcs pos_neg_p POS <1%, NEG 89% ; in Serum bcs no specimen stated in code, inferred standard serum autoantibody testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40759864",
+          "reason": "Myositis autoantibodies such as PL-12 are often tested via immunoblot panels, though the code pl-12 does not state the method."
+        }
+      ]
+    },
+    {
+      "row_id": 5047,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs TEST_NAME pt-ekg,12kytkentäälevossa names patient 12-lead ECG at rest",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5048,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs TEST_NAME pt-ekg,12kytkentäälevossa,omarekisteröintimuseen names patient 12-lead ECG at rest",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5049,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG panel bcs TEST_NAME pt-ekg,tavallinen12kytkentää names standard patient 12-lead ECG",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 11 rows in group 111 were mapped. Nine rows representing 12-lead resting ECGs (rows 5039-5044 and 5047-5049) mapped cleanly to `12 lead EKG panel` (3044889). Row 5045 (`ekg-15`, `EKG, 15 kytkentää`) lacked a 15-lead concept in the candidate list and was mapped to the broader `EKG study` (3013512). Notably, row 5046 (`pl-12`) was grouped here by string similarity to `-12` and received spurious automatic decodings (`prefix_meaning` = `Placenta`, `analyte_meaning` = `EKG, 12 kytkentää levossa`), but its `pos_neg_p` (`POS <1%, NEG 89%`) confirmed it is the PL-12 myositis autoantibody rather than an ECG, mapping to `PL-12 Ab [Presence] in Serum` (3030939)."
+}

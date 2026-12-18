@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "row_id": 5050,
+      "loinc_name_guess": "WBC differential panel - Blood"
+    },
+    {
+      "row_id": 5051,
+      "loinc_name_guess": "Mononuclear cells/100 leukocytes"
+    },
+    {
+      "row_id": 5052,
+      "loinc_name_guess": "Mononuclear cells/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 5053,
+      "loinc_name_guess": "Mononuclear cells in Synovial fluid"
+    },
+    {
+      "row_id": 5054,
+      "loinc_name_guess": "Other cells in Synovial fluid"
+    },
+    {
+      "row_id": 5055,
+      "loinc_name_guess": "Other cells in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 5056,
+      "loinc_name_guess": "CD3-CD16+CD56+ (Natural killer) cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 5057,
+      "loinc_name_guess": "Erythrocytes differential in Blood"
+    },
+    {
+      "row_id": 5058,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 5059,
+      "loinc_name_guess": "Heterophile Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 5060,
+      "loinc_name_guess": "Cells [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 5061,
+      "loinc_name_guess": "Cells in Urine"
+    },
+    {
+      "row_id": 5062,
+      "loinc_name_guess": "Mononuclear cells/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 5063,
+      "loinc_name_guess": "Polymorphonuclear cells/100 leukocytes in Synovial fluid"
+    },
+    {
+      "row_id": 5064,
+      "loinc_name_guess": "CD3+CD4+ (T4 helper) cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 5065,
+      "loinc_name_guess": "CD3+CD8+ (T8 suppressor) cells/100 lymphocytes in Blood"
+    },
+    {
+      "row_id": 5066,
+      "loinc_name_guess": "Cells differential panel - Urine"
+    },
+    {
+      "row_id": 5067,
+      "loinc_name_guess": "Cells panel - Urine"
+    },
+    {
+      "row_id": 5068,
+      "loinc_name_guess": "Manual differential panel - Blood"
+    }
+  ],
+  "reflection": "Several specific pitfalls appeared in group 112: (1) False-positive `prefix_meaning`: `t-auttajasolujenosuus...` (5064) and `t-estäjäsolujenosuus...` (5065) were decoded as `Thrombocyte` because of the leading `t-`, whereas in these names `t-` means T-lymphocyte (T-helper / T-suppressor cells). (2) Missing specimen context: `-diffi` (5050) and `mononukleaariset` (5051) lack any specimen prefix or Finnish specimen word, leaving ambiguity over whether `mononukleaariset` comes from blood, CSF, synovial fluid, or another body fluid. (3) Unclear numeric values in `punasolujenerittelylaskenta` (5057): the name means erythrocyte differential count, yet 93.8% of records have numeric values tightly clustered at 12-14 with no unit (resembling RDW % or an internal code rather than a text/panel differential). (4) Orderable panels vs single text results: `-diffi` (5050), `u-diffi` (5066), `u-solut,peruslaskenta` (5067), and `verenvalkosolujenerittelylaskennanmikrosk.tarkistus` (5068) have 100% missing numeric values, which likely reflects panel headers whose sub-results live under separate codes, though sample non-numeric result texts would make it much easier to distinguish panels from free-text morphology comments."
+}

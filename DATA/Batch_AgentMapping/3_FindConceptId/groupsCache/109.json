@@ -1,0 +1,462 @@
+{
+  "rows": [
+    {
+      "row_id": 4918,
+      "omop_concept_id": "21493881",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA [Identifier] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA bcs respiratorisetmikrobit,nukleiinihappo ; [Identifier] bcs no numeric or POS/NEG evidence so multiplex pathogen identification fits in-target ; in Respiratory system specimen bcs respiratoriset ; by NAA with probe detection bcs nukleiinihappo (probe method unstated, chosen as closest in-target candidate without non-probe qualifier).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021212",
+          "reason": "Code may represent a multiplex respiratory pathogen panel order rather than a single identifier result."
+        },
+        {
+          "omop_concept_id": "648961",
+          "reason": "Has [Presence] instead of [Identifier], though it is out-of-target and specifies non-probe detection."
+        }
+      ]
+    },
+    {
+      "row_id": 4919,
+      "omop_concept_id": "648961",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA [Presence] in Respiratory specimen by NAA with non-probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA bcs respiratorisetviruksetjabakteerit,nukleiinihappo ; [Presence] bcs pos_neg_p shows POS 26% and NEG 66% (92% POS+NEG) and no in-target [Presence] candidate exists ; in Respiratory specimen bcs respiratoriset ; by NAA with non-probe detection bcs nukleiinihappo (non-probe qualifier unstated in code, no probe-based [Presence] candidate available).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493881",
+          "reason": "In-target concept using probe detection, though [Identifier] fits POS/NEG reporting less well than [Presence]."
+        }
+      ]
+    },
+    {
+      "row_id": 4920,
+      "omop_concept_id": "21493881",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA [Identifier] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA bcs respiratoristenmikrobientutkimus (DNA and RNA assumed as no methodless candidate exists) ; [Identifier] bcs qualitative study with A[157] and no numeric values ; in Respiratory system specimen bcs respiratoristen ; by NAA with probe detection bcs unstated in code, added because no methodless respiratory pathogens candidate was returned.",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "648961",
+          "reason": "Uses [Presence] which fits A[157], though out-of-target and adds non-probe detection."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not specify nucleic acid or NAA method, and no methodless respiratory pathogen concept exists in the candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 4921,
+      "omop_concept_id": "40757376",
+      "omop_concept_name": "Respiratory virus Ag [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Respiratory virus Ag bcs LongName -Respiratoristen virusten antigeeni and -rvirag ; [Identifier] bcs qualitative antigen panel with N[434] and NEG 1% ; in Specimen bcs leading hyphen with no specific respiratory site stated ; by Immunofluorescence bcs unstated in code, chosen as only respiratory virus antigen candidate available.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunofluorescence method and [Identifier] vs [Presence] are not stated in -rvirag."
+        }
+      ]
+    },
+    {
+      "row_id": 4922,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents alcoholic liver disease risk or qualitative risk interpretation (all liver candidates are fibrosis/steatosis/HCC scores or generic disease probability).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4923,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents alcoholic liver disease relative risk or qualitative risk comparison.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4924,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs value_deciles [5.6 to 13.3] match mmol/l ; in Blood bcs b- prefix and kokoveri (whole blood) ; no method bcs hoitoyksikönvieritesti does not specify test strip vs blood gas/POCT analyzer.",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055143",
+          "reason": "If care-unit point-of-care glucose always uses an automated test strip."
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Common POCT glucometer concept, though code explicitly states whole blood (kokoveri) rather than capillary blood."
+        }
+      ]
+    },
+    {
+      "row_id": 4925,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs value_deciles [63 to 172] match umol/l ; in Blood bcs b- prefix and veri ; no method bcs vieritesti does not specify a specific LOINC method.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4926,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp-pitoisuus ; [Mass/volume] bcs UNIT mg/l and value_deciles [2.5 to 104] ; in Serum, Plasma or Blood bcs no specimen stated in code and POC CRP can use whole blood/capillary/plasma ; no method bcs vieritestilaitteella does not specify rapid immunoassay vs immunoturbidimetry.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Adds Rapid immunoassay method which may match point-of-care CRP testing, though record_count is 0."
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "If care-unit POC CRP is exclusively measured on capillary blood."
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Most frequently used CRP concept in OHDSI, though narrower in specimen (Serum or Plasma) than unspecified POC blood."
+        }
+      ]
+    },
+    {
+      "row_id": 4927,
+      "omop_concept_id": "40487877",
+      "omop_concept_name": "24 hour esophageal pH study",
+      "reasoning": "24 hour esophageal pH study bcs LongName Esofaguksen pH:n ja impedanssin pitkäaikaisrekisteröinti and esozpa (24h implied by pitkäaikaisrekisteröinti; impedance component absent from all candidates, no LOINC equivalent present).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4321858",
+          "reason": "Higher record count SNOMED concept, though omits prolonged/24h monitoring and specifies intraluminal pH electrode."
+        },
+        {
+          "omop_concept_id": "4091268",
+          "reason": "Generic SNOMED pH reflux test without 24-hour duration or esophageal site."
+        }
+      ]
+    },
+    {
+      "row_id": 4928,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs analyte_meaning Reumafaktori, määritys and fs-rf ; [Units/volume] bcs UNIT iu/ml and value_deciles [7 to 107.9] and reference_ranges [0,14] ; in Serum or Plasma bcs prefix_meaning Fasting serum (no fasting RF candidate exists).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4929,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs analyte_meaning Reumafaktori, määritys and fs-rf ; [Units/volume] bcs pos_neg_p BELOW 90% (>50% censored quantitative) and value_deciles [6 to 29] and reference_ranges [,14] ; in Serum or Plasma bcs prefix_meaning Fasting serum (no fasting RF candidate exists).",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4930,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs UNIT mmol/l and value_deciles [3.5 to 4.7] and reference_ranges [3.3,4.8] ; in Blood bcs veri.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4931,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents COPD risk in smokers (candidates are COPD screening, symptom questionnaires, or GOLD spirometric grading).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4932,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents COPD relative risk comparison in smokers.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4933,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents generic/unbranded lung cancer risk in smokers (candidates are specific proprietary calculators QCancer/PLCOm2012/Nodify, antibodies, or cfDNA/FISH assays).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4934,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents lung cancer relative risk comparison in smokers.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4935,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents combined liver fibrosis and cirrhosis risk interpretation (candidates are FIB-4, NAFLD fibrosis score, or qualitative serum fibrosis staging).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4936,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs UNIT mmol/l and value_deciles [132 to 143] and reference_ranges [137,144] ; in Blood bcs veri.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4937,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori ; [Units/volume] bcs UNIT iu/ml and value_deciles [5 to 47.4] and reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4938,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori ; [Units/volume] bcs pos_neg_p BELOW 76% (>50% censored quantitative) and reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4939,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori,määritys ; [Units/volume] bcs UNIT iu/ml and value_deciles [6 to 50] and reference_ranges [0,15] ; in Serum or Plasma bcs p- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4940,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori,määritys ; [Units/volume] bcs pos_neg_p BELOW 85% (>50% censored quantitative) and reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4941,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori,rf ; [Units/volume] bcs reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4942,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs LongName P -Reumafaktori, määritys and p-rf ; [Units/volume] bcs UNIT iu/ml and value_deciles [6 to 99] and reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4943,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs LongName P -Reumafaktori, määritys and p-rf ; [Units/volume] bcs UNIT u/ml and value_deciles [10 to 145] and reference_ranges [,14] ; in Serum or Plasma bcs p- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4944,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs LongName P -Reumafaktori, määritys and p-rf ; [Units/volume] bcs pos_neg_p BELOW 99% (>50% censored quantitative) and reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4945,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents fatty liver disease relative risk comparison (candidates are steatosis/NASH qualitative interpretation or NAFLD fibrosis score).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4946,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs rasvapaketti(6027fp-lipidit) ; Serum or Plasma bcs fp- (fasting plasma; no fasting lipid panel candidate exists).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760809",
+          "reason": "Lipid panel with direct LDL has high record_count, though standard Finnish lipid panel often uses calculated LDL unless direct is stated."
+        }
+      ]
+    },
+    {
+      "row_id": 4947,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs rasvapaketti(fp-lipidit) ; Serum or Plasma bcs fp- (fasting plasma; no fasting lipid panel candidate exists).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760809",
+          "reason": "Lipid panel with direct LDL has high record_count, though direct LDL is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 4948,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs rasvapaketti(lipidit) ; Serum or Plasma bcs no specimen stated in code, standard specimen for lipid panel.",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4949,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs rasvapaketti,seuranta ; Serum or Plasma bcs no specimen stated in code, standard specimen for lipid panel.",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4950,
+      "omop_concept_id": "1092116",
+      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bacteria DNA bcs respiratorisetbakteerit,nukl ; [Presence] bcs qualitative nucleic acid test with no numeric values ; in Specimen bcs no respiratory-specific Bacteria DNA candidate exists ; by NAA with probe detection bcs nukl (probe method unstated).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No candidate represents respiratory bacteria DNA specifically without either dropping the respiratory system or including viral RNA."
+        },
+        {
+          "omop_concept_id": "21493881",
+          "reason": "Specifies respiratory system specimen, though it includes RNA and non-bacterial pathogens."
+        }
+      ]
+    },
+    {
+      "row_id": 4951,
+      "omop_concept_id": "648961",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA [Presence] in Respiratory specimen by NAA with non-probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA bcs respiratorisetmikrobit,nukleiinihappo(kval) ; [Presence] bcs (kval) and pos_neg_p POS 1%, NEG <1% and A[34] (no in-target [Presence] candidate exists) ; in Respiratory specimen bcs respiratoriset ; by NAA with non-probe detection bcs nukleiinihappo (non-probe qualifier unstated).",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493881",
+          "reason": "In-target concept with probe detection, though [Identifier] fits (kval) less well than [Presence]."
+        }
+      ]
+    },
+    {
+      "row_id": 4952,
+      "omop_concept_id": "1616739",
+      "omop_concept_name": "Blood pressure panel 24 hour mean",
+      "reasoning": "Blood pressure panel 24 hour mean bcs LongName Verenpaine, pitkäaikaisrekisteröinti (24 h) and rr-pa and suffix_meaning Long-term / prolonged (24 hour mean slightly narrower than full ambulatory recording, chosen as closest LOINC panel).",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4065263",
+          "reason": "SNOMED Ambulatory blood pressure recording has 981,970 records and fits 24h ABPM without restricting to mean, though LOINC is preferred."
+        },
+        {
+          "omop_concept_id": "4194579",
+          "reason": "SNOMED 24 hour blood pressure fits duration without restricting to mean."
+        }
+      ]
+    },
+    {
+      "row_id": 4953,
+      "omop_concept_id": "3017762",
+      "omop_concept_name": "Acid phosphatase tartrate resistant [Enzymatic activity/volume] in Serum",
+      "reasoning": "Acid phosphatase tartrate resistant bcs LongName S -Hapan fosfataasi, tartraattiresistentti 5b and s-hfostr (isoform 5b not distinguished in candidate) ; [Enzymatic activity/volume] bcs UNIT u/l and value_deciles [1.48 to 4.2] ; in Serum bcs s- prefix.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LOINC candidate does not distinguish isoform 5b specified in LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 4954,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs LongName S -Reumafaktori, määritys and s-rf ; [Units/volume] bcs UNIT iu/ml and value_deciles [7 to 52.8] and reference_ranges [0,14] ; in Serum or Plasma bcs s- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4955,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs LongName S -Reumafaktori, määritys and s-rf ; [Units/volume] bcs UNIT kiu/l and value_deciles [5 to 34] and reference_ranges [,14] ; in Serum or Plasma bcs s- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4956,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs LongName S -Reumafaktori, määritys and s-rf ; [Units/volume] bcs pos_neg_p BELOW 95% (>50% censored quantitative) and reference_ranges [0,14] ; in Serum or Plasma bcs s- prefix.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4957,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents qualitative cardiovascular disease risk interpretation without adding unstated 10-year timeframe, numerical likelihood/ratio, or specific named risk score (SCORE/ACC-AHA).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4958,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents cardiovascular disease relative risk comparison.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4959,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents myocardial infarction risk (candidates cover myocardial ischemia by EKG or coronary heart disease risk).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4960,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents myocardial infarction relative risk comparison.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4961,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents qualitative type 2 diabetes risk interpretation without adding unstated score/8Y/UK/QDiabetes qualifiers.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4962,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents type 2 diabetes relative risk comparison.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 109 Reflection\n\n- **Mapped cleanly (high certainty):** Routine chemistry POCT rows (`4924` whole-blood glucose, `4925` blood creatinine, `4930` blood potassium, `4936` blood sodium) and all 13 Rheumatoid Factor rows (`4928-4929`, `4937-4944`, `4954-4956`) mapped cleanly. For the unitless RF rows (`4929`, `4938`, `4940`, `4944`, `4956`), high `BELOW` percentages (76%–99%) and `[0,14]` reference ranges confirmed quantitative `[Units/volume]` reporting rather than qualitative `[Presence]`.\n- **Mapped with medium/low certainty & candidate gaps:**\n  - **Respiratory pathogen NAAT/antigen (`4918-4921`, `4950-4951`):** No `in_target` `[Presence]` concept exists for `Respiratory pathogens DNA and RNA` (only `[Identifier]` `21493881` and panel `37021212` are `in_target`, while `[Presence]` `648961` is `in_target=FALSE` and specifies `non-probe detection`). Rows `4919` (`POS 26%, NEG 66%`) and `4951` (`(kval)`) required `[Presence]`, forcing selection of the out-of-target concept `648961`. Similarly, `4920` (`-respiratoristenmikrobientutkimus`), `4921` (`-rvirag`), and `4950` (`respiratorisetbakteerit,nukl`) lacked methodless or respiratory-bacteria-specific candidates.\n  - **Fasting qualifiers (`4928-4929`, `4946-4947`):** Neither `Rheumatoid factor` nor `Lipid panel` had a `--fasting` candidate in the pool, requiring fallback to the non-fasting Serum/Plasma concepts (`3021614` and `1761868`).\n  - **Functional/isoform gaps:** `esozpa` (`4927`) had no LOINC esophageal pH/impedance concept (mapped to SNOMED `40487877`), and `s-hfostr` (`4953`) mapped to tartrate-resistant acid phosphatase `3017762` without isoform `5b` specificity.\n- **Unmapped (`4922-4923`, `4931-4935`, `4945`, `4957-4962`):** Fourteen rows (~19,123 baseline and 4,000 `,vertailu` comparison records each) represent categorical risk-prediction outputs (`alkoholimaksasairausriski`, `keuhkoahtaumatautiriski`, `keuhkosyöpäriski`, `maksanfibroosijakirroosiriski`, `rasvamaksatautiriski`, `sydän-javerisuonitautiriski`, `sydäninfarktiriski`, `tyypin2diabetesriski`) with `N`/`A` flags and no numeric values. The candidate pool contained only unrelated clinical scores/calculators (e.g., FIB-4, QCancer, PLCOm2012, SCORE, ACC-AHA), so these 14 rows were left unmapped."
+}

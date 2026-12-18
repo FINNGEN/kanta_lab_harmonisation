@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 2366,
+      "loinc_name_guess": "Coagulation factor IX activity actual/normal [Relative time] in Platelet poor plasma"
+    },
+    {
+      "row_id": 2367,
+      "loinc_name_guess": "aPTT [Time] in Platelet poor plasma 1:1 mix with normal plasma by Coagulation assay"
+    },
+    {
+      "row_id": 2368,
+      "loinc_name_guess": "aPTT.lupus sensitive [Time] in Platelet poor plasma 1:1 mix with normal plasma by Coagulation assay"
+    },
+    {
+      "row_id": 2369,
+      "loinc_name_guess": "Coagulation factor V activity actual/normal [Relative time] in Platelet poor plasma"
+    },
+    {
+      "row_id": 2370,
+      "loinc_name_guess": "Coagulation factor VII activity actual/normal [Relative time] in Platelet poor plasma"
+    },
+    {
+      "row_id": 2371,
+      "loinc_name_guess": "Coagulation factor VIII activity actual/normal [Relative time] in Platelet poor plasma"
+    },
+    {
+      "row_id": 2372,
+      "loinc_name_guess": "Coagulation factor VIII activity actual/normal [Relative time] in Platelet poor plasma"
+    },
+    {
+      "row_id": 2373,
+      "loinc_name_guess": "Coagulation factor X activity actual/normal [Relative time] in Platelet poor plasma"
+    },
+    {
+      "row_id": 2374,
+      "loinc_name_guess": "Coagulation factor X activity actual/normal [Relative time] in Platelet poor plasma"
+    },
+    {
+      "row_id": 2375,
+      "loinc_name_guess": "Coagulation factor XI activity actual/normal [Relative time] in Platelet poor plasma"
+    },
+    {
+      "row_id": 2376,
+      "loinc_name_guess": "Coagulation factor XII activity actual/normal [Relative time] in Platelet poor plasma"
+    },
+    {
+      "row_id": 2377,
+      "loinc_name_guess": "Coagulation factor XIII activity actual/normal [Relative time] in Platelet poor plasma"
+    },
+    {
+      "row_id": 2378,
+      "loinc_name_guess": "Russell viper venom time.screen [Time] in Platelet poor plasma 1:1 mix with normal plasma by Coagulation assay"
+    },
+    {
+      "row_id": 2379,
+      "loinc_name_guess": "Russell viper venom time.confirm [Time] in Platelet poor plasma 1:1 mix with normal plasma by Coagulation assay"
+    },
+    {
+      "row_id": 2380,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 2381,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 2382,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 2383,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 2384,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 2385,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 2386,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 2387,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 2388,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 2389,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    }
+  ],
+  "reflection": "This group fell cleanly into two clusters: plasma coagulation tests (`p-f*`, `p-la*`) and local urine dipstick codes (`u-*stix`). Two data gotchas stood out: (1) The four lupus-anticoagulant mixing tests (`p-fs-mix`, `p-fsl-mix`, `p-la1-mix`, `p-la2-mix`) lack `LongName` and `UNIT`, and have ~90-96% missing values, so identifying them required recognizing the reagent mnemonics (Actin FS, Actin FSL, LA1, LA2) alongside the ~28-50 s deciles and shared ~1904 record count. (2) Several `u-*stix` rows (`u-albstix`, `u-erytstix`, `u-glukstix`, `u-leukstix`) report mixed ordinal/semi-quantitative numbers (`1, 2, 3, 4` for `+` grades, plus occasional `25`/`50`) alongside `POS`/`NEG` strings; stripping `+` signs into integers makes `value_deciles` look quantitative even though these are ordinal test-strip results (`[Presence]`). Also `u-niturstix` is a typo variant of `u-nitrstix`, and `u-stix` has no values or `LongName` to distinguish whether it is a dipstick panel order or a free-text summary."
+}

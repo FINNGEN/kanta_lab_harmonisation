@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "row_id": 3410,
+      "loinc_name_guess": "Hepatitis B virus core Ab [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 3411,
+      "loinc_name_guess": "Hepatitis C virus Ag and Ab [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 3412,
+      "loinc_name_guess": "Hepatitis C virus Ag and Ab [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 3413,
+      "loinc_name_guess": "Hepatitis C virus Ag and Ab [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 3414,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 3415,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 3416,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3417,
+      "loinc_name_guess": "Extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3418,
+      "loinc_name_guess": "Extractable nuclear Ab in Serum"
+    },
+    {
+      "row_id": 3419,
+      "loinc_name_guess": "Hepatitis B virus core Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3420,
+      "loinc_name_guess": "Hepatitis B virus core IgM Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3421,
+      "loinc_name_guess": "Hepatitis B virus surface Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3422,
+      "loinc_name_guess": "Hepatitis B virus surface Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3423,
+      "loinc_name_guess": "Hepatitis B virus surface Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3424,
+      "loinc_name_guess": "Hepatitis B virus surface Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3425,
+      "loinc_name_guess": "Hepatitis B virus core Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3426,
+      "loinc_name_guess": "Hepatitis C virus Ag and Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3427,
+      "loinc_name_guess": "Hepatitis B virus core Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3428,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 3429,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 3430,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 3431,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 3432,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 3433,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 3434,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 3435,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum"
+    },
+    {
+      "row_id": 3436,
+      "loinc_name_guess": "Liver cytosol 1 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3437,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3438,
+      "loinc_name_guess": "BP180 Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3439,
+      "loinc_name_guess": "BP180 Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3440,
+      "loinc_name_guess": "Soluble liver Ag Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 3441,
+      "loinc_name_guess": "Extractable nuclear Ab in Serum"
+    },
+    {
+      "row_id": 3442,
+      "loinc_name_guess": "HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay"
+    }
+  ],
+  "reflection": "This group consists mainly of infectious serology (HBV, HCV, HIV) and autoimmune antibody assays (ANCA, ENA, LC1, SLA, BP180). A recurring ambiguity in autoimmune screening tests without units (`s-enaab` row 3418, `s-tuma,liukoisetantigeenit,vasta-aineet` row 3441, `s-anca` row 3416, and `s-neutrofiiliensytoplasma-antigeeni,vasta-ainetutkimus` row 3437) is that Finnish labs often report both a numeric index/ratio (e.g. reference range `<0.7`) and qualitative `POS`/`NEG` interpretations under the same unitless code, making it hard to distinguish `[Presence]` from `[Units/volume]` or `[Ratio]` without a unit. For `s-pemfiab` (row 3439) and `s-hbsab` (row 3424), the `ABOVE`/`BELOW` shares in `pos_neg_p` (82% and 74% respectively) alongside quantitative reference ranges (`[,9]` and `[0,10]`) clearly resolved them as quantitative `[Units/volume]` despite missing units. Another data issue is truncated and misspelled local Finnish long-form names (`yhdistelmätut`, `yhdistekmätutkimus`, `antigeeniavasta-aineet`), though they remained readable. For `vt-hivagab` (row 3442), the point-of-care prefix `vt-` does not specify whether capillary whole blood or serum/plasma was used, so mapping to `Serum, Plasma or Blood by Rapid immunoassay` best covers the POC assay."
+}

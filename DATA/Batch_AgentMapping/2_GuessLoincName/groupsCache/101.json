@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "row_id": 4539,
+      "loinc_name_guess": "Blood gas and electrolytes panel - Arterial blood"
+    },
+    {
+      "row_id": 4540,
+      "loinc_name_guess": "Blood gas and electrolytes panel - Capillary blood"
+    },
+    {
+      "row_id": 4541,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 4542,
+      "loinc_name_guess": "Cortisol.free [Moles/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 4543,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4544,
+      "loinc_name_guess": "Specimen collection method"
+    },
+    {
+      "row_id": 4545,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4546,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4547,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4548,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma by aPTT confirm"
+    },
+    {
+      "row_id": 4549,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma by dRVVT confirm"
+    },
+    {
+      "row_id": 4550,
+      "loinc_name_guess": "Lupus anticoagulant [Ratio] in Platelet poor plasma by aPTT"
+    },
+    {
+      "row_id": 4551,
+      "loinc_name_guess": "Lupus anticoagulant [Ratio] in Platelet poor plasma by dRVVT"
+    },
+    {
+      "row_id": 4552,
+      "loinc_name_guess": "Lupus anticoagulant [Presence] in Platelet poor plasma"
+    },
+    {
+      "row_id": 4553,
+      "loinc_name_guess": "Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma"
+    },
+    {
+      "row_id": 4554,
+      "loinc_name_guess": "Prostate specific Ag.total and Prostate specific Ag.free panel - Serum or Plasma"
+    },
+    {
+      "row_id": 4555,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4556,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4557,
+      "loinc_name_guess": "Fatty acids.non-esterified [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4558,
+      "loinc_name_guess": "IgA [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4559,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4560,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4561,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4562,
+      "loinc_name_guess": "Specimen collection method in Urine"
+    },
+    {
+      "row_id": 4563,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 4564,
+      "loinc_name_guess": "Blood gas and electrolytes panel - Venous blood"
+    },
+    {
+      "row_id": 4565,
+      "loinc_name_guess": "Fatigue panel"
+    },
+    {
+      "row_id": 4566,
+      "loinc_name_guess": "Blood gas and electrolytes panel - Central venous blood"
+    }
+  ],
+  "reflection": "Group 101 mixes clean national codes with local clinic/workflow terms and panels, highlighting a few systematic ambiguities: (1) Workflow/administrative codes (`pt-näysaap`, `pt-vainaja`) and collection-method metadata (`ottotapa`, `u-tutk/ottotapa`) sit alongside clinical tests; having a separate pre-filter or explicit non-LOINC administrative category would prevent forcing specimen-arrival flags through analyte mapping. (2) Branded local POC strings like `ultramaxtutkimusvastaanotolla` lack any readable analyte despite having `NEG 8%`, making it impossible to tell which rapid test or imaging exam is meant without source-system context. (3) The lupus anticoagulant confirmatory codes (`p-laaptct`, `p-larvvct`) have `value_missing_p` 100 and low `POS`/`NEG` shares, leaving it ambiguous whether labs report them as qualitative presence, clotting time, or ratios—providing sample free-text result strings would resolve this immediately. (4) Local order-set bundles such as `väsymyslaaja` and `ab-vklaaja`/`vb-vklaaja`/`cb-vklaaja`/`zb-vklaaja` vary in exact analyte composition across hospital districts, so knowing which component tests appear in the same order would improve panel matching."
+}

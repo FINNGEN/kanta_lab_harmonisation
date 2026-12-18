@@ -1,0 +1,165 @@
+{
+  "rows": [
+    {
+      "row_id": 2789,
+      "loinc_name_guess": "PL-12 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2790,
+      "loinc_name_guess": "PL-7 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2791,
+      "loinc_name_guess": "Cells in Body fluid"
+    },
+    {
+      "row_id": 2792,
+      "loinc_name_guess": "Cells [#/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 2793,
+      "loinc_name_guess": "Cells [#/volume] in Peritoneal fluid"
+    },
+    {
+      "row_id": 2794,
+      "loinc_name_guess": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 2795,
+      "loinc_name_guess": "CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 2796,
+      "loinc_name_guess": "B cells/100 cells in Blood"
+    },
+    {
+      "row_id": 2797,
+      "loinc_name_guess": "Cells [#/volume] in Bronchoalveolar lavage"
+    },
+    {
+      "row_id": 2798,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2799,
+      "loinc_name_guess": "Cells [#/volume] in Dialysis fluid"
+    },
+    {
+      "row_id": 2800,
+      "loinc_name_guess": "Clue cells [Presence] in Vaginal fluid"
+    },
+    {
+      "row_id": 2801,
+      "loinc_name_guess": "Cells [#/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 2802,
+      "loinc_name_guess": "CD3-CD16+CD56+ (Natural killer) cells/100 cells in Blood"
+    },
+    {
+      "row_id": 2803,
+      "loinc_name_guess": "Selenium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2804,
+      "loinc_name_guess": "Cells [#/volume] in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 2805,
+      "loinc_name_guess": "Cells [#/volume] in Peritoneal dialysis fluid"
+    },
+    {
+      "row_id": 2806,
+      "loinc_name_guess": "Cells [#/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 2807,
+      "loinc_name_guess": "Cells [#/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 2808,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2809,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2810,
+      "loinc_name_guess": "Heart rate"
+    },
+    {
+      "row_id": 2811,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2812,
+      "loinc_name_guess": "PL-12 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2813,
+      "loinc_name_guess": "Scl-70 extractable nuclear Ab in Serum"
+    },
+    {
+      "row_id": 2814,
+      "loinc_name_guess": "Scl-70 extractable nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 2815,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Saliva"
+    },
+    {
+      "row_id": 2816,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Saliva"
+    },
+    {
+      "row_id": 2817,
+      "loinc_name_guess": "Scl-70 extractable nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 2818,
+      "loinc_name_guess": "Glucose [Moles/volume] in Interstitial fluid"
+    },
+    {
+      "row_id": 2819,
+      "loinc_name_guess": "Glucose [Moles/volume] in Interstitial fluid"
+    },
+    {
+      "row_id": 2820,
+      "loinc_name_guess": "Trimethoprim+Sulfamethoxazole [Susceptibility]"
+    },
+    {
+      "row_id": 2821,
+      "loinc_name_guess": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2822,
+      "loinc_name_guess": "Cells [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 2823,
+      "loinc_name_guess": "Cells [#/volume] in Synovial fluid"
+    },
+    {
+      "row_id": 2824,
+      "loinc_name_guess": "T cells/100 cells in Blood"
+    },
+    {
+      "row_id": 2825,
+      "loinc_name_guess": "Cells in Urine"
+    },
+    {
+      "row_id": 2826,
+      "loinc_name_guess": "Cells in Urine"
+    },
+    {
+      "row_id": 2827,
+      "loinc_name_guess": "Cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 2828,
+      "loinc_name_guess": "Cells in Urine"
+    }
+  ],
+  "reflection": "This group highlights several recurring challenges in the Finnish lab data: (1) Misleading prefix decoding, as seen in `b-solujenosuus` (2796, decoded as Blood) and `t-solujenosuus` (2824, decoded as Thrombocyte), which actually represent B-cell and T-cell percentages of lymphocytes in blood; checking paired sample counts (`n=1037, n_subjects=471`) and value distributions was essential to catch this. (2) Body fluid `-Solut` codes (`as-solut`, `li-solut`, `pf-solut`, `u-solut`) split between a numeric `e6/l` row and a missing-value row (often order/panel headers or text-reported results in source systems), making it ambiguous whether the missing-value row represents a panel or the same cell count. (3) Local or truncated abbreviations (`c-solubl`, `pt-pol-as`, `pt-pol-eil`, `pvlisäm`) lack `LongName` or values and remain opaque, while `pulssi` carries an artifact unit `form` despite clear heart-rate deciles (56–88). Providing the parent order code or specimen/department metadata for missing-value rows would resolve `-Solut` panel-vs-count ambiguities and clarify local `Pt-` codes."
+}

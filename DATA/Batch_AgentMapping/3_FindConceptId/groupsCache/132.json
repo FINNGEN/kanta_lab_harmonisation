@@ -1,0 +1,581 @@
+{
+  "rows": [
+    {
+      "row_id": 5769,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs LongName -Irtosolututkimus, muu (exfoliative cytology) ; [Identifier] bcs qualitative cytology study with test_outcome N[356]/A[16]/AA[838] ; in Specimen bcs -syto and muu indicate unspecified/other specimen ; by Cyto stain bcs -syto and Irtosolututkimus denote cytology staining",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4107184",
+          "reason": "SNOMED Cytopathology interpretation if coded as general cytopathology rather than LOINC Microscopic observation"
+        }
+      ]
+    },
+    {
+      "row_id": 5770,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs b-erybla (erythroblasts) ; [#/volume] bcs UNIT e9/l and reference_ranges [,0.02] ; in Blood bcs b- prefix and prefix_meaning Blood ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5771,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs b-erybla (erythroblasts) ; [#/volume] bcs UNIT e9/l and reference_ranges [,0.02] ; in Blood bcs b- prefix and prefix_meaning Blood ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5772,
+      "omop_concept_id": "3024471",
+      "omop_concept_name": "HLA-A [Type]",
+      "reasoning": "HLA-A bcs b-hlaad and LongName B -HLA-A, DNA-tutkimus ; [Type] bcs HLA allele typing with test_outcome N[358] ; specimen Blood from b- prefix and DNA method from DNA-tutkimus are not represented in LOINC candidate name",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236982",
+          "reason": "Low resolution HLA-A typing if the DNA test is low-resolution"
+        },
+        {
+          "omop_concept_id": "40760409",
+          "reason": "High resolution HLA-A typing if the DNA test is high-resolution"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No LOINC candidate specifies both in Blood and Molecular genetics method for HLA-A [Type]"
+        }
+      ]
+    },
+    {
+      "row_id": 5773,
+      "omop_concept_id": "3025311",
+      "omop_concept_name": "HLA-B [Type]",
+      "reasoning": "HLA-B bcs b-hlabd and LongName B -HLA-B, DNA-tutkimus ; [Type] bcs HLA allele typing with test_outcome N[369] ; specimen Blood from b- prefix and DNA method from DNA-tutkimus are not represented in LOINC candidate name",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760410",
+          "reason": "High resolution HLA-B typing if the DNA test is high-resolution"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No LOINC candidate specifies both in Blood and Molecular genetics method for HLA-B [Type]"
+        }
+      ]
+    },
+    {
+      "row_id": 5774,
+      "omop_concept_id": "40760417",
+      "omop_concept_name": "HLA-DRB1 [Type]",
+      "reasoning": "HLA-DRB1 bcs b-hladrbd and LongName B -HLA-DRB, DNA-tutkimus (closest locus in candidates, though code does not restrict to DRB1) ; [Type] bcs HLA typing with test_outcome N[346] ; specimen Blood from b- prefix and DNA method from DNA-tutkimus are not in LOINC candidate name",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies HLA-DRB generically without restricting to DRB1, and no generic HLA-DRB [Type] or Blood/Molecular genetics candidate was returned"
+        },
+        {
+          "omop_concept_id": "40760412",
+          "reason": "High resolution HLA-DRB1 typing if high-resolution method is used"
+        }
+      ]
+    },
+    {
+      "row_id": 5775,
+      "omop_concept_id": "40765089",
+      "omop_concept_name": "Chromosome analysis panel - Blood by G-banded",
+      "reasoning": "Chromosome analysis panel bcs b-kromhem and LongName B -Kromosomitutkimus, hematologinen ; in Blood bcs b- prefix and prefix_meaning Blood ; by G-banded bcs conventional hematologic karyotyping uses G-banding, though not explicitly stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765098",
+          "reason": "Generic Chromosome analysis overall interpretation Qualitative without G-banded qualifier, though it lacks Blood specimen"
+        },
+        {
+          "omop_concept_id": "46236024",
+          "reason": "Blood or Tissue cytogenetics panel without G-banded qualifier, though 0 record count and limited to basic associated observations"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Plain Chromosome analysis [Interpretation] in Blood or Karyotype in Blood is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 5776,
+      "omop_concept_id": "40765089",
+      "omop_concept_name": "Chromosome analysis panel - Blood by G-banded",
+      "reasoning": "Chromosome analysis panel bcs b-kromos and LongName B -Kromosomitutkimus ; in Blood bcs b- prefix and prefix_meaning Blood ; by G-banded bcs conventional chromosome analysis uses G-banding, though not explicitly stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765098",
+          "reason": "Generic Chromosome analysis overall interpretation Qualitative without G-banded qualifier, though it lacks Blood specimen"
+        },
+        {
+          "omop_concept_id": "46236024",
+          "reason": "Blood or Tissue cytogenetics panel without G-banded qualifier"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Plain Chromosome analysis [Interpretation] in Blood or Karyotype in Blood is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 5777,
+      "omop_concept_id": "42869527",
+      "omop_concept_name": "Mitogen stimulated gamma interferon [Units/volume] in Blood",
+      "reasoning": "Mitogen stimulated gamma interferon bcs b-mito,osatutkimus (mitogen tube of IGRA) ; [Units/volume] bcs standard IGRA reporting quantity (no unit/values in row) ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869529",
+          "reason": "If the lab reports Mitogen minus Nil background rather than unadjusted Mitogen response"
+        }
+      ]
+    },
+    {
+      "row_id": 5778,
+      "omop_concept_id": "1092385",
+      "omop_concept_name": "Gamma interferon background [Units/volume] in Blood",
+      "reasoning": "Gamma interferon background bcs b-nil,osatutkimus (Nil/background tube of IGRA) ; [Units/volume] bcs standard IGRA reporting quantity (no unit/values in row) ; in Blood bcs b- prefix and prefix_meaning Blood ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869531",
+          "reason": "Gamma interferon background [Units/volume] in Blood by Immunoassay, heavily used (698,980 records) if immunoassay method is implied"
+        },
+        {
+          "omop_concept_id": "42528654",
+          "reason": "Gamma interferon.negative control [Units/volume] in Blood, though target_unit is 1 rather than 10*3.[iU]/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5779,
+      "omop_concept_id": "43533989",
+      "omop_concept_name": "Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free DNA",
+      "reasoning": "Noninvasive prenatal fetal aneuploidy panel bcs b-nipttri and LongName B -Sikiön trisomiatutkimus äidin verinäytteestä ; Plasma cell-free DNA bcs NIPT analyzes maternal cell-free fetal DNA from maternal blood sample (b- prefix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236732",
+          "reason": "Specifically covers chromosomes 13, 18, and 21 by Sequencing if sex chromosomes are excluded and sequencing method applies"
+        }
+      ]
+    },
+    {
+      "row_id": 5780,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-pvk+t,osatutkimus (perusverenkuva + trombosyytit, basic CBC without differential) ; in Blood bcs b- prefix and prefix_meaning Blood ; by Automated count bcs only standard CBC without differential in candidates carries automated method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood lacks the unstated Automated count method, though 0 records and may represent a smaller panel than PVK+T"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix ,osatutkimus indicates a sub-observation/header of B-PVK+T rather than a full panel, though all 1055 records have missing numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 5781,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-pvk+t,osatutkimus2474 (perusverenkuva + trombosyytit, code 2474) ; in Blood bcs b- prefix and prefix_meaning Blood ; by Automated count bcs only standard CBC without differential in candidates carries automated method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood lacks the unstated Automated count method, though 0 records"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix ,osatutkimus2474 indicates a sub-observation/header of B-PVK+T rather than a full panel"
+        }
+      ]
+    },
+    {
+      "row_id": 5782,
+      "omop_concept_id": "3050388",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells bcs b-tb1,osatutkimus (TB1 tube in QuantiFERON-TB Gold Plus stimulates CD4+ T-cells) ; [Units/volume] bcs pos_neg_p BELOW 48% indicating censored quantitative values ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "Corrected for background (TB1 minus Nil) if the lab reports background-subtracted TB1 values, which often yields ~48% BELOW detection limit"
+        }
+      ]
+    },
+    {
+      "row_id": 5783,
+      "omop_concept_id": "36304997",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells bcs b-tb2,osatutkimus (TB2 tube in QuantiFERON-TB Gold Plus stimulates CD4+ and CD8+ T-cells) ; [Units/volume] bcs pos_neg_p BELOW 48% indicating censored quantitative values ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305335",
+          "reason": "Corrected for background (TB2 minus Nil) if the lab reports background-subtracted TB2 values"
+        }
+      ]
+    },
+    {
+      "row_id": 5784,
+      "omop_concept_id": "21494434",
+      "omop_concept_name": "Karyotype in Bone marrow",
+      "reasoning": "Karyotype bcs bm-kromos and LongName Bm-Kromosomitutkimus (conventional chromosome analysis) ; in Bone marrow bcs bm- prefix and prefix_meaning Bone marrow",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5785,
+      "omop_concept_id": "3014837",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain",
+      "reasoning": "Microscopic observation [Identifier] bcs bm-mggfe and LongName Bm-Luuydintutkimus, MGG- ja rautavärjäys ; in Bone marrow bcs bm- prefix and prefix_meaning Bone marrow ; by Wright Giemsa stain bcs MGG (May-Grünwald-Giemsa) stain, though iron stain component is not included in this concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760874",
+          "reason": "Microscopic exam [Interpretation] of Bone marrow by Cytology captures the overall bone marrow cytology report including UNIT=form without specifying only one of the two stains"
+        },
+        {
+          "omop_concept_id": "3018543",
+          "reason": "Covers only the iron stain (rautavärjäys) portion of Bm-MGGFe"
+        },
+        {
+          "omop_concept_id": "36303746",
+          "reason": "Giemsa stain instead of Wright Giemsa stain, though 0 record count"
+        }
+      ]
+    },
+    {
+      "row_id": 5786,
+      "omop_concept_id": "3014837",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain",
+      "reasoning": "Microscopic observation [Identifier] bcs bm-mggfe and LongName Bm-Luuydintutkimus, MGG- ja rautavärjäys ; in Bone marrow bcs bm- prefix and prefix_meaning Bone marrow ; by Wright Giemsa stain bcs MGG (May-Grünwald-Giemsa) stain, though iron stain component is not included in this concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760874",
+          "reason": "Microscopic exam [Interpretation] of Bone marrow by Cytology captures the overall bone marrow cytology report without omitting the iron stain"
+        },
+        {
+          "omop_concept_id": "3018543",
+          "reason": "Covers only the iron stain (rautavärjäys) portion of Bm-MGGFe"
+        },
+        {
+          "omop_concept_id": "36303746",
+          "reason": "Giemsa stain instead of Wright Giemsa stain, though 0 record count"
+        }
+      ]
+    },
+    {
+      "row_id": 5787,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw,osatutkimus(19976e-rdw) with UNIT % and value_deciles [12..14] and reference_ranges AF[0,15] AM[0,14] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5788,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs e-rdw,osatutkimus(e-rdw) with UNIT % and value_deciles [12..14] and reference_ranges AF[0,15] AM[0,14] ; in Red Blood Cells bcs e- prefix and prefix_meaning Erythrocyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5789,
+      "omop_concept_id": "3011030",
+      "omop_concept_name": "Human papilloma virus rRNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus rRNA bcs hpvaptimapanther (Aptima HPV detects viral RNA, though E6/E7 mRNA rather than rRNA; no mRNA/high-risk candidate available) ; [Presence] bcs pos_neg_p POS 37%, NEG 63% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs Aptima Panther TMA assay",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029511",
+          "reason": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection (170,440 records) if mapped generically to HPV NAA, though Aptima detects RNA rather than DNA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact LOINC concept for high-risk HPV E6+E7 mRNA [Presence] is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 5790,
+      "omop_concept_id": "3043937",
+      "omop_concept_name": "Drugs identified in Specimen by Confirmatory method",
+      "reasoning": "Drugs identified bcs huume-jalääkeainetutkimus,laaja,varmistus ; in Specimen bcs no specimen prefix in code ; by Confirmatory method bcs varmistus (confirmation)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4020714",
+          "reason": "SNOMED Drug, confirmation assay (1,600,860 records) if mapped to SNOMED rather than LOINC"
+        },
+        {
+          "omop_concept_id": "3042009",
+          "reason": "If specimen is actually Urine despite missing U- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 5791,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakiaperustutkimuspaketti (basic celiac disease panel) ; Serum bcs no specimen stated in code, though celiac serology panel is performed on serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5792,
+      "omop_concept_id": "3001019",
+      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
+      "reasoning": "Free T4 and TSH panel bcs kilpirauhasentutkimuspaketti (standard Finnish thyroid panel is TSH and free T4) ; Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code name kilpirauhasentutkimuspaketti does not list panel components and could include additional thyroid tests beyond TSH and Free T4"
+        }
+      ]
+    },
+    {
+      "row_id": 5793,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local commercial/administrative multi-system wellness checkup panel for males (laajatutkimuspaketti,mies) whose component tests are not specified and has no matching LOINC/OMOP concept in candidates",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5794,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local commercial/administrative multi-system wellness checkup panel for females (laajatutkimuspaketti,nainen) whose component tests are not specified and has no matching LOINC/OMOP concept in candidates",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5795,
+      "omop_concept_id": "40768795",
+      "omop_concept_name": "Lymph node Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs ln-padsent (pad = pathologico-anatomical diagnosis) and LongName Ln-Vartijaimusolmuketutkimus (sentinel node) ; Lymph node bcs ln- prefix and prefix_meaning Lymph node (sentinel qualifier absent from LOINC name)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4154953",
+          "reason": "SNOMED Histopathology interpretation, though it lacks lymph node specimen"
+        },
+        {
+          "omop_concept_id": "3039150",
+          "reason": "LOINC Biopsy [Interpretation] in Specimen Narrative, though it lacks lymph node specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 5796,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs p-krea,osatutki4600 ; [Moles/volume] bcs UNIT umol/l, value_deciles [54..157], and reference_ranges AF[50,90] AM[60,100] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5797,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs p-krea,osatutkimus ; [Moles/volume] bcs UNIT umol/l, value_deciles [58..135], and reference_ranges AF[50,90] AM[60,100] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5798,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local commercial/administrative multi-system wellness checkup panel (perusteellinentutkimuspaketti) whose component tests are not specified and has no matching LOINC/OMOP concept in candidates",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5799,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "administrative/clinical history field (perustutkimus,esitiedot = pre-test clinical background information), not a laboratory measurement, with no matching concept in candidates",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5800,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "administrative/clinical history field (perustutkimus,esitiedot(u-tutkesi) = pre-test clinical background information for urinalysis), not a laboratory measurement, with no matching concept in candidates",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5801,
+      "omop_concept_id": "3008607",
+      "omop_concept_name": "Semen analysis panel",
+      "reasoning": "Semen analysis panel bcs pt-sper-1 and LongName Pt-Siemennestetutkimus, suppea (limited/basic semen analysis) ; limited scope (suppea) is not distinguished in candidate panel names",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011482",
+          "reason": "Spermatozoa motility and count panel if Pt-Sper-1 only includes motility and count"
+        },
+        {
+          "omop_concept_id": "4043595",
+          "reason": "SNOMED Semen examination - general (232,050 records)"
+        }
+      ]
+    },
+    {
+      "row_id": 5802,
+      "omop_concept_id": "3008607",
+      "omop_concept_name": "Semen analysis panel",
+      "reasoning": "Semen analysis panel bcs pt-sper-2 and LongName Pt-Siemennestetutkimus, laaja (extensive semen analysis) ; extensive scope (laaja) is not distinguished in LOINC candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106543",
+          "reason": "SNOMED Complete semen analysis (652,380 records) matches extensive/complete scope better if non-LOINC is accepted"
+        },
+        {
+          "omop_concept_id": "40757362",
+          "reason": "LOINC Semen analysis fertility panel if laaja specifically denotes fertility workup"
+        }
+      ]
+    },
+    {
+      "row_id": 5803,
+      "omop_concept_id": "3008607",
+      "omop_concept_name": "Semen analysis panel",
+      "reasoning": "Semen analysis panel bcs pt-sper-3 and LongName Pt-Siemennestetutkimus, laaja lisätutkimuksin (extensive semen analysis with additional tests) ; additional tests scope is not distinguished in LOINC candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106543",
+          "reason": "SNOMED Complete semen analysis (652,380 records) if non-LOINC is accepted"
+        },
+        {
+          "omop_concept_id": "40757362",
+          "reason": "LOINC Semen analysis fertility panel if additional fertility tests are included"
+        }
+      ]
+    },
+    {
+      "row_id": 5804,
+      "omop_concept_id": "3025986",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs syto and analyte_meaning Irtosolututkimus (exfoliative cytology) ; in Specimen bcs no specimen prefix in syto ; by Cyto stain bcs syto denotes cytology staining",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4107184",
+          "reason": "SNOMED Cytopathology interpretation if coded as general cytopathology"
+        }
+      ]
+    },
+    {
+      "row_id": 5805,
+      "omop_concept_id": "46236024",
+      "omop_concept_name": "Chromosome analysis basic associated observations panel - Blood or Tissue by Cytogenetics",
+      "reasoning": "Chromosome analysis panel bcs ts-kromhem and LongName Ts-Kromosomitutkimus, hematologinen ; Blood or Tissue bcs ts- prefix and prefix_meaning Tissue ; by Cytogenetics bcs conventional chromosome analysis is cytogenetics",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765098",
+          "reason": "Chromosome analysis overall interpretation Qualitative, though it lacks Tissue specimen"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Karyotype in Tissue or Chromosome analysis [Interpretation] in Tissue is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 5806,
+      "omop_concept_id": "3042009",
+      "omop_concept_name": "Drugs identified in Urine by Confirmatory method",
+      "reasoning": "Drugs identified bcs u-huumlct and LongName U -Huume- ja lääkeainetutkimus, laaja, varmistus ; in Urine bcs u- prefix and prefix_meaning Urine ; by Confirmatory method bcs varmistus (confirmation)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5807,
+      "omop_concept_id": "3040711",
+      "omop_concept_name": "Drugs identified in Urine",
+      "reasoning": "Drugs identified bcs u-laajahuume-jalääkeainetutkimus (broad drug and medication test) ; in Urine bcs u- prefix and prefix_meaning Urine ; no screen or confirmatory method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if the broad test is a screening panel"
+        },
+        {
+          "omop_concept_id": "3042009",
+          "reason": "Drugs identified in Urine by Confirmatory method if performed by confirmatory LC-MS/TOF-MS"
+        }
+      ]
+    },
+    {
+      "row_id": 5808,
+      "omop_concept_id": "3040711",
+      "omop_concept_name": "Drugs identified in Urine",
+      "reasoning": "Drugs identified bcs u-laajahuume-jalääkeainetutkimus,semikvantitatiivinen ; in Urine bcs u- prefix and prefix_meaning Urine ; semiquantitative qualifier is not present in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if performed as a semiquantitative immunoassay screen"
+        },
+        {
+          "omop_concept_id": "3042009",
+          "reason": "Drugs identified in Urine by Confirmatory method if performed by a confirmatory assay"
+        }
+      ]
+    },
+    {
+      "row_id": 5809,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs u-tutk-1 and LongName U -Virtsatutkimus 1 (chemical dipstick urinalysis without microscopy) ; in Urine bcs u- prefix and prefix_meaning Urine ; no automated method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "Urinalysis dipstick panel - Urine by Automated test strip (2,371,690 records) if automated reader is assumed"
+        },
+        {
+          "omop_concept_id": "3030688",
+          "reason": "Urinalysis panel - Urine by Automated if automated urinalysis beyond dipstick is included"
+        }
+      ]
+    },
+    {
+      "row_id": 5810,
+      "omop_concept_id": "3036941",
+      "omop_concept_name": "Urinalysis complete panel - Urine",
+      "reasoning": "Urinalysis complete panel bcs u-tutk-2 and LongName U -Virtsatutkimus 2 (chemical dipstick plus sediment/microscopy) ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760139",
+          "reason": "Urinalysis dipstick W Reflex Microscopic panel - Urine if microscopy is only performed on reflex"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 132 Summary\n\n- **Mapped (37 of 42 rows):** Clean, high-certainty matches were found for sub-tests with units and reference ranges (`b-erybla` -> `3001490`, `e-rdw` -> `3002385`, `p-krea` -> `3020564`), bone marrow karyotyping (`bm-kromos` -> `21494434`), and confirmatory urine drug testing (`u-huumlct` -> `3042009`). Good LOINC matches were also found for cytology (`-syto`, `syto`), IGRA sub-tests (`b-mito`, `b-nil`, `b-tb1`, `b-tb2`), NIPT (`b-nipttri`), celiac/thyroid/CBC/urinalysis/semen panels, sentinel lymph node pathology (`ln-padsent`), and bone marrow morphology (`bm-mggfe`).\n- **Unmapped (5 rows):** Three commercial wellness packages without specified analytes (`laajatutkimuspaketti,mies`, `laajatutkimuspaketti,nainen`, `perusteellinentutkimuspaketti`) and two administrative pre-test history fields (`perustutkimus,esitiedot`, `perustutkimus,esitiedot(u-tutkesi)`) were appropriately left unmapped.\n- **Candidate list gaps:**\n  - **Cytogenetics (`b-kromhem`, `b-kromos`, `ts-kromhem`):** LOINC concepts like `Karyotype in Blood` or `Chromosome analysis [Interpretation] in Blood` / `in Tissue` were absent from the retrieved candidates, forcing fallback to `Chromosome analysis panel - Blood by G-banded` (`40765089`) and `Chromosome analysis basic associated observations panel - Blood or Tissue by Cytogenetics` (`46236024`).\n  - **HLA-DRB (`b-hladrbd`):** No generic `HLA-DRB [Type]` candidate was returned, forcing a low-certainty fallback to `HLA-DRB1 [Type]` (`40760417`).\n  - **Aptima HPV (`hpvaptimapanther`):** The Hologic Aptima assay targets high-risk HPV E6/E7 mRNA, which was missing from the candidates (only `rRNA` and `DNA` concepts were returned).\n- **Process observations:** `loinc_name_guess` was helpful for retrieving IGRA sub-tests (distinguishing TB1 CD4+ vs TB2 CD4+CD8+), though it omitted `corrected for background` on TB1/TB2/Mitogen (which remain valid alternatives depending on whether labs report raw or Nil-subtracted values) and occasionally guessed non-existent generic names (e.g. `Chromosome analysis [Interpretation] in Blood`)."
+}

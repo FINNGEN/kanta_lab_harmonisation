@@ -1,0 +1,145 @@
+{
+  "rows": [
+    {
+      "row_id": 2829,
+      "loinc_name_guess": "Bacteria identified in Burn by Culture"
+    },
+    {
+      "row_id": 2830,
+      "loinc_name_guess": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 2831,
+      "loinc_name_guess": "Mycobacterium smear and culture panel - Specimen"
+    },
+    {
+      "row_id": 2832,
+      "loinc_name_guess": "Chloride [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 2833,
+      "loinc_name_guess": "Mycobacterium tuberculosis TB1 antigen stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 2834,
+      "loinc_name_guess": "Mycobacterium tuberculosis TB2 antigen stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 2835,
+      "loinc_name_guess": "Minimal residual disease [Presence] in Bone marrow by Flow cytometry"
+    },
+    {
+      "row_id": 2836,
+      "loinc_name_guess": "Bacteria identified in Sputum by Culture"
+    },
+    {
+      "row_id": 2837,
+      "loinc_name_guess": "Mycobacterium smear and culture panel - Sputum"
+    },
+    {
+      "row_id": 2838,
+      "loinc_name_guess": "Mycobacterium smear and culture panel - Sputum"
+    },
+    {
+      "row_id": 2839,
+      "loinc_name_guess": "Salmonella sp identified in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 2840,
+      "loinc_name_guess": "Kt/V [Ratio]"
+    },
+    {
+      "row_id": 2841,
+      "loinc_name_guess": "Band form neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2842,
+      "loinc_name_guess": "Band form neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2843,
+      "loinc_name_guess": "Band form neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2844,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2845,
+      "loinc_name_guess": "Staphylococcus aureus [Presence] in Nose by Organism specific culture"
+    },
+    {
+      "row_id": 2846,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 2847,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2848,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2849,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 2850,
+      "loinc_name_guess": "Kt/V [Ratio]"
+    },
+    {
+      "row_id": 2851,
+      "loinc_name_guess": "Kt/V [Ratio]"
+    },
+    {
+      "row_id": 2852,
+      "loinc_name_guess": "Peak expiratory flow"
+    },
+    {
+      "row_id": 2853,
+      "loinc_name_guess": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2854,
+      "loinc_name_guess": "Testosterone.free [Moles/volume] in Serum or Plasma by calculation"
+    },
+    {
+      "row_id": 2855,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 2856,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 2857,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 2858,
+      "loinc_name_guess": "Mycobacterium tuberculosis TB1 antigen stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 2859,
+      "loinc_name_guess": "Mycobacterium tuberculosis TB2 antigen stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 2860,
+      "loinc_name_guess": "Base excess [Moles/volume] in Venous blood"
+    },
+    {
+      "row_id": 2861,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] in Venous blood"
+    },
+    {
+      "row_id": 2862,
+      "loinc_name_guess": "pH of Venous blood"
+    },
+    {
+      "row_id": 2863,
+      "loinc_name_guess": "Enterococcus sp.vancomycin resistant [Presence] in Specimen by Organism specific culture"
+    }
+  ],
+  "reflection": "In group 61, every row had an empty `LongName` and `analyte_meaning`, so decoding relied heavily on Finnish clinical abbreviations and numeric context. Several gotchas emerged: (1) local procedure/sampling codes like `nottocovid` (`näytteenotto`, COVID-19 specimen collection) appear in the lab extract without values, outcomes, or units and represent administrative orders rather than measured analytes; (2) microbiology sub-codes omit specimen prefixes (`-palovvi`, `-stauvi`, `-tbvrvi`, `vre-vi`, `strvi1vrk`/`strvi2vrk`) or combine stain and culture (`tbvrvi`/`tbvivr`), making it ambiguous whether a single culture term or a smear-and-culture panel is intended; (3) `strvi1.vrk`/`strvi1vrk`/`strvi2vrk` reflect day-1 and day-2 culture readings rather than distinct analytes; (4) `tb1`/`tb2` and `b-tb1`/`b-tb2` represent QuantiFERON-TB Gold Plus TB1/TB2 interferon-gamma tubes—for `tb1`/`tb2`, the `[,0.35]` cutoff and `BELOW 80%` confirm a left-censored quantitative assay (`IU/ml`) despite 98% missing numeric values; and (5) `s-tes-vlik` contains an unclear `ik` tail on `vl` (`vapaa laskettu`), though the `pmol/l` values and `AM[220,800]` reference range confirm calculated free testosterone. Carrying over units or detection-limit strings (`<0.35`) when numeric values are censored, and flagging specimen-collection order codes upstream, would noticeably improve mapping accuracy."
+}

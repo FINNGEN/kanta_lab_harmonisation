@@ -1,0 +1,188 @@
+{
+  "rows": [
+    {
+      "row_id": 5108,
+      "omop_concept_id": "3020073",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen",
+      "reasoning": "CD3+CD4+/CD3+CD8+ bcs cd4-solujensuhdecd8-soluihin ; [# Ratio] bcs suhde and value_deciles [0.27..2.9] ; in Specimen bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757349",
+          "reason": "Peripheral blood is the most common specimen for CD4/CD8 immunophenotyping if the missing prefix was B- or Ly-, though BAL is also possible."
+        }
+      ]
+    },
+    {
+      "row_id": 5109,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code bl-bal and LongName state a hospital-specific bronchoalveolar lavage panel whose content varies, and no generic BAL panel concept exists in the candidate list (only narrower cell count, cytology, or pathogen panels).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5110,
+      "omop_concept_id": "3044045",
+      "omop_concept_name": "Cell count and Differential panel - Body fluid",
+      "reasoning": "Cell count and Differential panel bcs solututkimus in LongName and value_missing_p 100 ; in Body fluid bcs bl- prefix and Bronkoalveolaarinen huuhtelunayte in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493850",
+          "reason": "Closer respiratory specimen (Bronchial specimen), though it omits cell count from the panel name and has 0 record_count."
+        }
+      ]
+    },
+    {
+      "row_id": 5111,
+      "omop_concept_id": "3020073",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen",
+      "reasoning": "CD3+CD4+/CD3+CD8+ bcs cd4/cd8 and analyte_meaning Auttaja- ja tappajasolujen suhde ; [# Ratio] bcs UNIT ratio and value_deciles [0.3..3.29] ; in Specimen bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757349",
+          "reason": "Peripheral blood is the standard specimen for lymphocyte immunophenotyping CD4/CD8 ratio and has higher record_count."
+        }
+      ]
+    },
+    {
+      "row_id": 5112,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles [5..42] ; in Serum or Plasma bcs no specimen or rapid method stated in crp(vo:nyhteydessaotettu),tth",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Serum, Plasma or Blood covers whole/capillary blood if consultation-taken CRP is a point-of-care blood sample."
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Rapid immunoassay in Serum, Plasma or Blood if vo:n yhteydessa otettu implies a point-of-care rapid test."
+        }
+      ]
+    },
+    {
+      "row_id": 5113,
+      "omop_concept_id": "21493468",
+      "omop_concept_name": "Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with non-probe detection",
+      "reasoning": "Vibrio cholerae+parahaemolyticus+vulnificus DNA bcs vibriospp.(vulnificus/parahaemolyticus/cholerae)nukl.haponos ; [Presence] bcs pos_neg_p NEG 97% ; in Stool bcs f- prefix ; by NAA bcs nukl.haponos (non-probe chosen by higher record_count)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021202",
+          "reason": "Probe-based NAA is equally plausible for Finnish multiplex stool PCR assays since nukl.haponos does not specify probe vs non-probe."
+        }
+      ]
+    },
+    {
+      "row_id": 5114,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpvnhojarefnestepapa (HPV nucleic acid and reflex liquid-based Pap) and value_missing_p 100 ; in Cervix bcs nestepapa (cervical cytology)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5115,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs kappa-lambda-suhde,kevytketju and reference_ranges [0.31,1.56] specific to free light chains ; [Mass Ratio] bcs UNIT ratio and value_deciles [0.12..6.39] ; in Serum bcs no specimen in code but reference_ranges [0.31,1.56] matches serum assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091281",
+          "reason": "Serum or Plasma avoids assuming serum over plasma when no specimen prefix is present in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5116,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit ; [Presence] bcs osoitus and pos_neg_p POS 25%, NEG 73% ; in Urine bcs virtsasta ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "Urine screening subtests (osatutk.) in Finland are usually performed by test strip measuring leukocyte esterase."
+        }
+      ]
+    },
+    {
+      "row_id": 5117,
+      "omop_concept_id": "40757349",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
+      "reasoning": "CD3+CD4+/CD3+CD8+ bcs cd4/cd8 and LongName Auttaja- ja tappajasolujen suhde, immunofenotyypitys ; [# Ratio] bcs UNIT ratio and value_deciles [0.37..3.21] ; in Blood bcs ly- prefix and reference_ranges [0.8,3.7] matching peripheral blood lymphocyte immunophenotyping",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020073",
+          "reason": "in Specimen if the ly- code is occasionally applied to non-blood specimens such as BAL."
+        }
+      ]
+    },
+    {
+      "row_id": 5118,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph in TEST_NAME, value_deciles [7.37..7.47] and reference_ranges [7.35,7.45] ; in Serum or Plasma bcs seerumista",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5119,
+      "omop_concept_id": "738874",
+      "omop_concept_name": "Bronchodilatation test",
+      "reasoning": "Bronchodilatation test bcs pt-brdil and analyte_meaning Bronkodilaatiokoe, spirometria tai PEF and value_missing_p 100 ; OMOP Extension chosen because no LOINC candidate represents a bronchodilation test or panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493451",
+          "reason": "LOINC Spirometry panel if the bronchodilation test is exclusively spirometry, though analyte_meaning also allows PEF."
+        }
+      ]
+    },
+    {
+      "row_id": 5120,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs kappa-lambda-suhde,kevytketjut,vapaa ; [Mass Ratio] bcs UNIT ratio and value_deciles [0.06..17.11] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5121,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs veri in urine chemistry screening ; [Presence] bcs osoitus and pos_neg_p POS 29%, NEG 69% ; in Urine bcs virtsasta ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "by Test strip if the urine blood subtest (osatutk.) is strictly a dipstick assay."
+        }
+      ]
+    },
+    {
+      "row_id": 5122,
+      "omop_concept_id": "1091779",
+      "omop_concept_name": "Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Specimen",
+      "reasoning": "Vibrio cholerae+parahaemolyticus+vulnificus DNA bcs vibriospp.(vulnificus/parahaemolyticus/cholerae) (DNA assumed from this 3-species panel) ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005988",
+          "reason": "Culture identification in Specimen if this code represents Vibrio culture rather than a 3-species multiplex PCR."
+        },
+        {
+          "omop_concept_id": "21493468",
+          "reason": "Stool NAA if the unprefixed code is specifically a stool PCR assay."
+        }
+      ]
+    }
+  ],
+  "reflection": "Most rows in group 115 (14 of 15) could be mapped cleanly, including specific three-species *Vibrio* panels (5113, 5122), HPV plus reflex cytology (5114), serum free kappa/lambda ratios (5115, 5120), serum pH (5118), and urine presence subtests (5116, 5121). Only row 5109 (`bl-bal`) was left unmapped because its LongName explicitly defines it as a hospital-specific variable BAL panel and no generic BAL panel exists in the candidates. Two notable gaps in LOINC candidates were seen: `pt-brdil` (5119) required falling back to an OMOP Extension concept (`738874`) because LOINC lacks a bronchodilation test panel in the candidates (the search also pulled `Pulmonary vasodilator test panel`, which is a different cardiovascular procedure), and `vibriospp.` without `nukl.haponos` (5122) had no species-group `[Presence]` concept without `DNA`. Earlier guesses on `5116` and `5121` added `by Test strip` that the Finnish names do not state, and guesses on `5108`, `5111`, `5115`, and `5122` assumed specimens (`Blood`, `Serum`, `Stool`) absent from the codes themselves."
+}

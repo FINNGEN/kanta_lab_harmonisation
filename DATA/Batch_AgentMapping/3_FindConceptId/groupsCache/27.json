@@ -1,0 +1,671 @@
+{
+  "rows": [
+    {
+      "row_id": 1186,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName (-DNA, eristys) and code (-dnaex) denote DNA isolation/extraction, which is a sample preparation step rather than a laboratory measurement; no DNA isolation concept is present in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1187,
+      "omop_concept_id": "3052851",
+      "omop_concept_name": "Hemolysis interference index of Serum or Plasma",
+      "reasoning": "Hemolysis interference index bcs h-ind and suffix Ind ; quantitative index bcs UNIT index and value_deciles [0..6] ; in Serum or Plasma bcs no specimen stated in code, standard chemistry HIL index specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174475",
+          "reason": "SNOMED Haemolysis index does not assume Serum or Plasma, matching the unspecified specimen in -h-ind"
+        }
+      ]
+    },
+    {
+      "row_id": 1188,
+      "omop_concept_id": "3051651",
+      "omop_concept_name": "Icteric interference index of Serum or Plasma",
+      "reasoning": "Icteric interference index bcs i-ind and suffix Ind ; quantitative index bcs UNIT index and value_deciles [0..2] ; in Serum or Plasma bcs no specimen stated in code, standard chemistry HIL index specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174452",
+          "reason": "SNOMED Icterus index ordinal value in serum is an alternative, though UNIT is numeric index"
+        }
+      ]
+    },
+    {
+      "row_id": 1189,
+      "omop_concept_id": "648704",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and Respiratory syncytial virus panel bcs inabrsv ; in Specimen bcs leading hyphen indicates unspecified specimen ; by NAA with probe detection bcs only matching InAB+RSV panel in candidates (note in_target is FALSE, chosen over 36203320 which narrows to Upper respiratory specimen)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203320",
+          "reason": "In-target LOINC concept for the same panel, but assumes Upper respiratory specimen which is not stated in -inabrsv"
+        }
+      ]
+    },
+    {
+      "row_id": 1190,
+      "omop_concept_id": "3051611",
+      "omop_concept_name": "Lipemic interference index of Serum or Plasma",
+      "reasoning": "Lipemic interference index bcs l-ind and suffix Ind ; quantitative index bcs UNIT index and value_deciles [0.01..22] ; in Serum or Plasma bcs no specimen stated in code, standard chemistry HIL index specimen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1191,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code (-pakfin1) is unidentifiable without LongName, unit, or values and appears to be an unspecified local package code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1192,
+      "omop_concept_id": "3033740",
+      "omop_concept_name": "Microorganism or agent identified in Specimen",
+      "reasoning": "Microorganism or agent identified bcs tunnist (identification) ; in Specimen bcs leading hyphen indicates unspecified specimen ; no method bcs code does not state culture or specific organism class",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024461",
+          "reason": "If -tunnist always represents identification of cultured isolates"
+        },
+        {
+          "omop_concept_id": "3027247",
+          "reason": "If -tunnist is restricted to bacteria"
+        }
+      ]
+    },
+    {
+      "row_id": 1193,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "analyte_meaning (-DNA, eristys) and code (b-dnaex) denote DNA isolation/extraction from blood, which is a sample preparation procedure rather than a measurement; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1194,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code (b-nil) cannot be reliably mapped to any candidate; no nil-control or IGRA concept is present in the candidate list and the row lacks LongName, unit, and values.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1195,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code (b-panel-s) denotes an unspecified stimulated blood panel without identifying the analytes or LongName, and no generic blood panel fits.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1196,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs retind ; [%] bcs UNIT % (MEASUREMENT_UNIT osuus) and value_deciles [0.4..1.9] ; in Blood bcs prefix b",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1197,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs retind ; no unit/values in this row bcs evidence_level is name ; in Blood bcs prefix b",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1198,
+      "omop_concept_id": "3038553",
+      "omop_concept_name": "Body mass index (BMI) [Ratio]",
+      "reasoning": "Body mass index (BMI) bcs bmind ; [Ratio] bcs UNIT kg/m2, value_deciles [22.3..37.4], and reference_ranges AF[19,25] AM[19,25]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1199,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr ; quantitative INR bcs value_missing_p 0 despite -o suffix ; in Capillary blood bcs prefix cb ; by Coagulation assay bcs standard LOINC method for capillary INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code carries -o qualitative suffix and lacks unit and deciles in extract"
+        }
+      ]
+    },
+    {
+      "row_id": 1200,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kol ; [Moles/volume] bcs UNIT mmol/l, value_deciles [2.3..5.2], and reference_ranges [,4] ; in Serum or Plasma bcs prefix fp (no fasting cholesterol candidate available)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868678",
+          "reason": "Reference range <4 mmol/L and median 3.4 mmol/L could fit non-HDL cholesterol, though its target_unit is nmol/L"
+        },
+        {
+          "omop_concept_id": "3001308",
+          "reason": "Reference range <4 mmol/L could reflect LDL cholesterol"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix -ind (index) is unexplained given UNIT mmol/l"
+        }
+      ]
+    },
+    {
+      "row_id": 1201,
+      "omop_concept_id": "3010566",
+      "omop_concept_name": "Parathyrin.intact [Moles/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs pthint ; [Moles/volume] bcs UNIT pmol/l, value_deciles [4.2..60.4], and reference_ranges [1,6.8] ; in Serum or Plasma bcs prefix fp (no fasting PTH candidate available)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1202,
+      "omop_concept_id": "37021550",
+      "omop_concept_name": "Renin [Units/volume] in Plasma --upright",
+      "reasoning": "Renin bcs renin and LongName fP-Reniini, pysty ; [Units/volume] bcs UNIT mu/l (matches target_unit 10*-3.[iU]/L), value_deciles [5.6..218.4], and reference_ranges AF[4.4,46.1] ; in Plasma bcs prefix fp (no fasting upright candidate) ; --upright bcs suffix -p and LongName pysty",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1203,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs kannabis ; [Presence] bcs (kval) and pos_neg_p POS 8%, NEG 86% ; in Urine bcs no specimen stated in code, urine is standard for clinical qualitative cannabis screening",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006932",
+          "reason": "Same test with Screen method if specifically a screening assay"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is unstated in kannabis(kval)"
+        }
+      ]
+    },
+    {
+      "row_id": 1204,
+      "omop_concept_id": "1091136",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen",
+      "reasoning": "Microscopic observation [Identifier] bcs pad (histopathological diagnosis) in ln-padsenf ; in Specimen bcs no methodless Lymph node histopathology candidate exists without inventing fine needle aspirate by Cyto stain or Acid fast stain",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "Tissue by H&E stain if routine histological examination"
+        },
+        {
+          "omop_concept_id": "3019701",
+          "reason": "Matches Lymph node specimen but wrongly specifies fine needle aspirate by Cyto stain"
+        }
+      ]
+    },
+    {
+      "row_id": 1205,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs einr and UNIT inr and value_deciles [1.8..3.2] ; in Platelet poor plasma bcs prefix p ; by Coagulation assay bcs standard LOINC method for plasma INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Meaning of e in p-einr is unclear, though values 1.8-3.2 and unit inr match plasma INR"
+        }
+      ]
+    },
+    {
+      "row_id": 1206,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr, UNIT inr, value_deciles [1.5..3.3], and reference_ranges [2,3] ; in Platelet poor plasma bcs prefix p ; by Coagulation assay bcs standard LOINC method for plasma INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1207,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr and reference_ranges AF[2,3.5] AM[2,3] ; in Platelet poor plasma bcs prefix p ; by Coagulation assay bcs standard LOINC method for plasma INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1208,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr and value_deciles [1..2.8] (value_missing_p 37.13 overrides -o suffix) ; in Platelet poor plasma bcs prefix p ; by Coagulation assay bcs standard LOINC method for plasma INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1209,
+      "omop_concept_id": "36306105",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin I.cardiac bcs tni in p-tnih ; [Mass/volume] bcs UNIT ng/l, value_deciles [4..1644], and reference_ranges AM[,57] ; in Serum or Plasma bcs prefix p ; by High sensitivity method bcs trailing h (herkka) and ng/l magnitudes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1210,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-varainr ; in Platelet poor plasma bcs prefix p ; by Coagulation assay bcs standard LOINC method for plasma INR",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix vara- (backup/reserve) has no unit or values and could be a local contingency code"
+        }
+      ]
+    },
+    {
+      "row_id": 1211,
+      "omop_concept_id": "3025315",
+      "omop_concept_name": "Body weight",
+      "reasoning": "Body weight bcs paino, UNIT kg, and value_deciles [53.1..105.6] ; plain concept bcs no Measured/Stated qualifier in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1212,
+      "omop_concept_id": "3013762",
+      "omop_concept_name": "Body weight Measured",
+      "reasoning": "Body weight Measured bcs painonmitt (painon mittaus = weight measurement), UNIT kg, and value_deciles [61..112]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025315",
+          "reason": "Plain Body weight if mittaus denotes the generic test rather than specifically measured vs stated"
+        }
+      ]
+    },
+    {
+      "row_id": 1213,
+      "omop_concept_id": "4086522",
+      "omop_concept_name": "Weight change",
+      "reasoning": "Weight change bcs painonmuutoskg (weight change kg), UNIT kg, and value_deciles [0.4..3] ; SNOMED chosen as no LOINC weight change concept is in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1214,
+      "omop_concept_id": "3010464",
+      "omop_concept_name": "Parainfluenza virus 1 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 1 bcs parainf1 ; [Presence] bcs value_missing_p 100 and qualitative virus panel ; in Specimen bcs no specimen stated ; Ag chosen over 0-record Molecular genetics RNA candidate as methodless [Presence] concept",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092030",
+          "reason": "Parainfluenza virus 1 RNA [Presence] in Specimen by Molecular genetics method if parainf1 is a PCR sub-result"
+        }
+      ]
+    },
+    {
+      "row_id": 1215,
+      "omop_concept_id": "3021578",
+      "omop_concept_name": "Parainfluenza virus 2 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 2 bcs parainf2 ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated ; Ag chosen over RNA candidates as methodless [Presence] concept",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091289",
+          "reason": "Parainfluenza virus 2 RNA [Presence] in Specimen by Molecular genetics method if PCR sub-result"
+        },
+        {
+          "omop_concept_id": "3012158",
+          "reason": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection if NAA panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1216,
+      "omop_concept_id": "3005880",
+      "omop_concept_name": "Parainfluenza virus 3 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 3 bcs parainf3 ; [Presence] bcs pos_neg_p POS 1%, NEG 99% ; in Specimen bcs no specimen stated ; Ag chosen over RNA candidates as methodless [Presence] concept",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092103",
+          "reason": "Parainfluenza virus 3 RNA [Presence] in Specimen by Molecular genetics method if PCR sub-result"
+        },
+        {
+          "omop_concept_id": "3006262",
+          "reason": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection if NAA panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1217,
+      "omop_concept_id": "40763479",
+      "omop_concept_name": "Parainfluenza virus 4 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 4 bcs parainf4 ; [Presence] bcs value_missing_p 100 and qualitative virus test ; in Specimen bcs no specimen stated ; Ag chosen for consistency over RNA candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092022",
+          "reason": "Parainfluenza virus 4 RNA [Presence] in Specimen by Molecular genetics method if PCR sub-result"
+        },
+        {
+          "omop_concept_id": "3038297",
+          "reason": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection if NAA panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1218,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code (pt-ada-ind) with value_deciles [0.3..2.3] represents a dimensionless adenosine deaminase index/ratio, whereas all LOINC candidates are enzymatic activity concentrations (U/L or mmol/h/kg) in single fluids/leukocytes and the only non-U/L candidate is a generic SNOMED measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1219,
+      "omop_concept_id": "3025315",
+      "omop_concept_name": "Body weight",
+      "reasoning": "Body weight bcs paino, prefix pt, UNIT kg, and value_deciles [60.7..102]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1220,
+      "omop_concept_id": "43055246",
+      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
+      "reasoning": "INR time in therapeutic range bcs ttr+inr and prefix pt ; [Ratio] (%) bcs UNIT % and value_deciles [36..99]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1221,
+      "omop_concept_id": "43055246",
+      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
+      "reasoning": "INR time in therapeutic range bcs ttr+inr and prefix pt ; [Ratio] bcs inherent TTR percentage (no unit/values in this row)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1222,
+      "omop_concept_id": "37208932",
+      "omop_concept_name": "Kt/V (clearance multiplied by time divided by volume) for haemodialysis",
+      "reasoning": "Kt/V for haemodialysis bcs pt-ureaind (dialysis urea index) and value_deciles [1.2..1.6] matching hemodialysis Kt/V target >1.2 ; SNOMED chosen as no LOINC Kt/V concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37208931",
+          "reason": "If pt-ureaind includes peritoneal dialysis Kt/V"
+        },
+        {
+          "omop_concept_id": "4089852",
+          "reason": "Generic Adequacy of dialysis if modality is unspecified"
+        }
+      ]
+    },
+    {
+      "row_id": 1223,
+      "omop_concept_id": "3013244",
+      "omop_concept_name": "Adenovirus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Adenovirus Ab bcs aden ; [Titer] bcs pos_neg_p BELOW 86% (censored titers) ; in Serum bcs prefix s ; by Complement fixation bcs cf",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1224,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs alb in s-albind ; [Mass/volume] bcs UNIT g/l and value_deciles [34.4..47.1] ; in Serum or Plasma bcs prefix s",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix ind in s-albind is unexplained given values 34.4-47.1 g/L"
+        }
+      ]
+    },
+    {
+      "row_id": 1225,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anca ; [Presence] bcs value_missing_p 100 and no unit or pos_neg_p ; in Serum bcs prefix s ; no method bcs code does not state IF",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "If -t in s-anca-t stands for titer"
+        },
+        {
+          "omop_concept_id": "3010463",
+          "reason": "If -t stands for tulkinta/tulos (Interpretation)"
+        }
+      ]
+    },
+    {
+      "row_id": 1226,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anca in s-ancatut ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs prefix s ; no method bcs code does not state IF",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010463",
+          "reason": "If s-ancatut reports an interpretation rather than presence"
+        },
+        {
+          "omop_concept_id": "3026712",
+          "reason": "If s-ancatut reports a titer"
+        }
+      ]
+    },
+    {
+      "row_id": 1227,
+      "omop_concept_id": "3032077",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anc in s-ancif ; [Presence] bcs value_missing_p 100 and no unit/pos_neg_p ; in Serum bcs prefix s ; by Immunofluorescence bcs trailing if",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040147",
+          "reason": "If s-ancif reports titer values/limits"
+        }
+      ]
+    },
+    {
+      "row_id": 1228,
+      "omop_concept_id": "3046294",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anca ; [Titer] bcs reference_ranges [0,20] and pos_neg_p BELOW 38% ; in Serum bcs prefix s ; no method bcs code does not state IF",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036073",
+          "reason": "Presence if NEG 16% and value_missing_p 99.68% reflect qualitative reporting"
+        },
+        {
+          "omop_concept_id": "3004383",
+          "reason": "Same test by Immunofluorescence if IF is implied despite omitted from code"
+        }
+      ]
+    },
+    {
+      "row_id": 1229,
+      "omop_concept_id": "3004383",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anc ; [Titer] bcs pos_neg_p BELOW 99% and reference_ranges [,20] ; in Serum bcs prefix s ; by Immunofluorescence bcs trailing if",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1230,
+      "omop_concept_id": "3021070",
+      "omop_concept_name": "Enterovirus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Enterovirus Ab bcs evir ; [Titer] bcs pos_neg_p BELOW 91% (censored titers) ; in Serum bcs prefix s ; by Complement fixation bcs cf",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1231,
+      "omop_concept_id": "3043453",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-anca ; [Titer] bcs UNIT titre, value_deciles [40..640], and reference_ranges [0,20] ; in Serum bcs prefix s ; no method bcs code does not state IF",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1232,
+      "omop_concept_id": "3043453",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-anca ; [Titer] bcs reference_ranges [0,20] and pos_neg_p BELOW 36% ; in Serum bcs prefix s ; no method bcs code does not state IF",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036588",
+          "reason": "Presence if NEG 15% and value_missing_p 99.17% reflect qualitative reporting"
+        },
+        {
+          "omop_concept_id": "3003284",
+          "reason": "Same test by Immunofluorescence if IF is implied"
+        }
+      ]
+    },
+    {
+      "row_id": 1233,
+      "omop_concept_id": "3003284",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-anc ; [Titer] bcs UNIT titre, value_deciles [20..320], and reference_ranges [,20] ; in Serum bcs prefix s ; by Immunofluorescence bcs trailing if",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1234,
+      "omop_concept_id": "3003284",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-anc ; [Titer] bcs pos_neg_p BELOW 97% and reference_ranges [,20] ; in Serum bcs prefix s ; by Immunofluorescence bcs trailing if",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1235,
+      "omop_concept_id": "3030125",
+      "omop_concept_name": "Parainfluenza virus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Parainfluenza virus Ab bcs pin ; [Titer] bcs UNIT titre and value_deciles [8..64] ; in Serum bcs prefix s ; by Complement fixation bcs cf",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1236,
+      "omop_concept_id": "3008607",
+      "omop_concept_name": "Semen analysis panel",
+      "reasoning": "Semen analysis panel bcs prefix sp (sperm/semen) and anal ; plain panel chosen as sp-anal-s does not state fertility",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757362",
+          "reason": "Semen analysis fertility panel if -s specifies fertility/subfertility evaluation"
+        }
+      ]
+    },
+    {
+      "row_id": 1237,
+      "omop_concept_id": "1091136",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen",
+      "reasoning": "Microscopic observation [Identifier] bcs pad (histopathological diagnosis) in ts-padlis1 ; in Specimen bcs no stain-free Tissue microscopic observation candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021269",
+          "reason": "Tissue by Other stain if lis1 indicates an additional special stain"
+        },
+        {
+          "omop_concept_id": "3011173",
+          "reason": "Tissue by H&E stain if standard additional tissue block/section"
+        }
+      ]
+    },
+    {
+      "row_id": 1238,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code (ts-panel-l) denotes an unspecified tissue panel without LongName, unit, or values, and no generic tissue panel exists in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1239,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte in u-annat is unidentifiable; no LongName, unit, values, or matching candidate.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1240,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs canna and LongName U -Kannabis ; [Presence] bcs suffix -o, LongName (kval), and pos_neg_p POS 5%, NEG 91% ; in Urine bcs prefix u ; no method bcs code/LongName does not state Screen method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1241,
+      "omop_concept_id": "3014310",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine by Confirmatory method",
+      "reasoning": "Cannabinoids bcs canna and LongName U -Kannabis ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 15%, NEG 5% ; in Urine bcs prefix u ; by Confirmatory method bcs ct and LongName varmistus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1242,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code (u-inf) is too ambiguous to identify (could be urine infection screen or an administrative info field) with no LongName, unit, values, or test_outcome.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1243,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs kannabis ; [Presence] bcs (kval) and pos_neg_p POS 3%, NEG 91% ; in Urine bcs prefix u ; no method bcs code does not state Screen method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1244,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kre in u-kreintp ; [Moles/volume] bcs UNIT mmol/l, value_deciles [2.4..13.5], and reference_ranges AF[2.7,19] ; in Urine bcs prefix u",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix intp in u-kreintp is unexplained, though unit and values match spot urine creatinine"
+        }
+      ]
+    },
+    {
+      "row_id": 1245,
+      "omop_concept_id": "40762154",
+      "omop_concept_name": "Adulterants [Interpretation] in Urine",
+      "reasoning": "Adulterants bcs manip (urine manipulation/adulteration test) ; [Interpretation] bcs test_outcome N[28] and no Presence candidate available ; in Urine bcs prefix u",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761809",
+          "reason": "Adulterants panel - Urine if u-manip orders a multi-parameter adulteration panel"
+        }
+      ]
+    }
+  ],
+  "reflection": "Of the 60 rows in group 27, 51 could be mapped and 9 were left unmapped. Clear mappings included quantitative chemistry, coagulation, weight/BMI, and serology/ANCA rows where units, value deciles, reference ranges, or censored titer shares (BELOW 86-99%) settled the property (`s-adencf`, `s-evircf`, `s-c-ancif`, `s-p-ancif`, `s-pincf`, `p-tnih`, `fp-pthint`, `fp-renin-p`, `u-canna-o`, `u-cannact`, `pt-ttr+inr`). Unmapped rows fell into two groups: non-measurement sample preparation or administrative/unidentifiable codes (`-dnaex`, `b-dnaex`, `-pakfin1`, `b-nil`, `b-panel-s`, `ts-panel-l`, `u-annat`, `u-inf`), and `pt-ada-ind` where value deciles [0.3..2.3] clearly indicate a ratio/index rather than the `U/L` enzymatic activity concepts retrieved. Notable candidate gaps included: no `in_target=TRUE` unspecified-specimen Influenza A+B+RSV panel (`-inabrsv` required out-of-target `648704` to avoid assuming Upper respiratory specimen), no stain-free `Microscopic observation [Identifier] in Tissue` or `Lymph node` for PAD codes (`ln-padsenf`, `ts-padlis1`), no `Adulterants [Presence] in Urine` for `u-manip`, no LOINC `Kt/V` (`pt-ureaind`) or `Weight change` (`painonmuutoskg`), and no `Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection` alongside types 2-4 (leaving `parainf1`..`parainf4` uncertain between `Ag` and `RNA`). Finally, the earlier pass's `loinc_name_guess` omitted real LOINC qualifiers like `Interference` (for HIL indices) and `High sensitivity method` was confirmed by `h` in `p-tnih`, while its guesses for `pt-ada-ind` and `ln-padsenf` proposed concepts that did not exist in the vocabulary."
+}

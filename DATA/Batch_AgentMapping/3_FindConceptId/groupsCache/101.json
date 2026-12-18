@@ -1,0 +1,302 @@
+{
+  "rows": [
+    {
+      "row_id": 4539,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs vklaaja (verikaasut laaja, extended blood gas and electrolytes panel) ; Arterial blood bcs prefix ab- (Arterial blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001509",
+          "reason": "laaja (extended) blood gas panel in some Finnish labs also includes carboxyhemoglobin/CO-oximetry"
+        },
+        {
+          "omop_concept_id": "3019060",
+          "reason": "if local vklaaja only covers blood gases without electrolytes"
+        }
+      ]
+    },
+    {
+      "row_id": 4540,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vklaaja (extended blood gas panel, no capillary Gas and electrolytes panel in candidates) ; Capillary blood bcs prefix cb- (Capillary blood)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "vklaaja is an extended gas and electrolytes panel, but no Gas and electrolytes panel - Capillary blood candidate is present"
+        },
+        {
+          "omop_concept_id": "3022200",
+          "reason": "if local capillary extended panel includes carbon monoxide/CO-oximetry"
+        }
+      ]
+    },
+    {
+      "row_id": 4541,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in crpvastaanotolla ; [Mass/volume] bcs deciles [6..56] and BELOW 40% match mg/L ; in Serum, Plasma or Blood bcs no specific specimen stated in name (vastaanotolla indicates clinic/POC test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "vastaanotolla (at clinic visit) typically denotes a point-of-care rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "clinic POC CRP is frequently performed on capillary blood, though not stated in the name"
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "most widely used CRP concept (19.5M records) if serum/plasma is acceptable"
+        }
+      ]
+    },
+    {
+      "row_id": 4542,
+      "omop_concept_id": "3023030",
+      "omop_concept_name": "Cortisol Free [Moles/time] in 24 hour Urine",
+      "reasoning": "Cortisol Free bcs LongName Kortisoli, vapaa and suffix -v (Free) ; [Moles/time] bcs unit nmol/24h, deciles [26..256], and ref range [30,144] ; in 24 hour Urine bcs prefix du- (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4543,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs name kortisoli ; [Moles/volume] bcs unit nmol/l and deciles [63..589] ; in Serum or Plasma bcs no specimen stated in name, inferred from ref range AF[133,537] matching serum/plasma cortisol",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "specimen is not stated in TEST_NAME kortisoli, though ref range AF[133,537] nmol/l points to serum/plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 4544,
+      "omop_concept_id": "3042242",
+      "omop_concept_name": "Collection method - Specimen",
+      "reasoning": "Collection method bcs ottotapa (sampling/collection method) ; Specimen bcs no specimen stated in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4545,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs LongName P -Kortisoli ; [Moles/volume] bcs unit nmol/l and deciles [86..570] with ref range [133,537] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4546,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs LongName P -Kortisoli ; [Moles/volume] bcs ref range AF[140,420] AM[140,420] and BELOW 38% matching nmol/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4547,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs p-kortisoli ; [Moles/volume] bcs unit nmol/l and deciles [209..554] with ref range [133,537] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4548,
+      "omop_concept_id": "3027184",
+      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
+      "reasoning": "Lupus anticoagulant bcs LongName Lupusantikoagulantti, aPTT, varmistus ; [Interpretation] bcs 100% missing numeric values and POS <1%, NEG 3% (no aPTT confirmation concept in candidates) ; in Platelet poor plasma bcs prefix p- (Plasma)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038697",
+          "reason": "platelet neutralization is an aPTT-based confirmation method, though the exact assay method is not stated in the code"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "candidates lack a generic qualitative aPTT lupus anticoagulant confirmation concept"
+        }
+      ]
+    },
+    {
+      "row_id": 4549,
+      "omop_concept_id": "3017427",
+      "omop_concept_name": "Lupus anticoagulant neutralization dilute phospholipid [Presence] in Platelet poor plasma",
+      "reasoning": "Lupus anticoagulant neutralization dilute phospholipid bcs LongName Lupusantikoagulantti, dRVVT, varmistus (dRVVT phospholipid confirmation) ; [Presence] bcs 100% missing numeric values and POS 1%, NEG 2% ; in Platelet poor plasma bcs prefix p- (Plasma)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027184",
+          "reason": "broader qualitative LA interpretation concept if neutralization dilute phospholipid is too specific"
+        },
+        {
+          "omop_concept_id": "40760947",
+          "reason": "exact dRVVT confirm concept name, but target unit is seconds whereas this row has no numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 4550,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no quantitative lupus-sensitive aPTT ratio concept; candidates only include dilute/high phospholipid ratios (40760300, 3033295), control time in seconds (3044947), and an aPTT screening panel (1259791) whereas this row reports a single screening ratio",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4551,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no dRVVT actual/normal screening ratio concept; candidate 1616395 is screen/excess-phospholipid confirmation ratio and 3027112 is Presence rather than quantitative ratio",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4552,
+      "omop_concept_id": "3027184",
+      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
+      "reasoning": "Lupus anticoagulant bcs LongName P -Lupusantikoagulantti ; [Interpretation] bcs 100% missing numeric values and POS 4%, NEG 69% ; in Platelet poor plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4553,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psavapaanosuustotaalista (free PSA fraction of total PSA) ; % target unit bcs unit % and deciles [10..36] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4554,
+      "omop_concept_id": "3039443",
+      "omop_concept_name": "Prostate specific Ag panel - Serum or Plasma",
+      "reasoning": "Prostate specific Ag panel bcs psatotaali+vapaa (bundled total and free PSA order) ; Serum or Plasma bcs no specimen stated in name, routine specimen for PSA",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4555,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local administrative workflow code pt-näysaap (näyte saapunut, specimen arrived), not a laboratory test, and no matching candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4556,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local administrative status code pt-vainaja (deceased patient), not a laboratory test, and no matching candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4557,
+      "omop_concept_id": "3009471",
+      "omop_concept_name": "Fatty acids.nonesterified [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fatty acids.nonesterified bcs s-ffa (free fatty acids) and analyte_meaning Rasvahapot, vapaat ; [Moles/volume] bcs unit mmol/l and deciles [0.03..0.75] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4558,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs totaaliiga (total IgA) in s-keliakia,totaaliiga ; [Mass/volume] bcs Finnish total IgA is reported in g/l and ABOVE 24% indicates quantitative reporting (no unit in extract) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4559,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs LongName S -Kortisoli ; [Moles/volume] bcs unit nmol/l, deciles [139..693], and ref range [150,650] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4560,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs LongName S -Kortisoli ; [Moles/volume] bcs ref range [150,650] and BELOW 53% matching nmol/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4561,
+      "omop_concept_id": "3036481",
+      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cortisol bcs s-kortisoli ; [Moles/volume] bcs unit nmol/l, deciles [189..778], and ref range AF[150,650] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4562,
+      "omop_concept_id": "3015749",
+      "omop_concept_name": "Type of Urine collection method",
+      "reasoning": "Type of Urine collection method bcs ottotapa (collection method) in u-tutk/ottotapa ; Urine bcs prefix u- (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025954",
+          "reason": "Urinalysis specimen collection method has higher record_count, though u-tutk/ottotapa does not restrict to urinalysis"
+        }
+      ]
+    },
+    {
+      "row_id": 4563,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "analyte cannot be identified from local code ultramaxtutkimusvastaanotolla and no matching candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4564,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs vklaaja (verikaasut laaja, extended blood gas and electrolytes panel) ; Venous blood bcs prefix vb- (Venous blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000991",
+          "reason": "if local vb-vklaaja only reports blood gases without electrolytes"
+        },
+        {
+          "omop_concept_id": "3964699",
+          "reason": "if performed exclusively as a point-of-care panel, though not stated in the name"
+        }
+      ]
+    },
+    {
+      "row_id": 4565,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local clinical order panel väsymyslaaja (broad fatigue lab workup); candidate list only returned clinical fatigue symptom questionnaires/scales and no matching laboratory panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4566,
+      "omop_concept_id": "1616796",
+      "omop_concept_name": "Gas panel - Central venous blood",
+      "reasoning": "Gas panel bcs vklaaja (extended blood gas panel, no central venous Gas and electrolytes panel in candidates) ; Central venous blood bcs prefix zb- (Central blood)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "vklaaja is an extended gas and electrolytes panel, but no Gas and electrolytes panel - Central venous blood candidate is present"
+        }
+      ]
+    }
+  ],
+  "reflection": "Of the 28 rows in group 101, 22 were mapped and 6 were left unmapped. Routine chemistry codes (`du-kors-v`, `p-korsol`, `p-kortisoli`, `s-korsol`, `s-kortisoli`, `kortisoli`, `s-ffa`, `s-keliakia,totaaliiga`, `p-psavapaanosuustotaalista`, `psatotaali+vapaa`), collection method codes (`ottotapa`, `u-tutk/ottotapa`), and `p-lupusak` had strong, unambiguous matches. Two rows were unmappable local administrative/unclear codes (`pt-näysaap`, `pt-vainaja`, plus `ultramaxtutkimusvastaanotolla` — 3 total non-lab/unidentifiable codes), and `väsymyslaaja` (a local fatigue lab order panel) could not be mapped because the guess `Fatigue panel` pulled only symptom-assessment questionnaires (`Fatigue impact scale`, `Brief fatigue inventory`, etc.). Candidate list gaps affected three areas: (1) Lupus anticoagulant screening ratios (`p-luakptt` and `p-luakrvv`) were left unmapped because the search returned confirm/neutralization ratios (`40760300`, `1616395`) or qualitative `Presence` (`3027112`) rather than quantitative actual/normal screening ratios (`aPTT.lupus sensitive actual/normal` and `dRVVT actual/normal`); similarly `p-laaptct` and `p-larvvct` lacked exact qualitative aPTT/dRVVT confirmation concepts and received low-certainty approximations (`3027184`, `3017427`). (2) Among the extended blood gas panels (`-vklaaja`), `ab-vklaaja` and `vb-vklaaja` matched `Gas and electrolytes panel`, whereas `cb-vklaaja` and `zb-vklaaja` had to fall back to `Gas panel` (`3022313`, `1616796`) because `Gas and electrolytes panel` candidates were missing for capillary and central venous blood."
+}

@@ -1,0 +1,408 @@
+{
+  "rows": [
+    {
+      "row_id": 5738,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no numeric values or units ; in Tissue bcs kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs routine histological examination uses H&E stain and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The stain is not explicitly stated in the code; a generic Pathology study or method-less Tissue microscopy concept would fit better if present in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5739,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in br-pad-4 ; [Identifier] bcs qualitative surgical pathology observation with no values or units ; in Tissue bcs surgical resection tissue specimen (no Breast tissue histology candidate exists, only Breast fine needle aspirate cytology) ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Breast anatomic site specificity (br-, Rinnan) is lost because no Breast surgical tissue histology concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5740,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in gi-pad-4 ; [Identifier] bcs qualitative surgical pathology observation with no values or units ; in Tissue bcs surgical resection tissue specimen (no GI tract tissue histology candidate exists) ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Gastrointestinal tract site specificity (gi-, Gi-alueen) is lost because no GI tissue histology concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5741,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs kudoksen and pienikudosnäyte in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5742,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs hist.tutk. in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5743,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs hist.tutk. in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5744,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs kudosnäytteen and pienikudosnäyte in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5745,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5746,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in lu-pad ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs biopsy tissue specimen in LongName (no Lung tissue histology candidate exists, only Lung fine needle aspirate cytology) ; by Hematoxylin and eosin stain bcs standard stain for routine tissue histology",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Lung anatomic site specificity (lu-, Keuhkon) is lost because no Lung biopsy histology concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5747,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in lu-pad-4 ; [Identifier] bcs qualitative surgical pathology observation with no values or units ; in Tissue bcs surgical resection tissue specimen (no Lung tissue histology candidate exists, only Lung fine needle aspirate cytology) ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Lung anatomic site specificity (lu-, Keuhkonäytteen) is lost because no Lung surgical tissue histology concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5748,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) ; by Hematoxylin and eosin stain bcs standard stain for routine histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5749,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and kudoksen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5750,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and kudoksen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5751,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs hist.tutk. in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5752,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histol.tutk. in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5753,
+      "omop_concept_id": "3021269",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Other stain",
+      "reasoning": "Microscopic observation bcs histologinen and värjäys in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and kudosnäytteen in TEST_NAME ; by Other stain bcs erikois-/lisävärjäys (special/additional stain) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate has 0 record_count and LOINC may have a Special stain concept not present in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5754,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5755,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5756,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5757,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5758,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and kudosnäytteen in TEST_NAME ; by Hematoxylin and eosin stain bcs standard stain for routine histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5759,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in ts-pad-1 ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and Kudosnäytteen in LongName ; by Hematoxylin and eosin stain bcs standard stain for routine tissue histology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code; surgical pathology study concepts are not in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5760,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in ts-pad-2 ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and Kudosnäytteen in LongName ; by Hematoxylin and eosin stain bcs standard stain for routine tissue histology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code; surgical pathology study concepts are not in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5761,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in ts-pad-3 ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and Kudosnäytteen in LongName ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code; surgical pathology study concepts are not in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5762,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in ts-pad-4 ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and Kudosnäytteen in LongName ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code; surgical pathology study concepts are not in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5763,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in ts-pad-5 ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) and monielinkudospreparaatti in LongName ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code; surgical pathology study concepts are not in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5764,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad4 in ts-pad4-hn ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue), losing -hn head and neck site qualifier ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Head and neck site specificity (-hn, Pään ja kaulan alueen) is lost because only FNA cytology concepts exist for neck/parotid/submandibular sites in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5765,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in ts-padcns ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue), losing cns site qualifier ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Central nervous system site specificity (cns, Keskushermoston) is lost because no CNS tissue histology concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5766,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) ; by Hematoxylin and eosin stain bcs standard stain for routine histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5767,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinentutkimus in TEST_NAME ; [Identifier] bcs qualitative pathology observation with no values or units ; in Tissue bcs ts- prefix (Tissue) ; by Hematoxylin and eosin stain bcs standard stain for routine histology and no method-less Tissue concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stain is not explicitly stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 5768,
+      "omop_concept_id": "3011173",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain",
+      "reasoning": "Microscopic observation bcs histologinen tutkimus in LongName and pad in ug-pad-4 ; [Identifier] bcs qualitative surgical pathology observation with no values or units ; in Tissue bcs surgical resection tissue specimen (no urogenital tissue histology candidate exists) ; by Hematoxylin and eosin stain bcs standard stain for routine surgical histology",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Urogenital tract site specificity (ug-, Urogenitaalialueen) is lost because no urogenital tissue histology concept is in the candidate list."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 31 rows in group 131 are histological/surgical pathology tissue examinations (PAD / histologinen tutkimus), except row 5753 (`ts-kudosnäytteenhistologinenerikois-/lisävärjäys`) which is a special/additional histological stain and mapped to `3021269` (`Microscopic observation [Identifier] in Tissue by Other stain`). The remaining 30 rows were mapped to `3011173` (`Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain`, the only `Tissue` concept in the candidate list with non-zero OHDSI usage, 49,040 records), with `medium` certainty for generic tissue rows and `low` certainty for the 7 site-specific rows (`br-pad-4`, `gi-pad-4`, `lu-pad`, `lu-pad-4`, `ts-pad4-hn`, `ts-padcns`, `ug-pad-4`). Two key gaps in the candidate list stood out: first, the earlier guesses (`... by Light microscopy`) retrieved no method-less tissue histology or surgical pathology report concepts (`Pathology study` / `Surgical pathology` LOINC concepts) and instead pulled in many irrelevant cytology (`fine needle aspirate by Cyto stain`) and fluid/stool/urine microbiology microscopy concepts; second, the Finnish codes distinguish specimen complexity (`1-3 näytettä`, `pieni`, `suppea`, `laaja leikkauspreparaatti`, `monielinkudospreparaatti`) and anatomic site, which LOINC `Microscopic observation` concepts do not capture."
+}

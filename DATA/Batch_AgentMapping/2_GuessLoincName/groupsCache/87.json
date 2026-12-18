@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "row_id": 3988,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 3989,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 3990,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 3991,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 3992,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 3993,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 3994,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 3995,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma by Direct assay --fasting"
+    },
+    {
+      "row_id": 3996,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 3997,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 3998,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 3999,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 4000,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 4001,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4002,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4003,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4004,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4005,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4006,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4007,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4008,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4009,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4010,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4011,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4012,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4013,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4014,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4015,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4016,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4017,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4018,
+      "loinc_name_guess": "Cholesterol.in LDL [Moles/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "This group contains HDL and LDL cholesterol variants across fasting/non-fasting plasma and serum, plus local descriptive names (e.g., `,suora` indicating direct LDL assay in row 3995, and `/lipidit`, `/lipiditosatutkimus`, `,osa` indicating sub-tests of a lipid panel in rows 4003-4004, 4006-4007, 4015). Ambiguities encountered: (1) LOINC does not always maintain `--fasting` terms for every analyte/method combination (e.g., `Cholesterol.in LDL [Moles/volume] in Serum or Plasma by Direct assay --fasting` or HDL/LDL `--fasting` vs plain `Serum or Plasma` terms), so the next selection step should verify whether LOINC distinguishes fasting for HDL/LDL in `Moles/volume`; (2) rows 3989, 3991, 4011, and 4013 lack units and numeric values (`value_missing_p` = 100), though their reference ranges (`[1.2,]`, `[,3]`) clearly confirm `mmol/l`; (3) rows 4001 and 4003-4007 lack a specimen prefix or `plasmasta` qualifier in `TEST_NAME`, requiring `Serum or Plasma` as the standard chemistry system; and (4) row 3999 has `99999` as a placeholder upper reference limit, and row 4009 has a typo (`lipoproteiniit`)."
+}

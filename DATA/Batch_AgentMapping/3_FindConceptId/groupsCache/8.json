@@ -1,0 +1,328 @@
+{
+  "rows": [
+    {
+      "row_id": 264,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code pt-tutkn-2 cannot be identified as a specific laboratory analyte (pt = patient, tutkn-2 is an unknown or local administrative/study code) and all candidates in this group are urinalysis concepts",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 265,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs bld in u-tutk-1,bld ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 20% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip has 39M OHDSI records vs 0 for 1092452 and is commonly used for urine dipstick blood, though the code says bld and states no method"
+        },
+        {
+          "omop_concept_id": "3051227",
+          "reason": "Blood [Presence] in Urine by Visual has 772k records if a visual method is assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 266,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in u-tutk-1,eryt ; [Presence] bcs pos_neg_p POS 23%, NEG 66% (89%) and ordinal deciles [1..3] with no unit ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 267,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs gluk in u-tutk-1,gluk ; [Presence] bcs value_missing_p 97.61 and pos_neg_p POS 3%, NEG 42% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "Glucose [Presence] in Urine by Test strip if u-tutk-1 is treated as an implicit test strip panel"
+        }
+      ]
+    },
+    {
+      "row_id": 268,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto in u-tutk-1,keto ; [Presence] bcs value_missing_p 96.11, ordinal deciles [1..2] with no unit, and pos_neg_p POS 7%, NEG 40% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 269,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leuk in u-tutk-1,leuk ; [Presence] bcs value_missing_p 86.57, ordinal deciles [1..4] with no unit, and pos_neg_p POS 32%, NEG 31% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "Leukocyte esterase [Presence] in Urine by Test strip has 121M records and is the analyte measured on urine dipsticks, though the code says leuk and states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 270,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitr in u-tutk-1,nitr ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 12%, NEG 40% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "Nitrite [Presence] in Urine by Test strip if u-tutk-1 is treated as an implicit test strip panel"
+        }
+      ]
+    },
+    {
+      "row_id": 271,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph in u-tutk-1,ph and deciles [5.5..7] ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "pH of Urine by Test strip bcs deciles are in 0.5 pH steps characteristic of test strips, though manual vs automated test strip is unstated and no method appears in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 272,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs prot in u-tutk-1,prot ; [Presence] bcs value_missing_p 93.66, ordinal deciles [1..3] with no unit, and pos_neg_p POS 10%, NEG 36% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 273,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs sg in u-tutk-1,sg, deciles [1.01..1.025], and reference_ranges [1,1.03] ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000330",
+          "reason": "Specific gravity of Urine by Test strip bcs deciles are in 0.005 steps with censoring at bounds typical of test strips, though manual vs automated test strip is unstated and no method appears in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 274,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs blo in u-tutk-1-,blo ; [Presence] bcs ordinal deciles [1..3] with no unit and pos_neg_p POS 41%, NEG 34% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip has 39M OHDSI records vs 0 for 1092452 and is commonly used for urine dipstick blood, though the code says blo and states no method"
+        },
+        {
+          "omop_concept_id": "3051227",
+          "reason": "Blood [Presence] in Urine by Visual has 772k records if a visual method is assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 275,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glu in u-tutk-1-,glu ; [Presence] bcs value_missing_p 96.84 and pos_neg_p POS 4%, NEG 57% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "Glucose [Presence] in Urine by Test strip if u-tutk-1- is treated as an implicit test strip panel"
+        }
+      ]
+    },
+    {
+      "row_id": 276,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ket in u-tutk-1-,ket ; [Presence] bcs value_missing_p 97.55 and pos_neg_p POS 7%, NEG 56% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "Ketones [Presence] in Urine by Test strip if u-tutk-1- is treated as an implicit test strip panel"
+        }
+      ]
+    },
+    {
+      "row_id": 277,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leu in u-tutk-1-,leu ; [Presence] bcs ordinal deciles [1..3] with no unit and pos_neg_p POS 30%, NEG 41% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "Leukocyte esterase [Presence] in Urine by Test strip has 121M records and is the analyte measured on urine dipsticks, though the code says leu and states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 278,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nit in u-tutk-1-,nit ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 12%, NEG 53% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "Nitrite [Presence] in Urine by Test strip if u-tutk-1- is treated as an implicit test strip panel"
+        }
+      ]
+    },
+    {
+      "row_id": 279,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph in u-tutk-1-,ph and deciles [5.5..7] ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "pH of Urine by Test strip bcs deciles are in 0.5 pH steps characteristic of test strips, though manual vs automated test strip is unstated and no method appears in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 280,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs pro in u-tutk-1-,pro ; [Presence] bcs value_missing_p 88.22, ordinal deciles [1..2] with no unit, and pos_neg_p POS 15%, NEG 50% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 281,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs sg in u-tutk-1-,sg and deciles [1.01..1.025] ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000330",
+          "reason": "Specific gravity of Urine by Test strip bcs deciles are in 0.005 steps typical of test strips, though manual vs automated test strip is unstated and no method appears in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 282,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs blo in u-tutk-1-oma,blo ; [Presence] bcs ordinal deciles [1..3] with no unit and pos_neg_p POS 38%, NEG 35% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip has 39M OHDSI records vs 0 for 1092452 and is commonly used for urine dipstick blood, though the code says blo and states no method"
+        },
+        {
+          "omop_concept_id": "3051227",
+          "reason": "Blood [Presence] in Urine by Visual has 772k records if a visual method is assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 283,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glu in u-tutk-1-oma,glu ; [Presence] bcs value_missing_p 94.72, ordinal deciles [1..3] with no unit, and pos_neg_p POS 6%, NEG 54% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 284,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ket in u-tutk-1-oma,ket ; [Presence] bcs value_missing_p 97.49 and pos_neg_p POS 6%, NEG 54% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "Ketones [Presence] in Urine by Test strip if u-tutk-1-oma is treated as an implicit test strip panel"
+        }
+      ]
+    },
+    {
+      "row_id": 285,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leu in u-tutk-1-oma,leu ; [Presence] bcs ordinal deciles [1..3] with no unit and pos_neg_p POS 31%, NEG 39% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "Leukocyte esterase [Presence] in Urine by Test strip has 121M records and is the analyte measured on urine dipsticks, though the code says leu and states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 286,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nit in u-tutk-1-oma,nit ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 12%, NEG 51% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "Nitrite [Presence] in Urine by Test strip if u-tutk-1-oma is treated as an implicit test strip panel"
+        }
+      ]
+    },
+    {
+      "row_id": 287,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph in u-tutk-1-oma,ph and deciles [5.5..7.5] ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "pH of Urine by Test strip bcs deciles are in 0.5 pH steps characteristic of test strips, though manual vs automated test strip is unstated and no method appears in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 288,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs pro in u-tutk-1-oma,pro ; [Presence] bcs value_missing_p 88.39, ordinal deciles [1..2] with no unit, and pos_neg_p POS 15%, NEG 47% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 289,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs sg in u-tutk-1-oma,sg and deciles [1.01..1.025] ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000330",
+          "reason": "Specific gravity of Urine by Test strip bcs deciles are in 0.005 steps typical of test strips, though manual vs automated test strip is unstated and no method appears in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 290,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": ""
+}

@@ -1,0 +1,153 @@
+{
+  "rows": [
+    {
+      "row_id": 4681,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 4682,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 4683,
+      "loinc_name_guess": "Glucose [Moles/volume] in Capillary blood"
+    },
+    {
+      "row_id": 4684,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 4685,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 4686,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 4687,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 4688,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4689,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4690,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4691,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4692,
+      "loinc_name_guess": "INR in Plasma"
+    },
+    {
+      "row_id": 4693,
+      "loinc_name_guess": "Protein [Presence] in Urine"
+    },
+    {
+      "row_id": 4694,
+      "loinc_name_guess": "Protein [Presence] in Urine"
+    },
+    {
+      "row_id": 4695,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4696,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4697,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4698,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 4699,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 4700,
+      "loinc_name_guess": "Glucose [Presence] in Urine"
+    },
+    {
+      "row_id": 4701,
+      "loinc_name_guess": "pH of Urine"
+    },
+    {
+      "row_id": 4702,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine"
+    },
+    {
+      "row_id": 4703,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 4704,
+      "loinc_name_guess": "Nitrite [Presence] in Urine"
+    },
+    {
+      "row_id": 4705,
+      "loinc_name_guess": "Protein [Presence] in Urine"
+    },
+    {
+      "row_id": 4706,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4707,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4708,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4709,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4710,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4711,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 4712,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4713,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4714,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4715,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4716,
+      "loinc_name_guess": "Specific gravity of Urine"
+    },
+    {
+      "row_id": 4717,
+      "loinc_name_guess": "Specific gravity of Urine"
+    }
+  ],
+  "reflection": "This group consists mostly of local Finnish point-of-care (`vieritesti`, `hoitoyksikössä`) and dipstick sub-examination (`osatutk.`) urine tests alongside `u-suhti` (urine specific gravity) variants. Key gotchas encountered: (1) Several urine specific gravity codes include qualitative markers (`kval`, `-o`) yet report continuous numeric values around 1.005-1.028 (`value_missing_p` 2.5-18%), requiring the quantitative `Specific gravity of Urine` rather than `[Presence]`. Conversely, `glukoosi(kval),virtsasta,osatutk.` (4685) and `proteiini,(kval),virtsasta,osatutk.` (4694) have ordinal integer deciles (1-3) in ~11% of records while ~87% are reported as NEG/POS, so they remain `[Presence]`. (2) `u-suhti` appears across four unit representations (`1`, `kg/l`, `g/ml`, `ratio`) and unitless rows, all with identical ~1.01-1.025 distributions representing dimensionless specific gravity (note that `kg/l` is a Finnish convention for relative density). (3) `cp-glukoosi,ihopistosn,vieritestihoitoyksikössä` (4683) combines a capillary plasma prefix (`cp-`) with `ihopistosn` (skin puncture), creating ambiguity between LOINC's `Capillary blood` and `Plasma` systems; similarly, `p-inr-hy,hoitoyksikkö` (4692) uses a plasma prefix at a care unit where POC INR is often capillary blood or PPP. (4) `osatutk.` and `vieritesti` urine rows likely come from test strips in practice, but only `u-suhteellinentiheysstix` (4711) and `u-liuska,seulontahoitoyksiköt` (4703) explicitly name the strip method; knowing whether `vieritesti`/`osatutk.` in Finnish EHRs should trigger `by Test strip` or `by Automated strip` would sharpen candidate retrieval."
+}

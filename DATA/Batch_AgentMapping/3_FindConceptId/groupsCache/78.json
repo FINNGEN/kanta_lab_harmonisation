@@ -1,0 +1,577 @@
+{
+  "rows": [
+    {
+      "row_id": 3594,
+      "omop_concept_id": "3003330",
+      "omop_concept_name": "Adenovirus Ag [Presence] in Specimen",
+      "reasoning": "Adenovirus Ag bcs -adenag and LongName -Adenovirus, antigeeni ; [Presence] bcs POS 1% NEG 93% and no numeric values ; in Specimen bcs leading dash indicates unspecified specimen ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3595,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Aspergillus sp Ag [Presence] in Specimen or Body fluid concept (only Tissue immune stain/IF, Serum antibodies, and DNA by NAA)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3596,
+      "omop_concept_id": "3002523",
+      "omop_concept_name": "Influenza virus A Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus A Ag bcs -infaag and LongName -Influenssa A -virus, antigeeni ; [Presence] bcs POS 16% NEG 82% ; in Specimen bcs leading dash indicates unspecified specimen ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3597,
+      "omop_concept_id": "3024891",
+      "omop_concept_name": "Influenza virus A+B Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus A+B Ag bcs -infabag and LongName -Influenssa A ja B -virus, antigeeni ; [Presence] bcs POS <1% NEG 3% and no numeric values ; in Specimen bcs leading dash indicates unspecified specimen ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Could be a panel order header for separate A and B antigen tests rather than a single combined presence result, but no plain Specimen Ag panel exists in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 3598,
+      "omop_concept_id": "3003740",
+      "omop_concept_name": "Influenza virus B Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus B Ag bcs -infbag and LongName -Influenssa B -virus, antigeeni ; [Presence] bcs POS 5% NEG 93% ; in Specimen bcs leading dash indicates unspecified specimen ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3599,
+      "omop_concept_id": "3010464",
+      "omop_concept_name": "Parainfluenza virus 1 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 1 Ag bcs -pin1ag and LongName -Parainfluenssa 1 -virus, antigeeni ; [Presence] bcs NEG 92% ; in Specimen bcs leading dash indicates unspecified specimen ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3600,
+      "omop_concept_id": "3021578",
+      "omop_concept_name": "Parainfluenza virus 2 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 2 Ag bcs -pin2ag and LongName -Parainfluenssa 2 -virus, antigeeni ; [Presence] bcs NEG 92% ; in Specimen bcs leading dash indicates unspecified specimen ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3601,
+      "omop_concept_id": "3005880",
+      "omop_concept_name": "Parainfluenza virus 3 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 3 Ag bcs -pin3ag and LongName -Parainfluenssa 3 -virus, antigeeni ; [Presence] bcs POS <1% NEG 92% ; in Specimen bcs leading dash indicates unspecified specimen ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3602,
+      "omop_concept_id": "3001684",
+      "omop_concept_name": "Respiratory syncytial virus Ag [Presence] in Specimen",
+      "reasoning": "Respiratory syncytial virus Ag bcs -rsvag and LongName -RS virus, antigeeni ; [Presence] bcs POS 2% NEG 93% ; in Specimen bcs leading dash indicates unspecified specimen ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3603,
+      "omop_concept_id": "3007246",
+      "omop_concept_name": "Varicella zoster virus Ag [Presence] in Specimen",
+      "reasoning": "Varicella zoster virus Ag bcs -vzvag and LongName -Vesirokkovirus, antigeeni ; [Presence] bcs POS 8% NEG 84% ; in Specimen bcs leading dash indicates unspecified specimen ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3604,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-finngen is a non-laboratory biobank/research sample collection code for the FinnGen study rather than a clinical analyte, and no matching candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3605,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs ca12-5antigeeni ; [Units/volume] bcs UNIT u/ml and value_deciles 6.5-118.2 ; in Serum or Plasma bcs no specimen stated in code but AF[0,35] matches serum/plasma CA 125",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3606,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs ca19-9antigeeni ; [Units/volume] bcs UNIT u/ml and value_deciles 6-1140 ; in Serum or Plasma bcs no specimen stated in code, inferred as routine serum/plasma tumor marker",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3607,
+      "omop_concept_id": "3020393",
+      "omop_concept_name": "Adenovirus Ag [Presence] in Stool",
+      "reasoning": "Adenovirus Ag bcs f-adenag and LongName F -Adenovirus, antigeeni ; [Presence] bcs POS 2% NEG 85% ; in Stool bcs F- prefix (Feces) ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3608,
+      "omop_concept_id": "3008284",
+      "omop_concept_name": "Rotavirus Ag [Presence] in Stool",
+      "reasoning": "Rotavirus Ag bcs f-rotaag and LongName F -Rotavirus, antigeeni ; [Presence] bcs POS 3% NEG 83% ; in Stool bcs F- prefix (Feces) ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3609,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "f-virag (-Virus, antigeeni in Feces) is a generic viral antigen screen in stool and no generic Virus Ag [Presence] in Stool candidate exists in the table (only specific viruses)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3610,
+      "omop_concept_id": "3033888",
+      "omop_concept_name": "Pepsinogen I [Mass/volume] in Serum or Plasma",
+      "reasoning": "Pepsinogen I bcs fs-pepsin1 and LongName fS-Pepsinogeeni I ; [Mass/volume] bcs UNIT ug/l and AF/AM[30,160] ; in Serum or Plasma bcs fS- prefix (fasting serum), no --fasting candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting serum (fs-), which is not captured by the plain Serum or Plasma concept"
+        }
+      ]
+    },
+    {
+      "row_id": 3611,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs karsinoembryonaalinenantigeeni ; [Mass/volume] bcs UNIT ug/l and value_deciles 2-34.7 ; in Serum or Plasma bcs no specimen stated in code, inferred as routine serum/plasma CEA",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3612,
+      "omop_concept_id": "3008898",
+      "omop_concept_name": "HLA-B27 [Presence]",
+      "reasoning": "HLA-B27 bcs ly-hlab27 and LongName Ly-Kudosantigeeni B27 ; [Presence] bcs POS 21% NEG 76% ; no system in LOINC concept matches standard HLA-B27 typing ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3613,
+      "omop_concept_id": "3008898",
+      "omop_concept_name": "HLA-B27 [Presence]",
+      "reasoning": "HLA-B27 bcs ly-kudosantigeenib27 ; [Presence] bcs NEG 77% ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3614,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs p-ca12-5 and LongName P -CA 12-5 antigeeni ; [Units/volume] bcs UNIT u/ml and AF/AM/MF[0,35] ; in Serum or Plasma bcs P- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3615,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs p-ca12-5 and LongName P -CA 12-5 antigeeni ; [Units/volume] bcs value_deciles 7-52 and AF[,35] matching U/ml ; in Serum or Plasma bcs P- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3616,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs p-ca12-5antigeeni ; [Units/volume] bcs UNIT u/ml and AF[0,35] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3617,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs p-ca15-3 and LongName P -CA 15-3 antigeeni ; [Units/volume] bcs UNIT u/ml and AF[0,26] AM[0,25] ; in Serum or Plasma bcs P- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3618,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs p-ca15-3antigeeni ; [Units/volume] bcs UNIT u/ml and value_deciles 10.6-297 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3619,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs p-ca19-9 and LongName P -CA 19-9 antigeeni ; [Units/volume] bcs UNIT u/ml and AF/AM[0,27] ; in Serum or Plasma bcs P- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3620,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs p-ca19-9 and LongName P -CA 19-9 antigeeni ; [Units/volume] bcs ABOVE 8% BELOW 82% (censored numeric) and value_deciles 4-108 with AF/AM[0,27] ; in Serum or Plasma bcs P- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3621,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs p-ca19-9antigeeni ; [Units/volume] bcs UNIT u/ml and value_deciles 5.5-1148 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3622,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs p-cea and LongName P -Karsinoembryonaalinen antigeeni ; [Mass/volume] bcs UNIT ug/l and AF/AM[0,4.7] ; in Serum or Plasma bcs P- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3623,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs p-cea and LongName P -Karsinoembryonaalinen antigeeni ; [Mass/volume] bcs BELOW 97% (censored numeric) and AF/AM[0,4.7] matching ug/l ; in Serum or Plasma bcs P- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3624,
+      "omop_concept_id": "3016407",
+      "omop_concept_name": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Fibrinogen bcs p-fibr and LongName P -Fibrinogeeni ; [Mass/volume] bcs UNIT g/l and AF/AM/MF/MM[2,4] ; in Platelet poor plasma bcs P- prefix (Plasma) ; by Coagulation assay bcs standard Clauss method for P-Fibr though method not explicitly named",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052964",
+          "reason": "Derived fibrinogen by Coagulation.derived if some laboratories report PT-derived fibrinogen under p-fibr"
+        },
+        {
+          "omop_concept_id": "37208754",
+          "reason": "SNOMED methodless plasma fibrinogen mass concentration if no method assumption is preferred over LOINC"
+        }
+      ]
+    },
+    {
+      "row_id": 3625,
+      "omop_concept_id": "3016407",
+      "omop_concept_name": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Fibrinogen bcs p-fibr and LongName P -Fibrinogeeni ; [Mass/volume] bcs AF/AM/MF[2,4] and ABOVE 7% BELOW 25% matching g/l ; in Platelet poor plasma bcs P- prefix (Plasma) ; by Coagulation assay bcs standard Clauss method for P-Fibr though method not explicitly named",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052964",
+          "reason": "Derived fibrinogen by Coagulation.derived if PT-derived method is used"
+        },
+        {
+          "omop_concept_id": "37208754",
+          "reason": "SNOMED methodless plasma fibrinogen mass concentration if no method assumption is preferred over LOINC"
+        }
+      ]
+    },
+    {
+      "row_id": 3626,
+      "omop_concept_id": "40758310",
+      "omop_concept_name": "Human epididymis protein 4 [Moles/volume] in Serum or Plasma",
+      "reasoning": "Human epididymis protein 4 bcs p-he4 and LongName P -Epididymaalinen antigeeni 4 (HE4) ; [Moles/volume] bcs UNIT pmol/l and AF[0,90] ; in Serum or Plasma bcs P- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3627,
+      "omop_concept_id": "3020629",
+      "omop_concept_name": "Protein S Free Ag actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "Protein S Free Ag bcs p-ps-agv and LongName P -Proteiini S, antigeeni, vapaa ; actual/normal bcs UNIT % and ref ranges 50-150 ; in Platelet poor plasma bcs P- prefix (Plasma) ; by Immunoassay bcs only LOINC candidate for free Protein S antigen though method not explicitly named",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37173307",
+          "reason": "SNOMED methodless free Protein S concentration in plasma if avoiding unstated Immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 3628,
+      "omop_concept_id": "3036035",
+      "omop_concept_name": "von Willebrand factor (vWf) Ag actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf) Ag bcs p-vwf-ag and LongName P -von Willebrand-tekijä, antigeeni ; actual/normal bcs UNIT % and AF/AM[50,190] ; in Platelet poor plasma bcs P- prefix (Plasma) ; by Immunoassay bcs only LOINC % antigen candidate though method not explicitly named",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37173020",
+          "reason": "SNOMED methodless vWf antigen concentration in plasma if avoiding unstated Immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 3629,
+      "omop_concept_id": "40770918",
+      "omop_concept_name": "von Willebrand factor (vWf).activity actual/normal in Platelet poor plasma by Immunoassay",
+      "reasoning": "von Willebrand factor (vWf).activity bcs p-vwf-akt and LongName P -von Willebrand -tekijä, aktiivisuus (GPIb sitoutuminen) ; actual/normal bcs UNIT % and AF/AM[50,190] ; in Platelet poor plasma bcs P- prefix (Plasma) ; by Immunoassay bcs best LOINC match for GPIb-binding vWf activity without ristocetin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469953",
+          "reason": "GPIbR ristocetin cofactor activity by Turbidimetry if the local assay uses recombinant GPIb with ristocetin"
+        },
+        {
+          "omop_concept_id": "37392231",
+          "reason": "SNOMED methodless von Willebrand factor activity if avoiding unstated Immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 3630,
+      "omop_concept_id": "3009804",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Pleural fluid",
+      "reasoning": "Carcinoembryonic Ag bcs pf-cea and LongName Pf-Karsinoembryonaalinen antigeeni ; [Mass/volume] bcs UNIT ug/l and value_deciles 0.7-280 ; in Pleural fluid bcs Pf- prefix (Pleural fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3631,
+      "omop_concept_id": "3009804",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Pleural fluid",
+      "reasoning": "Carcinoembryonic Ag bcs pf-cea and LongName Pf-Karsinoembryonaalinen antigeeni ; [Mass/volume] bcs BELOW 88% (censored numeric) and Finnish standard ug/l ; in Pleural fluid bcs Pf- prefix (Pleural fluid)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3632,
+      "omop_concept_id": "3035162",
+      "omop_concept_name": "Adenovirus Ag [Presence] in Nasopharynx",
+      "reasoning": "Adenovirus Ag bcs ps-adenag and LongName Ps-Adenovirus, antigeeni (NPS-näyte) ; [Presence] bcs POS 1% NEG 99% ; in Nasopharynx bcs LongName explicitly states (NPS-näyte) nasopharyngeal sample ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005534",
+          "reason": "In Throat if following the Ps- (Pharyngeal secretion) prefix rather than the LongName (NPS-näyte) qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 3633,
+      "omop_concept_id": "3003551",
+      "omop_concept_name": "Influenza virus A Ag [Presence] in Throat",
+      "reasoning": "Influenza virus A Ag bcs ps-infaag and analyte_meaning -Influenssa A -virus, antigeeni ; [Presence] bcs POS 6% NEG 89% ; in Throat bcs ps- prefix (Pharyngeal secretion) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044141",
+          "reason": "In Nasopharynx if Ps- respiratory virus antigen tests are collected as nasopharyngeal (NPS) swabs as seen in Ps-AdenAg"
+        }
+      ]
+    },
+    {
+      "row_id": 3634,
+      "omop_concept_id": "3000251",
+      "omop_concept_name": "Influenza virus B Ag [Presence] in Throat",
+      "reasoning": "Influenza virus B Ag bcs ps-infbag and analyte_meaning -Influenssa B -virus, antigeeni ; [Presence] bcs POS 3% NEG 93% ; in Throat bcs ps- prefix (Pharyngeal secretion) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045831",
+          "reason": "In Nasopharynx if Ps- respiratory virus antigen tests are collected as nasopharyngeal (NPS) swabs as seen in Ps-AdenAg"
+        }
+      ]
+    },
+    {
+      "row_id": 3635,
+      "omop_concept_id": "44791052",
+      "omop_concept_name": "Allergy testing",
+      "reasoning": "Allergy testing bcs pt-iho-r3 and LongName Pt-Ihokoe 3, laaja, 6-20 antigeenia (broad allergy skin test panel) ; no LOINC allergy skin test panel concept in candidates (only Serum IgE panels and anergy intradermal panel)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4191853",
+          "reason": "SNOMED Allergy screening test as a near-synonym if screening framing is preferred"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Concept is a generic SNOMED procedure/testing term and lacks skin prick test panel specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 3636,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Aspergillus sp Ag [Presence] in Serum concept (only Aspergillus antibodies in Serum, Ag in Tissue, and DNA in Specimen)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3637,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs s-ca12-5 and LongName S -CA 12-5 antigeeni ; [Units/volume] bcs UNIT u/ml and ref ranges <=35 ; in Serum or Plasma bcs S- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3638,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs s-ca12-5 and LongName S -CA 12-5 antigeeni ; [Units/volume] bcs ABOVE 1% BELOW 55% (censored numeric) and value_deciles 8-100 with AF[,35] ; in Serum or Plasma bcs S- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3639,
+      "omop_concept_id": "3037551",
+      "omop_concept_name": "Cancer Ag 125 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 125 bcs s-ca12-5antigeeni ; [Units/volume] bcs UNIT u/ml and value_deciles 7-281 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3640,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs s-ca15-3 and LongName S -CA 15-3 antigeeni ; [Units/volume] bcs UNIT u/ml and AF/AM[,35] ; in Serum or Plasma bcs S- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3641,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs s-ca15-3 and LongName S -CA 15-3 antigeeni ; [Units/volume] bcs ABOVE 7% BELOW 67% (censored numeric) and AF[,35] matching U/ml ; in Serum or Plasma bcs S- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3642,
+      "omop_concept_id": "3006588",
+      "omop_concept_name": "Cancer Ag 15-3 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 15-3 bcs s-ca15-3antigeeni ; [Units/volume] bcs UNIT u/ml and value_deciles 7-45 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3643,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs s-ca19-9 and LongName S -CA 19-9 antigeeni ; [Units/volume] bcs UNIT u/ml and ref ranges <=26 ; in Serum or Plasma bcs S- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3644,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs s-ca19-9 and LongName S -CA 19-9 antigeeni ; [Units/volume] bcs ABOVE 2% BELOW 89% (censored numeric) and value_deciles 3-53 with ref ranges <=26 ; in Serum or Plasma bcs S- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3645,
+      "omop_concept_id": "3022914",
+      "omop_concept_name": "Cancer Ag 19-9 [Units/volume] in Serum or Plasma",
+      "reasoning": "Cancer Ag 19-9 bcs s-ca19-9antigeeni ; [Units/volume] bcs UNIT u/ml and value_deciles 5-571 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3646,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs s-cea and LongName S -Karsinoembryonaalinen antigeeni ; [Mass/volume] bcs UNIT ug/l and ref ranges [0,5] ; in Serum or Plasma bcs S- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3647,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs s-cea and LongName S -Karsinoembryonaalinen antigeeni ; [Mass/volume] bcs BELOW 96% (censored numeric) and ref ranges [0,5] matching ug/l ; in Serum or Plasma bcs S- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3648,
+      "omop_concept_id": "40758310",
+      "omop_concept_name": "Human epididymis protein 4 [Moles/volume] in Serum or Plasma",
+      "reasoning": "Human epididymis protein 4 bcs s-he4 and LongName S -Epididymaalinen antigeeni 4 (HE4) ; [Moles/volume] bcs UNIT pmol/l and AF[,90] ; in Serum or Plasma bcs S- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3649,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs s-humanimmunodeficiencyvirus,antigeenijavast (HIV antigen and antibody) ; [Presence] bcs NEG 87% ; in Serum or Plasma bcs s- prefix (Serum) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "Same test by Immunoassay, which is standard for 4th-gen HIV Ag/Ab screening and has 6.8M records"
+        }
+      ]
+    },
+    {
+      "row_id": 3650,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs s-karsinoembryonaalinenantigeeni ; [Mass/volume] bcs UNIT ug/l and AF/AM[0,5] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3651,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs s-karsinoembryonaalinenantigeeni ; [Mass/volume] bcs AF/AM[0,5] matching Finnish standard ug/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3652,
+      "omop_concept_id": "3005411",
+      "omop_concept_name": "Squamous cell carcinoma Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Squamous cell carcinoma Ag bcs s-scc-ag and LongName S -Squamous cell carsinoma, antigeeni ; [Mass/volume] bcs UNIT ug/l and value_deciles 0.9-6.4 ; in Serum or Plasma bcs S- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3653,
+      "omop_concept_id": "3003479",
+      "omop_concept_name": "Legionella pneumophila Ag [Presence] in Urine",
+      "reasoning": "Legionella pneumophila Ag bcs u-lepnag and LongName U -Legionella pneumophila, antigeeni ; [Presence] bcs POS <1% NEG 91% ; in Urine bcs U- prefix (Urine) ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3654,
+      "omop_concept_id": "3011363",
+      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Urine",
+      "reasoning": "Streptococcus pneumoniae Ag bcs u-pneumokokki,antigeeninosoitus ; [Presence] bcs POS 6% NEG 92% ; in Urine bcs u- prefix (Urine) ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3655,
+      "omop_concept_id": "3016360",
+      "omop_concept_name": "Urobilinogen [Presence] in Urine",
+      "reasoning": "Urobilinogen bcs u-ubg-o and LongName U -Urobilinogeeni (kval) ; [Presence] bcs -o suffix and POS 4% NEG 56% ; in Urine bcs U- prefix (Urine) ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most of the 62 rows in group 78 mapped cleanly (57 mapped, 5 unmapped), covering viral/bacterial antigen tests, tumor markers (CA 125, CA 15-3, CA 19-9, CEA, HE4, SCC-Ag), coagulation factors (Fibrinogen, Protein S free Ag, vWf Ag and activity), HLA-B27, Pepsinogen I, and urine urobilinogen. Five rows could not be mapped cleanly to a LOINC concept: `b-finngen` (3604) is a non-laboratory biobank collection code; `-aspeag` (3595) and `s-aspeag` (3636) had no `Aspergillus sp Ag [Presence] in Specimen` or `in Serum` candidates (the search returned only Aspergillus antibodies, DNA, and tissue stains); `f-virag` (3609) is a generic stool viral antigen screen without a matching generic LOINC candidate. Additionally, `pt-iho-r3` (3635, broad allergy skin test) had no skin-prick allergy panel concept in the candidates and required a coarse SNOMED fallback (`44791052`), and `fs-pepsin1` (3610) lacked a `--fasting` LOINC candidate. Notice also that `ps-adenag` (3632) carries a `Ps-` (pharyngeal) prefix while its `LongName` explicitly clarifies `(NPS-näyte)` (nasopharynx), whereas `ps-infaag` (3633) and `ps-infbag` (3634) lacked `LongName`, creating an ambiguity between `Throat` and `Nasopharynx`."
+}

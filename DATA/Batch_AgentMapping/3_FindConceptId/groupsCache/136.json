@@ -1,0 +1,766 @@
+{
+  "rows": [
+    {
+      "row_id": 5869,
+      "omop_concept_id": "40760251",
+      "omop_concept_name": "CYP2C19 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "CYP2C19 gene allele bcs -cyp2c19 ; [Genotype] Nominal bcs pharmacogenetic subtest with value_missing_p 100 and N[1450] ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs DNA allele test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769150",
+          "reason": "Targeted mutation analysis if the subtest reports mutation presence rather than star-allele diplotype."
+        }
+      ]
+    },
+    {
+      "row_id": 5870,
+      "omop_concept_id": "3041162",
+      "omop_concept_name": "CYP2D6 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "CYP2D6 gene allele bcs -cyp2d6 ; [Genotype] Nominal bcs pharmacogenetic subtest with value_missing_p 100 and N[1450] ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs DNA allele test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049410",
+          "reason": "Targeted mutation analysis if the subtest reports mutation analysis rather than star-allele genotype."
+        }
+      ]
+    },
+    {
+      "row_id": 5871,
+      "omop_concept_id": "1001710",
+      "omop_concept_name": "SLCO1B1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "SLCO1B1 gene targeted mutation analysis bcs -slco1b1 and parsed allele-like values [11..1520] ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs pharmacogenetic DNA test",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259576",
+          "reason": "If only the c.521T>C variant presence is tested."
+        },
+        {
+          "omop_concept_id": "21491545",
+          "reason": "If the subtest reports functional phenotype interpretation."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No SLCO1B1 gene allele [Genotype] concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5872,
+      "omop_concept_id": "40757494",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Blood",
+      "reasoning": "Bilirubin.total bcs b-bil-vt and LongName Bilirubiini ; [Moles/volume] bcs Finnish SI reporting convention (umol/l) ; in Blood bcs b- prefix and Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or value distribution in this row to confirm umol/l, and no rapid/POC qualifier exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 5873,
+      "omop_concept_id": "40769150",
+      "omop_concept_name": "CYP2C19 gene targeted mutation analysis in Blood by Molecular genetics method",
+      "reasoning": "CYP2C19 gene targeted mutation analysis bcs b-cyp2c19 and LongName CYP2C19-geenin alleelit *2 ja *17 ; in Blood bcs b- prefix and veresta ; by Molecular genetics method bcs DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760251",
+          "reason": "If the result is reported as a star-allele genotype."
+        }
+      ]
+    },
+    {
+      "row_id": 5874,
+      "omop_concept_id": "3049410",
+      "omop_concept_name": "CYP2D6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "CYP2D6 gene targeted mutation analysis bcs b-cyp2d6 and LongName CYP2D6-geenin variaatiot ; in Blood or Tissue bcs b- prefix and veresta (no Blood-only candidate) ; by Molecular genetics method bcs DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041162",
+          "reason": "If the result is reported as a star-allele genotype."
+        }
+      ]
+    },
+    {
+      "row_id": 5875,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs UNIT e9/l and deciles [0.05..0.41] with ref [0.01,0.4] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5876,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs b-erybla (19978 Erytroblastit) ; [#/volume] bcs UNIT e9/l and deciles [0..0] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5877,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs UNIT e12/l and deciles [3.84..5.08] with ref [3.9,5.7] ; in Blood bcs b- prefix ; no method bcs poc-tutkimus does not specify automated vs manual",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5878,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs fidd and LongName Fibriinin D-dimeerit ; [Mass/volume] bcs UNIT mg/l and deciles [0.13..0.89] with ref [,0.5] ; in Blood bcs b- prefix ; by Rapid immunoassay bcs -vt and vieritutkimus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5879,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs fidd and LongName Fibriinin D-dimeerit ; [Mass/volume] bcs deciles [0.18..1.82], ref [,0.5] and ABOVE 5%, BELOW 57% ; in Blood bcs b- prefix ; by Rapid immunoassay bcs -vt and vieritutkimus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5880,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Coagulation factor II (F2 / prothrombin) gene mutation analysis concept exists in the candidate list for b-fii-d (B -Protrombiinigeeni, DNA-tutkimus).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5881,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Coagulation factor V (F5) gene mutation analysis concept exists in the candidate list for b-fv-d (B -Hyytymistekija V geeni, DNA-tutkimus).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5882,
+      "omop_concept_id": "3044643",
+      "omop_concept_name": "HFE gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "HFE gene targeted mutation analysis bcs b-hemok-d and LongName Hemokromatoosi ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs -d and DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026898",
+          "reason": "If only HFE p.Cys282Tyr [Presence] is assayed."
+        },
+        {
+          "omop_concept_id": "3027955",
+          "reason": "If the field lists the HFE mutations tested rather than the overall analysis."
+        }
+      ]
+    },
+    {
+      "row_id": 5883,
+      "omop_concept_id": "3048870",
+      "omop_concept_name": "JAK2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "JAK2 gene targeted mutation analysis bcs b-jak2-d and LongName JAK2-geenin mutaatio ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs -d and DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038346",
+          "reason": "If specifically testing V617F mutant/normal ratio, though value_missing_p is 100 and POS/NEG is used."
+        }
+      ]
+    },
+    {
+      "row_id": 5884,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs -k- and LongName Kalium ; [Moles/volume] bcs UNIT mmol/l and deciles [3.5..4.8] with ref [3.3,4.9] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5885,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea and LongName Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles [56..162] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5886,
+      "omop_concept_id": "40762031",
+      "omop_concept_name": "LCT gene mutations found [Type] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "LCT gene mutations found [Type] bcs b-lakt-d and LongName Laktoosi-intoleranssi ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs -d and DNA-tutkimus",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762018",
+          "reason": "LCT gene mutations tested for, though mutations found [Type] better reflects the diagnostic result."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Neither LCT gene targeted mutation analysis nor LCT c.-13910C>T [Presence] is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5887,
+      "omop_concept_id": "40762031",
+      "omop_concept_name": "LCT gene mutations found [Type] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "LCT gene mutations found [Type] bcs b-laktoosi-intoleranssi ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762018",
+          "reason": "LCT gene mutations tested for, though mutations found [Type] better reflects the result."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Neither LCT gene targeted mutation analysis nor LCT c.-13910C>T [Presence] is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5888,
+      "omop_concept_id": "42870546",
+      "omop_concept_name": "LDLR gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method",
+      "reasoning": "LDLR gene mutation analysis limited to known familial mutations bcs b-ldlre-d, LongName LDL-reseptorigeenin mutaatio and POS/NEG reporting ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs -d and DNA-tutkimus",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1176451",
+          "reason": "If full LDLR sequencing is performed rather than targeted familial/founder mutations."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No generic LDLR gene targeted mutation analysis concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5889,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk and LongName Leukosyytit ; [#/volume] bcs UNIT e9/l and deciles [4.9..12.1] with ref [3.4,8.2] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5890,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs UNIT e9/l and deciles [4.7..10.2] with ref [3.4,8.2] ; in Blood bcs b- prefix ; no method bcs poc-tutkimus does not specify automated vs manual",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5891,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs -na- and LongName Natrium ; [Moles/volume] bcs UNIT mmol/l and deciles [131..144] with ref [137,145] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5892,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiili ; [#/volume] bcs UNIT e9/l and deciles [1.17..8.33] with ref [1.5,6.7] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5893,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l and deciles [1.9..6.7] with ref [1.6,6.3] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5894,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l and deciles [2.08..7.25] with ref [1.5,6.7] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5895,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiiliterillistutkimuksena ; [#/volume] bcs UNIT e9/l and deciles [1.83..7.08] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5896,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiiliterillistutkimuksena ; [#/volume] bcs deciles [1.86..6.72] and ref [1.5,6.7] ; in Blood bcs b- prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5897,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-pvk+t (basic blood count + platelets without differential) and value_missing_p 100 ; in Blood bcs b- prefix ; by Automated count bcs only non-differential CBC Blood panel in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Automated count method is not explicitly stated in the code, and osatutkimus B-Morfo indicates a sub-order within a blood morphology study."
+        }
+      ]
+    },
+    {
+      "row_id": 5898,
+      "omop_concept_id": "1259576",
+      "omop_concept_name": "SLCO1B1 gene.c.521T>C [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "SLCO1B1 gene.c.521T>C [Presence] bcs b-slco1b1 and LongName SLCO1B1-geenin c.521T>C variaatio ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5899,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs b-tnt-vt and LongName Troponiini T ; [Mass/volume] bcs deciles [41..172] (ng/l) and BELOW 45% ; in Serum, Plasma or Blood bcs b- prefix ; by Rapid immunoassay bcs -vt and vieritutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Exact Blood specimen and high record count, though without the Rapid immunoassay qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 5900,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trombosyytit ; [#/volume] bcs UNIT e9/l and deciles [162..342] with ref [150,360] ; in Blood bcs b- prefix ; no method bcs poc-tutkimus does not specify automated vs manual",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5901,
+      "omop_concept_id": "3029715",
+      "omop_concept_name": "Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative",
+      "reasoning": "Chromosome analysis.interphase [Interpretation] Narrative bcs bm-fish and value_missing_p 100 ; in Bone marrow bcs bm- prefix ; by FISH bcs fish",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760911",
+          "reason": "Blood or Marrow equivalent if specimen could include blood."
+        },
+        {
+          "omop_concept_id": "40765108",
+          "reason": "General FISH chromosome analysis panel if interphase is not guaranteed."
+        }
+      ]
+    },
+    {
+      "row_id": 5902,
+      "omop_concept_id": "1001873",
+      "omop_concept_name": "DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "DPYD gene targeted mutation analysis bcs dpyd-geeninvarianttientutkimus ; in Blood or Tissue bcs veresta ; by Molecular genetics method bcs varianttien tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36659909",
+          "reason": "If full DPYD gene sequencing is performed rather than targeted variants."
+        }
+      ]
+    },
+    {
+      "row_id": 5903,
+      "omop_concept_id": "3047189",
+      "omop_concept_name": "Immunofixation for 24 hour Urine",
+      "reasoning": "Immunofixation bcs immfix and LongName Immunofiksaatiotutkimus ; for 24 hour Urine bcs du- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049200",
+          "reason": "Narrative variant if always reported as free text."
+        }
+      ]
+    },
+    {
+      "row_id": 5904,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte bcs e-rdw (19976 E-RDW) ; [DistWidth] bcs rdw, UNIT % and deciles [12..15] with ref [0,15] ; in Red Blood Cells bcs e- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5905,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpv+nestepapa,refleksitutkimus and value_missing_p 100 ; Cervix bcs Pap smear target site",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5906,
+      "omop_concept_id": "3037320",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Microscopic observation [Identifier] bcs pad and value_missing_p 100 ; in Specimen bcs generic specimen (no Kidney-specific IF candidate) ; by Immunofluorescence bcs -if and LongName immunofluoresenssitutkimus",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a Kidney-specific immunofluorescence observation concept; Specimen is broader than Ki- (Kidney)."
+        }
+      ]
+    },
+    {
+      "row_id": 5907,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroli/lipidit osatutkimus ; [Moles/volume] bcs UNIT mmol/l and deciles [3.6..6.2] ; in Serum or Plasma bcs routine chemistry lipid subtest (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015548",
+          "reason": "Specimen is unspecified in the code string, though routine lipids are Serum or Plasma."
+        }
+      ]
+    },
+    {
+      "row_id": 5908,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list does not contain Microscopic observation [Identifier] in Tissue by Immune stain for kudosnayte,immunohistokemiallinentutkimus.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5909,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs p-bil-vt and analyte_meaning Bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles [21..103] with ref [,20] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5910,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs p-bil-vt and analyte_meaning Bilirubiini ; [Moles/volume] bcs ref [,20] (umol/l) and BELOW 100% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5911,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd-vt and analyte_meaning Fibriinin D-dimeerit ; [Mass/volume] bcs UNIT mg/l and deciles [0.16..2] ; in Platelet poor plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052648",
+          "reason": "Platelet poor plasma by Immunoassay.FEU (target_unit mg/L)."
+        },
+        {
+          "omop_concept_id": "42870366",
+          "reason": "Captures the -vt rapid immunoassay method, though in Blood rather than Plasma."
+        },
+        {
+          "omop_concept_id": "37172928",
+          "reason": "SNOMED D-dimer mass concentration in plasma without FEU/PPP assumptions."
+        }
+      ]
+    },
+    {
+      "row_id": 5912,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs p-k-vt and analyte_meaning Kalium ; [Moles/volume] bcs deciles [3.4..4.5] and ref [3.5,4.8] (UNIT 1 is erroneous) ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5913,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs p-k-vt and analyte_meaning Kalium ; [Moles/volume] bcs UNIT mmol/l and deciles [3.4..4.5] with ref [3.5,4.8] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5914,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs p-krea-vt and analyte_meaning Kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles [50..137] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5915,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs p-krea-vt and analyte_meaning Kreatiniini ; [Moles/volume] bcs deciles [53..153] and ref [50,100] (umol/l) ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5916,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs p-na-vt and analyte_meaning Natrium ; [Moles/volume] bcs UNIT mmol/l and deciles [134..144] with ref [137,144] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5917,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs p-na-vt and analyte_meaning Natrium ; [Moles/volume] bcs deciles [132..144] and ref [137,144] (mmol/l) ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5918,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs p-tnt-vt and analyte_meaning Troponiini T ; [Mass/volume] bcs UNIT ng/l and deciles [43..233] with ref [0,50] (not high-sensitivity) ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs -vt and vieritutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Exact Serum or Plasma specimen and high record count, though without the Rapid immunoassay qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 5919,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs p-tnt-vt and analyte_meaning Troponiini T ; [Mass/volume] bcs ref [0,50] (ng/l) and BELOW 98% (not high-sensitivity) ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs -vt and vieritutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Exact Serum or Plasma specimen and high record count, though without the Rapid immunoassay qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 5920,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs p-troponiinit ; [Mass/volume] bcs ref [,50] (ng/l) and BELOW 99% (not high-sensitivity) ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs pikatutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Exact Serum or Plasma specimen and high record count, though without the Rapid immunoassay qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 5921,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs p-troponiinit ; [Mass/volume] bcs BELOW 100% ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs vieritesti",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Exact Serum or Plasma specimen and high record count, though without the Rapid immunoassay qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 5922,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs pt-gfreepinosatutkimus (Pt-GFReEPI) ; [Volume Rate/Area] /1.73 sq M bcs deciles [67..109] (ml/min/1.73m2) ; in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI) bcs eepi",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "36303797",
+          "reason": "If explicitly calculated using the non-black CKD-EPI term."
+        },
+        {
+          "omop_concept_id": "1619025",
+          "reason": "If calculated using the 2021 race-free CKD-EPI equation."
+        }
+      ]
+    },
+    {
+      "row_id": 5923,
+      "omop_concept_id": "44817193",
+      "omop_concept_name": "Complement activity panel - Serum or Plasma",
+      "reasoning": "Complement activity panel bcs s-c-def, LongName Komplementti, puutostutkimus and value_missing_p 100 ; Serum or Plasma bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4105757",
+          "reason": "SNOMED Complement assay if not specifically a functional activity panel."
+        },
+        {
+          "omop_concept_id": "3045774",
+          "reason": "Complement profile panel [Mass/volume] if quantifying complement proteins."
+        }
+      ]
+    },
+    {
+      "row_id": 5924,
+      "omop_concept_id": "3037756",
+      "omop_concept_name": "Immunofixation for Serum or Plasma",
+      "reasoning": "Immunofixation bcs s-immfix and LongName Immunofiksaatiotutkimus ; for Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038222",
+          "reason": "Protein Fractions [Interpretation] in Serum or Plasma by Immunofixation."
+        },
+        {
+          "omop_concept_id": "3052992",
+          "reason": "Narrative variant if always reported as narrative text."
+        }
+      ]
+    },
+    {
+      "row_id": 5925,
+      "omop_concept_id": "3037756",
+      "omop_concept_name": "Immunofixation for Serum or Plasma",
+      "reasoning": "Immunofixation bcs s-immunofiksaatiotutkimus ; for Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038222",
+          "reason": "Protein Fractions [Interpretation] in Serum or Plasma by Immunofixation."
+        },
+        {
+          "omop_concept_id": "3052992",
+          "reason": "Narrative variant if always reported as narrative text."
+        }
+      ]
+    },
+    {
+      "row_id": 5926,
+      "omop_concept_id": "3037320",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Microscopic observation [Identifier] bcs pad and value_missing_p 100 ; in Specimen bcs generic specimen (no Skin-specific IF candidate) ; by Immunofluorescence bcs -if and LongName immunofluoresenssitutkimus",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a Skin-specific immunofluorescence observation concept; Specimen is broader than Sk- (Skin)."
+        }
+      ]
+    },
+    {
+      "row_id": 5927,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs BELOW 96% ; in Serum, Plasma or Blood bcs veri ; by Rapid immunoassay bcs pikatesti",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Exact Blood specimen and high record count, though without the Rapid immunoassay qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 5928,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list only contains organ-specific fine needle aspirate concepts (Breast, Thyroid, Lymph node, etc.) and lacks a generic Fine needle aspirate concept for ts-fnab (Ts-Ohutneulabiopsiatutkimus).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5929,
+      "omop_concept_id": "3004053",
+      "omop_concept_name": "ERBB2 gene duplication [Presence] in Tissue by FISH",
+      "reasoning": "ERBB2 gene duplication [Presence] bcs ts-her2ish, LongName HER-2, onkogeeni and value_missing_p 100 ; in Tissue bcs ts- prefix ; by FISH bcs ish and ISH-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44816777",
+          "reason": "ERBB2 duplication panel if multiple ISH parameters are reported."
+        },
+        {
+          "omop_concept_id": "3032386",
+          "reason": "If reported as ERBB2/CEP17 ratio."
+        }
+      ]
+    },
+    {
+      "row_id": 5930,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list does not contain Microscopic observation [Identifier] in Tissue by Immune stain for ts-pad-ih (Ts-Kudosnayte, immunohistokemiallinen tutkimus).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5931,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list does not contain Microscopic observation [Identifier] in Tissue by In situ hybridization for ts-pad-ish (Ts-Kudosnayte, in situ-hybridisaatiotutkimus).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5932,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list does not contain Microscopic observation [Identifier] in Tissue by Frozen section for ts-padpika (Ts-Kudoksen pikaleiketutkimus).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5933,
+      "omop_concept_id": "3000481",
+      "omop_concept_name": "Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",
+      "reasoning": "Estrogen+Progesterone receptor Ag [Presence] bcs ts-res and LongName Reseptoritutkimus (standard ER/PR pathology test) ; in Tissue bcs ts- prefix ; by Immune stain bcs immunohistochemistry of tissue hormone receptors",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code name Reseptoritutkimus does not explicitly name Estrogen+Progesterone."
+        }
+      ]
+    },
+    {
+      "row_id": 5934,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs Finnish SI reporting (mU/l) ; in Serum or Plasma bcs routine chemistry (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or values present, specimen is unstated, and refleksointitutkimus indicates a reflex protocol/order."
+        }
+      ]
+    },
+    {
+      "row_id": 5935,
+      "omop_concept_id": "3017704",
+      "omop_concept_name": "Immunofixation for Urine",
+      "reasoning": "Immunofixation bcs u-immfix and LongName Immunofiksaatiotutkimus ; for Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034212",
+          "reason": "Protein Fractions [Interpretation] in Urine by Immunofixation."
+        },
+        {
+          "omop_concept_id": "3053294",
+          "reason": "Narrative variant if always reported as narrative text."
+        }
+      ]
+    }
+  ],
+  "reflection": "Most routine chemistry, hematology, point-of-care, and pharmacogenetic rows in group 136 mapped cleanly (59 of 67 rows), aided by strong `value_deciles`, `reference_ranges`, and `pos_neg_p` evidence (for example, `p-k-vt` row 5912 had an erroneous unit `1` overridden by mmol/L values, and the Troponin T POC rows 5899 and 5918-5921 had `ng/l` cutoffs at `50` and high `BELOW` percentages ruling out high-sensitivity assays). Eight rows could not be mapped due to specific gaps in the candidate list: `b-fii-d` (5880) and `b-fv-d` (5881) lacked Factor II and Factor V gene mutation concepts; `ts-fnab` (5928) lacked a generic fine-needle aspirate observation concept (only organ-specific FNAs were retrieved); and pathology stain/method concepts for `kudosnäyte,immunohistokemiallinentutkimus` (5908), `ts-pad-ih` (5930), `ts-pad-ish` (5931), and `ts-padpika` (5932) (`by Immune stain`, `by In situ hybridization`, `by Frozen section`) were absent from the pooled candidates despite accurate guesses. Minor candidate gaps also lowered certainty on `-slco1b1` (5871, no `allele [Genotype]` concept), `b-lakt-d` (5886-5887, no `LCT gene targeted mutation analysis` or `c.-13910C>T`), `b-ldlre-d` (5888, only familial/sequencing/MLPA variants), and `ki-pad-if`/`sk-pad-if` (5906, 5926, requiring fallback to `in Specimen by Immunofluorescence`)."
+}

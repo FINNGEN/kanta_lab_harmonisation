@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "row_id": 5133,
+      "loinc_name_guess": "Cardiopulmonary exercise test panel"
+    },
+    {
+      "row_id": 5134,
+      "loinc_name_guess": "Exercise stress test"
+    },
+    {
+      "row_id": 5135,
+      "loinc_name_guess": "Chronic kidney disease risk [Interpretation]"
+    },
+    {
+      "row_id": 5136,
+      "loinc_name_guess": "Chronic kidney disease risk [Interpretation]"
+    },
+    {
+      "row_id": 5137,
+      "loinc_name_guess": "Surgical pathology study in Tissue"
+    },
+    {
+      "row_id": 5138,
+      "loinc_name_guess": "Nitric oxide in Exhaled gas"
+    },
+    {
+      "row_id": 5139,
+      "loinc_name_guess": "Peak expiratory flow [Volume/time]"
+    },
+    {
+      "row_id": 5140,
+      "loinc_name_guess": "Peak expiratory flow panel"
+    },
+    {
+      "row_id": 5141,
+      "loinc_name_guess": "Pathology study in Muscle"
+    },
+    {
+      "row_id": 5142,
+      "loinc_name_guess": "Pathology study in Colon"
+    },
+    {
+      "row_id": 5143,
+      "loinc_name_guess": "Pathology study in Colon"
+    }
+  ],
+  "reflection": "This group consists entirely of `evidence_level` = `name` rows with virtually 100% missing numeric values, covering clinical physiology studies (`klr-spie`, `klr-tje`, `no-ex`, `pef`, `pef-pa`), pathology/biopsy orders (`kudosnäyte1-3biopsiaa`, `pt-biops-l`, `ts-colseul`, `ts-kolonoskopianäyte,suolisto-syöpäseulonta`), and derived risk assessments (`krooninenmunuaistenvajaatoimintariski`). Key ambiguities: (1) Pathology specimen/procedure codes lack detailed specimen site or report structure, and `pt-biops-l` surprisingly shows `NEG 92%` in `pos_neg_p` despite being a muscle biopsy study; (2) `krooninenmunuaistenvajaatoimintariski,vertailu` appears to be a comparison/follow-up variant of CKD risk assessment, which LOINC typically does not distinguish from the base interpretation concept; (3) `klr-spie`, `klr-tje`, and `pef-pa` are multi-parameter physiological/monitoring studies where it is ambiguous whether LOINC maps them as a study/panel or an overall interpretation. Including text-report snippets or sub-component codes when `value_missing_p` is 100% would substantially improve mapping precision for clinical physiology and pathology records."
+}

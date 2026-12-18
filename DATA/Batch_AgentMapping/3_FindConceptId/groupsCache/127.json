@@ -1,0 +1,498 @@
+{
+  "rows": [
+    {
+      "row_id": 5547,
+      "omop_concept_id": "3022174",
+      "omop_concept_name": "Leukocytes [#/volume] in Body fluid",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME ; [#/volume] bcs UNIT e6/l and values [133..79300] ; in Body fluid bcs no specimen prefix before hyphen and high values fit body fluid",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is stated in -leuk; mapped to generic Body fluid based on e6/l magnitude"
+        }
+      ]
+    },
+    {
+      "row_id": 5548,
+      "omop_concept_id": "3023487",
+      "omop_concept_name": "Leukocytes [#/volume] in Peritoneal fluid",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and As-Leukosyytit ; [#/volume] bcs UNIT e6/l and values [60..2312] ; in Peritoneal fluid bcs as- prefix meaning Ascitic fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5549,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and B -Leukosyytit ; [#/volume] bcs UNIT e9/l, values [4.4..11.6], and ref [3.4,8.2] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5550,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and B -Leukosyytit ; [#/volume] bcs values [4.7..9.7] contradict UNIT g/l (0% share) and match 10^9/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5551,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and B -Leukosyytit ; [#/volume] bcs ref ranges AF[3.4,8.2] and MM[4.5,13] match 10^9/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5552,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs UNIT e9/l, values [4.4..11.3], and ref [3.4,8.2] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5553,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs ref range AF[3.4,8.2] matches 10^9/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5554,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and analyte Leukosyytit ; [#/volume] bcs UNIT e9/l, values [4.8..12.3], and ref [4,10] ; in Blood bcs cb- prefix (Capillary blood not in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "cb- specifies Capillary blood, but Leukocytes [#/volume] in Capillary blood is absent from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5555,
+      "omop_concept_id": "3051232",
+      "omop_concept_name": "Leukocytes [#/volume] in Dialysis fluid",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and Di-Leukosyytit ; [#/volume] bcs UNIT e6/l and values [5..3298] ; in Dialysis fluid bcs di- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5556,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit in TEST_NAME ; [#/volume] bcs UNIT e6/l, values [1.4..74.4], and ref [0,18] ; in Urine bcs virtsa in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5557,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and analyte Leukosyytit ; [#/volume] bcs UNIT e9/l, values [4.5..10.4], and ref [3.4,8.2] ; in Blood bcs fb- prefix (fasting variant not in candidates)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5558,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and analyte Leukosyytit ; [#/volume] bcs ref range AF[3.4,8.2] matches 10^9/L ; in Blood bcs fb- prefix (fasting variant not in candidates)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5559,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs UNIT e9/l, values [4.5..10.3], and ref [3.4,8.2] ; in Blood bcs fb- prefix (fasting variant not in candidates)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5560,
+      "omop_concept_id": "3002766",
+      "omop_concept_name": "Leukocytes [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and Fl-Leukosyytit ; [Presence] bcs value_missing_p 100 and POS 38% NEG 11% ; in Vaginal fluid bcs fl- prefix meaning Vaginal discharge ; by Wet preparation bcs only methodless vaginal fluid candidate is absent",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046986",
+          "reason": "ABOVE 4% and BELOW 36% in pos_neg_p could reflect thresholded semi-quantitative [#/area] counts per field"
+        }
+      ]
+    },
+    {
+      "row_id": 5561,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and analyte Leukosyytit ; [#/volume] bcs UNIT e6/l and values [0.5..69.2] ; in Urine bcs no specimen in code but ref [0,10] e6/l is standard for urine leukocytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022174",
+          "reason": "Specimen is not stated in TEST_NAME, though [0,10] e6/l reference range specifically points to Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 5562,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and analyte Leukosyytit ; [#/volume] bcs ABOVE 88% and ref [0,10] ; in Urine bcs no specimen in code but ref [0,10] is standard for urine leukocytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022174",
+          "reason": "Specimen is not stated in TEST_NAME, though [0,10] reference range points to Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 5563,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and analyte Leukosyytit (kval) ; [Presence] bcs -o suffix, value_missing_p 100, and POS 23% NEG 77% ; in Urine bcs no specimen in code but plain in Specimen is absent from candidates and POS/NEG distribution matches u-leuk-o",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029474",
+          "reason": "Uses unspecified Specimen, though adds unstated method Wet preparation"
+        },
+        {
+          "omop_concept_id": "43054906",
+          "reason": "Uses unspecified Specimen, though adds unstated method Gram stain"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in leuk-o and plain Leukocytes [Presence] in Specimen is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 5564,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs UNIT e6/l and values [0.4..108.4] ; in Urine bcs no specimen in code but ref [0,10] e6/l is standard for urine leukocytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022174",
+          "reason": "Specimen is not stated in TEST_NAME, though [0,10] e6/l reference range points to Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 5565,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs UNIT e9/l and values [4.6..10.4] ; in Blood bcs no specimen in code but ref [3.4,8.2] e9/l is standard for blood leukocytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in TEST_NAME, though [3.4,8.2] e9/l reference range uniquely fits Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5566,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs values [2..10.4] and ref [3.4,8.2] ; in Blood bcs no specimen in code but ref [3.4,8.2] fits blood leukocytes",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in TEST_NAME and UNIT is empty, inferred from [3.4,8.2] reference range"
+        }
+      ]
+    },
+    {
+      "row_id": 5567,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [Presence] bcs (kval), UNIT estimate, and coded values [0..0] with N[1325] ; in Urine bcs no specimen in code, plain in Specimen absent from candidates, and pattern matches u-leukosyytit(kval)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029474",
+          "reason": "Uses unspecified Specimen, though adds unstated method Wet preparation"
+        },
+        {
+          "omop_concept_id": "3000348",
+          "reason": "If this qualitative leukocyte test is a urine dipstick, it measures leukocyte esterase"
+        }
+      ]
+    },
+    {
+      "row_id": 5568,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [Presence] bcs (kval), POS 79% NEG 13% (92%), and ordinal values [1..3] ; in Urine bcs no specimen in code, plain in Specimen absent from candidates, and pattern matches u-leukosyytit(kval)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029474",
+          "reason": "Uses unspecified Specimen, though adds unstated method Wet preparation"
+        },
+        {
+          "omop_concept_id": "3000348",
+          "reason": "If this qualitative leukocyte test is a urine dipstick, it measures leukocyte esterase"
+        }
+      ]
+    },
+    {
+      "row_id": 5569,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs UNIT e9/l and values [4.9..10.9] ; in Blood bcs verestä in TEST_NAME (no rapid-test method variant exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5570,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs UNIT e9/l, values [4.5..12.1], and ref [3.4,8.2] ; in Blood bcs verestä in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5571,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs UNIT e6/l, values [0.6..589.4], and ref [0,10] ; in Urine bcs virtsa in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5572,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs UNIT e6/l, values [0.5..437.5], and ref [,10] ; in Urine bcs virtsasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5573,
+      "omop_concept_id": "3016543",
+      "omop_concept_name": "Leukocytes [#/volume] in Cerebral spinal fluid",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and Li-Leukosyytit ; [#/volume] bcs UNIT e6/l, values [0..60], and ref [0,5] ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5574,
+      "omop_concept_id": "3016543",
+      "omop_concept_name": "Leukocytes [#/volume] in Cerebral spinal fluid",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and Li-Leukosyytit ; [#/volume] bcs values [0..25], ref [0,5], and BELOW 49% ; in Cerebral spinal fluid bcs li- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5575,
+      "omop_concept_id": "3029856",
+      "omop_concept_name": "Leukocytes [#/volume] in Peritoneal dialysis fluid",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and Pd-Leukosyytit ; [#/volume] bcs UNIT e6/l and values [10..4194] ; in Peritoneal dialysis fluid bcs pd- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5576,
+      "omop_concept_id": "3023199",
+      "omop_concept_name": "Leukocytes [#/volume] in Pleural fluid",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and Pf-Leukosyytit ; [#/volume] bcs UNIT e6/l, values [133..4999], and ref [0,1000] ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5577,
+      "omop_concept_id": "3022174",
+      "omop_concept_name": "Leukocytes [#/volume] in Body fluid",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and Se-Leukosyytit ; [#/volume] bcs UNIT e6/l and values [10..5801] ; in Body fluid bcs se- prefix meaning Secretion",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5578,
+      "omop_concept_id": "3000475",
+      "omop_concept_name": "Leukocytes [#/volume] in Synovial fluid",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and Sy-Leukosyytit ; [#/volume] bcs UNIT e6/l, values [109..37560], and ref [10,200] ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5579,
+      "omop_concept_id": "3000475",
+      "omop_concept_name": "Leukocytes [#/volume] in Synovial fluid",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and Sy-Leukosyytit ; [#/volume] bcs values [100..27570] and ref [10,200] ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5580,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and U -Leukosyytit ; [#/volume] bcs UNIT e6/l, values [0.8..277.3], and ref [0,10] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5581,
+      "omop_concept_id": "1092217",
+      "omop_concept_name": "Leukocytes [#/area] in Urine sediment",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and U -Leukosyytit ; [#/area] bcs UNIT u/field, values [0..10], and ref [0,5] ; in Urine sediment bcs u- prefix with u/field microscopy units; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035583",
+          "reason": "Much higher record_count (76M) and ref [0,5] u/field fits HPF, though Microscopy high power field is not stated in code"
+        },
+        {
+          "omop_concept_id": "3051014",
+          "reason": "Also reports [#/area] in /[HPF] if automated sediment microscopy was used"
+        }
+      ]
+    },
+    {
+      "row_id": 5582,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and U -Leukosyytit ; [#/volume] bcs ref [0,10], H[7433], and ABOVE 46% ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045414",
+          "reason": "UNIT is empty and 23% of results are written as POS/NEG"
+        }
+      ]
+    },
+    {
+      "row_id": 5583,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and U -Leukosyytit (kval) ; [Presence] bcs -o suffix, UNIT estimate, and coded values [0..0] with N[5718] ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "In practice U-Leuk-O is often performed as a urine test strip leukocyte esterase test, though TEST_NAME does not state esterase or strip"
+        }
+      ]
+    },
+    {
+      "row_id": 5584,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and U -Leukosyytit (kval) ; [Presence] bcs -o suffix, UNIT form, ordinal values [0..2], and ref AM[0,0] ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "In practice U-Leuk-O is often performed as a urine test strip leukocyte esterase test, though TEST_NAME does not state esterase or strip"
+        }
+      ]
+    },
+    {
+      "row_id": 5585,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME and U -Leukosyytit (kval) ; [Presence] bcs -o suffix, value_missing_p 81.67, POS 30% NEG 61%, and ordinal values [0..3] ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "In practice U-Leuk-O is often performed as a urine test strip leukocyte esterase test, though TEST_NAME does not state esterase or strip"
+        }
+      ]
+    },
+    {
+      "row_id": 5586,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs UNIT e6/l, values [0.5..379.8], and ref [0,10] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5587,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [#/volume] bcs ABOVE 74%, values [0..567], and ref [0,10] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5588,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [Presence] bcs (kval), UNIT estimate, and coded values [0..0] with N[272] ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "In practice qualitative urine leukocyte screening is often performed by test strip leukocyte esterase"
+        }
+      ]
+    },
+    {
+      "row_id": 5589,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [Presence] bcs (kval), value_missing_p 85.59, POS 44% NEG 56%, and ordinal values [1..3] ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "In practice qualitative urine leukocyte screening is often performed by test strip leukocyte esterase"
+        }
+      ]
+    },
+    {
+      "row_id": 5590,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [Presence] bcs kval in TEST_NAME, value_missing_p 100, and POS 28% NEG 71% ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "In practice qualitative urine leukocyte screening is often performed by test strip leukocyte esterase"
+        }
+      ]
+    },
+    {
+      "row_id": 5591,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs leukosyytit in TEST_NAME ; [Presence] bcs laus (statement), POS 40% NEG 44% (84%), and ordinal values [1..3] ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "In practice qualitative urine leukocyte screening is often performed by test strip leukocyte esterase"
+        }
+      ]
+    },
+    {
+      "row_id": 5592,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs urine test strip leukocytes detect esterase ; [Presence] bcs value_missing_p 93.14, POS 49% NEG 30%, and ordinal values [1..4] ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045414",
+          "reason": "Matches the literal analyte name Leukocytes [Presence] in Urine without test strip method"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 46 rows in group 127 were mapped, covering leukocyte counts across blood, urine, CSF, peritoneal, pleural, synovial, dialysis, peritoneal dialysis, vaginal, and unspecified body fluids, plus one urine erythrocyte row (5556). Several gaps in the candidate list stood out: `Leukocytes [#/volume] in Capillary blood` (for 5554 `cb-leuk`), `Leukocytes [#/volume] in Blood --fasting` (for 5557-5559 `fb-leuk`/`fb-leukosyytit`), and a methodless `Leukocytes [Presence] in Specimen` (for prefixless qualitative rows 5563, 5567, 5568) were not present in the candidates. For prefixless `leuk` / `leukosyytit` rows (5561, 5562, 5564-5566), `reference_ranges` (`[0,10]` e6/l vs `[3.4,8.2]` e9/l) cleanly separated urine from blood. For 5550 (`b-leuk`, `g/l`), the value distribution `[4.7..9.7]` exposed the `0%`-share `g/l` unit as a data-entry error. For 5583, 5584, and 5588 (`estimate`/`form` units with coded `0` values), recognizing that `0` represents negative rather than a numeric concentration prevented misclassifying qualitative `-O` tests as quantitative."
+}

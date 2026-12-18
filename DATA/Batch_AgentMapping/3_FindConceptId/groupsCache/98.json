@@ -1,0 +1,270 @@
+{
+  "rows": [
+    {
+      "row_id": 4427,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erblas in b-erblas ; [#/volume] bcs UNIT e9/l ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4428,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erblas in b-erblas ; [#/volume] bcs standard Finnish reporting for B- erythroblasts despite missing unit and values ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034708",
+          "reason": "Missing unit and values cannot strictly exclude a leukocyte ratio, though B- prefix normally indicates #/volume."
+        }
+      ]
+    },
+    {
+      "row_id": 4429,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erblast in b-erblast ; [#/volume] bcs UNIT e9/l ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4430,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erblast in b-erblast ; [#/volume] bcs BELOW 97% confirms quantitative censored result and B- erythroblasts are standardly 10^9/L in Finland ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034708",
+          "reason": "Unit is missing so a ratio cannot be completely excluded, though B- prefix normally denotes #/volume."
+        }
+      ]
+    },
+    {
+      "row_id": 4431,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erytroblasti in b-erytroblasti ; [#/volume] bcs UNIT e9/l and reference_ranges [,0.02] ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4432,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erytroblastit in b-erytroblastit ; [#/volume] bcs UNIT e9/l and reference_ranges [,0.02] ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4433,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erytroblastit in b-erytroblastit ; [#/volume] bcs reference_ranges [,0.02] matching 10^9/L ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4434,
+      "omop_concept_id": "3007238",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood by Automated count",
+      "reasoning": "Nucleated erythrocytes bcs erytroblastit in TEST_NAME ; [#/volume] bcs absoluuttiset in TEST_NAME and UNIT e9/l ; in Blood bcs b- prefix ; by Automated count bcs automaattidiffi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4435,
+      "omop_concept_id": "3007238",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood by Automated count",
+      "reasoning": "Nucleated erythrocytes bcs erytroblastit in TEST_NAME ; [#/volume] bcs absoluuttiset in TEST_NAME and numeric deciles with BELOW 49% ; in Blood bcs b- prefix ; by Automated count bcs automaattidiffi in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and value_deciles are all 0, though absoluuttiset in TEST_NAME directly indicates #/volume."
+        }
+      ]
+    },
+    {
+      "row_id": 4436,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs ekg,24hrekisteröinti denotes a 24-hour EKG recording ; no unit or values present",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013512",
+          "reason": "More generic EKG study concept if 24-hour recording is not specifically ambulatory Holter."
+        }
+      ]
+    },
+    {
+      "row_id": 4437,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg-te and LongName EKG, telemetria ; no telemetry-specific EKG monitoring concept in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010479",
+          "reason": "Telemetry is continuous rhythm monitoring like Holter, though typically inpatient rather than ambulatory."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a specific inpatient telemetry EKG study/monitoring concept."
+        }
+      ]
+    },
+    {
+      "row_id": 4438,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erblast in TEST_NAME ; [#/volume] bcs value_deciles [0..0] with BELOW 24% detection limit ; in Blood bcs standard specimen for erythroblasts though no specimen stated in code ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034708",
+          "reason": "Without a unit or specimen prefix, a leukocyte ratio cannot be ruled out."
+        }
+      ]
+    },
+    {
+      "row_id": 4439,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erytroblastit in TEST_NAME ; [#/volume] bcs UNIT e9/l and reference_ranges [,0.02] ; in Blood bcs no specimen stated in code, inferred from [,0.02] reference range ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028129",
+          "reason": "Specimen prefix is omitted from erytroblastit, though [,0.02] matches standard blood reference ranges."
+        }
+      ]
+    },
+    {
+      "row_id": 4440,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs erytroblastit in TEST_NAME ; [#/volume] bcs reference_ranges [,0.02] ; in Blood bcs no specimen stated in code, inferred from [,0.02] reference range ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028129",
+          "reason": "Specimen prefix is omitted from erytroblastit, though [,0.02] matches standard blood reference ranges."
+        }
+      ]
+    },
+    {
+      "row_id": 4441,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs l- prefix and erblast in l-erblast plus UNIT u/100leuk ; [Ratio] bcs UNIT u/100leuk and integer value_deciles [1..9] ; in Blood bcs standard system for blood leukocyte differential ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4442,
+      "omop_concept_id": "3003985",
+      "omop_concept_name": "Beta hydroxybutyrate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Beta hydroxybutyrate bcs ohbutyr and LongName P -Beeta-hydroksibutyraatti ; [Moles/volume] bcs UNIT mmol/l and reference_ranges [0,0.3] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4443,
+      "omop_concept_id": "3023530",
+      "omop_concept_name": "17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "17-Hydroxyprogesterone bcs 17hprog and LongName S -Hydroksiprogesteroni (17-) ; [Moles/volume] bcs UNIT nmol/l and value_deciles [0.6..81] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4444,
+      "omop_concept_id": "3030136",
+      "omop_concept_name": "5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma",
+      "reasoning": "5-Hydroxyindoleacetate bcs 5hiaa and LongName S-Hydroksi-indolyyliasetaatti (5-) ; [Moles/volume] bcs UNIT nmol/l and reference_ranges [0,123] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4445,
+      "omop_concept_id": "3016616",
+      "omop_concept_name": "Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma",
+      "reasoning": "Dehydroepiandrosterone sulfate (DHEA-S) bcs dheas and LongName S -Dehydroepiandrosteroni, sulfaatti ; [Moles/volume] bcs UNIT umol/l and reference_ranges [1.7,9.2]/[3.5,11.6] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4446,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs epo and LongName S -Erytropoietiini ; [Units/volume] bcs UNIT iu/l and reference_ranges [4.3,29] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4447,
+      "omop_concept_id": "3024172",
+      "omop_concept_name": "Erythropoietin (EPO) [Units/volume] in Serum or Plasma",
+      "reasoning": "Erythropoietin (EPO) bcs epo and LongName S -Erytropoietiini ; [Units/volume] bcs UNIT u/l and reference_ranges [5.4,21.8] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4448,
+      "omop_concept_id": "3022756",
+      "omop_concept_name": "Ceruloplasmin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ceruloplasmin bcs kerulo and LongName S -Keruloplasmiini ; [Mass/volume] bcs UNIT g/l and reference_ranges [0.16,0.45]/[0.22,0.48] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4449,
+      "omop_concept_id": "3022756",
+      "omop_concept_name": "Ceruloplasmin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ceruloplasmin bcs kerulo and LongName S -Keruloplasmiini ; [Mass/volume] bcs UNIT mg/l and reference_ranges [200,600] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4450,
+      "omop_concept_id": "3017115",
+      "omop_concept_name": "Methotrexate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methotrexate bcs mtx and LongName S -Metotreksaatti ; [Moles/volume] bcs UNIT umol/l and value_deciles [0.09..6.8] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4451,
+      "omop_concept_id": "3017115",
+      "omop_concept_name": "Methotrexate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Methotrexate bcs mtx and LongName S -Metotreksaatti ; [Moles/volume] bcs BELOW 53% confirms quantitative censored results and Finnish S-MTX is standardly reported in umol/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004187",
+          "reason": "Unit is absent, so mass concentration (mg/L) cannot be strictly excluded without numeric values."
+        }
+      ]
+    },
+    {
+      "row_id": 4452,
+      "omop_concept_id": "3048469",
+      "omop_concept_name": "10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma",
+      "reasoning": "10-Hydroxycarbazepine bcs ohkarba and LongName S -Hydroksikarbatsepiini (10-) ; [Moles/volume] bcs UNIT umol/l and reference_ranges [30,160] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4453,
+      "omop_concept_id": "3048469",
+      "omop_concept_name": "10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma",
+      "reasoning": "10-Hydroxycarbazepine bcs ohkarba and LongName S -Hydroksikarbatsepiini (10-) ; [Moles/volume] bcs value_deciles [25..105] and reference_ranges [30,120] matching umol/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 27 rows in group 98 were mapped, mostly with high certainty. The erythroblast codes (`b-erblas`, `b-erblast`, `b-erytroblasti*`, `erblast`, `erytroblastit`, `l-erblast`) cleanly separated into `Nucleated erythrocytes [#/volume] in Blood` (plain or `by Automated count` only when `automaattidiffi` appeared in `b-erytroblastit,absoluuttiset,automaattidiffi`) and `Nucleated erythrocytes/Leukocytes [Ratio] in Blood` for `l-erblast` (`u/100leuk`). Chemistry/TDM rows (`p-ohbutyr`, `s-17hprog`, `s-5hiaa`, `s-dheas`, `s-epo`, `s-kerulo`, `s-mtx`, `s-ohkarba`) all had exact `in_target` LOINC matches; for unitless rows (`4430`, `4451`, `4453`), `pos_neg_p` `BELOW` percentages and reference ranges helped confirm quantitative scale and molar units. The main gap was the two EKG procedure rows: `ekg,24hrekisteröinti` mapped well to `Ambulatory cardiac rhythm monitor (Holter) study` despite the earlier pass guessing a panel (`24 hour EKG panel`), whereas `ekg-te` (`EKG, telemetria`) had no telemetry-specific concept in the candidate list and had to fall back to generic `EKG study` with low certainty."
+}

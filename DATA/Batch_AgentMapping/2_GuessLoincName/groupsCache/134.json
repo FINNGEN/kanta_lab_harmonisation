@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "row_id": 5823,
+      "loinc_name_guess": "Pathology study in Bone marrow"
+    },
+    {
+      "row_id": 5824,
+      "loinc_name_guess": "Pathology study in Bone"
+    },
+    {
+      "row_id": 5825,
+      "loinc_name_guess": "Pathology study in Stomach"
+    },
+    {
+      "row_id": 5826,
+      "loinc_name_guess": "Pathology study in Heart"
+    },
+    {
+      "row_id": 5827,
+      "loinc_name_guess": "Pathology study in Skin"
+    },
+    {
+      "row_id": 5828,
+      "loinc_name_guess": "Pathology study in Kidney"
+    },
+    {
+      "row_id": 5829,
+      "loinc_name_guess": "Pathology study in Colon"
+    },
+    {
+      "row_id": 5830,
+      "loinc_name_guess": "Pathology study in Colon"
+    },
+    {
+      "row_id": 5831,
+      "loinc_name_guess": "Pathology study in Cervix"
+    },
+    {
+      "row_id": 5832,
+      "loinc_name_guess": "Pathology study in Lymph node"
+    },
+    {
+      "row_id": 5833,
+      "loinc_name_guess": "Pathology study in Liver"
+    },
+    {
+      "row_id": 5834,
+      "loinc_name_guess": "Pathology study in Muscle"
+    },
+    {
+      "row_id": 5835,
+      "loinc_name_guess": "Pathology study in Placenta"
+    },
+    {
+      "row_id": 5836,
+      "loinc_name_guess": "Pathology study in Breast"
+    },
+    {
+      "row_id": 5837,
+      "loinc_name_guess": "Pathology study in Skin"
+    },
+    {
+      "row_id": 5838,
+      "loinc_name_guess": "Pathology study in Skin"
+    },
+    {
+      "row_id": 5839,
+      "loinc_name_guess": "Pathology study in Colon"
+    },
+    {
+      "row_id": 5840,
+      "loinc_name_guess": "Pathology study in Stomach"
+    },
+    {
+      "row_id": 5841,
+      "loinc_name_guess": "Pathology study in Colon"
+    },
+    {
+      "row_id": 5842,
+      "loinc_name_guess": "Pathology study in Cervix"
+    },
+    {
+      "row_id": 5843,
+      "loinc_name_guess": "Pathology study in Tissue"
+    },
+    {
+      "row_id": 5844,
+      "loinc_name_guess": "Pathology study in Tissue"
+    },
+    {
+      "row_id": 5845,
+      "loinc_name_guess": "Pathology study in Breast"
+    },
+    {
+      "row_id": 5846,
+      "loinc_name_guess": "Pathology study in Colon"
+    },
+    {
+      "row_id": 5847,
+      "loinc_name_guess": "Pathology study in Endometrium"
+    },
+    {
+      "row_id": 5848,
+      "loinc_name_guess": "Pathology study in Endometrium"
+    },
+    {
+      "row_id": 5849,
+      "loinc_name_guess": "Pathology study in Stomach"
+    },
+    {
+      "row_id": 5850,
+      "loinc_name_guess": "Pathology study in Cervix"
+    },
+    {
+      "row_id": 5851,
+      "loinc_name_guess": "Pathology study in Cervix"
+    },
+    {
+      "row_id": 5852,
+      "loinc_name_guess": "Pathology study in Prostate"
+    },
+    {
+      "row_id": 5853,
+      "loinc_name_guess": "Pathology study in Tissue"
+    }
+  ],
+  "reflection": "All 31 rows in group 134 are anatomical pathology / histological examinations (Finnish `PAD` or `histologinen tutkimus`), which always have `value_missing_p` = 100 because they produce narrative or structured diagnostic reports rather than numeric lab values. Two main ambiguities arise here: (1) LOINC covers surgical pathology both under document/study concepts (`Pathology study`, `Pathology report`) and specimen microscopic observation concepts (`Microscopic observation [Identifier] in <System> by Light microscopy`), and many anatomical sites (e.g., gastroscopy samples -> `Stomach` vs. `Upper gastrointestinal tract`, colposcopy samples -> `Cervix` vs. `Cervix or Vagina`, `he-pad` -> `Heart` vs. `Endomyocardium`) may map to broader LOINC terms if site-specific ones do not exist; (2) rows 5847 and 5850 carry a spurious `UNIT` of `form` (7-9% share), which reflects a local structured-form artifact rather than a physical measurement unit. Additionally, several long local Finnish names (e.g., `gastroskopianäytteidenhistologinentutkimus`, `ts-colonoskopianäytteidenhistologinentutkimus`) duplicate standard national codes (`ts-padgast`, `ts-padcolo`) with or without the `ts-` prefix and with `c`/`k` spelling variants. Providing sample text snippets or indicating whether these represent narrative pathology reports versus coded synoptic findings would help distinguish between `DOC.PATH` report concepts and `PATH` microscopic observation concepts."
+}

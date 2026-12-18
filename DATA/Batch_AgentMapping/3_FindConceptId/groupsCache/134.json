@@ -1,0 +1,321 @@
+{
+  "rows": [
+    {
+      "row_id": 5823,
+      "omop_concept_id": "3045142",
+      "omop_concept_name": "Bone marrow Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Bone marrow bcs prefix bm- and LongName 'Luuytimen'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5824,
+      "omop_concept_id": "40768791",
+      "omop_concept_name": "Bone Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Bone bcs prefix bo- and LongName 'Luun tai kovakudoksen'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5825,
+      "omop_concept_id": "40768797",
+      "omop_concept_name": "Stomach Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs 'näytteidenhistologinentutkimus' ; in Stomach bcs 'gastroskopia' (gastric endoscopy samples) and preferred in_target concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "648335",
+          "reason": "Histopathological diagnosis Stomach Endoscopy matches gastroscopy samples more specifically, but is out of target (in_target=FALSE)"
+        }
+      ]
+    },
+    {
+      "row_id": 5826,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Tissue bcs no Heart/endomyocardium pathology candidate exists in the candidate list (LongName states 'Endomyocardiumin')",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098214",
+          "reason": "SNOMED Histopathology test avoids assigning a generic Tissue system, though it is not LOINC and still lacks Heart specificity"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies Endomyocardium (Heart), which is missing from the pathology biopsy report candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 5827,
+      "omop_concept_id": "40768443",
+      "omop_concept_name": "Skin Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs 'näytteenhistologinentutkimus' ; in Skin bcs 'ihottuma' (rash/skin eruption)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5828,
+      "omop_concept_id": "40768446",
+      "omop_concept_name": "Kidney Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Kidney bcs prefix ki- and LongName 'Munuaisen'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5829,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis bcs 'histologinentutkimus' ; in Colon Endoscopy bcs 'kolonoskopianäytteen' ; chosen despite in_target=FALSE because no in_target candidate covers Colon histopathology",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "in_target generic Tissue Pathology biopsy report if out-of-target concepts cannot be used, though it loses Colon specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 5830,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis bcs 'histologinentutkimus' ; in Colon Endoscopy bcs 'kolonoskopianäytteiden' ; chosen despite in_target=FALSE because no in_target candidate covers Colon histopathology",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "in_target generic Tissue Pathology biopsy report if out-of-target concepts cannot be used, though it loses Colon specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 5831,
+      "omop_concept_id": "40768442",
+      "omop_concept_name": "Cervix Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs 'näytteidenhistologinentutkimus' ; in Cervix bcs 'kolposkopia' (colposcopy samples are primarily cervical biopsies)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5832,
+      "omop_concept_id": "40768795",
+      "omop_concept_name": "Lymph node Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Lymph node bcs prefix ln- and LongName 'Imusolmukkeen'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5833,
+      "omop_concept_id": "40768441",
+      "omop_concept_name": "Liver Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Liver bcs prefix lr- and LongName 'Maksan'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5834,
+      "omop_concept_id": "40768440",
+      "omop_concept_name": "Muscle Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Muscle bcs prefix m- and LongName 'Lihaksen'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5835,
+      "omop_concept_id": "36304070",
+      "omop_concept_name": "Diagnosis of Placenta",
+      "reasoning": "Diagnosis bcs -pad (pathologic-anatomic diagnosis) and LongName 'histologinen tutkimus' ; of Placenta bcs prefix pl- and LongName 'Istukan' (no Placenta Pathology biopsy report candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305536",
+          "reason": "Placenta examination findings Document is an alternative placenta pathology document concept"
+        },
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report captures histological biopsy reporting, though it loses Placenta specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 5836,
+      "omop_concept_id": "40768793",
+      "omop_concept_name": "Breast Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs 'paksuneulabiopsianhistologinentutkimus' (core-needle biopsy histological exam) ; in Breast bcs 'rinnan'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5837,
+      "omop_concept_id": "40768443",
+      "omop_concept_name": "Skin Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs 'näytteenhistologinentutkimus' ; in Skin bcs prefix sk- and 'ihottuma' (rash)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5838,
+      "omop_concept_id": "40768443",
+      "omop_concept_name": "Skin Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Skin bcs prefix sk- and LongName 'Ihottumanäytteen'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5839,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis bcs 'histologinentutkimus' ; in Colon Endoscopy bcs 'colonoskopianäytteiden' ; chosen despite in_target=FALSE because no in_target candidate covers Colon histopathology",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "in_target generic Tissue Pathology biopsy report if out-of-target concepts cannot be used, though it loses Colon specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 5840,
+      "omop_concept_id": "40768797",
+      "omop_concept_name": "Stomach Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs 'näytteidenhistologinentutkimus' ; in Stomach bcs 'gastroskopia' and preferred in_target concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "648335",
+          "reason": "Histopathological diagnosis Stomach Endoscopy matches gastroscopy samples more specifically, but is out of target (in_target=FALSE)"
+        }
+      ]
+    },
+    {
+      "row_id": 5841,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis bcs 'histologinentutkimus' ; in Colon Endoscopy bcs 'kolonoskopianäytteiden' ; chosen despite in_target=FALSE because no in_target candidate covers Colon histopathology",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "in_target generic Tissue Pathology biopsy report if out-of-target concepts cannot be used, though it loses Colon specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 5842,
+      "omop_concept_id": "40768442",
+      "omop_concept_name": "Cervix Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs 'näytteidenhistologinentutkimus' ; in Cervix bcs 'kolposkopia' (colposcopy samples are primarily cervical biopsies)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5843,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and analyte_meaning 'histologinen tutkimus' ; in Tissue bcs prefix ts- (generic tissue histology)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5844,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad-pnb and LongName 'Paksuneulabiopsian histologinen tutkimus' ; in Tissue bcs prefix ts- (organ unspecified)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5845,
+      "omop_concept_id": "40768793",
+      "omop_concept_name": "Breast Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'paksuneulabiopsian histologinen tutkimus' ; in Breast bcs 'brea' and LongName 'Rinnan'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5846,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis bcs -pad and LongName 'histologinen tutkimus' ; in Colon Endoscopy bcs 'colo' and LongName 'Kolonoskopianäytteiden' ; chosen despite in_target=FALSE because no in_target candidate covers Colon histopathology",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "in_target generic Tissue Pathology biopsy report if out-of-target concepts cannot be used, though it loses Colon specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 5847,
+      "omop_concept_id": "40768796",
+      "omop_concept_name": "Uterus Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologisen materiaalin tutkimus' (UNIT 'form' indicates report format) ; in Uterus bcs 'endo' and LongName 'Kohdun limakalvon' (endometrium, no non-cancer Endometrium biopsy report candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report if Uterus is considered broader than endometrium, though Uterus is anatomically closer"
+        }
+      ]
+    },
+    {
+      "row_id": 5848,
+      "omop_concept_id": "40768796",
+      "omop_concept_name": "Uterus Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologisen materiaalin tutkimus' ; in Uterus bcs 'endo' and LongName 'Kohdun limakalvon' (endometrium, no non-cancer Endometrium biopsy report candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report if Uterus is considered broader than endometrium, though Uterus is anatomically closer"
+        }
+      ]
+    },
+    {
+      "row_id": 5849,
+      "omop_concept_id": "40768797",
+      "omop_concept_name": "Stomach Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Stomach bcs 'gast' and LongName 'Gastroskopianäytteiden' and preferred in_target concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "648335",
+          "reason": "Histopathological diagnosis Stomach Endoscopy matches gastroscopy samples more specifically, but is out of target (in_target=FALSE)"
+        }
+      ]
+    },
+    {
+      "row_id": 5850,
+      "omop_concept_id": "40768442",
+      "omop_concept_name": "Cervix Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' (UNIT 'form' indicates report format) ; in Cervix bcs 'kolp' and LongName 'Kolposkopianäytteiden'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5851,
+      "omop_concept_id": "40768442",
+      "omop_concept_name": "Cervix Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Cervix bcs 'kolp' and LongName 'Kolposkopianäytteiden'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5852,
+      "omop_concept_id": "40768800",
+      "omop_concept_name": "Prostate Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Prostate bcs 'pros' and LongName 'Prostatabiopsian'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5853,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs 'paksuneulabiopsianhistologinentutkimus' ; in Tissue bcs prefix ts- (organ unspecified)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 31 rows in group 134 are histological/pathology examination codes (`-pad` or `histologinentutkimus`), and all could be mapped, though with notable gaps in the LOINC target list:\n\n- **Clean mappings**: Most organ-specific codes mapped cleanly to LOINC `in_target` `<Organ> Pathology biopsy report` concepts (`Bone marrow`, `Bone`, `Skin`, `Kidney`, `Cervix`, `Lymph node`, `Liver`, `Muscle`, `Breast`, `Prostate`, and generic `Tissue`).\n- **Target list gap for Colon endoscopy histopathology**: For the four colonoscopy histology rows (`5829`, `5830`, `5839`, `5841`, `5846` — five rows total), no `in_target` Colon pathology/histology concept exists in the candidate list; the exact match `646837` (`Histopathological diagnosis Colon Endoscopy`) has `in_target = FALSE` and was selected as a target gap. Similarly, `648335` (`Histopathological diagnosis Stomach Endoscopy`) is `in_target = FALSE`, though `40768797` (`Stomach Pathology biopsy report`) is `in_target = TRUE` and was preferred for the three gastroscopy histology rows (`5825`, `5840`, `5849`).\n- **Missing organ-specific pathology concepts**: `5826` (`he-pad`, Endomyocardium/Heart) had no Heart pathology/histology candidate and was mapped to generic `40768804` (`Tissue Pathology biopsy report`) with `low` certainty. `5835` (`pl-pad`, Placenta) lacked a `Placenta Pathology biopsy report` candidate and was mapped to `36304070` (`Diagnosis of Placenta`) with `medium` certainty. `5847`/`5848` (`ts-padendo`, Endometrium) lacked a non-cancer Endometrium pathology report and were mapped to `40768796` (`Uterus Pathology biopsy report`).\n- **Unit quirk**: Rows `5847` and `5850` carry `UNIT = form`, reflecting a Kanta structured-report marker rather than a measurement unit."
+}

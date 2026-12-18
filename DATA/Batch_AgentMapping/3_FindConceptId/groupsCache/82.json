@@ -1,0 +1,454 @@
+{
+  "rows": [
+    {
+      "row_id": 3766,
+      "omop_concept_id": "3019225",
+      "omop_concept_name": "pH of Specimen",
+      "reasoning": "pH bcs TEST_NAME -ph, deciles 7.2-7.7, and ref range AM[7.2,] ; [pH] bcs deciles 7.2-7.7 ; in Specimen bcs no specimen stated in TEST_NAME and values span blood and body fluid ranges",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018672",
+          "reason": "Deciles up to 7.7 and AM[7.2,] could reflect pleural or other body fluid pH"
+        },
+        {
+          "omop_concept_id": "3010421",
+          "reason": "Middle deciles 7.37-7.42 fit blood pH if higher values are from mixed or alkaline specimens"
+        }
+      ]
+    },
+    {
+      "row_id": 3767,
+      "omop_concept_id": "3019977",
+      "omop_concept_name": "pH of Arterial blood",
+      "reasoning": "pH bcs happamuusaste, deciles 7.32-7.49, and ref ranges 7.35-7.45 ; [pH] bcs deciles 7.32-7.49 ; in Arterial blood bcs prefix ab- (Arterial blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3768,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys ; % bcs UNIT % and deciles 94-100 ; in Arterial blood bcs prefix ab- (Arterial blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3769,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs TEST_NAME ab-he-tase and LongName aB-Happoemästase (acid-base balance panel) with 100% missing values ; in Arterial blood bcs prefix ab- (Arterial blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3770,
+      "omop_concept_id": "3019977",
+      "omop_concept_name": "pH of Arterial blood",
+      "reasoning": "pH bcs TEST_NAME ab-ph and LongName aB-Happamuusaste ; [pH] bcs deciles 7.37-7.49 and ref range AM[7.35,7.45] overriding artifact UNIT form ; in Arterial blood bcs prefix ab- (Arterial blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3771,
+      "omop_concept_id": "3019977",
+      "omop_concept_name": "pH of Arterial blood",
+      "reasoning": "pH bcs TEST_NAME ab-ph and LongName aB-Happamuusaste ; [pH] bcs UNIT ph, deciles 7.33-7.49, and ref ranges 7.35-7.45 ; in Arterial blood bcs prefix ab- (Arterial blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3772,
+      "omop_concept_id": "3019977",
+      "omop_concept_name": "pH of Arterial blood",
+      "reasoning": "pH bcs TEST_NAME ab-ph and LongName aB-Happamuusaste ; [pH] bcs ref ranges 7.35-7.45 ; in Arterial blood bcs prefix ab- (Arterial blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3773,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs happamuusaste, deciles 7.32-7.46, and ref ranges 7.32-7.42 ; [pH] bcs deciles 7.32-7.46 ; in Blood bcs prefix b- (Blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3774,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs TEST_NAME b-ph ; [pH] bcs UNIT ph, deciles 7.34-7.47, and ref ranges 7.35-7.44 ; in Blood bcs prefix b- (Blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3775,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs TEST_NAME b-ph ; [pH] bcs ref ranges 7.35-7.44 ; in Blood bcs prefix b- (Blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3776,
+      "omop_concept_id": "3009343",
+      "omop_concept_name": "pH of Capillary blood",
+      "reasoning": "pH bcs happamuusaste, deciles 7.35-7.48, and ref ranges 7.35-7.45 ; [pH] bcs deciles 7.35-7.48 ; in Capillary blood bcs prefix cb- (Capillary blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3777,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs TEST_NAME cb-he-tase and LongName cB-Happoemästase with 99.92% missing values ; in Capillary blood bcs prefix cb- (Capillary blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3778,
+      "omop_concept_id": "3009343",
+      "omop_concept_name": "pH of Capillary blood",
+      "reasoning": "pH bcs TEST_NAME cb-ph and LongName cB-Happamuusaste ; [pH] bcs UNIT ph, deciles 7.35-7.47, and ref ranges 7.35-7.43 ; in Capillary blood bcs prefix cb- (Capillary blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3779,
+      "omop_concept_id": "3009343",
+      "omop_concept_name": "pH of Capillary blood",
+      "reasoning": "pH bcs TEST_NAME cb-ph and LongName cB-Happamuusaste ; [pH] bcs ref ranges 7.35-7.45 ; in Capillary blood bcs prefix cb- (Capillary blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3780,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 2-107, and ref range 0-8 ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pikamääritys (rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Same unstated specimen without assuming rapid immunoassay method"
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Most commonly mapped CRP concept (19.5M records) if rapid capillary/whole blood distinction is ignored"
+        }
+      ]
+    },
+    {
+      "row_id": 3781,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs TEST_NAME fp-ph ; [pH] bcs deciles 7.33-7.43 ; in Serum or Plasma bcs prefix fp- (Fasting plasma, no fasting pH candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Fasting qualifier from prefix fp- is not represented because no fasting pH concept exists in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 3782,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs TEST_NAME fs-ph ; [pH] bcs UNIT ph, deciles 7.34-7.44, and ref ranges 7.32-7.42 ; in Serum or Plasma bcs prefix fs- (Fasting serum, no fasting pH candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Fasting qualifier from prefix fs- is not represented because no fasting pH concept exists in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 3783,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 5-7 ; in Urine bcs deciles 5-7 in 0.5 increments match urine pH although no specimen is stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019225",
+          "reason": "TEST_NAME happamuusaste does not explicitly state Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 3784,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 7.3-7.43 ; in Blood bcs koneveri (machine/extracorporeal circuit blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "koneveri specifies extracorporeal/machine blood which has no dedicated LOINC specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 3785,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs UNIT ph, deciles 7.32-7.45, and ref ranges 7.32-7.42 ; in Venous blood bcs laskimoveri (venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3786,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs UNIT ph and deciles 7.33-7.44 ; in Serum or Plasma bcs seerumi (serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3787,
+      "omop_concept_id": "3019977",
+      "omop_concept_name": "pH of Arterial blood",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 7.32-7.47 and ref range AM[7.35,7.45] ; in Arterial blood bcs valtimoveri (arterial blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3788,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 5-7 ; in Urine bcs virtsasta (from urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3789,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 5.5-7 and ref ranges 5-9 ; in Urine bcs virtsasta (from urine); osatutk. only marks sub-test without stating method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3790,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 5.5-7.5 ; in Urine bcs virtsasta (from urine); vieritesti means point-of-care test without explicitly naming test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "Point-of-care urine pH (vieritesti) is typically performed by urine test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 3791,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 7.33-7.44 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3792,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs TEST_NAME p-ph ; [pH] bcs deciles 7.33-7.45 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3793,
+      "omop_concept_id": "3035880",
+      "omop_concept_name": "pH of Pleural fluid",
+      "reasoning": "pH bcs TEST_NAME pf-ph ; [pH] bcs deciles 7.2-7.57 ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3794,
+      "omop_concept_id": "3019225",
+      "omop_concept_name": "pH of Specimen",
+      "reasoning": "pH bcs TEST_NAME ph ; [pH] bcs deciles 7.33-7.44 and ref ranges 5-7 ; in Specimen bcs no specimen stated in TEST_NAME and deciles (blood/plasma) conflict with ref ranges (urine)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010421",
+          "reason": "Observed deciles 7.33-7.44 closely match blood pH"
+        },
+        {
+          "omop_concept_id": "3018418",
+          "reason": "Observed deciles 7.33-7.44 also match serum or plasma pH"
+        }
+      ]
+    },
+    {
+      "row_id": 3795,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 7.34-7.44 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3796,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs TEST_NAME s-ph ; [pH] bcs UNIT ph, deciles 7.34-7.45, and ref ranges 7.35-7.45 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3797,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs TEST_NAME s-ph ; [pH] bcs ref ranges 7.35-7.45 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3798,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs seeruminhappamuusaste ; [pH] bcs deciles 7.34-7.43 and dimensionless UNIT 1 ; in Serum or Plasma bcs prefix s- (Serum) and seerumin",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3799,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs seeruminhappamuusaste ; [pH] bcs deciles 7.34-7.43 ; in Serum or Plasma bcs seerumin (serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3800,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs hapaamuusaste (misspelled happamuusaste) ; [pH] bcs numeric deciles 6.5-8 on 99% of records despite (kval) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3801,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 5.5-7.5 and ref ranges 5-7 ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3802,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 5-7 and ref ranges 5-7 overriding UNIT form despite (kval) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3803,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs TEST_NAME u-ph and LongName U -Happamuusaste ; [pH] bcs deciles 5-7 and dimensionless UNIT 1 ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3804,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs TEST_NAME u-ph and LongName U -Happamuusaste ; [pH] bcs UNIT ph, deciles 5-7.5, and ref ranges 5-7 ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3805,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs TEST_NAME u-ph and LongName U -Happamuusaste ; [pH] bcs ref ranges 5-9 ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3806,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs TEST_NAME u-ph-o and LongName U -Happamuusaste (kval) ; [pH] bcs UNIT ph, deciles 5.5-7.5 on 100% of records, and ref ranges 5-7 ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3807,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs TEST_NAME u-ph-o and LongName U -Happamuusaste (kval) ; [pH] bcs UNIT ph, deciles 5-7 on 99.9% of records, and ref ranges 5-7 ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3808,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs TEST_NAME u-ph-o and LongName U -Happamuusaste (kval) ; [pH] bcs ref ranges 5-7 and low POS/NEG share ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3809,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 7.31-7.45, ref ranges 7.32-7.42, and dimensionless UNIT 1 ; in Venous blood bcs prefix vb- (Venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3810,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs TEST_NAME vb-he-tase and LongName vB-Happoemästase with 100% missing values ; in Venous blood bcs prefix vb- (Venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3811,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs TEST_NAME vb-ph and LongName vB-Happamuusaste ; [pH] bcs UNIT ph, deciles 7.3-7.45, and ref ranges 7.32-7.42 ; in Venous blood bcs prefix vb- (Venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3812,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs TEST_NAME vb-ph and LongName vB-Happamuusaste ; [pH] bcs ref ranges 7.32-7.43 ; in Venous blood bcs prefix vb- (Venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3813,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs happamuusaste ; [pH] bcs deciles 7.25-7.41 and ref ranges 7.32-7.42 ; in Serum or Plasma bcs vp- indicates venous plasma and no Venous plasma pH candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012544",
+          "reason": "Deciles 7.25-7.41 and ref ranges 7.32-7.42 match venous blood if venous site outweighs plasma matrix"
+        }
+      ]
+    },
+    {
+      "row_id": 3814,
+      "omop_concept_id": "1616438",
+      "omop_concept_name": "pH of Central venous blood",
+      "reasoning": "pH bcs LongName zB-Happamuusaste ; [pH] bcs deciles 7.29-7.44 and ref ranges 7.32-7.42 ; in Central venous blood bcs prefix zb- (Central venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 49 rows in group 82 were mapped, covering arterial, venous, central venous, capillary, whole blood, serum/plasma, pleural fluid, urine, and unspecified-specimen pH tests, plus three blood gas panels (`ab-he-tase`, `cb-he-tase`, `vb-he-tase`), one arterial oxygen saturation (`ab-happikyllästeisyys`), and one rapid CRP (`crp-pikamääritys`). Notable candidate gaps include the lack of fasting pH concepts for `fp-ph` and `fs-ph`, no venous plasma pH concept for `vp-happamuusaste` (mapped to `pH of Serum or Plasma`), and no extracorporeal/machine blood specimen for `happamuusaste,koneveri`. For `crp-pikamääritys`, the earlier guess dropped the rapid method qualifier and assumed Serum or Plasma, whereas `C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay` (`1469985`) captures both `pika` and the unstated specimen. Additionally, `analyte_meaning` for `b-ph`, `s-ph`, `p-ph`, `fp-ph`, `fs-ph`, `pf-ph`, and `ph` contained spurious gastroenterology pH monitoring strings, and `ph` (`3794`) had blood/plasma value deciles paired with urine reference ranges `[5,7]`, requiring mapping to `pH of Specimen`."
+}

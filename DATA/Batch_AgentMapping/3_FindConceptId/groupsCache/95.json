@@ -1,0 +1,299 @@
+{
+  "rows": [
+    {
+      "row_id": 4309,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nho ; [Presence] bcs (kval) and pos_neg_p NEG 89% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho denotes nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4310,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nho ; [Presence] bcs (kval) and pos_neg_p POS 22%, NEG 76% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho denotes nucleic acid detection (pikatesti rapid-test qualifier not represented in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092311",
+          "reason": "Omits probe detection method since nho-pikatesti does not specify probe-based NAA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "pikatesti indicates a rapid molecular test, which is not distinguished by any candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 4311,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 13%, NEG 83% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo denotes nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4312,
+      "omop_concept_id": "1091110",
+      "omop_concept_name": "SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen",
+      "reasoning": "SARS-CoV+SARS-CoV-2 (COVID-19) Ag bcs cv19ag and LongName antigeeni (though code does not mention SARS-CoV+) ; [Presence] bcs pos_neg_p POS 5%, NEG 93% and 99.12% missing numeric values ; in Specimen bcs leading - prefix indicates unspecified specimen ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "723477",
+          "reason": "Matches exact SARS-CoV-2 Ag component and has 3,649,880 records, but assumes Respiratory system specimen and Rapid immunoassay not stated in -cv19ag"
+        },
+        {
+          "omop_concept_id": "36032419",
+          "reason": "Matches exact SARS-CoV-2 Ag component without rapid qualifier, but assumes Upper respiratory specimen and Immunoassay not stated in -cv19ag"
+        }
+      ]
+    },
+    {
+      "row_id": 4313,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs cv19nho and LongName nukleiinihappo ; [Presence] bcs LongName (kval) and pos_neg_p POS 14%, NEG 83% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho and nukleiinihappo denote nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4314,
+      "omop_concept_id": "1091602",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen",
+      "reasoning": "Human papilloma virus DNA bcs hpv and LongName Papilloomavirus, seulonta (DNA inferred as standard screening analyte though not stated) ; [Presence] bcs seulonta screening and 100% missing values ; in Specimen bcs leading - prefix indicates unspecified specimen ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029511",
+          "reason": "Same component and specimen with by NAA with probe detection (170,440 records), though method is unstated in -hpvseul"
+        },
+        {
+          "omop_concept_id": "36660114",
+          "reason": "Could apply if this screening code uses an E6+E7 mRNA assay rather than DNA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies only screening without indicating DNA vs mRNA or high-risk restriction"
+        }
+      ]
+    },
+    {
+      "row_id": 4315,
+      "omop_concept_id": "3041642",
+      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus 229E RNA bcs koronavirus229e,nho ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho denotes nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4316,
+      "omop_concept_id": "40765160",
+      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus HKU1 RNA bcs koronavirushku1,nho ; [Presence] bcs pos_neg_p NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho denotes nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4317,
+      "omop_concept_id": "3040359",
+      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus NL63 RNA bcs koronavirusnl63,nho ; [Presence] bcs pos_neg_p NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho denotes nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4318,
+      "omop_concept_id": "3038546",
+      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus OC43 RNA bcs koronavirusoc43,nho ; [Presence] bcs pos_neg_p NEG 98% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho denotes nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4319,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code explicitly specifies high-risk HPV DNA detection (suurenriskin,dna-osoitus), but the candidate list contains only generic HPV DNA or individual genotypes (16, 16+18, 31, 42, 52, 56) and no high-risk HPV DNA concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4320,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nukleiinihappo ; [Presence] bcs pos_neg_p NEG 49% and 100% missing numeric values (no quantitative RNA candidate exists) ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo denotes nucleic acid detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092311",
+          "reason": "Omits probe detection method"
+        }
+      ]
+    },
+    {
+      "row_id": 4321,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 5%, NEG 65% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo denotes nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4322,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nukleiinihappo ; [Presence] bcs pos_neg_p POS 6%, NEG 64% and 100% missing numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo denotes nucleic acid detection (osatutkimus denotes sub-test/panel component)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "706175",
+          "reason": "Possible if osatutkimus refers to the N gene sub-target rather than a respiratory panel sub-test"
+        },
+        {
+          "omop_concept_id": "706173",
+          "reason": "Possible if osatutkimus refers to the RdRp gene sub-target rather than a respiratory panel sub-test"
+        }
+      ]
+    },
+    {
+      "row_id": 4323,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19koronavirus,2019-ncov ; [Presence] bcs pos_neg_p POS 18%, NEG 81% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs pcr-tutkimus denotes PCR nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4324,
+      "omop_concept_id": "1091110",
+      "omop_concept_name": "SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen",
+      "reasoning": "SARS-CoV+SARS-CoV-2 (COVID-19) Ag bcs cv19ag and analyte_meaning antigeeni (though code does not mention SARS-CoV+) ; [Presence] bcs pos_neg_p POS 3%, NEG 96% ; in Specimen bcs no specimen stated in code ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "723477",
+          "reason": "Matches exact SARS-CoV-2 Ag component and has 3,649,880 records, but assumes Respiratory system specimen and Rapid immunoassay not stated in cv19ag"
+        },
+        {
+          "omop_concept_id": "36032419",
+          "reason": "Matches exact SARS-CoV-2 Ag component without rapid qualifier, but assumes Upper respiratory specimen and Immunoassay not stated in cv19ag"
+        }
+      ]
+    },
+    {
+      "row_id": 4325,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs cv19nho and analyte_meaning nukleiinihappo ; [Presence] bcs analyte_meaning (kval) and pos_neg_p POS 11%, NEG 87% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho and nukleiinihappo denote nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4326,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code explicitly specifies high-risk HPV mRNA detection (suurenriskin,mrna-osoitus), but the candidate list has no high-risk HPV mRNA concept (only generic E6+E7 mRNA or genotype-specific E6+E7 mRNA)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4327,
+      "omop_concept_id": "1091602",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen",
+      "reasoning": "Human papilloma virus DNA bcs papilloomavirus,seulonta (DNA inferred as standard screening analyte though not stated) ; [Presence] bcs pos_neg_p POS 10%, NEG 88% ; in Specimen bcs no specimen stated in code ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029511",
+          "reason": "Same component and specimen with by NAA with probe detection (170,440 records), though method is unstated in code"
+        },
+        {
+          "omop_concept_id": "36660114",
+          "reason": "Could apply if this screening code uses an E6+E7 mRNA assay rather than DNA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies only screening without indicating DNA vs mRNA or high-risk restriction"
+        }
+      ]
+    },
+    {
+      "row_id": 4328,
+      "omop_concept_id": "1091602",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen",
+      "reasoning": "Human papilloma virus DNA bcs papiloomavirusseulonta (misspelled papilloomavirus, DNA inferred as standard screening analyte) ; [Presence] bcs pos_neg_p POS 9%, NEG 90% ; in Specimen bcs no specimen stated in code ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029511",
+          "reason": "Same component and specimen with by NAA with probe detection (170,440 records), though method is unstated in code"
+        },
+        {
+          "omop_concept_id": "36660114",
+          "reason": "Could apply if this screening code uses an E6+E7 mRNA assay rather than DNA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies only screening without indicating DNA vs mRNA or high-risk restriction"
+        }
+      ]
+    },
+    {
+      "row_id": 4329,
+      "omop_concept_id": "723473",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) IgA Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) IgA Ab bcs covid-19-koronavirustauti,iga-vasta-aineet ; [Presence] bcs empty unit and POS 4%, NEG <1% (though no -O suffix and most results unparsed) ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs only in_target presence candidate uses Immunoassay",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "723459",
+          "reason": "Quantitative [Units/volume] IgA Ab (49,310 records); code lacks -O qualitative suffix and POS+NEG is only ~4%"
+        },
+        {
+          "omop_concept_id": "648299",
+          "reason": "Scale-neutral [Measurement] without method, though out-of-target (in_target FALSE)"
+        }
+      ]
+    },
+    {
+      "row_id": 4330,
+      "omop_concept_id": "723474",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) IgG Ab bcs covid-19-koronavirustauti,igg-vasta-aineet ; [Presence] bcs pos_neg_p POS 6%, NEG 91% ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs standard laboratory IgG Ab assay (only in_target Serum or Plasma qualitative candidate)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4331,
+      "omop_concept_id": "586515",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ab bcs s-cv19ab and LongName vasta-aineet ; [Presence] bcs empty unit, POS 3%, NEG 13%, and N/A flags without L/H ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs standard laboratory immunoassay (no methodless in_target Ab candidate)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "586522",
+          "reason": "Quantitative [Units/volume] SARS-CoV-2 Ab (231,380 records); code lacks -O suffix and POS+NEG is only 16%"
+        },
+        {
+          "omop_concept_id": "723480",
+          "reason": "[Interpretation] in Serum or Plasma (165,250 records) if reported qualitatively as interpretive result"
+        },
+        {
+          "omop_concept_id": "706179",
+          "reason": "Ab panel if s-cv19ab orders bundled antibody classes rather than total Ab"
+        }
+      ]
+    },
+    {
+      "row_id": 4332,
+      "omop_concept_id": "723474",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) IgG Ab bcs s-cv19abg and LongName IgG-vasta-aineet ; [Presence] bcs pos_neg_p POS 38%, NEG 50% ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs standard laboratory IgG Ab assay",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Of the 24 rows in group 95, 22 were mapped and 2 were left unmapped (`4319` and `4326`). All SARS-CoV-2 RNA (`4309`-`4311`, `4313`, `4320`-`4323`, `4325`) and seasonal coronavirus (`4315`-`4318`) nucleic acid tests mapped cleanly to `in_target` LOINC concepts, as did SARS-CoV-2 IgG serology (`4330`, `4332`). Two main candidate-list gaps emerged: first, the semantic search failed to retrieve any high-risk HPV DNA or high-risk HPV mRNA concept for `4319` (`-papilloomavirus(hpv),suurenriskin,dna-osoitus`) and `4326` (`papilloomavirus(hpv),suurenriskin,mrna-osoitus`), returning only generic HPV DNA, single genotypes, or generic E6+E7 mRNA (`36660114`), leaving those two rows unmapped. Second, for SARS-CoV-2 antigen (`4312`, `4324`), the only methodless `in Specimen` candidate was `1091110` (`SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen`, `record_count = 0`), while `SARS-CoV-2 (COVID-19) Ag` concepts all added unstated respiratory specimen and immunoassay/rapid qualifiers (`723477`, `36032419`). Similarly, HPV screening codes (`4314`, `4327`, `4328`) lacked a methodless analyte-unspecified HPV `[Presence]` concept, requiring a fallback to `1091602` (`Human papilloma virus DNA [Presence] in Specimen`). Finally, `4329` (IgA Ab) and `4331` (total Ab) had 100% missing numeric values and low `pos_neg_p` shares without `-O` suffixes, leaving ambiguity between `[Presence]` and `[Units/volume]`."
+}

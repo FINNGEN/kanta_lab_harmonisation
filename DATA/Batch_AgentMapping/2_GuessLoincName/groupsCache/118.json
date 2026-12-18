@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "row_id": 5144,
+      "loinc_name_guess": "CD34 cells in Blood by Flow cytometry"
+    },
+    {
+      "row_id": 5145,
+      "loinc_name_guess": "Immunophenotyping [Interpretation] in Blood by Flow cytometry"
+    },
+    {
+      "row_id": 5146,
+      "loinc_name_guess": "Lymphocyte subset panel - Blood by Flow cytometry"
+    },
+    {
+      "row_id": 5147,
+      "loinc_name_guess": "Immunophenotyping [Interpretation] in Bone marrow by Flow cytometry"
+    },
+    {
+      "row_id": 5148,
+      "loinc_name_guess": "Complement alternative pathway [Relative activity] in Serum"
+    },
+    {
+      "row_id": 5149,
+      "loinc_name_guess": "Complement classical pathway [Relative activity] in Serum"
+    },
+    {
+      "row_id": 5150,
+      "loinc_name_guess": "Complement lectin pathway [Relative activity] in Serum"
+    },
+    {
+      "row_id": 5151,
+      "loinc_name_guess": "Immune complexes [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 5152,
+      "loinc_name_guess": "Immunophenotyping [Interpretation] in Tissue by Flow cytometry"
+    },
+    {
+      "row_id": 5153,
+      "loinc_name_guess": "Immunophenotyping [Interpretation] in Tissue"
+    }
+  ],
+  "reflection": "This group splits into two distinct subsets: six `name`-only immunophenotyping codes (`b-cd34-fc`, `b-hemafc`, `bm-hemafc`, `ts-hemafc`, `ts-lmark`, `b-lymfosyyttienimmunofenotyypitys,suppea`) with 100% missing numeric values, and four quantitative serum immunology assays (`s-ch100al`, `s-ch100cl`, `s-ch100l`, `s-cic`). The main ambiguity in the immunophenotyping rows is distinguishing whether a code represents an orderable panel (e.g., `b-lymfosyyttienimmunofenotyypitys,suppea` or `b-cd34-fc`), a single quantitative stem-cell count/percentage, or a narrative interpretation (`[Interpretation]`, suggested by `AA` flags on `ts-hemafc`); for `ts-lmark`, the code also omits whether the method is flow cytometry or immunohistochemistry. For `s-cic`, the `ugeq/ml` unit (microgram equivalents per mL) is borderline between `[Mass/volume]` and `[Units/volume]` in LOINC. Having sample non-numeric result text or an indicator of whether a code is an orderable panel with child results would resolve most of these ambiguities."
+}

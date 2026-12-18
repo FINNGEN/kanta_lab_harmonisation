@@ -1,0 +1,193 @@
+{
+  "rows": [
+    {
+      "row_id": 5854,
+      "omop_concept_id": "40758729",
+      "omop_concept_name": "Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'syto' and LongName 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Peritoneal fluid bcs prefix 'as-' (Ascitic fluid) and LongName 'Peritoneaalinesteen' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5855,
+      "omop_concept_id": "3031677",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bronchial specimen by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'syto' and LongName 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Bronchial specimen bcs prefix 'bf-' (Bronchial fluid) and LongName 'Bronkuseritteen' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5856,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N flags in test_outcome and no numeric values ; in Cervical or vaginal smear or scraping bcs 'gynekologinen' (gynecological cytology sample) ; by Cyto stain bcs 'irtosolututkimus' denotes Pap/cytological staining",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
+        },
+        {
+          "omop_concept_id": "3025991",
+          "reason": "Higher record_count (47,800) for Narrative format if results are stored purely as free text rather than coded identifiers."
+        }
+      ]
+    },
+    {
+      "row_id": 5857,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs 'gynekologinen' (gynecological cytology sample) ; by Cyto stain bcs 'irtosolututkimus' denotes Pap/cytological staining",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code includes 'seulonta' (screening), which is not captured in the LOINC concept."
+        }
+      ]
+    },
+    {
+      "row_id": 5858,
+      "omop_concept_id": "3031354",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cerebral spinal fluid by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'syto' and LongName 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/AA flags in test_outcome and no numeric values ; in Cerebral spinal fluid bcs prefix 'li-' and LongName 'Likvorin' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025428",
+          "reason": "Method-less CSF microscopic observation if the laboratory uses a different cytospin stain rather than Cyto/Pap stain."
+        }
+      ]
+    },
+    {
+      "row_id": 5859,
+      "omop_concept_id": "40758731",
+      "omop_concept_name": "Microscopic observation [Identifier] in Pleural fluid by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'syto' and LongName 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Pleural fluid bcs prefix 'pf-' and LongName 'Pleuranesteen' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5860,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs 'gynegologinen' (misspelling of gynekologinen, gynecological cytology) ; by Cyto stain bcs 'irtosolututkimus' denotes Pap/cytological staining",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
+        },
+        {
+          "omop_concept_id": "3025991",
+          "reason": "Narrative variant if results are recorded solely as free-text reports."
+        }
+      ]
+    },
+    {
+      "row_id": 5861,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A flags in test_outcome and no numeric values ; in Cervical or vaginal smear or scraping bcs 'gynekologinen' (gynecological cytology) ; by Cyto stain bcs 'irtosolututkimus' denotes Pap/cytological staining",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
+        },
+        {
+          "omop_concept_id": "3025991",
+          "reason": "Narrative variant if results are recorded solely as free-text reports."
+        }
+      ]
+    },
+    {
+      "row_id": 5862,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs 'gynekologinen' (gynecological cytology) ; by Cyto stain bcs 'irtosolututkimus' denotes Pap/cytological staining",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code includes 'seulonta' (screening), which is not captured in the LOINC concept."
+        }
+      ]
+    },
+    {
+      "row_id": 5863,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'papa' and LongName 'irtosolututkimus' (Pap / exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Cervical or vaginal smear or scraping bcs LongName 'Gynekologinen' (gynecological cytology) ; by Cyto stain bcs 'papa' and 'irtosolututkimus' denote Papanicolaou/cytological staining",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
+        },
+        {
+          "omop_concept_id": "3025991",
+          "reason": "Narrative variant if results are recorded solely as free-text reports."
+        }
+      ]
+    },
+    {
+      "row_id": 5864,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'papa' and LongName 'irtosolututkimus' (Pap / exfoliative cytology) ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs LongName 'Gynekologinen' (gynecological cytology) ; by Cyto stain bcs 'papa' and 'irtosolututkimus' denote Papanicolaou/cytological staining",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "LongName includes 'seulonta' (screening) and code is 'pt-papa-2', which is not differentiated from diagnostic Pap in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5865,
+      "omop_concept_id": "3035004",
+      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'sytologinenirtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology test with no numeric values ; in Urine bcs 'virtsasta' (from urine) ; by Cyto stain bcs 'sytologinenirtosolututkimus' denotes cytological staining",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5866,
+      "omop_concept_id": "3035004",
+      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'syto' and LongName 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Urine bcs prefix 'u-' and LongName 'Virtsan' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5867,
+      "omop_concept_id": "3035004",
+      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A flags in test_outcome and no numeric values ; in Urine bcs prefix 'u-' and 'virtsan' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5868,
+      "omop_concept_id": "3035004",
+      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
+      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Urine bcs 'virtsan' (urine) ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 15 rows in group 135 represent exfoliative cytology (irtosolututkimus / -syto / papa) across five specimen types (peritoneal fluid, bronchial fluid, gynecological/cervical-vaginal, cerebrospinal fluid, pleural fluid, and urine), and every row could be mapped to an in-target LOINC concept. The earlier pass guesses were accurate and retrieved the exact specimen-matched Cyto stain concepts. Two minor nuances remain: first, screening Pap codes (gynekologinenirtosolututkimus,seulonta, pt-gynekologinenirtosolututkimus,seulonta, and pt-papa-2) map to the same LOINC concept (3025156) as diagnostic Pap tests because no screening-specific cytology concept was in the candidate list; second, for gynecological cytology (rows 5856-5864), the OHDSI record_count strongly favors Cervix by Cyto stain (3025378) or the Narrative variant (3025991), whereas the Finnish term 'gynekologinen irtosolututkimus' semantically aligns best with Cervical or vaginal smear or scraping by Cyto stain (3025156)."
+}

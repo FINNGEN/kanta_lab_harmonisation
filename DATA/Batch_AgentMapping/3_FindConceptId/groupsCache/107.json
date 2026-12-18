@@ -1,0 +1,135 @@
+{
+  "rows": [
+    {
+      "row_id": 4824,
+      "omop_concept_id": "42870364",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs b-probnp and analyte_meaning Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi ; [Mass/volume] bcs UNIT ng/l and values [130..4000] with ref [0,300] ; in Blood bcs b- prefix and prefix_meaning Blood ; by Immunoassay bcs no methodless in Blood candidate exists and NT-proBNP is measured by immunoassay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "by Immunoassay is not explicitly stated in b-probnp, though no methodless in Blood concept is among the candidates"
+        },
+        {
+          "omop_concept_id": "1469712",
+          "reason": "whole blood NT-proBNP in Finland can be a point-of-care rapid test, though the code does not state rapid"
+        }
+      ]
+    },
+    {
+      "row_id": 4825,
+      "omop_concept_id": "3011960",
+      "omop_concept_name": "Natriuretic peptide B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide B bcs p-bnp and LongName P -Natriureettinen peptidi, B-tyypin (32-) ; [Mass/volume] bcs UNIT ng/l and values [20..888] with ref [,100] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4826,
+      "omop_concept_id": "3011960",
+      "omop_concept_name": "Natriuretic peptide B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide B bcs p-bnp and LongName P -Natriureettinen peptidi, B-tyypin (32-) ; [Mass/volume] bcs missing unit but reference_ranges [,100] and [,35] match ng/L and pos_neg_p ABOVE 4%, BELOW 38% confirms numeric limit reporting ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4827,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs p-natriureettinenpeptidi,b-tyypinn-terminaalin ; [Mass/volume] bcs UNIT ng/l and values [83..6029] with ref [,352] and [,229] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4828,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs p-natriureettinenpeptidi,b-tyypinn-terminaalin ; [Mass/volume] bcs missing unit but reference_ranges [,352] and [,229] match ng/L and pos_neg_p BELOW 26% shows limit-censored numeric reporting ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4829,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs p-natriureettinenpeptidi,b-tyypn-term.propeptidi ; [Mass/volume] bcs UNIT ng/l and values [101..7210] with ref [0,738] and [0,486] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4830,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs p-probnp and LongName P -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi ; [Mass/volume] bcs UNIT ng/l and values [81..5863] with ref [0,352] and [0,241] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4831,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs p-probnp and LongName P -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi ; [Mass/volume] bcs missing unit but reference_ranges [0,247] and [0,194] match ng/L and pos_neg_p ABOVE 3%, BELOW 82% shows limit-censored numeric reporting ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4832,
+      "omop_concept_id": "3041449",
+      "omop_concept_name": "Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma",
+      "reasoning": "Collagen crosslinked C-telopeptide bcs s-ictp and LongName S -Kollageeni I:n karboksiterminaalinen telopeptidi ; [Mass/volume] bcs UNIT ug/l and values [2.7..11.3] ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4833,
+      "omop_concept_id": "42869547",
+      "omop_concept_name": "Procollagen type III.N-terminal propeptide [Mass/volume] in Serum",
+      "reasoning": "Procollagen type III.N-terminal propeptide bcs s-piiinp and LongName S -Prokollageeni III:n aminoterminaalinen propeptidi ; [Mass/volume] bcs UNIT ug/l and values [5.2..15.3] with ref [4.95,8.1] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4834,
+      "omop_concept_id": "3049714",
+      "omop_concept_name": "Procollagen type I.N-terminal propeptide [Mass/volume] in Serum",
+      "reasoning": "Procollagen type I.N-terminal propeptide bcs s-pinp and LongName S -Prokollageeni I:n aminoterminaalinen propeptidi ; [Mass/volume] bcs UNIT ug/l and values [17.5..175] with ref [15,59] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4835,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs s-probnp and LongName S -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi ; [Mass/volume] bcs UNIT ng/l and values [28.2..1290] with ref [0,125] ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4836,
+      "omop_concept_id": "3010391",
+      "omop_concept_name": "Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in Urine",
+      "reasoning": "Collagen crosslinked N-telopeptide/Creatinine bcs u-intp, LongName U -Kollageeni I:n aminoterminaalinen telopeptidi, and UNIT nmol/mmol indicating creatinine-normalized ratio ; [Molar ratio] bcs UNIT nmol/mmol and values [16..150] with ref [,65] ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4837,
+      "omop_concept_id": "3010391",
+      "omop_concept_name": "Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in Urine",
+      "reasoning": "Collagen crosslinked N-telopeptide/Creatinine bcs u-intp and LongName U -Kollageeni I:n aminoterminaalinen telopeptidi, which Finnish laboratories report normalized to urine creatinine ; [Molar ratio] bcs missing unit and values in this row, with quantitative flags L[54];H[218] and Finnish standard reporting in nmol/mmol Crea ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014038",
+          "reason": "Missing unit and values cannot rule out unnormalized molar concentration in urine if reported without creatinine ratio"
+        },
+        {
+          "omop_concept_id": "3045170",
+          "reason": "Missing unit cannot rule out mass/molar creatinine ratio (mg/mol) if reported in mass units per mole creatinine"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 14 rows in group 107 were mapped to standard in-target LOINC concepts. The group consists of natriuretic peptides (BNP and NT-proBNP in blood, plasma, and serum) and collagen turnover markers (S-ICTP, S-PIIINP, S-PINP, and U-INTP). Twelve rows had strong quantitative confirmation from units and/or reference ranges, including the unitless BNP/NT-proBNP rows (4826, 4828, 4831) whose reference ranges unambiguously match ng/L. Row 4824 (b-probnp) required choosing `by Immunoassay` (42870364) because no methodless `in Blood` concept was in the candidate list. Row 4837 (unitless u-intp) had neither unit, values, nor reference ranges, so its mapping to creatinine-normalized molar ratio relies on Finnish reporting convention and was marked low certainty with unnormalized and mass-ratio alternatives."
+}

@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "row_id": 119,
+      "loinc_name_guess": "Bacteria identified in Specimen by Culture"
+    },
+    {
+      "row_id": 120,
+      "loinc_name_guess": "Bacteria identified in Blood by Culture"
+    },
+    {
+      "row_id": 121,
+      "loinc_name_guess": "Bacteria [Presence] in Blood by Culture"
+    },
+    {
+      "row_id": 122,
+      "loinc_name_guess": "Bacteria identified in Blood by Culture"
+    },
+    {
+      "row_id": 123,
+      "loinc_name_guess": "Bacteria identified in Blood by Culture"
+    },
+    {
+      "row_id": 124,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 125,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 126,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 127,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 128,
+      "loinc_name_guess": "Bacteria [Presence] in Specimen"
+    },
+    {
+      "row_id": 129,
+      "loinc_name_guess": "Bacteria identified in Stool by Culture"
+    },
+    {
+      "row_id": 130,
+      "loinc_name_guess": "Neuronal Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 131,
+      "loinc_name_guess": "Bacteria [#/volume] in Urine"
+    },
+    {
+      "row_id": 132,
+      "loinc_name_guess": "Bacteria [#/volume] in Urine"
+    },
+    {
+      "row_id": 133,
+      "loinc_name_guess": "Bacteria [Presence] in Urine"
+    },
+    {
+      "row_id": 134,
+      "loinc_name_guess": "Bacteria [Presence] in Urine"
+    },
+    {
+      "row_id": 135,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 136,
+      "loinc_name_guess": "Bacteria [#/area] in Urine sediment by Microscopy light"
+    },
+    {
+      "row_id": 137,
+      "loinc_name_guess": "Bacteria [Presence] in Urine"
+    },
+    {
+      "row_id": 138,
+      "loinc_name_guess": "Bacteria [#/volume] in Urine"
+    },
+    {
+      "row_id": 139,
+      "loinc_name_guess": "Bacteria [Presence] in Urine"
+    },
+    {
+      "row_id": 140,
+      "loinc_name_guess": "Bacteria [#/volume] in Urine"
+    },
+    {
+      "row_id": 141,
+      "loinc_name_guess": "Bacteria [#/volume] in Urine"
+    },
+    {
+      "row_id": 142,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 143,
+      "loinc_name_guess": "Bacteria [Presence] in Urine"
+    },
+    {
+      "row_id": 144,
+      "loinc_name_guess": "Bacteria [Presence] in Urine"
+    },
+    {
+      "row_id": 145,
+      "loinc_name_guess": "Bacteria [Presence] in Urine"
+    },
+    {
+      "row_id": 146,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 147,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 148,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 149,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 150,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 151,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    }
+  ],
+  "reflection": "In this group, string-similarity clustering pulled together unrelated tests such as blood lactate (`b-lakt*`), bacterial cultures/counts (`*bakt*`), and `s-aitneu`. Several ambiguities stood out: (1) `s-aitneu` lacks `LongName` and `analyte_meaning`, making it unclear whether `aitneu` is a typo/contraction for antineuronal antibodies or something else like antineutrophil antibodies; (2) urine culture codes like `u-bakt-vi`, `u-baktv`, and `u-baktvi/` frequently show `ABOVE` and `BELOW` percentages (semi-quantitative CFU/ml thresholds alongside species identification), creating ambiguity between `Bacteria identified in Urine by Culture` and quantitative colony count concepts; (3) `u-bakteerit` (row 141) has a quantitative reference range `[0, 70]` (typical of `e6/l` flow cytometry) mixed with `POS 15%, NEG 54%` text results, showing heterogeneous reporting across source systems under a single code. Having sample text values (e.g., top observed non-numeric result strings) would greatly clarify local suffixes like `-la`, `bv`, `vtk`, and `s-aitneu`."
+}

@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "row_id": 5039,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 5040,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 5041,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 5042,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 5043,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 5044,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 5045,
+      "loinc_name_guess": "15 lead EKG panel"
+    },
+    {
+      "row_id": 5046,
+      "loinc_name_guess": "PL-12 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 5047,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 5048,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 5049,
+      "loinc_name_guess": "12 lead EKG panel"
+    }
+  ],
+  "reflection": "The main trap in this group is row 5046 (`pl-12`), which was clustered with `ekg-12` because both end in `-12`. Automated prefix/analyte splitting misread `pl-12` as `Placenta` + `EKG, 12 kytkentää levossa`, even though `pos_neg_p` (`POS <1%, NEG 89%`) clearly points to a qualitative assay rather than an ECG—specifically the myositis-associated anti-PL-12 (alanyl-tRNA synthetase) autoantibody, often coded without `S-` or `Ab` as an immunoblot sub-code. Another data quirk appears in `ekg-12` (row 5043), where 0.01% of records carry large integer numbers (`10220` to `71020`, likely encoded findings or entry artifacts) alongside `value_missing_p = 99.99`. Finally, rows 5040–5042 and 5048 encode patient-acquired or self-recorded 12-lead resting ECGs (`asiakkaanottama`, `omarekisteröintimuseen`), where mapping to `12 lead EKG panel` leaves open whether LOINC selection should differentiate acquisition setting."
+}

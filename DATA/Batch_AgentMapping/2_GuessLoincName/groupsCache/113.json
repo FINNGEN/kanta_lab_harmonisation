@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "row_id": 5069,
+      "loinc_name_guess": "Extended spectrum beta-lactamase producing bacteria [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 5070,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 5071,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 5072,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 5073,
+      "loinc_name_guess": "Multidrug resistant gram negative rods [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 5074,
+      "loinc_name_guess": "Enterococcus sp.vancomycin resistant [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 5075,
+      "loinc_name_guess": "Blood smear morphology [Interpretation] in Blood"
+    },
+    {
+      "row_id": 5076,
+      "loinc_name_guess": "Thrombophilia panel - Blood"
+    },
+    {
+      "row_id": 5077,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 5078,
+      "loinc_name_guess": "Thrombophilia panel - Plasma"
+    },
+    {
+      "row_id": 5079,
+      "loinc_name_guess": "Coagulation disorder panel - Plasma"
+    },
+    {
+      "row_id": 5080,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 5081,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 5082,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 5083,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 5084,
+      "loinc_name_guess": "Urinalysis microscopic panel - Urine by Automated count"
+    },
+    {
+      "row_id": 5085,
+      "loinc_name_guess": "Albumin/Creatinine [Ratio] in Urine"
+    },
+    {
+      "row_id": 5086,
+      "loinc_name_guess": "Albumin/Creatinine [Ratio] in Urine"
+    },
+    {
+      "row_id": 5087,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 5088,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    },
+    {
+      "row_id": 5089,
+      "loinc_name_guess": "Urinalysis microscopic panel - Urine"
+    },
+    {
+      "row_id": 5090,
+      "loinc_name_guess": "Urinalysis microscopic panel - Urine"
+    },
+    {
+      "row_id": 5091,
+      "loinc_name_guess": "Cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 5092,
+      "loinc_name_guess": "Enterococcus sp.vancomycin resistant [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 5093,
+      "loinc_name_guess": "Bacteria identified in Sputum by Culture"
+    }
+  ],
+  "reflection": "This group contains several billing, workflow, and administrative codes (such as `-lisämaksukiireellisenäpyydetyllenäytteelle`, `-lisävastauslaskutuskuitatullenäytteelle`, `pt-meeting`, and `pt-näytteensaapuminenjakäsittely`) that have no measurable analyte and were left empty. Another ambiguity involves specimen-less resistance-screening cultures (`-esblvi`, `-mdrsvi`, `-vrevi`, `vrevi`) where the leading hyphen reflects an unspecified sample site (`Specimen` in LOINC), as well as local urine particle counting codes (`u-partikkelienperuslaskenta,koneellinen`, `virtsanpartikkelienlaskenta(solut)`) and `virtsansolujenhl7-siirtoon`, where it is unclear from metadata alone whether the local system uses the code as an order-level panel header or to carry a specific cell count result."
+}

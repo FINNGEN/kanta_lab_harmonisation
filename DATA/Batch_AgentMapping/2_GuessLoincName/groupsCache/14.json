@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "row_id": 536,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 537,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 538,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 539,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 540,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 541,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 542,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 543,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 544,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 545,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 546,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 547,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 548,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 549,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 550,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Capillary blood"
+    },
+    {
+      "row_id": 551,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 552,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 553,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 554,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 555,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 556,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 557,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 558,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 559,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 560,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 561,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 562,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 563,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 564,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 565,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 566,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 567,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 568,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 569,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 570,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 571,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 572,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method"
+    },
+    {
+      "row_id": 573,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method"
+    }
+  ],
+  "reflection": "This group consists entirely of CRP variants, mostly local point-of-care / rapid-test codes (`-pik`, `-pika`, `-poc`, `-pt`, `-os`, `-ospkl`, `-hoi`, `-oma`, `-hy`, `-p`, `-v`, `(qr)`). Three systematic data issues stand out: (1) Censored results (e.g., `<5`, `<8`, `>160`) are split into separate unitless rows with high `BELOW`/`ABOVE` shares and 60-100% missing numeric values, even though they represent the exact same test as the `mg/l` row; (2) Automated prefix/suffix/analyte decoding produced false positives on local suffixes—`-v` in `b-crp-v` (vieritesti, bedside test) was misdecoded as `Free or unconjugated`, `-p` in `crp-p` and `p-crp-p` (pikatesti, rapid test) was misdecoded as `Upright (standing)`, and `crp-p` had a spurious `analyte_meaning` (`Metakoliinialtistuskoe, keuhkoputket`); (3) Prefixless POC codes (`crp-p`, `crp-pika`, `crppika`) could represent whole blood or plasma/serum in local practice, so having a specimen hint from the source system or instrument would disambiguate `in Blood` vs `in Serum or Plasma`."
+}

@@ -1,0 +1,359 @@
+{
+  "rows": [
+    {
+      "row_id": 1824,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank or administrative sample collection code (bio) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1825,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank or administrative sample collection code (bio) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1826,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank or administrative sample collection code (bio) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1827,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank DNA sample collection code (biodna) rather than a laboratory measurement; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1828,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank sample collection code (biomam) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1829,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank sample collection code (biomamd) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1830,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local biobank or study sample code (bio-nla-b) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1831,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local biobank or study sample code (bio-nla-p) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1832,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local biobank or study sample code (bio-nla-s) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1833,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank plasma DNA sample collection code (biopdna) rather than a laboratory measurement; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1834,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code bm-biopsia denotes a bone marrow biopsy without specifying any stain or analyte; all bone marrow candidates require a specific stain (such as Giemsa or Wright Giemsa), and no unstained microscopic observation or biopsy concept was returned.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1835,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs bup in TEST_NAME ; [Presence] bcs NEG 33% and value_missing_p 100 ; in Urine bcs urine is the standard drug screen specimen though no specimen is stated in bup",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529510",
+          "reason": "in Specimen fits better since no specimen is stated in bup, though it adds an unstated by Screen method"
+        }
+      ]
+    },
+    {
+      "row_id": 1836,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs bup10 in TEST_NAME ; [Presence] bcs bup10 denotes a 10 ng/mL thresholded drug screen with value_missing_p 100 ; in Urine bcs urine is the standard drug screen specimen though no specimen is stated in bup10",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1001926",
+          "reason": "bup10 suggests a cutoff screening assay, though by Screen method is not explicitly stated in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen, unit, numeric values, or pos_neg_p text are present to confirm Urine or [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 1837,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs abo-rh in TEST_NAME ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) despite erroneous automated suffix_meaning Releasing hormone",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044630",
+          "reason": "Could be ordered as an ABO and Rh group panel if reported as separate ABO and Rh components"
+        }
+      ]
+    },
+    {
+      "row_id": 1838,
+      "omop_concept_id": "3044640",
+      "omop_concept_name": "Blood type and Crossmatch panel - Blood",
+      "reasoning": "Blood type and Crossmatch panel bcs abo/xko in TEST_NAME (ABO group and Finnish X-koe crossmatch) ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) and test_outcome N[234]",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1839,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs aborh in TEST_NAME ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) ; trailing -t suffix is unclear",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236098",
+          "reason": "Trailing -t could stand for tarkistus (verification/confirmatory method)"
+        }
+      ]
+    },
+    {
+      "row_id": 1840,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs aborh in TEST_NAME ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) ; trailing sp suffix is unclear",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044640",
+          "reason": "If sp relates to sopivuuskoe (crossmatch) rather than another qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 1841,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs aborh in TEST_NAME ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) ; trailing vp suffix is unclear",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236098",
+          "reason": "If vp denotes a confirmatory Blood Service (Veripalvelu) determination"
+        },
+        {
+          "omop_concept_id": "3013221",
+          "reason": "If vp relates to newborn blood grouping"
+        }
+      ]
+    },
+    {
+      "row_id": 1842,
+      "omop_concept_id": "3002529",
+      "omop_concept_name": "ABO group [Type] in Blood",
+      "reasoning": "ABO group bcs abo in e-abotark (no Rh component) ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) ; tark (tarkistus/verification) has no matching ABO-only confirmatory candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "tark implies a verification or confirmatory method, which is missing for ABO group without Rh in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1843,
+      "omop_concept_id": "3002529",
+      "omop_concept_name": "ABO group [Type] in Blood",
+      "reasoning": "ABO group bcs abo in e-abovarm (no Rh component) ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) ; varm (varmistus/confirmation) has no matching ABO-only confirmatory candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "varm implies a confirmatory method, which is missing for ABO group without Rh in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1844,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local package or panel code (fs-mbopak7) whose components cannot be identified from the code; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1845,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local package or panel code (fs-mbopak9) whose components cannot be identified from the code; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1846,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs abo-rh in l:e-abo-rh ; [Type] bcs blood group typing property ; in Blood bcs e- denotes Erythrocyte (blood grouping) after local l: prefix, despite erroneous automated suffix_meaning Releasing hormone",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044630",
+          "reason": "Could be ordered as an ABO and Rh group panel if reported as separate components"
+        }
+      ]
+    },
+    {
+      "row_id": 1847,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local package or panel code (mbopak-7) whose components cannot be identified from the code; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1848,
+      "omop_concept_id": "3030746",
+      "omop_concept_name": "A IgM Ab [Titer] in Serum or Plasma",
+      "reasoning": "A IgM Ab bcs aboabam (ABO antibody A IgM) in TEST_NAME ; [Titer] bcs UNIT titre (unit_share 83%) and power-of-two value_deciles [0, 0, 0, 1, 2, 4, 4, 16, 32] ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1849,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs bil-lap (Finnish pediatric/neonatal bilirubin) in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and value_deciles [6, 13, 43, 67, 93, 127, 164, 200, 241] ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1850,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs bil-lap (Finnish pediatric/neonatal bilirubin) in TEST_NAME ; [Moles/volume] bcs BELOW 99% indicates limit-censored quantitative reporting and Finnish routine chemistry uses SI molar units for bilirubin ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1851,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Generic administrative laboratory placeholder code (p-laboratorio) with no identifiable analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1852,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank sample collection code (pt-biomam) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1853,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biopsy or biobank administrative code (pt-biop) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1854,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank serum sample collection code (s-bio) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1855,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank serum sample collection code (s-biofmc) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1856,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank serum sample collection code (s-biol) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1857,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank serum sample collection code (s-biomam) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1858,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Biobank urine sample collection code (u-bio) with no identifiable laboratory analyte; no matching concept in candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1859,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs blod in u-blod-0 ; [Presence] bcs -0 suffix with value_missing_p 91.41% (>80%) and ordinal deciles [1, 1, 1, 2, 2, 2, 3, 3, 3] plus POS 10%, NEG 4% ; in Urine bcs u- prefix denotes Urine ; no method stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "The sparse numeric deciles 1-3 suggest semi-quantitative test strip grading, though test strip is not stated in u-blod-0"
+        }
+      ]
+    },
+    {
+      "row_id": 1860,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs bupre in u-bupre-0 ; [Presence] bcs -0 suffix and POS 1%, NEG 97% (>=80%) ; in Urine bcs u- prefix denotes Urine ; no method stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 40, 15 of 37 rows were mapped: the ABO/Rh blood group codes (rows 1837-1843, 1846), `p-aboabam` (1848), `p-bil-lap` (1849-1850), `u-blod-0` (1859), and the buprenorphine tests (1835-1836, 1860). The remaining 22 rows could not be mapped because 17 are biobank sample collection or administrative placeholder codes (`*-bio*`, `biopdna`, `pt-biop`, `p-laboratorio`), 3 are unidentifiable local package codes (`fs-mbopak7`, `fs-mbopak9`, `mbopak-7`), and `bm-biopsia` (1834) represents a bone marrow biopsy without any stain specified whereas all bone marrow candidates specify a particular stain. Two notable candidate-list gaps appeared: there is no unstained `Microscopic observation [Identifier] in Bone marrow` or bone marrow biopsy concept for `bm-biopsia`, and there is no `ABO group [Type] in Blood by Confirmatory method` for `e-abotark` and `e-abovarm`. Additionally, the automated `suffix_meaning` parser misread `-rh` as `Releasing hormone` on `e-abo-rh` and `l:e-abo-rh`, and the earlier guess added `by Test strip` to `u-blod-0` (`3011397`) even though the code itself states no method (`3003344` is cleaner)."
+}

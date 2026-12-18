@@ -1,0 +1,794 @@
+{
+  "rows": [
+    {
+      "row_id": 4963,
+      "omop_concept_id": "3028286",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 31.9-44.4 ; in Serum or Plasma bcs seerumi in TEST_NAME ; by Electrophoresis bcs elektroforeesifraktio in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4964,
+      "omop_concept_id": "3015322",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 1 globulin bcs alfa-1-globuliini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 1.6-3.9 ; in Serum or Plasma bcs seerumi in TEST_NAME ; by Electrophoresis bcs elektroforeesifraktio in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4965,
+      "omop_concept_id": "3005229",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 2 globulin bcs alfa-2-globuliini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 5.3-9.3 ; in Serum or Plasma bcs seerumi in TEST_NAME ; by Electrophoresis bcs elektroforeesifraktio in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4966,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs beta-1-globuliini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 3.2-4.8 ; in Serum or Plasma bcs seerumi in TEST_NAME ; by Electrophoresis bcs elektroforeesifraktio in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4967,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs beta-2-globuliini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 1.9-4.1 ; in Serum or Plasma bcs seerumi in TEST_NAME ; by Electrophoresis bcs elektroforeesifraktio in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4968,
+      "omop_concept_id": "3023465",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Gamma globulin bcs gammaglobuliini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 3.1-17.9 ; in Serum or Plasma bcs seerumi in TEST_NAME ; by Electrophoresis bcs elektroforeesifraktio in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4969,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs trfesat and LongName Transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT % and deciles 9-42 with ref 15-50 ; in Serum or Plasma bcs no specimen prefix in -trfesat so routine serum/plasma chemistry assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Transferrin saturation in Finland is commonly calculated on a molar basis, so Molar fraction in % is an alternative to Mass Fraction"
+        }
+      ]
+    },
+    {
+      "row_id": 4970,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs -trfesat and LongName Transferriinin rautakyllasteisyys ; [Mass Fraction] bcs ref range 15-50 indicating % ; in Serum or Plasma bcs no specimen stated in -trfesat so routine serum/plasma chemistry assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction in % is an alternative if calculated from molar iron and transferrin"
+        }
+      ]
+    },
+    {
+      "row_id": 4971,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs fidd and LongName Fibriinin D-dimeerit ; [Mass/volume] bcs UNIT mg/l and deciles 0.16-1.4 ; in Blood bcs b- prefix and prefix_meaning Blood ; by Rapid immunoassay bcs no methodless LOINC Blood D-dimer candidate exists and ref 0-0.5 mg/l fits rapid whole-blood FEU",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37209010",
+          "reason": "SNOMED concept in whole blood without a stated method, since b-fidd does not explicitly state Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 4972,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs fidd in b-fidd-o and analyte_meaning Fibriinin D-dimeerit ; [Mass/volume] bcs value_missing_p 0 with UNIT mg/l and deciles 0.16-1.51 overriding -o suffix ; in Blood bcs b- prefix ; by Rapid immunoassay bcs no methodless LOINC Blood D-dimer candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37209010",
+          "reason": "SNOMED concept in whole blood without a stated method"
+        }
+      ]
+    },
+    {
+      "row_id": 4973,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs siklosporiinia in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 49.4-163.4 ; in Blood bcs b- prefix ; by LC/MS/MS bcs massaspektrometrinen in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4974,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi in TEST_NAME ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs b- prefix ; by LC/MS/MS bcs massaspekrometrinen in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4975,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 4.5-10.4 ; in Blood bcs b- prefix ; by LC/MS/MS bcs massaspektrometrinen in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4976,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coomb in e-coomb-o and LongName Coombs suora (mono- tai polyspesifinen antiseerumi) ; [Presence] bcs -o suffix and value_missing_p 100 ; on Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4977,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coomb in e-coomb-o and LongName (mono- tai polyspesifinen antiseerumi) ; [Presence] bcs -o suffix and pos_neg_p POS 22% NEG 74% ; on Red Blood Cells bcs e- prefix (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4978,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs LongName Coombs suora (monospesifinen antiseerumi) does not specify which monospecific reagent and no generic monospecific candidate exists ; [Presence] bcs value_missing_p 100 and POS/NEG text results ; on Red Blood Cells bcs e- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code specifies monospecific antiserum without naming IgG or complement, and a generic monospecific DAT concept is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4979,
+      "omop_concept_id": "3022907",
+      "omop_concept_name": "Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.polyspecific reagent bcs e-coombp and LongName Coombs suora (polyspesifinen antiseerumi) ; [Presence] bcs pos_neg_p POS 18% NEG 77% and value_missing_p 92.84 ; on Red Blood Cells bcs e- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4980,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllasteisyys in TEST_NAME ; [Mass Fraction] bcs UNIT % and deciles 9-41 ; in Serum or Plasma bcs fp- prefix (fasting qualifier absent from candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction in % is an alternative if calculated from molar iron and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Iron saturation concept is present in the candidate list for fp-"
+        }
+      ]
+    },
+    {
+      "row_id": 4981,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautasaturaatio in TEST_NAME ; [Mass Fraction] bcs UNIT % and deciles 7-38 ; in Serum or Plasma bcs fp- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction in % is an alternative if calculated from molar iron and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Iron saturation concept is present in the candidate list for fp-"
+        }
+      ]
+    },
+    {
+      "row_id": 4982,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs trfesat and analyte_meaning Transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT % and deciles 9-40 ; in Serum or Plasma bcs fp- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction in % is an alternative if calculated from molar iron and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Iron saturation concept is present in the candidate list for fp-"
+        }
+      ]
+    },
+    {
+      "row_id": 4983,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs trfesat and analyte_meaning Transferriinin rautakyllasteisyys ; [Mass Fraction] bcs ref range 17-52 indicating % ; in Serum or Plasma bcs fp- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction in % is an alternative if calculated from molar iron and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Iron saturation concept is present in the candidate list for fp-"
+        }
+      ]
+    },
+    {
+      "row_id": 4984,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferiininrautakyllasteisyys in TEST_NAME ; [Mass Fraction] bcs deciles 0.08-0.4 and ref 0.15-0.45 indicating pure fraction harmonisable to % ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction is an alternative if calculated from molar iron and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Iron saturation concept is present in the candidate list for fs-"
+        }
+      ]
+    },
+    {
+      "row_id": 4985,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs trfesat and analyte_meaning Transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT % and deciles 7-39 ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction in % is an alternative if calculated from molar iron and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Iron saturation concept is present in the candidate list for fs-"
+        }
+      ]
+    },
+    {
+      "row_id": 4986,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs trfesat and analyte_meaning Transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT osuus/ratio with deciles 0.09-0.42 and ref 0.15-0.45 harmonisable to % ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction is an alternative if calculated from molar iron and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Iron saturation concept is present in the candidate list for fs-"
+        }
+      ]
+    },
+    {
+      "row_id": 4987,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs trfesat and analyte_meaning Transferriinin rautakyllasteisyys ; [Mass Fraction] bcs ref range 0.15-0.45 indicating pure fraction harmonisable to % ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction is an alternative if calculated from molar iron and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Iron saturation concept is present in the candidate list for fs-"
+        }
+      ]
+    },
+    {
+      "row_id": 4988,
+      "omop_concept_id": "3023465",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Gamma globulin bcs gamma-fraktio in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 3.7-19.7 ; in Serum or Plasma bcs seerumista in TEST_NAME ; by Electrophoresis bcs fraktio denotes electrophoresis fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4989,
+      "omop_concept_id": "3000081",
+      "omop_concept_name": "cloZAPine [Moles/volume] in Serum or Plasma",
+      "reasoning": "cloZAPine bcs klotsapiini in TEST_NAME ; [Moles/volume] bcs UNIT nmol/l and deciles 627-2626 ; in Serum or Plasma bcs seerumi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4990,
+      "omop_concept_id": "3046299",
+      "omop_concept_name": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal bcs m-komponentti-1 in TEST_NAME (m- is monoclonal not Muscle) ; [Mass/volume] bcs UNIT g/l and deciles 0-17.4 ; in Serum or Plasma bcs seerumista in TEST_NAME ; by Electrophoresis bcs M-component quantification is an electrophoresis fraction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091125",
+          "reason": "Same component, property and specimen without the Electrophoresis method qualifier since electrophoresis is not explicitly named in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4991,
+      "omop_concept_id": "3016417",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.pancreatic bcs amylaasi,haimaperainen in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 23-76 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4992,
+      "omop_concept_id": "3016417",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.pancreatic bcs amylaasi,haimaperainen in TEST_NAME ; [Enzymatic activity/volume] bcs ref range 0-65 matching U/L and BELOW 31% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4993,
+      "omop_concept_id": "3016417",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.pancreatic bcs amylp and LongName Amylaasi, haimaperainen ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 15-83 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4994,
+      "omop_concept_id": "3016417",
+      "omop_concept_name": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase.pancreatic bcs amylp and LongName Amylaasi, haimaperainen ; [Enzymatic activity/volume] bcs BELOW 98% indicating numeric results and ref 0-65 matching U/L ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4995,
+      "omop_concept_id": "3049801",
+      "omop_concept_name": "Complement C1 esterase inhibitor actual/normal in Serum or Plasma",
+      "reasoning": "Complement C1 esterase inhibitor actual/normal bcs c1inhbk and LongName C1-Esteraasin inhibiittori, aktiivisuus ; ratio/% property bcs UNIT % with deciles 78-144 and ref 70-130 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023659",
+          "reason": "Functional/total ratio also uses % in Serum or Plasma, though 70-130% is the standard reference range for activity relative to normal plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 4996,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinidimeerit in TEST_NAME and ref 0-0.5 mg/l matching FEU cutoff ; [Mass/volume] bcs UNIT mg/l and deciles 0.2-2.3 ; in Platelet poor plasma bcs p- prefix (coagulation plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052648",
+          "reason": "Has target_unit mg/L directly matching UNIT, though it adds by Immunoassay method which is not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4997,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fibriinind-dimeerit in TEST_NAME and ref <=0.5 mg/l matching FEU cutoff ; [Mass/volume] bcs UNIT mg/l and deciles 0.3-3.8 ; in Platelet poor plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052648",
+          "reason": "Has target_unit mg/L directly matching UNIT, though it adds by Immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 4998,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd, LongName Fibriinin D-dimeerit and ref 0-0.5 mg/l matching FEU cutoff ; [Mass/volume] bcs UNIT mg/l and deciles 0.22-4.3 ; in Platelet poor plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052648",
+          "reason": "Has target_unit mg/L directly matching UNIT, though it adds by Immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 4999,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd, LongName Fibriinin D-dimeerit and ref 0-0.5 matching FEU ; [Mass/volume] bcs ABOVE+BELOW 92% confirming quantitative results ; in Platelet poor plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052648",
+          "reason": "Has target_unit mg/L matching the 0-0.5 ref range, though it adds by Immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 5000,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd-o, LongName Fibriinin D-dimeerit and ref 0-0.5 mg/l ; [Mass/volume] bcs value_missing_p 0 with UNIT mg/l and deciles 0.1-1 overriding -o suffix ; in Platelet poor plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052648",
+          "reason": "Has target_unit mg/L directly matching UNIT, though it adds by Immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 5001,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs p-fidd-o, LongName Fibriinin D-dimeerit and ref <=0.5 ; [Mass/volume] bcs value_missing_p 77.52 and ABOVE+BELOW 65% with deciles 0.2-1.6 overriding -o suffix ; in Platelet poor plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052648",
+          "reason": "Has target_unit mg/L matching the 0.2-1.6 deciles and <=0.5 ref range, though it adds by Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5002,
+      "omop_concept_id": "3007847",
+      "omop_concept_name": "Interleukin 2 Receptor Soluble [Units/volume] in Serum or Plasma",
+      "reasoning": "Interleukin 2 Receptor Soluble bcs il2r and LongName Interleukiini-2:n reseptori, liukoinen ; [Units/volume] bcs UNIT u/ml (=10*3.[arb'U]/L) and deciles 233-1808 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5003,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs tfr and LongName Transferriinireseptori, liukoinen ; [Mass/volume] bcs UNIT mg/l and deciles 0.9-6.4 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5004,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs tfr and LongName Transferriinireseptori, liukoinen ; [Mass/volume] bcs BELOW 88% and ref 0-1.2/0-1.8 matching mg/L ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5005,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllasteisyys in TEST_NAME ; [Mass Fraction] bcs UNIT % and deciles 9-38 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction in % is an alternative if calculated from molar iron and transferrin"
+        }
+      ]
+    },
+    {
+      "row_id": 5006,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs transferriinireseptori in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 0.6-2 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5007,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs transferriinireseptori in TEST_NAME ; [Mass/volume] bcs deciles 2.2-6.3 and ref 1.7-4.1 matching mg/L ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5008,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs transferriinireseptori,liukoinen in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 0.9-6.2 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5009,
+      "omop_concept_id": "40769783",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "reasoning": "Troponin T.cardiac bcs troponiinit in TEST_NAME ; [Mass/volume] bcs UNIT ng/l and deciles 5-97 ; in Serum or Plasma bcs p- prefix ; by High sensitivity method bcs deciles 5, 8, 10, 13 ng/l fit only a high-sensitivity assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Plain Troponin T.cardiac without High sensitivity method, since TEST_NAME does not explicitly state high sensitivity"
+        }
+      ]
+    },
+    {
+      "row_id": 5010,
+      "omop_concept_id": "3004588",
+      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot in TEST_NAME and value_missing_p 100 ; in Serum or Plasma bcs seerumista in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5011,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs proteiini,ty in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 57-78 matching serum total protein ; in Serum or Plasma bcs seerumista in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5012,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-polamb and LongName Pt-Yopolygrafia, ambulatorinen (ambulatory nocturnal polygraphy sleep study) on Patient (pt-)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ambulatory nocturnal polygraphy is a limited sleep apnea study rather than full polysomnography, and no narrower sleep polygraphy panel is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 5013,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-polamb1 and LongName Pt-Yopolygrafia, suppea, ambulatorinen (limited ambulatory nocturnal polygraphy) on Patient (pt-)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Limited nocturnal polygraphy is narrower than full polysomnography, and no narrower sleep study panel is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 5014,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt-yopolygrafia,ambulatorinen,hyvinsuppeaunirekisterointikotona (very limited home sleep recording) on Patient (pt-)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Very limited home sleep recording is narrower than full polysomnography, and no narrower sleep study panel is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 5015,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-tc2 and LongName B12-vitamiini, transkobalamiini II:een sitoutunut ; [Moles/volume] bcs UNIT pmol/l and deciles 52.2-141 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5016,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-tc2 and LongName B12-vitamiini, transkobalamiini II:een sitoutunut ; [Moles/volume] bcs ABOVE 96% and ref 35+ matching pmol/L ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5017,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,aktiivinen in TEST_NAME (active B12 = holotranscobalamin II) ; [Moles/volume] bcs UNIT pmol/l and deciles 58-211 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5018,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,aktiivinen in TEST_NAME ; [Moles/volume] bcs ABOVE 88% with deciles 64-140 and ref 50+ matching pmol/L ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5019,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:eensitoutun in TEST_NAME ; [Moles/volume] bcs UNIT pmol/l and deciles 53-136 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5020,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:eensitoutun in TEST_NAME ; [Moles/volume] bcs ABOVE 99% and ref 35+ matching pmol/L ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5021,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:eensitoutunut in TEST_NAME ; [Moles/volume] bcs deciles 58-203 and ref 38+ matching pmol/L ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5022,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:nsitoutunut in TEST_NAME ; [Moles/volume] bcs UNIT pmol/l and deciles 50.4-135 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5023,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:nsitoutunut in TEST_NAME ; [Moles/volume] bcs ref 35+ matching pmol/L (no unit or values in row) ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5024,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini.aktiivinen in TEST_NAME ; [Moles/volume] bcs UNIT pmol/l and deciles 54-137 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5025,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini.aktiivinen in TEST_NAME ; [Moles/volume] bcs ABOVE 99% and ref 35+ matching pmol/L ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5026,
+      "omop_concept_id": "3003245",
+      "omop_concept_name": "Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C1 esterase inhibitor bcs s-c1inh and LongName C1-Esteraasin inhibiittori ; [Mass/volume] bcs UNIT g/l and deciles 0.23-0.4 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5027,
+      "omop_concept_id": "3030408",
+      "omop_concept_name": "3-Methoxytyramine [Moles/volume] in Serum or Plasma",
+      "reasoning": "3-Methoxytyramine bcs s-mta and LongName Metoksityramiini (3-) seerumista ; [Moles/volume] bcs UNIT nmol/l and deciles 0.1-0.7 ; in Serum or Plasma bcs s- prefix and seerumista",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5028,
+      "omop_concept_id": "3030408",
+      "omop_concept_name": "3-Methoxytyramine [Moles/volume] in Serum or Plasma",
+      "reasoning": "3-Methoxytyramine bcs s-mta and LongName Metoksityramiini (3-) seerumista ; [Moles/volume] bcs BELOW 99% and ref 0-0.1 matching nmol/L ; in Serum or Plasma bcs s- prefix and seerumista",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5029,
+      "omop_concept_id": "3017446",
+      "omop_concept_name": "Testosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Testosterone bcs testosteroni in TEST_NAME ; [Moles/volume] bcs UNIT nmol/l and deciles 1.9-25.4 ; in Serum or Plasma bcs s- prefix and seerumista",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5030,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs s-tfr and LongName Transferriinireseptori, liukoinen ; [Mass/volume] bcs UNIT mg/l and deciles 1-5.6 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5031,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs s-tfr and LongName Transferriinireseptori, liukoinen ; [Mass/volume] bcs ref 0.8-1.8 matching mg/L (not nmol/L) ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5032,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs transferriinireseptori in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 2.3-7 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5033,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs siklosporiinia in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 53-144 ; in Blood bcs veresta in TEST_NAME ; by LC/MS/MS bcs massaspektrometrinen in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5034,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs takrolimuusi in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 4.1-9.1 ; in Blood bcs veresta in TEST_NAME ; by LC/MS/MS bcs massaspektrometrinen in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5035,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllasteisyys in TEST_NAME ; [Mass Fraction] bcs UNIT % and deciles 8-39 ; in Serum or Plasma bcs no specimen stated in code so routine serum/plasma assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction in % is an alternative if calculated from molar iron and transferrin"
+        }
+      ]
+    },
+    {
+      "row_id": 5036,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllasteisyys in TEST_NAME ; [Mass Fraction] bcs deciles 8.1-36.6 fitting % ; in Serum or Plasma bcs no specimen stated in code so routine serum/plasma assumed",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction in % is an alternative if calculated from molar iron and transferrin"
+        }
+      ]
+    },
+    {
+      "row_id": 5037,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllasteisyys in TEST_NAME ; [Mass Fraction] bcs UNIT % and deciles 11-43 ; in Serum or Plasma bcs (fp-) in TEST_NAME (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Molar fraction in % is an alternative if calculated from molar iron and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No --fasting Iron saturation concept is present in the candidate list for (fp-)"
+        }
+      ]
+    },
+    {
+      "row_id": 5038,
+      "omop_concept_id": "1092280",
+      "omop_concept_name": "Pregabalin [Presence] in Urine",
+      "reasoning": "Pregabalin bcs pregabaliini in TEST_NAME ; [Presence] bcs kvalitatiivinen in TEST_NAME and pos_neg_p NEG 98% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 76 rows in group 110 were mappable, covering serum protein electrophoresis fractions, transferrin saturation, D-dimer, immunosuppressants (cyclosporine, tacrolimus), direct antiglobulin tests, pancreatic amylase, C1 esterase inhibitor, soluble IL-2 receptor, soluble transferrin receptor, troponin T, nocturnal polygraphy, holotranscobalamin II, 3-methoxytyramine, testosterone, and urine pregabalin.\n\n**Notable issues and candidate gaps:**\n- **Fasting iron saturation (`4980`–`4987`, `5037`)**: No `--fasting` LOINC concept for iron saturation appeared in the candidate list, so `fp-`/`fs-` rows fell back to the plain `Iron saturation [Mass Fraction] in Serum or Plasma` (`3000185`). Additionally, `%` and `osuus` could correspond to `Molar fraction` (`3009814`) given Finnish molar calculation.\n- **Wrong guesses corrected by evidence**: For `p-c1inhbk` (`4995`), the earlier pass guessed `[Units/volume]`, whereas the unit `%` and reference range `70-130` identify `Complement C1 esterase inhibitor actual/normal in Serum or Plasma` (`3049801`). For `p-fidd`/`p-fidd-o` (`4996`–`5001`), the earlier pass guessed generic `Fibrin D-dimer [Mass/volume] in Serum or Plasma`, whereas the `<=0.5 mg/L` cutoff identifies `Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma` (`3051714`).\n- **Minor concept gaps**: No methodless LOINC `Fibrin D-dimer [Mass/volume] in Blood` concept was offered for `b-fidd`/`b-fidd-o` (`4971`–`4972`, mapped to `by Rapid immunoassay`), no generic monospecific DAT concept was offered for `e-coombm` (`4978`, mapped to `unspecified reagent`), and `pt-polamb`/`pt-polamb1` (`5012`–`5014`) had only `Polysomnography panel` (`1002224`) rather than a limited ambulatory polygraphy panel.\n- **Prefix decoding artefact**: `m-komponentti-1,seerumista` (`4990`) had `prefix_meaning` = `Muscle` due to the leading `m-` of M-component; the `seerumista` wording in `TEST_NAME` correctly identified serum."
+}

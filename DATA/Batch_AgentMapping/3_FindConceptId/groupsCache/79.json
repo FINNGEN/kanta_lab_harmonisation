@@ -1,0 +1,415 @@
+{
+  "rows": [
+    {
+      "row_id": 3656,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs chl.trach.janeisser.gonorrh and nukl.hapon(kval) indicate a combined CT+NG nucleic acid bundle ; - Specimen bcs leading hyphen prefix indicates unspecified specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Includes NAA with probe detection method matching nukl.hapon, though specifies rRNA whereas code states generic nucleic acid"
+        },
+        {
+          "omop_concept_id": "3036736",
+          "reason": "Combined DNA [Presence] result if reported as a single pooled screen rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3657,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihaponosoitus ; [Presence] bcs pos_neg_p shows POS 2%, NEG 94% ; in Specimen bcs leading hyphen prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3658,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 2%, NEG 64% ; in Specimen bcs leading hyphen prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3659,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihappo ; [Presence] bcs pos_neg_p POS 4%, NEG 96% ; in Specimen bcs leading hyphen prefix indicates unspecified specimen (kotona only notes home collection) ; by NAA with probe detection bcs nukleiinihappokotona",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3660,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and osoittaminennukleiinihap ; [Presence] bcs pos_neg_p POS 2%, NEG 97% ; in Specimen bcs leading hyphen prefix indicates unspecified specimen ; by NAA with probe detection bcs osoittaminennukleiinihap",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3661,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoea, with method/test suffix truncated after comma ; - Specimen bcs leading hyphen prefix indicates unspecified specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "rRNA panel by NAA with probe detection if the local assay uses TMA rRNA rather than DNA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Test method and type after the comma are truncated, so nucleic acid panel is inferred from standard dual CT/NG coding"
+        }
+      ]
+    },
+    {
+      "row_id": 3662,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae,n (truncated nukleiinihappo) ; - Specimen bcs leading hyphen prefix indicates unspecified specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Includes by NAA with probe detection matching ,n truncation, though specifies rRNA"
+        },
+        {
+          "omop_concept_id": "3036736",
+          "reason": "Combined DNA [Presence] result if reported as a single pooled screen rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3663,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappo(kval) ; - Specimen bcs leading hyphen prefix indicates unspecified specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Includes by NAA with probe detection matching nukleiinihappo, though specifies rRNA"
+        },
+        {
+          "omop_concept_id": "3036736",
+          "reason": "Combined DNA [Presence] if NEG 9% reflects a single combined result rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 3664,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappokotona(kval) ; - Specimen bcs leading hyphen prefix indicates unspecified specimen (kotona only notes home collection)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Includes by NAA with probe detection matching nukleiinihappo, though specifies rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 3665,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs -chtrnho and LongName -Chlamydia trachomatis, nukleiinihappo (kval) ; [Presence] bcs suffix o, (kval) and pos_neg_p POS 2%, NEG 90% ; in Specimen bcs leading hyphen prefix indicates unspecified specimen ; by NAA with probe detection bcs nh / nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3666,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs -ctgcnho and LongName -Chlamydia trachomatis ja Neisseria gonorrhoeae, nukleiinihappo (kval) ; - Specimen bcs leading hyphen prefix indicates unspecified specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Includes by NAA with probe detection matching nh / nukleiinihappo, though specifies rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 3667,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukl.haponos. ; [Presence] bcs (kval) and pos_neg_p POS 4%, NEG 93% ; in Specimen bcs ..- prefix indicates unspecified specimen ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3668,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs chlamydiatrachom.janeissgono(kval) ; - Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "rRNA panel by NAA with probe detection if the assay is TMA rRNA"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code omits explicit nucleic acid / method qualifier and specimen prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 3669,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nhosoitus ; [Presence] bcs pos_neg_p NEG 36% and test_outcome A[7] ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nhosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3670,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 3%, NEG 96% ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3671,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae,nho ; - Specimen bcs limakalvoilta (from mucous membranes, general non-urine specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Includes by NAA with probe detection matching nho, though specifies rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 3672,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae,nho (no DNA panel in Urine candidate exists) ; - Urine bcs virtsasta in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045281",
+          "reason": "DNA [Presence] in Urine by NAA with probe detection if reported as a single combined result instead of a panel"
+        },
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel in generic Specimen if avoiding the rRNA specificity is preferred over keeping Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 3673,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappo(kval) ; - Specimen bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036736",
+          "reason": "Combined DNA [Presence] result if NEG 55% reflects a single qualitative result rather than a panel"
+        },
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Includes by NAA with probe detection matching nukleiinihappo, though specifies rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 3674,
+      "omop_concept_id": "3006093",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chtrnho and analyte_meaning Chlamydia trachomatis, nukleiinihappo (kval) ; [Presence] bcs suffix o and pos_neg_p POS 3%, NEG 94% ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nh in chtrnho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3675,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs ctgcnho and analyte_meaning Chlamydia trachomatis ja Neisseria gonorrhoeae, nukleiinihappo (kval) ; - Specimen bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Includes by NAA with probe detection matching nh in ctgcnho, though specifies rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 3676,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel bcs klamydia,tippuri.chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappo(kval) ; - Specimen bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766734",
+          "reason": "Includes by NAA with probe detection matching nukleiinihappo, though specifies rRNA"
+        }
+      ]
+    },
+    {
+      "row_id": 3677,
+      "omop_concept_id": "3028009",
+      "omop_concept_name": "Chlamydia trachomatis IgG Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydia trachomatis IgG Ab bcs chtrabg and LongName Chlamydia trachomatis, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles 0.1-24.6 and reference_ranges AF[,18] AM[,18] ; in Serum bcs s- prefix and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3678,
+      "omop_concept_id": "3028009",
+      "omop_concept_name": "Chlamydia trachomatis IgG Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydia trachomatis IgG Ab bcs chtrabg and LongName Chlamydia trachomatis, IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 89% (censored numeric results), reference_ranges AF[0,22] AM[0,1] and test_outcome H[20] ; in Serum bcs s- prefix and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit is recorded in this row and AM[0,1] reference range leaves unit scale slightly uncertain"
+        }
+      ]
+    },
+    {
+      "row_id": 3679,
+      "omop_concept_id": "3017965",
+      "omop_concept_name": "Chlamydia trachomatis IgM Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydia trachomatis IgM Ab bcs chtrabm and LongName Chlamydia trachomatis, IgM-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 98% indicating censored quantitative results rather than qualitative ; in Serum bcs s- prefix and prefix_meaning Serum ; no method stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046213",
+          "reason": "by Immunoassay variant has 10,680 OHDSI records whereas the methodless concept has 0, though the code states no method"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric reference range is present in this row to confirm the exact unit scale"
+        }
+      ]
+    },
+    {
+      "row_id": 3680,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlam.trachomatisjaneisseriagonorr,nukleiinihappo(kval) (no DNA panel in Urine candidate exists) ; - Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045281",
+          "reason": "DNA [Presence] in Urine by NAA with probe detection if reported as a single combined result instead of a panel"
+        },
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel in generic Specimen if avoiding rRNA specificity is preferred over keeping Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 3681,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nho ; [Presence] bcs (kval) and pos_neg_p POS 3%, NEG 97% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3682,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihappo ; [Presence] bcs pos_neg_p POS 2%, NEG 96% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3683,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 2%, NEG 75% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3684,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 4%, NEG 96% ; in Urine bcs u- prefix and prefix_meaning Urine (kotona indicates home-collected urine) ; by NAA with probe detection bcs nukleiinihappokotona",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3685,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs chlamydiatrachomatis and osnukleiinihappo ; [Presence] bcs pos_neg_p POS 2%, NEG 93% ; in Urine bcs u- prefix, virtsasta and prefix_meaning Urine ; by NAA with probe detection bcs osnukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3686,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae, with test details truncated after comma ; - Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045281",
+          "reason": "DNA [Presence] in Urine by NAA with probe detection if reported as a single combined result"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Test method and type after the comma are truncated, so panel and NAA method are inferred"
+        }
+      ]
+    },
+    {
+      "row_id": 3687,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs chlamydiatrachomatisjaneisseriagonorrhoeae,nukleiinihappo(kval) (no DNA panel in Urine candidate exists) ; - Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045281",
+          "reason": "DNA [Presence] in Urine by NAA with probe detection if NEG 17% reflects a single combined result rather than a panel"
+        },
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel in generic Specimen if avoiding rRNA specificity is preferred over keeping Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 3688,
+      "omop_concept_id": "3024950",
+      "omop_concept_name": "Chlamydia trachomatis DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis DNA bcs u-chtrnho and LongName U -Chlamydia trachomatis, nukleiinihappo (kval) ; [Presence] bcs suffix o and pos_neg_p POS 3%, NEG 93% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nh / nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3689,
+      "omop_concept_id": "42868635",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel bcs u-ctgcnho and LongName U -Chlamydia trachomatis ja Neisseria gonorrhoeae, nukleiinihappo (kval) (no DNA panel in Urine candidate exists) ; - Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nh / nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055688",
+          "reason": "DNA panel in generic Specimen if avoiding rRNA specificity is preferred over keeping Urine"
+        },
+        {
+          "omop_concept_id": "3045281",
+          "reason": "DNA [Presence] in Urine by NAA with probe detection if ever reported as a single pooled result"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 34 rows in group 79 could be mapped: 15 single-target *Chlamydia trachomatis* NAA rows (9 in generic `Specimen` -> `3006093`, 6 in `Urine` -> `3024950`), 3 *C. trachomatis* serology rows (`3677` and `3678` to `3028009` IgG, `3679` to `3017965` IgM, noting that `pos_neg_p` `BELOW 89%`/`98%` was essential to confirm quantitative `[Units/volume]` for `3678` and `3679` despite missing units), and 16 dual *C. trachomatis* + *N. gonorrhoeae* rows (11 in `Specimen` -> `43055688`, 5 in `Urine` -> `42868635`).\n\nTwo candidate-list / LOINC gaps affected the dual CT+NG panel rows: the earlier pass guessed `Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen by NAA with probe detection` and `... - Urine by NAA with probe detection`, neither of which exists in the candidate list. For generic `Specimen` (`3656, 3661-3664, 3666, 3668, 3671, 3673, 3675-3676`), `43055688` (`DNA panel - Specimen`) omits the NAA method while `40766734` includes NAA with probe detection but narrows the target to `rRNA`. For `Urine` (`3672, 3680, 3686, 3687, 3689`), no `DNA panel - Urine` concept was present at all, forcing a choice of `42868635` (`rRNA panel - Urine by NAA with probe detection`) over the non-panel combined `[Presence]` concept `3045281`. Additionally, several `TEST_NAME` strings (`3661, 3662, 3668, 3686`) are truncated after the organism names, lowering certainty."
+}

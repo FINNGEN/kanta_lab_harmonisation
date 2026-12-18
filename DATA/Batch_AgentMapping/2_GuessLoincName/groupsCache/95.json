@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 4309,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4310,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4311,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4312,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen"
+    },
+    {
+      "row_id": 4313,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4314,
+      "loinc_name_guess": "Human papillomavirus [Presence] in Specimen"
+    },
+    {
+      "row_id": 4315,
+      "loinc_name_guess": "Coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4316,
+      "loinc_name_guess": "Coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4317,
+      "loinc_name_guess": "Coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4318,
+      "loinc_name_guess": "Coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4319,
+      "loinc_name_guess": "Human papillomavirus high risk DNA [Presence] in Specimen"
+    },
+    {
+      "row_id": 4320,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4321,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4322,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4323,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4324,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen"
+    },
+    {
+      "row_id": 4325,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4326,
+      "loinc_name_guess": "Human papillomavirus high risk mRNA [Presence] in Specimen"
+    },
+    {
+      "row_id": 4327,
+      "loinc_name_guess": "Human papillomavirus [Presence] in Specimen"
+    },
+    {
+      "row_id": 4328,
+      "loinc_name_guess": "Human papillomavirus [Presence] in Specimen"
+    },
+    {
+      "row_id": 4329,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) IgA Ab in Serum or Plasma"
+    },
+    {
+      "row_id": 4330,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 4331,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ab in Serum or Plasma"
+    },
+    {
+      "row_id": 4332,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma"
+    }
+  ],
+  "reflection": "In this group, all 24 rows have `evidence_level = name` and `value_missing_p` near 100%, so scale decisions relied on code structure (`nho`, `kval`, `-osoitus`, `seulonta`) and `pos_neg_p`. Several gotchas stood out: (1) Finnish unspecified-specimen codes (`-cv19nho`, `-hpvseul`, and unprefixed variants) omit the anatomical site, forcing generic `in Specimen` even though COVID-19 NAT/antigen and HPV screening in practice target respiratory or cervical/vaginal specimens—access to free-text specimen fields from the lab orders would resolve `Specimen` vs `Respiratory system specimen` vs `Cervix`. (2) For `s-covid-19-koronavirustauti,iga-vasta-aineet` (4329) and `s-cv19ab` (4331), `pos_neg_p` had low totals (4% and 16%) despite 100% missing numeric values, likely because Finnish qualitative strings (e.g. *Ei todettu*, *Negatiivinen*, *Positiivinen*) or indeterminate comments were not captured by the `POS`/`NEG` parser; expanding the `pos_neg_p` text classifier to recognize Finnish qualitative phrases would clarify whether those serology codes are reported qualitatively or as numeric S/CO ratios. (3) Row 4312 (`-cv19ag`) carries an anomalous `AF[4,8.2]` reference range despite 98% `POS`/`NEG` text results."
+}

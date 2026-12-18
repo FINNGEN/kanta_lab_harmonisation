@@ -1,0 +1,371 @@
+{
+  "rows": [
+    {
+      "row_id": 1630,
+      "omop_concept_id": "3017840",
+      "omop_concept_name": "Spermatozoa Motile/Spermatozoa in Semen",
+      "reasoning": "Spermatozoa Motile/Spermatozoa bcs -pr+np (progressive + non-progressive motile sperm) and AM[40,] matches WHO total motility cutoff ; [%] bcs UNIT % and deciles 21-74 ; in Semen bcs no specimen stated in code, implied by analyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1631,
+      "omop_concept_id": "3025577",
+      "omop_concept_name": "Chromium [Mass/volume] in Blood",
+      "reasoning": "Chromium bcs -cr and LongName B -Kromi ; [Mass/volume] bcs UNIT ug/l and deciles 0.7-5.6 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1632,
+      "omop_concept_id": "3025577",
+      "omop_concept_name": "Chromium [Mass/volume] in Blood",
+      "reasoning": "Chromium bcs -cr and LongName B -Kromi ; [Mass/volume] bcs deciles 1-3.6 and BELOW 84% match ug/l rather than nmol/l ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005962",
+          "reason": "UNIT is missing and some Finnish laboratories report B-Cr in nmol/L, though numeric values 1-3.6 fit ug/L better"
+        }
+      ]
+    },
+    {
+      "row_id": 1633,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs -erybla ; [#/volume] bcs UNIT e9/l and ref [,0.02] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1634,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs -erybla ; [#/volume] bcs UNIT is missing, inferred from ref [,0.02] matching 10*9/L ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1635,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs -erytbl ; [#/volume] bcs UNIT e9/l and ref [,0.02] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1636,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs -erytbl and UNIT u/100l ; [Ratio] bcs UNIT u/100l and deciles 0-6 with ref [,0] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1637,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs -erytbl ; [#/volume] bcs UNIT is missing, deciles all 0 fit 10*9/L better than /100 leukocytes ; in Blood bcs b- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034708",
+          "reason": "UNIT is missing and b-erytbl can also be reported as a ratio per 100 leukocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 1638,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs -erytp ; [#/volume] bcs UNIT e12/l and deciles 4.07-5.29 with ref 3.85-5.7 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1639,
+      "omop_concept_id": "3030703",
+      "omop_concept_name": "Everolimus [Mass/volume] in Blood",
+      "reasoning": "Everolimus bcs -evero- ; [Mass/volume] bcs UNIT ug/l and deciles 2.7-8.3 ; in Blood bcs b- prefix ; no method chosen because the only LC/MS/MS candidate adds an unstated --trough qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236054",
+          "reason": "Matches the ms (LC/MS/MS) suffix in b-everoms, though --trough is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 1640,
+      "omop_concept_id": "42870364",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs -ntprobnp ; [Mass/volume] bcs UNIT ng/l and ref [,125] ; in Blood bcs b- prefix ; by Immunoassay bcs only in Blood candidate includes this standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469712",
+          "reason": "Whole blood NT-proBNP is often a point-of-care rapid immunoassay, though b-ntprobnp does not state rapid"
+        }
+      ]
+    },
+    {
+      "row_id": 1641,
+      "omop_concept_id": "3021374",
+      "omop_concept_name": "Sirolimus [Mass/volume] in Blood",
+      "reasoning": "Sirolimus bcs -siro- ; [Mass/volume] bcs UNIT ug/l and deciles 3.4-12.6 ; in Blood bcs b- prefix ; no LC/MS/MS candidate in Blood available for ms",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1642,
+      "omop_concept_id": "3026250",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood",
+      "reasoning": "Tacrolimus bcs -tacro and LongName B -Tacrolimus ; [Mass/volume] bcs UNIT ug/l and ref [5,15] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1643,
+      "omop_concept_id": "3026250",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood",
+      "reasoning": "Tacrolimus bcs -tacro and LongName B -Tacrolimus ; [Mass/volume] bcs UNIT is missing, ref [5,15] and BELOW 42% fit ug/l ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1644,
+      "omop_concept_id": "3026250",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood",
+      "reasoning": "Tacrolimus bcs -tacrolimus ; [Mass/volume] bcs UNIT ug/l and ref [5,15] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1645,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs -tacro- ; [Mass/volume] bcs UNIT ug/l and deciles 4.5-12 ; in Blood bcs b- prefix ; by LC/MS/MS bcs -ms suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1646,
+      "omop_concept_id": "44786754",
+      "omop_concept_name": "Tacrolimus [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "Tacrolimus bcs -tacro- ; [Mass/volume] bcs UNIT is missing, BELOW 67% confirms quantitative and tacrolimus in Finland is reported in ug/l ; in Blood bcs b- prefix ; by LC/MS/MS bcs -ms suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1647,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs -trom- ; [#/volume] bcs UNIT e9/l and deciles 23-256 ; in Blood bcs b- prefix (-s likely citrate blood rather than stimulation)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1648,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs -tromb ; [#/volume] bcs UNIT e9/l and ref [150,360] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1649,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs -tromb ; [#/volume] bcs UNIT is missing, ref [150,360] confirms 10*9/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1650,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs -trombos ; [#/volume] bcs UNIT e9/l and ref [150,360] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1651,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs -tromp ; [#/volume] bcs UNIT e9/l and ref [150,360] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1652,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs -prot. ; [Mass/time] bcs UNIT mg/24h and ref [0,150] ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1653,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs -erytbla ; [#/volume] bcs UNIT e9/l and ref [,0.02] ; in Blood bcs e9/l and ref [,0.02] fit whole blood despite e- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1654,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs -erytbla ; [#/volume] bcs UNIT is missing, ref [,0.02] matches 10*9/L ; in Blood bcs ref [,0.02] fits whole blood despite e- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1655,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-prom ; [%] bcs UNIT % and ref [,0] ; in Blood bcs l- prefix represents leukocytes in blood differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1656,
+      "omop_concept_id": "3011587",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-prom-m ; [%] bcs UNIT % and deciles 0-1 ; in Blood bcs l- prefix ; by Manual count bcs -m suffix in hematology differential means manual count (not supine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1657,
+      "omop_concept_id": "3011587",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-prom-m ; [%] bcs UNIT is missing, inferred from l- prefix and deciles 0-0 ; in Blood bcs l- prefix ; by Manual count bcs -m suffix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1658,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-promyel ; [%] bcs UNIT % and ref [0,0] ; in Blood bcs l- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1659,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-promyel ; [%] bcs UNIT is missing, inferred from l- prefix and ref [0,0] ; in Blood bcs l- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1660,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs -ntprobnp ; [Mass/volume] bcs UNIT ng/l and ref [0,300] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1661,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs -pro-bnp (Finnish P-ProBNP is NT-proBNP) and ref AF[0,738] AM[0,486] ; [Mass/volume] bcs UNIT ng/l ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1662,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs prom ; [%] bcs UNIT % and ref [,0] ; in Blood bcs no specimen stated in code, ref [,0] and deciles 0-0 fit blood rather than bone marrow",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023316",
+          "reason": "No specimen prefix in prom, so body fluid differential is possible if not blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1663,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs -ery ; [Presence] bcs value_missing_p 97.65, POS 41% NEG 31%, and deciles 1-3 (ordinal pluses) ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1664,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs -eryt- ; [Presence] bcs -0 suffix and POS 14% NEG 85% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1665,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs -eryt- ; [Presence] bcs value_missing_p 100 and POS 50% NEG 48% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1666,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs -eryt- ; [Presence] bcs -ov suffix, value_missing_p 97.54, and POS 43% NEG 41% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1667,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs -erytla ; [#/volume] bcs UNIT e6/l and ref [,20] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002864",
+          "reason": "In Finland U-Eryt in e6/L with ref [,20] is usually automated particle count, though -la only denotes count without specifying automated"
+        }
+      ]
+    },
+    {
+      "row_id": 1668,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs -prot- ; [Presence] bcs value_missing_p 100 and POS 35% NEG 65% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1669,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs -prot- ; [Presence] bcs -o. suffix and POS 22% NEG 77% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1670,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs -prot- ; [Presence] bcs -ou suffix and NEG 83% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1671,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs -prot- ; [Presence] bcs -ov suffix and POS 32% NEG 60% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 42 rows in group 36 could be mapped to standard in-target LOINC concepts. Candidate gaps were noted for mass-spectrometry immunosuppressants: `Everolimus [Mass/volume] in Blood by LC/MS/MS` without `--trough` (for `b-everoms`) and `Sirolimus [Mass/volume] in Blood by LC/MS/MS` (for `b-siroms`) were absent, requiring fallback to the plain Blood concepts `3030703` and `3021374` rather than inventing `--trough`. Similarly, `Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood` without a method was absent, so `42870364` (`by Immunoassay`) was chosen for `b-ntprobnp`. Automatic suffix/prefix decoding produced misleading hints on `l-prom-m` (`Supine`), `b-trom-s` (`Stimulation`), and `e-erytbla` (`Erythrocyte`), which were overridden using domain context, reference ranges, and units."
+}

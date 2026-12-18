@@ -1,0 +1,412 @@
+{
+  "rows": [
+    {
+      "row_id": 4019,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kol and fP-Kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3.2-6.2, and ref range [,5] ; in Serum or Plasma bcs fp (Fasting plasma) ; fasting qualifier omitted bcs no --fasting Cholesterol candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fp prefix specifies fasting, but no --fasting Cholesterol candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4020,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kol and fP-Kolesteroli ; [Moles/volume] bcs Finnish chemistry convention and ref range [,5] despite missing unit ; in Serum or Plasma bcs fp (Fasting plasma) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name with no unit or values, and fp fasting qualifier is not represented in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4021,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 2.9-5.9, and ref range [,5] ; in Serum or Plasma bcs fp (Fasting plasma) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fp prefix specifies fasting, but no --fasting Cholesterol candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4022,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl and fP-non-HDL-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.6-4.1, and ref range [,3.8] ; in Serum or Plasma bcs fp (Fasting plasma) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fp prefix specifies fasting, but no --fasting non-HDL Cholesterol candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4023,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.6-4.3, and ref range [,3.8] ; in Serum or Plasma bcs fp (Fasting plasma) ; fasting and by calculation omitted bcs no matching non-HDL candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fp (fasting) and laskennallinen (by calculation) are stated in the code, but neither qualifier is available among non-HDL candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4024,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kol and fS-Kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3.7-6.4, and ref range [,5] ; in Serum or Plasma bcs fs (Fasting serum) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fs prefix specifies fasting, but no --fasting Cholesterol candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4025,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kol and fS-Kolesteroli ; [Moles/volume] bcs Finnish chemistry convention and ref range [,5] despite missing unit ; in Serum or Plasma bcs fs (Fasting serum) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name with no unit or values, and fs fasting qualifier is not represented in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4026,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3.8-6.5, and ref range [0,5] ; in Serum or Plasma bcs fs (Fasting serum) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fs prefix specifies fasting, but no --fasting Cholesterol candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4027,
+      "omop_concept_id": "3052202",
+      "omop_concept_name": "Cholesterol non HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL/Cholesterol.total bcs non-hdl combined with UNIT % and deciles 22-46 ; [Mass Ratio] bcs UNIT % and deciles 22-46 with no [Molar ratio] non-HDL/total candidate in table ; in Serum or Plasma bcs fs (Fasting serum) with no --fasting candidate in table",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code fs-non-hdl does not explicitly state /total, values 22-46% are unusually low for non-HDL/total (typically ~70%), and neither [Molar ratio] nor --fasting is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4028,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl and fS-non-HDL-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 2-4.6, and ref range [,3.8] ; in Serum or Plasma bcs fs (Fasting serum) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fs prefix specifies fasting, but no --fasting non-HDL Cholesterol candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4029,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.01-2.08, and ref ranges [1.2,] / [1,] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4030,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3-5.9, and ref range [,5] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4031,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensity ; [Moles/volume] bcs UNIT mmol/l, deciles 1.7-4.2, and ref range [,3] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4032,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesteroli/hdl-kolesteroli-suhde ; [Molar ratio] bcs suhde (ratio), deciles 2.2-4.6, and Finnish molar cholesterol convention ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "[Mass Ratio] is numerically identical to [Molar ratio] for Cholesterol/HDL and has no unit in the row to distinguish them"
+        }
+      ]
+    },
+    {
+      "row_id": 4033,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesteroli/hdl-suhde ; [Molar ratio] bcs UNIT ratio, deciles 2.3-4.9, and Finnish molar cholesterol convention ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "UNIT ratio and deciles 2.3-4.9 are numerically identical for [Mass Ratio] and [Molar ratio]"
+        }
+      ]
+    },
+    {
+      "row_id": 4034,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroli/lipidit (category prefix, not a ratio) ; [Moles/volume] bcs UNIT mmol/l, deciles 3.7-6.2, and ref range [,5] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4035,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesterolinjahdl-kolesterolinsuhde ; [Molar ratio] bcs suhde (ratio), deciles 2.5-5.08, ref range [0,4], and Finnish molar convention ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "No unit is given and [Mass Ratio] is numerically identical to [Molar ratio]"
+        }
+      ]
+    },
+    {
+      "row_id": 4036,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroliplasmasta ; [Moles/volume] bcs UNIT mmol/l and deciles 3.7-6.1 ; in Serum or Plasma bcs plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4037,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs ldl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.1-3.5, and ref range [,3] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4038,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl ; [Moles/volume] bcs UNIT mmol/l, deciles 2.2-4.9, and ref range [,3.8] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4039,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l and deciles 2-4.6 ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4040,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli(-non-hdl) ; [Moles/volume] bcs UNIT mmol/l and deciles 2-4.4 ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4041,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.6-4.1, and ref range [,3.8] ; in Serum or Plasma bcs paastoplasma ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "paastoplasma specifies fasting, but no --fasting non-HDL Cholesterol candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4042,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.6-4.2, and ref range [,3.8] ; in Serum or Plasma bcs plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4043,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 2-4.3, and ref range [,3.8] ; in Serum or Plasma bcs plasmasta ; by calculation omitted bcs no calculated non-HDL candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "laskennallinen specifies by calculation, but no calculated non-HDL Cholesterol candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4044,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kol and P -Kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3-5.9, and ref range [,5] ; in Serum or Plasma bcs p- (Plasma) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4045,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kol and P -Kolesteroli ; [Moles/volume] bcs Finnish chemistry convention and ref range [0,5] despite missing unit ; in Serum or Plasma bcs p- (Plasma) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "evidence_level is name with no unit or numeric values, though ref range [0,5] strongly supports mmol/l"
+        }
+      ]
+    },
+    {
+      "row_id": 4046,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 2.9-5.9, and ref range [,5] ; in Serum or Plasma bcs p- (Plasma) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4047,
+      "omop_concept_id": "3023602",
+      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL bcs kolesteroli,hdl ; [Moles/volume] bcs UNIT mmol/l, deciles 0.91-1.97, and ref ranges [1.2,] / [1,] ; in Serum or Plasma bcs p- (Plasma) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4048,
+      "omop_concept_id": "3001308",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol in LDL bcs kolesteroli,ldl ; [Moles/volume] bcs UNIT mmol/l, deciles 1-3, and ref range [,3] ; in Serum or Plasma bcs p- (Plasma) prefix ; no method bcs none stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4049,
+      "omop_concept_id": "3038988",
+      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Cholesterol in LDL bcs ldl ; [Moles/volume] bcs UNIT mmol/l, deciles 1.9-4.1, and ref range [,3] ; in Serum or Plasma bcs p- (Plasma) prefix ; by calculation bcs laskennallinen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4050,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl and P -non-HDL-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.7-4.2, and ref range [,3.8] ; in Serum or Plasma bcs p- (Plasma) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4051,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl ; [Moles/volume] bcs UNIT mmol/l and deciles 1.5-4 ; in Serum or Plasma bcs p- (Plasma) prefix ; by calculation omitted bcs no calculated non-HDL candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "laskennallinen specifies by calculation, but no calculated non-HDL Cholesterol candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4052,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.6-4.1, and ref range [,3.8] ; in Serum or Plasma bcs p- (Plasma) prefix ; by calculation omitted bcs no calculated non-HDL candidate in table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "laskennallinen specifies by calculation, but no calculated non-HDL Cholesterol candidate is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4053,
+      "omop_concept_id": "3041918",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Pleural fluid",
+      "reasoning": "Cholesterol bcs kol and Pf-Kolesteroli ; [Moles/volume] bcs UNIT mmol/l and deciles 0.67-2.8 ; in Pleural fluid bcs pf (Pleural fluid) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4054,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs kol and S -Kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3.5-6.1, and ref range [,5] ; in Serum or Plasma bcs s- (Serum) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4055,
+      "omop_concept_id": "3016087",
+      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesteroli/hdl-kolesterolisuhde ; [Molar ratio] bcs suhde (ratio), deciles 2.1-4.3, and Finnish molar convention ; in Serum or Plasma bcs s- (Serum) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011163",
+          "reason": "No unit is given and [Mass Ratio] is numerically identical to [Molar ratio]"
+        }
+      ]
+    },
+    {
+      "row_id": 4056,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl and S -non-HDL-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 2-4.6, and ref range [,3.8] ; in Serum or Plasma bcs s- (Serum) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4057,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl and S -non-HDL-kolesteroli ; [Moles/volume] bcs deciles 2.3-5.2 matching mmol/l despite missing unit ; in Serum or Plasma bcs s- (Serum) prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 39 rows in group 88 (total, HDL, LDL, non-HDL, total/HDL ratio, and pleural fluid cholesterol) were mapped to in-target LOINC concepts, though several qualifier gaps existed in the candidate pool: (1) no `--fasting` candidates exist in the candidate table for total cholesterol (rows 4019-4021, 4024-4026) or non-HDL cholesterol (rows 4022-4023, 4027-4028, 4041), forcing fallback to plain concepts; (2) no `by calculation` candidate exists for non-HDL cholesterol (rows 4023, 4043, 4051-4052), unlike LDL cholesterol (`3038988`, used for row 4049); (3) row 4027 (`fs-non-hdl` with unit `%` and deciles 22-46) had to be mapped at low certainty to `3052202` (`Cholesterol non HDL/Cholesterol.total [Mass Ratio]`), since no `[Molar ratio]` non-HDL/total concept was in the candidates and values of 22-46% are unusually low for non-HDL/total; and (4) `42868678` (`Cholesterol non HDL [Moles/volume] in Serum or Plasma`) has `target_unit` listed as `nmol/L` in the candidate metadata even though Finnish and clinical reporting is `mmol/L`."
+}

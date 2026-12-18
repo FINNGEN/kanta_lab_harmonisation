@@ -1,0 +1,787 @@
+{
+  "rows": [
+    {
+      "row_id": 977,
+      "omop_concept_id": "3031248",
+      "omop_concept_name": "Chloride [Moles/volume] in Arterial blood",
+      "reasoning": "Chloride bcs analyte_meaning Kloridi and -cl ; [Moles/volume] bcs UNIT mmol/l and deciles 97-111 ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 978,
+      "omop_concept_id": "3031248",
+      "omop_concept_name": "Chloride [Moles/volume] in Arterial blood",
+      "reasoning": "Chloride bcs -kloridi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 95-111 ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 979,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs analyte_meaning Kloridi and -cl ; [Moles/volume] bcs UNIT mmol/l and deciles 99-112 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 980,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs analyte_meaning Kloridi and -cl ; [Moles/volume] bcs reference_ranges 99-109 mmol/L and routine SI chloride reporting ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 981,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs LongName B -Syklosporiini A ; [Mass/volume] bcs UNIT ug/l and deciles 61-223 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 982,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs LongName B -Syklosporiini A ; [Mass/volume] bcs deciles 62-199 matching standard Finnish ug/l reporting and no molar Blood candidate ; in Blood bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 983,
+      "omop_concept_id": "4097887",
+      "omop_concept_name": "Digoxin blood measurement",
+      "reasoning": "Digoxin bcs LongName B -Digoksiini ; measurement without quantitative property bcs pos_neg_p POS 84% and no LOINC Presence in Blood candidate ; in blood bcs prefix b-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "POS 84% indicates qualitative reporting, and no LOINC Digoxin [Presence] in Blood concept is in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 984,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs -kloridi in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 97-110 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 985,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs TEST_NAME desmetyyliklotsapiini ; [Moles/volume] bcs UNIT nmol/l and deciles 350-1692 ; in Serum or Plasma bcs no specimen stated in code and routine TDM uses serum or plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 986,
+      "omop_concept_id": "3033923",
+      "omop_concept_name": "Metanephrine [Moles/time] in 24 hour Urine",
+      "reasoning": "Metanephrine bcs LongName dU-Metanefriini ; [Moles/time] bcs UNIT umol, deciles 0.3-1.0, and ref 0.1-1.4 per 24h ; in 24 hour Urine bcs prefix du-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 987,
+      "omop_concept_id": "3039093",
+      "omop_concept_name": "Metanephrine and Normetanephrine panel - Urine",
+      "reasoning": "Metanephrine and Normetanephrine panel bcs LongName dU-Metanefriini ja normetanefriini ; in Urine bcs prefix du- (24 hour Urine two-analyte panel without extra components absent from candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091996",
+          "reason": "Matches 24 hour Urine specimen from du- prefix, though it adds Total metanephrines not named in LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 988,
+      "omop_concept_id": "3000213",
+      "omop_concept_name": "Normetanephrine [Moles/time] in 24 hour Urine",
+      "reasoning": "Normetanephrine bcs LongName dU-Normetanefriini ; [Moles/time] bcs UNIT umol, deciles 0.9-3.3, and ref 0.5-4.2 per 24h ; in 24 hour Urine bcs prefix du-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 989,
+      "omop_concept_id": "3003101",
+      "omop_concept_name": "Alpha 1 antitrypsin [Mass/mass] in Stool",
+      "reasoning": "Alpha 1 antitrypsin bcs LongName F -Alfa-1-antitrypsiini ; [Mass/mass] bcs UNIT ug/g and deciles 43-440 ; in Stool bcs prefix f-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 990,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs LongName fP-Transferriini ; [Mass/volume] bcs UNIT g/l and deciles 1.55-3.0 ; in Serum or Plasma bcs prefix fp- (no --fasting Transferrin candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 991,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs LongName fP-Transferriini ; [Mass/volume] bcs reference_ranges 1.9-3.5 g/l ; in Serum or Plasma bcs prefix fp- (no --fasting Transferrin candidate exists)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 992,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs -transferriini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 1.6-3.0 ; in Serum or Plasma bcs prefix fp- (no --fasting Transferrin candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 993,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs -transferriini in TEST_NAME ; [Mass/volume] bcs deciles 1.8-3.1 and ref 2-3.6 matching g/l ; in Serum or Plasma bcs prefix fp- (no --fasting Transferrin candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 994,
+      "omop_concept_id": "3018840",
+      "omop_concept_name": "Calcitonin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcitonin bcs LongName fS-Kalsitoniini ; [Moles/volume] bcs UNIT pmol/l and deciles 1.5-1121 ; in Serum or Plasma bcs prefix fs- (no --fasting Calcitonin candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 995,
+      "omop_concept_id": "3010370",
+      "omop_concept_name": "Gastrin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Gastrin bcs LongName fS-Gastriini ; [Moles/volume] bcs UNIT pmol/l, deciles 7-144.4, and ref 6.2-54.8 ; in Serum or Plasma bcs prefix fs- (no --fasting [Moles/volume] Gastrin candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code prefix fs- specifies fasting, which is missing from the [Moles/volume] candidate while the --fasting candidate 3009482 is [Mass/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 996,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs UNIT %, deciles 13-45, and ref 15-50 overriding LongName fS-Transferriini ; [Mass Fraction] bcs % ratio ; in Serum or Plasma bcs prefix fs- (no --fasting iron saturation candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also uses % with the same numeric range when calculated in SI molar units"
+        }
+      ]
+    },
+    {
+      "row_id": 997,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs LongName fS-Transferriini ; [Mass/volume] bcs UNIT g/l and deciles 1.7-3.11 ; in Serum or Plasma bcs prefix fs- (no --fasting Transferrin candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 998,
+      "omop_concept_id": "3004789",
+      "omop_concept_name": "Transferrin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin bcs LongName fS-Transferriini ; [Mass/volume] bcs deciles 1.9-3.6 and ref 1.8-3.2 matching g/l ; in Serum or Plasma bcs prefix fs- (no --fasting Transferrin candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 999,
+      "omop_concept_id": "3000081",
+      "omop_concept_name": "cloZAPine [Moles/volume] in Serum or Plasma",
+      "reasoning": "cloZAPine bcs TEST_NAME klotsapiini ; [Moles/volume] bcs UNIT nmol/l, deciles 659-2466, and ref 1100-1800 ; in Serum or Plasma bcs no specimen stated in code and TDM ref 1100-1800 nmol/l fits serum or plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1000,
+      "omop_concept_id": "3042810",
+      "omop_concept_name": "Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 42 peptide bcs LongName Li-Beeta-amyloidi 42 proteiini ; [Mass/volume] bcs UNIT ng/l and deciles 342-1331 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1001,
+      "omop_concept_id": "3042810",
+      "omop_concept_name": "Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 42 peptide bcs LongName Li-Beeta-amyloidi 42 proteiini ; [Mass/volume] bcs deciles 302-1095 and ref >598 matching ng/l ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1002,
+      "omop_concept_id": "43055225",
+      "omop_concept_name": "Phosphorylated tau 181 [Mass/volume] in Cerebral spinal fluid by Immunoassay",
+      "reasoning": "Phosphorylated tau 181 bcs LongName Li-Fosfo-tau proteiini and ref <56.6/<63 ng/l ; [Mass/volume] bcs UNIT ng/l and deciles 12-79.8 ; in Cerebral spinal fluid bcs prefix li- ; by Immunoassay bcs only phosphorylated tau candidate in CSF",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1003,
+      "omop_concept_id": "43055225",
+      "omop_concept_name": "Phosphorylated tau 181 [Mass/volume] in Cerebral spinal fluid by Immunoassay",
+      "reasoning": "Phosphorylated tau 181 bcs LongName Li-Fosfo-tau proteiini and ref <56.6/<61 ng/l ; [Mass/volume] bcs deciles 30-124 matching ng/l ; in Cerebral spinal fluid bcs prefix li- ; by Immunoassay bcs only phosphorylated tau candidate in CSF",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1004,
+      "omop_concept_id": "3000242",
+      "omop_concept_name": "Tau protein [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Tau protein bcs LongName Li-Tau proteiini ; [Mass/volume] bcs UNIT ng/l and deciles 130-550 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1005,
+      "omop_concept_id": "3000242",
+      "omop_concept_name": "Tau protein [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Tau protein bcs LongName Li-Tau proteiini ; [Mass/volume] bcs deciles 204-763 and ref <405 matching ng/l ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1006,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs LongName P -Kloridi ; [Moles/volume] bcs UNIT mmol/l and deciles 98-111 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1007,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs LongName P -Kloridi ; [Moles/volume] bcs deciles 97-110 and ref 96-111 matching mmol/l ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1008,
+      "omop_concept_id": "3027456",
+      "omop_concept_name": "Digoxin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Digoxin bcs LongName P -Digoksiini ; [Moles/volume] bcs UNIT nmol/l, deciles 0.5-1.7, and ref 1-2.6 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1009,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs LongName P -Ferritiini ; [Mass/volume] bcs UNIT ug/l and deciles 14-389 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1010,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs LongName P -Ferritiini ; [Mass/volume] bcs reference_ranges 15-125 and 30-400 matching ug/l ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1011,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs -ferritiini in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 15-327 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1012,
+      "omop_concept_id": "3016724",
+      "omop_concept_name": "Homocysteine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Homocysteine bcs LongName P -Homokysteiini ; [Moles/volume] bcs UNIT umol/l and deciles 6.6-22 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1013,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs LongName P -Prokalsitoniini ; [Mass/volume] bcs UNIT ng/ml and deciles 0.1-9.2 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1014,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs LongName P -Prokalsitoniini ; [Mass/volume] bcs UNIT ug/l and deciles 0.07-4.91 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1015,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs LongName P -Prokalsitoniini ; [Mass/volume] bcs reference_ranges 0-0.05 ug/l and BELOW 76% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1016,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs -prokalsitoniini in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.07-4.48 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1017,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-v has a whole-patient Pt- prefix, single-letter -v analyte, no LongName, no unit, and no values; analyte_meaning Vanadiini is inferred from blood/urine trace-element codes and is implausible for a Pt- investigation, so the test cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1018,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs LongName S -Alfa-1-fetoproteiini ; [Units/volume] bcs UNIT u/ml and deciles 1.8-22.2 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1019,
+      "omop_concept_id": "3009306",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs LongName S -Alfa-1-fetoproteiini ; [Mass/volume] bcs UNIT ug/l and deciles 2-20 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1020,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs LongName S -Alfa-1-fetoproteiini ; [Units/volume] bcs deciles 2-9.9 and ref 0-7/0-9 matching standard Finnish U/ml reporting ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009306",
+          "reason": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma has nearly identical numeric values (2-10 ug/l) and cannot be excluded without a unit"
+        }
+      ]
+    },
+    {
+      "row_id": 1021,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs -alfa-1-fetoproteiini in TEST_NAME ; [Units/volume] bcs UNIT u/ml and deciles 1.8-29.7 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1022,
+      "omop_concept_id": "3026285",
+      "omop_concept_name": "Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 1 antitrypsin bcs LongName S -Alfa-1-antitrypsiini ; [Mass/volume] bcs UNIT g/l and deciles 1.11-1.96 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1023,
+      "omop_concept_id": "3026285",
+      "omop_concept_name": "Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 1 antitrypsin bcs LongName S -Alfa-1-antitrypsiini ; [Mass/volume] bcs deciles 1-2 and ref 0.96-1.78 matching g/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1024,
+      "omop_concept_id": "3021236",
+      "omop_concept_name": "Streptolysin O Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Streptolysin O Ab bcs LongName S -Antistreptolysiini ; [Units/volume] bcs UNIT iu/ml and deciles 53-415 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1025,
+      "omop_concept_id": "3021236",
+      "omop_concept_name": "Streptolysin O Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Streptolysin O Ab bcs LongName S -Antistreptolysiini ; [Units/volume] bcs continuous deciles 62-721, ref <200/<300, and BELOW 91% matching IU/ml ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1026,
+      "omop_concept_id": "3035947",
+      "omop_concept_name": "Staphylolysin Ab [Units/volume] in Serum",
+      "reasoning": "Staphylolysin Ab bcs LongName S -Antistafylolysiini ; [Units/volume] bcs BELOW 83% and ref <2 matching IU/ml ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1027,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient/Transferrin.total bcs LongName S -Desialotransferriini ; ratio in % bcs UNIT % and deciles 0.8-2.3 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1028,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient/Transferrin.total bcs LongName S -Desialotransferriini ; ratio in % bcs reference_ranges 0-2.5 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1029,
+      "omop_concept_id": "3052708",
+      "omop_concept_name": "Transferrin.carbohydrate deficient/Transferrin.total in Serum or Plasma",
+      "reasoning": "Transferrin.carbohydrate deficient/Transferrin.total bcs -desialotransferriini in TEST_NAME ; ratio in % bcs UNIT % and deciles 0.6-2.1 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1030,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs -desmetyyliklotsapiini in TEST_NAME ; [Moles/volume] bcs UNIT nmol/l and deciles 262-1594 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1031,
+      "omop_concept_id": "3027456",
+      "omop_concept_name": "Digoxin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Digoxin bcs LongName S -Digoksiini ; [Moles/volume] bcs UNIT nmol/l, deciles 0.4-1.4, and ref 0.6-1.1 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1032,
+      "omop_concept_id": "3011335",
+      "omop_concept_name": "Digoxin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Digoxin bcs LongName S -Digoksiini ; [Mass/volume] bcs UNIT ug/l, deciles 0.3-1.3, and ref 0.7-1.8/0.8-2 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1033,
+      "omop_concept_id": "3027456",
+      "omop_concept_name": "Digoxin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Digoxin bcs LongName S -Digoksiini ; [Moles/volume] bcs reference_ranges 0.6-1.1 nmol/l and BELOW 82% ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011335",
+          "reason": "Digoxin [Mass/volume] in Serum or Plasma has overlapping numeric range if a local laboratory reported ug/l with a low upper cutoff"
+        }
+      ]
+    },
+    {
+      "row_id": 1034,
+      "omop_concept_id": "3027456",
+      "omop_concept_name": "Digoxin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Digoxin bcs -digoksiini in TEST_NAME ; [Moles/volume] bcs UNIT nmol/l, deciles 0.5-1.4, and ref 0.6-1.1 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1035,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs LongName S -Desmetyyliklotsapiini ; [Moles/volume] bcs UNIT nmol/l and deciles 356-1634 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1036,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs LongName S -Desmetyyliklotsapiini ; [Moles/volume] bcs UNIT umol/l and deciles 0.3-1.5 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1037,
+      "omop_concept_id": "3008832",
+      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclozapine bcs LongName S -Desmetyyliklotsapiini ; [Moles/volume] bcs BELOW 33% and standard Finnish TDM molar reporting ; in Serum or Plasma bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012984",
+          "reason": "Norclozapine [Mass/volume] in Serum or Plasma if this row was reported in mass units (no unit or values present)"
+        }
+      ]
+    },
+    {
+      "row_id": 1038,
+      "omop_concept_id": "3019779",
+      "omop_concept_name": "Phenytoin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Phenytoin bcs LongName S -Fenytoiini ; [Moles/volume] bcs UNIT umol/l, deciles 16-78, and ref 40-80 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1039,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs LongName S -Ferritiini ; [Mass/volume] bcs UNIT ug/l and deciles 14-194 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1040,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs LongName S -Ferritiini ; [Mass/volume] bcs deciles 6-371 and ref 15-125/20-195 matching ug/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1041,
+      "omop_concept_id": "3001122",
+      "omop_concept_name": "Ferritin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Ferritin bcs -ferritiini in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 9-167 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1042,
+      "omop_concept_id": "42870325",
+      "omop_concept_name": "Hepcidin 25 amino acid peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "Hepcidin 25 amino acid peptide bcs LongName S -Hepsidiini and ref 0.4-9.2/1.1-15.6 nmol/l (clinical serum hepcidin measures the active 25-aa peptide) ; [Moles/volume] bcs UNIT nmol/l and deciles 1-15.9 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1043,
+      "omop_concept_id": "3018980",
+      "omop_concept_name": "carBAMazepine [Moles/volume] in Serum or Plasma",
+      "reasoning": "carBAMazepine bcs LongName S -Karbamatsepiini ; [Moles/volume] bcs UNIT umol/l, deciles 18-44, and ref 20-50 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1044,
+      "omop_concept_id": "3018980",
+      "omop_concept_name": "carBAMazepine [Moles/volume] in Serum or Plasma",
+      "reasoning": "carBAMazepine bcs LongName S -Karbamatsepiini ; [Moles/volume] bcs deciles 18-42 and ref 20-40 matching umol/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1045,
+      "omop_concept_id": "40758705",
+      "omop_concept_name": "QUEtiapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "QUEtiapine bcs LongName S -Ketiapiini ; [Moles/volume] bcs UNIT nmol/l, deciles 92-1343, and ref 260-1300 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1046,
+      "omop_concept_id": "3000081",
+      "omop_concept_name": "cloZAPine [Moles/volume] in Serum or Plasma",
+      "reasoning": "cloZAPine bcs LongName S -Klotsapiini ; [Moles/volume] bcs UNIT nmol/l, deciles 582-2780, and ref 1100-1800 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1047,
+      "omop_concept_id": "3000081",
+      "omop_concept_name": "cloZAPine [Moles/volume] in Serum or Plasma",
+      "reasoning": "cloZAPine bcs LongName S -Klotsapiini ; [Moles/volume] bcs UNIT umol/l, deciles 0.5-2.5, and ref 1.1-1.8 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1048,
+      "omop_concept_id": "3000081",
+      "omop_concept_name": "cloZAPine [Moles/volume] in Serum or Plasma",
+      "reasoning": "cloZAPine bcs LongName S -Klotsapiini ; [Moles/volume] bcs reference_ranges 1.1-1.8 umol/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1049,
+      "omop_concept_id": "3000081",
+      "omop_concept_name": "cloZAPine [Moles/volume] in Serum or Plasma",
+      "reasoning": "cloZAPine bcs -klotsapiini in TEST_NAME ; [Moles/volume] bcs UNIT nmol/l, deciles 643-2890, and ref 1100-1800 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1050,
+      "omop_concept_id": "3037826",
+      "omop_concept_name": "lamoTRIgine [Moles/volume] in Serum or Plasma",
+      "reasoning": "lamoTRIgine bcs LongName S -Lamotrigiini ; [Moles/volume] bcs UNIT umol/l, deciles 5.1-34, and ref 12-59 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1051,
+      "omop_concept_id": "3009340",
+      "omop_concept_name": "Metanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Metanephrine bcs analyte_meaning Metanefriini without Free qualifier ; [Moles/volume] bcs UNIT nmol/l, deciles 0.1-0.3, and ref 0-0.5 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032155",
+          "reason": "Metanephrine Free [Moles/volume] in Serum or Plasma matches the clinical ref <0.5 nmol/l cutoff for plasma free metanephrine, though Free is not stated in s-metnef"
+        }
+      ]
+    },
+    {
+      "row_id": 1052,
+      "omop_concept_id": "3009340",
+      "omop_concept_name": "Metanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Metanephrine bcs analyte_meaning Metanefriini without Free qualifier ; [Moles/volume] bcs deciles 0.1-0.3, ref 0-0.5, and BELOW 86% matching nmol/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032155",
+          "reason": "Metanephrine Free [Moles/volume] in Serum or Plasma matches the clinical ref <0.5 nmol/l cutoff for plasma free metanephrine, though Free is not stated in s-metnef"
+        }
+      ]
+    },
+    {
+      "row_id": 1053,
+      "omop_concept_id": "40760882",
+      "omop_concept_name": "Metanephrine.free and Normetanephrine.free panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Metanephrine and Normetanephrine panel bcs LongName S -Metanefriini ja normetanefriini ; [Moles/volume] bcs UNIT nmol/l (only molar two-analyte Serum/Plasma panel in candidates) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032593",
+          "reason": "Lacks the unstated .free qualifier, though it specifies [Mass/volume] which conflicts with UNIT nmol/l"
+        }
+      ]
+    },
+    {
+      "row_id": 1054,
+      "omop_concept_id": "40760882",
+      "omop_concept_name": "Metanephrine.free and Normetanephrine.free panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Metanephrine and Normetanephrine panel bcs LongName S -Metanefriini ja normetanefriini ; [Moles/volume] bcs standard Finnish SI nmol/l reporting for serum metanephrines ; in Serum or Plasma bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032593",
+          "reason": "Metanephrine and Normetanephrine panel [Mass/volume] - Serum or Plasma omits the unstated .free qualifier, though Finnish labs report serum metanephrines in nmol/l"
+        }
+      ]
+    },
+    {
+      "row_id": 1055,
+      "omop_concept_id": "3026179",
+      "omop_concept_name": "Normetanephrine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Normetanephrine bcs LongName S -Normetanefriini without Free qualifier ; [Moles/volume] bcs UNIT nmol/l, deciles 0.3-1.1, and ref 0-0.9 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042027",
+          "reason": "Normetanephrine Free [Moles/volume] in Serum or Plasma matches the clinical ref <0.9 nmol/l cutoff for plasma free normetanephrine, though Free is not stated in s-normet"
+        }
+      ]
+    },
+    {
+      "row_id": 1056,
+      "omop_concept_id": "3040370",
+      "omop_concept_name": "OLANZapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "OLANZapine bcs LongName S -Olantsapiini ; [Moles/volume] bcs UNIT nmol/l, deciles 53-289, and ref 64-256 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1057,
+      "omop_concept_id": "3040370",
+      "omop_concept_name": "OLANZapine [Moles/volume] in Serum or Plasma",
+      "reasoning": "OLANZapine bcs LongName S -Olantsapiini ; [Moles/volume] bcs deciles 61-324 and ref 65-260 matching nmol/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1058,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs LongName S -Prokalsitoniini ; [Mass/volume] bcs UNIT ug/l and deciles 0.06-3.05 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1059,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs LongName S -Prokalsitoniini ; [Mass/volume] bcs deciles 1.4-69.5 and ref <0.05 matching ug/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1060,
+      "omop_concept_id": "3035509",
+      "omop_concept_name": "Tobramycin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Tobramycin bcs LongName S -Tobramysiini ; [Mass/volume] bcs UNIT mg/l and deciles 0.3-2.9 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1061,
+      "omop_concept_id": "3035509",
+      "omop_concept_name": "Tobramycin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Tobramycin bcs LongName S -Tobramysiini ; [Mass/volume] bcs BELOW 78% and standard Finnish mg/l aminoglycoside reporting ; in Serum or Plasma bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029979",
+          "reason": "Tobramycin [Moles/volume] in Serum or Plasma if this row was reported in umol/l (no unit or values present)"
+        }
+      ]
+    },
+    {
+      "row_id": 1062,
+      "omop_concept_id": "3005715",
+      "omop_concept_name": "Vancomycin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Vancomycin bcs LongName S -Vankomysiini ; [Mass/volume] bcs UNIT mg/l, deciles 7-20, and ref 5-18 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1063,
+      "omop_concept_id": "3005715",
+      "omop_concept_name": "Vancomycin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Vancomycin bcs LongName S -Vankomysiini ; [Mass/volume] bcs reference_ranges 5-18 mg/l and BELOW 45% ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1064,
+      "omop_concept_id": "4104254",
+      "omop_concept_name": "Digoxin measurement",
+      "reasoning": "Digoxin bcs LongName Ts-Digoksiini ; measurement without property or specimen bcs no Digoxin in Tissue or qualitative candidate exists in table",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Tissue specimen LOINC concept for Digoxin is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1065,
+      "omop_concept_id": "3022551",
+      "omop_concept_name": "Methylenedioxymethamphetamine [Presence] in Urine",
+      "reasoning": "Methylenedioxymethamphetamine bcs LongName U -Metyleenidioksimetamfetamiini (kval) ; [Presence] bcs suffix -o and pos_neg_p POS 3%, NEG 94% ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 88 of 89 rows in group 24; only `pt-v` (row 1017) was left unmapped because `Pt-` denotes a whole-patient investigation and single-letter `-v` with no `LongName`, unit, or values is too ambiguous to accept the auto-inferred `Vanadiini` (`analyte_meaning` from `B-V`/`U-V`). Notable candidate gaps: (1) no `--fasting` LOINC concepts existed for `Transferrin`, `Calcitonin`, `Iron saturation`, or `Gastrin [Moles/volume]` (only `[Mass/volume]` `--fasting` was retrieved for gastrin), forcing plain Serum or Plasma concepts for `fp-`/`fs-` rows; (2) no methodless `Phosphorylated tau 181` in CSF or plain `Hepcidin` without `25 amino acid peptide` was retrieved, so `43055225` and `42870325` were used; (3) `dU-Metnor` (row 987) lacked a two-analyte `24 hour Urine` panel without extra analytes, and `s-metnor` (rows 1053-1054) lacked a molar panel without `.free`; (4) `b-digoks` (row 983, `POS 84%`) and `ts-digoks` (row 1064) lacked LOINC `Presence in Blood` / `in Tissue` candidates and fell back to SNOMED `Digoxin blood measurement` / `Digoxin measurement`. Automated suffix decoding also falsely flagged `-cl` as `Clearance` and `-ct` as `Confirmation`, and `fs-transf` with unit `%` (row 996) is an iron saturation record mis-coded under `fs-transf`."
+}

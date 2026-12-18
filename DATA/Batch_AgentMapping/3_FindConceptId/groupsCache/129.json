@@ -1,0 +1,510 @@
+{
+  "rows": [
+    {
+      "row_id": 5639,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs -neut ; /Leukocytes bcs MEASUREMENT_UNIT is % and UNIT ratio with values 0.426-0.722 ; in Blood bcs values fit blood neutrophil fraction though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055369",
+          "reason": "UNIT was corrected to ratio matching 0.426-0.722 values, though this concept adds unstated by Automated count"
+        }
+      ]
+    },
+    {
+      "row_id": 5640,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs basofiilit ; [#/volume] bcs UNIT e9/l and values 0-0.1 and ref AF/AM[0.01,0.09] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5641,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs basofiilit ; [#/volume] bcs ref AF/AM[0.01,0.09] despite missing UNIT and values ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing, though ref ranges [0.01,0.09] strongly indicate 10*9/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5642,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eos and LongName B -Eosinofiilit ; /Leukocytes bcs UNIT % and values 1-6.2 and ref [1,5] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5643,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eos and LongName B -Eosinofiilit ; [#/volume] bcs UNIT e9/l and values 0.02-0.4 and ref [0.03,0.44] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5644,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eos and LongName B -Eosinofiilit ; [#/volume] bcs ref AF/AM[0.01,0.45] and MF/MM[0,0.3] despite missing UNIT and values ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing, though ref ranges [0.01,0.45] strongly indicate 10*9/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5645,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs UNIT e9/l and values 0.01-0.4 and ref [0.01,0.44] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5646,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs ref AF/AM[0.01,0.45] despite missing UNIT and values ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing, though ref ranges [0.01,0.45] strongly indicate 10*9/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5647,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs lukumäärä (count), UNIT e9/l, values 0.01-0.38, and ref [0.03,0.44] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5648,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs UNIT e9/l, values 0.05-0.37, and ref [0.03,0.44] ; in Blood bcs b- prefix and verestä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5649,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neut and LongName B -Neutrofiilit ; /Leukocytes bcs UNIT % and values 42-71 and ref [40,80] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5650,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neut and LongName B -Neutrofiilit ; [#/volume] bcs UNIT e9/l and values 1.69-7.57 and ref [1.5,6.7] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5651,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neut and LongName B -Neutrofiilit ; [#/volume] bcs ref [1.6,6.3] despite missing UNIT and values ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing, though ref ranges [1.6,6.3] strongly indicate 10*9/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5652,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs UNIT %, values mostly 44-68, and ref [41,81] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5653,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l and values 1.82-7.5 and ref [1.5,6.7] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5654,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs ref [1.5,6.7] despite missing UNIT and values ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing, though ref ranges [1.5,6.7] strongly indicate 10*9/L"
+        }
+      ]
+    },
+    {
+      "row_id": 5655,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l, values 2.3-7.5, and ref [1.5,6.7] ; in Blood bcs b- prefix ; by Automated count bcs 3-osa (3-part analyzer differential)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5656,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs lukumäärä (count), UNIT e9/l, values 2.09-8.12, and ref [1.5,6.7] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5657,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs UNIT %, values 0-1, and ref [0,1] ; in Blood bcs ref AF/AM/MM[0,1] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5658,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs UNIT %, values 0.3-1.3, and ref [0,1] ; in Blood bcs ref [0,1] though no specimen stated in code ; by Automated count bcs 5-osa (5-part analyzer differential)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5659,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 0-1, and ref [0,1] ; in Blood bcs ref [0,1] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5660,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 0-1, and ref [0,1] ; in Blood bcs ref [0,1] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5661,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eosinofiil. ; /Leukocytes bcs integer values 0-3 fitting % rather than 10*9/L decimals ; in Blood bcs assumed routine leukocyte differential though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002272",
+          "reason": "No specimen is stated in code and no reference ranges are present"
+        }
+      ]
+    },
+    {
+      "row_id": 5662,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs UNIT %, values 0-6, and ref [1,6]/[0,3] ; in Blood bcs ref AF/AM[1,6] MF/MM[0,3] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5663,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs UNIT e9/l, values 0.06-0.4, and ref [0.01,0.44] ; in Blood bcs ref AF/AM[0.01,0.44] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5664,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs UNIT %, values 0.9-6, and ref [1,6] ; in Blood bcs ref [1,6] though no specimen stated in code ; by Automated count bcs 5-osa (5-part analyzer differential)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5665,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 1-6, and ref [1,6] ; in Blood bcs ref [1,6] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5666,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 1-6, and ref [1,6] ; in Blood bcs ref [1,6] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5667,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 1-5, and ref [1,6] ; in Blood bcs ref [1,6] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5668,
+      "omop_concept_id": "3024684",
+      "omop_concept_name": "Eosinophils [Presence] in Sputum by Wright stain",
+      "reasoning": "Eosinophils bcs eos and LongName Ex-Eosinofiilit, yskös ; [Presence] bcs value_missing_p 87.7% and POS 18%/NEG 37% ; in Sputum bcs ex- prefix and yskös ; by Wright stain bcs closest candidate as no methodless Sputum [Presence] concept exists in table",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029802",
+          "reason": "Stain method is not stated in code; Hansel stain is also used for sputum eosinophils"
+        },
+        {
+          "omop_concept_id": "3048921",
+          "reason": "Light microscopy in Specimen avoids specifying Wright stain, though it loses the Sputum specimen"
+        },
+        {
+          "omop_concept_id": "3021940",
+          "reason": "Some records (12.3%) report numeric integer values 0-2"
+        }
+      ]
+    },
+    {
+      "row_id": 5669,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils bcs basofiili ; /Leukocytes bcs l- prefix (Leukocyte), UNIT %, values 0-1, and ref [0,1] ; in Blood bcs standard blood leukocyte differential ref [0,1]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5670,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs l- prefix (Leukocyte), UNIT %, values 0-1, and ref [0,1] ; in Blood bcs standard blood leukocyte differential ref [0,1]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5671,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eos and LongName L -Eosinofiilit ; /Leukocytes bcs l- prefix, UNIT %, values 0-6, and ref [1,6]/[0,6] ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5672,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eos and LongName L -Eosinofiilit ; [#/volume] bcs UNIT e9/l, values 0-0.38, and ref [0.01,0.4] ; in Blood bcs blood absolute count ref [0.01,0.4]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5673,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eos and LongName L -Eosinofiilit ; /Leukocytes bcs l- prefix and ref [1,6]/[0,3] despite missing UNIT and values ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5674,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eosinofiili ; /Leukocytes bcs l- prefix, UNIT %, values 0-6, and ref [1,6] ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5675,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs l- prefix, UNIT %, values 0-6, and ref [1,5] ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5676,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eosonofiilit (typo for eosinofiilit) ; /Leukocytes bcs l- prefix, UNIT %, values 0-6, and ref [1,6] ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5677,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; /Leukocytes bcs l- prefix, UNIT %, values 40-76, and ref [37,75]/[40,75] ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5678,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; [#/volume] bcs UNIT e9/l, values 1.98-7, and ref [1.6,6.3] ; in Blood bcs blood absolute count ref [1.6,6.3]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5679,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; /Leukocytes bcs l- prefix and ref [35,72] despite missing UNIT and values ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5680,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs l- prefix, UNIT %, values 42-76, and ref [41,81]/[40,75] ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5681,
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils bcs neutrofiilit,liuskatumaiset ; /Leukocytes bcs l- prefix, UNIT %, values 19-84, and ref [41,81] ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5682,
+      "omop_concept_id": "3004809",
+      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
+      "reasoning": "Band form neutrophils bcs neutrofiilit,sauvatumaiset ; /Leukocytes bcs l- prefix, UNIT %, values 0-5, and ref [0,5] ; in Blood bcs standard blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5683,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; /Leukocytes bcs UNIT %, values 43-75, and ref [41,81] ; in Blood bcs ref [41,81] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5684,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; [#/volume] bcs UNIT e9/l, values 1.9-7.3, and ref [1.6,6.3] ; in Blood bcs ref [1.6,6.3] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5685,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs UNIT %, values 42-76, and ref [37,75]/[40,75] ; in Blood bcs ref [37,75] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5686,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l, values 1.51-9.14, and ref [1.6,6.2] ; in Blood bcs ref [1.6,6.2] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5687,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs values 2-90 fitting % despite ref [1.6,6.2] ; in Blood bcs ref AF/AM[1.6,6.2] though no specimen stated in code and wide values 2-90",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014502",
+          "reason": "Very wide value distribution 2-90 could reflect body fluid neutrophil percentages when specimen is omitted"
+        },
+        {
+          "omop_concept_id": "3017732",
+          "reason": "Reference range AF/AM[1.6,6.2] fits 10*9/L blood absolute count, contradicting the percentage value deciles"
+        }
+      ]
+    },
+    {
+      "row_id": 5688,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs UNIT %, values 52.3-79, and ref [40,75] ; in Blood bcs ref [40,75] though no specimen stated in code ; by Automated count bcs 3-osa (3-part analyzer differential)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5689,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs UNIT %, values 42.4-69, and ref [40,75] ; in Blood bcs ref [40,75] though no specimen stated in code ; by Automated count bcs 5-osa (5-part analyzer differential)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5690,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 43-69, and ref [40,75] ; in Blood bcs ref [40,75] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5691,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 41-68, and ref [40,80]/[41,81] ; in Blood bcs ref [40,80] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5692,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 44-71, and ref [40,75] ; in Blood bcs ref [40,75] though no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5693,
+      "omop_concept_id": "3000919",
+      "omop_concept_name": "Neutrophils/Leukocytes in Pleural fluid",
+      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; /Leukocytes bcs UNIT % and values 2-71 ; in Pleural fluid bcs pf- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5694,
+      "omop_concept_id": "3013166",
+      "omop_concept_name": "Neutrophils/Leukocytes in Synovial fluid",
+      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; /Leukocytes bcs UNIT % and values 6-94 ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 56 rows in group 129 (neutrophil, eosinophil, and basophil counts and leukocyte fractions) could be mapped to `in_target` LOINC concepts. Two structural nuances stood out: (1) Finnish `L-` prefix codes (`l-eos`, `l-basofiilit`, `l-neut`, etc.) denote leukocyte-relative fractions (`%`), so `Neutrophils/Leukocytes in Blood` (etc.) is right for the `%` rows, whereas the rare `e9/l` rows under `l-eos` (5672) and `l-neut` (5678) carry blood absolute counts and map to `[#/volume]`. (2) Rows with `3-osa` or `5-osa` (`5655`, `5658`, `5664`, `5688`, `5689`) explicitly specify 3-part or 5-part automated hematology analyzer differentials, justifying `by Automated count`, while bare codes were kept methodless. Two rows had notable ambiguity or candidate gaps: `ex-eos` (`5668`, sputum eosinophils, 87.7% missing numeric values and POS/NEG text) had no methodless `Eosinophils [Presence] in Sputum` candidate in the table, forcing a low-certainty choice of `by Wright stain` (`3024684`); and unitless `neutrofiilit` (`5687`) showed a direct conflict between its `%`-scale value deciles (`[2..90]`, unusually wide for blood) and its `[#/volume]` blood reference range (`[1.6, 6.2]`). Finally, for `-neut` (`5639`) with hand-corrected `UNIT = ratio` and `0.426-0.722` values, the only `[Pure number fraction]` candidate (`43055369`) had an unstated `by Automated count` method and empty `target_unit`, so `3018010` (`%` target) was preferred."
+}

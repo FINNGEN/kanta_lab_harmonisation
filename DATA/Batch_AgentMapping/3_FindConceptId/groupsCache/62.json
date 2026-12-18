@@ -1,0 +1,493 @@
+{
+  "rows": [
+    {
+      "row_id": 2864,
+      "omop_concept_id": "40765199",
+      "omop_concept_name": "Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A+B RNA bcs LongName says Influenssa A ja B-virus, nukleiinihappo ; [Presence] bcs (kval) and -O suffix and POS 7%, NEG 27% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs NhO and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048504",
+          "reason": "[Identifier] variant if the test distinguishes A vs B in one result string rather than reporting plain presence"
+        }
+      ]
+    },
+    {
+      "row_id": 2865,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs LongName says Influenssa A -virus, nukleiinihappo ; [Presence] bcs (kval), -O suffix, and POS 5%, NEG 93% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs NhO and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2866,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs LongName says Influenssa B-virus, nukleiinihappo ; [Presence] bcs (kval), -O suffix, and POS <1%, NEG 97% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs NhO and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2867,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rs-virusjacovid-19-koronavirustauti ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs nukl.ihaponoso.",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list; Respiratory system specimen is inferred from the respiratory pathogens"
+        }
+      ]
+    },
+    {
+      "row_id": 2868,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rs-virusjacovid-19-koronavirustauti ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list; Respiratory system specimen is inferred from the respiratory pathogens"
+        }
+      ]
+    },
+    {
+      "row_id": 2869,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rs-virusjacv19 ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs nukleiinihappo(kval) ; note POS 15%, NEG 78% suggests a summary/combined qualitative result may be reported on this code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "POS 15%, NEG 78% indicates results are often recorded directly as POS/NEG rather than purely as panel components"
+        }
+      ]
+    },
+    {
+      "row_id": 2870,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rsvjacovid-19 ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs nukleiinihappo(kval) ; note N[35];A[690] and POS 2%, NEG 9%",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2871,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaa-rna ; [Presence] bcs osoitus and NEG 87% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs rna-osoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2872,
+      "omop_concept_id": "40758594",
+      "omop_concept_name": "Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H1 2009 pandemic RNA bcs TEST_NAME says influenssaa-virus(a/h-2009),variantti ; [Presence] bcs (kval), nho, and NEG 98% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2873,
+      "omop_concept_id": "3032731",
+      "omop_concept_name": "Influenza virus A H3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H3 RNA bcs TEST_NAME says influenssaa-virus(a/h3),variantti ; [Presence] bcs (kval), nho, and NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2874,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaa-virus,nukeliinihapon (typo for nukleiinihapon) ; [Presence] bcs (kval) and POS 5%, NEG 53% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukeliinihapon",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2875,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaa-virus,nukl.happo ; [Presence] bcs (kval) and POS 4%, NEG 90% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukl.happo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2876,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaa-virus,nukleiinihappo ; [Presence] bcs (kval) and POS 8%, NEG 87% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2877,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa/b,rsvjacovid-19-koronav ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs poc-nukl",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2878,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa/b,rsvjacovid-19-koronavirus ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs poc-nukl",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2879,
+      "omop_concept_id": "3030120",
+      "omop_concept_name": "Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H1 RNA bcs TEST_NAME says influenssaah1 ; [Presence] bcs (kval) and nho ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2880,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaavirus,nukleiinihappo ; [Presence] bcs (kval) and POS 6%, NEG 94% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2881,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssab-virus,nukeliinihapon (typo for nukleiinihapon) ; [Presence] bcs (kval) and NEG 58% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukeliinihapon",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2882,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssab-virus,nukleiinihappo ; [Presence] bcs (kval) and POS <1%, NEG 100% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2883,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssabvirus,nukleiinihappo ; [Presence] bcs (kval) and NEG 100% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2884,
+      "omop_concept_id": "40758594",
+      "omop_concept_name": "Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H1 2009 pandemic RNA bcs LongName says Influenssa A-virus, variantti (Finnish -InfVNhO code for pandemic A/H1N1v) ; [Presence] bcs (kval), nho, and POS <1%, NEG 46% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044938",
+          "reason": "LongName only states Influenssa A-virus, variantti without explicitly naming H1 or 2009 pandemic"
+        }
+      ]
+    },
+    {
+      "row_id": 2885,
+      "omop_concept_id": "3025634",
+      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 1 RNA bcs TEST_NAME says parainfluenssa1-virus,nukleiinihappo ; [Presence] bcs NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2886,
+      "omop_concept_id": "3038297",
+      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 4 RNA bcs TEST_NAME says parainfluenssavirus4,nukleiinihappo ; [Presence] bcs (kval) and NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2887,
+      "omop_concept_id": "3012158",
+      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 2 RNA bcs TEST_NAME says parinfluenssa2-virus (typo for parainfluenssa2),nukleiinihappo ; [Presence] bcs NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2888,
+      "omop_concept_id": "3006262",
+      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 3 RNA bcs TEST_NAME says parinfluenssa3-virus (typo for parainfluenssa3),nukleiinihappo ; [Presence] bcs NEG 98% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2889,
+      "omop_concept_id": "3025634",
+      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 1 RNA bcs LongName says Parainfluenssa 1-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2890,
+      "omop_concept_id": "3012158",
+      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 2 RNA bcs LongName says Parainfluenssa 2-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2891,
+      "omop_concept_id": "3006262",
+      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 3 RNA bcs LongName says Parainfluenssa 3-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS 2%, NEG 98% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2892,
+      "omop_concept_id": "3038297",
+      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 4 RNA bcs LongName says Parainfluenssa 4-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2893,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs analyte_meaning says Influenssa A -virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS 3%, NEG 96% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2894,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs analyte_meaning says Influenssa B-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2895,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rsv,sars-cov-2, ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs inferred despite truncated method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033643",
+          "reason": "Truncated name does not state NAA vs Ag; however 36033643 lacks RSV"
+        }
+      ]
+    },
+    {
+      "row_id": 2896,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rsv,sars-cov-2 ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs hoitoyks.vieritesti likely represents a POC molecular multiplex panel though NAA vs Ag is not stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME states vieritesti (POC test) without specifying nucleic acid vs antigen detection"
+        }
+      ]
+    },
+    {
+      "row_id": 2897,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rsv,sars-cov-2 ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs hoitoyks.vieritesti likely represents a POC molecular multiplex panel though NAA vs Ag is not stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME states vieritesti (POC test) without specifying nucleic acid vs antigen detection"
+        }
+      ]
+    },
+    {
+      "row_id": 2898,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaa-virus,nukleiinihappo ; [Presence] bcs (kval) and POS 6%, NEG 93% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2899,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaavirus,nukleiinih (truncated nukleiinihappo) ; [Presence] bcs POS 12%, NEG 84% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinih",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2900,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaavirus,nukleiinihappo ; [Presence] bcs POS 9%, NEG 73% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2901,
+      "omop_concept_id": "3044938",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaavirus,nukleiinihappo ; [Presence] bcs (kval) and POS 4%, NEG 57% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2902,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssab-virus,nukleiinihappo ; [Presence] bcs (kval) and POS <1%, NEG 82% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2903,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssabvirus,nukeliinihappo (typo for nukleiinihappo) ; [Presence] bcs (kval) and NEG 81% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukeliinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2904,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssabvirus,nukleiinih (truncated nukleiinihappo) ; [Presence] bcs NEG 95% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinih",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2905,
+      "omop_concept_id": "3038288",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssabvirus,nukleiinihappo ; [Presence] bcs NEG 83% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2906,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME says korona-rs-influenssa (influenssa implied to cover A and B) ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs pcrpikatesti",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME writes influenssa without explicitly stating both A and B"
+        }
+      ]
+    },
+    {
+      "row_id": 2907,
+      "omop_concept_id": "40764126",
+      "omop_concept_name": "Parainfluenza virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus RNA bcs TEST_NAME says parainfluenssavirus,nukleiini (truncated nukleiinihappo) ; [Presence] bcs POS 1%, NEG 92% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiini",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763309",
+          "reason": "If the local assay covers Parainfluenza 1+2+3 specifically without type 4"
+        }
+      ]
+    },
+    {
+      "row_id": 2908,
+      "omop_concept_id": "40764126",
+      "omop_concept_name": "Parainfluenza virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus RNA bcs TEST_NAME says parainfluenssavirus,nukleiinihappo ; [Presence] bcs (kval) and POS 3%, NEG 82% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763309",
+          "reason": "If the local assay covers Parainfluenza 1+2+3 specifically without type 4"
+        }
+      ]
+    },
+    {
+      "row_id": 2909,
+      "omop_concept_id": "3025634",
+      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 1 RNA bcs analyte_meaning says Parainfluenssa 1-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2910,
+      "omop_concept_id": "3012158",
+      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 2 RNA bcs analyte_meaning says Parainfluenssa 2-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and NEG 100% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2911,
+      "omop_concept_id": "3006262",
+      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 3 RNA bcs analyte_meaning says Parainfluenssa 3-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS 2%, NEG 98% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2912,
+      "omop_concept_id": "3038297",
+      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Parainfluenza virus 4 RNA bcs analyte_meaning says Parainfluenssa 4-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 100% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2913,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists sars-cov-2,influenssaa,bjarsv ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs nukleiinihappo(kval) ; note NEG 16%",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2914,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists sars-cov-2influenssaa,bjarsv ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs nukleiinihappo(kval) ; note NEG 10%",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 51 rows in group 62 could be mapped to `in_target` LOINC concepts covering Influenza A/B (and H1, H3, H1 2009 pandemic), Parainfluenza 1-4 (and generic Parainfluenza), and the 4-virus respiratory multiplex panel (Influenza A+B, RSV, SARS-CoV-2). Two process/vocabulary observations stood out: (1) for the 12 4-virus panel rows (e.g. `2867`-`2870`, `2877`-`2878`, `2895`-`2897`, `2906`, `2913`-`2914`), the earlier guess wrote `... - Specimen by NAA with probe detection`, which does not exist in LOINC/candidates, so all were mapped to the existing `Respiratory system specimen` panel concept (`36031861`) with `medium` or `low` certainty (`low` for `2896`/`2897`, where `vieritesti` does not distinguish rapid NAA from rapid antigen); and (2) `2884` (`-infvnho`, `Influenssa A-virus, variantti`) and `2869` (`POS 15%, NEG 78%` on a panel code) carry minor ambiguity because `-infvnho` does not explicitly name H1 2009 pandemic in its LongName, and some panel codes appear to carry summary POS/NEG result strings."
+}

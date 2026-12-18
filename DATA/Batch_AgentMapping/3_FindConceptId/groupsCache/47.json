@@ -1,0 +1,426 @@
+{
+  "rows": [
+    {
+      "row_id": 2132,
+      "omop_concept_id": "3020896",
+      "omop_concept_name": "Bacterial susceptibility panel",
+      "reasoning": "Bacterial susceptibility bcs ab-laaj-he (antibiootti, laaja herkkyysmääritys) ; panel bcs laaj-he indicates a broad susceptibility panel rather than a single result",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4032801",
+          "reason": "SNOMED Antimicrobial susceptibility test matches ab (antibiotic/antimicrobial) without restricting to bacteria, though LOINC is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 2133,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs bas with unit % and ref range [0,1] ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2134,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs bas ; [#/volume] bcs unit e9/l and deciles 0.01-0.06 with ref [0,0.2] ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2135,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs basof ; [#/volume] bcs unit e9/l and deciles 0.02-0.08 with ref [0,0.1] ; in Blood bcs b- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2136,
+      "omop_concept_id": "36032264",
+      "omop_concept_name": "HLA-Bw [Type]",
+      "reasoning": "HLA-Bw bcs hla-bw ; [Type] bcs HLA antigen typing with 100% missing numeric values and N flags ; Blood specimen implied by b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025311",
+          "reason": "HLA-B [Type] has 35,120 records and could apply if -bw was a local variant for HLA-B typing."
+        }
+      ]
+    },
+    {
+      "row_id": 2137,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs basof with unit % and deciles 0.2-1 ; in Blood bcs ref range [0,1] fits peripheral blood differential (no specimen prefix in code) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2138,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts/Leukocytes bcs bla with unit % ; in Blood bcs ref range [,0] fits peripheral blood rather than bone marrow (no specimen prefix in code) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2139,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts/Leukocytes bcs blasti with unit % ; in Blood bcs deciles all 0% fit peripheral blood (no specimen stated in code) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix or reference range is present to rule out bone marrow or body fluid."
+        }
+      ]
+    },
+    {
+      "row_id": 2140,
+      "omop_concept_id": "3045592",
+      "omop_concept_name": "Acute leukemia panel - Specimen by Flow cytometry (FC)",
+      "reasoning": "Acute leukemia panel bcs blamark (blast markers) ; in Specimen bcs no Bone marrow-specific acute leukemia panel candidate (bm- prefix indicates bone marrow) ; by Flow cytometry (FC) bcs blast marker immunophenotyping",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966204",
+          "reason": "Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC) covers broader hematologic malignancy marker panels."
+        },
+        {
+          "omop_concept_id": "44806458",
+          "reason": "SNOMED Leukaemia/lymphoma cell marker test matches the Finnish term blastimarkkerit without restricting to acute leukemia."
+        }
+      ]
+    },
+    {
+      "row_id": 2141,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-blapcr is a leukemia fusion-transcript/translocation PCR screen in bone marrow, but the candidate list only returned single specific translocations (e.g. t(9;22), t(4;11)) and general chromosome rearrangement concepts in blood or tissue.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2142,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs cladosp.he and ref [,0.35] ; [Units/volume] bcs ref [,0.35] and pos_neg_p BELOW 94% confirming censored quantitative kU/L ; in Serum bcs standard allergen IgE specimen (no prefix in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2143,
+      "omop_concept_id": "1091526",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Gamma globulin bcs gamma ; [Mass/volume] bcs unit g/l and deciles 4.3-21.9 ; in Serum or Plasma bcs values fit serum/plasma gamma globulin (no specimen prefix in code) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023465",
+          "reason": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis has 2,355,980 records and gamma globulin is typically an electrophoresis fraction, though the code states no method."
+        }
+      ]
+    },
+    {
+      "row_id": 2144,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs l-bas (leukocyte differential basophils) with unit % and deciles 0.1-0.9 ; in Blood bcs standard L- differential prefix and ref [0,1] ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2145,
+      "omop_concept_id": "3009797",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Basophils/Leukocytes bcs l-baso with unit % and ref [,1] ; in Blood bcs L- differential prefix ; by Manual count bcs -m suffix and integer deciles [0..2] (suffix_meaning Supine is a false match)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2146,
+      "omop_concept_id": "3009797",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Basophils/Leukocytes bcs l-baso with integer deciles [0..2] and ref [0,1] matching % ; in Blood bcs L- differential prefix ; by Manual count bcs -m suffix and integer counts",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2147,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs l-basof with unit % and ref [0,1] ; in Blood bcs L- differential prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2148,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts/Leukocytes bcs l-bla with unit % and ref [,0] ; in Blood bcs L- differential prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2149,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts/Leukocytes bcs l-blast with unit % and ref [0,0] ; in Blood bcs L- differential prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2150,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts/Leukocytes bcs l-blast with deciles 0-1 and ref [,0] matching % ; in Blood bcs L- differential prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2151,
+      "omop_concept_id": "3023643",
+      "omop_concept_name": "Blasts/Leukocytes in Blood by Manual count",
+      "reasoning": "Blasts/Leukocytes bcs l-blast with unit % and ref [,0] ; in Blood bcs L- differential prefix ; by Manual count bcs -m suffix (suffix_meaning Supine is a false match)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2152,
+      "omop_concept_id": "3023643",
+      "omop_concept_name": "Blasts/Leukocytes in Blood by Manual count",
+      "reasoning": "Blasts/Leukocytes bcs l-blast with deciles 0 and ref [,0] matching % ; in Blood bcs L- differential prefix ; by Manual count bcs -m suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2153,
+      "omop_concept_id": "3045592",
+      "omop_concept_name": "Acute leukemia panel - Specimen by Flow cytometry (FC)",
+      "reasoning": "Acute leukemia panel bcs blamark (blast markers) ; in Specimen bcs no Lymph node-specific flow cytometry blast panel candidate (ln- prefix indicates lymph node) ; by Flow cytometry (FC) bcs immunophenotyping",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40757357",
+          "reason": "Lymphoma panel - Specimen by Flow cytometry (FC) is commonly ordered on lymph node (ln-) specimens and has 66,260 records."
+        },
+        {
+          "omop_concept_id": "44806458",
+          "reason": "SNOMED Leukaemia/lymphoma cell marker test matches cell marker immunophenotyping without restricting to acute leukemia."
+        }
+      ]
+    },
+    {
+      "row_id": 2154,
+      "omop_concept_id": "37021329",
+      "omop_concept_name": "Specimen condition [Type]",
+      "reasoning": "Specimen condition bcs nlaatu (näytteen laatu = specimen quality/condition) ; [Type] bcs only general-specimen quality concept available (no specimen prefix in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen quality [Interpretation] is not in the candidate list; Specimen condition [Type] may be slightly narrower than an overall quality interpretation."
+        }
+      ]
+    },
+    {
+      "row_id": 2155,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs alat. ; [Enzymatic activity/volume] bcs unit u/l and deciles 12-47 ; in Serum or Plasma bcs p- prefix ; no P-5'-P method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2156,
+      "omop_concept_id": "3019174",
+      "omop_concept_name": "dRVVT (LA screen)",
+      "reasoning": "dRVVT (LA screen) bcs la1 (standard dRVVT screen reagent LA1) with unit s and deciles 30-55 s ; plasma specimen implied by p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2157,
+      "omop_concept_id": "40760300",
+      "omop_concept_name": "Lupus anticoagulant neutralization dilute phospholipid/Lupus anticoagulant neutralization.high phospholipid [Ratio] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "dilute phospholipid/high phospholipid bcs la1/la2 (dRVVT screen/confirm ratio) ; [Ratio] bcs deciles 1.11-1.74 ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs coagulation ratio",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4306273",
+          "reason": "SNOMED Dilute Russell viper venom ratio measurement explicitly names dRVVT, whereas 40760300 is the LOINC dilute/high phospholipid ratio."
+        }
+      ]
+    },
+    {
+      "row_id": 2158,
+      "omop_concept_id": "3027627",
+      "omop_concept_name": "Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Lupus anticoagulant neutralization high phospholipid bcs la2 (dRVVT confirmatory high-phospholipid reagent) ; [Time] bcs confirmatory clotting time ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs clotting time",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4289228",
+          "reason": "SNOMED Dilute Russell viper venom time explicitly names dRVVT but does not distinguish LA2 confirm from LA1 screen."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The exact LOINC dRVVT (LA confirm) concept is missing from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 2159,
+      "omop_concept_id": "3027184",
+      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
+      "reasoning": "Lupus anticoagulant bcs la in laaptva ; [Interpretation] bcs 100% missing numeric values and pos_neg_p POS 7%, NEG 13% ; in Platelet poor plasma bcs p- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259791",
+          "reason": "Lupus anticoagulant aPTT screening panel includes the aPTT method stated in laaptva, though it is a panel whereas POS/NEG results suggest a single qualitative interpretation."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "LOINC Lupus anticoagulant [Presence] in Platelet poor plasma by APTT is not in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 2160,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-lam/m indicates a lupus anticoagulant mixing test ratio (deciles 1.02-1.28), but no lupus anticoagulant mixing ratio concept was returned in the candidate list (only PT 1:1 mix, actual/normal, and dilute/high phospholipid ratios).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2161,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in psasäde ; [Mass/volume] bcs unit ug/l and deciles 0.08-1.73 ; in Serum or Plasma bcs p- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2162,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in psasäde ; [Mass/volume] bcs pos_neg_p BELOW 99% confirming censored quantitative ug/l PSA ; in Serum or Plasma bcs p- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2163,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-ttlaite (patient thromboplastin-time device check or local POC/administrative code) has no matching thromboplastin time or POC device concept in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2164,
+      "omop_concept_id": "3007015",
+      "omop_concept_name": "Cashew nut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cashew nut IgE Ab bcs caspähe (cashew-pähkinä IgE) ; [Units/volume] bcs unit u/ml and deciles 0-1.29 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2165,
+      "omop_concept_id": "1091526",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Gamma globulin bcs gamma ; [Mass/volume] bcs unit g/l, deciles 4.6-17.2, and ref [7.5,15.1] ; in Serum or Plasma bcs s- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023465",
+          "reason": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis has 2,355,980 records and ref [7.5,15.1] g/L is the electrophoresis gamma fraction, though the code states no method."
+        }
+      ]
+    },
+    {
+      "row_id": 2166,
+      "omop_concept_id": "36031415",
+      "omop_concept_name": "Gliadin IgE Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin IgE Ab bcs gliadie (gliadin + e for IgE) ; [Units/volume] bcs unit u/ml and deciles 0-0.26 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2167,
+      "omop_concept_id": "647081",
+      "omop_concept_name": "HLA-A and B and C (class I) and HLA-DP and DQ and DR (class II) Ab.IgG donor specific [Presence] in Serum or Plasma",
+      "reasoning": "HLA class I and II Ab.IgG donor specific bcs hladsa (HLA donor-specific antibodies) ; [Presence] bcs 100% missing numeric values and N flags ; in Serum or Plasma bcs s- prefix (chosen over in_target candidates because none include donor specific + Presence; target gap)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042733",
+          "reason": "HLA Ab [Presence] in Serum is in_target with 12,760 records, but omits the donor-specific qualifier."
+        },
+        {
+          "omop_concept_id": "1616853",
+          "reason": "HLA-A and B and C (class I) IgG donor specific [Identifier] in Serum or Plasma is in_target, but is restricted to class I and Identifier rather than class I+II Presence."
+        }
+      ]
+    },
+    {
+      "row_id": 2168,
+      "omop_concept_id": "3007315",
+      "omop_concept_name": "Brazil Nut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Brazil Nut IgE Ab bcs parapäe (parapähkinä IgE) ; [Units/volume] bcs unit u/ml and deciles 0-0.28 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2169,
+      "omop_concept_id": "3006451",
+      "omop_concept_name": "Walnut IgE Ab [Units/volume] in Serum",
+      "reasoning": "Walnut IgE Ab bcs sakspäe (saksanpähkinä IgE) ; [Units/volume] bcs unit u/ml and deciles 0-1.39 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011841",
+          "reason": "English Walnut IgE Ab [Units/volume] in Serum corresponds botanically to Juglans regia (saksanpähkinä), though 3006451 is far more widely used (384,870 vs 2,380 records)."
+        }
+      ]
+    },
+    {
+      "row_id": 2170,
+      "omop_concept_id": "3025547",
+      "omop_concept_name": "Thyroglobulin Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyroglobulin Ab bcs tygl-va (tyreoglobuliinivasta-aineet) ; [Units/volume] bcs unit u/ml and ref [,40] ; in Serum or Plasma bcs s- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2171,
+      "omop_concept_id": "3025547",
+      "omop_concept_name": "Thyroglobulin Ab [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyroglobulin Ab bcs tygl-va ; [Units/volume] bcs ref [,40] and pos_neg_p BELOW 97% confirming censored quantitative U/ml ; in Serum or Plasma bcs s- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2172,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-basave indicates a basement membrane test in tissue (ts- prefix), but all basement membrane candidates in the list are in Serum and none are in Tissue.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2173,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "yliannos (Finnish for overdose) is a non-specific clinical/administrative flag or unidentifiable order with no matching candidate in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 47 Summary\n- **Mapped (37 of 42 rows):** Blood-count basophil and blast differentials (`b-bas`, `b-basof`, `basof`, `bla`, `blasti`, `l-bas`, `l-baso-m`, `l-basof`, `l-bla`, `l-blast`, `l-blast-m`), allergen-specific IgE antibodies (`cladosp.he`, `s-caspähe`, `s-gliadie`, `s-parapäe`, `s-sakspäe`), routine chemistry/immunology (`p-alat.`, `p-psasäde`, `s-tygl-va`, `gamma`, `s-gamma`), `b-hla-bw`, `nlaatu`, `ab-laaj-he`, `bm-blamark`, `ln-blamark`, `s-hladsa`, and several lupus anticoagulant tests (`p-la1`, `p-la1/la2`, `p-la2`, `p-laaptva`).\n- **Unmapped (5 rows):** `bm-blapcr` (2141, leukemia translocation PCR screen in bone marrow), `p-lam/m` (2160, lupus anticoagulant mixing ratio), `pt-ttlaite` (2163, local thromboplastin-time device code), `ts-basave` (2172, basement membrane test in tissue), and `yliannos` (2173, overdose flag).\n\n### Candidate Gaps and Data Observations\n- **Missing LOINC concepts in candidate pool:**\n  - `dRVVT (LA confirm)` was missing for `p-la2` (2158), forcing fallback to `Lupus anticoagulant neutralization high phospholipid [Time]` (`3027627`, low certainty).\n  - `Lupus anticoagulant [Presence] in Platelet poor plasma by APTT` was missing for `p-laaptva` (2159).\n  - No lupus anticoagulant mixing ratio concept was retrieved for `p-lam/m` (2160).\n  - No general bone marrow leukemia translocation/fusion-transcript PCR panel was retrieved for `bm-blapcr` (2141).\n  - No `in Tissue` basement membrane concepts were retrieved for `ts-basave` (2172).\n- **Target coverage gap:** For `s-hladsa` (2167), the matching donor-specific HLA antibody concept (`647081`) has `in_target = FALSE`.\n- **Misleading suffix decoding:** For `l-baso-m` (2145, 2146) and `l-blast-m` (2151, 2152), `suffix_meaning` decoded `-m` as `Supine (lying down)`, whereas in leukocyte differentials `-m` means `Manuaalinen` (Manual count), which is also confirmed by integer deciles in `l-baso-m`."
+}

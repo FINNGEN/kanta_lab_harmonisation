@@ -1,0 +1,464 @@
+{
+  "rows": [
+    {
+      "row_id": 1246,
+      "omop_concept_id": "40765199",
+      "omop_concept_name": "Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A+B RNA bcs 'infab' and '-nh' (nucleic acid) in '-infabnh' ; [Presence] bcs value_missing_p 100 and N[62];A[49] flags ; in Specimen bcs leading '-' states no specimen ; by NAA with probe detection bcs '-nh' (nucleic acid amplification)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048504",
+          "reason": "If the assay reports which virus (A or B) was identified rather than combined presence"
+        },
+        {
+          "omop_concept_id": "1617384",
+          "reason": "If '-infabnh' is an order panel rather than a single combined result, though candidates only include a panel with subtypes"
+        }
+      ]
+    },
+    {
+      "row_id": 1247,
+      "omop_concept_id": "40758594",
+      "omop_concept_name": "Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H1 2009 pandemic RNA bcs 'infah09' in '-infah09' ; [Presence] bcs pos_neg_p NEG 97% and value_missing_p 100 ; in Specimen bcs leading '-' states no specimen ; by NAA with probe detection bcs H1 2009 subtyping is molecular and only NAA candidates exist",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1248,
+      "omop_concept_id": "1092430",
+      "omop_concept_name": "Influenza virus A H1 RNA [Presence] in Specimen",
+      "reasoning": "Influenza virus A H1 RNA bcs 'infah1' in '-infah1' ; [Presence] bcs value_missing_p 100 and N[10] ; in Specimen bcs leading '-' states no specimen ; no method stated in code so methodless concept chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030120",
+          "reason": "H1 subtyping is typically performed by NAA with probe detection (96,550 records vs 0 for methodless)"
+        }
+      ]
+    },
+    {
+      "row_id": 1249,
+      "omop_concept_id": "3002523",
+      "omop_concept_name": "Influenza virus A Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus A Ag bcs 'infa' and 'vt' (vieritesti, point-of-care antigen test) in '-infavt' ; [Presence] bcs pos_neg_p POS 10%, NEG 89% ; in Specimen bcs leading '-' states no specimen ; no methodless rapid immunoassay in Specimen available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492988",
+          "reason": "Captures 'by Rapid immunoassay' for 'vt', though it narrows specimen to Upper respiratory specimen"
+        },
+        {
+          "omop_concept_id": "3028459",
+          "reason": "Adds generic 'by Immunoassay' in Specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1250,
+      "omop_concept_id": "3003740",
+      "omop_concept_name": "Influenza virus B Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus B Ag bcs 'infb' and 'vt' (vieritesti, point-of-care antigen test) in '-infbvt' ; [Presence] bcs pos_neg_p NEG 99% ; in Specimen bcs leading '-' states no specimen ; no rapid immunoassay in Specimen candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492989",
+          "reason": "Captures 'by Rapid immunoassay' for 'vt', though it narrows specimen to Upper respiratory specimen"
+        },
+        {
+          "omop_concept_id": "3011688",
+          "reason": "Adds generic 'by Immunoassay' in Specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1251,
+      "omop_concept_id": "648704",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and Respiratory syncytial virus RNA panel bcs 'inf' + 'r' (RSV) + 'pak' (panel) in '-infrpak' and value_missing_p 100 with N[944] ; in Specimen bcs leading '-' states no specimen (chosen over in_target Upper respiratory concept) ; by NAA with probe detection bcs standard multiplex respiratory PCR (in_target=FALSE gap)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203320",
+          "reason": "in_target=TRUE alternative (13,580 records), if Specimen is narrowed to Upper respiratory specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 1252,
+      "omop_concept_id": "646531",
+      "omop_concept_name": "Influenza virus A and Influenza virus B and SARS coronavirus 2 and Respiratory syncytial virus Ag panel - Nose by Rapid immunoassay",
+      "reasoning": "Influenza A+B and SARS-CoV-2 and RSV Ag panel bcs 'in' (influenza A/B), 'r' (RSV), 'c' (COVID-19), 'vt' (vieritesti/rapid test) in '-inrc-vt' ; in Nose bcs only 4-virus Ag rapid panel in candidates (code states no specimen and concept is in_target=FALSE) ; by Rapid immunoassay bcs '-vt' (vieritesti)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031861",
+          "reason": "in_target=TRUE 4-virus panel in Respiratory system specimen, if '-vt' is a rapid NAA/PCR test rather than antigen"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate 646531 narrows specimen to Nose (not stated in '-inrc-vt') and is out-of-target"
+        }
+      ]
+    },
+    {
+      "row_id": 1253,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code '-inrs-vt' indicates an Influenza A/B and RSV rapid antigen test panel ('-vt' vieritesti), but candidates contain no Influenza A+B+RSV Ag panel (only Flu A+B+RSV RNA panels or Flu A+B Ag panels without RSV)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1254,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Bare virus name 'adenovirus' with value_missing_p 100 gives no evidence for DNA vs Ag vs Ab vs culture, and no unqualified 'Adenovirus [Presence] in Specimen' candidate is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1255,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Manual Differential panel bcs 'diff' (differential) and 'mik' (mikroskooppinen/manual) in 'b-diff-mik' and value_missing_p 100 with N[28] ; in Blood bcs 'b-' prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1256,
+      "omop_concept_id": "40760142",
+      "omop_concept_name": "Auto Differential panel - Blood",
+      "reasoning": "Auto Differential panel bcs 'diffi' (differential) and 'kd' (konediffi/automated) in 'b-diffi-kd' and value_missing_p 100 with N[113] ; in Blood bcs 'b-' prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1257,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Manual Differential panel bcs 'diffi' (differential) and '-m' (manuaalinen/manual, overriding erroneous suffix_meaning Supine) in 'b-diffi-m' ; in Blood bcs 'b-' prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1258,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Manual Differential panel bcs 'diffim' (diffi manuaalinen) in 'b-diffim' and value_missing_p 100 with N[292] ; in Blood bcs 'b-' prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1259,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Manual Differential panel bcs 'diffmik' (diffi mikroskooppinen/manual) in 'b-diffmik' and value_missing_p 100 with N[176] ; in Blood bcs 'b-' prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1260,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Manual Differential panel bcs 'difftark' (differential verification/manual smear review) in 'b-difftark' ; in Blood bcs 'b-' prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870588",
+          "reason": "If 'tark' does not strictly denote manual microscopy (method unspecified)"
+        }
+      ]
+    },
+    {
+      "row_id": 1261,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'b-inr-pik' and value_deciles [1..3.1] ; in Blood bcs 'b-' prefix and prefix_meaning Blood ; by Coagulation assay bcs standard INR assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1262,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'b-inr-pika' ; in Blood bcs 'b-' prefix and prefix_meaning Blood ; by Coagulation assay bcs standard INR assay (evidence_level name only)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1263,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs 'lymph' in 'b-konedif,lymph', UNIT '%', and value_deciles [18..43] ; in Blood bcs 'b-' prefix ; by Automated count bcs 'konedif' (machine/automated diff)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1264,
+      "omop_concept_id": "3013149",
+      "omop_concept_name": "Basophils+Eosinophils+Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils+Eosinophils+Monocytes/Leukocytes bcs 'mxd' (mixed cells) in 'b-konedif,mxd', UNIT '%', and value_deciles [5..14] ; in Blood bcs 'b-' prefix ; by Automated count bcs 'konedif'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1265,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs 'neut' in 'b-konedif,neut', UNIT '%', and value_deciles [47..74] ; in Blood bcs 'b-' prefix ; by Automated count bcs 'konedif'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1266,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs 'neuttot' in 'b-konedif,neuttot' ; [#/volume] bcs UNIT 'e9/l' and value_deciles [2.4..6.3] ; in Blood bcs 'b-' prefix ; by Automated count bcs 'konedif'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1267,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'cb-inr-hoi', UNIT 'inr', and value_deciles [1.9..3.4] ; in Capillary blood bcs 'cb-' prefix and prefix_meaning Capillary blood ; by Coagulation assay bcs standard INR assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1268,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'cb-inr-oma', value_deciles [1.9..3.6], and reference_ranges AM[2,3] ; in Capillary blood bcs 'cb-' prefix and prefix_meaning Capillary blood ; by Coagulation assay bcs standard INR assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1269,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs 'inrc' in 'cb-inrc-c', value_deciles [1.8..3.2], and reference_ranges AF[2,3] AM[2,3] ; in Capillary blood bcs 'cb-' prefix and prefix_meaning Capillary blood ; by Coagulation assay bcs standard INR assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1270,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Bare virus name 'infavirus' with value_missing_p 100 and pos_neg_p NEG 97% gives no evidence for RNA vs Ag vs Ab vs culture, and no unqualified 'Influenza virus A [Presence] in Specimen' candidate is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1271,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Bare virus name 'infbvirus' with value_missing_p 100 and pos_neg_p NEG 100% gives no evidence for RNA vs Ag vs Ab vs culture, and no unqualified 'Influenza virus B [Presence] in Specimen' candidate is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1272,
+      "omop_concept_id": "3042605",
+      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'inr,tk', value_deciles [1.8..3.4], and reference_ranges AF[2,3] AM[2,3] ; in Platelet poor plasma or blood bcs no specimen prefix in 'inr,tk' ; by Coagulation assay bcs standard INR assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022217",
+          "reason": "If 'inr,tk' is routinely drawn as venous citrated plasma"
+        },
+        {
+          "omop_concept_id": "3032080",
+          "reason": "If 'inr,tk' is performed as whole blood POC testing at health centers"
+        }
+      ]
+    },
+    {
+      "row_id": 1273,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'inr-pika' and value_deciles [1.8..3.4] ; in Blood bcs '-pika' (pikatesti/rapid POC test uses whole blood, not platelet-poor plasma, and does not specify capillary) ; by Coagulation assay bcs standard INR assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051593",
+          "reason": "If 'inr-pika' is specifically capillary fingerstick POC testing"
+        },
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Leaves specimen unspecified between blood and platelet poor plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 1274,
+      "omop_concept_id": "3042605",
+      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'inr/hoito' ; in Platelet poor plasma or blood bcs no specimen stated in code ; by Coagulation assay bcs standard INR assay (evidence_level name only)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022217",
+          "reason": "If 'inr/hoito' is a standard plasma lab INR"
+        },
+        {
+          "omop_concept_id": "3032080",
+          "reason": "If 'inr/hoito' is whole blood POC INR"
+        }
+      ]
+    },
+    {
+      "row_id": 1275,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils/Leukocytes bcs 'baso' in 'konediffi,baso', UNIT '%', and value_deciles [0..1] ; in Blood bcs standard blood automated differential (no explicit prefix) ; by Automated count bcs 'konediffi'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1276,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils/Leukocytes bcs 'eos' in 'konediffi,eos', UNIT '%', and value_deciles [1..6] ; in Blood bcs standard blood automated differential (no explicit prefix) ; by Automated count bcs 'konediffi'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1277,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs 'lym' in 'konediffi,lym', UNIT '%', and value_deciles [16..42] ; in Blood bcs standard blood automated differential (no explicit prefix) ; by Automated count bcs 'konediffi'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1278,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes/Leukocytes bcs 'mono' in 'konediffi,mono', UNIT '%', and value_deciles [6..12] ; in Blood bcs standard blood automated differential (no explicit prefix) ; by Automated count bcs 'konediffi'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1279,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs 'neut' in 'konediffi,neut', UNIT '%', and value_deciles [43..73] ; in Blood bcs standard blood automated differential (no explicit prefix) ; by Automated count bcs 'konediffi'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1280,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs 'neuttot' in 'konediffi,neuttot' ; [#/volume] bcs UNIT 'e9/l' and value_deciles [2.1..7.1] ; in Blood bcs standard blood automated differential (no explicit prefix) ; by Automated count bcs 'konediffi'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1281,
+      "omop_concept_id": "40758530",
+      "omop_concept_name": "Warfarin tracking panel - Platelet poor plasma",
+      "reasoning": "Warfarin tracking panel bcs 'inr+ttr' (INR and Time in therapeutic range, standard warfarin monitoring metrics) in 'p-inr+ttr' and value_missing_p 100 ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies INR and TTR rather than Warfarin tracking panel explicitly, and no dedicated INR+TTR panel concept was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 1282,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'p-inr-hy' and value_deciles [1.9..3.4] ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma ; by Coagulation assay bcs standard INR assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1283,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'p-inr-pi' and value_deciles [1.8..3.4] ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma ; by Coagulation assay bcs standard INR assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1284,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'p-inr-pik' and value_deciles [1.9..3.3] ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma ; by Coagulation assay bcs standard INR assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1285,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs 'inr' in 'p-inr-pika' and value_deciles [1.9..3.5] (values contradict erroneous UNIT '%' so unit distrusted) ; in Platelet poor plasma bcs 'p-' prefix and prefix_meaning Plasma ; by Coagulation assay bcs standard INR assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1286,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Bare virus name 'parainfluenzavirus4' with value_missing_p 100 gives no evidence for RNA vs Ag, and no unqualified 'Parainfluenza virus 4 [Presence] in Specimen' candidate is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1287,
+      "omop_concept_id": "3018204",
+      "omop_concept_name": "Influenza virus A Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Influenza virus A Ab bcs 'infa' in 's-infacf' ; [Titer] bcs pos_neg_p BELOW 91% (censored titer cutoff) and CF serology convention ; in Serum bcs 's-' prefix and prefix_meaning Serum ; by Complement fixation bcs 'cf'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1288,
+      "omop_concept_id": "3013622",
+      "omop_concept_name": "Influenza virus B Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Influenza virus B Ab bcs 'infb' in 's-infbcf' ; [Titer] bcs UNIT 'titre' and value_deciles [8..32] ; in Serum bcs 's-' prefix and prefix_meaning Serum ; by Complement fixation bcs 'cf'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1289,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs 'infli' in 's-infli' and LongName 'S -Infliksimabi' ; [Mass/volume] bcs UNIT 'mg/l' and value_deciles [2.4..20.6] ; in Serum or Plasma bcs 's-' prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1290,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs 'infli' in 's-infli' and LongName 'S -Infliksimabi' ; [Mass/volume] bcs value_deciles [2..18] matching mg/L concentrations ; in Serum or Plasma bcs 's-' prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1291,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs 'infliks' in 's-infliks' ; [Mass/volume] bcs UNIT 'mg/l' and value_deciles [1.8..19] ; in Serum or Plasma bcs 's-' prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1292,
+      "omop_concept_id": "1259853",
+      "omop_concept_name": "Infliximab and Infliximab Ab Panel - Serum or Plasma",
+      "reasoning": "Infliximab and Infliximab Ab Panel bcs 'infli' + 'pa' (paketti/panel) in 's-inflipa', value_missing_p 100, and N[1029] ; in Serum or Plasma bcs 's-' prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 28 Reflection\n\n- **Mapped rows (42 / 47):**\n  - Blood/automated differential panels and components (`1255`–`1260`, `1263`–`1266`, `1275`–`1280`) mapped cleanly. Notably, for `1257` (`b-diffi-m`), the decoded `suffix_meaning` (`Supine (lying down)`) was misleading because `-m` here means manual microscopy.\n  - INR tests (`1261`–`1262`, `1267`–`1269`, `1272`–`1274`, `1281`–`1285`) mapped cleanly by specimen prefix (`b-` Blood, `cb-` Capillary blood, `p-` Platelet poor plasma, unprefixed `Platelet poor plasma or blood` / rapid `Blood`). In `1285` (`p-inr-pika`), the unit `%` contradicted the INR ratio deciles `[1.9..3.5]` and was properly overridden.\n  - Infliximab and Influenza CF serology (`1287`–`1292`) all had exact `in_target` matches.\n- **Unmapped rows (5 / 47):**\n  - `1253` (`-inrs-vt`): No Influenza A+B+RSV rapid antigen panel exists in the candidate list (only RNA panels or Flu A+B Ag panels without RSV).\n  - `1254` (`adenovirus`), `1270` (`infavirus`), `1271` (`infbvirus`), `1286` (`parainfluenzavirus4`): Bare virus names with `value_missing_p` 100 provide no evidence for nucleic acid vs. antigen vs. antibody vs. culture, and no unqualified `[Presence] in Specimen` concepts exist in the candidate table.\n- **Target gaps & specimen narrowing:**\n  - `1251` (`-infrpak`) and `1252` (`-inrc-vt`) matched out-of-target (`in_target=FALSE`) concepts (`648704` and `646531`) because the `in_target` alternatives either narrowed the specimen to `Upper respiratory specimen` (`36203320`) or lacked RSV/antigen method (`36031861`). In particular, `646531` also narrows to `Nose`, whereas `-inrc-vt` states no specimen."
+}

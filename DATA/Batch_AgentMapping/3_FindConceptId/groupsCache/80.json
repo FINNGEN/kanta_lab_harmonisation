@@ -1,0 +1,392 @@
+{
+  "rows": [
+    {
+      "row_id": 3690,
+      "omop_concept_id": "43054991",
+      "omop_concept_name": "Microscopic observation [Presence] in Specimen by Acid fast stain",
+      "reasoning": "Microscopic observation bcs värjäys (staining) for mycobacteria is performed as acid-fast smear microscopy ; [Presence] bcs qualitative staining code with no numeric values ; in Specimen bcs no specimen stated in -mycobacteriumtuberculossis,värjäys ; by Acid fast stain bcs mycobacteriumtuberculossis,värjäys denotes acid-fast staining for mycobacteria",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027744",
+          "reason": "Microscopic observation [Identifier] in Specimen by Acid fast stain has more records (123,230 vs 39,460) if smears are reported semi-quantitatively or as identified AFB rather than presence."
+        }
+      ]
+    },
+    {
+      "row_id": 3691,
+      "omop_concept_id": "3005702",
+      "omop_concept_name": "Mycobacterium sp identified in Specimen by Organism specific culture",
+      "reasoning": "Mycobacterium sp bcs -tbevi LongName -Mycobacterium, erikoisviljely ; identified bcs NEG 67% is below 80% and erikoisviljely aims at species identification ; in Specimen bcs no specimen stated in -tbevi ; by Organism specific culture bcs vi / erikoisviljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030526",
+          "reason": "Mycobacterium sp [Presence] in Specimen by Organism specific culture if the laboratory only reports growth detected vs negative."
+        }
+      ]
+    },
+    {
+      "row_id": 3692,
+      "omop_concept_id": "3030526",
+      "omop_concept_name": "Mycobacterium sp [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Mycobacterium sp bcs -tbvi LongName -Mycobacterium tuberculosis, viljely and LOINC models mycobacterial culture at genus level (no M. tuberculosis culture concept in candidates) ; [Presence] bcs targeted TB culture with no numeric values ; in Specimen bcs no specimen stated in -tbvi ; by Organism specific culture bcs vi / viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005702",
+          "reason": "Mycobacterium sp identified in Specimen by Organism specific culture has higher record_count (492,150) and fits if isolated mycobacteria are identified to species level."
+        }
+      ]
+    },
+    {
+      "row_id": 3693,
+      "omop_concept_id": "43054991",
+      "omop_concept_name": "Microscopic observation [Presence] in Specimen by Acid fast stain",
+      "reasoning": "Microscopic observation bcs -tbvr LongName -Mycobacterium tuberculosis, värjäys ; [Presence] bcs qualitative staining with N[43] and no numeric values ; in Specimen bcs no specimen stated in -tbvr ; by Acid fast stain bcs vr / värjäys for mycobacteria",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027744",
+          "reason": "Microscopic observation [Identifier] in Specimen by Acid fast stain has higher record_count (123,230) if semi-quantitative grading or organism identification is recorded."
+        }
+      ]
+    },
+    {
+      "row_id": 3694,
+      "omop_concept_id": "3015479",
+      "omop_concept_name": "Mycobacterium sp identified in Blood by Organism specific culture",
+      "reasoning": "Mycobacterium sp bcs b-tbevi LongName B -Mycobacterium, erikoisviljely ; identified bcs NEG 25% and N[115] with erikoisviljely identifying isolated mycobacteria ; in Blood bcs prefix b- and prefix_meaning Blood ; by Organism specific culture bcs vi / erikoisviljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40767123",
+          "reason": "Mycobacterium sp [Presence] in Blood by Organism specific culture if reported strictly as presence/absence, though it has 0 records vs 18,300 for 3015479."
+        }
+      ]
+    },
+    {
+      "row_id": 3695,
+      "omop_concept_id": "1616369",
+      "omop_concept_name": "Campylobacter sp [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Campylobacter sp bcs TEST_NAME campylobacter ; [Presence] bcs pos_neg_p NEG 97% ; in Specimen bcs no specimen stated in campylobacter ; by Organism specific culture bcs no method-free candidate exists and culture is the default when nucleic acid testing is not stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012568",
+          "reason": "Campylobacter sp identified in Specimen by Organism specific culture has 3,440 records vs 0 for 1616369."
+        },
+        {
+          "omop_concept_id": "1092359",
+          "reason": "Campylobacter sp DNA [Presence] in Specimen by NAA with probe detection if the bare local code represents a PCR assay rather than culture."
+        }
+      ]
+    },
+    {
+      "row_id": 3696,
+      "omop_concept_id": "1092359",
+      "omop_concept_name": "Campylobacter sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Campylobacter sp DNA bcs campylobakteerinho (nho = nucleic acid detection) ; [Presence] bcs -o suffix and pos_neg_p NEG 91% ; in Specimen bcs no specimen stated in campylobakteerinho ; by NAA with probe detection bcs nho suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029221",
+          "reason": "Campylobacter sp DNA [Identifier] in Specimen by NAA with probe detection has 28,400 records vs 0 for 1092359 if species-level DNA identification is reported."
+        }
+      ]
+    },
+    {
+      "row_id": 3697,
+      "omop_concept_id": "3027544",
+      "omop_concept_name": "Mycobacterium sp identified in Sputum by Organism specific culture",
+      "reasoning": "Mycobacterium sp bcs ex-tbvi LongName Ex-Mycobacterium tuberculosis, viljely and LOINC uses Mycobacterium sp for sputum TB culture ; identified bcs NEG 61% and only sputum culture candidate available ; in Sputum bcs prefix ex- and prefix_meaning Expectorate (sputum) ; by Organism specific culture bcs vi / viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030526",
+          "reason": "Mycobacterium sp [Presence] in Specimen by Organism specific culture matches [Presence] better if strictly presence/absence, though it loses the Sputum specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 3698,
+      "omop_concept_id": "3011588",
+      "omop_concept_name": "Microscopic observation [Identifier] in Sputum by Acid fast stain",
+      "reasoning": "Microscopic observation bcs ex-tbvr analyte_meaning -Mycobacterium tuberculosis, värjäys ; [Identifier] bcs standard LOINC sputum AFB smear concept (no plain [Presence] in Sputum candidate exists) ; in Sputum bcs prefix ex- and prefix_meaning Expectorate (sputum) ; by Acid fast stain bcs vr / värjäys",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "443363",
+          "reason": "SNOMED Acid-fast bacilli in sputum fits presence without [Identifier], though it is non-LOINC with 0 records."
+        },
+        {
+          "omop_concept_id": "43054991",
+          "reason": "Microscopic observation [Presence] in Specimen by Acid fast stain if [Presence] is preferred over Sputum specificity."
+        }
+      ]
+    },
+    {
+      "row_id": 3699,
+      "omop_concept_id": "3013978",
+      "omop_concept_name": "Campylobacter sp identified in Stool by Organism specific culture",
+      "reasoning": "Campylobacter sp bcs f-campvi LongName F -Campylobacter, viljely ; identified bcs NEG 5% with N[447];A[448] and 670,600 records indicating species identification rather than simple POS/NEG ; in Stool bcs prefix f- and prefix_meaning Feces ; by Organism specific culture bcs vi / viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1761492",
+          "reason": "Campylobacter sp [Presence] in Stool by Organism specific culture if results are reported strictly as presence/absence."
+        }
+      ]
+    },
+    {
+      "row_id": 3700,
+      "omop_concept_id": "3013139",
+      "omop_concept_name": "Helicobacter pylori Ag [Presence] in Stool",
+      "reasoning": "Helicobacter pylori Ag bcs f-helicobacterpylori,antigeeni ; [Presence] bcs POS 8%, NEG 65% and N[181];A[180] with no numeric values ; in Stool bcs prefix f- and prefix_meaning Feces ; no method bcs none stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3701,
+      "omop_concept_id": "3013139",
+      "omop_concept_name": "Helicobacter pylori Ag [Presence] in Stool",
+      "reasoning": "Helicobacter pylori Ag bcs f-hepyag LongName F -Helicobacter pylori, antigeeni ; [Presence] bcs POS 10%, NEG 77% (87% POS+NEG) and N[7629];A[1857] ; in Stool bcs prefix f- and prefix_meaning Feces ; no method bcs none stated in TEST_NAME or LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3702,
+      "omop_concept_id": "3013139",
+      "omop_concept_name": "Helicobacter pylori Ag [Presence] in Stool",
+      "reasoning": "Helicobacter pylori Ag bcs helicobacterpylori,antigeeni ; [Presence] bcs POS 12%, NEG 65% and N[34];A[11] with no numeric values ; in Stool bcs H. pylori antigen testing is clinically stool antigen and no Specimen-level Ag concept exists in candidates ; no method bcs none stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in helicobacterpylori,antigeeni, and no Helicobacter pylori Ag [Presence] in Specimen concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3703,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "mycobakteriumtuberculosis-her denotes a general Mycobacterium tuberculosis antimicrobial susceptibility test (-her = herkkyys), but the candidate table only contains individual antibiotic susceptibility concepts (such as Isoniazid and Ethambutol) and no general susceptibility concept or panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3704,
+      "omop_concept_id": "3011630",
+      "omop_concept_name": "Helicobacter pylori [Presence] in Stomach by urea breath test",
+      "reasoning": "Helicobacter pylori bcs pt-hepy-r LongName Pt-Helicobacter pylori, ureakoe ; [Presence] bcs POS 10%, NEG 72% (82% POS+NEG) and value_missing_p 96.14% ; in Stomach bcs standard LOINC system for Pt- urea breath test ; by urea breath test bcs -r functional test suffix and LongName ureakoe",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3705,
+      "omop_concept_id": "3005462",
+      "omop_concept_name": "Campylobacter sp Ab [Presence] in Serum",
+      "reasoning": "Campylobacter sp Ab bcs s-campab LongName S -Campylobacter, vasta-aineet ; [Presence] bcs value_missing_p 100 and no numeric evidence ; in Serum bcs prefix s- and prefix_meaning Serum ; no method bcs none stated in TEST_NAME or LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988374",
+          "reason": "Campylobacter sp Ab panel - Serum if s-campab is used as an orderable panel bundling IgA, IgG, and IgM antibodies rather than a single reported result."
+        }
+      ]
+    },
+    {
+      "row_id": 3706,
+      "omop_concept_id": "42529011",
+      "omop_concept_name": "Campylobacter jejuni IgA Ab [Titer] in Serum",
+      "reasoning": "Campylobacter jejuni IgA Ab bcs s-campaba LongName S -Campylobacter, IgA-vasta-aineet (LOINC only offers [Titer] under C. jejuni) ; [Titer] bcs BELOW 79%, value_deciles [410..1900], and reference_ranges AF[0,2000] AM[,2000] ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037650",
+          "reason": "Campylobacter sp IgA Ab [Presence] in Serum matches genus Campylobacter sp, though it loses the quantitative titer property shown by values [410..1900] and BELOW 79%."
+        }
+      ]
+    },
+    {
+      "row_id": 3707,
+      "omop_concept_id": "3042731",
+      "omop_concept_name": "Campylobacter jejuni IgG Ab [Titer] in Serum",
+      "reasoning": "Campylobacter jejuni IgG Ab bcs s-campabg LongName S -Campylobacter, IgG-vasta-aineet (LOINC only offers [Titer] under C. jejuni) ; [Titer] bcs BELOW 81% and reference_ranges AF[0,9000] AM[,9000] ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040454",
+          "reason": "Campylobacter sp IgG Ab [Presence] in Serum matches genus Campylobacter sp, though AF[0,9000] and BELOW 81% show quantitative titer reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 3708,
+      "omop_concept_id": "3045304",
+      "omop_concept_name": "Campylobacter jejuni IgM Ab [Titer] in Serum",
+      "reasoning": "Campylobacter jejuni IgM Ab bcs s-campabm LongName S -Campylobacter, IgM-vasta-aineet (only IgM [Titer] candidate is C. jejuni) ; [Titer] bcs UNIT titre, value_deciles [580..4500], and reference_ranges AF[,4000] ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Finnish code s-campabm names Campylobacter at genus level rather than Campylobacter jejuni specifically, and no Campylobacter sp IgM Ab [Titer] concept is in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 3709,
+      "omop_concept_id": "3045304",
+      "omop_concept_name": "Campylobacter jejuni IgM Ab [Titer] in Serum",
+      "reasoning": "Campylobacter jejuni IgM Ab bcs s-campabm LongName S -Campylobacter, IgM-vasta-aineet (only IgM [Titer] candidate is C. jejuni) ; [Titer] bcs BELOW 74%, value_deciles [470..4200], and reference_ranges AF[,4000] ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No UNIT is present and the Finnish code names genus Campylobacter rather than Campylobacter jejuni specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 3710,
+      "omop_concept_id": "3004806",
+      "omop_concept_name": "Helicobacter pylori IgG Ab [Units/volume] in Serum",
+      "reasoning": "Helicobacter pylori IgG Ab bcs s-helicobacterpylori,iggvasta-aineet ; [Units/volume] bcs quantitative test indicated by BELOW 39% and reference_ranges AF[0,0.8] AM[,0.8] with no [Ratio] candidate available ; in Serum bcs prefix s- and prefix_meaning Serum ; no method bcs none stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027491",
+          "reason": "Helicobacter pylori IgG Ab [Units/volume] in Serum by Immunoassay has target_unit 1 compatible with index/ratio reference range [0, 0.8] and 385,060 records, though it adds an unstated method."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Reference range AF[0,0.8] suggests a ratio/index assay rather than U/ml [Units/volume], and no [Ratio] concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3711,
+      "omop_concept_id": "3038177",
+      "omop_concept_name": "Helicobacter pylori Ab [Presence] in Serum",
+      "reasoning": "Helicobacter pylori Ab bcs s-hepyab LongName S -Helicobacter pylori, vasta-aineet ; [Presence] bcs value_missing_p 100 with no unit or reference range and NEG 3% ; in Serum bcs prefix s- and prefix_meaning Serum ; no method bcs none stated in TEST_NAME or LongName",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017895",
+          "reason": "Helicobacter pylori Ab [Units/volume] in Serum if reported quantitatively with missing units/values."
+        },
+        {
+          "omop_concept_id": "1988597",
+          "reason": "Helicobacter pylori Ab panel - Serum if s-hepyab is an orderable panel bundling IgA and IgG tests."
+        }
+      ]
+    },
+    {
+      "row_id": 3712,
+      "omop_concept_id": "3018195",
+      "omop_concept_name": "Helicobacter pylori IgA Ab [Units/volume] in Serum",
+      "reasoning": "Helicobacter pylori IgA Ab bcs s-hepyaba LongName S -Helicobacter pylori, IgA-vasta-aineet ; [Units/volume] bcs UNIT u/ml matching target_unit 10*3.[arb'U]/L, value_deciles [0.1..33.8], and reference_ranges AF[,18] ; in Serum bcs prefix s- and prefix_meaning Serum ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3713,
+      "omop_concept_id": "3018195",
+      "omop_concept_name": "Helicobacter pylori IgA Ab [Units/volume] in Serum",
+      "reasoning": "Helicobacter pylori IgA Ab bcs s-hepyaba LongName S -Helicobacter pylori, IgA-vasta-aineet ; [Units/volume] bcs BELOW 73%, value_deciles [10.1..72], and reference_ranges AF[,10] AM[,10] matching U/ml ; in Serum bcs prefix s- and prefix_meaning Serum ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3714,
+      "omop_concept_id": "3027491",
+      "omop_concept_name": "Helicobacter pylori IgG Ab [Units/volume] in Serum by Immunoassay",
+      "reasoning": "Helicobacter pylori IgG Ab bcs s-hepyabg LongName S -Helicobacter pylori, IgG-vasta-aineet ; [Units/volume] bcs closest quantitative candidate with target_unit 1 matching dimensionless UNIT index and reference_ranges [0,0.8] (no [Ratio] candidate exists) ; in Serum bcs prefix s- and prefix_meaning Serum ; by Immunoassay bcs only in-target quantitative candidate with target_unit 1",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004806",
+          "reason": "Helicobacter pylori IgG Ab [Units/volume] in Serum avoids the unstated Immunoassay method, though its target_unit is 10*3.[arb'U]/L which does not fit index."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT index with values [0.9..6.94] and reference_ranges [0,0.8] represents a [Ratio]/index rather than [Units/volume], which is absent from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 3715,
+      "omop_concept_id": "3004806",
+      "omop_concept_name": "Helicobacter pylori IgG Ab [Units/volume] in Serum",
+      "reasoning": "Helicobacter pylori IgG Ab bcs s-hepyabg LongName S -Helicobacter pylori, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml matching target_unit 10*3.[arb'U]/L, value_deciles [0.1..168], and reference_ranges AF[,18] ; in Serum bcs prefix s- and prefix_meaning Serum ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3716,
+      "omop_concept_id": "3004806",
+      "omop_concept_name": "Helicobacter pylori IgG Ab [Units/volume] in Serum",
+      "reasoning": "Helicobacter pylori IgG Ab bcs s-hepyabg LongName S -Helicobacter pylori, IgG-vasta-aineet ; [Units/volume] bcs ABOVE 2%, BELOW 66% (>=50% cut at limit) and MF[,10] matching U/ml ; in Serum bcs prefix s- and prefix_meaning Serum ; no method bcs none stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027491",
+          "reason": "Helicobacter pylori IgG Ab [Units/volume] in Serum by Immunoassay has target_unit 1 matching the adult reference range AF[0,0.8] AM[0,0.8] and 385,060 records."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Unitless bucket mixes index (AF[0,0.8]) and U/ml (MF[,10]) reference ranges."
+        }
+      ]
+    },
+    {
+      "row_id": 3717,
+      "omop_concept_id": "3030526",
+      "omop_concept_name": "Mycobacterium sp [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Mycobacterium sp bcs tbvi analyte_meaning Mycobacterium tuberculosis, viljely and LOINC uses Mycobacterium sp for mycobacterial culture ; [Presence] bcs targeted TB culture with no numeric values ; in Specimen bcs no specimen stated in tbvi ; by Organism specific culture bcs vi / viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005702",
+          "reason": "Mycobacterium sp identified in Specimen by Organism specific culture has higher record_count (492,150) if isolated mycobacteria are identified to species."
+        }
+      ]
+    },
+    {
+      "row_id": 3718,
+      "omop_concept_id": "43054991",
+      "omop_concept_name": "Microscopic observation [Presence] in Specimen by Acid fast stain",
+      "reasoning": "Microscopic observation bcs tbvr analyte_meaning -Mycobacterium tuberculosis, värjäys ; [Presence] bcs qualitative staining with no numeric values ; in Specimen bcs no specimen stated in tbvr ; by Acid fast stain bcs vr / värjäys",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027744",
+          "reason": "Microscopic observation [Identifier] in Specimen by Acid fast stain has higher record_count (123,230) if semi-quantitative smear grading is recorded."
+        }
+      ]
+    },
+    {
+      "row_id": 3719,
+      "omop_concept_id": "36306090",
+      "omop_concept_name": "Helicobacter pylori [Presence] in Tissue by Organism specific culture",
+      "reasoning": "Helicobacter pylori bcs ts-hepyvi LongName Ts-Helicobacter pylori, viljely ; [Presence] bcs qualitative culture with N[345];A[238] and NEG 2% ; in Tissue bcs prefix ts- and prefix_meaning Tissue ; by Organism specific culture bcs vi / viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3720,
+      "omop_concept_id": "3004178",
+      "omop_concept_name": "Mycobacterium sp identified in Urine by Organism specific culture",
+      "reasoning": "Mycobacterium sp bcs u-tbvi analyte_meaning -Mycobacterium tuberculosis, viljely and LOINC uses Mycobacterium sp for urine mycobacterial culture ; identified bcs only urine mycobacterial culture concept in candidates ; in Urine bcs prefix u- and prefix_meaning Urine ; by Organism specific culture bcs vi / viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030526",
+          "reason": "Mycobacterium sp [Presence] in Specimen by Organism specific culture matches [Presence] if strictly presence/absence, though it loses the Urine specimen."
+        }
+      ]
+    }
+  ],
+  "reflection": "Most rows in group 80 could be mapped across Mycobacterium, Campylobacter, and Helicobacter pylori tests. Only row 3703 (`mycobakteriumtuberculosis-her`) was left unmapped because it represents a general M. tuberculosis antimicrobial susceptibility test/panel whereas the candidate table only offered individual drug susceptibility concepts (e.g. Isoniazid, Ethambutol). Several structural vocabulary gaps appeared in the candidate list: (1) Finnish TB culture and staining codes (`-tbvi`, `ex-tbvi`, `u-tbvi`, `-tbvr`, `ex-tbvr`) name *Mycobacterium tuberculosis*, whereas LOINC models mycobacterial culture as `Mycobacterium sp` and smear microscopy as `Microscopic observation ... by Acid fast stain`; (2) Campylobacter IgA/IgG/IgM titer concepts (`s-campaba`, `s-campabg`, `s-campabm`) only exist in LOINC/candidates for *Campylobacter jejuni*, forcing a species narrowing from genus *Campylobacter*; (3) no `[Ratio]`/index concept was available for *H. pylori* IgG (`s-hepyabg` with `index` and `AF[0,0.8]`, rows 3710, 3714, 3716), requiring fallback to `[Units/volume]` (`3027491` with `target_unit` `1` or methodless `3004806`); and (4) `helicobacterpylori,antigeeni` (3702) and `campylobacter` (3695) lacked specimen-agnostic or method-free concepts in the candidate pool."
+}

@@ -1,0 +1,490 @@
+{
+  "rows": [
+    {
+      "row_id": 4376,
+      "omop_concept_id": "3005745",
+      "omop_concept_name": "Bacteria identified in Blood by Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakt (bakteeri) and POS 7%/NEG 93% ; in Blood bcs b- prefix ; by Aerobe culture bcs vi (viljely) and aerobi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4377,
+      "omop_concept_id": "3006673",
+      "omop_concept_name": "Bacteria identified in Blood by Anaerobe culture",
+      "reasoning": "Bacteria identified bcs bakt (bakteeri) and POS 7%/NEG 92% ; in Blood bcs b- prefix ; by Anaerobe culture bcs vi (viljely) and anaerobi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4378,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin bcs hb-ekvivalentti ; [Entitic mass] bcs UNIT pg and values 27-37 matching AM[28,35] ; in Reticulocytes bcs retikulos in b-retikulos.hb-ekvivalentti ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4379,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs retikulosyytit,tuotantoindeksi in b- prefix (Blood) ; ratio/index property bcs UNIT osuus and values 0.4-1.8",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4380,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs retikulosyyttientuotantoindeksi in b- prefix (Blood) ; ratio/index property bcs UNIT osuus and values 0.4-2.4",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4381,
+      "omop_concept_id": "3031270",
+      "omop_concept_name": "Borrelia burgdorferi C6 Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi C6 Ab bcs c6-indeksi ; [Units/volume] bcs closest quantitative candidate for values 0.19-9.34 and ref [,1.09] (no [Ratio] candidate available) ; in Serum bcs standard specimen though not stated in code ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033987",
+          "reason": "Has target_unit [arb'U] matching index values better than 10*3.[arb'U]/L and 19,200 records, but adds unstated method 'by Immunoassay'."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Test is reported as an index/ratio (ref <1.09) rather than [Units/volume]; no [Ratio] concept for C6 Ab is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 4382,
+      "omop_concept_id": "3026402",
+      "omop_concept_name": "Cephalexin [Susceptibility]",
+      "reasoning": "Cephalexin bcs cefalexin ; [Susceptibility] bcs antibiotic name with no numeric values and N[931] outcome flags",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4383,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate/1.73 sq M bcs ckd-epi-yhtälö and ref AF[59,] AM[59,] ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and values 38-99 ; in Serum, Plasma or Blood bcs standard CKD-EPI specimen though not stated in code ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-yhtälö without 2021 or Cystatin C qualifiers",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 creatinine-based formula if laboratories adopted the 2021 revision, though the code only states ckd-epi-yhtälö."
+        }
+      ]
+    },
+    {
+      "row_id": 4384,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin bcs hemoglobiininmäärä ; [Entitic mass] bcs UNIT pg, keskimääräinen (mean), and values 27-37 ; in Reticulocytes bcs e-retikulosyyttien ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4385,
+      "omop_concept_id": "1616554",
+      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
+      "reasoning": "Liver fibrosis score bcs fibrosis-4-indeksi ; dimensionless score bcs values 0.74-2.55 ; in Serum bcs standard LOINC representation though no specimen stated in code ; Calculated by FIB4 bcs fibrosis-4-indeksi",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "36714577",
+          "reason": "SNOMED 'Fibrosis-4 index' avoids specifying 'in Serum' when no specimen is stated in the code, though LOINC is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 4386,
+      "omop_concept_id": "1616554",
+      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
+      "reasoning": "Liver fibrosis score bcs fibrosis-4indeksi ; dimensionless score bcs values 0.54-2.53 ; in Serum bcs standard LOINC representation though no specimen stated in code ; Calculated by FIB4 bcs fibrosis-4indeksi",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "36714577",
+          "reason": "SNOMED 'Fibrosis-4 index' avoids specifying 'in Serum' when no specimen is stated in the code, though LOINC is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 4387,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for FRAS (Free Radical Analytical System) oxidative stress / d-ROMs measurement; offered candidates are specific enzymes/antioxidants or urine oxidants.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4388,
+      "omop_concept_id": "40758355",
+      "omop_concept_name": "Pancreatic polypeptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "Pancreatic polypeptide bcs pp and LongName Haimaperäinen peptidi ; [Moles/volume] bcs UNIT pmol/l and values 17.2-161 matching ref [,100] ; in Serum or Plasma bcs fs- prefix (fasting serum, though no fasting [Moles/volume] candidate was returned)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36031546",
+          "reason": "Includes '--fasting' matching fs- prefix, but has [Mass/volume] (ng/L) which does not match UNIT pmol/l."
+        }
+      ]
+    },
+    {
+      "row_id": 4389,
+      "omop_concept_id": "3052851",
+      "omop_concept_name": "Hemolysis interference index of Serum or Plasma",
+      "reasoning": "Hemolysis interference index bcs hemolyysi-indeksi and numeric values 0-0.1 ; in Serum or Plasma bcs routine clinical chemistry specimen though no specimen is stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174475",
+          "reason": "SNOMED 'Haemolysis index' does not assume Serum or Plasma since no specimen is stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 4390,
+      "omop_concept_id": "3026402",
+      "omop_concept_name": "Cephalexin [Susceptibility]",
+      "reasoning": "Cephalexin bcs kefaleks (kefaleksiini) ; [Susceptibility] bcs antibiotic name with no numeric values",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4391,
+      "omop_concept_id": "3042086",
+      "omop_concept_name": "Cefuroxime [Susceptibility]",
+      "reasoning": "Cefuroxime bcs kefuksoks (likely typo for kefuroks / kefuroksiimi, paired with kefaleks at n=600) ; [Susceptibility] bcs antibiotic name with no numeric values",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code 'kefuksoks' is misspelled/garbled; could possibly represent another cephalosporin such as cefoxitin or cefotaxime."
+        }
+      ]
+    },
+    {
+      "row_id": 4392,
+      "omop_concept_id": "3041230",
+      "omop_concept_name": "Basic metabolic panel - Blood",
+      "reasoning": "Basic metabolic panel bcs kemiachem8 (8-analyte basic chemistry/metabolic panel) ; in Blood bcs standard panel specimen though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022035",
+          "reason": "Basic metabolic 2000 panel - Serum or Plasma (LOINC), also represents an 8-analyte BMP."
+        }
+      ]
+    },
+    {
+      "row_id": 4393,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: 'kiirelisä' is an administrative urgent/stat surcharge billing code.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4394,
+      "omop_concept_id": "3014133",
+      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Dog dander IgE Ab bcs koira,hils (koira = dog, hils = hilse = dander) and ref AF[,0.35] AM[,0.35] typical of specific IgE ; [Units/volume] bcs values 0.39-16 and BELOW 79% matching kU/L ; in Serum bcs standard allergen IgE specimen though not stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4395,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: 'linkkiweblabiin' is an IT/administrative link to the WebLab system.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4396,
+      "omop_concept_id": "3051611",
+      "omop_concept_name": "Lipemic interference index of Serum or Plasma",
+      "reasoning": "Lipemic interference index bcs lipemia-indeksi and numeric values -0.04-0.17 ; in Serum or Plasma bcs routine clinical chemistry specimen though no specimen is stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4397,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'np-päivinf' is too truncated/cryptic to identify a laboratory analyte (likely an administrative or emergency info flag, with 100% missing values and A[207]).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4398,
+      "omop_concept_id": "3000620",
+      "omop_concept_name": "Complement C3 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C3 bcs c3 and LongName P -Komplementti C3 ; [Mass/volume] bcs UNIT g/l and values 0.75-1.5 matching ref [0.71,1.41] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4399,
+      "omop_concept_id": "3000620",
+      "omop_concept_name": "Complement C3 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C3 bcs c3 and LongName P -Komplementti C3 ; [Mass/volume] bcs values 0.8-1.48 and ref [0.71,1.41] matching g/l ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4400,
+      "omop_concept_id": "3017766",
+      "omop_concept_name": "Complement C4 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C4 bcs c4 and LongName P -Komplementti C4 ; [Mass/volume] bcs UNIT g/l and values 0.1-0.31 matching ref [0.12,0.34] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4401,
+      "omop_concept_id": "3017766",
+      "omop_concept_name": "Complement C4 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C4 bcs c4 and LongName P -Komplementti C4 ; [Mass/volume] bcs values 0.1-0.32 and ref [0.12,0.34] matching g/l ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4402,
+      "omop_concept_id": "37169095",
+      "omop_concept_name": "Copeptin molar concentration in plasma",
+      "reasoning": "Copeptin bcs kopept and LongName P -Kopeptiini ; molar concentration bcs UNIT pmol/l and values 1.99-33.2 matching ref [0.8,28.2] ; in plasma bcs p- prefix (Plasma) ; SNOMED chosen bcs no LOINC concept for Copeptin in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4403,
+      "omop_concept_id": "3020717",
+      "omop_concept_name": "Zinc [Moles/volume] in Serum or Plasma",
+      "reasoning": "Zinc bcs zn and LongName P -Sinkki ; [Moles/volume] bcs UNIT umol/l and values 8.6-15.8 matching ref AF[9,22] AM[12,26] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4404,
+      "omop_concept_id": "1616554",
+      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
+      "reasoning": "Liver fibrosis score bcs fibrosis-4indeksi ; dimensionless score bcs UNIT 1 and values 0.65-2.52 matching ref [,2.67] ; in Serum bcs standard LOINC representation though code uses pt- prefix (Patient) ; Calculated by FIB4 bcs fibrosis-4indeksi",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "36714577",
+          "reason": "SNOMED 'Fibrosis-4 index' avoids specifying 'in Serum' against the pt- (Patient) prefix, though LOINC is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 4405,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for diagnostic autopsy histology ('pt-obd-his' = obduktion histologia): offered autopsy concepts are only for teaching or conference review, and generic histopathology concepts omit autopsy.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4406,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs retikulosyytit,indeksi with values 0.4-1.7 ; ratio/index property bcs UNIT osuus ; no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4407,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs retikulosyytit,tuotantoindeksi ; ratio/index property bcs UNIT osuus and values 0.4-2.4 ; no specimen stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4408,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs retikulosyytit,tuotantoindeksi ; no unit or values present in extract ; no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4409,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin bcs truncated retikulosyyttienkeskimääräine(n hemoglobiininmäärä) ; [Entitic mass] bcs UNIT pg, values 28-38, and ref AM[32,39] ; in Reticulocytes bcs retikulosyyttien ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4410,
+      "omop_concept_id": "3029080",
+      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
+      "reasoning": "Hemoglobin bcs hemoglobiininmäärä ; [Entitic mass] bcs UNIT pg, keskimääräinen (mean), values 26-37, and ref [32,39] ; in Reticulocytes bcs retikulosyyttien ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4411,
+      "omop_concept_id": "3052944",
+      "omop_concept_name": "ARIPiprazole [Moles/volume] in Serum or Plasma",
+      "reasoning": "ARIPiprazole bcs aripi and LongName S -Aripipratsoli ; [Moles/volume] bcs UNIT nmol/l and values 195-1010 matching ref AF[340,1100] ; in Serum or Plasma bcs s- prefix (Serum) ; no trough timing stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4412,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs c-pept and LongName S -C-peptidi ; [Moles/volume] bcs UNIT nmol/l and values 0.25-2.34 matching ref [0.25,0.7] ; in Serum or Plasma bcs s- prefix (Serum) ; no fasting stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4413,
+      "omop_concept_id": "3000620",
+      "omop_concept_name": "Complement C3 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C3 bcs c3 and LongName S -Komplementti C3 ; [Mass/volume] bcs UNIT g/l and values 0.78-1.57 matching ref [0.71,1.41] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4414,
+      "omop_concept_id": "3017766",
+      "omop_concept_name": "Complement C4 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C4 bcs c4 and LongName S -Komplementti C4 ; [Mass/volume] bcs UNIT g/l and values 0.11-0.35 matching ref [0.12,0.34] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4415,
+      "omop_concept_id": "3017766",
+      "omop_concept_name": "Complement C4 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C4 bcs c4 and LongName S -Komplementti C4 ; [Mass/volume] bcs values 0.11-0.31 and ref [0.12,0.34] matching g/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4416,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs igakeli (IgA for celiac deficiency screening) ; [Mass/volume] bcs ref [0.07,] g/L cut-off and ABOVE 21% ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4417,
+      "omop_concept_id": "3015616",
+      "omop_concept_name": "Isopropanol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Isopropanol bcs ipro and LongName S -Isopropanoli ; [Moles/volume] bcs BELOW 77% indicating quantitative reporting at detection limit and Finnish SI convention (mmol/L) ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009710",
+          "reason": "Isopropanol [Mass/volume] in Serum or Plasma (mg/L) if the laboratory reports isopropanol in mass units rather than mmol/L; no unit or numeric values in row."
+        },
+        {
+          "omop_concept_id": "3036203",
+          "reason": "Isopropanol [Presence] in Serum or Plasma, given NEG 21% of records, though BELOW 77% indicates quantitative limit-censored reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 4418,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 's-kemkäs' (kemiallinen käsittely?) cannot be identified as a specific laboratory analyte and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4419,
+      "omop_concept_id": "3046299",
+      "omop_concept_name": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal bcs m-komponentti-2 ; [Mass/volume] bcs Finnish protein electrophoresis reporting convention (g/L) though no unit or values present ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs M-component definition and only quantitative candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046859",
+          "reason": "Protein.monoclonal/Protein.total (%) if this local code reports the M-component as a percentage rather than g/L."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies '-2' (second M-component), which is collapsed into generic Protein.monoclonal."
+        }
+      ]
+    },
+    {
+      "row_id": 4420,
+      "omop_concept_id": "3038864",
+      "omop_concept_name": "risperiDONE [Moles/volume] in Serum or Plasma",
+      "reasoning": "risperiDONE bcs risper and LongName S -Risperidoni ; [Moles/volume] bcs Finnish SI drug concentration convention (nmol/L) and values 3.9-56.1 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003195",
+          "reason": "risperiDONE [Mass/volume] in Serum or Plasma (ug/L) if the source laboratory reported in ug/L; unit is missing in this row."
+        }
+      ]
+    },
+    {
+      "row_id": 4421,
+      "omop_concept_id": "3050218",
+      "omop_concept_name": "Voriconazole [Mass/volume] in Serum or Plasma",
+      "reasoning": "Voriconazole bcs vorikon and LongName S -Vorikonatsoli ; [Mass/volume] bcs UNIT mg/l and values 0.6-5.5 ; in Serum or Plasma bcs s- prefix (Serum) ; no trough timing stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4422,
+      "omop_concept_id": "3020717",
+      "omop_concept_name": "Zinc [Moles/volume] in Serum or Plasma",
+      "reasoning": "Zinc bcs zn and analyte_meaning Sinkki ; [Moles/volume] bcs UNIT umol/l and values 10-15 matching ref [9,18] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4423,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: 'sprkiirlis' is an administrative urgent surcharge code (likely Finnish Red Cross Blood Service 'SPR kiirelisä').",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4424,
+      "omop_concept_id": "4271853",
+      "omop_concept_name": "Calculus analysis",
+      "reasoning": "Calculus analysis bcs kivi and LongName U -Kivianalyysi ; SNOMED chosen bcs no LOINC calculus analysis concept in candidates ; no urine qualifier in SNOMED concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40479551",
+          "reason": "Quantitative chemical analysis of calculus (474,200 records), though U -Kivianalyysi does not state quantitative chemical method."
+        }
+      ]
+    },
+    {
+      "row_id": 4425,
+      "omop_concept_id": "3044943",
+      "omop_concept_name": "Nickel [Moles/volume] in Urine",
+      "reasoning": "Nickel bcs ni and LongName U -Nikkeli ; [Moles/volume] bcs UNIT umol/l and values 0.01-0.06 matching ref [,0.05] ; in Urine bcs u- prefix (Urine, not 24 hour)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4426,
+      "omop_concept_id": "3017013",
+      "omop_concept_name": "Tricyclic antidepressants [Presence] in Urine",
+      "reasoning": "Tricyclic antidepressants bcs trisy and analyte_meaning Trisykliset antidepressantit ; [Presence] bcs -o suffix (qualitative) and POS 6%/NEG 89% ; in Urine bcs u- prefix (Urine) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Out of 51 rows in group 97, 44 were mapped and 7 were left unmapped. Four unmapped rows are non-laboratory administrative or IT codes (`kiirelisä`, `linkkiweblabiin`, `sprkiirlis`, and likely `np-päivinf`), one (`s-kemkäs`) appears to be an unidentifiable sample-processing code, and two are genuine lab tests missing from the candidate list: `fras,oksidatiivinenstressi` (FRAS oxidative stress / d-ROMs) and `pt-obd-his` (autopsy histology, where the candidate search returned only teaching/conference autopsy reviews and generic histopathology). Several other candidate gaps required compromise: `fs-pp` had a `--fasting` candidate only in `[Mass/volume]` (`ng/L`) while the row is in `pmol/l`, forcing selection of the non-fasting `[Moles/volume]` concept (`40758355`); `c6-indeksi` lacked a `[Ratio]` candidate for Borrelia C6 index; and `p-kopept` (`37169095`) and `u-kivi` (`4271853`) required SNOMED concepts because no LOINC concepts for Copeptin or Calculus analysis were retrieved."
+}

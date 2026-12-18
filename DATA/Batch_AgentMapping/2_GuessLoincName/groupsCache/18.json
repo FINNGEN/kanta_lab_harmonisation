@@ -1,0 +1,145 @@
+{
+  "rows": [
+    {
+      "row_id": 713,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen"
+    },
+    {
+      "row_id": 714,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 715,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay"
+    },
+    {
+      "row_id": 716,
+      "loinc_name_guess": "CD19 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 717,
+      "loinc_name_guess": "CD19 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 718,
+      "loinc_name_guess": "CD19 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 719,
+      "loinc_name_guess": "CD16+CD56 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 720,
+      "loinc_name_guess": "CD19 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 721,
+      "loinc_name_guess": "CD19 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 722,
+      "loinc_name_guess": "CD3 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 723,
+      "loinc_name_guess": "CD3 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 724,
+      "loinc_name_guess": "CD4 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 725,
+      "loinc_name_guess": "CD4 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 726,
+      "loinc_name_guess": "CD8 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 727,
+      "loinc_name_guess": "CD8 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 728,
+      "loinc_name_guess": "CD3 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 729,
+      "loinc_name_guess": "CD3 cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 730,
+      "loinc_name_guess": "CD4 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 731,
+      "loinc_name_guess": "CD4 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 732,
+      "loinc_name_guess": "Gamma glutamyl transferase and Carbohydrate deficient transferrin index in Serum or Plasma"
+    },
+    {
+      "row_id": 733,
+      "loinc_name_guess": "CD19 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 734,
+      "loinc_name_guess": "CD19 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 735,
+      "loinc_name_guess": "CD16+CD56 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 736,
+      "loinc_name_guess": "CD19 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 737,
+      "loinc_name_guess": "CD19 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 738,
+      "loinc_name_guess": "CD3 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 739,
+      "loinc_name_guess": "CD4 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 740,
+      "loinc_name_guess": "CD4 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 741,
+      "loinc_name_guess": "CD8 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 742,
+      "loinc_name_guess": "CD3 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 743,
+      "loinc_name_guess": "CD4 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 744,
+      "loinc_name_guess": "CD4 cells/CD8 cells [# Ratio] in Blood"
+    },
+    {
+      "row_id": 745,
+      "loinc_name_guess": "CD4 cells/CD8 cells [# Ratio] in Blood"
+    },
+    {
+      "row_id": 746,
+      "loinc_name_guess": "CD8 cells/100 cells in Blood"
+    },
+    {
+      "row_id": 747,
+      "loinc_name_guess": "Gamma glutamyl transferase and Carbohydrate deficient transferrin index in Serum or Plasma"
+    }
+  ],
+  "reflection": "In this group, `LongName` and `analyte_meaning` were empty for every single row. The three unprefixed COVID-19 codes (`-cv19agj`, `-cv19pika`, `-cv19vt`) are ambiguous without laboratory method metadata: `pika` (rapid test) and `vt` (vieritesti / point-of-care test) could denote either rapid antigen immunoassays or rapid point-of-care NAA tests, and `-cv19agj` gives no specimen or method beyond antigen. The lymphocyte subset codes show heavy local naming drift (`b-b-cd19` vs `b-cd19`, `ly-cd19-b`, `ly-cd4-t` vs `ly-t-cd4.`, `ly-tt-cd8`, and trailing dots in `ly-t-cd4.` and `ly-tcd4/8.`), while rows 718, 734, and 745 lacked units and required inferring the quantity from reference ranges (`[80,616]`, `[5,22]`) or value deciles (`0.5–3.2`). Finally, `gt-cdt-ind` and `s-gt-cdt` represent the Finnish calculated GGT-CDT alcohol index (Anttila index, cutoffs 3.5–4.0), which is a composite mathematical index that may lack an exact standard LOINC term."
+}

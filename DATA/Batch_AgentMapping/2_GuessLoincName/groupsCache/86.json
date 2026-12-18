@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "row_id": 3957,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3958,
+      "loinc_name_guess": "CBC W Auto Differential panel - Blood"
+    },
+    {
+      "row_id": 3959,
+      "loinc_name_guess": "CBC W Auto Differential and Reticulocytes panel - Blood"
+    },
+    {
+      "row_id": 3960,
+      "loinc_name_guess": "CBC W Auto Differential panel - Blood"
+    },
+    {
+      "row_id": 3961,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3962,
+      "loinc_name_guess": "CBC and Neutrophils panel - Blood"
+    },
+    {
+      "row_id": 3963,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3964,
+      "loinc_name_guess": "CBC and Eosinophils panel - Blood"
+    },
+    {
+      "row_id": 3965,
+      "loinc_name_guess": "CBC W Auto Differential panel - Blood"
+    },
+    {
+      "row_id": 3966,
+      "loinc_name_guess": "CBC and Neutrophils panel - Blood"
+    },
+    {
+      "row_id": 3967,
+      "loinc_name_guess": "CBC and Neutrophils panel - Blood"
+    },
+    {
+      "row_id": 3968,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3969,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3970,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3971,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3972,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 3973,
+      "loinc_name_guess": "MCHC [Mass/volume] in Red Blood Cells"
+    },
+    {
+      "row_id": 3974,
+      "loinc_name_guess": "MCH [Entitic mass] in Red Blood Cells"
+    },
+    {
+      "row_id": 3975,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3976,
+      "loinc_name_guess": "CBC W Auto Differential panel - Blood"
+    },
+    {
+      "row_id": 3977,
+      "loinc_name_guess": "CBC W Auto Differential panel - Blood"
+    },
+    {
+      "row_id": 3978,
+      "loinc_name_guess": "CBC W Auto Differential panel - Blood"
+    },
+    {
+      "row_id": 3979,
+      "loinc_name_guess": "CBC and Reticulocytes panel - Blood"
+    },
+    {
+      "row_id": 3980,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3981,
+      "loinc_name_guess": "CBC and Neutrophils panel - Blood"
+    },
+    {
+      "row_id": 3982,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3983,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3984,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3985,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3986,
+      "loinc_name_guess": "CBC panel - Blood"
+    },
+    {
+      "row_id": 3987,
+      "loinc_name_guess": "CBC panel - Blood"
+    }
+  ],
+  "reflection": "This group highlights a systematic data problem where some source systems store individual sub-test numeric results under the parent panel code (`b-pvk+t` and `b-pvk+tkd`). In rows 3972 (`e9/l`, `AF[3.4,8.2]`), 3973 (`g/l`, `322-349`, `AF[320,355]`), and 3974 (`pg`, `29-33.5`, `AF[27,33]`), the unit, value deciles, and reference ranges cleanly isolate single analytes (`Leukocytes`, `MCHC`, and `MCH`). By contrast, rows 3971 (`b-pvk+t` with `%`) and 3976 (`b-pvk+tkd` with `%`) show multimodal deciles spanning 1% to 59.5%, indicating that multiple `%`-valued differential and red-cell parameters were collapsed into a single row; no single-analyte LOINC term fits those rows, so they were kept at the panel level. Additionally, row 3975 (`b-pvk+t` without unit or values) carries a stray `AF[20,45] AM[20,45]` reference range (likely leaked from lymphocytes %), and row 3977 (`b-pvk+tkd`) has a dummy `1` placeholder in 0.22% of records. Two Finnish-specific panel combinations—`PVK+T+Neut` (rows 3962, 3966, 3967, 3981) and `PVK+T+Eos` (row 3964)—do not correspond directly to standard LOINC CBC or full differential panels and will likely need careful review during candidate selection."
+}
