@@ -30,21 +30,17 @@ jobs:
         with:
           use-public-rspm: true
 
-      - name: Install R packages of step 7
-        uses: r-lib/actions/setup-r-dependencies@v2
+      # Not setup-r-dependencies: it scans every R script of the repo and fails on FinnGenUtilsR (used by 3_Target only)
+      - name: Cache R packages of step 7
+        uses: actions/cache@v4
         with:
-          cache-version: 1
-          extra-packages: |
-            any::dplyr
-            any::jsonlite
-            any::purrr
-            any::readr
-            any::rlang
-            any::stringr
-            any::tibble
-            any::tidyr
-            any::yaml
-            any::ParallelLogger
+          path: ${{ env.R_LIBS_USER }}
+          key: r-packages-step7-${{ runner.os }}-${{ hashFiles('.github/workflows/publishDashboard.yaml') }}
+
+      - name: Install R packages of step 7
+        run: |
+          mkdir -p "$R_LIBS_USER"
+          Rscript -e 'pkgs <- c("dplyr","jsonlite","purrr","readr","rlang","stringr","tibble","tidyr","yaml","ParallelLogger"); install.packages(setdiff(pkgs, rownames(installed.packages())), Ncpus = 4); stopifnot(all(pkgs %in% rownames(installed.packages())))'
 
       # Step 7 only reads files committed under DATA/, so no earlier step is rerun here.
       - name: Build dashboard
