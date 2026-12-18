@@ -1,0 +1,90 @@
+# Builds the dashboard (step 7) and publishes it to the gh-pages branch:
+#   development/                    the latest dashboard of the development branch (overwritten on every merge)
+#   master/<DATE_TIME>_<SHA>/       one frozen dashboard per merge into master (a release)
+#   index.html                      links to both, rebuilt on every publish
+name: Publish dashboard
+
+on:
+  push:
+    branches: [development, master]
+  workflow_dispatch:
+
+# Only one publish at a time, so two merges cannot overwrite each other's gh-pages commit.
+concurrency:
+  group: publish-dashboard
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install R packages of step 7
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          cache-version: 1
+          extra-packages: |
+            any::dplyr
+            any::jsonlite
+            any::purrr
+            any::readr
+            any::rlang
+            any::stringr
+            any::tibble
+            any::tidyr
+            any::yaml
+            any::ParallelLogger
+
+      # Step 7 only reads files committed under DATA/, so no earlier step is rerun here.
+      - name: Build dashboard
+        run: ./SCRIPTS/7_BuildDashboard/run.sh DATA
+
+      - name: Publish to gh-pages
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          SHORT_SHA="${SHA:0:7}"
+          STAMP="$(date -u +%Y-%m-%d_%H%M)"
+          DASHBOARD="$PWD/DATA/7_BuildDashboard/dashboard.html"
+
+          # gh-pages worktree; the branch is created empty the first time
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages
+            git worktree add "$RUNNER_TEMP/pages" gh-pages
+          else
+            git worktree add --detach "$RUNNER_TEMP/pages"
+            git -C "$RUNNER_TEMP/pages" checkout --orphan gh-pages
+            git -C "$RUNNER_TEMP/pages" rm -rf . >/dev/null 2>&1 || true
+          fi
+          cd "$RUNNER_TEMP/pages"
+
+          if [[ "$REF_NAME" == "development" ]]; then
+            TARGET="development"
+            rm -rf "$TARGET"
+          else
+            TARGET="master/${STAMP}_${SHORT_SHA}"
+          fi
+          mkdir -p "$TARGET"
+          cp "$DASHBOARD" "$TARGET/index.html"
+          printf 'commit=%s\nbranch=%s\nbuilt_utc=%s\n' "$SHA" "$REF_NAME" "$STAMP" > "$TARGET/info.txt"
+
+          touch .nojekyll
+          bash "$GITHUB_WORKSPACE/.github/scripts/buildPagesIndex.sh" . "${GITHUB_REPOSITORY}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Dashboard: ${REF_NAME} ${SHORT_SHA}"
+          git push origin HEAD:gh-pages
