@@ -28,23 +28,23 @@ info() { # info <file> <key>
 </style></head><body>
 <h1>Kanta lab harmonisation dashboards</h1>
 <p>Source: <a href="https://github.com/${REPO}">${REPO}</a></p>
-<h2>Development (latest)</h2>
+<h2>Main</h2>
 HTML
-  if [[ -f development/index.html ]]; then
-    echo "<p><a href=\"development/\">development</a> &mdash; built $(info development/info.txt built_utc) UTC, commit <code>$(info development/info.txt commit | cut -c1-7)</code></p>"
-  else
-    echo "<p>Not published yet.</p>"
-  fi
-  echo "<h2>Releases (master)</h2>"
   if compgen -G "master/*/index.html" >/dev/null; then
     echo "<ul>"
     for d in $(ls -1d master/*/ | sort -V -r); do
       v="$(basename "$d")"
-      echo "<li><a href=\"master/${v}/\">${v}</a></li>"
+      echo "<li><a href=\"master/${v}/\">${v}</a> &mdash; commit <code>$(info "master/${v}/info.txt" commit | cut -c1-7)</code>, built $(info "master/${v}/info.txt" built_utc) UTC</li>"
     done
     echo "</ul>"
   else
     echo "<p>No release yet.</p>"
+  fi
+  echo "<h2>Development</h2>"
+  if [[ -f development/index.html ]]; then
+    echo "<ul><li><a href=\"development/\">development</a> &mdash; latest, commit <code>$(info development/info.txt commit | cut -c1-7)</code>, built $(info development/info.txt built_utc) UTC</li></ul>"
+  else
+    echo "<p>Not published yet.</p>"
   fi
   echo "</body></html>"
 } > index.html
