@@ -1,0 +1,151 @@
+{
+  "rows": [
+    {
+      "row_id": 5123,
+      "omop_concept_id": "3039355",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs pos_neg_p NEG 96% and culture ; in Nose bcs nenästä ; by Organism specific culture bcs viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5124,
+      "omop_concept_id": "46235760",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs pos_neg_p NEG 97% and culture ; in Pharynx bcs nielusta ; by Organism specific culture bcs viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5125,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs pos_neg_p NEG 96% and culture ; in Specimen bcs perineumista (exact site Perineum not in candidates) ; by Organism specific culture bcs viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies perineumista (Perineum), which is missing from the candidate list; Specimen was chosen over narrower sites."
+        },
+        {
+          "omop_concept_id": "1091581",
+          "reason": "Perineum is anatomically skin if a specific body-site concept is preferred over generic Specimen."
+        },
+        {
+          "omop_concept_id": "3050898",
+          "reason": "Perineal swabs are sometimes grouped with genital specimens if generic Specimen is not desired."
+        }
+      ]
+    },
+    {
+      "row_id": 5126,
+      "omop_concept_id": "42869528",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon bcs LongName M. tuberculosis-herkistyneet solut, gammainterferoni, erittävät solut ; [Interpretation] Qualitative bcs value_missing_p 100 and test_outcome N[378] with no unit ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "44786924",
+          "reason": "LongName says erittävät solut (secreting cells / ELISPOT), so this code may represent the spot count panel rather than a single qualitative interpretation."
+        },
+        {
+          "omop_concept_id": "3046425",
+          "reason": "Alternative qualitative [Presence] concept in Blood with high record count, though it specifies tuberculin stimulated."
+        }
+      ]
+    },
+    {
+      "row_id": 5127,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs TEST_NAME and reference_ranges [,0.35] with deciles starting at 0 ; [Units/volume] bcs UNIT iu/ml and target_unit 10*3.[iU]/L ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "Matches CD4+ T-cells (QuantiFERON-TB Gold In-Tube / TB1) with 1.26M records, whereas 1617039 has 0 records; code does not specify CD4+."
+        },
+        {
+          "omop_concept_id": "36305335",
+          "reason": "Matches CD4+ and CD8+ T-cells (QuantiFERON-TB Gold Plus / TB2) with 935k records; code does not specify T-cell subsets."
+        }
+      ]
+    },
+    {
+      "row_id": 5128,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs LongName M. tuberculosis-herkistyneet solut, gammainterferoni, eritys and reference_ranges [,0.35] with deciles starting at 0 ; [Units/volume] bcs UNIT iu/ml and target_unit 10*3.[iU]/L ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "Widely used CD4+ T-cell concept (1.26M records) if this code specifically reports TB1/CD4+ response."
+        },
+        {
+          "omop_concept_id": "36305335",
+          "reason": "Widely used CD4+ and CD8+ T-cell concept (935k records) if this code reports TB2/combined response."
+        }
+      ]
+    },
+    {
+      "row_id": 5129,
+      "omop_concept_id": "1617039",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release by T-cells corrected for background bcs LongName M. tuberculosis-herkistyneet solut, gammainterferoni, eritys and reference_ranges [0,0.35] ; [Units/volume] bcs reference_ranges [0,0.35], test_outcome H[15], and pos_neg_p BELOW 36% (censored IU/ml values, no unit recorded) ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "Widely used CD4+ T-cell concept (1.26M records) if this code reports TB1/CD4+ response."
+        },
+        {
+          "omop_concept_id": "36305335",
+          "reason": "Widely used CD4+ and CD8+ T-cell concept (935k records) if this code reports TB2/combined response."
+        },
+        {
+          "omop_concept_id": "42869528",
+          "reason": "pos_neg_p has NEG 12% and value_missing_p is 100, so some records without units may represent qualitative IGRA interpretations."
+        }
+      ]
+    },
+    {
+      "row_id": 5130,
+      "omop_concept_id": "3039355",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs pos_neg_p NEG 95% and culture ; in Nose bcs nenästä ; by Organism specific culture bcs viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5131,
+      "omop_concept_id": "46235760",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs pos_neg_p NEG 95% and culture ; in Pharynx bcs nielusta ; by Organism specific culture bcs viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5132,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs pos_neg_p NEG 95% and culture ; in Specimen bcs perineumista (exact site Perineum not in candidates) ; by Organism specific culture bcs viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies perineumista (Perineum), which is missing from the candidate list; Specimen was chosen over narrower sites."
+        },
+        {
+          "omop_concept_id": "1091581",
+          "reason": "Perineum is anatomically skin if a specific body-site concept is preferred over generic Specimen."
+        },
+        {
+          "omop_concept_id": "3050898",
+          "reason": "Perineal swabs are sometimes grouped with genital specimens if generic Specimen is not desired."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 10 rows in group 116 were mapped:\n\n- **MRSA cultures (rows 5123–5125, 5130–5132):** Nose (`3039355`) and throat/pharynx (`46235760`) mapped cleanly. For `viljelyperineumista` (rows 5125, 5132), no `in Perineum` LOINC candidate was present in the candidate list (the guess used `in Perineum`), so both were mapped to the broader `in Specimen` (`3019902`) with `Skin` and `Genital specimen` noted as alternatives.\n- **ELISPOT IGRA (`b-lytbifn`, row 5126):** No single `[Presence] by Elispot` LOINC concept exists (the guess was not a real LOINC concept). Mapped with low certainty to `Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative` (`42869528`), with the spot-count panel (`44786924`) as an alternative.\n- **Quantitative IGRA (`b-tbifng` and long-name equivalent, rows 5127–5129):** The `[0, 0.35]` IU/mL reference range and zero-floored deciles clearly indicate background-corrected IFN-gamma release (QuantiFERON). Since the codes do not specify `CD4+` vs `CD4+ and CD8+`, they were mapped to `1617039` (`by T-cells [Units/volume] corrected for background in Blood`), with the much higher-record-count `CD4+` (`40766800`) and `CD4+ and CD8+` (`36305335`) concepts listed as alternatives. For row 5129 (no unit), `reference_ranges [0,0.35]`, `H[15]` flags, and `BELOW 36%` show it is predominantly the same quantitative assay with censored `<` values rather than a pure qualitative test."
+}

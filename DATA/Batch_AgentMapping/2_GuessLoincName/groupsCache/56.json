@@ -1,0 +1,109 @@
+{
+  "rows": [
+    {
+      "row_id": 2611,
+      "loinc_name_guess": "Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood"
+    },
+    {
+      "row_id": 2612,
+      "loinc_name_guess": "pH adjusted to patient's actual temperature in Arterial blood"
+    },
+    {
+      "row_id": 2613,
+      "loinc_name_guess": "Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood"
+    },
+    {
+      "row_id": 2614,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2615,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2616,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2617,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2618,
+      "loinc_name_guess": "12 lead EKG panel"
+    },
+    {
+      "row_id": 2619,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2620,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 2621,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2622,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2623,
+      "loinc_name_guess": "Monocytes/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2624,
+      "loinc_name_guess": "Monocytes/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2625,
+      "loinc_name_guess": "Cholesterol.non HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 2626,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2627,
+      "loinc_name_guess": "pH of Blood"
+    },
+    {
+      "row_id": 2628,
+      "loinc_name_guess": "Sjogrens syndrome-A 52kD (Ro52) Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2629,
+      "loinc_name_guess": "pH of Serum or Plasma"
+    },
+    {
+      "row_id": 2630,
+      "loinc_name_guess": "pH of Serum or Plasma"
+    },
+    {
+      "row_id": 2631,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2632,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2633,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2634,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 2635,
+      "loinc_name_guess": "Ketones [Presence] in Urine"
+    },
+    {
+      "row_id": 2636,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    }
+  ],
+  "reflection": "This group features many local point-of-care and clinic-suffixed codes (`(hoitaja)`, `(päiv.hoitaja)`, `(nla)`) where the specimen prefix is omitted, leaving ambiguity between whole blood/capillary blood and serum/plasma (e.g., `crp`, `tnt`, `ph(akt)`). Censored results split codes like `crp(päiv.hoitaja)` and `crp(hoitaja)` across two rows because `<5` or `>90` values lose their numeric value and unit, though `pos_neg_p` (`BELOW`/`ABOVE`) clearly confirms they remain quantitative. The `tark1(eipaasto)`, `tark2(paasto)`, and `tark2b(eipaasto)` rows appear to be opaque local checkup/review order codes with no identifiable analyte or specimen, so they were left empty; having local catalog descriptions for such non-standard parenthetical or numbered codes would resolve them."
+}

@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "row_id": 3165,
+      "loinc_name_guess": "Borrelia burgdorferi Ab in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3166,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3167,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 3168,
+      "loinc_name_guess": "Bordetella pertussis Ab in Serum"
+    },
+    {
+      "row_id": 3169,
+      "loinc_name_guess": "Bordetella pertussis IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3170,
+      "loinc_name_guess": "Bordetella pertussis IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3171,
+      "loinc_name_guess": "Bordetella pertussis IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3172,
+      "loinc_name_guess": "Bordetella pertussis IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3173,
+      "loinc_name_guess": "Bordetella pertussis IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3174,
+      "loinc_name_guess": "Borrelia burgdorferi Ab in Serum"
+    },
+    {
+      "row_id": 3175,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3176,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3177,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3178,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3179,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3180,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3181,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3182,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3183,
+      "loinc_name_guess": "Borrelia burgdorferi IgG Ab in Serum"
+    },
+    {
+      "row_id": 3184,
+      "loinc_name_guess": "Borrelia burgdorferi IgM Ab in Serum"
+    },
+    {
+      "row_id": 3185,
+      "loinc_name_guess": "Borrelia burgdorferi Ab in Serum"
+    },
+    {
+      "row_id": 3186,
+      "loinc_name_guess": "Borrelia burgdorferi C6 peptide Ab in Serum"
+    },
+    {
+      "row_id": 3187,
+      "loinc_name_guess": "Borrelia burgdorferi Ab in Serum"
+    },
+    {
+      "row_id": 3188,
+      "loinc_name_guess": "Borrelia burgdorferi Ab in Serum"
+    }
+  ],
+  "reflection": "This group consists of Bordetella pertussis and Borrelia burgdorferi antibody assays in CSF and serum. Several ambiguities recur across the serology rows: (1) Many unitless rows (such as 3166, 3167, 3170, 3172, 3173, 3178, 3182, 3183, 3184) combine censored numeric cutoffs (BELOW 32-75%, numeric reference ranges like [,3], [0,9], or [0,40]) with qualitative NEG/POS text labels, reflecting mixed laboratory reporting practices across the country (quantitative titer/units vs. qualitative interpretation of the same immunoassay). (2) Rows 3176 and 3180 use the locally specific unit responseequivalent/ml, which maps to [Units/volume] in LOINC, alongside au/ml and ru/ml. (3) Codes like li-borrab, s-bopeab, s-borrab, and s-borreliaburgdorferi,jatkotutkimus do not specify whether they represent a total/combined antibody assay, a qualitative screen, an immunoblot confirmatory test (for jatkotutkimus), or a parent order for IgG/IgM panels; having the Finnish laboratory test description or child-test structure would help distinguish single antibody assays from confirmatory panels."
+}

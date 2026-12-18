@@ -1,0 +1,460 @@
+{
+  "rows": [
+    {
+      "row_id": 574,
+      "omop_concept_id": "43534056",
+      "omop_concept_name": "CYP2B6 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "CYP2B6 gene allele bcs code -cyp2b6 ; [Genotype] bcs pharmacogenetic allele sub-result with 100% missing numeric values and N[1450] ; in Blood or Tissue bcs no specimen stated in code ; by Molecular genetics method Nominal bcs genotyping assay",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 575,
+      "omop_concept_id": "3049082",
+      "omop_concept_name": "CYP2C9 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "CYP2C9 gene allele bcs code -cyp2c9 ; [Genotype] bcs pharmacogenetic allele sub-result with 100% missing numeric values and N[1450] ; in Blood or Tissue bcs no specimen stated in code ; by Molecular genetics method Nominal bcs genotyping assay",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 576,
+      "omop_concept_id": "21494697",
+      "omop_concept_name": "CYP3A5 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "CYP3A5 gene allele bcs code -cyp3a5 ; [Genotype] bcs pharmacogenetic allele sub-result with 100% missing numeric values and N[1450] ; in Blood or Tissue bcs no specimen stated in code ; by Molecular genetics method Nominal bcs genotyping assay",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 577,
+      "omop_concept_id": "1001906",
+      "omop_concept_name": "CYP4F2 gene c.1297G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "CYP4F2 gene c.1297G>A bcs code -cyp4f2 and deciles [11, 11, 11, 11, 11, 11, 13, 13, 13] consistent with *1/*1 and *1/*3 alleles ; [Genotype] bcs allele encoding ; in Blood or Tissue bcs no specimen stated in code ; by Molecular genetics method Nominal bcs genotyping assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code -cyp4f2 does not explicitly state the c.1297G>A variant, though it is the only CYP4F2 candidate and standard PGx target."
+        }
+      ]
+    },
+    {
+      "row_id": 578,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -nxp2 (with NEG 99%) represents anti-NXP2 (Nuclear matrix protein 2 Ab), and the candidate list contains no NXP2 antibody concept (only Nuclear matrix protein 22 in Urine, Nuclear matrix Ab pattern, and generic Nuclear Ab).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 579,
+      "omop_concept_id": "3042168",
+      "omop_concept_name": "TPMT gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "TPMT gene mutations found bcs code -tpmt ; [Identifier] bcs pharmacogenetic sub-result reporting alleles with 100% missing numeric values and N[1450] ; in Blood or Tissue bcs no specimen stated in code ; by Molecular genetics method Nominal bcs genotyping assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037060",
+          "reason": "TPMT gene targeted mutation analysis in Blood or Tissue by Molecular genetics method is more widely used in OHDSI (9,200 records) if the test represents a targeted panel result rather than a single nominal identifier."
+        }
+      ]
+    },
+    {
+      "row_id": 580,
+      "omop_concept_id": "3043409",
+      "omop_concept_name": "Potassium [Moles/volume] in Arterial blood",
+      "reasoning": "Potassium bcs analyte_meaning Kalium and k in ap-k ; [Moles/volume] bcs UNIT mmol/l and deciles [3.4..4.6] matching reference range [3.4,4.7] ; in Arterial blood bcs ap- prefix denotes arterial plasma (blood gas) and no Arterial plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023103",
+          "reason": "Potassium [Moles/volume] in Serum or Plasma matches the plasma part of ap- (arterial plasma) if preserving plasma over arterial origin is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 581,
+      "omop_concept_id": "3043706",
+      "omop_concept_name": "Sodium [Moles/volume] in Arterial blood",
+      "reasoning": "Sodium bcs analyte_meaning Natrium and na in ap-na (ignoring false suffix_meaning Native preparation) ; [Moles/volume] bcs UNIT mmol/l and deciles [131..142] matching reference range [137,144] ; in Arterial blood bcs ap- prefix denotes arterial plasma and no Arterial plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019550",
+          "reason": "Sodium [Moles/volume] in Serum or Plasma matches the plasma part of ap- if preserving plasma over arterial origin is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 582,
+      "omop_concept_id": "3037060",
+      "omop_concept_name": "TPMT gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TPMT gene targeted mutation analysis bcs code b-tpmt-d and suffix_meaning DNA test ; in Blood or Tissue bcs b- prefix (Blood) ; by Molecular genetics method bcs -d (DNA test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042168",
+          "reason": "TPMT gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal carries an explicit [Identifier] property if b-tpmt-d reports the identified allele string."
+        }
+      ]
+    },
+    {
+      "row_id": 583,
+      "omop_concept_id": "3014837",
+      "omop_concept_name": "Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain",
+      "reasoning": "Microscopic observation bcs bm-aspir (bone marrow aspirate morphology) ; [Identifier] bcs narrative/categorical microscopy with 98.66% missing numeric values ; in Bone marrow bcs bm- prefix ; by Wright Giemsa stain bcs no unstained candidate exists and Wright Giemsa (MGG) is standard routine aspirate stain with highest record count",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36303746",
+          "reason": "Microscopic observation [Identifier] in Bone marrow by Giemsa stain is an alternative stain since bm-aspir does not specify the stain."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No method-free Microscopic observation [Identifier] in Bone marrow candidate was retrieved."
+        }
+      ]
+    },
+    {
+      "row_id": 584,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code fs-tp-1 is an unidentifiable local/numbered code in fasting serum with no LongName, unit, values, or matching candidate in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 585,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code fs-tp-3 is an unidentifiable local/numbered code in fasting serum with no LongName, unit, values, or matching candidate in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 586,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code fs-tp-4 is an unidentifiable local/numbered code in fasting serum with no LongName, unit, values, or matching candidate in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 587,
+      "omop_concept_id": "3020716",
+      "omop_concept_name": "Inhaled oxygen concentration",
+      "reasoning": "Inhaled oxygen concentration bcs Finnish happi (oxygen) combined with UNIT % and deciles [26, 30, 35, 40, 45, 50, 55, 65, 85] which are characteristic of FiO2",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 588,
+      "omop_concept_id": "3020716",
+      "omop_concept_name": "Inhaled oxygen concentration",
+      "reasoning": "Inhaled oxygen concentration bcs Finnish happi (oxygen), though UNIT is empty and 93.54% of values are missing",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005629",
+          "reason": "Inhaled oxygen flow rate is possible when happi is recorded without % (e.g., in L/min or text)."
+        }
+      ]
+    },
+    {
+      "row_id": 589,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code nxp2 (with NEG 91%) represents anti-NXP2 (Nuclear matrix protein 2 Ab), and the candidate list contains no NXP2 antibody concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 590,
+      "omop_concept_id": "3026051",
+      "omop_concept_name": "Granulocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs pmn in pf-pmn (polymorphonuclear cells) and UNIT % with deciles [2..64] ; in Pleural fluid bcs pf- prefix (Pleural fluid) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000919",
+          "reason": "Neutrophils/Leukocytes in Pleural fluid if the laboratory specifically restricts PMN count to neutrophils."
+        }
+      ]
+    },
+    {
+      "row_id": 591,
+      "omop_concept_id": "36204154",
+      "omop_concept_name": "AST to platelet ratio index in Serum and Blood by calculation",
+      "reasoning": "AST to platelet ratio index bcs apri in pt-apri, deciles [0.2..1.5], and reference range [,0.5] ; in Serum and Blood bcs AST in serum and platelets in blood ; by calculation bcs index is calculated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 592,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt-spird-x (spirometry with bronchodilation, 100% missing numeric values indicating a panel/order), and no LOINC pre/post bronchodilation spirometry panel exists in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "Bronchodilatation test (OMOP Extension) captures the bronchodilation component D in pt-spird-x, though it is not a LOINC panel."
+        }
+      ]
+    },
+    {
+      "row_id": 593,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt-spiro-x (patient spirometry with 100% missing numeric values and N[23])",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000492",
+          "reason": "Spirometry study is an alternative LOINC concept if pt-spiro-x represents a narrative study rather than a panel."
+        }
+      ]
+    },
+    {
+      "row_id": 594,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt-spirob, (patient spirometry with bronchodilation, 100% missing numeric values), and no LOINC pre/post bronchodilation spirometry panel exists in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "Bronchodilatation test (OMOP Extension) captures the bronchodilation component b in pt-spirob,."
+        }
+      ]
+    },
+    {
+      "row_id": 595,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt-spirob,tk (patient spirometry with bronchodilation in primary care, 100% missing numeric values), and no LOINC pre/post bronchodilation spirometry panel exists in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "Bronchodilatation test (OMOP Extension) captures the bronchodilation component b in pt-spirob,tk."
+        }
+      ]
+    },
+    {
+      "row_id": 596,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt-spr (spirometry abbreviation with 100% missing numeric values and N[148]), as no LOINC exercise spirometry panel exists in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "44790105",
+          "reason": "Simple lung function exercise test (SNOMED) if the r in pt-spr denotes rasitus (exercise challenge spirometry)."
+        }
+      ]
+    },
+    {
+      "row_id": 597,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-utp-1 is an unidentifiable local/abbreviated code with no LongName, unit, values, or matching candidate in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 598,
+      "omop_concept_id": "3013803",
+      "omop_concept_name": "Aspergillus fumigatus IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Aspergillus fumigatus IgG Ab bcs aspfumg in s-aspfumg (Aspergillus fumigatus + g for IgG) ; [Mass/volume] bcs UNIT mg/l and deciles [8..120] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 599,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code s-hephiv represents a Serum Hepatitis and HIV screening panel, and the candidate list contains only Hepatitis panels without HIV.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 600,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code s-nxp2-o (with NEG 99% and N[423]) represents Serum anti-NXP2 (Nuclear matrix protein 2 Ab), and the candidate list contains no NXP2 antibody concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 601,
+      "omop_concept_id": "3006665",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 18C IgG Ab bcs stpn18c in s-stpn18c and standard pneumococcal serotype IgG response in mg/l ; [Mass/volume] bcs UNIT mg/l and deciles [0.054..7] ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026908",
+          "reason": "Streptococcus pneumoniae Danish serotype 18C Ab [Mass/volume] in Serum does not assume IgG class, since s-stpn18c does not explicitly state IgG (though its target_unit is ug/L)."
+        }
+      ]
+    },
+    {
+      "row_id": 602,
+      "omop_concept_id": "36204005",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 19F IgG Ab bcs stpn19f in s-stpn19f and standard pneumococcal serotype IgG response in mg/l ; [Mass/volume] bcs UNIT mg/l and deciles [0.1..9.5] ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204001",
+          "reason": "Streptococcus pneumoniae Danish serotype 19F Ab [Mass/volume] in Serum does not assume IgG class, since s-stpn19f does not explicitly state IgG."
+        }
+      ]
+    },
+    {
+      "row_id": 603,
+      "omop_concept_id": "36204094",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 23F IgG Ab bcs stpn23f in s-stpn23f and standard pneumococcal serotype IgG response in mg/l ; [Mass/volume] bcs UNIT mg/l and deciles [0.046..8.7] ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36204090",
+          "reason": "Streptococcus pneumoniae Danish serotype 23F Ab [Mass/volume] in Serum does not assume IgG class, since s-stpn23f does not explicitly state IgG."
+        }
+      ]
+    },
+    {
+      "row_id": 604,
+      "omop_concept_id": "3000899",
+      "omop_concept_name": "Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Streptococcus pneumoniae Danish serotype 7F IgG Ab bcs stpn7f in s-stpn7f and standard pneumococcal serotype IgG response in mg/l ; [Mass/volume] bcs UNIT mg/l and deciles [0.071..5.1] ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026606",
+          "reason": "Streptococcus pneumoniae Danish serotype 7F Ab [Mass/volume] in Serum does not assume IgG class, since s-stpn7f does not explicitly state IgG (though its target_unit is ug/L)."
+        }
+      ]
+    },
+    {
+      "row_id": 605,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs pmn in sy-pmn (polymorphonuclear cells) and UNIT % with deciles [8..92] ; in Synovial fluid bcs sy- prefix (Synovial fluid) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013166",
+          "reason": "Neutrophils/Leukocytes in Synovial fluid if the laboratory specifically restricts PMN count to neutrophils."
+        }
+      ]
+    },
+    {
+      "row_id": 606,
+      "omop_concept_id": "1617420",
+      "omop_concept_name": "DNA mismatch repair in Cancer specimen by Immune stain Narrative",
+      "reasoning": "DNA mismatch repair bcs hnpcc in ts-hnpccih (HNPCC/Lynch syndrome MMR proteins) ; in Cancer specimen bcs ts- prefix (Tissue, narrowed to Cancer specimen in the only overall MMR candidate) ; by Immune stain bcs ih in ts-hnpccih ; Narrative bcs 100% missing numeric values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765594",
+          "reason": "Microsatellite instability [Presence] in Tissue by Immune stain matches Tissue without narrowing to Cancer specimen, though IHC directly detects MMR proteins rather than MSI."
+        }
+      ]
+    },
+    {
+      "row_id": 607,
+      "omop_concept_id": "40764133",
+      "omop_concept_name": "Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 16 DNA bcs tyyppi16hpv (HPV type 16) ; [Presence] bcs POS 2%, NEG 98% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs only HPV16 method in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 608,
+      "omop_concept_id": "40764134",
+      "omop_concept_name": "Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 18 DNA bcs tyyppi18hpv (HPV type 18) ; [Presence] bcs POS <1%, NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs only HPV18 method in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 609,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epi in u-epi ; [#/volume] bcs UNIT e6/l and deciles [0.2..18.4] matching reference range [0,10] ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 610,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit in u-epit ; [#/volume] bcs UNIT e6/l and deciles [0.2..16.3] matching reference range [0,10] ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 611,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epit in u-epit ; [#/volume] bcs reference range [0,10] matching 10*6/L concentration despite missing unit and numeric values ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 612,
+      "omop_concept_id": "3035285",
+      "omop_concept_name": "Chloride [Moles/volume] in Venous blood",
+      "reasoning": "Chloride bcs analyte_meaning Kloridi and cl in vp-cl (ignoring false suffix_meaning Clearance) ; [Moles/volume] bcs UNIT mmol/l and deciles [100..111] matching reference range [100,110] ; in Venous blood bcs vp- prefix denotes venous plasma (blood gas) and no Venous plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014576",
+          "reason": "Chloride [Moles/volume] in Serum or Plasma matches the plasma part of vp- if preserving plasma over venous origin is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 613,
+      "omop_concept_id": "3041354",
+      "omop_concept_name": "Potassium [Moles/volume] in Venous blood",
+      "reasoning": "Potassium bcs analyte_meaning Kalium and k in vp-k ; [Moles/volume] bcs UNIT mmol/l and deciles [3.6..4.7] matching reference range [3.5,4.8] ; in Venous blood bcs vp- prefix denotes venous plasma and no Venous plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023103",
+          "reason": "Potassium [Moles/volume] in Serum or Plasma matches the plasma part of vp- if preserving plasma over venous origin is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 614,
+      "omop_concept_id": "3041473",
+      "omop_concept_name": "Sodium [Moles/volume] in Venous blood",
+      "reasoning": "Sodium bcs analyte_meaning Natrium and na in vp-na (ignoring false suffix_meaning Native preparation) ; [Moles/volume] bcs UNIT mmol/l and deciles [133..143] matching reference range [137,145] ; in Venous blood bcs vp- prefix denotes venous plasma and no Venous plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019550",
+          "reason": "Sodium [Moles/volume] in Serum or Plasma matches the plasma part of vp- if preserving plasma over venous origin is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 615,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs ph in vp-ph, deciles [7.27..7.42], and reference range [7.32,7.42] ; in Venous blood bcs vp- prefix denotes venous plasma (blood gas) matching venous pH range and no Venous plasma candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018418",
+          "reason": "pH of Serum or Plasma matches the plasma part of vp- if preserving plasma over venous origin is preferred."
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 15 Reflection  - **Mapped vs. Unmapped:** Out of 42 rows, 34 were mapped and 8 were left unmapped (`578`, `589`, `600` for anti-NXP2; `584`–`586` for `fs-tp-1`/`3`/`4`; `597` for `pt-utp-1`; `599` for `s-hephiv`). - **Candidate List Gaps:**   - **Anti-NXP2 (`-nxp2`, `nxp2`, `s-nxp2-o`):** The semantic search on `Nuclear matrix protein 2 Ab` returned unrelated concepts (`Nuclear matrix protein 22` in Urine, `Nuclear matrix Ab pattern`, and generic `Nuclear Ab`), missing any true NXP2/MORC3 autoantibody concept.   - **Hepatitis + HIV panel (`s-hephiv`):** Only Hepatitis A/B/C panels were returned, none including HIV.   - **Spirometry variants (`pt-spird-x`, `pt-spirob,`, `pt-spirob,tk`, `pt-spr`):** No LOINC pre/post-bronchodilation or exercise challenge spirometry panel concepts were present, requiring fallback to the general `Spirometry panel` (`21493451`).   - **Bone marrow aspirate (`bm-aspir`):** No unstained `Microscopic observation [Identifier] in Bone marrow` was present, forcing selection of `Wright Giemsa stain` (`3014837`) with low certainty.   - **Arterial/Venous plasma (`ap-*`, `vp-*`):** LOINC lacks arterial/venous plasma concepts for electrolytes and pH, creating a systematic trade-off between `Arterial`/`Venous blood` (preserving vascular site) and `Serum or Plasma` (preserving plasma matrix). - **Data/Preprocessing Notes:** Suffix decoding misfired on analyte abbreviations (`-na` decoded as `Native preparation` in `ap-na`/`vp-na`, and `-cl` decoded as `Clearance` in `vp-cl`), which should be ignored when they match the analyte portion. In `-cyp4f2` (`577`), numeric deciles `[11, 13]` clearly reflected stripped star-allele notation (`*1/*1`, `*1/*3`)."
+}

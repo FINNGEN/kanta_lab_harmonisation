@@ -1,0 +1,769 @@
+{
+  "rows": [
+    {
+      "row_id": 2228,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymph in -lymph and UNIT % ; % bcs UNIT % though value_deciles 0.167-0.424 are recorded as fractions ; in Blood bcs no specimen stated in -lymph, Blood is the standard routine differential specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in -lymph and value_deciles 0.167-0.424 are decimal fractions rather than 0-100% despite UNIT %"
+        }
+      ]
+    },
+    {
+      "row_id": 2229,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -myhecp is too truncated and uninformative to identify the analyte, has no unit, values, LongName, or guess, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2230,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs be in ab-be and LongName aBE-emasylimaara ; [Moles/volume] bcs UNIT mmol/l, value_deciles -5.1 to 5.8 and reference_ranges [-2.5,2.5] ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood ; by calculation bcs standard LOINC representation of calculated blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2231,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs be in ab-be and LongName aBE-emasylimaara ; [Moles/volume] bcs reference_ranges [-2.5,2.5] despite missing unit and values ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2232,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs emasylimaara in ab-emasylimaara ; [Moles/volume] bcs UNIT mmol/l, value_deciles -5.9 to 6.6 and reference_ranges [-2.5,2.5] ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2233,
+      "omop_concept_id": "3000144",
+      "omop_concept_name": "Amphetamine [Presence] in Urine by Screen method",
+      "reasoning": "Amphetamine bcs amp in amp300 ; [Presence] bcs qualitative 300 ng/mL cutoff drug screen with no numeric values ; in Urine bcs no specimen stated in code, inferred from 300 ng/mL immunoassay cutoff ; by Screen method bcs 300 ng/mL cutoff in amp300",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023596",
+          "reason": "Amphetamines class screen is also commonly used for 300 ng/mL immunoassay screens"
+        }
+      ]
+    },
+    {
+      "row_id": 2234,
+      "omop_concept_id": "3013321",
+      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript bcs cml (chronic myeloid leukemia) in b-cmlpcr ; [Presence] bcs value_missing_p 100 and no unit ; in Blood or Tissue bcs prefix b- and prefix_meaning Blood ; by Molecular genetics method bcs pcr in b-cmlpcr",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028956",
+          "reason": "b-cmlpcr does not state qualitative vs quantitative and could be mapped to the non-[Presence] fusion transcript concept"
+        },
+        {
+          "omop_concept_id": "3034974",
+          "reason": "Standard CML BCR-ABL1 PCR often targets the major b2a2+b3a2 transcripts"
+        }
+      ]
+    },
+    {
+      "row_id": 2235,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs cya in b-cya-mit ; [Mass/volume] bcs UNIT ug/l and value_deciles 88-337 ; in Blood bcs prefix b- and prefix_meaning Blood ; no method or timing stated in -mit",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The suffix -mit is non-standard (likely mittaus/measurement) so timing or method cannot be verified from the code"
+        }
+      ]
+    },
+    {
+      "row_id": 2236,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs cya in b-cya-ms ; [Mass/volume] bcs UNIT ug/l and value_deciles 59-270 ; in Blood bcs prefix b- and prefix_meaning Blood ; by LC/MS/MS bcs -ms suffix stating mass spectrometry",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010375",
+          "reason": "-ms specifies mass spectrometry without explicitly stating tandem MS (LC/MS/MS)"
+        }
+      ]
+    },
+    {
+      "row_id": 2237,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs cya in b-cya-ms ; [Mass/volume] bcs pos_neg_p BELOW 85% indicating quantitative mass concentration cut at a reporting limit despite missing unit ; in Blood bcs prefix b- and prefix_meaning Blood ; by LC/MS/MS bcs -ms suffix stating mass spectrometry",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010375",
+          "reason": "-ms specifies mass spectrometry without explicitly stating tandem MS (LC/MS/MS)"
+        }
+      ]
+    },
+    {
+      "row_id": 2238,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lym in b-lym and UNIT % ; % bcs UNIT %, value_deciles 16-46 and reference_ranges [20,45] ; in Blood bcs prefix b- and prefix_meaning Blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2239,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lym in b-lym ; [#/volume] bcs UNIT e9/l, value_deciles 0.98-3.24 and reference_ranges [1.3,3.6] ; in Blood bcs prefix b- and prefix_meaning Blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2240,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf in b-lymf and UNIT % ; % bcs UNIT %, value_deciles 15.6-43 and reference_ranges [20,45] ; in Blood bcs prefix b- and prefix_meaning Blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2241,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymf in b-lymf ; [#/volume] bcs UNIT e9/l, value_deciles 0.87-3 and reference_ranges [1.2,3.5] ; in Blood bcs prefix b- and prefix_meaning Blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2242,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymf in b-lymf ; [#/volume] bcs reference_ranges [1.2,3.5] and [1,4.5] which match 10*9/L rather than % ; in Blood bcs prefix b- and prefix_meaning Blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2243,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymfos in b-lymfos ; [#/volume] bcs UNIT e9/l, value_deciles 0.92-2.88 and reference_ranges [1.3,3.6] ; in Blood bcs prefix b- and prefix_meaning Blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2244,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymfosy in b-lymfosy ; [#/volume] bcs UNIT e9/l, value_deciles 1.2-2.9 and reference_ranges [1.3,3.6] ; in Blood bcs prefix b- and prefix_meaning Blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2245,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-myelmut denotes a general myeloid neoplasm mutation panel in Blood, which is missing from the candidate list (only narrower Myeloproliferative neoplasm multigene analysis 1989047 and Acute myeloid Leukemia multigene analysis 1091097 were retrieved)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2246,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-myelmut denotes a general myeloid neoplasm mutation panel in Bone marrow, which is missing from the candidate list (only narrower Myeloproliferative neoplasm 1989047 and Acute myeloid Leukemia 1091097 multigene analyses in Blood or Tissue were retrieved)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2247,
+      "omop_concept_id": "42868624",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine by Screen method >300 ng/mL",
+      "reasoning": "Benzodiazepines bcs bzd in bzd300 ; [Presence] bcs pos_neg_p POS 10%, NEG 90% ; in Urine bcs no specimen stated in code, inferred from 300 ng/mL urine drug screen cutoff ; by Screen method >300 ng/mL bcs 300 in bzd300",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007682",
+          "reason": "Plain benzodiazepines urine screen concept without explicit >300 ng/mL cutoff"
+        }
+      ]
+    },
+    {
+      "row_id": 2248,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs be in cb-be and LongName cBE-emasylimaara ; [Moles/volume] bcs UNIT mmol/l, value_deciles -4.8 to 6.5 and reference_ranges [-2.5,2.5] ; in Capillary blood bcs prefix cb- and prefix_meaning Capillary blood ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2249,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs be in cb-be and LongName cBE-emasylimaara ; [Moles/volume] bcs reference_ranges [-3,3] and [-2.5,2.5] despite missing unit and values ; in Capillary blood bcs prefix cb- and prefix_meaning Capillary blood ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2250,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emasylimaara in cb-emasylimaara ; [Moles/volume] bcs UNIT mmol/l, value_deciles -5 to 6.8 and reference_ranges [-2.5,2.5] ; in Capillary blood bcs prefix cb- and prefix_meaning Capillary blood ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2251,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emasylimaara in cb-emasylimaara ; [Moles/volume] bcs value_deciles -7.3 to -0.2 and reference_ranges [-2.5,2.5] matching mmol/L ; in Capillary blood bcs prefix cb- and prefix_meaning Capillary blood ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2252,
+      "omop_concept_id": "3018060",
+      "omop_concept_name": "Cocaine [Presence] in Urine by Screen method",
+      "reasoning": "Cocaine bcs coc in coc300 ; [Presence] bcs 300 ng/mL cutoff drug screen with no numeric values ; in Urine bcs no specimen stated in code, inferred from 300 ng/mL immunoassay cutoff ; by Screen method bcs 300 ng/mL cutoff in coc300",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014798",
+          "reason": "Urine cocaine 300 ng/mL immunoassay screens typically target the benzoylecgonine metabolite"
+        },
+        {
+          "omop_concept_id": "3032259",
+          "reason": "Cocaine+Benzoylecgonine combined urine screen concept"
+        }
+      ]
+    },
+    {
+      "row_id": 2253,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "e-coli. names Escherichia coli (leading e- is Escherichia, not Erythrocyte), with no specimen, strain, toxin, or method stated; no plain Escherichia coli [Presence] concept without FDA culture method or specific strain/toxin (O157, verotoxin, enteroinvasive) is in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2254,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emasylimaara in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, value_deciles -6.4 to 7.8 and reference_ranges MF[-3,3] ; in Capillary blood bcs kapillaariveri in TEST_NAME ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2255,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emasylimaara in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l, value_deciles 0.5 to 6.9 and reference_ranges [-3,3] ; in Venous blood bcs laskimoveri in TEST_NAME ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2256,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emasylimaara in TEST_NAME ; [Moles/volume] bcs value_deciles -8 to -0.4 and reference_ranges [-3,3] matching mmol/L ; in Venous blood bcs laskimoveri in TEST_NAME ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2257,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs emasylimaara in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and value_deciles -1.9 to 8.2 ; in Arterial blood bcs valtimoveri in TEST_NAME ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2258,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs emasylimaara in TEST_NAME ; [Moles/volume] bcs value_deciles -10.5 to -0.6 and reference_ranges [-3,3] matching mmol/L ; in Arterial blood bcs valtimoveri in TEST_NAME ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2259,
+      "omop_concept_id": "3014792",
+      "omop_concept_name": "Clue cells [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Clue cells bcs clue in fl-clue ; [Presence] bcs pos_neg_p POS 25%, NEG 40% ; in Vaginal fluid bcs prefix fl- and prefix_meaning Vaginal discharge ; by Wet preparation bcs no method-free Vaginal fluid LOINC candidate exists and wet prep is standard clue-cell microscopy",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "647478",
+          "reason": "Could be evaluated by Gram stain (out-of-target concept)"
+        },
+        {
+          "omop_concept_id": "37398307",
+          "reason": "SNOMED method-neutral clue cell microscopy concept without vaginal fluid specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 2260,
+      "omop_concept_id": "40762735",
+      "omop_concept_name": "fentaNYL [Presence] in Urine by Screen method",
+      "reasoning": "fentaNYL bcs fyl in fyl10 ; [Presence] bcs 10 ng/mL cutoff drug screen with no numeric values ; in Urine bcs no specimen stated in code, inferred from 10 ng/mL cutoff urine screen ; by Screen method bcs 10 ng/mL cutoff in fyl10",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761480",
+          "reason": "Fentanyl urine screens sometimes detect norfentanyl metabolite as well"
+        },
+        {
+          "omop_concept_id": "3004176",
+          "reason": "Method-neutral fentanyl urine presence concept"
+        }
+      ]
+    },
+    {
+      "row_id": 2261,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf in l-lymf and prefix l- (Leukocyte) ; % bcs UNIT %, value_deciles 12-44 and reference_ranges [23,53] ; in Blood bcs standard blood leukocyte differential ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2262,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymf in l-lymf ; [#/volume] bcs UNIT e9/l, value_deciles 1.05-3.31 and reference_ranges [1.2,3.5] ; in Blood bcs standard blood leukocyte count ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2263,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf in l-lymf and prefix l- (Leukocyte) ; % bcs reference_ranges [23,53] and [25,45] matching % despite missing unit ; in Blood bcs standard blood leukocyte differential ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2264,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf in l-lymf(a) and prefix l- (Leukocyte) ; % bcs UNIT %, value_deciles 12-44 and reference_ranges [20,45] ; in Blood bcs standard blood leukocyte differential ; by Automated count bcs (a) in l-lymf(a)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2265,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf in l-lymf(a) and prefix l- (Leukocyte) ; % bcs reference_ranges [20,45] and [13,48] matching % despite missing unit ; in Blood bcs standard blood leukocyte differential ; by Automated count bcs (a) in l-lymf(a)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2266,
+      "omop_concept_id": "3038058",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf in l-lymf-m and prefix l- (Leukocyte) ; % bcs UNIT %, value_deciles 8-69 and reference_ranges [18,52] ; in Blood bcs standard blood leukocyte differential ; by Manual count bcs -m suffix in leukocyte differential (suffix_meaning Supine is an erroneous decoding)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2267,
+      "omop_concept_id": "3038058",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf in l-lymf-m and prefix l- (Leukocyte) ; % bcs value_deciles 12-84 and reference_ranges [18,52] matching % ; in Blood bcs standard blood leukocyte differential ; by Manual count bcs -m suffix in leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2268,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymfos in l-lymfos and prefix l- (Leukocyte) ; % bcs UNIT %, value_deciles 13-42 and reference_ranges [20,45] ; in Blood bcs standard blood leukocyte differential ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2269,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myel in l-myel and prefix l- (Leukocyte) ; % bcs UNIT %, value_deciles 0-4 and reference_ranges [0,0] ; in Blood bcs standard blood leukocyte differential ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2270,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myel in l-myel and prefix l- (Leukocyte) ; % bcs l- prefix indicating leukocyte fraction in Finnish labs despite missing unit and values ; in Blood bcs standard blood leukocyte differential ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2271,
+      "omop_concept_id": "3018229",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Myelocytes/Leukocytes bcs myel in l-myel-m and prefix l- (Leukocyte) ; % bcs UNIT %, value_deciles 0-5 and reference_ranges [,0] ; in Blood bcs standard blood leukocyte differential ; by Manual count bcs -m suffix in leukocyte differential (suffix_meaning Supine is an erroneous decoding)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2272,
+      "omop_concept_id": "3018229",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Myelocytes/Leukocytes bcs myel in l-myel-m and prefix l- (Leukocyte) ; % bcs value_deciles 0-2 and reference_ranges [,0] ; in Blood bcs standard blood leukocyte differential ; by Manual count bcs -m suffix in leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2273,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myelos in l-myelos and prefix l- (Leukocyte) ; % bcs UNIT %, value_deciles 0-4 and reference_ranges [0,0] ; in Blood bcs standard blood leukocyte differential ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2274,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myelos in l-myelos and prefix l- (Leukocyte) ; % bcs value_deciles 0-2 and reference_ranges [0,0] ; in Blood bcs standard blood leukocyte differential ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2275,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lym and UNIT % ; % bcs UNIT % and value_deciles 18.9-48.2 ; in Blood bcs no specimen stated in lym, values match normal blood differential ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2276,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lym ; [#/volume] bcs UNIT e9/l and value_deciles 1.2-3.7 ; in Blood bcs no specimen stated in lym, values match normal blood absolute count ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2277,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf and UNIT % ; % bcs UNIT %, value_deciles 13-43 and reference_ranges [20,45] ; in Blood bcs no specimen stated in lymf, values and ref ranges match blood ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2278,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymf ; [#/volume] bcs UNIT e9/l, value_deciles 0.99-3 and reference_ranges [1.3,3.6] ; in Blood bcs no specimen stated in lymf, values and ref ranges match blood ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2279,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymfo and UNIT % ; % bcs UNIT %, value_deciles 17-43 and reference_ranges [20,45] ; in Blood bcs no specimen stated in lymfo, values and ref ranges match blood ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2280,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymfos and UNIT % ; % bcs UNIT %, value_deciles 21-43.6 and reference_ranges [20,45] ; in Blood bcs no specimen stated in lymfos, values and ref ranges match blood ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2281,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymph and UNIT % ; % bcs UNIT %, value_deciles 16.5-44.4 and reference_ranges [20,45] ; in Blood bcs no specimen stated in lymph, values and ref ranges match blood ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2282,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymph ; [#/volume] bcs UNIT e9/l, value_deciles 1.2-3.1 and reference_ranges [1.2,3.5] ; in Blood bcs no specimen stated in lymph, values and ref ranges match blood ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2283,
+      "omop_concept_id": "3011402",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine by Screen method",
+      "reasoning": "Methamphetamine bcs met in met300 ; [Presence] bcs 300 ng/mL cutoff drug screen with no numeric values ; in Urine bcs no specimen stated in code, inferred from 300 ng/mL urine screen cutoff ; by Screen method bcs 300 ng/mL cutoff in met300",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014814",
+          "reason": "Method-neutral methamphetamine urine presence concept"
+        }
+      ]
+    },
+    {
+      "row_id": 2284,
+      "omop_concept_id": "42868627",
+      "omop_concept_name": "Methadone [Presence] in Urine by Screen method >300 ng/mL",
+      "reasoning": "Methadone bcs mtd in mtd300 ; [Presence] bcs 300 ng/mL cutoff drug screen with no numeric values ; in Urine bcs no specimen stated in code, inferred from 300 ng/mL urine screen cutoff ; by Screen method >300 ng/mL bcs 300 in mtd300",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028707",
+          "reason": "Plain methadone urine screen concept without explicit >300 ng/mL cutoff"
+        }
+      ]
+    },
+    {
+      "row_id": 2285,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myel and UNIT % ; % bcs UNIT %, value_deciles 0-3 and reference_ranges [,0] ; in Blood bcs no specimen stated in myel, values and ref ranges match blood differential ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2286,
+      "omop_concept_id": "3021016",
+      "omop_concept_name": "oxyCODONE [Presence] in Urine by Screen method",
+      "reasoning": "oxyCODONE bcs oxy in oxy100 ; [Presence] bcs 100 ng/mL cutoff drug screen with no numeric values ; in Urine bcs no specimen stated in code, inferred from 100 ng/mL urine screen cutoff ; by Screen method bcs 100 ng/mL cutoff in oxy100",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761531",
+          "reason": "Oxycodone screens may also detect oxymorphone metabolite"
+        },
+        {
+          "omop_concept_id": "3000068",
+          "reason": "Method-neutral oxycodone urine presence concept"
+        }
+      ]
+    },
+    {
+      "row_id": 2287,
+      "omop_concept_id": "3014576",
+      "omop_concept_name": "Chloride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Chloride bcs cl in p-cl: ; [Moles/volume] bcs UNIT mmol/l and value_deciles 99-111 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2288,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-nkas10 appears to be a local sample-handling/administrative code (naytteenkasittely = sample processing) with no unit, values, or matching candidate concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2289,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "raskauksienmaara,g denotes total number of pregnancies (Gravida; value_deciles 1-4 confirm inclusion of current pregnancy), and LOINC [#] Pregnancies is missing from the candidate list (only Number of previous pregnancies 4078008 was returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2290,
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs adalimu in s-adalimu ; [Mass/volume] bcs UNIT mg/l and value_deciles 3.5-16.96 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; no method or trough timing stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2291,
+      "omop_concept_id": "1989156",
+      "omop_concept_name": "Adalimumab and Adalimumab Ab panel - Serum or Plasma by Immunoassay",
+      "reasoning": "Adalimumab and Adalimumab Ab panel bcs adalipa (Adalimumab paneeli) in s-adalipa and value_missing_p 100 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; by Immunoassay bcs only Adalimumab panel candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not explicitly state Immunoassay method or confirm exact panel components beyond adalipa"
+        }
+      ]
+    },
+    {
+      "row_id": 2292,
+      "omop_concept_id": "3003785",
+      "omop_concept_name": "Carcinoembryonic Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Carcinoembryonic Ag bcs cea in s-ceaver ; [Mass/volume] bcs UNIT ug/l, value_deciles 1.3-17.9 and reference_ranges [,5] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2293,
+      "omop_concept_id": "3016481",
+      "omop_concept_name": "Chlamydia sp Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Chlamydia sp Ab bcs chla in s-chlacf ; [Titer] bcs pos_neg_p BELOW 74% indicating quantitative titer censored at detection limit ; in Serum bcs prefix s- and prefix_meaning Serum ; by Complement fixation bcs cf in s-chlacf",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2294,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs cladhee (Cladosporium herbarum + e for IgE) in s-cladhee ; [Units/volume] bcs UNIT u/ml, value_deciles 0-0.35 and reference_ranges [,0.35] ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2295,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs cladhee in s-cladhee ; [Units/volume] bcs pos_neg_p BELOW 64%, value_deciles 0-0.55 and reference_ranges [0,0.35] matching kU/L (u/ml) ; in Serum bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2296,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-kid10 is an unidentifiable local sample-handling/project code with no unit, values, LongName, or matching candidate concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2297,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-liv2x10 is an unidentifiable local sample-handling/project code with no unit, values, LongName, or matching candidate concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2298,
+      "omop_concept_id": "3021082",
+      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Presence] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgM Ab bcs mypabm (Mycoplasma pneumoniae + IgM Ab) in s-mypabm-o ; [Presence] bcs -o suffix and pos_neg_p POS 4%, NEG 96% ; in Serum bcs prefix s- and prefix_meaning Serum ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2299,
+      "omop_concept_id": "3028432",
+      "omop_concept_name": "Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Mycoplasma pneumoniae Ab bcs mypl in s-myplcf ; [Titer] bcs pos_neg_p BELOW 98% indicating quantitative titer cut at detection limit ; in Serum bcs prefix s- and prefix_meaning Serum ; by Complement fixation bcs cf in s-myplcf",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2300,
+      "omop_concept_id": "42529059",
+      "omop_concept_name": "PM-SCL-100 IgG Ab [Presence] in Serum by Line blot",
+      "reasoning": "PM-SCL-100 IgG Ab bcs pm100 in s-pm100-o ; [Presence] bcs -o suffix and pos_neg_p NEG 97% ; in Serum bcs prefix s- and prefix_meaning Serum ; by Line blot bcs only PM-SCL-100 concept in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003810",
+          "reason": "Method-neutral and isotype-neutral PM-SCL concept, though it lacks the -100 subunit specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 2301,
+      "omop_concept_id": "3003329",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf in sy-lymf and UNIT % ; % bcs UNIT % and value_deciles 4-81 ; in Synovial fluid bcs prefix sy- and prefix_meaning Synovial fluid ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2302,
+      "omop_concept_id": "3003329",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymf in sy-lymf ; % bcs value_deciles 4-76 matching % differential despite missing unit ; in Synovial fluid bcs prefix sy- and prefix_meaning Synovial fluid ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2303,
+      "omop_concept_id": "4264419",
+      "omop_concept_name": "Parity",
+      "reasoning": "Parity bcs synnytystenmaara,p (number of deliveries, para) and value_deciles 0-2 ; only SNOMED concept matches Parity as no LOINC Parity candidate was retrieved",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2304,
+      "omop_concept_id": "3013542",
+      "omop_concept_name": "traMADol [Presence] in Urine by Screen method",
+      "reasoning": "traMADol bcs tml in tml100 ; [Presence] bcs pos_neg_p POS 2%, NEG 98% ; in Urine bcs no specimen stated in code, inferred from 100 ng/mL urine screen cutoff ; by Screen method bcs 100 ng/mL cutoff in tml100",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045284",
+          "reason": "Method-neutral tramadol urine presence concept"
+        }
+      ]
+    },
+    {
+      "row_id": 2305,
+      "omop_concept_id": "1092199",
+      "omop_concept_name": "Hyaline casts [#/volume] in Urine",
+      "reasoning": "Hyaline casts bcs hyalie in u-hyalie ; [#/volume] bcs UNIT e6/l, value_deciles 0-1 and reference_ranges [,1] ; in Urine bcs prefix u- and prefix_meaning Urine ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2306,
+      "omop_concept_id": "1092199",
+      "omop_concept_name": "Hyaline casts [#/volume] in Urine",
+      "reasoning": "Hyaline casts bcs hyalier in u-hyalier ; [#/volume] bcs UNIT e6/l, value_deciles 0-0.6 and reference_ranges [,1] ; in Urine bcs prefix u- and prefix_meaning Urine ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2307,
+      "omop_concept_id": "1092199",
+      "omop_concept_name": "Hyaline casts [#/volume] in Urine",
+      "reasoning": "Hyaline casts bcs hyalier in u-hyalier ; [#/volume] bcs value_deciles 0-0.3 and reference_ranges [,1] matching 10*6/L ; in Urine bcs prefix u- and prefix_meaning Urine ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2308,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in vb-be and LongName vBE-emasylimaara ; [Moles/volume] bcs UNIT mmol/l, value_deciles -5.1 to 5.2 and reference_ranges [-2.5,2.5] ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2309,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in vb-be and LongName vBE-emasylimaara ; [Moles/volume] bcs reference_ranges [-3,3] despite missing unit and values ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2310,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emasylimaara in vb-emasylimaara ; [Moles/volume] bcs UNIT mmol/l, value_deciles -4.8 to 6 and reference_ranges [-2.5,2.5] ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood ; by calculation bcs standard LOINC representation of blood gas base excess",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 49 Summary\n\n- **Mapped (75 of 83 rows):** Blood gas base excess across arterial, capillary, and venous specimens (`ab-be`, `cb-be`, `vb-be`, `emäsylimäärä,...`), lymphocyte and myelocyte counts/percentages (`b-lym*`, `l-lym*`, `l-myel*`, `sy-lymf`), urine hyaline casts (`u-hyalie`, `u-hyalier`), cyclosporine (`b-cya-ms`, `b-cya-mit`), adalimumab and panel (`s-adalimu`, `s-adalipa`), serology/allergy (`s-chlacf`, `s-myplcf`, `s-mypabm-o`, `s-cladhee`, `s-pm100-o`), CEA (`s-ceaver`), chloride (`p-cl:`), CML BCR-ABL1 PCR (`b-cmlpcr`), clue cells (`fl-clue`), parity (`synnytystenmäärä,p`), and the urine drug screen cutoff codes (`amp300`, `bzd300`, `coc300`, `fyl10`, `met300`, `mtd300`, `oxy100`, `tml100`).\n- **Unmapped (8 rows):**\n  - Local/unidentifiable codes (`-myhecp`, `p-nkäs10`, `s-kid10`, `s-liv2x10`).\n  - **Candidate list gaps:**\n    - `b-myelmut` and `bm-myelmut`: the broader `Myeloid neoplasm multigene analysis` concepts (including Bone marrow) were not retrieved, only narrower MPN (`1989047`) and AML (`1091097`) panels.\n    - `e-coli.`: no plain `Escherichia coli [Presence] in Specimen` concept without `FDA method` or specific strain/toxin (`O157`, `verotoxin`, `enteroinvasive`) was retrieved.\n    - `raskauksienmäärä,g` (Gravida): LOINC `[#] Pregnancies` was missing from the candidate list; only `Number of previous pregnancies` (`4078008`) was returned, which excludes the current pregnancy.\n- **Data/prefix quirks observed:**\n  - `l-lymf-m` and `l-myel-m` had `suffix_meaning` misdecoded as `Supine (lying down)`, whereas `-m` on leukocyte differentials denotes manual count.\n  - `e-coli.` had `prefix_meaning` misdecoded as `Erythrocyte` from the leading `e-` of *Escherichia*.\n  - `-lymph` (row 2228) reports values as decimal fractions (`0.167-0.424`) despite carrying `%` as its unit."
+}

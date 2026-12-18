@@ -1,0 +1,750 @@
+{
+  "rows": [
+    {
+      "row_id": 2721,
+      "omop_concept_id": "42868674",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs hdl/kol ; [Molar ratio] bcs UNIT % and values [21..49] with SI mmol/L cholesterol ; in Serum or Plasma bcs no specimen stated in the code, standard for lipids",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023884",
+          "reason": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma has 5.1M records and is numerically identical, though Finnish laboratories measure cholesterol in mmol/L (molar)"
+        }
+      ]
+    },
+    {
+      "row_id": 2722,
+      "omop_concept_id": "42868674",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs hdl/kol. ; [Molar ratio] bcs UNIT % and values [21..51] with SI mmol/L cholesterol ; in Serum or Plasma bcs no specimen stated in the code, standard for lipids",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023884",
+          "reason": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma has 5.1M records and is numerically identical, though Finnish laboratories measure cholesterol in mmol/L (molar)"
+        }
+      ]
+    },
+    {
+      "row_id": 2723,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza A+B, SARS-CoV-2 and RSV RNA panel bcs -inrscov ; in Respiratory system specimen bcs no specimen stated in the code, standard for respiratory virus panel ; by NAA with probe detection bcs no method stated in the code, standard multiplex PCR",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2724,
+      "omop_concept_id": "3022761",
+      "omop_concept_name": "Ku Ab [Presence] in Serum",
+      "reasoning": "Ku Ab bcs -ku72/86 (Ku 72/86 kDa autoantibody) ; [Presence] bcs pos_neg_p POS 2%, NEG 98% ; in Serum bcs no specimen stated in the code, standard for autoantibodies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768023",
+          "reason": "Ku Ab [Presence] in Serum or Plasma allows plasma as well as serum"
+        },
+        {
+          "omop_concept_id": "42870555",
+          "reason": "Ku Ab [Presence] in Serum by Immunoblot if performed by myositis immunoblot, though method is not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 2725,
+      "omop_concept_id": "42529582",
+      "omop_concept_name": "MDA5 Ab [Presence] in Serum by Line blot",
+      "reasoning": "MDA5 Ab bcs -mda5 ; [Presence] bcs autoantibody code with no numeric values ; in Serum bcs no specimen stated in the code, standard for autoantibodies ; by Line blot bcs only in_target [Presence] candidate (standard myositis blot method)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "646597",
+          "reason": "MDA5 Ab [Presence] in Serum or Plasma has no method (none stated in -mda5), but is out-of-target (in_target FALSE) with 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 2726,
+      "omop_concept_id": "1761394",
+      "omop_concept_name": "Routine prenatal assessment panel",
+      "reasoning": "Routine prenatal assessment panel bcs -neuvola1 (first maternity clinic prenatal screening bundle)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033521",
+          "reason": "Obstetric 1996 panel - Serum and Blood has 11,350 records if exact 1996 panel components match the Finnish first-visit bundle"
+        }
+      ]
+    },
+    {
+      "row_id": 2727,
+      "omop_concept_id": "1002050",
+      "omop_concept_name": "NUDT15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "NUDT15 gene mutations found [Identifier] bcs -nudt15 and 97.63% non-numeric results with N[1450] ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs gene mutation analysis",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2728,
+      "omop_concept_id": "40762365",
+      "omop_concept_name": "Oxygen content in Arterial blood by calculation",
+      "reasoning": "Oxygen content bcs o2-vol, UNIT % (vol%) and reference_ranges AF[18,23] AM[18,23] ; in Arterial blood bcs prefix ab- (Arterial blood) ; by calculation bcs blood gas ctO2 in vol% (%) is calculated and matches target_unit %",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017569",
+          "reason": "Oxygen content in Arterial blood has no method, but has target_unit mol/L incompatible with UNIT %"
+        }
+      ]
+    },
+    {
+      "row_id": 2729,
+      "omop_concept_id": "40762365",
+      "omop_concept_name": "Oxygen content in Arterial blood by calculation",
+      "reasoning": "Oxygen content bcs o2-vol, UNIT vol% and reference_ranges AF[16,23] AM[16,23] ; in Arterial blood bcs prefix ab- (Arterial blood) ; by calculation bcs blood gas ctO2 in vol% (%) is calculated and matches target_unit %",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2730,
+      "omop_concept_id": "40762365",
+      "omop_concept_name": "Oxygen content in Arterial blood by calculation",
+      "reasoning": "Oxygen content bcs o2-vol and reference_ranges AF[15,23] AM[15,23] (vol% / %) ; in Arterial blood bcs prefix ab- (Arterial blood) ; by calculation bcs blood gas ctO2 in vol% (%) is calculated and matches target_unit %",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2731,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code audit is the standard 10-item Alcohol Use Disorders Identification Test (values 0-8, N[132]); candidate list only includes Alcohol Use Disorders Identification Test for Primary Care score (AUDIT-PC, 5-item subset with different scale) and lacks Total score [AUDIT]",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "36674484",
+          "reason": "Alcohol Use Disorders Identification Test for Primary Care score if this local code specifically records the 5-item AUDIT-PC"
+        }
+      ]
+    },
+    {
+      "row_id": 2732,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-auria10 is a 10 mL blood sample collection order for Auria Biobank",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2733,
+      "omop_concept_id": "4233623",
+      "omop_concept_name": "Molecular genetic test",
+      "reasoning": "Molecular genetic test bcs b-molbiol (generic umbrella code for molecular biology/genetics testing without a named gene); SNOMED chosen because LOINC candidates require a specific gene or targeted mutation method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035792",
+          "reason": "Gene XXX targeted mutation analysis in Blood or Tissue by Molecular genetics method if a LOINC code capturing Blood specimen is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 2734,
+      "omop_concept_id": "3017324",
+      "omop_concept_name": "Toxicology panel - Blood",
+      "reasoning": "Toxicology panel bcs myrkkyv (poison/toxicology screen) ; in Blood bcs prefix b- (Blood)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2735,
+      "omop_concept_id": "3034708",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs nrbc ; [Ratio] bcs UNIT /100leuk (= %) and deciles [0..1] ; in Blood bcs prefix b- (Blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2736,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch [Interpretation] bcs b-sopkoe (sopivuuskoe = blood transfusion compatibility crossmatch, standardly major crossmatch with no method stated)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2737,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: bioneuvola is a biobank sample collection order at a maternity clinic (neuvola)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2738,
+      "omop_concept_id": "4233623",
+      "omop_concept_name": "Molecular genetic test",
+      "reasoning": "Molecular genetic test bcs bm-molbiol (generic umbrella code for molecular biology/genetics testing in bone marrow without a named gene); SNOMED chosen as no generic LOINC concept exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035792",
+          "reason": "Gene XXX targeted mutation analysis in Blood or Tissue by Molecular genetics method if a LOINC placeholder is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 2739,
+      "omop_concept_id": "3004775",
+      "omop_concept_name": "Volume in Urine collected for unspecified duration",
+      "reasoning": "Volume bcs vm (virtsamaara = urine volume), UNIT ml and deciles [297..1100] ; in Urine collected for unspecified duration bcs prefix cu- (Collected/timed urine without fixed 24h duration)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2740,
+      "omop_concept_id": "3004775",
+      "omop_concept_name": "Volume in Urine collected for unspecified duration",
+      "reasoning": "Volume bcs vm (virtsamaara = urine volume) and deciles [282..1165] fitting mL ; in Urine collected for unspecified duration bcs prefix cu- (Collected/timed urine without fixed 24h duration)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2741,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs vm (virtsamaara = urine volume), UNIT ml and deciles [1036..3031] ; of 24 hour Urine bcs prefix du- (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2742,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte cannot be identified with confidence from e-luov-vr (erythrocyte donor/luovuttaja staining?) and no candidate in the list matches donor erythrocyte staining",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2743,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs rdw(ko), UNIT % and deciles [12..14] ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2744,
+      "omop_concept_id": "3021466",
+      "omop_concept_name": "Microscopic observation [Identifier] in Vaginal fluid by Wet preparation",
+      "reasoning": "Microscopic observation [Identifier] bcs fl-fluor (vaginal discharge wet-mount microscopy) ; in Vaginal fluid bcs prefix fl- (Vaginal discharge) ; by Wet preparation bcs standard native fluor microscopy",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2745,
+      "omop_concept_id": "42868674",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs hdl/kol ; [Molar ratio] bcs UNIT % and values [21..47] with SI mmol/L cholesterol ; in Serum or Plasma bcs no specimen stated in the code, standard for lipids",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023884",
+          "reason": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma has 5.1M records and is numerically identical, though Finnish laboratories measure cholesterol in mmol/L (molar)"
+        }
+      ]
+    },
+    {
+      "row_id": 2746,
+      "omop_concept_id": "42868674",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs hdl/kol ; [Molar ratio] bcs standard Finnish SI mmol/L lipid ratio ; in Serum or Plasma bcs no specimen stated in the code, standard for lipids",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023884",
+          "reason": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma has 5.1M records and is numerically identical"
+        }
+      ]
+    },
+    {
+      "row_id": 2747,
+      "omop_concept_id": "42868674",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs hdl/kol. ; [Molar ratio] bcs UNIT % and values [23..50] with SI mmol/L cholesterol ; in Serum or Plasma bcs no specimen stated in the code, standard for lipids",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023884",
+          "reason": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma has 5.1M records and is numerically identical, though Finnish laboratories measure cholesterol in mmol/L (molar)"
+        }
+      ]
+    },
+    {
+      "row_id": 2748,
+      "omop_concept_id": "3022761",
+      "omop_concept_name": "Ku Ab [Presence] in Serum",
+      "reasoning": "Ku Ab bcs ku72/86 ; [Presence] bcs pos_neg_p POS <1%, NEG 90% ; in Serum bcs no specimen stated in the code, standard for autoantibodies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768023",
+          "reason": "Ku Ab [Presence] in Serum or Plasma allows plasma as well as serum"
+        }
+      ]
+    },
+    {
+      "row_id": 2749,
+      "omop_concept_id": "46235833",
+      "omop_concept_name": "Other cells/Leukocytes in Body fluid",
+      "reasoning": "Other cells/Leukocytes bcs muutsol (muut solut) and reference_ranges AF[0,1] AM[0,1] matching quantitative % (target_unit %) ; in Body fluid bcs prefix li- (Cerebrospinal fluid), chosen because the only CSF candidate in the list is [Identifier] rather than quantitative %",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031314",
+          "reason": "Other cells/Leukocytes [Identifier] in Cerebral spinal fluid has the exact CSF specimen, though wrong scale ([Identifier] instead of quantitative %)"
+        }
+      ]
+    },
+    {
+      "row_id": 2750,
+      "omop_concept_id": "3001467",
+      "omop_concept_name": "Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.bone bcs luusto-is (bone isoenzyme) and reference_ranges AF[,66] AM[,77] ; [Enzymatic activity/volume] bcs UNIT u/l and deciles [25..105] ; in Serum or Plasma bcs no specimen stated in the code, standard for ALP",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2751,
+      "omop_concept_id": "42529582",
+      "omop_concept_name": "MDA5 Ab [Presence] in Serum by Line blot",
+      "reasoning": "MDA5 Ab bcs mda5 ; [Presence] bcs pos_neg_p NEG 91% ; in Serum bcs no specimen stated in the code, standard for autoantibodies ; by Line blot bcs only in_target [Presence] candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "646597",
+          "reason": "MDA5 Ab [Presence] in Serum or Plasma has no method (none stated in mda5), but is out-of-target (in_target FALSE) with 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 2752,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "MERS-CoV RNA bcs mers-cov ; [Presence] bcs pos_neg_p NEG 100% ; in Respiratory system specimen bcs no specimen stated in the code, broadest respiratory specimen ; by NAA with probe detection bcs standard PCR assay",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2753,
+      "omop_concept_id": "3041543",
+      "omop_concept_name": "Other cells/Leukocytes in Blood by Manual count",
+      "reasoning": "Other cells/Leukocytes bcs muut,3-osa (mid/other cells in 3-part differential), UNIT % and reference_ranges [2,17] ; in Blood bcs standard CBC diff ; by Manual count bcs only Blood Other cells candidate in list despite 3-osa implying automated 3-part diff",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Doubt: 3-osa denotes an automated 3-part hematology analyzer mid-cell fraction, whereas 3041543 specifies Manual count; automated Other/Mid cells in Blood is missing from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 2754,
+      "omop_concept_id": "1761394",
+      "omop_concept_name": "Routine prenatal assessment panel",
+      "reasoning": "Routine prenatal assessment panel bcs neuvola1 (first maternity clinic prenatal screening bundle)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033521",
+          "reason": "Obstetric 1996 panel - Serum and Blood has 11,350 records if exact 1996 panel components match the Finnish first-visit bundle"
+        }
+      ]
+    },
+    {
+      "row_id": 2755,
+      "omop_concept_id": "1761394",
+      "omop_concept_name": "Routine prenatal assessment panel",
+      "reasoning": "Routine prenatal assessment panel bcs neuvolanay (neuvolanayte = maternity clinic prenatal screening sample bundle)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033521",
+          "reason": "Obstetric 1996 panel - Serum and Blood has 11,350 records if components match"
+        }
+      ]
+    },
+    {
+      "row_id": 2756,
+      "omop_concept_id": "3027184",
+      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
+      "reasoning": "Lupus anticoagulant bcs lupusak. ; [Interpretation] bcs pos_neg_p POS 8%, NEG 75% (83% qualitative) ; in Platelet poor plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2757,
+      "omop_concept_id": "1617160",
+      "omop_concept_name": "Diagnostic audiology results panel",
+      "reasoning": "Diagnostic audiology results panel bcs pt-audio (Patient audiometry investigation panel)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305393",
+          "reason": "Pure tone threshold audiometry panel if pt-audio is specifically pure-tone audiometry"
+        },
+        {
+          "omop_concept_id": "4071702",
+          "reason": "Audiometric test (SNOMED, 511k records) if a non-panel generic concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 2758,
+      "omop_concept_id": "1617160",
+      "omop_concept_name": "Diagnostic audiology results panel",
+      "reasoning": "Diagnostic audiology results panel bcs pt-audio-1 (Patient audiometry investigation panel)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305393",
+          "reason": "Pure tone threshold audiometry panel if pt-audio-1 denotes pure-tone audiometry (aanisaudiometria)"
+        },
+        {
+          "omop_concept_id": "4071702",
+          "reason": "Audiometric test (SNOMED, 511k records) if a generic SNOMED concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 2759,
+      "omop_concept_id": "4058764",
+      "omop_concept_name": "HLA tissue typing",
+      "reasoning": "HLA tissue typing bcs pt-kudsop (kudossopivuus = tissue compatibility / HLA typing); SNOMED chosen because LOINC candidates restrict to single HLA classes or narcolepsy",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2760,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code pt-luustog is nuclear medicine bone scintigraphy (luuston gammakuvaus), whereas candidate list only returned DXA and CT bone density concepts and lacks any nuclear medicine bone scan concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2761,
+      "omop_concept_id": "42529473",
+      "omop_concept_name": "Bone density quantitative measurement by DXA panel",
+      "reasoning": "Bone density quantitative measurement panel bcs pt-luutih2 (luuntiheys 2-site patient panel) ; by DXA bcs standard clinical bone mineral density method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4195803",
+          "reason": "Bone density scan (SNOMED) does not assume DXA method"
+        }
+      ]
+    },
+    {
+      "row_id": 2762,
+      "omop_concept_id": "42529473",
+      "omop_concept_name": "Bone density quantitative measurement by DXA panel",
+      "reasoning": "Bone density quantitative measurement panel bcs pt-luutil2 (likely variant/abbreviation of luutih2, bone density 2-site panel) ; by DXA bcs standard clinical bone mineral density method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4195803",
+          "reason": "Bone density scan (SNOMED) does not assume DXA method"
+        }
+      ]
+    },
+    {
+      "row_id": 2763,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: pt-uvb is ultraviolet B phototherapy treatment (831 sessions across 43 patients), and no candidate represents UVB phototherapy",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2764,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs pujo and reference_ranges [,0.35] ; [Units/volume] bcs pos_neg_p BELOW 82% and deciles [0..4] (censored kU/L) ; in Serum bcs no specimen stated in the code, standard for specific IgE",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2765,
+      "omop_concept_id": "3022761",
+      "omop_concept_name": "Ku Ab [Presence] in Serum",
+      "reasoning": "Ku Ab bcs kuab ; [Presence] bcs suffix -o (Qualitative) and pos_neg_p POS 1%, NEG 98% ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2766,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte cannot be identified from local/garbled code s-kubico (no guess, no values, no reference range, no LongName)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2767,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-kudosab is Finnish general tissue autoantibody screen (kudosvasta-aineet: AMA, ASMA, APCA/ARA), not tissue transglutaminase; candidate list lacks a general Tissue Ab [Presence] in Serum concept",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005932",
+          "reason": "Smooth muscle Ab [Presence] in Serum is only one component of s-kudosab"
+        }
+      ]
+    },
+    {
+      "row_id": 2768,
+      "omop_concept_id": "42529582",
+      "omop_concept_name": "MDA5 Ab [Presence] in Serum by Line blot",
+      "reasoning": "MDA5 Ab bcs mda5 ; [Presence] bcs suffix -o (Qualitative) and pos_neg_p NEG 99% ; in Serum bcs prefix s- (Serum) ; by Line blot bcs only in_target [Presence] candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "646597",
+          "reason": "MDA5 Ab [Presence] in Serum or Plasma has no method (none stated in s-mda5-o), but is out-of-target (in_target FALSE) with 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 2769,
+      "omop_concept_id": "3021387",
+      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
+      "reasoning": "Prolactin bcs prl ; [Units/volume] bcs UNIT mu/l and deciles [126..1284] matching target_unit 10*-3.[iU]/L ; in Serum or Plasma bcs prefix s- (Serum) ; note --post PEG qualifier omitted because candidate list lacks post-precipitation [Units/volume]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760091",
+          "reason": "Prolactin [Mass/volume] in Serum or Plasma --post precipitation captures the bioactive/PEG precipitation qualifier (bio), but has target_unit ug/L incompatible with mu/l"
+        }
+      ]
+    },
+    {
+      "row_id": 2770,
+      "omop_concept_id": "3008401",
+      "omop_concept_name": "Mugwort IgE Ab [Units/volume] in Serum",
+      "reasoning": "Mugwort IgE Ab bcs pujospe (pujo specific IgE) ; [Units/volume] bcs UNIT u/ml and deciles [0.01..2.28] matching target_unit 10*3.[iU]/L ; in Serum bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2771,
+      "omop_concept_id": "40766216",
+      "omop_concept_name": "Nut allergen panel - Serum",
+      "reasoning": "Nut allergen panel bcs pahcome (pahkina = nut, com = component, e = IgE, N[455] with 100% missing numeric values) ; in Serum bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2772,
+      "omop_concept_id": "21492784",
+      "omop_concept_name": "Miscellaneous allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Miscellaneous allergen IgE Ab bcs ruocome (food allergen mix/component IgE without specified mix number) ; [Units/volume] bcs UNIT u/ml and deciles [0.02..1.26] matching target_unit 10*3.[iU]/L ; in Serum bcs prefix s- (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004817",
+          "reason": "Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk if specifically fx5, though mix composition and Multidisk method are not stated in s-ruocome"
+        }
+      ]
+    },
+    {
+      "row_id": 2773,
+      "omop_concept_id": "21492784",
+      "omop_concept_name": "Miscellaneous allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Miscellaneous allergen IgE Ab bcs ruokaer (food allergen IgE without specified mix number) ; [Units/volume] bcs UNIT u/ml, deciles [0.03..0.69] and reference_ranges [,0.35] ; in Serum bcs prefix s- (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004817",
+          "reason": "Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk if specifically fx5, though mix composition and Multidisk method are not stated in s-ruokaer"
+        }
+      ]
+    },
+    {
+      "row_id": 2774,
+      "omop_concept_id": "21492784",
+      "omop_concept_name": "Miscellaneous allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Miscellaneous allergen IgE Ab bcs ruokaer ; [Units/volume] bcs deciles [0.02..1.26], reference_ranges [0,0.35] and pos_neg_p BELOW 64% (quantitative kU/L = U/mL) ; in Serum bcs prefix s- (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004817",
+          "reason": "Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk if specifically fx5, though mix composition and Multidisk method are not stated in s-ruokaer"
+        }
+      ]
+    },
+    {
+      "row_id": 2775,
+      "omop_concept_id": "3013794",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsol (other cells in differential) and UNIT % with deciles [0..12] ; in Synovial fluid bcs prefix sy- (Synovial fluid) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234831",
+          "reason": "Other cells/Leukocytes in Synovial fluid by Manual count matches Other cells wording literally (including non-leukocyte cells) if manual microscopy is assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 2776,
+      "omop_concept_id": "3013794",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs muutsol (other cells in differential) and deciles [0..11] fitting % ; in Synovial fluid bcs prefix sy- (Synovial fluid) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234831",
+          "reason": "Other cells/Leukocytes in Synovial fluid by Manual count matches Other cells wording literally if manual microscopy is assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 2777,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code ts-tupa15 (likely 15-gene tissue tumor panel, tuumoripaneeli 15) has no matching general tissue tumor multigene panel concept in candidate list (only site-specific cancer panels like Lung/GIST/Prostate/Colorectal)",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "4233623",
+          "reason": "Molecular genetic test (SNOMED) is a very broad fallback if any molecular test mapping is acceptable"
+        }
+      ]
+    },
+    {
+      "row_id": 2778,
+      "omop_concept_id": "3042009",
+      "omop_concept_name": "Drugs identified in Urine by Confirmatory method",
+      "reasoning": "Drugs identified bcs huum (drugs of abuse) ; in Urine bcs prefix u- (Urine) ; by Confirmatory method bcs suffix -ct (Confirmation, confirmatory test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2779,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huum ; in Urine bcs prefix u- (Urine) ; by Screen method bcs -su (seulonta = screening)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2780,
+      "omop_concept_id": "3042009",
+      "omop_concept_name": "Drugs identified in Urine by Confirmatory method",
+      "reasoning": "Drugs identified bcs huum ; in Urine bcs prefix u- (Urine) ; by Confirmatory method bcs oct (qualitative confirmatory drug test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305828",
+          "reason": "Drugs of abuse screen W Reflex confirm panel - Urine if u-huumoct represents screen with reflex confirmation"
+        }
+      ]
+    },
+    {
+      "row_id": 2781,
+      "omop_concept_id": "3011288",
+      "omop_concept_name": "Drugs identified in Urine by Screen method Nominal",
+      "reasoning": "Drugs identified Nominal bcs huumtof (broad-spectrum drug identification, pos_neg_p NEG 23%, N[232]) ; in Urine bcs prefix u- (Urine) ; by Screen method bcs TOF-MS broad screening (no Mass spectrometry candidate in list)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042009",
+          "reason": "Drugs identified in Urine by Confirmatory method if LC-TOF-MS is treated as a confirmatory method"
+        },
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Drugs of abuse panel - Urine by Screen method if mapped as a panel order"
+        }
+      ]
+    },
+    {
+      "row_id": 2782,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs liuskakokeet (dipstick tests) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2783,
+      "omop_concept_id": "21491346",
+      "omop_concept_name": "Pathologic casts [#/volume] in Urine by Automated count",
+      "reasoning": "Pathologic casts bcs muulier (non-hyaline/other casts in urine) ; [#/volume] bcs UNIT e6/l and reference_ranges [,1] matching target_unit 10*6/L ; in Urine bcs prefix u- (Urine) ; by Automated count bcs quantized deciles [0..0.13, 0.14, 0.41] characteristic of automated urine flow cytometry",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030467",
+          "reason": "Casts [#/volume] in Urine by Automated count (211k records) if total casts rather than specifically non-hyaline/pathologic casts"
+        }
+      ]
+    },
+    {
+      "row_id": 2784,
+      "omop_concept_id": "21491346",
+      "omop_concept_name": "Pathologic casts [#/volume] in Urine by Automated count",
+      "reasoning": "Pathologic casts bcs muulier (non-hyaline/other casts in urine) ; [#/volume] bcs deciles [0..0.13] and reference_ranges [,1] matching target_unit 10*6/L ; in Urine bcs prefix u- (Urine) ; by Automated count bcs quantized 0.13 x10^6/L step characteristic of automated urine flow cytometry",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030467",
+          "reason": "Casts [#/volume] in Urine by Automated count if total casts rather than pathologic casts"
+        }
+      ]
+    },
+    {
+      "row_id": 2785,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs seulonta(liuskakoe) (dipstick screening) ; in Urine bcs prefix u- (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2786,
+      "omop_concept_id": "40763791",
+      "omop_concept_name": "Oxygen content in Venous blood by calculation",
+      "reasoning": "Oxygen content bcs o2-vol, UNIT % (vol%) and reference_ranges [13,18] ; in Venous blood bcs prefix vb- (Venous blood) ; by calculation bcs blood gas ctO2 in % is calculated and matches target_unit %",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2787,
+      "omop_concept_id": "40767502",
+      "omop_concept_name": "Oxygen content in Mixed venous blood by calculation",
+      "reasoning": "Oxygen content bcs o2-vol, UNIT % (vol%) and reference_ranges [13,18] ; in Mixed venous blood bcs prefix zb- (Finnish zB = mixed venous blood, though prefix_meaning says Central blood) ; by calculation bcs matches target_unit %",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617445",
+          "reason": "Oxygen content in Central venous blood if zb- denotes central rather than mixed venous blood, though its target_unit is mol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 2788,
+      "omop_concept_id": "40767502",
+      "omop_concept_name": "Oxygen content in Mixed venous blood by calculation",
+      "reasoning": "Oxygen content bcs o2-vol (vol%) ; in Mixed venous blood bcs prefix zb- (Finnish zB = mixed venous blood, though prefix_meaning says Central blood) ; by calculation bcs standard calculated vol% (%) concept",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617445",
+          "reason": "Oxygen content in Central venous blood if zb- denotes central rather than mixed venous blood, though its target_unit is mol/L"
+        }
+      ]
+    }
+  ],
+  "reflection": "Most routine chemistry, hematology, blood gas, urine volume/dipstick/drug, and allergen/autoantibody codes in group 59 mapped cleanly. Nine rows were left unmapped for distinct reasons: three non-laboratory codes (`b-auria10` and `bioneuvola` are biobank sample collections, `pt-uvb` is UVB phototherapy), two unidentifiable/opaque codes (`e-luov-vr` and `s-kubico`), and four genuine candidate-list gaps (`audit` only had 5-item AUDIT-PC rather than standard `Total score [AUDIT]`; `pt-luustog` is nuclear medicine bone scintigraphy whereas only DXA/CT bone density concepts were retrieved; `s-kudosab` is general anti-tissue autoantibodies whereas only `Tissue transglutaminase Ab` and single antibodies were retrieved; `ts-tupa15` lacked a generic solid-tumor multigene panel). Notable vocabulary traps in this group included `ab-o2-vol`/`vb-o2-vol`/`zb-o2-vol` where the search favored `Oxygen capacity` or `mol/L` concepts over the correct `Oxygen content ... by calculation` concepts with `target_unit = %`, and `s-prlbio` where the `--post precipitation` candidate was `[Mass/volume]` (`ug/L`) rather than `[Units/volume]` (`10*-3.[iU]/L` matching `mu/l`)."
+}

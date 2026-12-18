@@ -1,0 +1,466 @@
+{
+  "rows": [
+    {
+      "row_id": 1152,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV bcs co+in+rsv in TEST_NAME ; RNA panel bcs multiplex respiratory panel ; in Respiratory system specimen bcs no specimen stated in leading '-' ; by NAA with probe detection bcs standard multiplex method though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "646531",
+          "reason": "Out-of-target Ag panel by Rapid immunoassay if the local test is a point-of-care antigen test rather than NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 1153,
+      "omop_concept_id": "1091136",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen",
+      "reasoning": "Microscopic observation bcs mikr in TEST_NAME ; [Identifier] bcs qualitative microscopy observation with 100% missing values ; in Specimen bcs unspecified x in -mikrx ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012236",
+          "reason": "Wet preparation microscopy if local code refers to wet mount"
+        },
+        {
+          "omop_concept_id": "3003905",
+          "reason": "Smear microscopy if local code refers to stained smear"
+        }
+      ]
+    },
+    {
+      "row_id": 1154,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs d-dimer in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 0.16-1.67 with reference range <=0.5 ; in Blood bcs b- prefix ; by Rapid immunoassay bcs only in-target LOINC Blood D-dimer concept for FEU mg/L",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37209010",
+          "reason": "SNOMED whole blood D-dimer FEU mass concentration with no method specified, matching the <=0.5 mg/l FEU reference range"
+        },
+        {
+          "omop_concept_id": "647499",
+          "reason": "Out-of-target LOINC concept for Immunoassay.FEU in Serum, Plasma or Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 1155,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs dif in b-difmorf ; method unspecified bcs no method stated in code ; in Blood bcs b- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031750",
+          "reason": "Covers the morphology (morf) half of b-difmorf as Smear morphology panel - Blood, since no single LOINC panel covers both differential and morphology"
+        },
+        {
+          "omop_concept_id": "3025662",
+          "reason": "Manual differential panel - Blood, as combined diff+morphology orders typically involve manual smear review"
+        }
+      ]
+    },
+    {
+      "row_id": 1156,
+      "omop_concept_id": "42870366",
+      "omop_concept_name": "Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay",
+      "reasoning": "Fibrin D-dimer bcs fidd in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles 0.1-1 ; in Blood bcs b- prefix ; by Rapid immunoassay bcs trailing p (pikatesti) in b-fiddp",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1157,
+      "omop_concept_id": "40485063",
+      "omop_concept_name": "Detection of factor V Leiden mutation and prothrombin G20210A mutation",
+      "reasoning": "Factor V Leiden and prothrombin G20210A bcs fv and fii in b-fvfii-d ; detection bcs suffix -d (DNA test) and pos_neg_p POS 9% NEG 71% ; no LOINC candidate covers both mutations together",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092115",
+          "reason": "LOINC Hereditary thrombosis disorders multigene analysis in Blood by Molecular genetics method, though broader than just FV and FII"
+        }
+      ]
+    },
+    {
+      "row_id": 1158,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in b-inrvieri ; in Blood bcs b- prefix ; by Coagulation assay bcs all LOINC INR concepts carry this method",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1159,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Blood chimerism ratio or molecular genetics chimerism concept; candidate 3964788 is a Plasma cell-free DNA by Sequencing panel (wrong specimen, method, and scale) and 645983 is Clonal frequency",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1160,
+      "omop_concept_id": "46236730",
+      "omop_concept_name": "Fetal RhD antigen in Plasma cell-free DNA by MS.MALDI-TOF",
+      "reasoning": "Fetal RhD bcs sikiörh in b-sikiörh and POS 60% NEG 31% ; in Plasma cell-free DNA and by MS.MALDI-TOF bcs only in-target LOINC fetal RhD concept in candidates despite b- prefix and likely PCR method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen (Blood vs Plasma cell-free DNA) and method (MS.MALDI-TOF vs PCR) do not match standard Finnish B-SikiöRh testing"
+        },
+        {
+          "omop_concept_id": "3034603",
+          "reason": "RHD gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal matches Blood and molecular method, though not fetal-specific"
+        }
+      ]
+    },
+    {
+      "row_id": 1161,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in cp-inr-hy and deciles 1.7-3.5 ; in Capillary blood bcs cp- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1162,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in cp-inr-vt, analyte_meaning Tromboplastiiniaika, vieritutkimus, and deciles 1.6-3.4 ; in Capillary blood bcs cp- prefix ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1163,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in crp-vieri ; [Mass/volume] bcs deciles 6-103, reference range 0-10, and BELOW 35% indicating ordinary CRP in mg/l ; in Serum, Plasma or Blood bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Adds by Rapid immunoassay which may reflect vieri (point-of-care test), though vieri does not specify immunoassay"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Capillary blood is a common specimen for point-of-care CRP, though not stated in code"
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "High-usage Serum or Plasma CRP concept if Blood is not needed"
+        }
+      ]
+    },
+    {
+      "row_id": 1164,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in crpvieri ; [Mass/volume] bcs UNIT mg/l and deciles 4-94 ; in Serum, Plasma or Blood bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Adds by Rapid immunoassay which may reflect vieri (point-of-care test)"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Capillary blood is common for POC CRP, though not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 1165,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in crpvieri ; [Mass/volume] bcs deciles 1.3-24 with BELOW 79% (left-censored ordinary POC CRP in mg/l) ; in Serum, Plasma or Blood bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Adds by Rapid immunoassay which may reflect vieri (point-of-care test)"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Capillary blood is common for POC CRP, though not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 1166,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in crpvieritesti ; [Mass/volume] bcs UNIT mg/l and deciles 2.2-96 ; in Serum, Plasma or Blood bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Adds by Rapid immunoassay which may reflect vieritesti (point-of-care test)"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Capillary blood is common for POC CRP, though not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 1167,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in crpvieritesti ; [Mass/volume] bcs deciles 1.3-49 with BELOW 45% (left-censored ordinary POC CRP in mg/l) ; in Serum, Plasma or Blood bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Adds by Rapid immunoassay which may reflect vieritesti (point-of-care test)"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Capillary blood is common for POC CRP, though not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 1168,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV bcs cv19+inf+rs in cv19infrs ; RNA panel bcs multiplex panel ; in Respiratory system specimen bcs no specimen prefix in code ; by NAA with probe detection bcs standard multiplex method though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "646531",
+          "reason": "Out-of-target Ag panel by Rapid immunoassay if the local test is a rapid antigen test"
+        }
+      ]
+    },
+    {
+      "row_id": 1169,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 Ag bcs cv19 in cv19vieri ; [Presence] bcs pos_neg_p NEG 97% ; in Respiratory system specimen bcs no specimen stated in code ; by Rapid immunoassay bcs vieri (point-of-care rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "706163",
+          "reason": "SARS-CoV-2 RNA [Presence] in Respiratory system specimen by NAA with probe detection if cv19vieri denotes a rapid point-of-care PCR test"
+        },
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Specifically Upper respiratory specimen if restricted to nasopharyngeal/nasal swabs"
+        }
+      ]
+    },
+    {
+      "row_id": 1170,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in hba1cvieri and deciles 38-72 mmol/mol ; in Blood bcs standard specimen for HbA1c ; note [Moles/mole] LOINC concept is absent from candidates so mapped to base HbA1c/Hb.total concept",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is mmol/mol (IFCC substance ratio), whereas 3004410 has target_unit % (NGSP); the exact [Moles/mole] concept was not retrieved in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 1171,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hbvieri ; [Mass/volume] bcs UNIT g/l and deciles 96-149 ; in Blood bcs standard Hb specimen with no capillary qualifier stated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006184",
+          "reason": "Capillary blood if POC hemoglobin is specifically measured from capillary samples, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1172,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in inr-vieri, deciles 1.8-3.4, and reference range 0.8-3.5 ; in Blood bcs no capillary prefix stated ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051593",
+          "reason": "Capillary blood if this POC INR test is performed specifically on capillary samples, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1173,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in inrvieri, UNIT inr, and deciles 1.8-3.3 ; in Blood bcs no capillary prefix stated ; by Coagulation assay bcs standard LOINC method for INR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051593",
+          "reason": "Capillary blood if this POC INR test is performed specifically on capillary samples, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1174,
+      "omop_concept_id": "36203320",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and RSV bcs inf+rsv in np-pinfrsv ; Upper respiratory specimen bcs np- (nasopharynx) ; RNA panel by NAA with probe detection bcs only in-target concept covering both Influenza A/B and RSV without SARS-CoV-2",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The p in np-pinfrsv denotes a rapid test (pikatesti), which may be an Ag rapid immunoassay panel rather than NAA; no Influenza A/B + RSV Ag rapid immunoassay panel is in candidates"
+        },
+        {
+          "omop_concept_id": "21492987",
+          "reason": "Upper respiratory Rapid immunoassay Ag panel, but missing RSV"
+        }
+      ]
+    },
+    {
+      "row_id": 1175,
+      "omop_concept_id": "36033641",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 Ag bcs kor in np-pkorsi ; [Presence] bcs qualitative test_outcome A[1483] ; in Upper respiratory specimen bcs np- (nasopharynx) ; by Rapid immunoassay bcs p (pikatesti)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "723477",
+          "reason": "Respiratory system specimen (more general specimen, much higher record count)"
+        },
+        {
+          "omop_concept_id": "586526",
+          "reason": "SARS-CoV-2 RNA [Presence] in Nasopharynx by NAA if p refers to rapid PCR rather than rapid antigen"
+        }
+      ]
+    },
+    {
+      "row_id": 1176,
+      "omop_concept_id": "3016407",
+      "omop_concept_name": "Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Fibrinogen bcs fibr in p-fibr. ; [Mass/volume] bcs UNIT g/l, deciles 2.1-5, and reference range 2-4 ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard Clauss method for P-Fibr",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052964",
+          "reason": "Coagulation.derived method with target_unit g/L if locally derived from PT rather than Clauss assay"
+        },
+        {
+          "omop_concept_id": "37208754",
+          "reason": "SNOMED methodless Fibrinogen mass concentration in plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 1177,
+      "omop_concept_id": "3051714",
+      "omop_concept_name": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "reasoning": "Fibrin D-dimer FEU bcs fidd in p-fidd-lb and deciles 0.2-1.7 with A[305] consistent with 0.5 mg/l FEU cutoff ; [Mass/volume] bcs UNIT mg/l ; in Platelet poor plasma bcs p- prefix ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1178,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII activity actual/normal bcs fviii in p-fviii., UNIT %, deciles 100-344, and reference range 60-160 ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard one-stage assay for P-FVIII",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1179,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII activity actual/normal bcs fviii in p-fviii., deciles 102-275, and reference range 60-160 (%) ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard one-stage assay for P-FVIII",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1180,
+      "omop_concept_id": "3020066",
+      "omop_concept_name": "Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Coagulation factor XIII activity actual/normal bcs fxiii in p-fxiii., UNIT %, deciles 69-147, and reference range 76-156 ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs standard assay for P-FXIII activity and only LOINC FXIII activity candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013178",
+          "reason": "Factor XIII Ag by Immunoassay if antigen rather than activity is measured, though code lacks -Ag suffix"
+        }
+      ]
+    },
+    {
+      "row_id": 1181,
+      "omop_concept_id": "1616554",
+      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
+      "reasoning": "Liver fibrosis score Calculated by FIB4 bcs fib-4 in pt-fib-4, deciles 0.55-2.38, and reference range <=2.67 ; in Serum bcs only numeric LOINC FIB-4 score concept in candidates despite pt- (Patient) prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36714577",
+          "reason": "SNOMED Fibrosis-4 index without Serum specimen, matching the pt- (Patient) prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 1182,
+      "omop_concept_id": "4229709",
+      "omop_concept_name": "Cardiac tissue perfusion status",
+      "reasoning": "Cardiac tissue perfusion status bcs syd (heart) + per (perfusion) in pt-sydperq and pt- (Patient) prefix ; no LOINC general myocardial perfusion interpretation concept in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42528821",
+          "reason": "Cardiac summed score panel Myocardium SPECT if pt-sydperq specifically orders a SPECT summed score panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1183,
+      "omop_concept_id": "3048882",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus agalactiae bcs strb in strbvieri ; [Presence] bcs pos_neg_p NEG 82% ; in Specimen bcs no specimen stated in code ; DNA by NAA with probe detection bcs standard Finnish delivery-ward GBS POC test (vieri)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022008",
+          "reason": "Streptococcus agalactiae Ag [Presence] in Specimen if strbvieri is a rapid antigen test rather than rapid NAAT"
+        },
+        {
+          "omop_concept_id": "1091604",
+          "reason": "Streptococcus agalactiae DNA [Presence] in Specimen by Molecular genetics method (less specific method)"
+        }
+      ]
+    },
+    {
+      "row_id": 1184,
+      "omop_concept_id": "43055190",
+      "omop_concept_name": "Macrophages [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Macrophages bcs makrof in u-makrof. ; in Urine sediment bcs u- prefix ; [#/area] by Microscopy high power field bcs only Macrophages in Urine concept in candidates, though no unit or values are present",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040478",
+          "reason": "Histiocytes [Presence] in Urine sediment by Light microscopy if reported qualitatively as presence/absence"
+        },
+        {
+          "omop_concept_id": "3027359",
+          "reason": "Monocytes/Leukocytes in Urine if reported as percentage of leukocytes"
+        }
+      ]
+    },
+    {
+      "row_id": 1185,
+      "omop_concept_id": "40761545",
+      "omop_concept_name": "Erythrocytes.dysmorphic [Presence] in Urine sediment by Light microscopy",
+      "reasoning": "Erythrocytes.dysmorphic bcs morf in u-morf-o ; [Presence] bcs -o suffix and pos_neg_p NEG 98% ; in Urine sediment bcs u- prefix ; by Light microscopy bcs standard method for urine erythrocyte morphology",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most rows in group 26 mapped cleanly, especially the coagulation tests (`b-fiddp`, `cp-inr-hy`, `cp-inr-vt`, `p-fibr.`, `p-fidd-lb`, `p-fviii.`, `p-fxiii.`), hemoglobin (`hbvieri`), and urine dysmorphic erythrocytes (`u-morf-o`). One row (`1159`, `b-mkimer`) was left unmapped because the candidate pool lacked a Blood chimerism quantitative/ratio concept, returning only a Plasma cell-free DNA sequencing panel (`3964788`) and clonal frequency (`645983`). Several other rows had partial gaps in the candidate list: `1170` (`hba1cvieri` in `mmol/mol`) lacked the `[Moles/mole]` HbA1c LOINC concept (despite `loinc_name_guess` naming it), forcing a low-certainty fallback to `3004410` (`target_unit=%`); `1174` (`np-pinfrsv`) lacked an Influenza A/B + RSV rapid antigen panel, forcing fallback to the RNA NAA panel `36203320`; `1160` (`b-sikiörh`) only had a MALDI-TOF plasma cfDNA concept (`46236730`); and `1155` (`b-difmorf`) combines differential and smear morphology into one local order with no single combined LOINC panel. Finally, for the five `crpvieri` / `crp-vieri` / `crpvieritesti` rows (`1163`-`1167`), the candidate list included `1091617` (`Serum, Plasma or Blood`) and `1469985` (`by Rapid immunoassay`), both with zero OHDSI record counts, making it ambiguous whether POC CRP (`vieri`) should take the methodless concept or `by Rapid immunoassay`."
+}

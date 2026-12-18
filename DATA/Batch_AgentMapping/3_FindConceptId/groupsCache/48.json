@@ -1,0 +1,532 @@
+{
+  "rows": [
+    {
+      "row_id": 2174,
+      "omop_concept_id": "3021162",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Specimen",
+      "reasoning": "Amylase bcs amyl in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 41-7634 ; in Specimen bcs no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012133",
+          "reason": "High value deciles 41-7634 u/l point to a non-serum body or drainage fluid rather than serum or urine"
+        }
+      ]
+    },
+    {
+      "row_id": 2175,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs artkaas (valtimoverikaasut) in TEST_NAME and 100% missing values ; in Arterial blood bcs ab prefix and art in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2176,
+      "omop_concept_id": "3035062",
+      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 1 bcs afosmaksa1 in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref AF[0,68] ; in Serum or Plasma bcs no specimen stated in the code but standard for ALP isoenzymes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2177,
+      "omop_concept_id": "3036185",
+      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver 2 bcs afosmaksa2 in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref AF[0,12] ; in Serum or Plasma bcs no specimen stated in the code but standard for ALP isoenzymes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2178,
+      "omop_concept_id": "1091762",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 1 globulin bcs alfa-1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 1.5-3.8 ; in Serum or Plasma bcs no specimen stated in the code but values fit serum protein fraction ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015322",
+          "reason": "Alpha-1 globulin is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
+        }
+      ]
+    },
+    {
+      "row_id": 2179,
+      "omop_concept_id": "1092292",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 2 globulin bcs alfa-2 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 5.2-8.8 ; in Serum or Plasma bcs no specimen stated in the code but values fit serum protein fraction ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005229",
+          "reason": "Alpha-2 globulin is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
+        }
+      ]
+    },
+    {
+      "row_id": 2180,
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amylaasi in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 30-97 ; in Serum or Plasma bcs no specimen stated in the code but ref AF[25,120] AM[25,120] matches serum/plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2181,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list is missing Galactose [Moles/volume] in Blood required by b-gal (B -Galaktoosi) with UNIT mmol/l; candidate 3007783 is Mass/volume, 3010316 is Serum or Plasma, and 3050954 is DBS",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2182,
+      "omop_concept_id": "3016750",
+      "omop_concept_name": "Collection duration of Urine",
+      "reasoning": "Collection duration bcs aika(s) in TEST_NAME and deciles 25080-36000 s (7-10 h) ; of Urine bcs cu (Collected urine) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2183,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs elast1 and LongName F -Elastaasi 1 ; [Mass/mass] bcs UNIT ug/g and ref >=200 ; in Stool bcs f prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2184,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs elast1 and LongName F -Elastaasi 1 ; [Mass/mass] bcs ref >=200 and pos_neg_p ABOVE 69% BELOW 22% (censored quantitative numbers) ; in Stool bcs f prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2185,
+      "omop_concept_id": "1260014",
+      "omop_concept_name": "Dementia evaluation panel - Cerebral spinal fluid",
+      "reasoning": "Dementia evaluation panel bcs alzheim in TEST_NAME and 100% missing values ; in Cerebral spinal fluid bcs li prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Exact Alzheimer CSF biomarker panel (Abeta42, Tau, p-Tau) is not in the candidate list; 1260014 is a broader dementia evaluation panel"
+        },
+        {
+          "omop_concept_id": "1616462",
+          "reason": "Names Alzheimer's risk panel in CSF, though it specifies Apolipoprotein E rather than Tau"
+        }
+      ]
+    },
+    {
+      "row_id": 2186,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albkrea in TEST_NAME ; [Ratio] bcs UNIT mg/mmol matching target_unit g/mol and ref <3.5/<2.5 ; in Urine bcs nu (night urine) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2187,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albkrea in TEST_NAME ; [Ratio] bcs ref AF[,3.5] AM[,2.5] (mg/mmol = g/mol) and BELOW 50% ; in Urine bcs nu (night urine) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2188,
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amyl and LongName P -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 26-104 ; in Serum or Plasma bcs p prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2189,
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amyl and LongName P -Amylaasi ; [Enzymatic activity/volume] bcs ref [25,120] and BELOW 17% ; in Serum or Plasma bcs p prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2190,
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amylaasi in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref [25,120] ; in Serum or Plasma bcs p prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2191,
+      "omop_concept_id": "3038606",
+      "omop_concept_name": "aPTT.lupus insensitive in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT.lupus insensitive bcs fs (Actin FS lupus-insensitive APTT paired with fsl in LA testing) in TEST_NAME ; in Platelet poor plasma bcs p prefix ; by Coagulation assay bcs standard method for aPTT",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018677",
+          "reason": "Plain aPTT without lupus-insensitive qualifier if P-FS is used as routine aPTT"
+        }
+      ]
+    },
+    {
+      "row_id": 2192,
+      "omop_concept_id": "3023878",
+      "omop_concept_name": "aPTT.inhibitor sensitive in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT.inhibitor sensitive bcs fsl (Actin FSL lupus/inhibitor-sensitive APTT) in TEST_NAME ; [Time] bcs UNIT s and deciles 24-34 ; in Platelet poor plasma bcs p prefix ; by Coagulation assay bcs standard method for aPTT",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018677",
+          "reason": "Plain aPTT in Platelet poor plasma if inhibitor-sensitive qualifier is not preserved"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact aPTT.lupus sensitive in Platelet poor plasma without Control or post-heparin-neutralization qualifiers is absent from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 2193,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks aPTT.lupus sensitive/aPTT.lupus insensitive [Ratio] for p-fsl/fs; 46235692 specifies excess phospholipid (different confirm method) and 3048518/40766287 are patient/normal control ratios",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2194,
+      "omop_concept_id": "3045209",
+      "omop_concept_name": "Lutropin/Follitropin [Ratio] in Serum or Plasma",
+      "reasoning": "Lutropin/Follitropin bcs lh/fsh in TEST_NAME ; [Ratio] bcs deciles 0.5-2.8 ; in Serum or Plasma bcs p prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2195,
+      "omop_concept_id": "3015401",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Amylase bcs amyl and LongName Pf-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 12-64 ; in Pleural fluid bcs pf prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2196,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list is missing Alkaline phosphatase.macromolecular for s-afmakro; 3036185 (liver 2) and 3007970 (bile) are related electrophoresis fractions but do not state macromolecular",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2197,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list is missing Alkaline phosphatase.macromolecular for s-afmakro; 3036185 (liver 2) and 3007970 (bile) are related electrophoresis fractions but do not state macromolecular",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2198,
+      "omop_concept_id": "3035400",
+      "omop_concept_name": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver bcs afmaksa in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref <=71 ; in Serum or Plasma bcs s prefix ; no heat stability or numbered subfraction stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2199,
+      "omop_concept_id": "3035400",
+      "omop_concept_name": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.liver bcs afmaksa in TEST_NAME ; [Enzymatic activity/volume] bcs deciles 33-240 and ref <=71 matching U/L ; in Serum or Plasma bcs s prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2200,
+      "omop_concept_id": "3020013",
+      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal bcs afsuol1 (suoli = intestine) in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref <=13 ; in Serum or Plasma bcs s prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies intestinal isoform 1 (afsuol1), which is absent from the candidate list; 3020013 is total intestinal ALP"
+        }
+      ]
+    },
+    {
+      "row_id": 2201,
+      "omop_concept_id": "42870305",
+      "omop_concept_name": "Alkaline phosphatase.intestinal 2 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal 2 bcs afsuol2 in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref <=13 ; in Serum or Plasma bcs s prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2202,
+      "omop_concept_id": "42870306",
+      "omop_concept_name": "Alkaline phosphatase.intestinal 3 [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase.intestinal 3 bcs afsuol3 in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref <=13 ; in Serum or Plasma bcs s prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2203,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs albu in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 35-46.8 ; in Serum or Plasma bcs s prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2204,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs album in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 31.1-44 ; in Serum or Plasma bcs s prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028286",
+          "reason": "S-Album in Finland is frequently the albumin fraction of serum protein electrophoresis"
+        }
+      ]
+    },
+    {
+      "row_id": 2205,
+      "omop_concept_id": "3027953",
+      "omop_concept_name": "Aldolase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aldolase bcs aldol and LongName S -Aldolaasi ; [Enzymatic activity/volume] bcs UNIT u/l and ref 1.5-7.6 ; in Serum or Plasma bcs s prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2206,
+      "omop_concept_id": "3027953",
+      "omop_concept_name": "Aldolase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aldolase bcs aldol and LongName S -Aldolaasi ; [Enzymatic activity/volume] bcs deciles 2.9-9.7 and ref <=6/<=8 matching U/L ; in Serum or Plasma bcs s prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2207,
+      "omop_concept_id": "1091762",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 1 globulin bcs alfa-1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 2.1-4.1 ; in Serum or Plasma bcs s prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015322",
+          "reason": "S-Alfa-1 is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
+        }
+      ]
+    },
+    {
+      "row_id": 2208,
+      "omop_concept_id": "1092292",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 2 globulin bcs alfa-2 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 5.5-9.3 ; in Serum or Plasma bcs s prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005229",
+          "reason": "S-Alfa-2 is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
+        }
+      ]
+    },
+    {
+      "row_id": 2209,
+      "omop_concept_id": "1091762",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 1 globulin bcs alfa1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 1.5-3.1 ; in Serum or Plasma bcs s prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015322",
+          "reason": "S-Alfa1 is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
+        }
+      ]
+    },
+    {
+      "row_id": 2210,
+      "omop_concept_id": "1092292",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 2 globulin bcs alfa2 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 5.7-9.4 ; in Serum or Plasma bcs s prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005229",
+          "reason": "S-Alfa2 is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
+        }
+      ]
+    },
+    {
+      "row_id": 2211,
+      "omop_concept_id": "43533860",
+      "omop_concept_name": "Galactose-alpha-1,3-galactose (Alpha-Gal) IgE Ab [Units/volume] in Serum",
+      "reasoning": "Galactose-alpha-1,3-galactose (Alpha-Gal) IgE Ab bcs alfgale in TEST_NAME ; [Units/volume] bcs UNIT u/ml (= kU/L) and deciles 0-0.07 ; in Serum bcs s prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2212,
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amyl and LongName S -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 33-91 ; in Serum or Plasma bcs s prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2213,
+      "omop_concept_id": "3011912",
+      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/a1 in TEST_NAME ; [Mass Ratio] bcs UNIT ratio and deciles 0.39-0.92 with ref <=0.6 ; in Serum or Plasma bcs s prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2214,
+      "omop_concept_id": "3011912",
+      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/a1 in TEST_NAME ; [Mass Ratio] bcs suhde (ratio) and deciles 0.38-0.89 ; in Serum or Plasma bcs s prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2215,
+      "omop_concept_id": "3011912",
+      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/apoa1 in TEST_NAME ; [Mass Ratio] bcs suhde, UNIT ratio, and deciles 0.38-0.84 ; in Serum or Plasma bcs s prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2216,
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs amyl and LongName Se-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 8-8901 ; in Body fluid bcs se (Secretion) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2217,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs alb in TEST_NAME ; [Presence] bcs -0 (qualitative suffix -O) and pos_neg_p POS 10% NEG 90% ; in Urine bcs u prefix ; no test strip method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2218,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs alb/kre in TEST_NAME ; [Ratio] bcs UNIT mg/mmol (= g/mol) and ref <=3 ; in Urine bcs u prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2219,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs alb/kre in TEST_NAME ; [Ratio] bcs ref AF[,3] AM[,3] (mg/mmol = g/mol) and BELOW 78% ; in Urine bcs u prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2220,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs alb/krea in TEST_NAME ; [Ratio] bcs UNIT mg/mmol (= g/mol) and ref AM[0,2.5] ; in Urine bcs u prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2221,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs alb/krea in TEST_NAME ; [Ratio] bcs ref AF[0,3.5] AM[0,2.5] (mg/mmol = g/mol) and BELOW 27% ; in Urine bcs u prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2222,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albkrea in TEST_NAME ; [Ratio] bcs UNIT mg/mmol (= g/mol) and ref <=3.5/<=2.5 ; in Urine bcs u prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2223,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs albkrea in TEST_NAME ; [Ratio] bcs deciles 0.4-37.6, ref <=3.5/<=2.5 (mg/mmol = g/mol), and BELOW 55% ; in Urine bcs u prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2224,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs alvhu4a (alustava huumeseulonta, 4 drugs) in TEST_NAME ; in Urine bcs u prefix ; by Screen method bcs alv (alustava)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED qualitative screening test fits NEG 74% reported directly on this code"
+        },
+        {
+          "omop_concept_id": "3011288",
+          "reason": "Nominal screen result if identified drugs are reported"
+        }
+      ]
+    },
+    {
+      "row_id": 2225,
+      "omop_concept_id": "40768439",
+      "omop_concept_name": "Drugs of abuse 5 panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse 5 panel bcs alvhu5b (alustava huumeseulonta, 5 drugs) in TEST_NAME ; in Urine bcs u prefix ; by Screen method bcs alv (alustava)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Generic urine drugs of abuse screen panel"
+        },
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED qualitative screening test fits NEG 58% reported directly on this code"
+        }
+      ]
+    },
+    {
+      "row_id": 2226,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs alvhu6a (alustava huumeseulonta, 6 drugs) in TEST_NAME ; in Urine bcs u prefix ; by Screen method bcs alv (alustava)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED qualitative screening test fits POS <1% NEG 45% reported directly on this code"
+        },
+        {
+          "omop_concept_id": "3011288",
+          "reason": "Nominal screen result if identified drugs are reported"
+        }
+      ]
+    },
+    {
+      "row_id": 2227,
+      "omop_concept_id": "3017315",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Urine",
+      "reasoning": "Amylase bcs amyl and LongName U -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 40-543 ; in Urine bcs u prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 48, 49 of 54 rows could be mapped, with most routine chemistry tests (amylases, albumin/creatinine ratios in mg/mmol matching `3020682` with `target_unit` `g/mol`, aldolase, ApoB/ApoA1 ratios, fecal elastase, alpha-gal IgE, ALP liver/intestinal isoenzymes, and LH/FSH ratio) mapping cleanly. Five rows were left unmapped due to candidate gaps: `b-gal` (2181) lacked `Galactose [Moles/volume] in Blood` (only Mass/volume in Blood and Moles/volume in Serum/DBS/Urine were retrieved); `p-fsl/fs` (2193) lacked an `aPTT.lupus sensitive / aPTT.lupus insensitive` ratio without excess phospholipid or control-plasma qualifiers; and `s-afmakro` (2196, 2197) lacked a macromolecular ALP concept. For `p-fs` (2191) and `p-fsl` (2192), the earlier pass guessed plain `aPTT` for `p-fs` and `aPTT.lupus sensitive` (which only returned Control/post-heparin-neutralization variants), whereas `aPTT.lupus insensitive` (`3038606`) and `aPTT.inhibitor sensitive` (`3023878`) fit the Finnish Actin FS/FSL lupus anticoagulant pair. Similarly, `u-alvhu4a`/`5b`/`6a` (2224-2226) had `NEG` text results reported directly on preliminary multi-drug screen panel codes, leaving ambiguity between LOINC screen panels and a single qualitative screening test."
+}

@@ -1,0 +1,161 @@
+{
+  "rows": [
+    {
+      "row_id": 4270,
+      "loinc_name_guess": "Drugs of abuse screen panel"
+    },
+    {
+      "row_id": 4271,
+      "loinc_name_guess": "Fetal chromosomal aneuploidy cell-free DNA panel - Blood"
+    },
+    {
+      "row_id": 4272,
+      "loinc_name_guess": "Drugs of abuse [Presence] by Screen method"
+    },
+    {
+      "row_id": 4273,
+      "loinc_name_guess": "Maternal age related risk for fetal chromosomal aneuploidy"
+    },
+    {
+      "row_id": 4274,
+      "loinc_name_guess": "Celiac disease screening panel"
+    },
+    {
+      "row_id": 4275,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 4276,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 4277,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 4278,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 4279,
+      "loinc_name_guess": "Celiac disease screening panel - Serum"
+    },
+    {
+      "row_id": 4280,
+      "loinc_name_guess": "Celiac disease screening panel - Serum"
+    },
+    {
+      "row_id": 4281,
+      "loinc_name_guess": "Celiac disease screening panel - Serum"
+    },
+    {
+      "row_id": 4282,
+      "loinc_name_guess": "Celiac disease screening panel - Serum"
+    },
+    {
+      "row_id": 4283,
+      "loinc_name_guess": "First trimester fetal aneuploidy maternal serum screen panel - Serum"
+    },
+    {
+      "row_id": 4284,
+      "loinc_name_guess": "First trimester fetal aneuploidy maternal serum screen panel - Serum"
+    },
+    {
+      "row_id": 4285,
+      "loinc_name_guess": "First trimester fetal aneuploidy maternal serum screen panel - Serum"
+    },
+    {
+      "row_id": 4286,
+      "loinc_name_guess": "First trimester fetal aneuploidy maternal serum screen panel - Serum"
+    },
+    {
+      "row_id": 4287,
+      "loinc_name_guess": "Second trimester fetal aneuploidy maternal serum screen panel - Serum"
+    },
+    {
+      "row_id": 4288,
+      "loinc_name_guess": "Prenatal infection screening panel - Serum"
+    },
+    {
+      "row_id": 4289,
+      "loinc_name_guess": "Bacteria [#/volume] in Urine"
+    },
+    {
+      "row_id": 4290,
+      "loinc_name_guess": "Phencyclidine [Presence] in Urine by Screen method"
+    },
+    {
+      "row_id": 4291,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine by Screen method"
+    },
+    {
+      "row_id": 4292,
+      "loinc_name_guess": "Drugs of abuse and therapeutic drugs [Presence] in Urine by Screen method"
+    },
+    {
+      "row_id": 4293,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 4294,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 4295,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 4296,
+      "loinc_name_guess": "Leukocytes [#/volume] in Urine"
+    },
+    {
+      "row_id": 4297,
+      "loinc_name_guess": "Methadone [Presence] in Urine by Screen method"
+    },
+    {
+      "row_id": 4298,
+      "loinc_name_guess": "Opiates [Presence] in Urine by Screen method"
+    },
+    {
+      "row_id": 4299,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 4300,
+      "loinc_name_guess": "Blood [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 4301,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 4302,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 4303,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 4304,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 4305,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 4306,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 4307,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 4308,
+      "loinc_name_guess": "Prenatal screening panel"
+    }
+  ],
+  "reflection": "This group contains many screening panels (urinalysis dipstick, celiac, prenatal trisomy/NIPT, drug screens) alongside individual sub-analytes (`u-seulonta,bld`/`glu`/`ket`/`leu`/`nit`/`ph`/`pro`). Several data issues stand out: (1) `p-vrab-o` (row 4277) carries a non-physical placeholder unit `estimate` (3% share), and `u-kemseul` (row 4294) carries `form` (0% share) with mixed numeric sub-results (specific gravity 1.015-1.02, pH 5-6.5, ordinal grades 0-2) dumped under the panel code; (2) `u-seulonta` sub-tests clearly represent dipstick tests based on 0.5-step pH values and ordinal 1-3/1-4 deciles paired with high POS/NEG shares, though LOINC splits dipstick blood into `Blood` vs `Hemoglobin` vs `Erythrocytes`; (3) local or compound codes like `(alv)huumeseulonta6a`, `ikäriski/sikiönkehityshäiriöidenseulonta`, and `äitiysneuvoloidenseulontatutkimus` lack specimen prefixes and could represent either an overall summary/risk item or a multi-test bundle, so knowing whether sub-results were reported separately in Kanta would disambiguate panel vs single-observation codes."
+}

@@ -1,0 +1,390 @@
+{
+  "rows": [
+    {
+      "row_id": 5695,
+      "omop_concept_id": "3033799",
+      "omop_concept_name": "Differential panel - Peritoneal fluid",
+      "reasoning": "Differential panel bcs diffi and erittelylaskenta ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5696,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs diffi and erittelylaskenta ; method unspecified bcs no method stated in code ; in Blood bcs prefix b- (Blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5697,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs erittelylaskenta ; method unspecified bcs no method stated in code ; in Blood bcs prefix b- (Blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5698,
+      "omop_concept_id": "37174417",
+      "omop_concept_name": "Differential count of white blood cells by manual method",
+      "reasoning": "Differential count of white blood cells bcs leukosyytit,erittelylaskenta and b- prefix ; by manual method bcs mikrosk. (microscopy)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870588",
+          "reason": "LOINC blood differential panel, but drops the manual microscopy method stated by mikrosk."
+        },
+        {
+          "omop_concept_id": "40760892",
+          "reason": "LOINC manual differential in Blood, but adds CBC which is not in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5699,
+      "omop_concept_id": "37174417",
+      "omop_concept_name": "Differential count of white blood cells by manual method",
+      "reasoning": "Differential count of white blood cells bcs leukosyytit,erittelylaskenta and b- prefix ; by manual method bcs mikroskopointi (microscopy)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870588",
+          "reason": "LOINC blood differential panel, but drops the manual microscopy method stated by mikroskopointi"
+        },
+        {
+          "omop_concept_id": "40760892",
+          "reason": "LOINC manual differential in Blood, but adds CBC which is not in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5700,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs erittelylaskenta ; method unspecified bcs no method stated ; in Blood bcs prefix b- (Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "osa (part/subtest) may indicate a subset or local component marker rather than the full panel"
+        }
+      ]
+    },
+    {
+      "row_id": 5701,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs erittelylaskenta,osuudet (differential proportions) ; method unspecified bcs no method stated ; in Blood bcs prefix b- (Blood)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5702,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs erittelylaskenta ; method unspecified bcs no method stated ; in Blood bcs prefix b- and veri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5703,
+      "omop_concept_id": "40760142",
+      "omop_concept_name": "Auto Differential panel - Blood",
+      "reasoning": "Auto Differential panel bcs erittelylaskenta,koneellinen (automated) ; in Blood bcs prefix b- (Blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5704,
+      "omop_concept_id": "37174417",
+      "omop_concept_name": "Differential count of white blood cells by manual method",
+      "reasoning": "Differential count of white blood cells bcs leukosyyttienerittelylaskenta and b- prefix ; by manual method bcs tarkistettumikroskoopissa (verified by microscope)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870588",
+          "reason": "LOINC blood differential panel, but loses the microscopy qualifier"
+        },
+        {
+          "omop_concept_id": "40760141",
+          "reason": "Captures reflex manual differential, but adds CBC which is not in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5705,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs basofiilit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 0.02-0.08 ; in Blood bcs reference ranges 0.01-0.09 (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5706,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs basofiilit ; [#/volume] bcs absol.arvot and reference ranges 0.01-0.09 ; in Blood bcs reference ranges (no specimen or unit stated in row)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5707,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils/Leukocytes bcs basofiilit and unit % ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5708,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 0.03-0.39 ; in Blood bcs reference ranges 0.01-0.45 (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5709,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs absol.arvot and reference ranges 0.01-0.45 ; in Blood bcs reference ranges (no specimen or unit stated in row)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5710,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils/Leukocytes bcs eosinofiilit and unit % ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5711,
+      "omop_concept_id": "3028615",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood by Automated count",
+      "reasoning": "Eosinophils bcs eosinofiilitabs ; [#/volume] bcs abs and unit e9/l ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5712,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils/Leukocytes bcs prefix l- (Leukocyte), basofiilit, and unit % ; in Blood bcs standard L- diff code and reference ranges 0-1 ; by Automated count bcs automaatio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5713,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils/Leukocytes bcs prefix l- (Leukocyte), eosinofiilit, and unit % ; in Blood bcs standard L- diff code and reference ranges 1-6 ; by Automated count bcs automaatio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5714,
+      "omop_concept_id": "3009797",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Basophils/Leukocytes bcs prefix l- (Leukocyte), basofiiliset, and unit % ; in Blood bcs standard L- diff code and reference ranges <=1 ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5715,
+      "omop_concept_id": "3015956",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Eosinophils/Leukocytes bcs prefix l- (Leukocyte), eosinofiiliset, and unit % ; in Blood bcs standard L- diff code and reference ranges 1-6 ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5716,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs prefix l- (Leukocyte), lymfosyytit, and unit % ; in Blood bcs standard L- diff code and reference ranges 20-45 ; by Automated count bcs automaatio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5717,
+      "omop_concept_id": "3038058",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Lymphocytes/Leukocytes bcs prefix l- (Leukocyte), lymfosyytit, and unit % ; in Blood bcs standard L- diff code and reference ranges 18-52 ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5718,
+      "omop_concept_id": "3000666",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Metamyelocytes/Leukocytes bcs prefix l- (Leukocyte), metamyelosyytit, and unit % ; in Blood bcs standard L- diff code and deciles 0-4 ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5719,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes/Leukocytes bcs prefix l- (Leukocyte), monosyytit, and unit % ; in Blood bcs standard L- diff code and reference ranges 1-11 ; by Automated count bcs automaatio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5720,
+      "omop_concept_id": "3022407",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Monocytes/Leukocytes bcs prefix l- (Leukocyte), monosyytit, and unit % ; in Blood bcs standard L- diff code and reference ranges 4-12 ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5721,
+      "omop_concept_id": "3018229",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Myelocytes/Leukocytes bcs prefix l- (Leukocyte), myelosyytit, and unit % ; in Blood bcs standard L- diff code and deciles 1-4 ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5722,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (Leukocyte), neutrofiilit, and unit % ; in Blood bcs standard L- diff code and reference ranges 41-81 ; by Automated count bcs automaatio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5723,
+      "omop_concept_id": "3027368",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (Leukocyte), neutrofiilit, and unit % ; in Blood bcs standard L- diff code and reference ranges 35-72 ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5724,
+      "omop_concept_id": "3016018",
+      "omop_concept_name": "Differential panel - Cerebral spinal fluid",
+      "reasoning": "Differential panel bcs diffi and erittelylaskenta ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5725,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymfosyytit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 0.84-3.06 ; in Blood bcs reference ranges 1.2-3.5 (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5726,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes/Leukocytes bcs lymfosyytit and unit % ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5727,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs monosyytit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 0.35-0.93 ; in Blood bcs reference ranges 0.2-0.8 (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5728,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs monosyytit ; [#/volume] bcs absol.arvot and reference ranges 0.2-0.8 ; in Blood bcs reference ranges (no specimen or unit stated in row)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5729,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes/Leukocytes bcs monosyytit and unit % ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5730,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs monosyytit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 0.33-0.77 ; in Blood bcs reference ranges 0.2-0.8 (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5731,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils/Leukocytes bcs neutrofiiliset and unit % ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5732,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 1.97-7.41 ; in Blood bcs reference ranges 1.6-6.2 (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5733,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 2.07-6.07 ; in Blood bcs reference ranges 1.6-6.2 (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5734,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs neutrofiilitabs ; [#/volume] bcs abs and unit e9/l ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5735,
+      "omop_concept_id": "40763641",
+      "omop_concept_name": "Cell count and Differential panel - Peritoneal dialysis fluid",
+      "reasoning": "Cell count and Differential panel bcs diffi and erittelylaskenta (closest available panel without plain differential) ; in Peritoneal dialysis fluid bcs prefix pd- (Peritoneal dialysis fluid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033799",
+          "reason": "Differential panel without cell count, but in Peritoneal fluid rather than Peritoneal dialysis fluid"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "LOINC Differential panel - Peritoneal dialysis fluid (without Cell count) is missing from candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5736,
+      "omop_concept_id": "3012441",
+      "omop_concept_name": "Differential panel - Pleural fluid",
+      "reasoning": "Differential panel bcs diffi and erittelylaskenta ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5737,
+      "omop_concept_id": "3021788",
+      "omop_concept_name": "Differential panel - Synovial fluid",
+      "reasoning": "Differential panel bcs diffi and erittelylaskenta ; in Synovial fluid bcs prefix sy- (Synovial fluid)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 43 rows in group 130 (leukocyte differential panels across blood and body fluids, plus individual automated/manual percentage and absolute leukocyte subset counts) were mapped. Two minor candidate gaps appeared: (1) for manual blood differential panels without CBC (`b-leukosyytit,erittelylaskenta(mikrosk.)`, `b-leukosyytit,erittelylaskenta,mikroskopointi`, `b-leukosyyttienerittelylaskenta,tarkistettumikroskoopissa`), no LOINC `Manual Differential panel - Blood` was in the candidate list, forcing a choice between SNOMED `37174417` (`Differential count of white blood cells by manual method`) and method-unspecified LOINC `42870588`; and (2) for `pd-diffi`, no plain `Differential panel - Peritoneal dialysis fluid` (without `Cell count`) was present, so `40763641` (`Cell count and Differential panel - Peritoneal dialysis fluid`) was chosen. For the three `absol.arvot` rows missing units (`5706`, `5709`, `5728`), reference ranges still confirmed `10*9/L` in blood."
+}

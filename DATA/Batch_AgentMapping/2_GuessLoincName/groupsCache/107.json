@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "row_id": 4824,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 4825,
+      "loinc_name_guess": "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4826,
+      "loinc_name_guess": "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4827,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4828,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4829,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4830,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4831,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4832,
+      "loinc_name_guess": "Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4833,
+      "loinc_name_guess": "Procollagen type III.N-terminal propeptide [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4834,
+      "loinc_name_guess": "Procollagen type I.N-terminal propeptide [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4835,
+      "loinc_name_guess": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4836,
+      "loinc_name_guess": "Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in Urine"
+    },
+    {
+      "row_id": 4837,
+      "loinc_name_guess": "Collagen crosslinked N-telopeptide in Urine"
+    }
+  ],
+  "reflection": "This group contains natriuretic peptides (BNP and NT-proBNP across blood, plasma, and serum) and bone/collagen turnover markers (`s-ictp`, `s-piiinp`, `s-pinp`, `u-intp`). Key observations: (1) Several rows with `evidence_level = name` (`4826`, `4828`, `4831`) have empty units and 100% missing numeric values because results were reported with inequality limits (`BELOW 38%`, `BELOW 26%`, `BELOW 82%`), yet their reference ranges still confirm `ng/l` (`[Mass/volume]`); (2) `u-intp` (`4836`) uses `nmol/mmol`, indicating a creatinine-normalized molar ratio (`Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in Urine`), whereas `4837` has no unit or reference range so the property/denominator cannot be fixed from the row alone; (3) `s-ictp` (`4832`) refers specifically to the MMP-cleaved C-terminal telopeptide of type I collagen rather than cathepsin K-cleaved beta-CTX, a distinction that LOINC sometimes conflates under `Collagen crosslinked C-telopeptide`. Distinguishing `ABOVE`/`BELOW`-only records from qualitative missingness in `evidence_level` would clarify these censored quantitative rows."
+}

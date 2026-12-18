@@ -1,0 +1,439 @@
+{
+  "rows": [
+    {
+      "row_id": 3721,
+      "omop_concept_id": "3028371",
+      "omop_concept_name": "Actinomyces sp identified in Specimen by Organism specific culture",
+      "reasoning": "Actinomyces sp identified bcs TEST_NAME -activi and LongName -Actinomyces, viljely ; in Specimen bcs leading - denotes unspecified specimen ; by Organism specific culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3722,
+      "omop_concept_id": "1175680",
+      "omop_concept_name": "Candida auris [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Candida auris bcs TEST_NAME -caauvi and LongName -Candida auris, viljely ; [Presence] bcs qualitative culture with NEG 4% and N[257] ; in Specimen bcs leading - denotes unspecified specimen ; by Organism specific culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3723,
+      "omop_concept_id": "3034171",
+      "omop_concept_name": "Yeast [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Yeast bcs LongName -Hiiva, viljely (Hiiva = yeast) ; [Presence] bcs qualitative culture with N[1074];A[1177] and POS/NEG text ; in Specimen bcs leading - denotes unspecified specimen ; by Organism specific culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026389",
+          "reason": "TEST_NAME -candvi abbreviates Candida, though the Finnish national LongName defines it as general yeast (Hiiva)"
+        }
+      ]
+    },
+    {
+      "row_id": 3724,
+      "omop_concept_id": "3034171",
+      "omop_concept_name": "Yeast [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Yeast bcs TEST_NAME -hiiva,viljely (hiiva = yeast) ; [Presence] bcs qualitative culture with N[43] and NEG 2% ; in Specimen bcs leading - denotes unspecified specimen ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3725,
+      "omop_concept_id": "3037692",
+      "omop_concept_name": "Legionella sp identified in Specimen by Organism specific culture",
+      "reasoning": "Legionella sp identified bcs TEST_NAME -legivi and LongName -Legionella, viljely ; in Specimen bcs leading - denotes unspecified specimen ; by Organism specific culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3726,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs TEST_NAME -mrsavi and LongName -Staphylococcus aureus, metisilliiniresistenssi viljely ; [Presence] bcs NEG 65% and N/A flags ; in Specimen bcs leading - denotes unspecified specimen ; by Organism specific culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3727,
+      "omop_concept_id": "3046983",
+      "omop_concept_name": "Nocardia sp identified in Specimen by Organism specific culture",
+      "reasoning": "Nocardia sp identified bcs TEST_NAME -nocavi and LongName -Nokardia, viljely ; in Specimen bcs leading - denotes unspecified specimen ; by Organism specific culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3728,
+      "omop_concept_id": "3000494",
+      "omop_concept_name": "Fungus identified in Specimen by Culture",
+      "reasoning": "Fungus identified bcs TEST_NAME -sienvi and LongName -Sieni, viljely (Sieni = fungus) ; in Specimen bcs leading - denotes unspecified specimen ; by Culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038738",
+          "reason": "Presence-based fungal culture concept, though fungal cultures typically identify species and 3000494 has much higher usage"
+        }
+      ]
+    },
+    {
+      "row_id": 3729,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs TEST_NAME -staphylococcusaureus,metilliiniresist.viljely ; [Presence] bcs qualitative screening culture with NEG 9% ; in Specimen bcs leading - denotes unspecified specimen ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3730,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs TEST_NAME -staphylococcusaureus,metisilliiniresistentti,v ; [Presence] bcs qualitative culture with NEG 27% and N[48] ; in Specimen bcs leading - denotes unspecified specimen ; by Organism specific culture bcs truncated ,v for viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3731,
+      "omop_concept_id": "3007625",
+      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pneumoniae Ag bcs TEST_NAME -stpnag and LongName -Streptococcus pneumoniae, antigeeni ; [Presence] bcs POS 4%, NEG 81% ; in Specimen bcs leading - denotes unspecified specimen ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3732,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs Finnish StrVi code denotes hemolytic streptococci culture ; [Presence] bcs A[117] and NEG 6% ; in Specimen bcs leading - denotes unspecified specimen ; by Organism specific culture bcs suffix vi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022562",
+          "reason": "TEST_NAME -strvi lacks LongName so could locally represent group A streptococcus only, though StrVi normally covers beta-hemolytic streptococci"
+        }
+      ]
+    },
+    {
+      "row_id": 3733,
+      "omop_concept_id": "3028433",
+      "omop_concept_name": "Virus identified in Specimen by Culture",
+      "reasoning": "Virus identified bcs TEST_NAME -virvi and LongName -Virus, viljely ; in Specimen bcs leading - denotes unspecified specimen ; by Culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3734,
+      "omop_concept_id": "3034171",
+      "omop_concept_name": "Yeast [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Yeast bcs analyte_meaning -Hiiva, viljely ; [Presence] bcs qualitative culture with A[30] ; in Specimen bcs no specimen prefix in TEST_NAME candvi ; by Organism specific culture bcs suffix vi and analyte_meaning viljely",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026389",
+          "reason": "TEST_NAME candvi abbreviates Candida, though analyte_meaning is Hiiva (yeast)"
+        }
+      ]
+    },
+    {
+      "row_id": 3735,
+      "omop_concept_id": "3001355",
+      "omop_concept_name": "Fungus identified in Sputum by Culture",
+      "reasoning": "Fungus identified bcs sienvi and analyte_meaning Sieni, viljely ; in Sputum bcs prefix ex- with prefix_meaning Expectorate (sputum) ; by Culture bcs suffix vi and analyte_meaning viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3736,
+      "omop_concept_id": "42529407",
+      "omop_concept_name": "Salmonella sp [Presence] in Stool by Culture",
+      "reasoning": "Salmonella sp bcs salmonella in TEST_NAME ; [Presence] bcs N[397] and NEG 19% ; in Stool bcs prefix f- with prefix_meaning Feces ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004716",
+          "reason": "Identifies specific Salmonella species by organism specific culture rather than [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 3737,
+      "omop_concept_id": "42529407",
+      "omop_concept_name": "Salmonella sp [Presence] in Stool by Culture",
+      "reasoning": "Salmonella sp bcs TEST_NAME f-salmvi and LongName F -Salmonella, viljely ; [Presence] bcs N[3852];A[357] and NEG 11% ; in Stool bcs prefix f- with prefix_meaning Feces ; by Culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004716",
+          "reason": "Identifies specific Salmonella species by organism specific culture rather than [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 3738,
+      "omop_concept_id": "42529406",
+      "omop_concept_name": "Shigella sp [Presence] in Stool by Culture",
+      "reasoning": "Shigella sp bcs TEST_NAME f-shigvi and LongName F -Shigella, viljely ; [Presence] bcs N[465];A[17] and NEG 5% ; in Stool bcs prefix f- with prefix_meaning Feces ; by Culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305818",
+          "reason": "Identifies specific Shigella species by organism specific culture rather than [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 3739,
+      "omop_concept_id": "3014765",
+      "omop_concept_name": "Yersinia sp identified in Stool by Organism specific culture",
+      "reasoning": "Yersinia sp identified bcs TEST_NAME f-yersvi and LongName F -Yersinia, viljely ; in Stool bcs prefix f- with prefix_meaning Feces ; by Organism specific culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3740,
+      "omop_concept_id": "3034456",
+      "omop_concept_name": "Yeast [Presence] in Genital specimen by Organism specific culture",
+      "reasoning": "Yeast bcs analyte_meaning -Hiiva, viljely ; [Presence] bcs qualitative culture with A[232] ; in Genital specimen bcs prefix fl- (Vaginal discharge), closest culture candidate available ; by Organism specific culture bcs suffix vi and analyte_meaning viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042263",
+          "reason": "Yeast identified in Genital specimen by Organism specific culture is the identified variant without record_count"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix fl- specifically means Vaginal discharge, whereas the candidate specifies broader Genital specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 3741,
+      "omop_concept_id": "3034456",
+      "omop_concept_name": "Yeast [Presence] in Genital specimen by Organism specific culture",
+      "reasoning": "Yeast bcs hiiva in TEST_NAME fl-hiiva,viljely ; [Presence] bcs qualitative culture with A[119] and NEG 6% ; in Genital specimen bcs prefix fl- (Vaginal discharge), closest culture candidate available ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix fl- specifically means Vaginal discharge, whereas the candidate specifies broader Genital specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 3742,
+      "omop_concept_id": "3020321",
+      "omop_concept_name": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Streptococcus agalactiae bcs TEST_NAME fl-strbvi and LongName Fl-Streptococcus agalactiae (B), viljely ; [Presence] bcs N[184];A[543] and NEG 32% ; in Vaginal fluid bcs prefix fl- with prefix_meaning Vaginal discharge ; by Organism specific culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3743,
+      "omop_concept_id": "3020321",
+      "omop_concept_name": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Streptococcus agalactiae bcs streptococcusagalactiae(b) in TEST_NAME ; [Presence] bcs N[35];A[10] and NEG 31% ; in Vaginal fluid bcs prefix fl- with prefix_meaning Vaginal discharge ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3744,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa and analyte_meaning ; [Presence] bcs N[27] and NEG 34% ; in Specimen bcs no specimen prefix in TEST_NAME mrsavi ; by Organism specific culture bcs suffix vi and analyte_meaning viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3745,
+      "omop_concept_id": "3039355",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa and analyte_meaning ; [Presence] bcs qualitative screening culture ; in Nose bcs prefix ns- with prefix_meaning Nasal secretion ; by Organism specific culture bcs suffix vi and analyte_meaning viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3746,
+      "omop_concept_id": "46235760",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa and analyte_meaning ; [Presence] bcs qualitative screening culture ; in Pharynx bcs prefix ps- with prefix_meaning Pharyngeal secretion ; by Organism specific culture bcs suffix vi and analyte_meaning viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3747,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs TEST_NAME ps-straag and LongName Ps-Streptococcus pyogenes (A), antigeeni ; [Presence] bcs POS 11%, NEG 87% ; in Throat bcs prefix ps- with prefix_meaning Pharyngeal secretion ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3748,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus in TEST_NAME (Finnish throat streptococcus culture screens beta-hemolytic streptococci) ; [Presence] bcs NEG 77% ; in Throat bcs prefix ps- with prefix_meaning Pharyngeal secretion ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "Could be restricted to Streptococcus pyogenes (group A) in a local lab, though Finnish throat streptococcus culture normally covers beta-hemolytic streptococci"
+        }
+      ]
+    },
+    {
+      "row_id": 3749,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs hemolyytt.streptokokit in TEST_NAME ; [Presence] bcs NEG 25% ; in Throat bcs prefix ps- and nielusta in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3750,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs streptococcuspyogenes(a),antigeeni in TEST_NAME ; [Presence] bcs POS 12%, NEG 86% ; in Throat bcs prefix ps- with prefix_meaning Pharyngeal secretion ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3751,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs LongName Ps-Streptococcus, viljely (hemolyyttiset streptokokit) ; [Presence] bcs N[28358];A[3551] and POS 2%, NEG 46% ; in Throat bcs prefix ps- with prefix_meaning Pharyngeal secretion ; by Organism specific culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3752,
+      "omop_concept_id": "1469485",
+      "omop_concept_name": "Fungus identified in Pus by Culture",
+      "reasoning": "Fungus identified bcs TEST_NAME pu-sienvi and LongName Pu-Sieni, viljely ; in Pus bcs prefix pu- with prefix_meaning Pus ; by Culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3753,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName specifies a 10-serotype Streptococcus pneumoniae IgG panel (1, 4, 5, 6B, 7F, 9V, 14, 18C, 19F, 23F) in Serum, but the candidate list contains only LOINC panels with 4, 6, 7, 12, 14, or 23 serotypes and a CPT4 multiplex immunoassay billing code lacking specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3754,
+      "omop_concept_id": "3000494",
+      "omop_concept_name": "Fungus identified in Specimen by Culture",
+      "reasoning": "Fungus identified bcs sienvi and analyte_meaning Sieni, viljely ; in Specimen bcs no specimen prefix in TEST_NAME sienvi ; by Culture bcs suffix vi and analyte_meaning viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3755,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus identified bcs sieni in TEST_NAME sk-sieni,viljely ; in Skin bcs prefix sk- with prefix_meaning Skin ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3756,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus identified bcs TEST_NAME sk-sienvi and LongName Sk-Sieni, viljely ; in Skin bcs prefix sk- with prefix_meaning Skin ; by Culture bcs suffix vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3757,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs staphylococcusaureus,metisilliiniresistentti(mrsa) in TEST_NAME ; [Presence] bcs qualitative culture with NEG 6% ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3758,
+      "omop_concept_id": "3008051",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes Ag bcs TEST_NAME straag and analyte_meaning Streptococcus pyogenes (A), antigeeni ; [Presence] bcs NEG 87% ; in Specimen bcs no specimen prefix in TEST_NAME ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3759,
+      "omop_concept_id": "3008051",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes Ag bcs straag in TEST_NAME (Finnish code for Streptococcus pyogenes group A antigen) ; [Presence] bcs suffix -o and POS 9%, NEG 89% ; in Specimen bcs no specimen prefix in TEST_NAME ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3760,
+      "omop_concept_id": "3032699",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs streptococcuspneumoniaenukle in TEST_NAME (nukle = nucleic acid) ; [Presence] bcs POS 3%, NEG 91% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukle indicating nucleic acid amplification",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3761,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptokokki in TEST_NAME (Finnish throat streptococcus culture screens beta-hemolytic streptococci) ; [Presence] bcs A[66] and NEG 4% ; in Throat bcs nielueritteestä (from pharyngeal secretion) in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "Could represent Streptococcus pyogenes only if the local lab restricts this test to group A"
+        }
+      ]
+    },
+    {
+      "row_id": 3762,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptokokki in TEST_NAME (Finnish throat streptococcus culture screens beta-hemolytic streptococci) ; [Presence] bcs qualitative throat culture ; in Throat bcs nielusta (from throat) in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "Could represent Streptococcus pyogenes only if the local lab restricts this test to group A"
+        }
+      ]
+    },
+    {
+      "row_id": 3763,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs jatkoviljely (follow-up/identification subculture in urine bacteriology) ; in Urine bcs prefix u- with prefix_meaning Urine ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "jatkoviljely specifically denotes a secondary/identification subculture rather than primary urine culture"
+        }
+      ]
+    },
+    {
+      "row_id": 3764,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa and analyte_meaning ; [Presence] bcs NEG 74% ; in Specimen bcs no Urine-specific MRSA culture candidate was returned (code states u- for Urine) ; by Organism specific culture bcs suffix vi and analyte_meaning viljely",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix u- specifies Urine, so Methicillin resistant Staphylococcus aureus [Presence] in Urine by Organism specific culture is needed instead of generic Specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 3765,
+      "omop_concept_id": "3011363",
+      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Urine",
+      "reasoning": "Streptococcus pneumoniae Ag bcs TEST_NAME u-stpnag and LongName U -Streptococcus pneumoniae, antigeeni ; [Presence] bcs POS 4%, NEG 88% and N[848];A[86] ; in Urine bcs prefix u- with prefix_meaning Urine ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 81 Mapping Summary\n\n- **Mapped (44/45 rows):** Almost all microbiology culture, antigen, and nucleic acid rows mapped cleanly, including pooled-candidate matches where the initial guess differed in specimen wording (e.g., `pu-sienvi` mapped to `Fungus identified in Pus by Culture` `1469485` rather than the guess's `Abscess`).\n- **Unmapped (1/45 rows):** Row `3753` (`s-spnabvt`) lists 10 specific *Streptococcus pneumoniae* serotypes (`1, 4, 5, 6B, 7F, 9V, 14, 18C, 19F, 23F`) in Serum. The search returned LOINC panels for 4, 6, 7, 12, 14, or 23 serotypes and a CPT4 multiplex immunoassay code without specimen, none of which accurately matches a 10-serotype or generic serotype IgG panel in Serum.\n- **Specimen gaps in candidates:**\n  - `u-mrsavi` (`3764`) specifies Urine (`u-`), but no Urine MRSA culture candidate was returned; mapped to `Specimen` (`3019902`) with `low` certainty.\n  - `fl-candvi` (`3740`) and `fl-hiiva,viljely` (`3741`) specify Vaginal discharge (`fl-`), but only `Genital specimen` culture candidates were present (`3034456`).\n- **Data/process note:** Generic throat streptococcus codes lacking `LongName` (`3748`, `3761`, `3762`) and `-strvi` (`3732`) were mapped to `Streptococcus.beta-hemolytic` following Finnish `StrVi` convention rather than `S. pyogenes`, though local lab usage may occasionally vary."
+}

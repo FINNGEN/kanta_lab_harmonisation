@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "row_id": 864,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 865,
+      "loinc_name_guess": "SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 866,
+      "loinc_name_guess": "Respiratory bacteria DNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 867,
+      "loinc_name_guess": "Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 868,
+      "loinc_name_guess": "Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 869,
+      "loinc_name_guess": "Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 870,
+      "loinc_name_guess": "Rhinovirus+Enterovirus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 871,
+      "loinc_name_guess": "Rhinovirus+Enterovirus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 872,
+      "loinc_name_guess": "Rhinovirus+Enterovirus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 873,
+      "loinc_name_guess": "Respiratory syncytial virus A RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 874,
+      "loinc_name_guess": "Respiratory syncytial virus B RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 875,
+      "loinc_name_guess": "Trichophyton benhamiae DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 876,
+      "loinc_name_guess": "Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 877,
+      "loinc_name_guess": "Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 878,
+      "loinc_name_guess": "Zoonotic bacteria DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 879,
+      "loinc_name_guess": "Enterovirus and Rhinovirus and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 880,
+      "loinc_name_guess": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection"
+    },
+    {
+      "row_id": 881,
+      "loinc_name_guess": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 882,
+      "loinc_name_guess": "Escherichia coli DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 883,
+      "loinc_name_guess": "Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 884,
+      "loinc_name_guess": "Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection"
+    },
+    {
+      "row_id": 885,
+      "loinc_name_guess": "MERS coronavirus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 886,
+      "loinc_name_guess": "Respiratory bacteria DNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 887,
+      "loinc_name_guess": "Respiratory pathogens DNA and RNA panel - Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 888,
+      "loinc_name_guess": "Rhinovirus+Enterovirus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 889,
+      "loinc_name_guess": "Rhinovirus+Enterovirus RNA [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 890,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 891,
+      "loinc_name_guess": "Respiratory syncytial virus A RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 892,
+      "loinc_name_guess": "Respiratory syncytial virus B RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 893,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    }
+  ],
+  "reflection": "This group consists entirely of qualitative nucleic acid detection (`nho`) codes, mostly missing both `LongName` and `analyte_meaning`, and many carrying either a bare `-` specimen prefix (indicating unspecified or respiratory specimen) or no prefix at all (`enrirsvnho`, `infrsvnho`, `mersnho`, `respnho`, `rsvanho`). A notable gotcha was `-tbennho`, `-tmennho`, and `-ttonnho`: without `LongName`, their 1+3 genus+species pattern (*Trichophyton benhamiae*, *T. mentagrophytes*, *T. tonsurans*) is only decipherable by noticing their near-identical patient counts and comparing them to the CSF meningitis sub-codes (`li-ecolnho`, `li-lmonnho`, `li-nmennho`). Similarly, `-rcomnho` and `-zoonnho` are local/regional multiplex codes whose exact target organisms are not stated in the abbreviation. Another ambiguity is whether multiplex respiratory codes like `-inrscvnho` (98% POS/NEG) and `-resnho` (41% POS/NEG) are reported as single combined qualitative results or as panel headers in Kanta; including co-ordered parent/sibling panel relationships or sample text snippets from non-numeric results would substantially improve disambiguation."
+}

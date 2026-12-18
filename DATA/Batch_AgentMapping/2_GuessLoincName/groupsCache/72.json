@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "row_id": 3391,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3392,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3393,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3394,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3395,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3396,
+      "loinc_name_guess": "Tissue transglutaminase IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3397,
+      "loinc_name_guess": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3398,
+      "loinc_name_guess": "Sjogrens syndrome-A 52kD extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3399,
+      "loinc_name_guess": "Sjogrens syndrome-A 60kD extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3400,
+      "loinc_name_guess": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3401,
+      "loinc_name_guess": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3402,
+      "loinc_name_guess": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3403,
+      "loinc_name_guess": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3404,
+      "loinc_name_guess": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3405,
+      "loinc_name_guess": "Tissue transglutaminase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3406,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3407,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3408,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 3409,
+      "loinc_name_guess": "Tissue transglutaminase IgG Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "This group contains two autoimmune antibody families: tissue transglutaminase (tTG IgA/IgG) and Sjogren syndrome A/B (Ro/La, including Ro52 and Ro60). Several rows lack recorded units (`evidence_level=name` or `name+values`) because most values were reported below a detection limit (`BELOW 90%` in row 3395, `BELOW 96%` in row 3408) and therefore stripped from numeric deciles, yet the `reference_ranges` (`[,7]`) and censored bounds clearly confirm quantitative `[Units/volume]` assays rather than qualitative presence tests. Key ambiguities include: (1) row 3393 (`osatutk.`, sub-study) could represent a component of a celiac panel rather than a standalone order, though the underlying analyte is still tTG IgA; (2) row 3405 (`s-transglutaminaasivasta-aineet`) omits the immunoglobulin class (IgA vs IgG vs total), though its `[,7]` reference range mirrors the IgA/IgG assays; and (3) row 3406 carries `eliau/ml`, reflecting a specific fluoroenzyme immunoassay method (Phadia EliA) that could map to a method-qualified `by Immunoassay` term depending on LOINC candidate availability."
+}

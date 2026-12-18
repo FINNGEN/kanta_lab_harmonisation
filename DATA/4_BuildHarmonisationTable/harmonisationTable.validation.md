@@ -6,13 +6,13 @@ Validation of the input tables of `4_BuildHarmonisationTable`: the tables of `2_
 
 | table | SUCCESS | WARNING | ERROR |
 | --- | --- | --- | --- |
-| unitFix.tsv | 6 | 1 | 0 |
+| unitFix.tsv | 7 | 0 | 0 |
 | mapping.tsv | 6 | 1 | 0 |
 | unitHarmonisation.tsv | 4 | 0 | 0 |
 | harmonisedUnitOverwrite.tsv | 6 | 0 | 0 |
 | specimenSystems.tsv | 3 | 0 | 0 |
 | targetTable.tsv | 3 | 0 | 0 |
-| ALL | 28 | 2 | 0 |
+| ALL | 29 | 1 | 0 |
 
 ## Tests
 
@@ -22,7 +22,7 @@ Validation of the input tables of `4_BuildHarmonisationTable`: the tables of `2_
 | unitFix.tsv | SUCCESS | TEST_NAME must have a value |  |  |
 | unitFix.tsv | SUCCESS | TEST_NAME + MEASUREMENT_UNIT are unique |  |  |
 | unitFix.tsv | SUCCESS | UNIT differs from MEASUREMENT_UNIT |  |  |
-| unitFix.tsv | WARNING | TEST_NAME + UNIT is used downstream (it is in mapping.tsv) | 2 | not used downstream, e.g. s-apob/apoa1-suhde[->ratio]; u-hb-o[form->estimate] |
+| unitFix.tsv | SUCCESS | TEST_NAME + UNIT is used downstream (it is in mapping.tsv) |  |  |
 | unitFix.tsv | SUCCESS | TEST_NAME + MEASUREMENT_UNIT must not appear in mapping.tsv |  |  |
 | unitFix.tsv | SUCCESS | TEST_NAME + MEASUREMENT_UNIT is in the Kanta data (kantaAgregatedTable.tsv) |  |  |
 | mapping.tsv | SUCCESS | columns match their declared types |  |  |

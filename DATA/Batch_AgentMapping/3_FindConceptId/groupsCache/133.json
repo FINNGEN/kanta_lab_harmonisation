@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "row_id": 5811,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for ABCG2 gene; only other ABC family genes (ABCB1, ABCB4, ABCC8, ABCA3, ABCD1) are in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5812,
+      "omop_concept_id": "43055138",
+      "omop_concept_name": "CYP2B6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "CYP2B6 gene targeted mutation analysis bcs cyp2b6-geeninnukleotidivariaatiot ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5813,
+      "omop_concept_id": "40769150",
+      "omop_concept_name": "CYP2C19 gene targeted mutation analysis in Blood by Molecular genetics method",
+      "reasoning": "CYP2C19 gene targeted mutation analysis bcs cyp2c19-geeninnukleotidivariaatiot ; in Blood bcs no specimen stated in the code and Blood is the only single-gene CYP2C19 candidate ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME; a Blood or Tissue concept may exist in LOINC outside the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5814,
+      "omop_concept_id": "21493567",
+      "omop_concept_name": "CYP2C9 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "CYP2C9 gene targeted mutation analysis bcs cyp2c9-geeninnukleotidivariaatiot ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5815,
+      "omop_concept_id": "3049410",
+      "omop_concept_name": "CYP2D6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "CYP2D6 gene targeted mutation analysis bcs cyp2d6-geeninvariaatiot ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5816,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No standalone CYP3A5 candidate in the list; only combined CYP3A4 and CYP3A5 concepts (21494702, 21493868) were returned, which include CYP3A4 not present in cyp3a5-geeninnukleotidivariaatiot.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5817,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for CYP4F2 gene; only other CYP genes (CYP2B6, CYP2D6, CYP2C9, CYP2C19, CYP3A4, CYP3A5, CYP3A7, CYP1A2) are in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5818,
+      "omop_concept_id": "1001873",
+      "omop_concept_name": "DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "DPYD gene targeted mutation analysis bcs dpyd-geeninnuleotidivariaatiot (typo for nukleotidivariaatiot) ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5819,
+      "omop_concept_id": "1002050",
+      "omop_concept_name": "NUDT15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "NUDT15 gene mutations found bcs nudt15-geeninnukleotidivariaatiot ; [Identifier] Nominal bcs only single-gene NUDT15 candidate available ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "A NUDT15 gene targeted mutation analysis concept without [Identifier] may match better if present in LOINC, as 1002050 is specifically for identified mutations."
+        }
+      ]
+    },
+    {
+      "row_id": 5820,
+      "omop_concept_id": "1001710",
+      "omop_concept_name": "SLCO1B1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "SLCO1B1 gene targeted mutation analysis bcs slco1b1-geeninnukleotidivariaatiot ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5821,
+      "omop_concept_id": "3037060",
+      "omop_concept_name": "TPMT gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TPMT gene targeted mutation analysis bcs tpmt-geeninnukleotidivariaatiot ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5822,
+      "omop_concept_id": "43055139",
+      "omop_concept_name": "VKORC1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "VKORC1 gene targeted mutation analysis bcs vkorc1-geeninnukleotidivariaatiot ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "This group consists of 12 pharmacogenetic DNA nucleotide variation tests (`<gene>-geeninnukleotidivariaatiot,dna-tutkimus`), likely components of a single pharmacogenetic panel given the nearly identical patient counts (~858-877 subjects) and record counts (~915-951, except DPYD at 534). Nine rows mapped cleanly to `in_target` LOINC concepts (eight to `targeted mutation analysis` concepts, and `nudt15` to `NUDT15 gene mutations found [Identifier] ... Nominal` because `targeted mutation analysis` was absent). Three rows (`5811` ABCG2, `5816` CYP3A5, `5817` CYP4F2) could not be mapped because the candidate retrieval missed those exact single-gene concepts, returning only paralogs or multi-gene combinations (`CYP3A4 and CYP3A5`). All rows lacked explicit specimen prefixes and national LongNames, and only `cyp4f2` had numeric deciles (`11` and `13`, likely allele numbers). Retrieval for pharmacogenetic tests would improve by ensuring exact gene symbol matching during candidate search so rare or newer genes like ABCG2, CYP3A5, and CYP4F2 are not crowded out by more common paralogs."
+}

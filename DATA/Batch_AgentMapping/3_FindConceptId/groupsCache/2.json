@@ -1,138 +1,161 @@
 {
   "rows": [
     {
-      "row_id": 22,
-      "omop_concept_id": "3002173",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
-      "reasoning": "Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs g/l ; in Arterial blood bcs ab- prefix",
-      "certainty": "high"
+      "row_id": 70,
+      "omop_concept_id": "43055143",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood by Automated test strip",
+      "reasoning": "Glucose bcs gluk in b-gluk/pi ; [Moles/volume] bcs UNIT mmol/l and value_deciles 5.2-12.8 ; in Blood bcs b- prefix and ref range [3.5,5.5] ; by Automated test strip bcs /pi (truncated pikatesti, rapid POCT test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Same component, property and Blood specimen without assuming the rapid test uses an automated test strip rather than e.g. a photometric cuvette"
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Standard POCT glucometer concept if /pi is performed on capillary blood despite the b- prefix"
+        }
+      ]
     },
     {
-      "row_id": 23,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Erythroblasts (nucleated RBC) absolute automated count in blood; the closest candidate Nucleated erythrocytes 3007238 is a possible match but erytroblastit naming is not certain; values all 0. Leaving unmapped.",
-      "certainty": ""
+      "row_id": 71,
+      "omop_concept_id": "43055143",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood by Automated test strip",
+      "reasoning": "Glucose bcs gluk in b-gluk/pik ; [Moles/volume] bcs UNIT mmol/l and value_deciles 5.2-11.7 ; in Blood bcs b- prefix and ref range [3.5,5.5] ; by Automated test strip bcs /pik (truncated pikatesti, rapid POCT test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Same component, property and Blood specimen without assuming an automated test strip method"
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Standard POCT glucometer concept if /pik is performed on capillary blood despite the b- prefix"
+        }
+      ]
     },
     {
-      "row_id": 24,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "eGFR bcs glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] bcs ml/min/173m2 ; serum/plasma/blood ; no formula stated in name so generic concept",
-      "certainty": "medium"
+      "row_id": 72,
+      "omop_concept_id": "43055143",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood by Automated test strip",
+      "reasoning": "Glucose bcs gluk in b-gluk/pika ; [Moles/volume] bcs value_deciles 5.3-11.9 and ref range [3.5,5.5] fitting mmol/l ; in Blood bcs b- prefix and ref range [3.5,5.5] ; by Automated test strip bcs /pika (pikatesti, rapid POCT test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Same component, property and Blood specimen without assuming an automated test strip method"
+        },
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Standard POCT glucometer concept if /pika is performed on capillary blood despite the b- prefix"
+        }
+      ]
     },
     {
-      "row_id": 25,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "eGFR bcs name ; unit ml/min/173m2 ; no formula stated so generic concept",
-      "certainty": "medium"
+      "row_id": 73,
+      "omop_concept_id": "43055143",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood by Automated test strip",
+      "reasoning": "Glucose bcs gluk in gluk-pika ; [Moles/volume] bcs UNIT mmol/l and value_deciles 5.3-12.4 ; in Blood bcs no specimen stated in the code, Blood avoids narrowing to Capillary blood ; by Automated test strip bcs -pika (pikatesti, rapid POCT test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Most commonly used POCT glucometer concept if gluk-pika is sampled from capillary blood"
+        },
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Plainer Blood concept without assuming an automated test strip method"
+        }
+      ]
     },
     {
-      "row_id": 26,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR bcs name ; CKD-EPI bcs ckd-epi-kaava ; unit ml/min/173m2",
-      "certainty": "high"
+      "row_id": 74,
+      "omop_concept_id": "43055143",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood by Automated test strip",
+      "reasoning": "Glucose bcs gluk in glukpika ; [Moles/volume] bcs UNIT mmol/l and value_deciles 5-9.3 ; in Blood bcs no specimen stated in the code, Blood avoids narrowing to Capillary blood ; by Automated test strip bcs pika (pikatesti, rapid POCT test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Most commonly used POCT glucometer concept if glukpika is sampled from capillary blood"
+        },
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Reference range [4,6] matches plasma or plasma-calibrated glucose reporting"
+        },
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Plainer Blood concept without assuming an automated test strip method"
+        }
+      ]
     },
     {
-      "row_id": 27,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "HDL/lipids ratio in mmol/l values 1-2 is really HDL concentration; name says 'lipidit' ambiguous. Ratio candidate HDL/total chol would be fractions <1; values contradict. Concentration candidate possible but uncertain; left unmapped.",
-      "certainty": ""
+      "row_id": 75,
+      "omop_concept_id": "43055143",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood by Automated test strip",
+      "reasoning": "Glucose bcs gluk in glukvieri ; [Moles/volume] bcs UNIT mmol/l and value_deciles 5.3-12.3 ; in Blood bcs no specimen stated in the code, Blood avoids narrowing to Capillary blood ; by Automated test strip bcs vieri (vieritesti, bedside POCT test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Most commonly used POCT glucometer concept if glukvieri is sampled from capillary blood"
+        },
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Plainer Blood concept without assuming an automated test strip method"
+        }
+      ]
     },
     {
-      "row_id": 28,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "HDL cholesterol bcs kolesteroli,highdensitylipoprotein ; [Moles/volume] bcs mmol/l ; plasma bcs plasmasta (Serum or Plasma)",
-      "certainty": "high"
+      "row_id": 76,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in p-gluk-0min ; [Moles/volume] bcs value_deciles 4.5-6.7 fitting mmol/l ; in Serum or Plasma bcs p- prefix ; --baseline bcs -0min",
+      "certainty": "high",
+      "alternatives": []
     },
     {
-      "row_id": 29,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "LDL cholesterol bcs ldl ; [Moles/volume] bcs mmol/l with values 2-4 (not a ratio) ; Serum or Plasma default",
-      "certainty": "medium"
+      "row_id": 77,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk-120min ; [Moles/volume] bcs value_deciles 4.7-10.3 fitting mmol/l ; in Serum or Plasma bcs p- prefix ; --2 hours post dose glucose bcs -120min (no dose amount stated)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
-      "row_id": 30,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Total cholesterol bcs kolesteroli ; [Moles/volume] bcs mmol/l ; plasma bcs plasmasta",
-      "certainty": "high"
+      "row_id": 78,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs gluk in p-gluk-60min ; [Moles/volume] bcs value_deciles 5.4-10.3 fitting mmol/l ; in Serum or Plasma bcs p- prefix ; --1 hour post dose glucose bcs -60min (no dose amount stated)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
-      "row_id": 31,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR bcs name ; CKD-EPI bcs ckd-epi-kaav ; unit ml/min/173m2",
-      "certainty": "high"
+      "row_id": 79,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs gluk in p-gluk-vt-0min ; [Moles/volume] bcs value_deciles 4.3-5.3 fitting mmol/l ; in Serum or Plasma bcs p- prefix ; --baseline bcs -0min",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The -vt- infix in p-gluk-vt-0min is unexplained and could denote a specific local protocol or specimen/method qualifier not captured by --baseline"
+        }
+      ]
     },
     {
-      "row_id": 32,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR bcs name ; CKD-EPI bcs ckd-epi-kaava ; unit ml/min/173m2",
-      "certainty": "high"
-    },
-    {
-      "row_id": 33,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs name; no unit or values but name settles analyte and eGFR has a single unit form",
-      "certainty": "medium"
-    },
-    {
-      "row_id": 34,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs name ; unit ml/min/173m2",
-      "certainty": "high"
-    },
-    {
-      "row_id": 35,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs name ; unit ml/min/173m2",
-      "certainty": "high"
-    },
-    {
-      "row_id": 36,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs name (misspelled suodus) ; unit ml/min/173m2",
-      "certainty": "high"
-    },
-    {
-      "row_id": 37,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs name ; unit ml/min/173m2",
-      "certainty": "high"
-    },
-    {
-      "row_id": 38,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "eGFR CKD-EPI bcs garbled name (cjd-epi) ; unit ml/min/173m2",
-      "certainty": "medium"
-    },
-    {
-      "row_id": 39,
-      "omop_concept_id": "3025839",
-      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
-      "reasoning": "Triglyceride bcs triglyseridit ; [Moles/volume] bcs mmol/l ; plasma bcs plasmasta; fasting is not specimen",
-      "certainty": "high"
-    },
-    {
-      "row_id": 40,
-      "omop_concept_id": "3004119",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
-      "reasoning": "Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs g/l ; Venous blood bcs vb- prefix",
-      "certainty": "high"
+      "row_id": 80,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glu in p-gluveka ; [Moles/volume] bcs UNIT mmol/l and value_deciles 4.7-12.1 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "veka likely stands for verikaasu (blood gas analyzer), which analyses whole blood even when calibrated/prefixed as p-"
+        }
+      ]
     }
   ],
-  "reflection": "Most rows were mapped. The eGFR and lipid rows were straightforward. I left row 23 (erythroblasts) unmapped because the candidates had no exact erythroblast concept. I also left row 27 (HDL/lipids) unmapped. Its mmol/l values look like a concentration, but the name could mean a ratio, so I couldn't settle it. The guesses for rows 29 and 27 proposed ratios, and that was wrong for LDL because the values are concentrations. The guesses for the eGFR rows included 'predicted', which doesn't exist in the candidate names."
+  "reflection": "All 11 rows in group 2 are glucose measurements in `mmol/l` (`[Moles/volume]`) and could be mapped. Rows 76–78 (`p-gluk-0min`, `p-gluk-60min`, `p-gluk-120min`) map cleanly with high certainty to the Serum or Plasma OGTT baseline, 1-hour, and 2-hour post dose glucose concepts even without explicit units because their value deciles confirm `mmol/l`. Rows 79 (`p-gluk-vt-0min`) and 80 (`p-gluveka`) have unexplained or method-related local infixes (`vt`; `veka` likely `verikaasu` / blood gas), lowering certainty to medium. For the six rapid/POCT glucose codes (rows 70–75), the earlier pass guessed `Glucose [Moles/volume] in Blood by Glucometer`, which does not exist in LOINC/OMOP; the closest available in-target concept without inventing `Capillary blood` is `43055143` (`Glucose [Moles/volume] in Blood by Automated test strip`), though in practice POCT codes without a specimen prefix (`gluk-pika`, `glukpika`, `glukvieri`) are often capillary glucometer measurements (`3001501`) or non-strip POCT analyzers (`3020491`)."
 }

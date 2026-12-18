@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "row_id": 5449,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Arterial blood"
+    },
+    {
+      "row_id": 5450,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Arterial blood"
+    },
+    {
+      "row_id": 5451,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5452,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 5453,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5454,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5455,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5456,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5457,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5458,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5459,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5460,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5461,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5462,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5463,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5464,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5465,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    },
+    {
+      "row_id": 5466,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5467,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 5468,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5469,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5470,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 5471,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 5472,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 5473,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 5474,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 5475,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 5476,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5477,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5478,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 5479,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5480,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5481,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5482,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5483,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5484,
+      "loinc_name_guess": "MCV [Entitic mean volume]"
+    },
+    {
+      "row_id": 5485,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio]"
+    },
+    {
+      "row_id": 5486,
+      "loinc_name_guess": "Hematocrit [Volume Fraction] of Blood"
+    }
+  ],
+  "reflection": "This group mixes three distinct erythrocyte indices (hematocrit, MCV, and RDW-CV) because of similar Finnish phrasing (`erytrosyytit, tilavuusosuus`, `keskitilavuus`, `kokojakauma`). Three severe data-quality anomalies appeared at low `unit_share`: row 5460 is coded `b-hkr` but has unit `fl`, values 85-95, and reference ranges 82-98 (actually MCV); row 5478 is coded `e-mcv` but has unit `%`, values 12.2-14.6, and reference ranges 0-15/0-14 (actually RDW-CV); and row 5480 is coded `e-mcv` with an erroneous `pg` unit while its values (87-97) match MCV in fL. Additionally, row 5458 had `MEASUREMENT_UNIT` `osuus` properly corrected to `%` in `UNIT` based on values 38-46, and rows 5456 and 5469 include `poc-tutkimus` (POC) without specifying a distinct analytical method."
+}

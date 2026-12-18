@@ -1,0 +1,427 @@
+{
+  "rows": [
+    {
+      "row_id": 230,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs deciles 13-88 fit mg/L and BELOW 51% shows quantitative limit-censored reporting ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be mapped to Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 231,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 6-94, and reference_ranges [0,8] ; in Serum, Plasma or Blood bcs b- prefix states Blood and no plain Blood candidate exists ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 232,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs BELOW 97% indicates limit-censored quantitative values and reference_ranges [0,8] fit mg/L ; in Serum, Plasma or Blood bcs b- prefix states Blood and no plain Blood candidate exists ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 233,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs u-alb in TEST_NAME ; [Presence] bcs ordinal deciles 0-3 and POS/NEG text without unit indicate qualitative or semi-quantitative grading ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029937",
+          "reason": "Ordinal 0-3 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
+        }
+      ]
+    },
+    {
+      "row_id": 234,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs u-alb in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles 0-2 without unit indicate semi-quantitative grading ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029937",
+          "reason": "Ordinal 0-2 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
+        }
+      ]
+    },
+    {
+      "row_id": 235,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs u-eryt in Finnish urine screening panels represents blood/hemoglobin and no urine erythrocyte candidate exists ; [Presence] bcs ordinal deciles 0-4 and POS 40% without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Ordinal 0-4 values and u-eryt convention suggest oma-u-tutk may be a urine dipstick panel"
+        }
+      ]
+    },
+    {
+      "row_id": 236,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs u-eryt in Finnish urine screening panels represents blood/hemoglobin and no urine erythrocyte candidate exists ; [Presence] bcs -o suffix and ordinal deciles 0-3 without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Ordinal 0-3 values and u-eryt-o convention suggest oma-u-tutk may be a urine dipstick panel"
+        }
+      ]
+    },
+    {
+      "row_id": 237,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs u-gluk in TEST_NAME ; [Presence] bcs 86.52% missing values and ordinal deciles 0-4 without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "Ordinal 0-4 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
+        }
+      ]
+    },
+    {
+      "row_id": 238,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs u-gluk in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles all 0 without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "Ordinal 0 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
+        }
+      ]
+    },
+    {
+      "row_id": 239,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs u-keto in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles 0-1 without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "Ordinal 0-1 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
+        }
+      ]
+    },
+    {
+      "row_id": 240,
+      "omop_concept_id": "1091414",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine",
+      "reasoning": "Leukocyte esterase bcs u-leuk in Finnish urine screening panels reflects leukocyte esterase and no urine leukocyte candidate exists ; [Presence] bcs ordinal deciles 0-3 and POS 38% without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "Ordinal 0-3 values suggest a urine dipstick panel and 3000348 has 121M records vs 0 for 1091414"
+        }
+      ]
+    },
+    {
+      "row_id": 241,
+      "omop_concept_id": "1091414",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine",
+      "reasoning": "Leukocyte esterase bcs u-leuk in Finnish urine screening panels reflects leukocyte esterase and no urine leukocyte candidate exists ; [Presence] bcs -o suffix and ordinal deciles 0-3 without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "Ordinal 0-3 values suggest a urine dipstick panel and 3000348 has 121M records vs 0 for 1091414"
+        }
+      ]
+    },
+    {
+      "row_id": 242,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs u-nitr in TEST_NAME ; [Presence] bcs 89.12% missing values and binary 0-1 deciles without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "Binary 0-1 values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
+        }
+      ]
+    },
+    {
+      "row_id": 243,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs u-nitr in TEST_NAME ; [Presence] bcs -o suffix and binary 0 deciles without unit ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "Binary values and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
+        }
+      ]
+    },
+    {
+      "row_id": 244,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph in TEST_NAME and deciles 5-7 ; in Urine bcs u- prefix states urine ; no method bcs oma-u-tutk does not state test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "Integer pH values 5-7 and companion analytes suggest oma-u-tutk may be a urine dipstick panel"
+        }
+      ]
+    },
+    {
+      "row_id": 245,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 6-95, and reference_ranges [0,10] ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 246,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs ABOVE+BELOW 97% indicates quantitative limit-censored reporting and reference_ranges [0,10] fit mg/L ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 247,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs 0% missing values, UNIT mg/l, deciles 6-107, and reference_ranges [,8] override -o suffix ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 248,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs ABOVE+BELOW 86%, deciles 5-103, and reference_ranges [,8] show quantitative mg/L reporting despite -o suffix ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 249,
+      "omop_concept_id": "46236948",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 5.3-13.8 ; in Serum, Plasma or Blood bcs no specimen stated in pika-gluk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Point-of-care glucose is commonly whole blood and 3020491 has 3.9M records vs 0 for 46236948"
+        },
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Point-of-care glucose is often capillary blood though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 250,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 99-152 ; in Blood bcs hemoglobin is a blood analyte and no capillary or venous specimen is stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 251,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME, deciles 1.8-3.3, and reference_ranges [2,3] ; in Blood bcs rapid point-of-care pika-inr uses whole blood rather than centrifuged plasma ; by Coagulation assay bcs INR is measured by coagulation assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Specimen is not explicitly stated in pika-inr so Platelet poor plasma or blood is more general"
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "Point-of-care INR is frequently capillary blood though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 252,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tropt in TEST_NAME ; [Mass/volume] bcs BELOW 88% indicates quantitative limit-censored reporting ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Methodless Blood concept with 11.4M records if rapid immunoassay method is not required"
+        }
+      ]
+    },
+    {
+      "row_id": 253,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 8-28, and reference_ranges [0,9] ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs pika indicates rapid point-of-care test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Methodless Serum, Plasma or Blood concept if pika should not be narrowed to Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 254,
+      "omop_concept_id": "46236948",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Moles/volume] bcs deciles 5.1-10.7 fit mmol/L ; in Serum, Plasma or Blood bcs no specimen stated in pikagluk",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Point-of-care glucose is commonly whole blood and 3020491 has 3.9M records vs 0 for 46236948"
+        },
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Point-of-care glucose is often capillary blood though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 255,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs deciles 111-154 unambiguously fit g/L ; in Blood bcs hemoglobin is a blood analyte and no capillary or venous specimen is stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 256,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and deciles 1.5-3.4 ; in Blood bcs rapid point-of-care pikainr uses whole blood rather than centrifuged plasma ; by Coagulation assay bcs INR is measured by coagulation assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "Specimen is not explicitly stated in pikainr so Platelet poor plasma or blood is more general"
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "Point-of-care INR is frequently capillary blood though code does not state capillary"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "reference_ranges AF[3.5,5.5] is unusually high for INR though observed deciles 1.5-3.4 fit INR"
+        }
+      ]
+    },
+    {
+      "row_id": 257,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs u-eryt on a urine dipstick measures hemoglobin/blood and no urine erythrocyte candidate exists ; [Presence] bcs -o suffix and ordinal deciles 0-3 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "u-eryt literally names erythrocytes whereas the dipstick detects hemoglobin"
+        }
+      ]
+    },
+    {
+      "row_id": 258,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs u-gluk in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles all 0 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 259,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs u-keto in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles 0-1 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 260,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuk on a urine dipstick detects leukocyte esterase ; [Presence] bcs -o suffix and ordinal deciles 0-2 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 261,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs u-nitr in TEST_NAME ; [Presence] bcs -o suffix and binary deciles 0-1 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 262,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs u-ph in TEST_NAME and deciles 5.5-7 ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 263,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs u-prot in TEST_NAME ; [Presence] bcs -o suffix and ordinal deciles 0-2 without unit ; in Urine bcs u- prefix states urine ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 34 rows in group 7 (point-of-care `pika` tests and `oma-u-tutk`/`pikau-stix` urine dipstick tests) could be mapped to `in_target = TRUE` LOINC concepts. Key observations: (1) The earlier pass's guesses systematically omitted the `by Rapid immunoassay` method on `pika` CRP and Troponin T codes (`1469985` and `1469858`) and misread `b-pikacrp` as `in Blood` even though no plain `C reactive protein [Mass/volume] in Blood` concept exists in the candidates; (2) For `oma-u-tutk,*`, the earlier guesses assumed `by Test strip` even though the code itself only says `oma-u-tutk` ('own urine exam'), whereas `pikau-stix,*` explicitly states `stix`, so `oma-u-tutk` was mapped to the methodless `... in Urine` concepts with the `by Test strip` concepts listed as alternatives; (3) In `oma-u-tutk` and `pikau-stix`, numeric deciles `0`–`4` represent ordinal dipstick grades (`0` to `4+`) rather than quantitative concentrations, so `[Presence]` remains appropriate even when `value_missing_p` is low; (4) Similarly, `pika-crp-o` and `pika-tropt` had high missing numeric values or `-o` suffixes, yet `ABOVE`/`BELOW` shares (86%–97%) proved they are limit-censored quantitative assays."
+}

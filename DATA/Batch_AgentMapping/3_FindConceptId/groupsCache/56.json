@@ -1,0 +1,309 @@
+{
+  "rows": [
+    {
+      "row_id": 2611,
+      "omop_concept_id": "3045156",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
+      "reasoning": "Carbon dioxide bcs pco2 in ab-pco2(t) ; [Partial pressure] bcs UNIT kpa and reference_ranges [4.5,6] ; adjusted to patient's actual temperature bcs (t) in code ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2612,
+      "omop_concept_id": "3029473",
+      "omop_concept_name": "pH of Arterial blood adjusted to patient's actual temperature",
+      "reasoning": "pH bcs ph in ab-ph(t) and value_deciles 7.31-7.50 matching AF/AM[7.35,7.45] ; adjusted to patient's actual temperature bcs (t) in code ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2613,
+      "omop_concept_id": "3022803",
+      "omop_concept_name": "Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
+      "reasoning": "Oxygen bcs po2 in ab-po2(t) ; [Partial pressure] bcs UNIT kpa and reference_ranges [11,14.4] ; adjusted to patient's actual temperature bcs (t) in code ; in Arterial blood bcs prefix ab- and prefix_meaning Arterial blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2614,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(hoitaja) ; [Mass/volume] bcs UNIT mg/l and value_deciles 7-110 ; in Serum or Plasma bcs no specimen stated in the code so standard chemistry system chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051387",
+          "reason": "(hoitaja) indicates a nurse-performed POC test, which in Finnish primary care is often measured in Capillary blood"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "(hoitaja) indicates a nurse-performed POC test, which is typically a Rapid immunoassay on Serum, Plasma or Blood"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "No specimen is stated in the code, so Serum, Plasma or Blood is also plausible"
+        }
+      ]
+    },
+    {
+      "row_id": 2615,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(hoitaja) ; [Mass/volume] bcs pos_neg_p BELOW 96% indicates quantitative results censored at a lower limit ; in Serum or Plasma bcs no specimen stated in the code so standard chemistry system chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051387",
+          "reason": "(hoitaja) indicates a nurse-performed POC test, often done on Capillary blood"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "(hoitaja) indicates a nurse-performed POC test, often a Rapid immunoassay on Serum, Plasma or Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 2616,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(päiv.hoitaja) ; [Mass/volume] bcs UNIT mg/l and value_deciles 6-90 ; in Serum or Plasma bcs no specimen stated in the code so standard chemistry system chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051387",
+          "reason": "(päiv.hoitaja) indicates a duty-nurse POC test, which may use Capillary blood"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "(päiv.hoitaja) indicates a duty-nurse POC test, often performed by Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 2617,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(päiv.hoitaja) ; [Mass/volume] bcs pos_neg_p ABOVE 2%, BELOW 98% indicates quantitative results censored at limits ; in Serum or Plasma bcs no specimen stated in the code so standard chemistry system chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051387",
+          "reason": "(päiv.hoitaja) indicates a duty-nurse POC test, which may use Capillary blood"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "(päiv.hoitaja) indicates a duty-nurse POC test, often performed by Rapid immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 2618,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in ekg(päiv.hoitaja) with no lead count stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Duty-nurse EKGs in Finnish acute care are routinely 12-lead EKGs even though 12-lead is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 2619,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hb(nla) ; [Mass/volume] bcs UNIT g/l and value_deciles 110-140 ; in Blood bcs standard specimen for hemoglobin with no capillary/arterial/venous qualifier in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2620,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hb(päiv.hoitaja) ; [Mass/volume] bcs value_deciles 101-152 indicating g/L ; in Blood bcs standard specimen for hemoglobin with no specific vascular qualifier stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2621,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs baso and prefix l- (Leukocyte) in l-baso(a) ; % bcs UNIT % and reference_ranges [0,1] ; in Blood bcs standard specimen for leukocyte differential ; no method chosen bcs (a) is ambiguous",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013869",
+          "reason": "The (a) suffix in l-baso(a) may stand for automaattinen (automated count)"
+        }
+      ]
+    },
+    {
+      "row_id": 2622,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eos and prefix l- (Leukocyte) in l-eos(a) ; % bcs UNIT % and reference_ranges [1,6] ; in Blood bcs standard specimen for leukocyte differential ; no method chosen bcs (a) is ambiguous",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010457",
+          "reason": "The (a) suffix in l-eos(a) may stand for automaattinen (automated count)"
+        }
+      ]
+    },
+    {
+      "row_id": 2623,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs mono and prefix l- (Leukocyte) in l-mono(a) ; % bcs UNIT % and reference_ranges [1,11] ; in Blood bcs standard specimen for leukocyte differential ; no method chosen bcs (a) is ambiguous",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011948",
+          "reason": "The (a) suffix in l-mono(a) may stand for automaattinen (automated count)"
+        }
+      ]
+    },
+    {
+      "row_id": 2624,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs mono and prefix l- (Leukocyte) in l-mono(a) ; % bcs reference_ranges AF/AM[1,11] MM[4,9] ; in Blood bcs standard specimen for leukocyte differential ; no method chosen bcs (a) is ambiguous",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011948",
+          "reason": "The (a) suffix in l-mono(a) may stand for automaattinen (automated count)"
+        }
+      ]
+    },
+    {
+      "row_id": 2625,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs non-hdl in non-hdl(paasto) ; [Moles/volume] bcs value_deciles 2.1-4.8 matching mmol/L ; in Serum or Plasma bcs no specimen stated so standard chemistry system chosen ; plain concept chosen bcs no fasting variant among candidates for (paasto)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2626,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs probnp in p-probnp(ksks) ; [Mass/volume] bcs UNIT ng/l and reference_ranges AF[0,285] AM[0,486] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2627,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs ph in ph(akt), UNIT ph, and value_deciles 7.34-7.44 ; in Blood bcs physiological blood pH range with no specimen prefix in the code and (akt) denoting actual pH rather than temperature adjustment",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030091",
+          "reason": "(akt) could stand for aktuaalinen temperature adjustment (adjusted to patient's actual temperature)"
+        },
+        {
+          "omop_concept_id": "3018418",
+          "reason": "No specimen prefix is stated in ph(akt), so Serum or Plasma is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 2628,
+      "omop_concept_id": "3039348",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ro52(ssa) ; [Presence] bcs pos_neg_p POS 8%, NEG 86% ; in Serum bcs no specimen stated in the code so standard serum antibody concept chosen without unstated method",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2629,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph in s-ph(akt), UNIT ph, and value_deciles 7.34-7.45 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2630,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph in s-ph(akt) and test_outcome N[10] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2631,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/health-checkup order bundle code (tark = tarkastus/checkup, eipaasto = non-fasting) with no identifiable laboratory analyte and no matching candidate in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2632,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/health-checkup order bundle code (tark = tarkastus/checkup, paasto = fasting) with no identifiable laboratory analyte and no matching candidate in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2633,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/health-checkup order bundle code (tark = tarkastus/checkup, eipaasto = non-fasting) with no identifiable laboratory analyte and no matching candidate in the table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2634,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in tnt(päiv.hoitaja) ; [Mass/volume] bcs pos_neg_p BELOW 89% indicates quantitative values cut at detection limit ; in Serum or Plasma bcs no specimen stated so standard chemistry system chosen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "(päiv.hoitaja) indicates a duty-nurse POC test, which is commonly run on whole Blood"
+        },
+        {
+          "omop_concept_id": "1469858",
+          "reason": "(päiv.hoitaja) indicates a duty-nurse POC test, which may be a Rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "40769783",
+          "reason": "Modern Finnish TnT assays are often high-sensitivity, though not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 2635,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ketoaineet in u-ketoaineet(päiv.hoitaja) ; [Presence] bcs pos_neg_p POS 16%, NEG 82% and value_missing_p 85.54% ; in Urine bcs prefix u- and prefix_meaning Urine ; no method chosen bcs strip is not stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2636,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs uristix (urine dipstick test) in uristix(nla) ; in Urine bcs uristix denotes urine dipstick",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043821",
+          "reason": "In Finnish maternity clinics (nla), Uristix specifically refers to a 2-parameter Protein and Glucose urine test strip"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p shows NEG 86%, suggesting labs recorded a single qualitative summary result rather than separate panel components"
+        }
+      ]
+    }
+  ],
+  "reflection": "Most rows in group 56 (23 of 26) could be mapped cleanly. The three unmapped rows (`2631` `tark1(eipaasto)`, `2632` `tark2(paasto)`, `2633` `tark2b(eipaasto)`) are local Finnish health-checkup (`tarkastus`) order bundles rather than individual lab analytes, so leaving them unmapped is expected. For `2625` (`non-hdl(paasto)`), the candidate pool lacked a `--fasting` variant of non-HDL cholesterol (and LOINC typically omits fasting on non-HDL), so the plain `[Moles/volume]` concept (`42868678`, confirmed by deciles `2.1–4.8`) was selected; note that its `target_unit` in the candidate table is oddly listed as `nmol/L` rather than `mmol/L`. The earlier pass's guess for `2618` (`ekg(päiv.hoitaja)`) added an unstated `12 lead` qualifier (`3044889`), whereas `3013512` (`EKG study`) avoids inventing lead count. Across nurse-performed POC codes (`crp(hoitaja)`, `crp(päiv.hoitaja)`, `tnt(päiv.hoitaja)`), `pos_neg_p` `BELOW`/`ABOVE` shares were critical in confirming quantitative `[Mass/volume]` concepts despite 90–100% missing numeric values, while `(hoitaja)`/`(päiv.hoitaja)` creates genuine ambiguity between standard `Serum or Plasma`, `Capillary blood`/`Blood`, and `Rapid immunoassay` concepts."
+}

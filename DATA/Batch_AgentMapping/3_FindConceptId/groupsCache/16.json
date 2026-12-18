@@ -1,0 +1,662 @@
+{
+  "rows": [
+    {
+      "row_id": 616,
+      "omop_concept_id": "1001873",
+      "omop_concept_name": "DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "DPYD gene targeted mutation analysis bcs 'dpyd' in '-dpyd' ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method bcs DPYD pharmacogenetic mutation testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36659909",
+          "reason": "Code '-dpyd' does not specify targeted vs full gene sequencing"
+        }
+      ]
+    },
+    {
+      "row_id": 617,
+      "omop_concept_id": "3011371",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs 'gc' (gonococcus) and 'nh' (nucleic acid) in '-gcnho/kau' ; [Presence] bcs '-o' suffix and NEG 99% ; in Specimen bcs '/kau' specimen subcode is ambiguous (possibly cervix or throat) ; by NAA with probe detection bcs 'nh' (nucleic acid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36032175",
+          "reason": "If '/kau' stands for kohdunkaula (cervix)"
+        },
+        {
+          "omop_concept_id": "3045028",
+          "reason": "If the nucleic acid assay targets rRNA rather than DNA"
+        }
+      ]
+    },
+    {
+      "row_id": 618,
+      "omop_concept_id": "40768797",
+      "omop_concept_name": "Stomach Pathology biopsy report",
+      "reasoning": "Stomach bcs 'gast' in '4043ts-padgast' ; Pathology biopsy report bcs 'ts' (tissue) and 'pad' (pathologic-anatomic diagnosis, Kuntaliitto 4043)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "More general tissue pathology biopsy report if Stomach Pathology biopsy report is too document-specific"
+        },
+        {
+          "omop_concept_id": "4098214",
+          "reason": "SNOMED Histopathology test with high record count, though it lacks the stomach system"
+        }
+      ]
+    },
+    {
+      "row_id": 619,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] bcs 'papa' (Papanicolaou cytology, 4044pt-papa-1) ; in Cervical or vaginal smear or scraping bcs 'papa-1' is a conventional gynecological VCE smear ; by Cyto stain bcs Pap cytology stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025991",
+          "reason": "Narrative form of the same cervical or vaginal smear cytology concept"
+        },
+        {
+          "omop_concept_id": "3025378",
+          "reason": "Cervix-only Cyto stain concept with much higher record count"
+        }
+      ]
+    },
+    {
+      "row_id": 620,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Tissue bcs 'ts' in '4054ts-pad-1' ; Pathology biopsy report bcs 'pad-1' (histopathology of small tissue specimen, Kuntaliitto 4054)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098214",
+          "reason": "SNOMED Histopathology test is widely used across OHDSI if a generic histopathology test is preferred over a biopsy report"
+        },
+        {
+          "omop_concept_id": "3964745",
+          "reason": "Pathology report microscopic observation in Specimen avoids the 'biopsy' wording"
+        }
+      ]
+    },
+    {
+      "row_id": 621,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Tissue bcs 'ts' in '4056ts-pad-3' ; Pathology biopsy report bcs 'pad-3' (histopathology of tissue specimen, Kuntaliitto 4056)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964745",
+          "reason": "Code 'pad-3' denotes a larger surgical specimen rather than a small biopsy, so Specimen microscopic observation may fit better"
+        },
+        {
+          "omop_concept_id": "4098214",
+          "reason": "SNOMED Histopathology test avoids the 'biopsy' restriction"
+        }
+      ]
+    },
+    {
+      "row_id": 622,
+      "omop_concept_id": "40758358",
+      "omop_concept_name": "Immune stain study",
+      "reasoning": "Immune stain study bcs 'ih' (immunohistochemical) and 'pad' in '4191ts-pad-ih' ; no tissue system in this LOINC name despite 'ts' in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Tissue Pathology biopsy report captures the 'ts-pad' tissue specimen but loses the immunohistochemical stain qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 623,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Tissue bcs 'ts' in '4764ts-padcolo' ; Pathology biopsy report bcs 'pad' (histopathology, Kuntaliitto 4764); colon site from 'colo' is not represented in target candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "645928",
+          "reason": "Specifies Colon, though it is out-of-target (FALSE) and specifies Endoscopy"
+        },
+        {
+          "omop_concept_id": "4098214",
+          "reason": "SNOMED Histopathology test"
+        }
+      ]
+    },
+    {
+      "row_id": 624,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs 'hb' in 'ab-chb' ; [Mass/volume] bcs UNIT 'g/l' and deciles 109-152 ; in Arterial blood bcs 'ab-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 625,
+      "omop_concept_id": "42869594",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs 'o2hb' in 'ab-o2hb' ; [Pure mass fraction] bcs UNIT '%' and deciles 88.5-96.8 with ref range 95-100 ; in Arterial blood bcs 'ab-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 626,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs 'thb' in 'ab-thb' ; [Mass/volume] bcs UNIT 'g/l', deciles 87-147, and ref ranges 117-167 ; in Arterial blood bcs 'ab-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 627,
+      "omop_concept_id": "3029161",
+      "omop_concept_name": "6-Methylmercaptopurine [Entitic substance] in Red Blood Cells",
+      "reasoning": "6-Methylmercaptopurine bcs '6-me-mp' in 'b-6-me-mp' ; [Entitic substance] bcs deciles 109-7307 match pmol/8x10^8 RBC ; in Red Blood Cells bcs thiopurine metabolites are measured per RBC count despite 'b-' whole blood prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44812021",
+          "reason": "SNOMED concept if non-entitic RBC measurement is preferred, though no unit is provided"
+        }
+      ]
+    },
+    {
+      "row_id": 628,
+      "omop_concept_id": "3030951",
+      "omop_concept_name": "6-Thioguanine [Entitic substance] in Red Blood Cells",
+      "reasoning": "6-Thioguanine bcs '6-tgn' in 'b-6-tgn' ; [Entitic substance] bcs deciles 79-386 match pmol/8x10^8 RBC ; in Red Blood Cells bcs 6-TGN is measured per RBC count despite 'b-' whole blood prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44812020",
+          "reason": "SNOMED Red blood cell 6-thioguanine nucleotides measurement"
+        }
+      ]
+    },
+    {
+      "row_id": 629,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte abbreviation 'bo3' in 'b-bo3-d' cannot be identified from the code or row evidence, and no candidate matches this specific test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 630,
+      "omop_concept_id": "3029984",
+      "omop_concept_name": "BRCA1+BRCA2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "BRCA1+BRCA2 gene targeted mutation analysis bcs 'brcay' in 'b-brcay-d' ; in Blood or Tissue bcs 'b-' prefix ; by Molecular genetics method bcs '-d' DNA test suffix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660362",
+          "reason": "BRCA1+BRCA2 deletion+duplication and full mutation analysis has much higher record count and is commonly performed for combined BRCA1/2 testing"
+        },
+        {
+          "omop_concept_id": "40762134",
+          "reason": "Nominal mutations tested for panel if the test reports the panel of variants tested"
+        }
+      ]
+    },
+    {
+      "row_id": 631,
+      "omop_concept_id": "1001873",
+      "omop_concept_name": "DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "DPYD gene targeted mutation analysis bcs 'dpyd' in 'b-dpyd-d' ; in Blood or Tissue bcs 'b-' prefix ; by Molecular genetics method bcs '-d' DNA test suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36659909",
+          "reason": "Code does not explicitly state targeted vs full sequencing"
+        }
+      ]
+    },
+    {
+      "row_id": 632,
+      "omop_concept_id": "3039049",
+      "omop_concept_name": "Pharmacogenetic DNA analysis panel",
+      "reasoning": "Pharmacogenetic bcs 'farma' in 'b-farma-d' ; DNA analysis panel bcs '-d' DNA test suffix; Blood specimen from 'b-' is not explicitly in this LOINC name",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492686",
+          "reason": "Includes Blood or Tissue specimen explicitly"
+        }
+      ]
+    },
+    {
+      "row_id": 633,
+      "omop_concept_id": "3039049",
+      "omop_concept_name": "Pharmacogenetic DNA analysis panel",
+      "reasoning": "Pharmacogenetic bcs 'pgx' in 'b-pgx-d' ; DNA analysis panel bcs '-d' DNA test suffix; Blood specimen from 'b-' is not explicitly in this LOINC name",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492686",
+          "reason": "Includes Blood or Tissue specimen explicitly"
+        }
+      ]
+    },
+    {
+      "row_id": 634,
+      "omop_concept_id": "40758294",
+      "omop_concept_name": "Paroxysmal nocturnal panel - Blood",
+      "reasoning": "Paroxysmal nocturnal panel bcs 'pnh-la' (PNH broad/laaja panel) in 'b-pnh-la' ; Blood bcs 'b-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175525",
+          "reason": "More specific GPI-Linked WBC and RBC Ag Panel in Blood if the broad PNH panel tests both lineages"
+        }
+      ]
+    },
+    {
+      "row_id": 635,
+      "omop_concept_id": "3049122",
+      "omop_concept_name": "Sequencing methodology panel - Blood or Tissue by Molecular genetics method",
+      "reasoning": "Sequencing methodology panel bcs 'sekvy' (sequencing panel) in 'b-sekvy-d' ; Blood or Tissue bcs 'b-' prefix ; by Molecular genetics method bcs '-d' DNA test suffix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049172",
+          "reason": "Sequence variation panel if 'sekvy' reports detected sequence variants rather than methodology"
+        },
+        {
+          "omop_concept_id": "4233623",
+          "reason": "Generic SNOMED Molecular genetic test"
+        }
+      ]
+    },
+    {
+      "row_id": 636,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs 'thb' in 'b-thb' ; [Mass/volume] bcs UNIT 'g/l', deciles 93-156, and ref ranges 117-167 ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 637,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 'bm-aso2-qd' denotes quantitative ASO-PCR minimal residual disease DNA testing in bone marrow without specifying the hematologic malignancy; candidates are all disease-specific (multiple myeloma, AML, ALL, CLL), use flow cytometry or qualitative sequencing, or are non-LOINC Cancer Modifier concepts",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 638,
+      "omop_concept_id": "3026389",
+      "omop_concept_name": "Candida sp identified in Specimen by Organism specific culture",
+      "reasoning": "Candida sp identified bcs 'cand' in 'cand-odl.' and POS 22%/NEG 43% ; in Specimen bcs no specimen stated in code ; by Organism specific culture bcs 'odl' (odling/culture)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034171",
+          "reason": "Yeast [Presence] in Specimen by Organism specific culture if non-Candida yeasts are also reported"
+        }
+      ]
+    },
+    {
+      "row_id": 639,
+      "omop_concept_id": "42869593",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs 'o2hb' in 'cb-o2hb' ; [Pure mass fraction] bcs UNIT '%' and deciles 82.6-95.1 ; in Capillary blood bcs 'cb-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 640,
+      "omop_concept_id": "40759853",
+      "omop_concept_name": "Centromere protein B Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Centromere protein B Ab bcs 'cenp-b' in 'cenp-b-ib' ; [Presence] bcs NEG 93% ; in Serum bcs no specimen stated in code (standard for serum autoantibodies) ; by Immunoblot bcs 'ib' suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529048",
+          "reason": "IgG Ab by Line blot if the assay is IgG-specific line blot"
+        },
+        {
+          "omop_concept_id": "3042239",
+          "reason": "Unmethoded Centromere protein B Ab [Presence] in Serum"
+        }
+      ]
+    },
+    {
+      "row_id": 641,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte/procedure component 'gyn-hoi' in 'fl-gyn-hoi' cannot be reliably identified from the code or row evidence (no values, no unit, only N[54]), and no unmethoded vaginal fluid microscopy candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 642,
+      "omop_concept_id": "42868678",
+      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol non HDL bcs 'non-hdl' in 'p-non-hdl.' ; [Moles/volume] bcs deciles 1.6-4.1 match mmol/l ; in Serum or Plasma bcs 'p-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 643,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs 'pbnp' in 'p-pbnp-lb' and ref range <125 ; [Mass/volume] bcs UNIT 'ng/l' and deciles 112-3782 ; in Serum or Plasma bcs 'p-' prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529224",
+          "reason": "Adds by Immunoassay if the unclear '-lb' suffix denotes an immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 644,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs 'c-pep' in 's-c-pep-a' ; [Moles/volume] bcs UNIT 'nmol/l', deciles 0.3-2.5, and ref range 0.7-1.6 ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40759040",
+          "reason": "If '-a' stands for ateria (post meal)"
+        },
+        {
+          "omop_concept_id": "3032836",
+          "reason": "If '-a' denotes a morning/fasting sample"
+        }
+      ]
+    },
+    {
+      "row_id": 645,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs 'c-pep' in 's-c-pep-a' ; [Moles/volume] bcs deciles 0.3-2.37 and ref range 0.7-1.6 match nmol/l ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40759040",
+          "reason": "If '-a' stands for ateria (post meal)"
+        },
+        {
+          "omop_concept_id": "3032836",
+          "reason": "If '-a' denotes a morning/fasting sample"
+        }
+      ]
+    },
+    {
+      "row_id": 646,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs 'cenp-ab' in 's-cenp-ab' ; [Units/volume] bcs ref range <7 and ABOVE 2%/BELOW 28% ; in Serum bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039162",
+          "reason": "Centromere protein B Ab [Units/volume] in Serum if the assay specifically uses CENP-B antigen"
+        }
+      ]
+    },
+    {
+      "row_id": 647,
+      "omop_concept_id": "40771025",
+      "omop_concept_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma",
+      "reasoning": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 bcs 'd-25-32' in 's-d-25-32' ; [Moles/volume] bcs UNIT 'nmol/l', deciles 43-108, and ref range >50 ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 648,
+      "omop_concept_id": "3033443",
+      "omop_concept_name": "Salmonella paratyphi B O Ab [Titer] in Serum",
+      "reasoning": "Salmonella paratyphi B O Ab bcs 'o4.5.12' (group B Salmonella O antigens 4,5,12) in 's-o4.5.12' ; [Titer] bcs ref range <160 and BELOW 83% ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036071",
+          "reason": "O4,5,12 is shared by S. paratyphi B and S. typhimurium, so Salmonella sp Ab [Titer] in Serum is an alternative"
+        },
+        {
+          "omop_concept_id": "3011418",
+          "reason": "Adds by Agglutination (standard Widal methodology)"
+        }
+      ]
+    },
+    {
+      "row_id": 649,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs 'papp-a' in 's-papp-a' ; [Units/volume] bcs UNIT 'mu/l' and deciles 221-2162 ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 650,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs 'rnp70-ab' in 's-rnp70-ab' ; [Units/volume] bcs ref range <7 and BELOW 28% ; in Serum bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 651,
+      "omop_concept_id": "3002522",
+      "omop_concept_name": "Salmonella paratyphi A H Ab [Titer] in Serum",
+      "reasoning": "Salmonella paratyphi A H Ab bcs 'h:a' (flagellar H antigen a) in 's-w-h:a' ; [Titer] bcs ref range <320 and BELOW 98% ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038085",
+          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
+        }
+      ]
+    },
+    {
+      "row_id": 652,
+      "omop_concept_id": "3000250",
+      "omop_concept_name": "Salmonella paratyphi B H Ab [Titer] in Serum",
+      "reasoning": "Salmonella paratyphi B H Ab bcs 'h:b' (flagellar H antigen b) in 's-w-h:b' ; [Titer] bcs ref range <320 and BELOW 92% ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021820",
+          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
+        }
+      ]
+    },
+    {
+      "row_id": 653,
+      "omop_concept_id": "3037615",
+      "omop_concept_name": "Salmonella typhi H Ab [Titer] in Serum",
+      "reasoning": "Salmonella typhi H Ab bcs 'h:d' (flagellar H antigen d) in 's-w-h:d' ; [Titer] bcs ref range <320 and BELOW 95% ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044613",
+          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
+        },
+        {
+          "omop_concept_id": "3008700",
+          "reason": "Explicitly includes 'H D' antigen designation"
+        }
+      ]
+    },
+    {
+      "row_id": 654,
+      "omop_concept_id": "3044323",
+      "omop_concept_name": "Salmonella enteritidis H Ab [Titer] in Serum",
+      "reasoning": "Salmonella enteritidis H Ab bcs 'h:g.m' (flagellar H antigen g,m) in 's-w-h:g.m' ; [Titer] bcs ref range <320 and BELOW 96% ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045186",
+          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
+        }
+      ]
+    },
+    {
+      "row_id": 655,
+      "omop_concept_id": "3044332",
+      "omop_concept_name": "Salmonella typhimurium H Ab [Titer] in Serum",
+      "reasoning": "Salmonella typhimurium H Ab bcs 'h:i' (flagellar H antigen i) in 's-w-h:i' ; [Titer] bcs ref range <320 and BELOW 95% ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045198",
+          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
+        }
+      ]
+    },
+    {
+      "row_id": 656,
+      "omop_concept_id": "3044607",
+      "omop_concept_name": "Salmonella paratyphi C O Ab [Titer] in Serum by Agglutination",
+      "reasoning": "Salmonella paratyphi C O Ab bcs 'o6.7' (group C1 O antigens 6,7) in 's-w-o6.7' ; [Titer] bcs ref range <160 and BELOW 97% ; in Serum bcs 's-' prefix ; by Agglutination bcs 'w' (Widal) and no unmethoded O6,7 candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036071",
+          "reason": "O6,7 is a group C1 Salmonella O antigen not exclusive to S. paratyphi C, so Salmonella sp Ab [Titer] in Serum is a less specific alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 657,
+      "omop_concept_id": "3037960",
+      "omop_concept_name": "Salmonella typhi O Ab [Titer] in Serum",
+      "reasoning": "Salmonella typhi O Ab bcs 'o9.12' (group D1 O antigens 9,12) in 's-w-o9.12' ; [Titer] bcs ref range <160 and BELOW 96% ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044621",
+          "reason": "Adds by Agglutination, which is the method of the Widal ('w') test"
+        },
+        {
+          "omop_concept_id": "3043892",
+          "reason": "Salmonella typhi O D Ab [Titer] in Serum"
+        }
+      ]
+    },
+    {
+      "row_id": 658,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs 'om.p.' (ominaispaino) in 'u-om.p.' and deciles 1.01-1.025 ; of Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000330",
+          "reason": "Deciles step by 0.005 (1.01, 1.015, 1.02, 1.025), which is characteristic of a test strip, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 659,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs 'om.p.' (ominaispaino) in 'u-om.p.-o' and deciles 1.01-1.025 ; of Urine bcs 'u-' prefix ; no method stated in '-o' (semi-quantitative)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000330",
+          "reason": "Suffix '-o' and 0.005-step deciles strongly suggest dipstick/test strip measurement"
+        }
+      ]
+    },
+    {
+      "row_id": 660,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs 'ph' in 'u-ph-0', deciles 5-7, and ref range 5-7 ; of Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "Values step by 0.5 and '-0' may be a typo for '-o' (dipstick), though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 661,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs 'ph' in 'u-ph-huu' and deciles 5-7.5 ; of Urine bcs 'u-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Meaning of local suffix '-huu' in 'u-ph-huu' is unclear"
+        },
+        {
+          "omop_concept_id": "3022621",
+          "reason": "Values step by 0.5 consistent with test strip, though no method is stated"
+        }
+      ]
+    },
+    {
+      "row_id": 662,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs 'ph' in 'u-ph-hy' and deciles 5.5-7 ; of Urine bcs 'u-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Meaning of suffix '-hy' in 'u-ph-hy' is unclear"
+        },
+        {
+          "omop_concept_id": "3022621",
+          "reason": "Values step by 0.5 consistent with test strip, though no method is stated"
+        }
+      ]
+    },
+    {
+      "row_id": 663,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs 'ph' in 'u-ph.' and deciles 5-7 ; of Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "Values step by 0.5 consistent with test strip, though no method is stated"
+        }
+      ]
+    },
+    {
+      "row_id": 664,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs 'ph' in 'u-phv' and deciles 5-7 ; of Urine bcs 'u-' prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "Values step by 0.5 consistent with test strip, though no method is stated"
+        }
+      ]
+    },
+    {
+      "row_id": 665,
+      "omop_concept_id": "42869591",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs 'o2hb' in 'vb-o2hb' ; [Pure mass fraction] bcs UNIT '%' and deciles 54.6-79.4 ; in Venous blood bcs 'vb-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 666,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs 'thb' in 'vb-thb' ; [Mass/volume] bcs UNIT 'g/l', deciles 96-156, and ref ranges 117-167 ; in Venous blood bcs 'vb-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 16, 48 of 51 rows could be mapped, spanning blood gas hemoglobins and oxyhemoglobin fractions (`ab-*`, `cb-*`, `vb-*`, `b-thb`), routine chemistry/serology (`p-non-hdl.`, `p-pbnp-lb`, `s-c-pep-a`, `s-d-25-32`, `s-papp-a`, `s-cenp-ab`, `cenp-b-ib`, `s-rnp70-ab`), Widal *Salmonella* O/H titers (`s-o4.5.12`, `s-w-*`), thiopurine metabolites (`b-6-me-mp`, `b-6-tgn`), urine specific gravity/pH, pathology codes, and genetic tests. Three rows were left unmapped: `b-bo3-d` and `fl-gyn-hoi` because the local abbreviations (`bo3` and `hoi`) could not be identified, and `bm-aso2-qd` because the candidate list lacked a general quantitative bone marrow MRD by PCR/NAA concept (offering only disease-specific, flow cytometry, qualitative sequencing, or Cancer Modifier concepts). For `fl-gyn-hoi`, the earlier guess (`Microscopic observation [Identifier] in Vaginal fluid`) appeared to be an unsupported guess on an unclear mnemonic, and for `4764ts-padcolo` no `in_target` colon-specific pathology concept was available without adding `Endoscopy` or `Cancer`. Note also a likely metadata issue in candidate `42868678` (`Cholesterol non HDL [Moles/volume] in Serum or Plasma`), whose `target_unit` is listed as `nmol/L` rather than `mmol/L`."
+}

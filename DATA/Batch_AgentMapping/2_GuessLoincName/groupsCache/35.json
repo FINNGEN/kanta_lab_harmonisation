@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 1596,
+      "loinc_name_guess": "Signal recognition particle Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1597,
+      "loinc_name_guess": "Sodium and Potassium panel - Serum or Plasma"
+    },
+    {
+      "row_id": 1598,
+      "loinc_name_guess": "Sodium and Potassium panel - Serum or Plasma"
+    },
+    {
+      "row_id": 1599,
+      "loinc_name_guess": "Sodium and Potassium panel - Serum or Plasma"
+    },
+    {
+      "row_id": 1600,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1601,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1602,
+      "loinc_name_guess": "Sodium and Potassium panel - Serum or Plasma"
+    },
+    {
+      "row_id": 1603,
+      "loinc_name_guess": "Nuclear Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 1604,
+      "loinc_name_guess": "Nuclear Ab [Titer] in Serum"
+    },
+    {
+      "row_id": 1605,
+      "loinc_name_guess": "Nuclear Ab in Serum"
+    },
+    {
+      "row_id": 1606,
+      "loinc_name_guess": "Nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1607,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab in Serum"
+    },
+    {
+      "row_id": 1608,
+      "loinc_name_guess": "DNA.double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1609,
+      "loinc_name_guess": "DNA.double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1610,
+      "loinc_name_guess": "DNA.double stranded Ab in Serum"
+    },
+    {
+      "row_id": 1611,
+      "loinc_name_guess": "DNA.double stranded Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1612,
+      "loinc_name_guess": "Extractable nuclear Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1613,
+      "loinc_name_guess": "Extractable nuclear Ab panel - Serum"
+    },
+    {
+      "row_id": 1614,
+      "loinc_name_guess": "Extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1615,
+      "loinc_name_guess": "Extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1616,
+      "loinc_name_guess": "Extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1617,
+      "loinc_name_guess": "Histone Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1618,
+      "loinc_name_guess": "Jo-1 Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1619,
+      "loinc_name_guess": "RNP Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1620,
+      "loinc_name_guess": "Ribosomal P protein Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1621,
+      "loinc_name_guess": "Centromere Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1622,
+      "loinc_name_guess": "Smith extractable nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1623,
+      "loinc_name_guess": "Signal recognition particle Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1624,
+      "loinc_name_guess": "Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1625,
+      "loinc_name_guess": "Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot"
+    },
+    {
+      "row_id": 1626,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 1627,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 1628,
+      "loinc_name_guess": "Signal recognition particle Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1629,
+      "loinc_name_guess": "Fentanyl [Presence] in Urine"
+    }
+  ],
+  "reflection": "This group highlights several recurring local-coding quirks: (1) false-positive suffix decoding such as `-na` in `p-k-na` being parsed as `Native preparation` when it is actually sodium in a K+Na electrolyte bundle (also carrying a stray `mmol/l` unit); (2) truncated immunoblot suffixes (`s-rrnpabb`, `s-sentabb`) and Swedish point-of-care prefixes (`snabb-crp`, `snabb-inr`) that lack decoded prefix/analyte hints; and (3) ambiguous ENA/ANA sub-codes (`s-anaab-a`, `s-enaabj`, `s-enaabla`) where `LongName` is empty, making it hard to distinguish a reflex multi-analyte panel from a single qualitative screen without seeing whether child results exist in the EHR. Adding Swedish POC prefix recognition (`snabb-`) and suppressing suffix decoding when the token is a known element symbol like `na` would reduce noise."
+}

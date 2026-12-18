@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "row_id": 345,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 346,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 347,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 348,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 349,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 350,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 351,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 352,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 353,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 354,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 355,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 356,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 357,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 358,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 359,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 360,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 361,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 362,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 363,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 364,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 365,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 366,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 367,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 368,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 369,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 370,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 371,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 372,
+      "loinc_name_guess": ""
+    }
+  ],
+  "reflection": "All 28 rows in group 10 (row_id 345-372) are bare 4-digit numeric codes (8119-8836) with empty LongName, analyte_meaning, prefix_meaning, suffix_meaning, UNIT, value_deciles, and reference_ranges, leaving no analyte or specimen to name and requiring empty guesses. The matching n and n_subjects counts show clear co-ordered clusters (for example, 8633-8641 all at n=1744-1745 and n_subjects=1195; 8656-8659 at n=1762-1790; 8679-8682 at n=534-535; and several 8818-8828 rows around n=1198-1791), and high NEG percentages (78%-99%) in pos_neg_p suggest qualitative panels such as multiplex PCR, serology, or autoantibody sub-tests. A systematic issue here is that numeric Kuntaliitto running numbers or local LIS test IDs were not resolved against the national number-to-mnemonic lookup or source-system catalog prior to grouping. Providing a lookup from 4-digit Kuntaliitto numbers to LongName, or exposing the parent order code and source system identifier for co-occurring rows, would make this entire group mappable."
+}

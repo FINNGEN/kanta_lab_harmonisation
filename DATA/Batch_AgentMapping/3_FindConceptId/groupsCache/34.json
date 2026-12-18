@@ -1,0 +1,459 @@
+{
+  "rows": [
+    {
+      "row_id": 1557,
+      "omop_concept_id": "3046519",
+      "omop_concept_name": "Ej Ab [Presence] in Serum",
+      "reasoning": "Ej Ab bcs ej-ab ; [Presence] bcs pos_neg_p NEG 100% ; in Serum bcs no specimen stated in code, Serum assumed as standard for autoantibodies",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1558,
+      "omop_concept_id": "3046209",
+      "omop_concept_name": "OJ Ab [Presence] in Serum",
+      "reasoning": "OJ Ab bcs oj-ab ; [Presence] bcs myositis autoantibodies are typically qualitative (no unit or values present) ; in Serum bcs no specimen stated in code, Serum assumed",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091390",
+          "reason": "No pos_neg_p or -O suffix is present, so a quantitative arbitrary-unit assay cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 1559,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs poc (point of care) + abr (acid-base/blood gas) and value_missing_p 100 with N[23517] ; Capillary blood bcs trailing c in pocabrc",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019060",
+          "reason": "If ab in pocabrc denotes arterial blood rather than acid-base and c denotes something else"
+        },
+        {
+          "omop_concept_id": "4081838",
+          "reason": "SNOMED blood gas analysis avoids committing to capillary vs arterial blood when the abbreviation is uncertain"
+        }
+      ]
+    },
+    {
+      "row_id": 1560,
+      "omop_concept_id": "3010493",
+      "omop_concept_name": "Viscosity of Serum",
+      "reasoning": "Viscosity bcs viskos. ; in Serum bcs no specimen stated in code, Serum is the most common clinical viscosity test",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024316",
+          "reason": "Specimen is not stated in -viskos., so this could be plasma viscosity"
+        },
+        {
+          "omop_concept_id": "3028652",
+          "reason": "Specimen is not stated in -viskos., so this could be whole blood viscosity"
+        }
+      ]
+    },
+    {
+      "row_id": 1561,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs ba ; [#/volume] bcs abs and UNIT e9/l and deciles 0.02-0.07 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1562,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eos ; [#/volume] bcs abs and UNIT e9/l and ref range AF[0,0.5] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1563,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs ly ; [#/volume] bcs abs and UNIT e9/l and deciles 1.01-2.99 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1564,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs mo ; [#/volume] bcs abs and UNIT e9/l and deciles 0.37-0.91 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1565,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neu ; [#/volume] bcs abs and UNIT e9/l and deciles 1.9-6.2 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1566,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neut ; [#/volume] bcs abs and UNIT e9/l and ref range [1.7,7] ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1567,
+      "omop_concept_id": "3046519",
+      "omop_concept_name": "Ej Ab [Presence] in Serum",
+      "reasoning": "Ej Ab bcs ej-ab ; [Presence] bcs pos_neg_p NEG 91% ; in Serum bcs no specimen stated in code, Serum assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1568,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code iga/prealb measures the IgA-to-prealbumin ratio (deciles 5-39, ref range <50); no candidate in the table represents an IgA/Prealbumin ratio",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1569,
+      "omop_concept_id": "3013247",
+      "omop_concept_name": "Albumin in CSF/Albumin in Serum or Plasma",
+      "reasoning": "Albumin in CSF/Albumin in Serum or Plasma bcs li-/s-alb ; mass ratio bcs UNIT mg/g and deciles 2.91-11.29",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1570,
+      "omop_concept_id": "3046209",
+      "omop_concept_name": "OJ Ab [Presence] in Serum",
+      "reasoning": "OJ Ab bcs oj-ab ; [Presence] bcs pos_neg_p NEG 91% ; in Serum bcs no specimen stated in code, Serum assumed",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1571,
+      "omop_concept_id": "1002224",
+      "omop_concept_name": "Polysomnography panel",
+      "reasoning": "Polysomnography panel bcs pt- (patient investigation) + polambs (ambulatory sleep polygraphy/polysomnography) and value_missing_p 100 with N[43]",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pt-polambs likely refers to a limited ambulatory cardiorespiratory polygraphy rather than a full polysomnography panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1572,
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs adali and LongName S -Adalimumabi ; [Mass/volume] bcs UNIT mg/l and deciles 4.32-17.9 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1573,
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs adali and LongName S -Adalimumabi ; [Mass/volume] bcs deciles 3.3-17.84 match mg/L mass concentration ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1574,
+      "omop_concept_id": "3046519",
+      "omop_concept_name": "Ej Ab [Presence] in Serum",
+      "reasoning": "Ej Ab bcs ejab ; [Presence] bcs -o suffix and value_missing_p 100 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1575,
+      "omop_concept_id": "36304617",
+      "omop_concept_name": "Golimumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Golimumab bcs golim and LongName S -Golimumabi ; [Mass/volume] bcs UNIT mg/l and deciles 0.5-4.2 ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs only LOINC candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunoassay method is not explicitly stated in s-golim, though no methodless LOINC candidate exists"
+        },
+        {
+          "omop_concept_id": "37161076",
+          "reason": "SNOMED concept has no method qualifier, though LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 1576,
+      "omop_concept_id": "40769532",
+      "omop_concept_name": "Skin Ab [Titer] in Serum",
+      "reasoning": "Skin Ab bcs ihoab (iho = skin, ab = antibodies) ; [Titer] bcs Finnish S-IhoAb IIF is typically reported as titer (no unit or values in extract) ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046961",
+          "reason": "If S-IhoAb is reported qualitatively as positive/negative for epidermis antibodies"
+        },
+        {
+          "omop_concept_id": "40769531",
+          "reason": "If S-IhoAb reports the immunofluorescence staining pattern"
+        }
+      ]
+    },
+    {
+      "row_id": 1577,
+      "omop_concept_id": "3046209",
+      "omop_concept_name": "OJ Ab [Presence] in Serum",
+      "reasoning": "OJ Ab bcs ojab ; [Presence] bcs -o suffix and value_missing_p 100 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1578,
+      "omop_concept_id": "3030635",
+      "omop_concept_name": "PL-7 Ab [Presence] in Serum",
+      "reasoning": "PL-7 Ab bcs pl7ab ; [Presence] bcs -o suffix and pos_neg_p POS 3%, NEG 96% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1579,
+      "omop_concept_id": "21494115",
+      "omop_concept_name": "PM-SCL-75 Ab [Presence] in Serum by Line blot",
+      "reasoning": "PM-SCL-75 Ab bcs pm75ab ; [Presence] bcs trailing o and pos_neg_p POS 2%, NEG 97% ; in Serum bcs s- prefix ; by Line blot bcs only PM-SCL-75 Ab candidate without IgG specificity",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055558",
+          "reason": "Alternative immunoassay concept if IgG-specific"
+        },
+        {
+          "omop_concept_id": "3003810",
+          "reason": "No method qualifier, though lacks PM-SCL-75 subunit specificity"
+        }
+      ]
+    },
+    {
+      "row_id": 1580,
+      "omop_concept_id": "3052912",
+      "omop_concept_name": "Proteinase 3 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Proteinase 3 IgG Ab bcs pr3abg ; [Units/volume] bcs ref range AF[,2] AM[,2] and pos_neg_p BELOW 98% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1581,
+      "omop_concept_id": "40760887",
+      "omop_concept_name": "Myeloperoxidase Ab and Proteinase 3 panel - Serum",
+      "reasoning": "Myeloperoxidase Ab and Proteinase 3 panel bcs vaskuab (vasculitis antibodies panel) and value_missing_p 100 with N[515] ; Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175673",
+          "reason": "If the vasculitis panel specifically measures IgG class antibodies"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Finnish S-VaskuAb often also includes glomerular basement membrane Ab, which is absent from this panel candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 1582,
+      "omop_concept_id": "36305075",
+      "omop_concept_name": "Vedolizumab [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Vedolizumab bcs vedol and LongName S -Vedolitsumabi ; [Mass/volume] bcs UNIT mg/l and deciles 11-44 ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs only non-trough LOINC candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Immunoassay method is not explicitly stated in s-vedol, though no methodless LOINC candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 1583,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs viseabg (transcription variant of vlseabg, Borrelia VlsE IgG Ab) ; [Units/volume] bcs deciles 13-175 and ref range <10 and value_missing_p 73.19 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001463",
+          "reason": "Has target_unit 10*3.[arb'U]/L rather than 1, though adds unstated Immunoassay method"
+        },
+        {
+          "omop_concept_id": "1761598",
+          "reason": "Includes VlsE1 antigen specificity, though is not IgG-specific"
+        }
+      ]
+    },
+    {
+      "row_id": 1584,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs viseabm (transcription variant of vlseabm, Borrelia VlsE IgM Ab) ; [Units/volume] bcs deciles 8-73 and ref range <18 and value_missing_p 63.66 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035695",
+          "reason": "Much higher record_count, though adds unstated Immunoassay method and has target_unit 1"
+        },
+        {
+          "omop_concept_id": "1761598",
+          "reason": "Includes VlsE1 antigen specificity, though is not IgM-specific"
+        }
+      ]
+    },
+    {
+      "row_id": 1585,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs vlseabg ; [Units/volume] bcs UNIT au/ml and deciles 8-173 and ref range <10 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001463",
+          "reason": "Has target_unit 10*3.[arb'U]/L matching au/ml, though adds unstated Immunoassay method"
+        },
+        {
+          "omop_concept_id": "1761598",
+          "reason": "Includes VlsE1 antigen specificity, though is not IgG-specific"
+        }
+      ]
+    },
+    {
+      "row_id": 1586,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs vlseabg ; [Units/volume] bcs deciles 8-156 and ref range <10 and ABOVE/BELOW cutoffs ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001463",
+          "reason": "Has target_unit 10*3.[arb'U]/L, though adds unstated Immunoassay method"
+        },
+        {
+          "omop_concept_id": "1761598",
+          "reason": "Includes VlsE1 antigen specificity, though is not IgG-specific"
+        }
+      ]
+    },
+    {
+      "row_id": 1587,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs vlseabm ; [Units/volume] bcs UNIT au/ml and deciles 7-66 and ref range <18 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035695",
+          "reason": "Much higher record_count, though adds unstated Immunoassay method"
+        },
+        {
+          "omop_concept_id": "1761598",
+          "reason": "Includes VlsE1 antigen specificity, though is not IgM-specific"
+        }
+      ]
+    },
+    {
+      "row_id": 1588,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs vlseabm ; [Units/volume] bcs deciles 7-76 and ref range <18 and ABOVE/BELOW cutoffs ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035695",
+          "reason": "Much higher record_count, though adds unstated Immunoassay method"
+        },
+        {
+          "omop_concept_id": "1761598",
+          "reason": "Includes VlsE1 antigen specificity, though is not IgM-specific"
+        }
+      ]
+    },
+    {
+      "row_id": 1589,
+      "omop_concept_id": "3024614",
+      "omop_concept_name": "Yersinia enterocolitica O:3 Ab [Titer] in Serum",
+      "reasoning": "Yersinia enterocolitica O:3 Ab bcs yer3ab ; [Titer] bcs ref range AF[,320] AM[,320] and pos_neg_p BELOW 98% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1590,
+      "omop_concept_id": "3028504",
+      "omop_concept_name": "Yersinia enterocolitica O:9 Ab [Titer] in Serum",
+      "reasoning": "Yersinia enterocolitica O:9 Ab bcs yer9ab ; [Titer] bcs ref range AF[,160] AM[,160] and pos_neg_p BELOW 99% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1591,
+      "omop_concept_id": "3040926",
+      "omop_concept_name": "Yersinia pseudotuberculosis 1 Ab [Titer] in Serum",
+      "reasoning": "Yersinia pseudotuberculosis 1 Ab bcs yerp1ab ; [Titer] bcs ref range AF[,160] AM[,160] and pos_neg_p BELOW 99% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1592,
+      "omop_concept_id": "3040944",
+      "omop_concept_name": "Yersinia pseudotuberculosis 3 Ab [Titer] in Serum",
+      "reasoning": "Yersinia pseudotuberculosis 3 Ab bcs yerp3ab ; [Titer] bcs ref range AF[,160] AM[,160] and pos_neg_p BELOW 99% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1593,
+      "omop_concept_id": "3021257",
+      "omop_concept_name": "Drugs of abuse 5 panel - Urine",
+      "reasoning": "Drugs of abuse 5 panel bcs ds5b (drug screen 5) and value_missing_p 100 ; Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768439",
+          "reason": "Explicitly includes Screen method matching ds in u-ds5b"
+        }
+      ]
+    },
+    {
+      "row_id": 1594,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs ds6a (drug screen 6) and value_missing_p 100 ; Urine bcs u- prefix ; by Screen method bcs ds (drug screen) and no 6-drug panel candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED urine drug screening test with high record_count, though LOINC is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 1595,
+      "omop_concept_id": "21492993",
+      "omop_concept_name": "HIV 1+2 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "HIV 1+2 Ab bcs hivab ; [Presence] bcs rapid qualitative screening test and value_missing_p 100 ; in Serum, Plasma or Blood bcs vt- (POC) ; by Rapid immunoassay bcs vt- (POC) and p (pika/rapid)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032965",
+          "reason": "Uses generic Specimen rather than Serum, Plasma or Blood"
+        },
+        {
+          "omop_concept_id": "40760007",
+          "reason": "If the POC test is a 4th-generation HIV 1+2 Ab + p24 Ag assay"
+        }
+      ]
+    }
+  ],
+  "reflection": "38 of 39 rows in group 34 were mapped. The blood count differentials (`b-ba/abs`, `b-eosabs`, `b-ly/abs`, `b-mo/abs`, `b-neu/abs`, `b-neutabs`), `li-/s-alb`, `s-adali`, `s-pr3abg`, `s-ejab-o`, `s-ojab-o`, `s-pl7ab-o`, and the four `Yersinia` antibody titers mapped cleanly with high certainty. Only row 1568 (`iga/prealb`) was left unmapped because no IgA/Prealbumin ratio concept exists in the candidate list. Several gaps and ambiguities limited certainty: Borrelia VlsE IgG/IgM codes (`s-vlseabg`, `s-vlseabm`, and the likely OCR/spelling variants `s-viseabg`, `s-viseabm`) lacked a LOINC candidate combining VlsE specificity with IgG/IgM class; `s-golim`, `s-vedol`, and `s-pm75abo` lacked methodless LOINC concepts; `u-ds6a` lacked a 6-drug panel concept; `s-vaskuab` (Finnish vasculitis screen often including GBM) only had ANCA (MPO+PR3) panel candidates; and unprefixed/abbreviated codes (`-oj-ab`, `-pocabrc`, `-viskos.`, `pt-polambs`, `s-ihoab`) could not be narrowed with full confidence without LongNames or units."
+}

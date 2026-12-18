@@ -1,0 +1,313 @@
+{
+  "rows": [
+    {
+      "row_id": 1921,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs bld (blood) in urine chemical screening (kemseul) detects hemoglobin peroxidase activity ; [Presence] bcs value_missing_p is 99.34 and pos_neg_p is POS 28%, NEG 71% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul (chemical screening) does not explicitly state manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "kemseul (chemical screening) in Finland is clinically performed by test strip, though manual vs automated is unstated"
+        },
+        {
+          "omop_concept_id": "3045424",
+          "reason": "bld (blood) is sometimes mapped as Erythrocytes rather than Hemoglobin"
+        }
+      ]
+    },
+    {
+      "row_id": 1922,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt (erytrosyytit) in u-kemseul,eryt ; [Presence] bcs value_missing_p is 82.68, pos_neg_p is POS 21%, NEG 49%, and deciles [1..3] reflect ordinal + grades ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul does not state manual vs automated test strip and no test strip erythrocytes concept exists in the table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "urine chemical screening (kemseul) detects hemoglobin peroxidase activity even when reported under eryt"
+        },
+        {
+          "omop_concept_id": "3041096",
+          "reason": "if u-kemseul is run on an automated urine analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 1923,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs glu in u-kemseul,glu ; [Presence] bcs value_missing_p is 100 and pos_neg_p is POS 6%, NEG 94% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul (chemical screening) does not specify manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1924,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs gluk (glukoosi) in u-kemseul,gluk ; [Presence] bcs value_missing_p is 97.75, pos_neg_p is POS 3%, NEG 35%, and deciles [1..4] are ordinal + grades ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul does not specify manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1925,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ket in u-kemseul,ket ; [Presence] bcs value_missing_p is 99.83 and pos_neg_p is POS 5%, NEG 79% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul does not specify manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1926,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto (ketonit) in u-kemseul,keto ; [Presence] bcs kemseul is a qualitative screening panel and value_missing_p is 100 ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul does not specify manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1927,
+      "omop_concept_id": "1091414",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine",
+      "reasoning": "Leukocyte esterase bcs leu (leukocytes) in urine chemical screening (kemseul) measures leukocyte esterase ; [Presence] bcs value_missing_p is 99.19 and pos_neg_p is POS 27%, NEG 72% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul does not state manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "has 121.7M records vs 0 for 1091414 and fits dipstick chemical screening if Test strip method is accepted"
+        },
+        {
+          "omop_concept_id": "40763086",
+          "reason": "if kemseul is run on an automated test strip analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 1928,
+      "omop_concept_id": "1091414",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine",
+      "reasoning": "Leukocyte esterase bcs leuk (leukosyytit) in urine chemical screening (kemseul) measures leukocyte esterase ; [Presence] bcs pos_neg_p is POS 26%, NEG 46%, no unit is present, and deciles [1..4] are ordinal + grades rather than quantitative enzyme units ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul does not state manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "has 121.7M records vs 0 for 1091414 and fits dipstick chemical screening if Test strip method is accepted"
+        },
+        {
+          "omop_concept_id": "3013171",
+          "reason": "value_missing_p is 78.73 (slightly below 80%), though values 1-4 reflect ordinal + grades rather than Units/volume"
+        }
+      ]
+    },
+    {
+      "row_id": 1929,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nit in u-kemseul,nit ; [Presence] bcs value_missing_p is 100 and pos_neg_p is POS 11%, NEG 81% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul does not state manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1930,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitr (nitriitti) in u-kemseul,nitr ; [Presence] bcs value_missing_p is 100 and pos_neg_p is POS 7%, NEG 65% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul does not state manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021601",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1931,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs omin.p (ominaispaino) and deciles [1.01..1.025] ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs deciles in 0.005 steps fit both manual and automated test strips without distinguishing them",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000330",
+          "reason": "0.005 increments in value_deciles are characteristic of test strip specific gravity"
+        },
+        {
+          "omop_concept_id": "3039919",
+          "reason": "0.005 increments also occur with automated test strip readers used for kemseul"
+        }
+      ]
+    },
+    {
+      "row_id": 1932,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs ph in u-kemseul,ph and deciles [5.5..7] ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs deciles in 0.5 steps fit both manual and automated test strips without distinguishing them",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "0.5 increments in value_deciles are characteristic of test strip pH"
+        },
+        {
+          "omop_concept_id": "3029305",
+          "reason": "0.5 increments also occur with automated test strip readers used for kemseul"
+        }
+      ]
+    },
+    {
+      "row_id": 1933,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs pro in u-kemseul,pro ; [Presence] bcs value_missing_p is 99.67 and pos_neg_p is POS 6%, NEG 94% ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul does not state manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1934,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs prot (proteiini) in u-kemseul,prot ; [Presence] bcs value_missing_p is 89.56, pos_neg_p is POS 12%, NEG 56%, and deciles [1..2] are ordinal + grades ; in Urine bcs u- prefix and prefix_meaning Urine ; no method bcs kemseul does not state manual vs automated test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1935,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs u-gluk-o (glukoosi) ; [Presence] bcs -o suffix, value_missing_p 92.68, and pos_neg_p POS 7%, NEG 91% ; in Urine bcs u- prefixes and prefix_meaning Urine ; no method bcs neither kemseul nor u-gluk-o states a method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009261",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1936,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs u-hb-o (hemoglobiini) ; [Presence] bcs -o suffix, value_missing_p 85.23, pos_neg_p POS 17%, NEG 68%, and deciles [1..3] are ordinal + grades ; in Urine bcs u- prefixes and prefix_meaning Urine ; no method bcs u-hb-o does not state a method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1937,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs u-keto-o (ketonit) ; [Presence] bcs -o suffix, value_missing_p 96.53, and pos_neg_p POS 4%, NEG 95% ; in Urine bcs u- prefixes and prefix_meaning Urine ; no method bcs neither kemseul nor u-keto-o states a method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1938,
+      "omop_concept_id": "1091414",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine",
+      "reasoning": "Leukocyte esterase bcs u-leuk-o in urine chemical screening (kemseul) measures leukocyte esterase ; [Presence] bcs -o suffix and pos_neg_p POS 25%, NEG 74% (99% POS+NEG, outranking value_missing_p 77.49 from ordinal 1-4 + grades) ; in Urine bcs u- prefixes and prefix_meaning Urine ; no method bcs neither kemseul nor u-leuk-o states a method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000348",
+          "reason": "has 121.7M records vs 0 for 1091414 and fits dipstick chemical screening if Test strip method is accepted"
+        }
+      ]
+    },
+    {
+      "row_id": 1939,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs u-nitr-o (nitriitti) ; [Presence] bcs -o suffix, value_missing_p 100, and pos_neg_p POS 12%, NEG 87% ; in Urine bcs u- prefixes and prefix_meaning Urine ; no method bcs u-nitr-o does not state a method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1940,
+      "omop_concept_id": "3015736",
+      "omop_concept_name": "pH of Urine",
+      "reasoning": "pH bcs u-ph and deciles [5.5..7.5] ; in Urine bcs u- prefixes and prefix_meaning Urine ; no method bcs deciles in 0.5 steps fit both manual and automated test strips without distinguishing them",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022621",
+          "reason": "0.5 increments in value_deciles are characteristic of test strip pH"
+        },
+        {
+          "omop_concept_id": "3029305",
+          "reason": "0.5 increments also occur with automated test strip readers used for kemseul"
+        }
+      ]
+    },
+    {
+      "row_id": 1941,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs u-prot-o (proteiini) ; [Presence] bcs -o suffix, value_missing_p 88.12, pos_neg_p POS 13%, NEG 79%, and deciles [1..3] are ordinal + grades ; in Urine bcs u- prefixes and prefix_meaning Urine ; no method bcs neither kemseul nor u-prot-o states a method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "kemseul is clinically a urine test strip screening panel"
+        }
+      ]
+    },
+    {
+      "row_id": 1942,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs u-suhti (suhteellinen tiheys) and deciles [1.015..1.025] ; in Urine bcs u- prefixes and prefix_meaning Urine ; no method bcs deciles in 0.005 steps fit both manual and automated test strips without distinguishing them",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000330",
+          "reason": "0.005 increments in value_deciles are characteristic of test strip specific gravity"
+        },
+        {
+          "omop_concept_id": "3039919",
+          "reason": "0.005 increments also occur with automated test strip readers used for kemseul"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 22 rows in group 42 are subcomponents of the Finnish urine chemical screening panel (`u-kemseul`, virtsan kemiallinen seulonta) and could be mapped cleanly to in-target LOINC concepts. The earlier pass guessed `by Test strip` for every row, including `u-kemseul,eryt` for which no `by Test strip` concept exists in the candidate list; because `kemseul` (chemical screening) does not state manual `by Test strip` versus `by Automated test strip` (and rows 1936 and 1939 explicitly embed `u-hb-o` and `u-nitr-o`), methodless concepts were chosen throughout with the corresponding test-strip concepts noted as alternatives. One data caveat is that ordinal `+` grades (`1+` to `4+`) on dipsticks sometimes populate numeric `value_deciles` (`[1, 1, 2, ..., 4]`) and push `value_missing_p` slightly below 80% (rows 1928 and 1938), even though `pos_neg_p` confirms they are qualitative/ordinal tests. Also note that the methodless `Leukocyte esterase [Presence] in Urine` (`1091414`) currently has `record_count` = 0 in OHDSI compared to 121.7M for `3000348` (`by Test strip`)."
+}

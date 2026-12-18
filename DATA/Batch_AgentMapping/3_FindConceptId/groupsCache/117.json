@@ -1,0 +1,145 @@
+{
+  "rows": [
+    {
+      "row_id": 5133,
+      "omop_concept_id": "40492338",
+      "omop_concept_name": "Cardiopulmonary exercise test",
+      "reasoning": "Cardiopulmonary exercise test bcs LongName is Kliininen rasituskoe, spiroergometria and TEST_NAME is klr-spie ; no LOINC cardiopulmonary exercise test concept in candidates so SNOMED used ; no method or ergometer type stated in name",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5134,
+      "omop_concept_id": "4065416",
+      "omop_concept_name": "Exercise tolerance test",
+      "reasoning": "Exercise tolerance test bcs LongName is Kliininen rasituskoe, työjohteinen, pyöräergometri and TEST_NAME is klr-tje ; bicycle ergometer modality not represented on general non-cardiopulmonary exercise test candidates ; no LOINC general exercise test concept in candidates so SNOMED used",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4261794",
+          "reason": "Clinical exercise tests in Finland typically include ECG monitoring, though ECG is not explicitly stated in LongName."
+        },
+        {
+          "omop_concept_id": "37312777",
+          "reason": "Matches pyöräergometri (bicycle ergometer) in LongName, though it specifies cardiopulmonary (spiroergometry) gas exchange which klr-tje does not state."
+        }
+      ]
+    },
+    {
+      "row_id": 5135,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME krooninenmunuaistenvajaatoimintariski indicates a generic chronic kidney disease risk interpretation (test_outcome N[5181];A[616], no numeric values), whereas candidates only offer specific named equations (KFRE 2-year/5-year kidney failure risk with % unit, QKidney) or acute kidney injury risk (NephroCheck).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5136,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME krooninenmunuaistenvajaatoimintariski,vertailu indicates a generic chronic kidney disease risk comparison/interpretation (test_outcome N[1417];A[2557], no numeric values), and no candidate represents generic CKD risk without forcing a specific named risk calculator (KFRE or QKidney).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5137,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Tissue Pathology biopsy report bcs TEST_NAME is kudosnäyte1-3biopsiaa (tissue sample, 1-3 biopsies) ; biopsy count 1-3 is not distinguished in candidates ; LOINC preferred over SNOMED Histopathology test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098214",
+          "reason": "Broadly used SNOMED concept for histopathology test (2.7M records) when biopsy specimen type is general tissue."
+        }
+      ]
+    },
+    {
+      "row_id": 5138,
+      "omop_concept_id": "36031807",
+      "omop_concept_name": "Fractional concentration of exhaled nitric oxide",
+      "reasoning": "Nitric oxide bcs TEST_NAME no-ex and LongName typpioksidi ; fractional concentration bcs Finnish exhaled NO (FeNO) is reported in ppb rather than umol/L (no unit or values present in row) ; in exhaled breath bcs LongName Uloshengityskaasun",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "44787012",
+          "reason": "Nitric oxide [Moles/volume] in Exhaled gas has 63,810 records in OHDSI, though its target_unit is umol/L whereas Finnish FeNO is usually in ppb."
+        },
+        {
+          "omop_concept_id": "40480257",
+          "reason": "SNOMED Measurement of expired nitric oxide has 9.5M records and is unit-agnostic."
+        }
+      ]
+    },
+    {
+      "row_id": 5139,
+      "omop_concept_id": "4087260",
+      "omop_concept_name": "Peak expiratory flow rate",
+      "reasoning": "Peak expiratory flow rate bcs TEST_NAME pef and LongName Uloshengityksen huippuvirtaus ; no unit or values in row ; no single-measurement LOINC concept in candidates so SNOMED used",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106714",
+          "reason": "SNOMED Peak expiratory flow measurement has higher record count (3.37M vs 1.47M), representing the measurement act rather than the flow rate observable."
+        }
+      ]
+    },
+    {
+      "row_id": 5140,
+      "omop_concept_id": "4106714",
+      "omop_concept_name": "Peak expiratory flow measurement",
+      "reasoning": "Peak expiratory flow measurement bcs TEST_NAME pef-pa and LongName Uloshengityksen huippuvirtaus, sarjamittaus, pitkäaikaisseuranta ; serial/long-term follow-up qualifier (-pa, suffix_meaning Long-term / prolonged) not captured in candidates ; no suitable LOINC serial PEF monitoring panel in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033688",
+          "reason": "LOINC Peak flow meter device panel captures the panel/device aspect, though pef-pa is a prolonged home serial measurement rather than a device telemetry panel."
+        },
+        {
+          "omop_concept_id": "4087260",
+          "reason": "SNOMED Peak expiratory flow rate represents the same analyte without the measurement procedure framing."
+        }
+      ]
+    },
+    {
+      "row_id": 5141,
+      "omop_concept_id": "40768440",
+      "omop_concept_name": "Muscle Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs TEST_NAME pt-biops-l and LongName Pt-Lihasbiopsia ; in Muscle bcs Lihasbiopsia ; qualitative/negative reporting consistent with pos_neg_p NEG 92%",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032885",
+          "reason": "LOINC Biopsy [Interpretation] in Muscle Narrative also matches muscle biopsy, though 92% of results in this row are coded/parsed as NEG rather than pure narrative."
+        }
+      ]
+    },
+    {
+      "row_id": 5142,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis bcs TEST_NAME ts-colseul and LongName Ts-Kolonoskopianäyte, suolistosyöpäseulonta (prefix_meaning Tissue) ; Colon Endoscopy bcs Kolonoskopianäyte ; chosen despite in_target FALSE because no in_target candidate captures both histopathology and colon endoscopy (target gap)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "in_target TRUE LOINC Tissue Pathology biopsy report (17,650 records), though it loses the colon endoscopy site specificity."
+        }
+      ]
+    },
+    {
+      "row_id": 5143,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis bcs TEST_NAME ts-kolonoskopianäyte,suolisto-syöpäseulonta (prefix_meaning Tissue) ; Colon Endoscopy bcs kolonoskopianäyte ; chosen despite in_target FALSE because no in_target candidate captures both histopathology and colon endoscopy (target gap)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "in_target TRUE LOINC Tissue Pathology biopsy report (17,650 records), though it loses the colon endoscopy site specificity."
+        }
+      ]
+    }
+  ],
+  "reflection": "Group 117 consists mostly of physiological function tests, pathology/biopsy codes, and risk assessments, almost all with `evidence_level = name` and nearly 100% missing numeric values. **Mapped (9/11 rows):** `klr-spie` (`5133`), `klr-tje` (`5134`), `kudosnäyte1-3biopsiaa` (`5137`), `no-ex` (`5138`), `pef` (`5139`), `pef-pa` (`5140`), `pt-biops-l` (`5141`), `ts-colseul` (`5142`), and `ts-kolonoskopianäyte,suolisto-syöpäseulonta` (`5143`). **Unmapped (2/11 rows):** `krooninenmunuaistenvajaatoimintariski` (`5135`) and `krooninenmunuaistenvajaatoimintariski,vertailu` (`5136`) could not be mapped because the candidates only included specific named risk calculators (KFRE 2-year/5-year %, QKidney, NephroCheck AKI) rather than a generic chronic kidney disease risk interpretation. **Candidate gaps:** Several codes lacked ideal `in_target` LOINC concepts in the candidate pool: `klr-spie`, `klr-tje`, `pef`, and `pef-pa` required SNOMED concepts (and no candidate captured non-cardiopulmonary bicycle ergometer exercise testing or prolonged serial PEF monitoring); `ts-colseul` and `ts-kolonoskopianäyte,suolisto-syöpäseulonta` matched out-of-target LOINC `646837` (`Histopathological diagnosis Colon Endoscopy`, `in_target = FALSE`), representing a gap in the target concept list; and `no-ex` had a tension between `36031807` (fractional concentration, matching typical ppb reporting) and `44787012` (`[Moles/volume]` with `target_unit = umol/L`, 63k records) due to absent units/values."
+}

@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "row_id": 1793,
+      "loinc_name_guess": "Coronavirus 229E RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1794,
+      "loinc_name_guess": "Coronavirus HKU1 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1795,
+      "loinc_name_guess": "Coronavirus NL63 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1796,
+      "loinc_name_guess": "Coronavirus Ag [Presence] in Respiratory specimen"
+    },
+    {
+      "row_id": 1797,
+      "loinc_name_guess": "Coronavirus OC43 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1798,
+      "loinc_name_guess": "VKORC1 gene c.-1639G>A [Genotype] in Blood or Tissue by Molecular genetics method"
+    },
+    {
+      "row_id": 1799,
+      "loinc_name_guess": "Platelet function.collagen+ADP induced [Time] in Blood"
+    },
+    {
+      "row_id": 1800,
+      "loinc_name_guess": "Platelet function.collagen+ADP induced [Time] in Blood"
+    },
+    {
+      "row_id": 1801,
+      "loinc_name_guess": "Platelet function.collagen+epinephrine induced [Time] in Blood"
+    },
+    {
+      "row_id": 1802,
+      "loinc_name_guess": "Platelet function.collagen+epinephrine induced [Time] in Blood"
+    },
+    {
+      "row_id": 1803,
+      "loinc_name_guess": "Coronavirus 229E RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1804,
+      "loinc_name_guess": "Coronavirus HKU1 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1805,
+      "loinc_name_guess": "Coronavirus NL63 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1806,
+      "loinc_name_guess": "Coronavirus OC43 RNA [Presence] in Respiratory specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 1807,
+      "loinc_name_guess": "Norovirus Ag [Presence] in Stool"
+    },
+    {
+      "row_id": 1808,
+      "loinc_name_guess": "Cholesterol.in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 1809,
+      "loinc_name_guess": "Cholesterol.total/Cholesterol.in HDL [Molar ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 1810,
+      "loinc_name_guess": "Cholesterol.total/Cholesterol.in HDL [Molar ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 1811,
+      "loinc_name_guess": "Borrelia burgdorferi Ab [Presence] in Cerebral spinal fluid by Immunoblot"
+    },
+    {
+      "row_id": 1812,
+      "loinc_name_guess": "Opiates [Presence] in Urine"
+    },
+    {
+      "row_id": 1813,
+      "loinc_name_guess": "Norfloxacin [Susceptibility]"
+    },
+    {
+      "row_id": 1814,
+      "loinc_name_guess": "Norfloxacin [Susceptibility]"
+    },
+    {
+      "row_id": 1815,
+      "loinc_name_guess": "Consult note"
+    },
+    {
+      "row_id": 1816,
+      "loinc_name_guess": "Borrelia burgdorferi C6 peptide Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 1817,
+      "loinc_name_guess": "Hazelnut rCor a 14 IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1818,
+      "loinc_name_guess": "Hazelnut rCor a 9 IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1819,
+      "loinc_name_guess": "Glomerular basement membrane Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 1820,
+      "loinc_name_guess": "Cholesterol.total/Cholesterol.in HDL [Molar ratio] in Serum or Plasma"
+    },
+    {
+      "row_id": 1821,
+      "loinc_name_guess": "Cortisol [Moles/volume] in Serum or Plasma --post dexamethasone"
+    },
+    {
+      "row_id": 1822,
+      "loinc_name_guess": "Norclozapine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 1823,
+      "loinc_name_guess": "Norclozapine in Serum or Plasma"
+    }
+  ],
+  "reflection": "Several systematic challenges appeared in group 39: (1) Missing specimen prefixes on panel subtests (`-kor229e`, `-korhku1`, `-kornl63`, `-koroc43`, `-koroag`, `-vkorc1`) and standalone codes (`corona229e`, `norfloksas`, `norfloxaci`, `mor/opi300`) force reliance on clinical context to infer respiratory specimen, bacterial isolate, or urine; knowing the parent order code would resolve specimen ambiguity immediately. (2) Abbreviation collisions and 10-character truncation obscure meaning without domain context, such as `s-cora14e` and `s-cora9e` (hazelnut allergen components Cor a 14 and Cor a 9 IgE, easily mistaken for coronavirus codes in this group), `b-ko/adp1`/`2` and `b-ko/epi1`/`2` (duplicate PFA-100 collagen/ADP and collagen/epinephrine closure times), and `s-kors/r` (functional cortisol test where suppressed deciles 25-208 nmol/l suggest post-dexamethasone suppression rather than stimulation). (3) Results censored below a detection limit (`s-goodpk` with `BELOW 92%` and `AF[,7]`; `s-norklot` row 1823 with `BELOW 78%`) systematically drop their measurement unit in the extract, and `s-goodpk` uses an unusual `pk` ending instead of `-Ab` despite quantitative cutoffs. (4) `-koroag` is ambiguous between SARS-CoV-2 antigen and generic coronavirus antigen."
+}

@@ -1,0 +1,607 @@
+{
+  "rows": [
+    {
+      "row_id": 4764,
+      "omop_concept_id": "1091634",
+      "omop_concept_name": "Fungus [Presence] in Specimen",
+      "reasoning": "Fungus bcs LongName -Sieni ; [Presence] bcs value_missing_p 100 and NEG 42% ; in Specimen bcs leading hyphen in -sienna ; no method bcs natiivivalmiste indicates wet mount rather than specifically KOH",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758434",
+          "reason": "natiivivalmiste for fungi is commonly performed as a KOH preparation, and this concept has 48,660 records vs 0 for 1091634"
+        }
+      ]
+    },
+    {
+      "row_id": 4765,
+      "omop_concept_id": "3025892",
+      "omop_concept_name": "Trichomonas vaginalis Ag [Presence] in Genital specimen",
+      "reasoning": "Trichomonas vaginalis Ag bcs LongName Trichomonas vaginalis, antigeeni ; [Presence] bcs POS 2%, NEG 92% ; in Genital specimen bcs closest available specimen for T. vaginalis Ag despite leading hyphen in -trvaag",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Leading hyphen in -trvaag leaves the specimen unspecified, whereas no Trichomonas vaginalis Ag [Presence] in Specimen candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 4766,
+      "omop_concept_id": "42868427",
+      "omop_concept_name": "Trichomonas vaginalis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichomonas vaginalis DNA bcs LongName nukleiinihappo ; [Presence] bcs NEG 93% and (kval) ; in Specimen bcs leading hyphen in -trvanho ; by NAA with probe detection bcs -nho suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045342",
+          "reason": "nukleiinihappo does not distinguish DNA from rRNA, and rRNA TMA assays are widely used with 1,468,660 records"
+        }
+      ]
+    },
+    {
+      "row_id": 4767,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs TEST_NAME albumiininjakreatininsuhde ; [Ratio] bcs UNIT mg/mmol matching target_unit g/mol and ref AF[0,2.3] ; in Urine bcs (virtsa) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4768,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs TEST_NAME albumiininjakreatiniininsuhde ; [Ratio] bcs ref AF[0,2.3] AM[0,2.3] matching mg/mmol (g/mol) ; in Urine bcs no specimen stated in TEST_NAME, inferred from analyte",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is empty and Urine is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4769,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs clostridiumdifficile,toksiinigeeni ; [Presence] bcs NEG 56% and value_missing_p 100 ; in Stool bcs specimen not stated in TEST_NAME, inferred from analyte ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Stool is not explicitly stated in TEST_NAME, though C. difficile toxin gene testing is routinely done on stool"
+        }
+      ]
+    },
+    {
+      "row_id": 4770,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs clostridiumdifficile,toksiinigeeni ; [Presence] bcs POS 10%, NEG 89% and (kval) ; in Stool bcs ulosteesta in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4771,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs LongName Albumiini, mikroalbuminuria ; [Mass/time] bcs UNIT ug/min and ref AF[,20] ; in Urine collected for unspecified duration bcs cu- prefix (Collected urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4772,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs LongName Albumiini, mikroalbuminuria ; [Mass/time] bcs ref AF[,20] AM[,20] and BELOW 62% matching ug/min ; in Urine collected for unspecified duration bcs cu- prefix (Collected urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is empty and value_missing_p is 100, though ref range <=20 matches ug/min"
+        }
+      ]
+    },
+    {
+      "row_id": 4773,
+      "omop_concept_id": "3032068",
+      "omop_concept_name": "Clostridioides difficile toxin A+B [Presence] in Stool",
+      "reasoning": "Clostridioides difficile toxin A+B bcs LongName Clostridium difficile -toksiini ; [Presence] bcs value_missing_p 100 and NEG 7% ; in Stool bcs f- prefix (Feces)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023270",
+          "reason": "LongName states -toksiini without specifying A+B vs B alone"
+        }
+      ]
+    },
+    {
+      "row_id": 4774,
+      "omop_concept_id": "3013566",
+      "omop_concept_name": "Clostridioides difficile [Presence] in Stool by Organism specific culture",
+      "reasoning": "Clostridioides difficile bcs LongName Clostridium difficile ; [Presence] bcs value_missing_p 100 and NEG 9% ; in Stool bcs f- prefix (Feces) ; by Organism specific culture bcs viljely and -vi suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4775,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because LongName F -Clostridium difficile, viljely ja toksiinin osoittaminen requests both culture and toxin detection, and no candidate panel covers both culture and toxin (only separate culture or toxin concepts or an unrelated NAA DNA panel were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4776,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs LongName toksiinigeeni ; [Presence] bcs POS 10%, NEG 78% and (kval) ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukleiinihappo and -nho suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4777,
+      "omop_concept_id": "3051552",
+      "omop_concept_name": "Clostridioides difficile toxin genes [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Clostridioides difficile toxin genes bcs TEST_NAME toksiinigeeni ; [Presence] bcs POS 10%, NEG 77% and (kval) ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4778,
+      "omop_concept_id": "42868767",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Plesiomonas shigelloides DNA bcs TEST_NAME plesiomonasshigelloidesnukl.haponos. ; [Presence] bcs NEG 97% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nukl.haponos.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4779,
+      "omop_concept_id": "42868767",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Plesiomonas shigelloides DNA bcs LongName Plesiomonas shigelloides, nukleiinihappo ; [Presence] bcs NEG 98% and (kval) ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs -nho suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4780,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because LongName F -Trichomonas, natiivivalmiste specifies Trichomonas sp in Stool by wet preparation, whereas candidates only offer Trichomonas vaginalis (not intestinal Trichomonas sp) or Trichomonas sp in Urine",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4781,
+      "omop_concept_id": "3050675",
+      "omop_concept_name": "Wet mount panel - Vaginal fluid",
+      "reasoning": "Wet mount panel bcs LongName Trichomonas ja hiiva, natiivivalmiste (multi-organism wet mount) ; - Vaginal fluid bcs fl- prefix (Vaginal discharge)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Wet mount panel - Vaginal fluid is slightly broader than specifically Trichomonas and yeast"
+        }
+      ]
+    },
+    {
+      "row_id": 4782,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs TEST_NAME koriongonadotropiini ; [Units/volume] bcs UNIT u/l and deciles up to 19820 ; in Serum or Plasma bcs no specimen stated in TEST_NAME, inferred from quantitative serum ref AF[0,1]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023511",
+          "reason": "Specimen is not stated in TEST_NAME, though quantitative serum/plasma testing is far more common than quantitative urine hCG"
+        }
+      ]
+    },
+    {
+      "row_id": 4783,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs TEST_NAME koriongonadotropiini ; [Units/volume] bcs BELOW 96% and ref AF[0,1] ; in Serum or Plasma bcs no specimen stated in TEST_NAME, inferred from ref AF[0,1]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is empty and specimen is not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 4784,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs analyte_meaning Albumiinin ja kreatiniinin suhde ; [Ratio] bcs deciles 0.4-19 and ref AF[,3] AM[,3] matching mg/mmol (g/mol) ; in Urine bcs nu- prefix (Night/morning urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4785,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs TEST_NAME alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 13-49 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4786,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs LongName Koriongonadotropiini ; [Units/volume] bcs UNIT iu/l and deciles 3.6-14820 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4787,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs LongName Koriongonadotropiini ; [Units/volume] bcs UNIT u/l and deciles 0-18600 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4788,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs LongName Koriongonadotropiini ; [Units/volume] bcs BELOW 91%, deciles 2-31360, and ref AF[0,5] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4789,
+      "omop_concept_id": "3046071",
+      "omop_concept_name": "Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.intact+Beta subunit bcs LongName Koriongonadotropiini, totaali (-tot suffix) ; [Units/volume] bcs UNIT iu/l and deciles 4.1-15170 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018171",
+          "reason": "Generic Choriogonadotropin [Units/volume] in Serum or Plasma is sometimes used for total hCG assays"
+        }
+      ]
+    },
+    {
+      "row_id": 4790,
+      "omop_concept_id": "3046071",
+      "omop_concept_name": "Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.intact+Beta subunit bcs LongName Koriongonadotropiini, totaali (-tot suffix) ; [Units/volume] bcs BELOW 98% and ref AF[,5] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018171",
+          "reason": "UNIT is empty and generic Choriogonadotropin [Units/volume] in Serum or Plasma is also widely mapped"
+        }
+      ]
+    },
+    {
+      "row_id": 4791,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs TEST_NAME kalium ; [Moles/volume] bcs UNIT mmol/l and deciles 3.5-4.7 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4792,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs TEST_NAME koriongonadotropiini ; [Units/volume] bcs BELOW 96% and ref AF[0,5] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is empty, though BELOW 96% and ref AF[0,5] indicate IU/L"
+        }
+      ]
+    },
+    {
+      "row_id": 4793,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs TEST_NAME koriongonadotropiini,ihmisen ; [Units/volume] bcs ref AF[0,1] and lack of qualitative marker ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003191",
+          "reason": "UNIT is empty and value_missing_p is 100, though AF[0,1] indicates a quantitative assay"
+        }
+      ]
+    },
+    {
+      "row_id": 4794,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs TEST_NAME kreatiniini ; [Moles/volume] bcs UNIT umol/l and deciles 48-120 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4795,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs TEST_NAME kreatiniini (duplicated string) ; [Moles/volume] bcs UNIT umol/l and deciles 47-170 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4796,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs TEST_NAME natrium ; [Moles/volume] bcs UNIT mmol/l and deciles 134-145 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4797,
+      "omop_concept_id": "1091690",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Specimen",
+      "reasoning": "Plesiomonas shigelloides DNA bcs TEST_NAME plesiomonasshigelloides (no plain organism-only concept in candidates) ; [Presence] bcs NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868767",
+          "reason": "Standalone Plesiomonas shigelloides reporting with NEG 99% is typically a component of a stool enteric NAA panel"
+        },
+        {
+          "omop_concept_id": "42529410",
+          "reason": "Could represent a stool culture result if not from an NAA panel"
+        }
+      ]
+    },
+    {
+      "row_id": 4798,
+      "omop_concept_id": "1091690",
+      "omop_concept_name": "Plesiomonas shigelloides DNA [Presence] in Specimen",
+      "reasoning": "Plesiomonas shigelloides DNA bcs analyte_meaning Plesiomonas shigelloides, nukleiinihappo ; [Presence] bcs POS <1%, NEG 99% and (kval) ; in Specimen bcs no specimen prefix in plesnho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868767",
+          "reason": "Captures by NAA with probe detection from -nho suffix, assuming Stool specimen which is not stated in plesnho"
+        }
+      ]
+    },
+    {
+      "row_id": 4799,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs LongName Koriongonadotropiini ; [Units/volume] bcs UNIT iu/l and deciles 2-13610 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4800,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs LongName Koriongonadotropiini ; [Units/volume] bcs UNIT u/l and deciles 6-16210 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4801,
+      "omop_concept_id": "3018171",
+      "omop_concept_name": "Choriogonadotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs LongName Koriongonadotropiini ; [Units/volume] bcs BELOW 89%, deciles 8.2-38880, and ref AF[0,5] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4802,
+      "omop_concept_id": "3019497",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Moles/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs LongName Koriongonadotropiini-B-alayksikkö, vapaa ; [Moles/volume] bcs UNIT pmol/l and deciles 1.1-1485 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4803,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs LongName Koriongonadotropiini-B-alayksikkö, vapaa ; [Mass/volume] bcs UNIT ug/l and deciles 22-123.8 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4804,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs LongName Koriongonadotropiini-B-alayksikkö, vapaa ; [Mass/volume] bcs BELOW 92% and ref AF[,2] AM[,2] matching ug/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019497",
+          "reason": "UNIT is empty and ref AF[,2] AM[,2] is also consistent with pmol/l"
+        },
+        {
+          "omop_concept_id": "3011465",
+          "reason": "UNIT is empty and [Units/volume] is another quantitative property for free beta hCG"
+        }
+      ]
+    },
+    {
+      "row_id": 4805,
+      "omop_concept_id": "3003191",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs LongName Koriongonadotropiini ; [Presence] bcs -o suffix (kval), value_missing_p 100, and POS 5%, NEG 72% ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4806,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs TEST_NAME koriongonadotropiini-b-alayksikkö,ihmisen,vapaa ; [Mass/volume] bcs UNIT ug/l and deciles 21-121 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4807,
+      "omop_concept_id": "3019145",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs TEST_NAME koriongonadotropiini-b-alayksikkö,vapaa ; [Mass/volume] bcs UNIT ug/l and deciles 21.6-119.5 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4808,
+      "omop_concept_id": "3011372",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs TEST_NAME koriongonadotropiini-b-alayksikkö,vapaa ; [Multiple of the median] bcs xmom in TEST_NAME, UNIT mom, and deciles 0.45-2.03 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4809,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs analyte_meaning Albumiini, mikroalbuminuria ; [Mass/volume] bcs UNIT mg/l and deciles 3-290 ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4810,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs analyte_meaning Albumiini, mikroalbuminuria ; [Mass/volume] bcs BELOW 96% and ref AF[,25] AM[,25] matching mg/l ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is empty, though BELOW 96% and ref [,25] fit mg/l"
+        }
+      ]
+    },
+    {
+      "row_id": 4811,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs LongName Albumiinin ja kreatiniinin suhde ; [Ratio] bcs UNIT mg/mmol matching target_unit g/mol and ref [0,3] ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4812,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs LongName Albumiinin ja kreatiniinin suhde ; [Ratio] bcs BELOW 55% and ref [,3] matching mg/mmol (g/mol) ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is empty, though BELOW 55% and ref [,3] confirm mg/mmol"
+        }
+      ]
+    },
+    {
+      "row_id": 4813,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs TEST_NAME albumiini-kreatiniini-suhde ; [Ratio] bcs deciles 0.3-19.1 and ref AF[,3] AM[,3] matching mg/mmol (g/mol) ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4814,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs TEST_NAME u-albumiinimikroalbuminuriamg/l ; [Mass/volume] bcs mg/l in TEST_NAME, UNIT mg/l, and deciles 3.7-245.3 ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4815,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs TEST_NAME u-albumiinimikroalbuminuriamg/l ; [Mass/volume] bcs mg/l in TEST_NAME and BELOW 96% ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4816,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs TEST_NAME albumiininjakreatiniininsuhde ; [Ratio] bcs UNIT mg/mmol matching target_unit g/mol and ref [,3] ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4817,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs TEST_NAME albumiininjakreatiniininsuhde ; [Ratio] bcs BELOW 96% and ref AF[,3] AM[,3] matching mg/mmol (g/mol) ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is empty, though BELOW 96% and ref [,3] confirm mg/mmol"
+        }
+      ]
+    },
+    {
+      "row_id": 4818,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs TEST_NAME albumiininjakreatiniininsuhde ; [Ratio] bcs standard Finnish SI ratio mg/mmol (g/mol) despite missing UNIT and values ; in Urine bcs u- prefix (Urine)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022826",
+          "reason": "TEST_NAME includes (mikroalbumiini), matching Microalbumin/Creatinine [Ratio] in Urine"
+        },
+        {
+          "omop_concept_id": "3034485",
+          "reason": "No unit or values are present to completely rule out Mass Ratio"
+        }
+      ]
+    },
+    {
+      "row_id": 4819,
+      "omop_concept_id": "3020682",
+      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
+      "reasoning": "Albumin/Creatinine bcs TEST_NAME albumiininjakreatiniininsuhde ; [Ratio] bcs deciles 0.4-12.3 and ref AF[,3] AM[,3] matching mg/mmol (g/mol) ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4820,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs LongName Koriongonadotropiini ; [Presence] bcs -o suffix (kval), value_missing_p 99.95, and POS 8%, NEG 83% ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4821,
+      "omop_concept_id": "3045462",
+      "omop_concept_name": "Protein/Creatinine [Ratio] in Urine",
+      "reasoning": "Protein/Creatinine bcs LongName Proteiinin ja kreatiniinin suhde ; [Ratio] bcs UNIT g/mol matching target_unit kg/mol and ref [0,20] ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4822,
+      "omop_concept_id": "3045462",
+      "omop_concept_name": "Protein/Creatinine [Ratio] in Urine",
+      "reasoning": "Protein/Creatinine bcs LongName Proteiinin ja kreatiniinin suhde ; [Ratio] bcs UNIT mg/mmol (= g/mol) matching target_unit kg/mol and deciles 9-758 ; in Urine bcs u- prefix (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4823,
+      "omop_concept_id": "3045462",
+      "omop_concept_name": "Protein/Creatinine [Ratio] in Urine",
+      "reasoning": "Protein/Creatinine bcs LongName Proteiinin ja kreatiniinin suhde ; [Ratio] bcs BELOW 33% and standard Finnish SI ratio g/mol (mg/mmol) ; in Urine bcs u- prefix (Urine)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001582",
+          "reason": "UNIT and values are absent to verify [Ratio] vs [Mass Ratio]"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 106 Summary\n\n- **Mapped (58 of 60 rows):** Most rows were routine chemistry (`p-alaniiniaminotransferaasi`, `p-kalium`, `p-kreatiniini`, `p-natrium`), urine albumin/protein ratios (`u-albkre`, `nu-albkre`, `cu-alb-mi`, `u-prokre`), hCG variants (`p-hcg`, `s-hcg`, `s-hcg-b-v`, `u-hcg-o`, `p-hcg-tot`), and enteric/genital microbiology (`f-cldtnho`, `f-cldivi`, `f-clditox`, `f-plesnho`, `-trvaag`, `-trvanho`, `fl-trihina`).\n- **Unmapped (2 rows):**\n  - `4775` (`f-cldivit`, *F -Clostridium difficile, viljely ja toksiinin osoittaminen*): No candidate panel covers both *C. difficile* culture and toxin detection (only separate culture or toxin concepts, or an unrelated NAA DNA panel, were present).\n  - `4780` (`f-tricna`, *F -Trichomonas, natiivivalmiste*): Candidate concepts only included *Trichomonas vaginalis* (in Specimen/Genital/Vaginal fluid) or *Trichomonas sp* in Urine, whereas a stool wet mount screens for intestinal *Trichomonas sp* (*Pentatrichomonas hominis*).\n- **Notable candidate/guess observations:**\n  - For `cu-alb-mi` (`4771`, `4772`), the candidate `3050449` (*Albumin [Mass/time] in Urine collected for unspecified duration*) fits Finnish `cU` (`ug/min`) accurately, whereas `24 hour Urine` (`3027035`, `mg/(24.h)`) would have been wrong.\n  - For `p-hcg-tot` (`4789`, `4790`), the earlier guess pointed to generic *Choriogonadotropin*, missing the more specific `3046071` (*Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma*) present in the pooled candidates.\n  - Rows `4797` (`plesiomonasshigelloides`) and `4798` (`plesnho`) lacked an exact specimen-agnostic NAA concept (*Plesiomonas shigelloides DNA [Presence] in Specimen by NAA with probe detection*), forcing a compromise between `1091690` (lacking NAA method) and `42868767` (assuming Stool)."
+}

@@ -1,0 +1,652 @@
+{
+  "rows": [
+    {
+      "row_id": 1672,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs krea in TEST_NAME and AF[50,90] AM[60,100] reference_ranges ; [Moles/volume] bcs UNIT umol/l and deciles 60-167 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1673,
+      "omop_concept_id": "43534077",
+      "omop_concept_name": "Urea [Moles/volume] in Blood",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 3.6-15.1 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1674,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs vrabtsp (veriryhmavasta-aine tunnistus) in TEST_NAME ; in Serum or Plasma bcs closest standard blood group antibody identification specimen (code has b- prefix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001079",
+          "reason": "Could be antibody screen if sp denotes screening rather than specific identification, though t points to tunnistus"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No Blood group antibodies identified in Blood without a chromogenic method is in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1675,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs vrabtu5 (veriryhmavasta-aine tunnistus) in TEST_NAME ; in Serum or Plasma bcs closest standard blood group antibody identification specimen (code has b- prefix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen in TEST_NAME is b- (Blood) whereas candidate is in Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 1676,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs vrabtua (veriryhmavasta-aine tunnistus) in TEST_NAME ; in Serum or Plasma bcs closest standard blood group antibody identification specimen (code has b- prefix)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen in TEST_NAME is b- (Blood) whereas candidate is in Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 1677,
+      "omop_concept_id": "3036525",
+      "omop_concept_name": "Urea [Moles/time] in 24 hour Urine",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName dU-Urea ; [Moles/time] bcs UNIT mmol and AF[300,600] AM[300,600] reference_ranges for 24h excretion ; in 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1678,
+      "omop_concept_id": "3036525",
+      "omop_concept_name": "Urea [Moles/time] in 24 hour Urine",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName dU-Urea ; [Moles/time] bcs standard Finnish reporting of dU-Urea as daily excretion (no UNIT or usable values in row) ; in 24 hour Urine bcs du- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015672",
+          "reason": "Concentration in 24 hour urine if reported per liter rather than 24h total"
+        }
+      ]
+    },
+    {
+      "row_id": 1679,
+      "omop_concept_id": "3040167",
+      "omop_concept_name": "Schistocytes/1000 erythrocytes in Blood by Light microscopy",
+      "reasoning": "Schistocytes/1000 erythrocytes bcs fragm (erythrocyte fragments) in TEST_NAME and UNIT % with deciles 0.2-2.4 (closest candidate to per-100-erythrocytes percentage, target_unit %) ; in Blood bcs e- prefix ; by Light microscopy bcs only matching blood schistocyte fraction candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME and UNIT % measure per 100 erythrocytes rather than per 1000 erythrocytes, and Light microscopy is not stated in e-fragm"
+        }
+      ]
+    },
+    {
+      "row_id": 1680,
+      "omop_concept_id": "3048773",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "Triglyceride bcs trigl in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 0.76-2.55 ; in Serum or Plasma --fasting bcs fp- (Fasting plasma) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1681,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName fP-Urea ; [Moles/volume] bcs UNIT mmol/l and deciles 5-27.3 ; in Serum or Plasma bcs fp- prefix (no --fasting Urea candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1682,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName fP-Urea ; [Moles/volume] bcs reference_ranges AF[3.1,7.9] AM[3.5,8.1] matching mmol/l ; in Serum or Plasma bcs fp- prefix (no --fasting Urea candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1683,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName fS-Urea ; [Moles/volume] bcs UNIT mmol/l and deciles 3.8-12.7 ; in Serum or Plasma bcs fs- prefix (no --fasting Urea candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1684,
+      "omop_concept_id": "3035933",
+      "omop_concept_name": "Granulocytes/Leukocytes in Blood",
+      "reasoning": "Granulocytes/Leukocytes bcs gra in TEST_NAME and UNIT % with deciles 45.9-77 ; in Blood bcs standard blood leukocyte differential implied by values (no specimen prefix in TEST_NAME)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1685,
+      "omop_concept_id": "3035715",
+      "omop_concept_name": "Granulocytes [#/volume] in Blood",
+      "reasoning": "Granulocytes bcs gra in TEST_NAME ; [#/volume] bcs UNIT e9/l and deciles 2.3-6.4 ; in Blood bcs standard blood cell count range (no specimen prefix in TEST_NAME)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1686,
+      "omop_concept_id": "3035933",
+      "omop_concept_name": "Granulocytes/Leukocytes in Blood",
+      "reasoning": "Granulocytes/Leukocytes bcs l-gran in TEST_NAME and UNIT % with deciles 49-76 and AF[40,75] AM[40,75] ; in Blood bcs l- (Leukocyte) prefix and blood differential reference ranges",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1687,
+      "omop_concept_id": "3007452",
+      "omop_concept_name": "Citrate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Citrate bcs citrat in TEST_NAME ; [Moles/volume] bcs standard Finnish SI units (no UNIT or values in row) ; in Serum or Plasma bcs p- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037553",
+          "reason": "Trailing m in p-citratm could indicate mass concentration [Mass/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 1688,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and deciles 22.7-74 ; in Serum, Plasma or Blood bcs p- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs eepi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1689,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs reference_ranges AF[69,] AM[69,] and pos_neg_p ABOVE 98% indicating upper reporting limit ; in Serum, Plasma or Blood bcs p- prefix ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs eepi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1690,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs deciles 70.8-110.5 ; in Serum, Plasma or Blood bcs p- prefix ; by based on 1.73 sq M bcs no specific formula stated in p-gfrtest",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1691,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 58-115 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1692,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 55-142 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1693,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName P -Urea ; [Moles/volume] bcs UNIT mmol/l and deciles 4.2-25.3 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1694,
+      "omop_concept_id": "3020779",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName P -Urea ; [Moles/volume] bcs reference_ranges AF[2.6,6.4] AM[3.5,8.1] matching mmol/l and pos_neg_p BELOW 39% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1695,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 13.3-25.9 ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs -de (dialyysia ennen) suffix and elevated deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1696,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 2.8-8.2 ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs -dj (dialyysin jalkeen) suffix and lowered deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1697,
+      "omop_concept_id": "3039815",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --pre dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 12.7-25.1 ; in Serum or Plasma bcs p- prefix ; --pre dialysis bcs -ed (ennen dialyysia) suffix and elevated deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1698,
+      "omop_concept_id": "3042602",
+      "omop_concept_name": "Urea [Moles/volume] in Serum or Plasma --post dialysis",
+      "reasoning": "Urea bcs urea in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 3-8 ; in Serum or Plasma bcs p- prefix ; --post dialysis bcs -jd (jalkeen dialyysin) suffix and lowered deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1699,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs vrab-0 (-O = osoitus) in TEST_NAME ; [Presence] bcs pos_neg_p POS 5%, NEG 91% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1700,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs vrabo (o = osoitus) in TEST_NAME ; [Presence] bcs pos_neg_p NEG 92% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1701,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs vrabosp (vrabo = blood group antibody screen) in TEST_NAME ; [Presence] bcs pos_neg_p POS 7%, NEG 93% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1702,
+      "omop_concept_id": "3040661",
+      "omop_concept_name": "Urea [Moles/volume] in Peritoneal dialysis fluid",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName Pd-Urea ; [Moles/volume] bcs UNIT mmol/l and deciles 8.6-25.4 ; in Peritoneal dialysis fluid bcs pd- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1703,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs stra-ag in TEST_NAME ; [Presence] bcs pos_neg_p POS 11%, NEG 88% ; in Throat bcs ps- (Pharyngeal secretion) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1704,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs stragho (strA + ag) in TEST_NAME ; [Presence] bcs pos_neg_p NEG 79% ; in Throat bcs ps- (Pharyngeal secretion) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1705,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs straohy (strA + o osoitus) in TEST_NAME ; [Presence] bcs pos_neg_p POS 14%, NEG 85% ; in Throat bcs ps- (Pharyngeal secretion) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1706,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs straolb (strA + o osoitus) in TEST_NAME ; [Presence] bcs pos_neg_p NEG 87% ; in Throat bcs ps- (Pharyngeal secretion) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1707,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str in TEST_NAME (no group A qualifier) ; [Presence] bcs pos_neg_p POS 26%, NEG 68% ; in Throat bcs ps- (Pharyngeal secretion) prefix ; by Organism specific culture bcs cult in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "If the local throat culture specifically reports only Streptococcus pyogenes (group A)"
+        }
+      ]
+    },
+    {
+      "row_id": 1708,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs deciles 46.2-104.7 and UNIT ml/min (no unindexed GFR candidate exists) ; in Serum, Plasma or Blood bcs pt-gfr estimate ; by based on 1.73 sq M bcs arv (arvio) without named formula",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is ml/min without /1.73m2, whereas candidate is indexed to 1.73 sq M"
+        }
+      ]
+    },
+    {
+      "row_id": 1709,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs standard Finnish reporting of calculated GFR (no UNIT or values in row) ; in Serum, Plasma or Blood bcs pt-gfr-las ; by based on 1.73 sq M bcs las (laskettu = calculated) without named formula",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1710,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and deciles 11-77 ; in Serum, Plasma or Blood bcs pt-gfre ; by based on 1.73 sq M bcs no specific formula named in pt-gfre-3",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "If pt-gfre-3 represents a local CKD-EPI creatinine-based formula code"
+        }
+      ]
+    },
+    {
+      "row_id": 1711,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs deciles 33-96 and AF[60,] AM[60,] reference_ranges ; in Serum, Plasma or Blood bcs pt-gfre ; by based on 1.73 sq M bcs no specific formula named in pt-gfre-3",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "If pt-gfre-3 represents a local CKD-EPI creatinine-based formula code"
+        }
+      ]
+    },
+    {
+      "row_id": 1712,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and deciles 43-96 ; in Serum, Plasma or Blood bcs pt-gfreep ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs eep (truncated eepi) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1713,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs deciles 48-100 and AF[69,] AM[59,] reference_ranges ; in Serum, Plasma or Blood bcs pt-gfreep ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs eep (truncated eepi) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1714,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs deciles 34-93, AF[60,] AM[60,], and UNIT ml/min (shorthand for ml/min/173m2 at 0% unit_share) ; in Serum, Plasma or Blood bcs pt-gfreepi ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs eepi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1715,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and deciles 39-105 ; in Serum, Plasma or Blood bcs pt-gfreepi ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs eepi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1716,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and deciles 41.4-97.1 ; in Serum, Plasma or Blood bcs pt-gfreepi ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs eepi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1717,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs AF[77,] AM[69,] reference_ranges and pos_neg_p ABOVE 87% indicating upper reporting limit ; in Serum, Plasma or Blood bcs pt-gfreepi ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs eepi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1718,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and deciles 63-99 ; in Serum, Plasma or Blood bcs pt-gfreepio1 ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs eepi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1719,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs deciles 21-64 and pos_neg_p ABOVE 43% ; in Serum, Plasma or Blood bcs pt-gfreepio1 ; by Creatinine-based formula (CKD-EPI)/1.73 sq M bcs eepi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1720,
+      "omop_concept_id": "36660257",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and deciles 19-84 ; in Serum, Plasma or Blood bcs pt-gfrekce ; by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M bcs kce (kreatiniini + cystatin C + EPI) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1721,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs deciles 46-95 and AF[59,] reference_ranges ; in Serum, Plasma or Blood bcs pt-gfrekre ; by based on 1.73 sq M bcs kre indicates creatinine-based but no specific formula (CKD-EPI/MDRD) is stated and no generic creatinine-based candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "If pt-gfrekre uses the CKD-EPI formula"
+        },
+        {
+          "omop_concept_id": "46236952",
+          "reason": "If pt-gfrekre uses the MDRD formula"
+        }
+      ]
+    },
+    {
+      "row_id": 1722,
+      "omop_concept_id": "3029859",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and deciles 12-79 ; in Serum, Plasma or Blood bcs pt-gfrekys ; by Cystatin C-based formula/1.73 sq M bcs kys (kystatiini C) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1723,
+      "omop_concept_id": "3029859",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs gfr in TEST_NAME ; [Volume Rate/Area] bcs deciles 22-94 and AF[60,] AM[60,] reference_ranges ; in Serum, Plasma or Blood bcs pt-gfrekys ; by Cystatin C-based formula/1.73 sq M bcs kys (kystatiini C) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1724,
+      "omop_concept_id": "3020518",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs borabg in TEST_NAME ; [Presence] bcs pos_neg_p POS 32%, NEG 57% ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000535",
+          "reason": "Suffix jt (jatkotutkimus) in Finnish Borrelia testing typically refers to an immunoblot confirmation test"
+        }
+      ]
+    },
+    {
+      "row_id": 1725,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs borabg in TEST_NAME ; [Units/volume] bcs deciles 9-190, AF[,10] AM[,10] reference_ranges, and pos_neg_p ABOVE 13%, BELOW 59% (72% censored numeric) ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1726,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs borabjt in TEST_NAME (no IgG/IgM subclass stated) ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 7%, NEG 12% ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013859",
+          "reason": "If s-borabjt combines IgG+IgM"
+        }
+      ]
+    },
+    {
+      "row_id": 1727,
+      "omop_concept_id": "3021623",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs borabm in TEST_NAME ; [Presence] bcs pos_neg_p POS 20%, NEG 74% ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037859",
+          "reason": "Suffix jt (jatkotutkimus) in Finnish Borrelia testing typically refers to an immunoblot confirmation test"
+        }
+      ]
+    },
+    {
+      "row_id": 1728,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs borabmv in TEST_NAME ; [Units/volume] bcs UNIT au/ml and deciles 3-50 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1729,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs vrabtu (veriryhmavasta-aine tunnistus) in TEST_NAME ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1730,
+      "omop_concept_id": "3014594",
+      "omop_concept_name": "Urea [Moles/volume] in Body fluid",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName Se-Urea ; [Moles/volume] bcs UNIT mmol/l and deciles 3.2-22.3 ; in Body fluid bcs se- (Secretion) prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1731,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/narrative statement code (sprv = likely SPR Veripalvelu / Finnish Red Cross Blood Service, laus = lausunto/statement); no identifiable laboratory analyte and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1732,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local administrative/narrative statement code (sprv = likely SPR Veripalvelu, lelau = statement/interpretation); no identifiable laboratory analyte and no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1733,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local code (sprv-neula) with no unit, values, or LongName; analyte cannot be reliably identified and no matching candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1734,
+      "omop_concept_id": "3008051",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes Ag bcs strep-a in TEST_NAME and 13% POS rate typical of rapid antigen test ; [Presence] bcs pos_neg_p POS 13%, NEG 84% ; in Specimen bcs no specimen prefix in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092202",
+          "reason": "If strep-a represents culture/general presence rather than antigen"
+        },
+        {
+          "omop_concept_id": "3033319",
+          "reason": "If specimen is uniformly Throat"
+        }
+      ]
+    },
+    {
+      "row_id": 1735,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME and UNIT % with deciles 6-94 ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1736,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes/Leukocytes bcs gran in TEST_NAME and deciles 7-93 with AF[,25] AM[,25] reference_ranges (%) ; in Synovial fluid bcs sy- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1737,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Pathology tissue specimen/order code (ts-breast = breast tissue) with no analyte or method; search did not return Microscopic observation [Identifier] in Breast tissue (only Breast FNA by Cyto stain or generic Tissue/Specimen)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1738,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list is missing Granulocytes [#/area] in Urine sediment by Microscopy; only Leukocytes [#/area] in Urine sediment (3035583) and Granulocytes/Leukocytes % in Urine (3008956) are present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1739,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kreat in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 3.6-14 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1740,
+      "omop_concept_id": "3012898",
+      "omop_concept_name": "Urea [Moles/volume] in Urine",
+      "reasoning": "Urea bcs urea in TEST_NAME and LongName U -Urea ; [Moles/volume] bcs UNIT mmol/l and deciles 64-356 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1741,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs uricult (Uricult urine culture) in TEST_NAME ; in Urine bcs u- prefix ; by Culture bcs uricult in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 37 Summary\n\n**Mapped (65/70 rows):**\n- **Renal & metabolic chemistry (`krea`, `urea`, `trigl`, `citrat`):** Mapped cleanly across blood (`40762887`, `43534077`), serum/plasma (`3020564`, `3020779`), pre/post-dialysis (`3039815`, `3042602`), peritoneal dialysis fluid (`3040661`), secretion/body fluid (`3014594`), urine (`3009508`, `3012898`), and 24-hour urine (`3036525`). Fasting urea codes (`fp-urea`, `fs-urea`) fell back to plain `Urea [Moles/volume] in Serum or Plasma` (`3020779`) because no `--fasting` Urea LOINC concept exists in the candidate list.\n- **eGFR (`pt-gfr*`, `p-gfr*`):** CKD-EPI (`40764999`), Cystatin C (`3029859`), Creatinine+Cystatin C CKD-EPI (`36660257`), and generic GFR (`40771922`) mapped cleanly, including rows with censored `ABOVE` results (`1689`, `1717`, `1719`) and `ml/min` shorthand (`1714`). Note that `pt-gfr-arv` (`1708`, `ml/min`) and `pt-gfrekre` (`1721`) were mapped conservatively to `40771922` to avoid inventing unstated formulas or missing unindexed `[Volume Rate]` candidates.\n- **Blood group antibodies, Strep A, Borrelia, Granulocytes:** `p-vrabo*` mapped to `3001079`, `vrabtu*` to `3036472`, `ps-stra*` to `3033319`, `ps-strcult` to `3024135`, `s-borab*` to the respective presence/quantitative IgG/IgM/total Ab concepts (`3020518`, `3016888`, `3004072`, `3021623`, `3008230`), and `gra`/`l-gran`/`sy-gran` to `3035933`, `3035715`, `3006571`. For `e-fragm` (`1679`, `%`), `3040167` (`Schistocytes/1000 erythrocytes`) was selected with low certainty because no `/100 erythrocytes` concept was offered.\n\n**Unmapped (5/70 rows) & Candidate Gaps:**\n- `1731–1733` (`sprv-laus`, `sprv-lelau`, `sprv-neula`): Finnish Red Cross Blood Service (`SPRV`) statement/local codes with no identifiable analyte or candidates.\n- `1737` (`ts-breast`): Breast tissue pathology code; the search only returned `Microscopic observation [Identifier] in Breast fine needle aspirate by Cyto stain` (`3007738`) and generic `Tissue` (`3011173`) / `Specimen` (`1091136`), missing a breast tissue pathology concept.\n- `1738` (`u-gran`, `u/field`): Missing `Granulocytes [#/area] in Urine sediment by Microscopy` (candidates only had `Leukocytes [#/area]` `3035583` and `Granulocytes/Leukocytes` `%` `3008956`)."
+}

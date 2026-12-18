@@ -32,9 +32,11 @@ The group is given as a markdown table. Each row is one observed local lab test/
 - `evidence_level` — what the row has besides its name (see below).
 - `value_missing_p` — percentage (0-100) of those records with no numeric value.
 - `value_deciles` — the 9 deciles of the observed numeric values, when available.
-- `reference_ranges` — the mean reference range the laboratories gave, per demographic bin: `AF` adult female, `AM` adult male, `MF` minor female, `MM` minor male, written `[low,high]` (a bound may be missing). Ranges are strong evidence of the quantity and the unit: a range of `[3.5,5.1]` in `mmol/l` is potassium in plasma, the same analyte in `mg/l` would sit a hundred times higher.
+- `reference_ranges` — the median reference range the laboratories gave, per demographic bin: `AF` adult female, `AM` adult male, `MF` minor female, `MM` minor male, written `[low,high]` (a bound may be missing). Ranges are strong evidence of the quantity and the unit: a range of `[3.5,5.1]` in `mmol/l` is potassium in plasma, the same analyte in `mg/l` would sit a hundred times higher.
 - `test_outcome` — how many records carry each abnormality flag the laboratory gave: `N` normal, `L` low, `H` high, `A` abnormal, and so on, e.g. `N[94];A[37]`. A test with `A` flags but no `L`/`H` is usually qualitative or ordinal.
+- `pos_neg_p` — how the results were written, when not as a plain number: the share of the records whose result text reads as positive (`POS`) or negative (`NEG`), or as a number cut at a limit, above (`ABOVE`, e.g. `>90`) or below (`BELOW`, e.g. `<5`), e.g. `POS 4%, NEG 92%`. Empty when no record was written that way.
 - `LongName` — the official Finnish long name from the national code table, when the code could be matched. Often empty.
+- `analyte_meaning` — when the full code is not in the national code table, the Finnish name of its analyte part (the code without its specimen prefix) as the national table writes it for other specimens, e.g. `ab-k` → `Kalium`. It tells what the analyte is, not the specimen.
 - `prefix_meaning` — the decoded system prefix (e.g. "Serum", "Fasting plasma", "Urine"), when recognised. Derived from the code text, so a strong but not infallible hint.
 - `suffix_meaning` — the decoded suffix (e.g. "Qualitative test (also semi-quantitative)", "Antibodies", "Culture"), when recognised.
 
@@ -52,7 +54,14 @@ A row is one **`TEST_NAME` + `UNIT`** combination, and that pair is what you are
 
 **The name is the source of truth.** `prefix_meaning` and `suffix_meaning` were derived from the `TEST_NAME` string by an earlier step, so when a name is misspelled, truncated or locally invented, the decoded prefix and suffix are wrong in exactly the same way. Treat them as extra information that can confirm what the name says — never as something that outranks it. The specimen in particular is often spelled out as a Finnish word rather than carried by a prefix: `veri` = blood, `seerumi` = serum, `plasma` = plasma, `virtsa` = urine, `likvori` = cerebrospinal fluid, `uloste` = feces, `sylki` = saliva. `c-reaktiivinenproteiini,pikatesti,veri` names blood and has no decoded prefix at all — and its leading `c-` is the start of "C-reactive", not a specimen code.
 
-**Missing values are not evidence.** `value_missing_p` describes this extract, not the laboratory test: a row with no values is a row where the numbers were not recorded or not carried through. Never conclude "no numbers, therefore qualitative". A test is qualitative when the CODE says so — the `-O` suffix, a `LongName` naming a qualitative or screening test, a component only ever reported as detected/not-detected.
+**Missing values are not evidence.** `value_missing_p` describes this extract, not the laboratory test: a row with no values is a row where the numbers were not recorded or not carried through. Never conclude "no numbers, therefore qualitative". A test is qualitative when the CODE says so — the `-O` suffix, a `LongName` naming a qualitative or screening test, a component only ever reported as detected/not-detected — or when its results were written as positive / negative (`pos_neg_p`, below).
+
+**Qualitative or quantitative.** For a code that reads as qualitative — the `-O` suffix, an immunoblot (`bl` in the code), a `LongName` naming a qualitative or screening test — the share of values decides. When most records carry a value (`value_missing_p` at most 80), the laboratories report it as a number: take the quantitative form, even with `-O`. When more than 80% of the records have no value (or the row has no values at all), take `[Presence]` (or the qualitative form of the analyte). The abnormality flags alone (`test_outcome` with only `N`/`A`) never make a test qualitative.
+
+How the results were written (`pos_neg_p`) is the most direct evidence of the scale, and it outranks how the code reads:
+- **`POS` + `NEG` on most of the records (80% or more):** the laboratories report the test as positive / negative, so it is qualitative even when the code does not read so — `[Presence]`, or the qualitative form of the analyte the concepts offer (detected / not detected, an identified organism). This is what settles a row with no unit and no values.
+- **`ABOVE` + `BELOW` on half of the records or more:** the results are numbers cut at a detection or reporting limit (`<5`, `>90`), so the test is quantitative even with `-O`: take the quantity the analyte is reported in, also when the row has no unit.
+- A smaller share, or an empty `pos_neg_p`, decides nothing: many qualitative results are written in other ways.
 
 **Never borrow from another row.** The rows are grouped by string similarity of `TEST_NAME`, so a group is a bag of codes that merely look alike. A neighbouring row's unit is not evidence about this row, and the same code can also appear in another group carrying units you cannot see here — so the units visible around you are not the units this code uses. Do not take a unit, a quantity or an answer from a sibling row, not even from a row whose `TEST_NAME` is identical.
 
@@ -63,7 +72,7 @@ A row is one **`TEST_NAME` + `UNIT`** combination, and that pair is what you are
 | `name+unit+values` | a unit and a value distribution | The strongest case. If the values contradict the unit, distrust the **unit** — units are typed by hand at hundreds of source systems and are often wrong, especially at a low `unit_share` — and decide as if the unit were absent. |
 | `name+unit` | a unit, no values | Trust the unit. It is the only quantity evidence there is, and it is usually right. |
 | `name+values` | values, no unit | Read the quantity off the magnitudes. Creatinine at 60-110 is µmol/l and takes `[Moles/volume]`; the same analyte at 0.6-1.2 is mg/dl and takes `[Mass/volume]`. |
-| `name` | neither | **You cannot fix the quantity — but you can still aim the search.** Name the analyte and the specimen you can read, and take the plainest property the analyte is ordinarily reported in; where you have no basis at all for one, leave the brackets off rather than inventing a quantity. Do not copy a sibling's unit. The search is driven mostly by the component and system, so a name with an uncertain property still retrieves the right family of concepts and lets the next step choose the quantity from real candidates. |
+| `name` | neither | **You cannot fix the quantity — but you can still aim the search.** When the code reads as qualitative (see **Qualitative or quantitative** above), write `[Presence]`. Name the analyte and the specimen you can read, and take the plainest property the analyte is ordinarily reported in; where you have no basis at all for one, leave the brackets off rather than inventing a quantity. Do not copy a sibling's unit. The search is driven mostly by the component and system, so a name with an uncertain property still retrieves the right family of concepts and lets the next step choose the quantity from real candidates. |
 
 **Some units are ratios, not concentrations.** `mmol/mol` is HbA1c IFCC, a substance ratio. `mg/mmol` is an albumin/creatinine ratio. `ml/min/173m2` is eGFR, a rate per body surface area. `%` is ambiguous by nature: it may be a fraction of a cell population, a fraction of a total mass, or activity as a percentage of normal.
 
@@ -110,9 +119,11 @@ The rules that make a name come out right:
    | `[Interpretation]` | an interpretive impression of a study |
 
    Choose the property from the **unit and the magnitude of the values** of this row, never from the analyte name: the same analyte is a different LOINC term in `mmol/l` and in `mg/l`. Apply the evidence rules above — and where this row has neither a unit nor values, take the analyte's ordinary form rather than a sibling row's unit.
-3. **The system follows `in`**: `in Serum or Plasma`, `in Blood`, `in Urine`, `in Cerebral spinal fluid`, `in Stool`, `in Red Blood Cells`. LOINC uses the combined `Serum or Plasma` for most routine chemistry; take the narrow `Serum` or `Plasma` only when the test is genuinely specific to one. Fasting is NOT part of the system — `fS` is still serum.
+3. **The system follows `in`**: `in Serum or Plasma`, `in Blood`, `in Urine`, `in Cerebral spinal fluid`, `in Stool`, `in Red Blood Cells`. LOINC uses the combined `Serum or Plasma` for most routine chemistry; take the narrow `Serum` or `Plasma` only when the test is genuinely specific to one. Fasting is NOT part of the system — `fS` is still serum — but it is part of the name: see rule 4.
 4. **The timing is folded into the system slot** when it is not a plain spot sample: `in 24 hour Urine`, `in 2 hour Urine`. A normal point-in-time sample is LOINC's default and is written nowhere in the name — do not add "point in time".
-5. **The method follows `by`, and only when it changes the clinical interpretation**: `by Automated count`, `by Test strip`, `by Culture`, `by Organism specific culture`, `by Immunoassay`, `by NAA with probe detection`, `by Electrophoresis`, `by calculation`. LOINC deliberately omits Method for most chemistry. **Leave it off unless the code states one.** Inventing a method makes the search miss the plain term that was the right answer.
+
+   **Fasting and challenge times follow a double dash** at the end of the name. The `f` prefix (`fP`, `fS`, `fB`) is a fasting sample: `Triglyceride [Moles/volume] in Serum or Plasma --fasting`. A time point in the code is a challenge test: `-0` → `--baseline`; `-60`, `-120` (minutes after a glucose dose) → `--1 hour post dose glucose`, `--2 hours post dose glucose`; `-Dj` → `--post dialysis`.
+5. **The method follows `by`, and only when it changes the clinical interpretation**: `by Automated count`, `by Test strip`, `by Culture`, `by Organism specific culture`, `by Immunoassay`, `by NAA with probe detection`, `by Electrophoresis`, `by calculation`. LOINC deliberately omits Method for most chemistry. **Leave it off unless the code states one** (in `TEST_NAME` or `LongName`) **or the values or reference ranges make it clear.** `E-MCV`, `B-Neut`, `U-Nitr-O` state no method: no `by Automated count`, no `by Test strip`. Inventing a method makes the search miss the plain term that was the right answer.
 6. **The scale is not written as a word.** It shows in the shape of the name: a quantitative test carries its property in brackets; an ordinal/qualitative one is `[Presence]`; a nominal identification drops the brackets entirely and reads `Bacteria identified in Urine by Culture`. A fraction of a cell population also drops the brackets: `Lymphocytes/Leukocytes in Blood`. Decide this from the code, never from how many values happen to be missing.
 7. **Panels are named differently, and you must write a panel name when the code orders a bundle.** A panel is an order that bundles several separately reported tests, so it is not one measurable quantity and its name is not built from the ordinary template:
 
@@ -126,7 +137,7 @@ The rules that make a name come out right:
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
-8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge, no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
+8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
 There are exceptions to the template — some names put a body site first (`Left ventricular Ejection fraction by US.2D`), some append a challenge after a double dash (`Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose`) — but if you follow the template above you will be right for the overwhelming majority of laboratory tests, which is what this data is.
 
@@ -143,27 +154,75 @@ Additionally, return a short `reflection` (a few sentences to a short paragraph,
 [Prompt]
 Here is group 1 of the table. Write the LOINC Long Common Name for every row.
 
-| row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | LongName | prefix_meaning | suffix_meaning |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | b-hkr | fl | fl | 9436 | 6419 | 0% | name+unit+values | 0 | [85, 86, 87, 88, 89, 90, 91, 93, 95] | AF[81.96,97.95] AM[82,98] MF[78.17,94.58] MM[76.74,93.33] | N[5953];L[288];H[179] | B -Erytrosyytit, tilavuusosuus | Blood |  |
-| 2 | b-pvk+t | % | % | 16803 | 6664 | 0% | name+unit+values | 0 | [1, 1, 1, 1, 6, 12, 13, 30, 52] | AF[7.6,26.36] AM[15.07,37.06] | N[10480];A[73];L[191];H[247] | B -Perusverenkuva ja trombosyytit | Blood |  |
-| 3 | b-pvk+t | e9/l | e9/l | 5192 | 2524 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 4.4, 5.1, 5.8, 6.6, 7.9] | AF[3.4,4.48] AM[3.4,7.27] | N[2772];L[90];H[411] | B -Perusverenkuva ja trombosyytit | Blood |  |
-| 4 | b-pvk+t | g/l | g/l | 3042 | 1097 | 0% | name+unit+values | 0 | [322, 327, 330, 333, 335, 338, 341, 344, 349] | AF[320,355] AM[320,355] | N[711];L[193];H[56] | B -Perusverenkuva ja trombosyytit | Blood |  |
-| 5 | b-pvk+t | pg | pg | 3065 | 1108 | 0% | name+unit+values | 0 | [29, 30, 30, 31, 31, 31, 32, 32, 33.5] | AF[27,33] | N[712];L[56];H[313] | B -Perusverenkuva ja trombosyytit | Blood |  |
-| 6 | du-k | mmol | mmol | 2179 | 1788 | 72% | name+unit+values | 0.37 | [39, 50, 59, 68, 77, 86, 95, 108, 133] | AF[60,90] AM[60,90] | N[160];A[1059];L[157];H[205] | dU-Kalium | 24-hour urine |  |
-| 7 | e-fragm | % | % | 1827 | 631 | 97% | name+unit+values | 0.05 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.1, 1.5, 2.4] |  | N[719] |  | Erythrocyte |  |
-| 8 | e-mcv | % | % | 3171 | 1399 | 0% | name+unit+values | 0 | [12.2, 12.6, 12.8, 13, 13.2, 13.3, 13.6, 14, 14.6] | AF[1.68,16.7] AM[0.44,14.46] | N[3102];A[62] | E -Erytrosyytit, keskitilavuus | Erythrocyte |  |
-| 9 | kalsium,ionisoitunutph | ph | ph | 5806 | 1862 | 98% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] |  | N[77] |  |  |  |
-| 10 | p-uraatti | umol/l | umol/l | 9913 | 6108 | 88% | name+unit+values | 0.03 | [232, 269, 298, 324, 351, 380, 411, 453, 512] | AF[155,399.31] AM[230,480] | N[881];A[2340];L[23];H[242] |  | Plasma |  |
-| 11 | pt-paino | kg | kg | 2695 | 905 | 95% | name+unit+values | 0.19 | [60.7, 67, 72, 75, 80, 83, 87, 93, 102] |  |  |  | Patient |  |
-| 12 | s-chpnabg | eiu | eiu | 2033 | 1866 | 23% | name+unit+values | 0 | [44, 51, 59, 70, 81, 95, 112, 140, 182] |  | N[286];A[26];H[222] | S -Chlamydia pneumoniae, IgG-vasta-aineet | Serum |  |
-| 13 | s-d-1,25 | pmol/l | pmol/l | 5788 | 4851 | 87% | name+unit+values | 0.03 | [55, 72, 86, 96, 107, 118, 130, 146, 170] | AF[48.23,190.94] AM[48.12,190.36] MF[48,190] MM[48,190] | N[1703];A[500];L[93];H[75] | S -D-vitamiini-1,25-OH | Serum |  |
-| 14 | s-mypnabg | eiu | eiu | 9833 | 8233 | 55% | name+unit+values | 0 | [51, 65, 78, 94, 111, 133, 160, 198, 257] | AF[0,42.38] AM[0,41.68] MM[0,45] | N[1170];A[1580];H[717] | S -Mycoplasma pneumoniae, IgG-vasta-aineet | Serum |  |
-| 15 | s-mypnabm | index | index | 3773 | 3450 | 21% | name+unit+values | 0 | [1.2, 1.8, 2.3, 2.8, 3.4, 4.2, 5.2, 6.9, 9.7] | AF[0,9.85] AM[0,9.9] MF[,10] MM[,10] | N[1221];A[39];H[262] | S -Mycoplasma pneumoniae, IgM-vasta-aineet | Serum |  |
-| 16 | s-osacdt | mg/l | mg/l | 4577 | 2971 | 91% | name+unit+values | 0 | [29.3, 33, 35.9, 38.2, 40.6, 43.2, 46.4, 50.8, 59.2] |  | N[321] |  | Serum |  |
-| 17 | s-osacdtr | g/l | g/l | 4461 | 2885 | 91% | name+unit+values | 0 | [2.03, 2.22, 2.34, 2.45, 2.55, 2.67, 2.79, 2.94, 3.16] |  | N[317] |  | Serum |  |
-| 18 | s-pölyer | u/ml | u/ml | 18126 | 16174 | 76% | name+unit+values | 1.56 | [0.03, 0.04, 0.06, 0.12, 0.29, 0.79, 2.21, 5.9, 15.9] | AF[0,0.35] AM[0,0.35] MF[0,0.35] MM[0,0.35] | N[4535];A[2581];H[4286] | S- Pölyerittely, IgE-vasta-aineet | Serum |  |
-| 19 | s-vzvabg | eiu | eiu | 3821 | 3520 | 39% | name+unit+values | 0 | [26, 39, 50, 58, 66, 72, 78, 85, 95] |  | N[767] | S -Vesirokkovirus, IgG-vasta-aineet | Serum |  |
-| 20 | sy-solut | e6/l | e6/l | 4444 | 2579 | 26% | name+unit+values | 1.01 | [100, 200, 373, 804, 2288, 4620, 8371, 15420, 31020] | AF[0,200] AM[0,200] | N[154];A[1419];H[253] | Sy-Solut | Synovial fluid |  |
-| 21 | u-osmoest | e6/l | e6/l | 2426 | 581 | 5% | name+unit+values | 0 | [330, 380, 480, 520, 590, 660, 700, 810, 920] | AF[467.42,] AM[468.64,] | N[1767];A[659] |  | Urine |  |
+| row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | ab-gluk | mmol/l | mmol/l | 3961 | 2037 | 93% | name+unit+values | 0 | [5.3, 5.8, 6.3, 6.8, 7.4, 8, 8.8, 10.1, 13] | AF[4,6] AM[4,6] | A[2409] |  |  | Glukoosi; -Glukoosi | Arterial blood |  |
+| 2 | ab-glukoosi | mmol/l | mmol/l | 645 | 399 | 97% | name+unit+values | 0 | [5.1, 5.6, 6, 6.4, 7, 7.5, 8.4, 9.9, 13] |  | L[12];H[107] |  |  |  | Arterial blood |  |
+| 3 | as-gluk | mmol/l | mmol/l | 749 | 603 | 90% | name+unit+values | 0 | [4.7, 5.5, 5.9, 6.2, 6.6, 7, 7.6, 8.7, 11.5] |  | N[280] |  | As-Glukoosi |  | Ascitic fluid |  |
+| 4 | b-gluk | mmol/l | mmol/l | 663 | 352 | 44% | name+unit+values | 0 | [4.9, 5.4, 5.7, 6, 6.5, 7.1, 8, 9.4, 11.8] | AF[4,6] AM[4,6] | N[107];A[301];H[9] |  | B -Glukoosi |  | Blood |  |
+| 5 | b-gluk |  |  | 841 | 687 | 56% | name+values | 5.23 | [5.1, 5.5, 5.8, 6.2, 6.7, 7.4, 8.4, 10.1, 13.4] |  | N[48] |  | B -Glukoosi |  | Blood |  |
+| 6 | b-gluk-vt | mmol/l | mmol/l | 26387 | 3812 | 99% | name+unit+values | 0 | [5.3, 5.8, 6.4, 6.9, 7.4, 8, 8.8, 9.8, 11.9] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[6008];L[200];H[20122] |  |  |  | Blood |  |
+| 7 | cb-gluk | mmol/l | mmol/l | 4603 | 2817 | 91% | name+unit+values | 0.02 | [4.8, 5.2, 5.6, 5.9, 6.4, 7, 7.8, 9.2, 12.7] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[245];A[1417];L[15];H[657];HH[116] |  | cB-Glukoosi |  | Capillary blood |  |
+| 8 | fp-gluk | mmol/l | mmol/l | 2036668 | 409949 | 98% | name+unit+values | 0.01 | [5, 5.3, 5.5, 5.7, 5.9, 6.1, 6.4, 6.9, 7.9] | AF[4,6] AM[4,6] MF[4,6] MM[3.8,7] | N[341826];A[549669];AA[6];L[1476];LL[8];H[327859];HH[379] |  | fP-Glukoosi |  | Fasting plasma |  |
+| 9 | fp-gluk | nmol/l | nmol/l | 551 | 347 | 0% | name+unit+values | 0 | [5.1, 5.4, 5.6, 5.8, 6.1, 6.4, 6.8, 7.6, 9] | AM[4,6] | N[6];A[279] |  | fP-Glukoosi |  | Fasting plasma |  |
+| 10 | fp-gluk |  |  | 40040 | 30854 | 2% | name | 100 |  | AF[4.2,6] AM[4.2,6] MF[4.2,6] MM[4.2,6] | N[1299];A[1097];L[367];H[117] |  | fP-Glukoosi |  | Fasting plasma |  |
+| 11 | fp-gluk,t |  |  | 773 | 566 | 100% | name+values | 2.98 | [5.6, 6, 6.3, 6.7, 7.1, 7.5, 7.9, 8.8, 10.4] | AF[,6.1] AM[,6.1] |  |  |  |  | Fasting plasma |  |
+| 12 | fp-gluk,tk |  |  | 1207 | 1054 | 100% | name+values | 0 | [4.8, 5, 5.3, 5.5, 5.9, 6.4, 7.1, 7.9, 9.3] | AF[,6.1] AM[,6.1] | N[657];H[540] |  |  |  | Fasting plasma |  |
+| 13 | fp-gluk-sn | mmol/l | mmol/l | 1398 | 180 | 98% | name+unit+values | 0 | [5, 5.7, 6.2, 6.7, 7.2, 7.7, 8.3, 9.1, 10.8] |  |  |  |  |  | Fasting plasma |  |
+| 14 | fp-gluk0 | mmol/l | mmol/l | 1777 | 1283 | 91% | name+unit+values | 0 | [4.6, 4.7, 4.9, 5, 5.2, 5.4, 5.7, 6, 6.5] | AF[4,6] AM[4,6] | N[14];A[174] |  |  |  | Fasting plasma |  |
+| 15 | fp-glukoosi | mmol/l | mmol/l | 36443 | 21595 | 99% | name+unit+values | 0 | [5.1, 5.4, 5.6, 5.8, 6, 6.2, 6.6, 7.2, 8.3] | AF[4,6] AM[4,6] | N[2352];A[16949];H[454] |  |  |  | Fasting plasma |  |
+| 16 | fp-glukos | mmol/l | mmol/l | 977 | 374 | 100% | name+unit+values | 0 | [4.8, 5.1, 5.4, 5.6, 5.9, 6.1, 6.4, 7, 8] | AM[4,6] | N[555];A[422] |  |  |  | Fasting plasma |  |
+| 17 | fp-glukr0h | mmol/l | mmol/l | 961 | 889 | 97% | name+unit+values | 0 | [5.4, 5.7, 5.9, 6, 6.2, 6.3, 6.5, 6.8, 7.2] |  | N[13];A[7];H[35] |  |  |  | Fasting plasma |  |
+| 18 | fs-gluk | mmol/l | mmol/l | 18673 | 11336 | 98% | name+unit+values | 0 | [4.8, 5, 5.1, 5.3, 5.5, 5.6, 5.8, 6.1, 6.7] | AF[4,6] AM[4,6] MF[4.2,6] | N[6603];A[1637];L[44];H[2521] |  | fS-Glukoosi |  | Fasting serum |  |
+| 19 | fs-glukoosi | mmol/l | mmol/l | 854 | 735 | 99% | name+unit+values | 0 | [4.9, 5.1, 5.2, 5.4, 5.5, 5.6, 5.8, 6, 6.5] | AF[4,6] AM[4,6] | N[698];A[156] |  |  |  | Fasting serum |  |
+| 20 | glukbel-vp | mmol/l | mmol/l | 664 | 216 | 76% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.1, 6.4, 6.9, 7.3, 8.2, 10.2] | AF[0,8.6] AM[0,7.7] | N[649];A[15] |  |  |  |  |  |
+| 21 | glukoosi | mmol/l | mmol/l | 724 | 607 | 73% | name+unit+values | 0 | [5, 5.2, 5.4, 5.6, 5.7, 5.9, 6.1, 6.5, 7.1] | AF[4,6.1] AM[4,6.1] | N[537];A[187] |  |  |  |  |  |
+| 22 | glukr0-n | mmol/l | mmol/l | 618 | 413 | 100% | name+unit+values | 0 | [4.7, 4.9, 5.1, 5.3, 5.6, 5.8, 6, 6.3, 6.7] |  | A[184] |  |  |  |  |  |
+| 23 | glukr2h | mmol/l | mmol/l | 780 | 506 | 100% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.2, 6.6, 7, 7.5, 8.2, 9.8] |  | A[205] |  |  |  |  |  |
+| 24 | glukrvalm |  |  | 2879 | 2044 | 100% | name | 100 |  |  | N[110] |  |  |  |  |  |
+| 25 | li-gluk | mmol/l | mmol/l | 14177 | 10834 | 94% | name+unit+values | 0.08 | [2.9, 3.1, 3.3, 3.4, 3.5, 3.7, 3.8, 4.1, 4.8] | AF[2.3,4.3] AM[2.3,4.3] MF[2.3,4.3] MM[2.3,4.3] | N[2908];A[2390];L[115];H[527] |  | Li-Glukoosi |  | Cerebrospinal fluid |  |
+| 26 | li-gluk |  |  | 892 | 777 | 6% | name+values | 42.94 | [3, 3.1, 3.2, 3.4, 3.5, 3.7, 4, 4.1, 4.9] | AF[2.2,4.2] AM[2.2,4.2] MF[2.3,4.3] MM[2.3,4.3] | A[189];L[8];H[11] | BELOW 3% | Li-Glukoosi |  | Cerebrospinal fluid |  |
+| 27 | p-glu/0 | mmol/l | mmol/l | 1832 | 1314 | 99% | name+unit+values | 0 | [4.4, 4.6, 4.9, 5.1, 5.3, 5.6, 5.9, 6.2, 6.7] | AF[,5.3] AM[,6.1] | N[337];A[440] |  |  |  | Plasma |  |
+| 28 | p-glu/1h | mmol/l | mmol/l | 684 | 451 | 98% | name+unit+values | 0 | [5.2, 5.9, 6.4, 7, 7.4, 7.8, 8.3, 8.8, 9.7] | AF[,10] | N[184];A[57] |  |  |  | Plasma |  |
+| 29 | p-glu/2h | mmol/l | mmol/l | 1814 | 1307 | 98% | name+unit+values | 0 | [4.5, 5.1, 5.5, 5.9, 6.39, 6.9, 7.7, 8.86, 11] | AF[,8.6] AM[,7.8] | N[328];A[456] |  |  |  | Plasma |  |
+| 30 | p-gluc | mmol/l | mmol/l | 904 | 448 | 38% | name+unit+values | 0 | [5.7, 6.1, 6.5, 6.9, 7.2, 7.6, 8.2, 8.9, 10.5] | AF[4,6] AM[4,6] | N[162];A[742] |  |  |  | Plasma |  |
+| 31 | p-gluc |  |  | 1464 | 464 | 62% | name | 100 |  | AF[4,6] AM[4,6] | N[142];A[1322] |  |  |  | Plasma |  |
+| 32 | p-gluk | mmol/l | mmol/l | 1278664 | 254265 | 98% | name+unit+values | 0.04 | [5.1, 5.5, 5.8, 6.2, 6.6, 7.1, 7.8, 8.8, 10.8] | AF[4,6] AM[4,6] MF[3.8,7] MM[3.8,7] | N[148826];A[291915];L[3060];LL[48];H[320603];HH[2476] |  | P -Glukoosi |  | Plasma |  |
+| 33 | p-gluk |  |  | 27331 | 11906 | 2% | name | 100 |  | AF[4.2,6] AM[4.2,6] MF[4.2,6] MM[4.2,6] | N[4339];A[10470];L[52];H[744];HH[40] | ABOVE <1% | P -Glukoosi |  | Plasma |  |
+| 34 | p-gluk,tk |  | mmol/l | 7423 | 2698 | 100% | name+unit+values | 1.75 | [5.6, 6.2, 6.7, 7.3, 8.1, 9, 10.2, 11.8, 14.5] | AF[,6.1] AM[,6.1] | N[630];H[2768] |  |  |  | Plasma |  |
+| 35 | p-gluk-0h | mmol/l | mmol/l | 761 | 548 | 99% | name+unit+values | 0 | [4.5, 4.7, 5, 5.2, 5.4, 5.8, 6.1, 6.3, 6.7] |  | A[138] |  |  |  | Plasma |  |
+| 36 | p-gluk-2h | mmol/l | mmol/l | 888 | 652 | 77% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.2, 6.5, 7.1, 7.7, 8.5, 10] | AF[,7.8] AM[,7.8] | N[16];A[200];H[6] |  |  |  | Plasma |  |
+| 37 | p-gluk-a2 | mmol/l | mmol/l | 1644 | 1311 | 85% | name+unit+values | 0.06 | [6.1, 7.4, 8.8, 10.1, 11.3, 12.7, 14.3, 16.7, 19.4] |  | N[711] |  |  |  | Plasma |  |
+| 38 | p-gluk-o | mmol/l | mmol/l | 1307 | 486 | 88% | name+unit+values | 0.08 | [3.8, 4.3, 4.5, 4.7, 4.9, 5.2, 5.4, 5.9, 6.6] |  | N[188];H[8] |  |  | Glukoosi (kval) | Plasma | Qualitative test (also semi-quantitative) |
+| 39 | p-gluk-po | mmol/l | mmol/l | 820 | 282 | 75% | name+unit+values | 0 | [5.7, 6.4, 7.2, 7.8, 8.6, 9.4, 10.2, 11.5, 13.5] |  |  |  |  |  | Plasma |  |
+| 40 | p-gluk-sn | mmol/l | mmol/l | 1252 | 343 | 32% | name+unit+values | 0 | [5.6, 6.2, 6.9, 7.6, 8.7, 10.1, 11.5, 13.6, 16.4] |  | N[1252] |  |  |  | Plasma |  |
+| 41 | p-gluk-sn |  |  | 2688 | 413 | 68% | name | 100 |  |  | N[2688] |  |  |  | Plasma |  |
+| 42 | p-gluk-vt | 1 | 1 | 3378 | 1431 | 62% | name+unit+values | 0 | [5, 5.7, 6.3, 7.2, 8.2, 9.4, 11, 12.8, 15.9] | AF[4.2,6.3] AM[4.2,6] | N[247];A[792];H[30] |  |  |  | Plasma |  |
+| 43 | p-gluk-vt | mmol/l | mmol/l | 2049 | 1377 | 38% | name+unit+values | 0.05 | [4.5, 4.7, 4.9, 5.1, 5.4, 5.8, 6.5, 7.6, 9.7] | AF[3.7,6.2] | N[154];A[633] |  |  |  | Plasma |  |
+| 44 | p-gluk. | mmol/l | mmol/l | 752 | 269 | 92% | name+unit+values | 0 | [4.6, 4.9, 5.2, 5.6, 5.9, 6.4, 6.8, 7.4, 8.6] |  |  |  |  |  | Plasma |  |
+| 45 | p-gluk120 | mmol/l | mmol/l | 1796 | 1221 | 96% | name+unit+values | 0 | [4.8, 5.3, 5.7, 6.1, 6.5, 7, 7.6, 8.4, 10] |  | N[30] |  |  |  | Plasma |  |
+| 46 | p-gluk60 | mmol/l | mmol/l | 1023 | 649 | 96% | name+unit+values | 0.2 | [5.6, 6.2, 6.7, 7.2, 7.6, 8.1, 8.7, 9.3, 10.2] |  |  |  |  |  | Plasma |  |
+| 47 | p-gluk: | mmol/l | mmol/l | 627 | 281 | 100% | name+unit+values | 0 | [5.4, 6, 6.3, 6.7, 7.1, 7.7, 8.5, 9.6, 11.8] |  | A[118] |  |  |  | Plasma |  |
+| 48 | p-glukoosi | mmol/l | mmol/l | 15416 | 8713 | 98% | name+unit+values | 0.01 | [5.1, 5.5, 5.8, 6.1, 6.5, 7, 7.6, 8.7, 10.9] | AF[4,6] AM[4,6] | N[762];A[5981];L[15];H[960];HH[9] |  |  |  | Plasma |  |
+| 49 | p-glukpoc | mmol/l | mmol/l | 2518 | 878 | 100% | name+unit+values | 0 | [5.9, 6.6, 7.1, 7.8, 8.3, 9.1, 9.9, 11.2, 13.1] |  |  |  |  |  | Plasma |  |
+| 50 | p-glukr0h | mmol/l | mmol/l | 535 | 344 | 100% | name+unit+values | 0 | [4.5, 4.7, 4.9, 5, 5.1, 5.3, 5.4, 5.7, 6.2] |  |  |  |  |  | Plasma |  |
+| 51 | p-glukr2h | mmol/l | mmol/l | 1610 | 1289 | 96% | name+unit+values | 0 | [4.6, 5.2, 5.7, 6.1, 6.6, 7.2, 7.9, 9, 10.5] |  | N[8];H[7] |  |  |  | Plasma |  |
+| 52 | pd-gluk | mmol/l | mmol/l | 729 | 136 | 94% | name+unit+values | 0 | [9.4, 21.2, 28.7, 34.7, 38.1, 41.9, 46.7, 54.8, 74.5] |  | N[98] |  | Pd-Glukoosi |  | Peritoneal dialysis fluid |  |
+| 53 | pf-gluk | mmol/l | mmol/l | 5455 | 4161 | 91% | name+unit+values | 0.13 | [3.5, 4.8, 5.3, 5.7, 6.1, 6.5, 7, 7.8, 9.4] | AF[4,6.1] AM[4,6.1] | N[1402];A[463];L[7];H[58] |  | Pf-Glukoosi |  | Pleural fluid |  |
+| 54 | pf-gluk |  |  | 543 | 490 | 9% | name+values | 82.69 | [3.1, 5, 5.5, 6.1, 6.5, 6.9, 7.5, 8.1, 9.5] |  | N[47];A[13] | BELOW 28% | Pf-Glukoosi |  | Pleural fluid |  |
+| 55 | pt-gluk-0h | mmol/l | mmol/l | 955 | 621 | 87% | name+unit+values | 0 | [4.4, 4.6, 4.8, 4.9, 5, 5.2, 5.5, 5.8, 6.5] |  | A[13] |  |  |  | Patient |  |
+| 56 | pt-gluk-1h | mmol/l | mmol/l | 773 | 513 | 99% | name+unit+values | 0 | [5.2, 5.9, 6.4, 6.9, 7.4, 8, 8.6, 9.3, 10.4] |  |  |  |  |  | Patient |  |
+| 57 | pt-gluk-2h | mmol/l | mmol/l | 1500 | 1089 | 91% | name+unit+values | 0 | [4.5, 5, 5.4, 5.8, 6.3, 6.7, 7.4, 8.2, 9.8] |  | A[18] |  |  |  | Patient |  |
+| 58 | pt-gluk-sd |  |  | 824 | 527 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 59 | pt-glukr1p |  |  | 902 | 831 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 60 | pt-glukr1v |  |  | 1247 | 990 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 61 | pt-glukr2h |  |  | 5359 | 3639 | 100% | name | 100 |  |  | N[12] |  |  |  | Patient |  |
+| 62 | u-gluk |  |  | 8196 | 4230 | 99% | name+values | 92.98 | [0, 0, 0, 0, 0, 1, 2, 3, 4] |  | N[140] | POS 5%, NEG 71%, BELOW <1% | U -Glukoosi |  | Urine |  |
+| 63 | u-gluk-0 |  |  | 9319 | 2064 | 100% | name+values | 46.82 | [0, 0, 0, 0, 0, 0, 0, 0, 3] |  | N[8271];A[111] | POS 9%, NEG 27% |  |  | Urine |  |
+| 64 | u-gluk-hy |  |  | 2667 | 1395 | 100% | name | 100 |  |  | A[286] | NEG 89% |  |  | Urine |  |
+| 65 | u-gluk-o. |  |  | 25748 | 11469 | 100% | name | 99.96 |  |  | N[6967] | POS 9%, NEG 90% |  |  | Urine |  |
+| 66 | u-gluk-ov |  |  | 816 | 549 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  | Urine |  |
+| 67 | u-gluprot |  |  | 2096 | 1917 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 68 | vb-gluk | mmol/l | mmol/l | 16908 | 5741 | 96% | name+unit+values | 0 | [5.1, 5.5, 5.8, 6.3, 6.7, 7.3, 8.2, 9.6, 12] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | A[11078] |  |  | Glukoosi; -Glukoosi | Venous blood |  |
+| 69 | vb-gluk |  |  | 634 | 543 | 4% | name+values | 81.39 | [5.3, 5.6, 5.9, 6.1, 6.7, 7.2, 7.8, 9, 11.8] | AF[4,6] AM[4,6] | A[66] |  |  | Glukoosi; -Glukoosi | Venous blood |  |
 

@@ -1,0 +1,650 @@
+{
+  "rows": [
+    {
+      "row_id": 1329,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and value_deciles [0..0] ; in Urine bcs no specimen stated in the code, inferred from standard qualitative albumin dipstick",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME (albumiini(kval)), though qualitative albumin dipstick is routinely performed on urine."
+        }
+      ]
+    },
+    {
+      "row_id": 1330,
+      "omop_concept_id": "3027944",
+      "omop_concept_name": "Amphetamines [Presence] in Urine",
+      "reasoning": "Amphetamines bcs amfetamiini in TEST_NAME and higher record_count for class screen ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 7%, NEG 87% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091049",
+          "reason": "Exact singular match for amfetamiini (Amphetamine [Presence] in Urine), though record_count is 0 compared to 9M for Amphetamines."
+        },
+        {
+          "omop_concept_id": "3007771",
+          "reason": "Amphetamines [Presence] in Specimen avoids assuming Urine since no specimen prefix is present in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 1331,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and value_deciles [0..0] ; in Urine bcs no specimen stated in the code, inferred from qualitative ketone dipstick usage",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035132",
+          "reason": "Could be Ketones [Presence] in Serum or Plasma if this local code was for serum rather than urine."
+        }
+      ]
+    },
+    {
+      "row_id": 1332,
+      "omop_concept_id": "3038458",
+      "omop_concept_name": "Plasmodium sp [Presence] in Blood by Light microscopy",
+      "reasoning": "Plasmodium sp bcs -plas- and LongName B -Plasmodium (kval) ; [Presence] bcs -o suffix, LongName (kval), and value_missing_p 100 ; in Blood bcs b- prefix ; by Light microscopy bcs no methodless Plasmodium sp [Presence] in Blood candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030988",
+          "reason": "Plasmodium sp Ag [Presence] in Blood if b-plas-o represents a rapid antigen test rather than blood film microscopy."
+        },
+        {
+          "omop_concept_id": "3004446",
+          "reason": "Plasmodium sp identified in Blood by Light microscopy if species identification is reported."
+        }
+      ]
+    },
+    {
+      "row_id": 1333,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 22%, NEG 71% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045942",
+          "reason": "Benzodiazepines [Presence] in Specimen avoids assuming Urine since no specimen prefix is present in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 1334,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 14%, NEG 78% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529510",
+          "reason": "Buprenorphine [Presence] in Specimen by Screen method avoids assuming Urine, though it adds Screen method."
+        }
+      ]
+    },
+    {
+      "row_id": 1335,
+      "omop_concept_id": "3038458",
+      "omop_concept_name": "Plasmodium sp [Presence] in Blood by Light microscopy",
+      "reasoning": "Plasmodium sp bcs -plas- and LongName E -Plasmodium (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p NEG 78% ; in Blood bcs e- prefix (Erythrocyte) with only Blood concepts available for malaria smear ; by Light microscopy bcs no methodless Plasmodium sp [Presence] in Blood candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004446",
+          "reason": "Plasmodium sp identified in Blood by Light microscopy if species identification is reported."
+        },
+        {
+          "omop_concept_id": "3030988",
+          "reason": "Plasmodium sp Ag [Presence] in Blood if performed as an antigen test."
+        }
+      ]
+    },
+    {
+      "row_id": 1336,
+      "omop_concept_id": "3008437",
+      "omop_concept_name": "Enterobius vermicularis [Presence] in Specimen by Pinworm exam",
+      "reasoning": "Enterobius vermicularis bcs -enve- and LongName F -Enterobius vermicularis (kval) ; [Presence] bcs -o suffix, LongName (kval), and value_missing_p 100 ; in Specimen bcs f- prefix (Feces) and no Stool candidate available ; by Pinworm exam bcs only available candidates carry Pinworm exam",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020144",
+          "reason": "Enterobius vermicularis [Presence] in Anal by Pinworm exam matches standard perianal swab sampling, though the code uses the F- (Feces) prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 1337,
+      "omop_concept_id": "3003327",
+      "omop_concept_name": "Ova and parasites identified in Stool by Light microscopy",
+      "reasoning": "Ova and parasites identified bcs -para- and LongName F -Parasiitit (kval) with no [Presence] candidate available ; in Stool bcs f- prefix (Feces) ; by Light microscopy bcs no methodless Stool candidate available and Light microscopy adds least",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020389",
+          "reason": "Ova and parasites identified in Stool by Concentration has higher record_count (1.96M) and Finnish F-Para-O typically uses formalin concentration."
+        }
+      ]
+    },
+    {
+      "row_id": 1338,
+      "omop_concept_id": "3016879",
+      "omop_concept_name": "Cocaine [Presence] in Urine",
+      "reasoning": "Cocaine bcs kokaiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS <1%, NEG 94% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040639",
+          "reason": "Cocaine [Presence] in Specimen avoids assuming Urine since no specimen prefix is present in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 1339,
+      "omop_concept_id": "3036180",
+      "omop_concept_name": "Methadone [Presence] in Urine",
+      "reasoning": "Methadone bcs metadoni in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 4%, NEG 91% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015116",
+          "reason": "Methadone [Presence] in Specimen avoids assuming Urine since no specimen prefix is present in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 1340,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and value_deciles [0..0] ; in Urine bcs no specimen stated in the code, inferred as standard urine dipstick analyte",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME (nitriitti(kval)), though nitrite qualitative testing is routinely performed in urine."
+        }
+      ]
+    },
+    {
+      "row_id": 1341,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 96.1, and pos_neg_p POS 58%, NEG 27% ; in Urine bcs no specimen stated in the code, inferred as standard urine dipstick analyte",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME (nitriitti(kval)), though nitrite qualitative testing is routinely performed in urine."
+        }
+      ]
+    },
+    {
+      "row_id": 1342,
+      "omop_concept_id": "3027008",
+      "omop_concept_name": "Opiates [Presence] in Urine",
+      "reasoning": "Opiates bcs opiaatit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 3%, NEG 92% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044286",
+          "reason": "Opiates [Presence] in Specimen avoids assuming Urine since no specimen prefix is present in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 1343,
+      "omop_concept_id": "3035132",
+      "omop_concept_name": "Ketones [Presence] in Serum or Plasma",
+      "reasoning": "Ketones bcs -keto- and LongName S -Asetoniaineet (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 97.86, and pos_neg_p POS 6%, NEG 66% ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1344,
+      "omop_concept_id": "3021082",
+      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Presence] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgM Ab bcs mycoplasmapnigm in TEST_NAME ; [Presence] bcs kval in TEST_NAME and pos_neg_p POS 4%, NEG 96% ; in Serum bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1345,
+      "omop_concept_id": "3050238",
+      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Crystals bcs -kide- and LongName Sy-Kiteet (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and value_missing_p 100 ; in Synovial fluid bcs sy- prefix ; by Light microscopy bcs no methodless [Presence] candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022683",
+          "reason": "Crystals [type] in Synovial fluid by Light microscopy if crystal types (e.g. urate/pyrophosphate) are recorded."
+        }
+      ]
+    },
+    {
+      "row_id": 1346,
+      "omop_concept_id": "3050238",
+      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Crystals bcs -kide- and LongName Sy-Kiteet (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 100, and pos_neg_p POS 8%, NEG 57% ; in Synovial fluid bcs sy- prefix ; by Light microscopy bcs no methodless [Presence] candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022683",
+          "reason": "Crystals [type] in Synovial fluid by Light microscopy could fit the 35% of results not written as POS/NEG."
+        }
+      ]
+    },
+    {
+      "row_id": 1347,
+      "omop_concept_id": "3050238",
+      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Crystals bcs kiteet in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 100, and pos_neg_p POS 12%, NEG 55% ; in Synovial fluid bcs sy- prefix ; by Light microscopy bcs no methodless [Presence] candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022683",
+          "reason": "Crystals [type] in Synovial fluid by Light microscopy could fit the 33% of results not written as POS/NEG."
+        }
+      ]
+    },
+    {
+      "row_id": 1348,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs -alb- and LongName U -Albumiini (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1349,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs -alb- and LongName U -Albumiini (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 100, and pos_neg_p POS 17%, NEG 80% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1350,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1351,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 93.83, and pos_neg_p POS 23%, NEG 75% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1352,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Presence] bcs kval in TEST_NAME, value_missing_p 100, and pos_neg_p POS 13%, NEG 86% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1353,
+      "omop_concept_id": "3027944",
+      "omop_concept_name": "Amphetamines [Presence] in Urine",
+      "reasoning": "Amphetamines bcs -amfet- and LongName U -Amfetamiini (kval) with higher record_count for routine screen ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 4%, NEG 93% ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091049",
+          "reason": "Exact singular match for Amfetamiini (Amphetamine [Presence] in Urine), though record_count is 0 compared to 9M for Amphetamines."
+        }
+      ]
+    },
+    {
+      "row_id": 1354,
+      "omop_concept_id": "3027944",
+      "omop_concept_name": "Amphetamines [Presence] in Urine",
+      "reasoning": "Amphetamines bcs amfetamiini in TEST_NAME with higher record_count for routine screen ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 2%, NEG 92% ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091049",
+          "reason": "Exact singular match for amfetamiini (Amphetamine [Presence] in Urine), though record_count is 0 compared to 9M for Amphetamines."
+        }
+      ]
+    },
+    {
+      "row_id": 1355,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1356,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 98.94, and pos_neg_p POS 10%, NEG 89% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1357,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs kval in TEST_NAME, value_missing_p 100, and pos_neg_p POS 3%, NEG 96% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1358,
+      "omop_concept_id": "3002020",
+      "omop_concept_name": "Barbiturates [Presence] in Urine",
+      "reasoning": "Barbiturates bcs -barb- and LongName U -Barbituraatit (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p NEG 91% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1359,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs -bendi- and LongName U -Bentsodiatsepiinit (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 16%, NEG 80% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1360,
+      "omop_concept_id": "3035732",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine by Confirmatory method",
+      "reasoning": "Benzodiazepines bcs -bendi- and LongName U -Bentsodiatsepiinit, varmistus ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 16%, NEG 9% ; in Urine bcs u- prefix ; by Confirmatory method bcs -ct suffix and LongName varmistus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034789",
+          "reason": "Benzodiazepines positive [Identifier] in Urine by Confirmatory method could fit if the 75% non-POS/NEG text lists specific detected benzodiazepines."
+        },
+        {
+          "omop_concept_id": "1175388",
+          "reason": "Benzodiazepines panel - Urine by Confirmatory method if this code orders a confirmatory panel."
+        }
+      ]
+    },
+    {
+      "row_id": 1361,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 7%, NEG 85% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1362,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs -bupre- and LongName U -Buprenorfiini (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 16%, NEG 80% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1363,
+      "omop_concept_id": "3014603",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine by Confirmatory method",
+      "reasoning": "Buprenorphine bcs -bupre- and LongName U -Buprenorfiini, varmistus ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 15%, NEG 2% ; in Urine bcs u- prefix ; by Confirmatory method bcs -ct suffix and LongName varmistus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032729",
+          "reason": "Buprenorphine [Mass/volume] in Urine by Confirmatory method if quantitative results were stored as unparsed text (83% neither POS nor NEG)."
+        }
+      ]
+    },
+    {
+      "row_id": 1364,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 3%, NEG 92% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1365,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs -keto- and LongName U -Asetoniaineet (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1366,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs -keto- and LongName U -Asetoniaineet (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1367,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs -keto- and LongName U -Asetoniaineet (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT form, reference_ranges [0,0], and value_deciles [0..0] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1368,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs -keto- and LongName U -Asetoniaineet (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 100, and pos_neg_p POS 4%, NEG 93% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1369,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ketoniaineet in TEST_NAME ; [Presence] bcs value_missing_p 97.63 and pos_neg_p POS 11%, NEG 54% ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1370,
+      "omop_concept_id": "3016879",
+      "omop_concept_name": "Cocaine [Presence] in Urine",
+      "reasoning": "Cocaine bcs -koka- and LongName U -Kokaiini (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS <1%, NEG 97% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1371,
+      "omop_concept_id": "3016879",
+      "omop_concept_name": "Cocaine [Presence] in Urine",
+      "reasoning": "Cocaine bcs kokaiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p NEG 94% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1372,
+      "omop_concept_id": "3036180",
+      "omop_concept_name": "Methadone [Presence] in Urine",
+      "reasoning": "Methadone bcs metadoni in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 1%, NEG 94% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1373,
+      "omop_concept_id": "3014814",
+      "omop_concept_name": "Methamphetamine [Presence] in Urine",
+      "reasoning": "Methamphetamine bcs -metam- and LongName U -Metamfetamiini (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 2%, NEG 94% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1374,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs -nitr- and LongName U -Nitriitti (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1375,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs -nitr- and LongName U -Nitriitti (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT form, reference_ranges [0,0], and value_deciles [0..0] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1376,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs -nitr- and LongName U -Nitriitti (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 100, and pos_neg_p POS 12%, NEG 86% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1377,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1378,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 99.72, and pos_neg_p POS 16%, NEG 83% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1379,
+      "omop_concept_id": "3042812",
+      "omop_concept_name": "Nitrite [Presence] in Urine",
+      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs kval in TEST_NAME, value_missing_p 100, and pos_neg_p POS 14%, NEG 85% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1380,
+      "omop_concept_id": "3000068",
+      "omop_concept_name": "oxyCODONE [Presence] in Urine",
+      "reasoning": "oxyCODONE bcs -oksik- and LongName U -Oksikodoni (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 2%, NEG 95% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1381,
+      "omop_concept_id": "3027008",
+      "omop_concept_name": "Opiates [Presence] in Urine",
+      "reasoning": "Opiates bcs opiaatit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS <1%, NEG 93% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1382,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs -prot- and LongName U -Proteiini (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT form, reference_ranges [0,0], and ordinal value_deciles [0..1] ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1383,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs -prot- and LongName U -Proteiini (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 91.69, and pos_neg_p POS 18%, NEG 77% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1384,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs proteiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 90.47, and pos_neg_p POS 10%, NEG 89% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1385,
+      "omop_concept_id": "3045284",
+      "omop_concept_name": "traMADol [Presence] in Urine",
+      "reasoning": "traMADol bcs -trama- and LongName U -Tramadoli (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 6%, NEG 91% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1386,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs veri in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Hemoglobin [Presence] in Urine has 11M records and is often used for urine dipstick blood testing."
+        },
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Erythrocytes [Presence] in Urine has 10M records and is also commonly used for urine blood dipstick testing."
+        }
+      ]
+    },
+    {
+      "row_id": 1387,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs veri in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, ordinal value_deciles [1..3], and pos_neg_p POS 94%, NEG 3% ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Hemoglobin [Presence] in Urine has 11M records and is often used for urine dipstick blood testing."
+        },
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Erythrocytes [Presence] in Urine has 10M records and is also commonly used for urine blood dipstick testing."
+        }
+      ]
+    },
+    {
+      "row_id": 1388,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs -veri- and LongName U -Veri (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, ordinal value_deciles [0..3], and pos_neg_p POS 45% ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Hemoglobin [Presence] in Urine has 11M records and is often used for urine dipstick blood testing."
+        },
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Erythrocytes [Presence] in Urine has 10M records and is also commonly used for urine blood dipstick testing."
+        }
+      ]
+    },
+    {
+      "row_id": 1389,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs -veri- and LongName U -Veri (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 100, and pos_neg_p POS 23%, NEG 67% ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Hemoglobin [Presence] in Urine has 11M records and is often used for urine dipstick blood testing."
+        },
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Erythrocytes [Presence] in Urine has 10M records and is also commonly used for urine blood dipstick testing."
+        }
+      ]
+    }
+  ],
+  "reflection": "All 61 rows in group 30 were mapped to `in_target` LOINC concepts. Two data patterns stood out:\n\n1. **Unprefixed qualitative codes** (`albumiini(kval)`, `amfetamiini(kval)`, `asetoniaineet(kval)`, `bentsodiatsepiinit(kval)`, `buprenorfiini(kval)`, `kokaiini(kval)`, `metadoni(kval)`, `nitriitti(kval)`, `opiaatit(kval)`) omit the specimen prefix in `TEST_NAME`, requiring `Urine` to be inferred from clinical context (or leaving `in Specimen` as an alternative).\n2. **Ordinal values on qualitative dipsticks**: Rows with `UNIT` = `estimate` or `form` (and row 1387 with empty unit and `deciles` = `[1..3]`, `POS 94%`) carry ordinal 0–3 encodings of dipstick grades rather than true quantitative concentrations.\n3. **Candidate list gaps**: Methodless LOINC `[Presence]` concepts were missing for `b-plas-o`/`e-plas-o` (`Plasmodium sp [Presence] in Blood`), `f-para-o` (`Ova and parasites [Presence] in Stool`), `f-enve-o` (`Enterobius vermicularis [Presence] in Stool`), and `sy-kide-o` (`Crystals [Presence] in Synovial fluid`), forcing selection of concepts with an unstated method (`by Light microscopy` or `by Pinworm exam`). Also, `Blood [Presence] in Urine` (`1092452`) and `Amphetamine [Presence] in Urine` (`1091049`) have `record_count` = 0 compared to 9M–11M for `Amphetamines`, `Hemoglobin`, and `Erythrocytes`, which should be checked against target harmonization conventions."
+}

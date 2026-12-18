@@ -1,0 +1,318 @@
+{
+  "rows": [
+    {
+      "row_id": 4211,
+      "omop_concept_id": "3018251",
+      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Fasting glucose bcs TEST_NAME has 'fp-' (fasting plasma) and 'glukoosi,paastonäyte' (fasting sample) ; [Moles/volume] bcs UNIT 'mmol/l' and deciles [5.1..7.6] with AF[4,6] ; in Serum or Plasma bcs prefix 'fp-' (Fasting plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4212,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs TEST_NAME 'glukoosi(hoitaja)' ; [Moles/volume] bcs UNIT 'mmol/l' and deciles [5.5..13.5] ; in Blood bcs 'hoitaja' (nurse POC measurement, typically blood) though no specimen is explicitly stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006893",
+          "reason": "No specimen is stated in 'glukoosi(hoitaja)', so specimen-unspecified could apply if not assumed to be blood"
+        },
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Nurse-performed glucose measurements are often capillary blood"
+        },
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Serum or Plasma if the nurse test is recorded against a plasma-calibrated meter or lab plasma code"
+        }
+      ]
+    },
+    {
+      "row_id": 4213,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs TEST_NAME 'glukoosi(kval)' ; [Presence] bcs '(kval)' (qualitative), UNIT 'estimate', and deciles [0..0] with N[1411] ; in Urine bcs qualitative glucose screening is typically urine, though no specimen is stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in 'glukoosi(kval)' and no specimen-unspecified 'Glucose [Presence] in Specimen' candidate is in the list"
+        },
+        {
+          "omop_concept_id": "3014305",
+          "reason": "Could be Blood if this is a qualitative blood strip test, though that also adds an unstated Test strip method"
+        }
+      ]
+    },
+    {
+      "row_id": 4214,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs TEST_NAME 'glukoosi(kval)' ; [Presence] bcs '(kval)' and pos_neg_p 'POS 48%, NEG 32%' (80% POS+NEG) ; in Urine bcs qualitative glucose is typically urine, though no specimen is stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in 'glukoosi(kval)' and no specimen-unspecified 'Glucose [Presence] in Specimen' candidate is in the list"
+        },
+        {
+          "omop_concept_id": "3014305",
+          "reason": "High positivity rate (48%) could occur in blood strip testing, though no specimen or strip method is stated"
+        }
+      ]
+    },
+    {
+      "row_id": 4215,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs TEST_NAME 'glukoosi(päiv.hoitaja)' ; [Moles/volume] bcs deciles [4.8..12.5] fitting mmol/l ; in Blood bcs 'päiv.hoitaja' (duty nurse POC measurement, typically blood) though no specimen is explicitly stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006893",
+          "reason": "No specimen is stated in the code"
+        },
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Nurse POC glucose is commonly capillary blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4216,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs TEST_NAME 'glukoosi,koneveri' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'veri' (blood) in 'koneveri'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4217,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs TEST_NAME 'glukoosi,vieritutkimus' ; [Moles/volume] bcs deciles [5.2..13.3] fitting mmol/l ; in Blood bcs 'vieritutkimus' (point-of-care test, typically blood) though no specimen is explicitly stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006893",
+          "reason": "No specimen is stated in 'glukoosi,vieritutkimus'"
+        },
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Point-of-care glucose testing is often capillary blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4218,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance gestational panel bcs TEST_NAME 'glukoosi-koe,oraalinen,raskaudenaikainen' ; 2 hours bcs standard Finnish gestational OGTT duration though not explicitly written in code ; Serum or Plasma bcs standard OGTT specimen though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030753",
+          "reason": "The code does not explicitly state 2 hours vs 3 hours"
+        }
+      ]
+    },
+    {
+      "row_id": 4219,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs TEST_NAME 'glukoosi-koe,oraalinenlyhyt' (short oral glucose tolerance test, 2h in Finnish practice) ; Serum or Plasma bcs standard OGTT specimen though not explicitly stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4220,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance gestational panel bcs TEST_NAME 'glukoosikoe,oraalinenraskaudenaikainen' ; 2 hours bcs standard Finnish gestational OGTT duration though not explicitly written in code ; Serum or Plasma bcs standard OGTT specimen though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030753",
+          "reason": "The code does not explicitly state 2 hours vs 3 hours"
+        }
+      ]
+    },
+    {
+      "row_id": 4221,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs TEST_NAME 'glukoosinpikamittaus' ; [Moles/volume] bcs deciles [5.4..11.4] fitting mmol/l (UNIT '1' contradicted by values) ; in Blood bcs 'pikamittaus' (rapid POC test, typically blood) though no specimen is explicitly stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006893",
+          "reason": "No specimen is stated in 'glukoosinpikamittaus'"
+        },
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Rapid glucose tests are often capillary blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4222,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs TEST_NAME 'p-glukoosirasitus,120minnäyte' ; [Moles/volume] bcs UNIT 'mmol/l' and deciles [4.7..10.2] ; in Serum or Plasma bcs prefix 'p-' (Plasma) ; --2 hours post dose glucose bcs 'glukoosirasitus,120minnäyte' (120 min OGTT sample)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4223,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 'pt-gluk-r' (analyte_meaning 'Glukoosi (rasitus)') is a generic oral glucose tolerance test panel without a specified duration, whereas every OGTT panel candidate in the list specifies a duration (2h, 3h, 4h, 5h, or 6h) or gestational+urine; the plain Glucose tolerance panel concept was not returned in the candidates",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4224,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs TEST_NAME 'pt-gluk-r1' and LongName 'Pt-Glukoosi-koe, oraalinen, lyhyt' (short oral OGTT = 2h) ; Serum or Plasma bcs standard OGTT specimen though prefix 'pt-' is Patient",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4225,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance gestational panel bcs TEST_NAME 'pt-gluk-r6' and LongName 'Pt-Glukoosi-koe, oraalinen, raskaudenaikainen' ; 2 hours bcs standard Finnish gestational OGTT duration (Pt-Gluk-R6 is 0/1/2h) ; Serum or Plasma bcs standard OGTT specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030753",
+          "reason": "Duration is not explicitly written in LongName, though Pt-Gluk-R6 in Finland is 2 hours rather than 3 hours"
+        }
+      ]
+    },
+    {
+      "row_id": 4226,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs TEST_NAME 'pt-glukoosi-koe,oraalinen,lyhyt' (short oral OGTT = 2h) ; Serum or Plasma bcs standard OGTT specimen though prefix 'pt-' is Patient",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4227,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs TEST_NAME 'pt-glukoosi-koe,oraalinen,lyhyt,(0h,2h)' explicitly stating 'lyhyt,(0h,2h)' ; Serum or Plasma bcs standard OGTT specimen though prefix 'pt-' is Patient",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4228,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs TEST_NAME 'pt-glukoosi-koe,oraalinen,lyhyt,0ja2h-näyte' explicitly stating 'lyhyt,0ja2h-näyte' ; Serum or Plasma bcs standard OGTT specimen though prefix 'pt-' is Patient",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4229,
+      "omop_concept_id": "21492888",
+      "omop_concept_name": "Glucose tolerance 2 hours gestational panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours gestational panel bcs TEST_NAME 'pt-glukoosi-koe,oraalinen,lyhyt,raskaudenaikainen' explicitly stating 'lyhyt' (2h) and 'raskaudenaikainen' (gestational) ; Serum or Plasma bcs standard OGTT specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4230,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 'pt-glukoosikoe' gives no duration or gestational qualifier, whereas all OGTT panel candidates specify a duration (2h, 3h, 4h, 5h, or 6h) or gestational+urine; a generic Glucose tolerance panel concept was not returned in the candidates",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4231,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs TEST_NAME 'pt-glukoosikoe,oraalinen,lyhyt(0,1,2h)' explicitly stating 'lyhyt(0,1,2h)' ; Serum or Plasma bcs standard OGTT specimen though prefix 'pt-' is Patient",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4232,
+      "omop_concept_id": "43054914",
+      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
+      "reasoning": "Glucose tolerance 2 hours panel bcs TEST_NAME 'pt-glukoosikoe,oraalinen,lyhyt(0,2h)' explicitly stating 'lyhyt(0,2h)' ; Serum or Plasma bcs standard OGTT specimen though prefix 'pt-' is Patient",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4233,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 's-infektioseulonta,raskaudenaikainen' is a maternal prenatal infectious disease screening panel in serum (typically HIV, HBV, syphilis in Finland), and the search returned no matching prenatal infectious screening panel (only newborn infectious screening, Hep B/C, TORCH, STI by immunoassay, and fetal abnormality screens)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4234,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs TEST_NAME 'u-gluk-o' and LongName 'U -Glukoosi (kval)' ; [Presence] bcs suffix '-o' (qualitative), UNIT 'estimate', deciles [0..0, 1], and POS 12% ; in Urine bcs prefix 'u-' (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4235,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs TEST_NAME 'u-gluk-o' and LongName 'U -Glukoosi (kval)' ; [Presence] bcs suffix '-o' (qualitative), deciles [0..0], and AM[0,0] ; in Urine bcs prefix 'u-' (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4236,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs TEST_NAME 'u-gluk-o' and LongName 'U -Glukoosi (kval)' ; [Presence] bcs suffix '-o' (qualitative) and pos_neg_p 'POS 7%, NEG 90%' (97% POS+NEG) ; in Urine bcs prefix 'u-' (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4237,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs TEST_NAME 'u-glukoosi(kval)' ; [Presence] bcs '(kval)', UNIT 'estimate', and deciles [0..0] ; in Urine bcs prefix 'u-' (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4238,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs TEST_NAME 'u-glukoosi(kval)' ; [Presence] bcs '(kval)', value_missing_p 92.18%, and pos_neg_p 'POS 20%, NEG 79%' (99% POS+NEG) ; in Urine bcs prefix 'u-' (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4239,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs TEST_NAME 'u-glukoosi,kval' ; [Presence] bcs 'kval' and pos_neg_p 'POS 13%, NEG 86%' (99% POS+NEG) ; in Urine bcs prefix 'u-' (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4240,
+      "omop_concept_id": "3020650",
+      "omop_concept_name": "Glucose [Presence] in Urine",
+      "reasoning": "Glucose bcs TEST_NAME 'u-glukoosiosoitus' ; [Presence] bcs 'osoitus' (qualitative detection) and pos_neg_p 'NEG 79%' ; in Urine bcs prefix 'u-' (Urine)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most of group 92 (27 of 30 rows) mapped cleanly to glucose concentrations, 2-hour OGTT panels (plain and gestational), 2-hour post-dose glucose, and qualitative urine glucose. Three rows could not be mapped: `4223` (`pt-gluk-r`) and `4230` (`pt-glukoosikoe`) represent generic OGTT panels without a specified duration, for which no plain `Glucose tolerance panel` candidate was returned (all OGTT panel candidates specified 2h–6h or gestational+urine); and `4233` (`s-infektioseulonta,raskaudenaikainen`) is a non-glucose maternal prenatal infectious disease screening panel in serum that landed in this group by string similarity on `raskaudenaikainen` and had no matching candidate. Additionally, `4213` and `4214` (`glukoosi(kval)`) lacked a specimen prefix and no `Glucose [Presence] in Specimen` candidate was available, so they were mapped to urine (`3020650`) with low certainty. For `4221` (`glukoosinpikamittaus`), `UNIT` was recorded as `1` (placeholder), which was correctly overridden by the `value_deciles` (`5.4`–`11.4` mmol/L)."
+}

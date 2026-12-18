@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 264,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 265,
+      "loinc_name_guess": "Blood [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 266,
+      "loinc_name_guess": "Erythrocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 267,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 268,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 269,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 270,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 271,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 272,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 273,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 274,
+      "loinc_name_guess": "Blood [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 275,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 276,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 277,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 278,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 279,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 280,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 281,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 282,
+      "loinc_name_guess": "Blood [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 283,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 284,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 285,
+      "loinc_name_guess": "Leukocytes [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 286,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 287,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 288,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 289,
+      "loinc_name_guess": "Specific gravity of Urine by Test strip"
+    },
+    {
+      "row_id": 290,
+      "loinc_name_guess": "Urinalysis panel - Urine"
+    }
+  ],
+  "reflection": "Most rows in this group (265-289) are local panel-component concatenations of the Finnish chemical urinalysis screen `U-Tutk-1` (`u-tutk-1,<analyte>`, `u-tutk-1-,<analyte>`, and `u-tutk-1-oma,<analyte>` where `oma` indicates point-of-care/in-house dipstick). Because the national lookup only indexes the parent code `U-Tutk-1` and not compound `<panel>,<subtest>` strings, `LongName` and `analyte_meaning` were empty across the entire group; automatically splitting comma-separated local subtest suffixes (`eryt`, `bld`/`blo`, `gluk`/`glu`, `keto`/`ket`, `leuk`/`leu`, `nitr`/`nit`, `ph`, `prot`/`pro`, `sg`) would populate those hints. Two specific ambiguities came up: (1) several qualitative dipstick rows (`eryt` 266, `blo` 274/282, `leu` 277/285) had `value_missing_p` around 73-77% with integer deciles `[1, 2, 3]` representing ordinal `+`/`++`/`+++` dipstick grades rather than continuous counts, which could mislead a naive `<=80% missing` rule into treating them as quantitative; and (2) `u-tutkesi` (290) and `pt-tutkn-2` (264) lack `LongName` and values—`u-tutkesi` appears to be a urine screening/pre-test panel header (`Urinalysis panel - Urine`), whereas `pt-tutkn-2` carries no identifiable analyte at all. Having raw non-numeric text sample distributions (e.g. `1+`, `2+`, `+++`) alongside `pos_neg_p` would make ordinal dipstick grading immediately distinguishable from true quantitative measurements."
+}

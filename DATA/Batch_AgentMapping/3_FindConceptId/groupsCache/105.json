@@ -1,0 +1,531 @@
+{
+  "rows": [
+    {
+      "row_id": 4718,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME rdw and analyte_meaning Punasolujen kokojakauma ; [DistWidth] (%) bcs UNIT % and deciles 12-14 and ref range 0-15 ; in Red Blood Cells bcs standard LOINC RDW-CV system (prefix b- indicates Blood, no in Blood candidate)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME has prefix b- (Blood) whereas the LOINC candidate specifies in Red Blood Cells; functionally identical for RDW in %."
+        }
+      ]
+    },
+    {
+      "row_id": 4719,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME e-kokojakauma ; [DistWidth] (%) bcs UNIT % and deciles 12.5-16.8 and ref range 0-15 ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4720,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME e-punasolujenkokojakaum ; [DistWidth] (%) bcs UNIT % and deciles 12.2-15.7 and ref range up to 15 ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4721,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME e-punasolujenkokojakauma ; [DistWidth] (%) bcs UNIT % and deciles 12-17 and ref range 0-15 ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4722,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME e-punasolujenkokojakauma ; [DistWidth] (%) bcs deciles 15-20 and ref range 0-15 (unit missing) ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4723,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME e-rdw and LongName E -Punasolujen kokojakauma ; [DistWidth] (%) bcs UNIT % and deciles 12.6-17 and ref range 0-15 ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4724,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME e-rdw and LongName E -Punasolujen kokojakauma ; [DistWidth] (%) bcs ref range 0-15 (unit and values missing) ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4725,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME e-rdw,punasolujenkokojakauma ; [DistWidth] (%) bcs UNIT % and deciles 12-17 and ref range up to 15 ; in Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4726,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry bcs TEST_NAME fvspido and LongName Virtaustilavuus-spirometria ja bronkodilataatiokoe ilman lausuntoa ; panel bcs ilman lausuntoa (measurement battery without statement) ; bronchodilation component not represented in available LOINC candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "OMOP Extension concept Bronchodilatation test captures the bronchodilation test part omitted by Spirometry panel."
+        },
+        {
+          "omop_concept_id": "21493450",
+          "reason": "Pulmonary function test panel is a broader LOINC panel covering extended pulmonary function testing."
+        },
+        {
+          "omop_concept_id": "4320469",
+          "reason": "SNOMED Respiratory flow volume loop measurement matches Virtaustilavuus-spirometria specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 4727,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry bcs TEST_NAME fvspio and LongName Virtaustilavuus-spirometria ilman lausuntoa ; panel bcs ilman lausuntoa (measurement battery without statement)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4320469",
+          "reason": "SNOMED Respiratory flow volume loop measurement specifies flow-volume spirometry (Virtaustilavuus-spirometria)."
+        },
+        {
+          "omop_concept_id": "3000492",
+          "reason": "Spirometry study is a LOINC alternative if treated as a study rather than a panel."
+        }
+      ]
+    },
+    {
+      "row_id": 4728,
+      "omop_concept_id": "3000492",
+      "omop_concept_name": "Spirometry study",
+      "reasoning": "Spirometry bcs TEST_NAME fvspird and LongName Virtaustilavuus-spirometria ja bronkodilaatiokoe ; study bcs code without -o suffix denotes full study with statement ; bronchodilation component not represented in available LOINC candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493451",
+          "reason": "Spirometry panel if treated as a panel rather than a study report."
+        },
+        {
+          "omop_concept_id": "738874",
+          "reason": "Bronchodilatation test covers the bronchodilation test component missing from Spirometry study."
+        },
+        {
+          "omop_concept_id": "4158471",
+          "reason": "SNOMED Respiratory function interpretation if mapped specifically to the interpretation/statement."
+        }
+      ]
+    },
+    {
+      "row_id": 4729,
+      "omop_concept_id": "3000492",
+      "omop_concept_name": "Spirometry study",
+      "reasoning": "Spirometry bcs TEST_NAME fvspiro and LongName Virtaustilavuus-spirometria, sisältää lausunnon ; study bcs sisältää lausunnon (includes interpretation/report)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493451",
+          "reason": "Spirometry panel if the panel concept is preferred over study."
+        },
+        {
+          "omop_concept_id": "4158471",
+          "reason": "SNOMED Respiratory function interpretation focuses on the included statement (lausunto)."
+        }
+      ]
+    },
+    {
+      "row_id": 4730,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME kalsium,albumiinikorjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 2.34-2.61 and ref range 2.15-2.51 ; in Serum or Plasma bcs routine clinical chemistry specimen (not explicitly stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4731,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME kalsium,albumiinikorjattu ; [Moles/volume] bcs ref range AF[2.15,2.51] (unit and values missing) ; in Serum or Plasma bcs routine clinical chemistry specimen (not explicitly stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4732,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME kalsium,albumiinikorjattu,plasma ; [Moles/volume] bcs UNIT mmol/l, deciles 2.33-2.62 and ref range 2.15-2.51 ; in Serum or Plasma bcs plasma in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4733,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME kalsium,albumiinikorjattu,plasmasta ; [Moles/volume] bcs UNIT mmol/l, deciles 2.34-2.63 and ref range 2.15-2.51 ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4734,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME kalsium,albumiinikorjattu,plasmasta ; [Moles/volume] bcs UNIT mmol/l, deciles 2.22-2.51 and ref range 2.15-2.51 ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4735,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME p-ca-albk and LongName P -Kalsium, albumiinikorjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 2.33-2.63 and ref range 2.15-2.51 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4736,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME p-ca-albk and LongName P -Kalsium, albumiinikorjattu ; [Moles/volume] bcs ref range 2.15-2.51 (unit and values missing) ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4737,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME p-kalsium,alb.korjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 2.16-2.44 and ref range 2.15-2.51 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4738,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME p-kalsium,albumiinikorjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 2.32-2.62 and ref range 2.15-2.51 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4739,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual, unadjusted) bcs TEST_NAME p-kalsium-ioni,aktuaali ; [Moles/volume] bcs UNIT mmol/l and deciles 1.04-1.23 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4740,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual, unadjusted) bcs TEST_NAME p-kalsiumioni,aktuaali ; [Moles/volume] bcs UNIT mmol/l and deciles 1.06-1.25 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4741,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual, unadjusted) bcs TEST_NAME kalsium-ioni,aktuaali (paasto = fasting, no --fasting candidate available) ; [Moles/volume] bcs UNIT mmol/l and deciles 1.12-1.29 ; in Serum or Plasma bcs plasman in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies fasting (paasto-), which is not represented because no Calcium.ionized --fasting candidate is in the candidate table."
+        }
+      ]
+    },
+    {
+      "row_id": 4742,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs TEST_NAME kalsium-ioni (paasto = fasting, no --fasting candidate available) ; [Moles/volume] bcs UNIT mmol/l, deciles 1.14-1.33 and ref range 1.16-1.3 ; in Serum or Plasma bcs seerumin in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies fasting (paasto-), which is not represented because no Calcium.ionized --fasting candidate is in the candidate table."
+        }
+      ]
+    },
+    {
+      "row_id": 4743,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual, unadjusted) bcs TEST_NAME kalsium.ioni.aktuaali (paasto = fasting, no --fasting candidate available) ; [Moles/volume] bcs UNIT mmol/l and deciles 1.14-1.31 ; in Serum or Plasma bcs seerumin in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies fasting (paasto-), which is not represented because no Calcium.ionized --fasting candidate is in the candidate table."
+        }
+      ]
+    },
+    {
+      "row_id": 4744,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry bcs TEST_NAME pt-fvspido and analyte_meaning Virtaustilavuus-spirometria ja bronkodilataatiokoe ilman lausuntoa ; panel bcs ilman lausuntoa (measurement battery without statement) ; bronchodilation component not represented in available LOINC candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "OMOP Extension concept Bronchodilatation test captures the bronchodilation test part omitted by Spirometry panel."
+        },
+        {
+          "omop_concept_id": "21493450",
+          "reason": "Pulmonary function test panel is a broader LOINC panel covering extended pulmonary function testing."
+        },
+        {
+          "omop_concept_id": "4320469",
+          "reason": "SNOMED Respiratory flow volume loop measurement matches Virtaustilavuus-spirometria specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 4745,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry bcs TEST_NAME pt-fvspio and analyte_meaning Virtaustilavuus-spirometria ilman lausuntoa ; panel bcs ilman lausuntoa (measurement battery without statement)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4320469",
+          "reason": "SNOMED Respiratory flow volume loop measurement specifies flow-volume spirometry (Virtaustilavuus-spirometria)."
+        },
+        {
+          "omop_concept_id": "3000492",
+          "reason": "Spirometry study is a LOINC alternative if treated as a study rather than a panel."
+        }
+      ]
+    },
+    {
+      "row_id": 4746,
+      "omop_concept_id": "3000492",
+      "omop_concept_name": "Spirometry study",
+      "reasoning": "Spirometry bcs TEST_NAME pt-fvspird and analyte_meaning Virtaustilavuus-spirometria ja bronkodilaatiokoe ; study bcs code without -o suffix denotes full study with statement ; bronchodilation component not represented in available LOINC candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493451",
+          "reason": "Spirometry panel if treated as a panel rather than a study report."
+        },
+        {
+          "omop_concept_id": "738874",
+          "reason": "Bronchodilatation test covers the bronchodilation test component missing from Spirometry study."
+        },
+        {
+          "omop_concept_id": "4158471",
+          "reason": "SNOMED Respiratory function interpretation if mapped specifically to the interpretation/statement."
+        }
+      ]
+    },
+    {
+      "row_id": 4747,
+      "omop_concept_id": "3000492",
+      "omop_concept_name": "Spirometry study",
+      "reasoning": "Spirometry bcs TEST_NAME pt-fvspiro and analyte_meaning Virtaustilavuus-spirometria, sisältää lausunnon ; study bcs sisältää lausunnon (includes interpretation/report)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493451",
+          "reason": "Spirometry panel if the panel concept is preferred over study."
+        },
+        {
+          "omop_concept_id": "4158471",
+          "reason": "SNOMED Respiratory function interpretation focuses on the included statement (lausunto)."
+        }
+      ]
+    },
+    {
+      "row_id": 4748,
+      "omop_concept_id": "3000492",
+      "omop_concept_name": "Spirometry study",
+      "reasoning": "Spirometry bcs TEST_NAME pt-spiromd and analyte_meaning Aika-tilavuusspirometria ja bronkodilaatiokoe ; study bcs code without -o suffix denotes full study with statement ; bronchodilation component not represented in available LOINC candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493451",
+          "reason": "Spirometry panel if treated as a panel rather than a study."
+        },
+        {
+          "omop_concept_id": "738874",
+          "reason": "Bronchodilatation test covers the bronchodilation test component missing from Spirometry study."
+        }
+      ]
+    },
+    {
+      "row_id": 4749,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry bcs TEST_NAME pt-virtaustilavuus-spirometriajabronkod.koeilmanlausuntoa ; panel bcs ilman lausuntoa in TEST_NAME ; bronchodilation component not represented in available LOINC candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "OMOP Extension concept Bronchodilatation test captures the bronchodilation test part omitted by Spirometry panel."
+        },
+        {
+          "omop_concept_id": "4320469",
+          "reason": "SNOMED Respiratory flow volume loop measurement matches virtaustilavuus-spirometria specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 4750,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry bcs TEST_NAME pt-virtaustilavuus-spirometriajabronkodilaatiokoe,eilausuntoa ; panel bcs eilausuntoa in TEST_NAME ; bronchodilation component not represented in available LOINC candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "OMOP Extension concept Bronchodilatation test captures the bronchodilation test part omitted by Spirometry panel."
+        },
+        {
+          "omop_concept_id": "4320469",
+          "reason": "SNOMED Respiratory flow volume loop measurement matches virtaustilavuus-spirometria specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 4751,
+      "omop_concept_id": "3000492",
+      "omop_concept_name": "Spirometry study",
+      "reasoning": "Spirometry bcs TEST_NAME pt-virtaustilavuus-spirometriajabronkodilataatio ; study bcs no ilman lausuntoa qualifier in TEST_NAME ; bronchodilation component not represented in available LOINC candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493451",
+          "reason": "Spirometry panel if treated as a panel rather than a study."
+        },
+        {
+          "omop_concept_id": "738874",
+          "reason": "Bronchodilatation test covers the bronchodilation test component missing from Spirometry study."
+        }
+      ]
+    },
+    {
+      "row_id": 4752,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry bcs TEST_NAME pt-virtaustilavuus-spirometriajabronkodilataatiokoeilmanlausuntoa ; panel bcs ilmanlausuntoa in TEST_NAME ; bronchodilation component not represented in available LOINC candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "738874",
+          "reason": "OMOP Extension concept Bronchodilatation test captures the bronchodilation test part omitted by Spirometry panel."
+        },
+        {
+          "omop_concept_id": "4320469",
+          "reason": "SNOMED Respiratory flow volume loop measurement matches virtaustilavuus-spirometria specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 4753,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME punasolojenkokojakauma ; [DistWidth] (%) bcs UNIT % and deciles 12-14 and ref range up to 15 ; in Red Blood Cells bcs punasolujen (erythrocytes) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4754,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME punasolujenkokojakauma ; [DistWidth] (%) bcs UNIT % and deciles 12-17 and ref range 0-15 ; in Red Blood Cells bcs punasolujen (erythrocytes) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4755,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME punasolujenkokojakauma ; [DistWidth] (%) bcs ref range 0-15 (unit and values missing) ; in Red Blood Cells bcs punasolujen (erythrocytes) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4756,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME punasolujenkokojakautuma ; [DistWidth] (%) bcs UNIT % and deciles 13-15 ; in Red Blood Cells bcs punasolujen (erythrocytes) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4757,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME punasolujenkoonvaihtelu ; [DistWidth] (%) bcs UNIT % and deciles 12.5-16 and ref range 0-15 ; in Red Blood Cells bcs punasolujen (erythrocytes) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4758,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte distribution width bcs TEST_NAME rdw and analyte_meaning Punasolujen kokojakauma ; [DistWidth] (%) bcs UNIT % and deciles 12-15 and ref range up to 14 ; in Red Blood Cells bcs punasolujen in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4759,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME s-ca-albk and LongName S -Kalsium, albumiinikorjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 2.24-2.51 and ref range 2.15-2.51 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4760,
+      "omop_concept_id": "3020059",
+      "omop_concept_name": "Calcium [Moles/volume] corrected for albumin in Serum or Plasma",
+      "reasoning": "Calcium corrected for albumin bcs TEST_NAME s-ca-albk and LongName S -Kalsium, albumiinikorjattu ; [Moles/volume] bcs ref range 2.15-2.51 (unit and values missing) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4761,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual, unadjusted) bcs TEST_NAME s-kalsium-ioni.aktuaali ; [Moles/volume] bcs UNIT mmol/l and deciles 1.13-1.3 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4762,
+      "omop_concept_id": "46235831",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A adjusted bcs TEST_NAME papmom,korjattumom (korjattu = adjusted) ; [Multiple of the median] bcs UNIT mom and deciles 0.49-2.16 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014064",
+          "reason": "Unadjusted PAPP-A MoM concept, though TEST_NAME explicitly specifies korjattumom (adjusted MoM)."
+        }
+      ]
+    },
+    {
+      "row_id": 4763,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual, unadjusted) bcs TEST_NAME seeruminkalsium-ioni.aktuaali ; [Moles/volume] bcs UNIT mmol/l and deciles 1.14-1.33 ; in Serum or Plasma bcs seerumin in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 46 rows in group 105 were mapped across five test families: (1) RDW (`4718`-`4725`, `4753`-`4758`) mapped cleanly to `3002385` (`Erythrocyte [DistWidth] in Red Blood Cells`), with `b-rdw` (`4718`) using `in Red Blood Cells` as the standard LOINC system for RDW in `%`. (2) Albumin-corrected calcium (`4730`-`4738`, `4759`-`4760`) mapped to `3020059` (`Calcium [Moles/volume] corrected for albumin in Serum or Plasma`). (3) Ionized calcium (`4739`-`4743`, `4761`, `4763`) mapped to `3021347` (`Calcium.ionized [Moles/volume] in Serum or Plasma`); notably, `4741`-`4743` specify fasting (`paasto-`), but no `--fasting` ionized calcium concept exists in the candidate list, so they fell back to the plain concept with `medium` certainty. (4) For `4762` (`s-papmom,korjattumom`), the earlier pass's guess missed `korjattu` (adjusted) and matched the unadjusted concept `3014064` at 1.000, whereas `46235831` (`... adjusted in Serum or Plasma`) accurately reflects the code. (5) The spirometry rows (`4726`-`4729`, `4744`-`4752`) had two gaps in the candidate list: no LOINC concept distinguishes flow-volume spirometry (`Virtaustilavuus-spirometria`), and no LOINC concept combines spirometry with bronchodilation testing (`ja bronkodilataatiokoe`), so rows *without* a physician statement (`ilman lausuntoa`) were mapped to `21493451` (`Spirometry panel`) and those *with* a statement/study to `3000492` (`Spirometry study`) at `low` or `medium` certainty."
+}

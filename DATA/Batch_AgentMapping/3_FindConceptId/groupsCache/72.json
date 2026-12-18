@@ -1,0 +1,202 @@
+{
+  "rows": [
+    {
+      "row_id": 3391,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,iga-vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [0.2..1.6] ; in Serum bcs no specimen stated in the code, inferred as Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in TEST_NAME, though serum is standard for this assay."
+        }
+      ]
+    },
+    {
+      "row_id": 3392,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs no unit or values in extract and standard quantitative reporting without -O suffix ; in Serum bcs seerumista in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values are present in this extract to verify quantitative [Units/volume] reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 3393,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,iga-vasta-aineet ; [Units/volume] bcs no unit or values in extract and standard quantitative reporting without -O suffix ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values are present in this extract to confirm [Units/volume]."
+        }
+      ]
+    },
+    {
+      "row_id": 3394,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.2..1.5], and reference_ranges [0,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3395,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 90% and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3396,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME kudostransglutaminaasi,iggvasta-aineet ; [Units/volume] bcs reference_ranges [,7] and pos_neg_p BELOW 4% ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and numeric values are missing in this extract, though reference_ranges [,7] supports [Units/volume]."
+        }
+      ]
+    },
+    {
+      "row_id": 3397,
+      "omop_concept_id": "3023939",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME sjögreninsyndroma,a(ro)-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 2%, BELOW 21% and standard quantitative reporting without -O suffix ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and numeric values are missing in this extract."
+        }
+      ]
+    },
+    {
+      "row_id": 3398,
+      "omop_concept_id": "3041067",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs TEST_NAME sjögreninsyndroma,a(ro52)-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 3%, BELOW 16% and no -O suffix ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and numeric values are missing in this extract."
+        }
+      ]
+    },
+    {
+      "row_id": 3399,
+      "omop_concept_id": "3041423",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 60kD Ab bcs TEST_NAME sjögreninsyndroma,a(ro60)-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 3%, BELOW 18% and no -O suffix ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and numeric values are missing in this extract."
+        }
+      ]
+    },
+    {
+      "row_id": 3400,
+      "omop_concept_id": "3027450",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME sjögreninsyndroma,b(la)-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 22% and no -O suffix ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and numeric values are missing in this extract."
+        }
+      ]
+    },
+    {
+      "row_id": 3401,
+      "omop_concept_id": "3023939",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME s-ssaab and LongName S -Sjögrenin syndroma, A (Ro)-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.6..149], and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3402,
+      "omop_concept_id": "3023939",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs TEST_NAME s-ssaab and LongName S -Sjögrenin syndroma, A (Ro)-vasta-aineet ; [Units/volume] bcs value_deciles [0.4..105], pos_neg_p ABOVE 10%, BELOW 44%, and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3403,
+      "omop_concept_id": "3027450",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME s-ssbab and LongName S -Sjögrenin syndroma, B (La)-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.5..150], and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3404,
+      "omop_concept_id": "3027450",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs TEST_NAME s-ssbab and LongName S -Sjögrenin syndroma, B (La)-vasta-aineet ; [Units/volume] bcs value_deciles [0.4..71], pos_neg_p ABOVE 2%, BELOW 47%, and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3405,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-transglutaminaasivasta-aineet does not specify IgA or IgG isotype while reference_ranges [,7] indicates quantitative [Units/volume] reporting; candidate list contains no [Units/volume] concept for un-isotyped Tissue transglutaminase Ab (only [Presence] 3041414 and [Titer] by Immunofluorescence 40758059, plus isotype-specific IgA/IgG/IgM concepts).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3406,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-ttgaba and LongName S -Kudostransglutaminaasi, IgA-vasta-aineet ; [Units/volume] bcs UNIT eliau/ml, value_deciles [0.6..2.1], and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046538",
+          "reason": "UNIT eliau/ml reflects an EliA immunoassay method, though TEST_NAME and LongName do not state a method."
+        }
+      ]
+    },
+    {
+      "row_id": 3407,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-ttgaba and LongName S -Kudostransglutaminaasi, IgA-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles [0.2..1.9], and reference_ranges [0,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3408,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME s-ttgaba and LongName S -Kudostransglutaminaasi, IgA-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 96% and reference_ranges [,7] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3409,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME s-ttgabg and LongName S -Kudostransglutaminaasi, IgG-vasta-aineet ; [Units/volume] bcs value_deciles [0.7..3.8], reference_ranges [0,7] and [0,10], and pos_neg_p BELOW 10% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 72, 18 of 19 rows could be mapped to LOINC autoantibody `[Units/volume]` concepts in Serum (`3019050` for tTG IgA, `3046870` for tTG IgG, `3023939` for SS-A/Ro, `3041067` for SS-A Ro52, `3041423` for SS-A Ro60, and `3027450` for SS-B/La). One row (`3405`, `s-transglutaminaasivasta-aineet`) was left unmapped because the name does not specify an antibody isotype (IgA vs IgG) while its reference range `[,7]` shows quantitative `[Units/volume]` reporting, and the candidate list lacked a quantitative un-isotyped `Tissue transglutaminase Ab [Units/volume] in Serum` concept (offering only `[Presence]` or `[Titer]` without isotype). Notice also a likely target-unit metadata discrepancy in the candidate table for `3046870` (`[arb'U]` instead of `[arb'U]/L`)."
+}

@@ -1,0 +1,138 @@
+{
+  "rows": [
+    {
+      "row_id": 5144,
+      "omop_concept_id": "3023256",
+      "omop_concept_name": "CD34 cells/cells in Blood",
+      "reasoning": "CD34 cells bcs TEST_NAME cd34 and LongName kantasolut ; cells/cells bcs UNIT and values are absent so most common CD34 representation chosen by record_count ; in Blood bcs prefix b- and prefix_meaning Blood ; flow cytometry method from suffix -fc not represented in LOINC candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019724",
+          "reason": "UNIT is missing and values are missing, so the test could be reported as absolute CD34+ cell concentration [#/volume] rather than percentage"
+        }
+      ]
+    },
+    {
+      "row_id": 5145,
+      "omop_concept_id": "40758359",
+      "omop_concept_name": "Immunophenotyping study",
+      "reasoning": "Immunophenotyping study bcs TEST_NAME hemafc and LongName Immunofenotyypitys, veritauti with 100% missing numeric values ; no specimen in concept whereas code states Blood via b-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Blood-specific general hematologic immunophenotyping concept is in the candidate list; Immunophenotyping study omits the Blood specimen and flow cytometry method"
+        }
+      ]
+    },
+    {
+      "row_id": 5146,
+      "omop_concept_id": "21493690",
+      "omop_concept_name": "Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood",
+      "reasoning": "Lymphocyte T-cell and B-cell and Natural killer subsets panel bcs TEST_NAME lymfosyyttienimmunofenotyypitys,suppea indicating the basic lymphocyte subset panel ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768449",
+          "reason": "Could be mapped as a flow cytometry interpretation rather than a panel given value_missing_p=100 and higher record_count"
+        },
+        {
+          "omop_concept_id": "1175938",
+          "reason": "Alternative lymphocyte subset panel concept if the limited panel focuses on B-cell phenotyping"
+        }
+      ]
+    },
+    {
+      "row_id": 5147,
+      "omop_concept_id": "40758359",
+      "omop_concept_name": "Immunophenotyping study",
+      "reasoning": "Immunophenotyping study bcs TEST_NAME hemafc and LongName Immunofenotyypitys, veritauti with 100% missing numeric values ; no specimen in concept whereas code states Bone marrow via bm-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Bone marrow-specific general hematologic immunophenotyping concept is in the candidate list; Immunophenotyping study omits the Bone marrow specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 5148,
+      "omop_concept_id": "44817194",
+      "omop_concept_name": "Complement alternate pathway AH50 actual/normal in Serum by Immunoassay",
+      "reasoning": "Complement alternate pathway AH50 bcs TEST_NAME ch100al and LongName vaihtoehtonen tie ; actual/normal bcs UNIT % and deciles 46-129 with reference_ranges AF[39,] ; in Serum bcs prefix s- and prefix_meaning Serum ; by Immunoassay aligns with the >39% ELISA reference cutoff though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174451",
+          "reason": "SNOMED concept explicitly naming AP100 haemolytic activity percent in serum, matching ch100al and kokonaishemolyyttinen without assuming immunoassay"
+        },
+        {
+          "omop_concept_id": "37173177",
+          "reason": "SNOMED concept explicitly naming CH100 alternative pathway in serum"
+        }
+      ]
+    },
+    {
+      "row_id": 5149,
+      "omop_concept_id": "37165215",
+      "omop_concept_name": "CH100 (100% haemolytic complement) classical pathway in serum",
+      "reasoning": "CH100 classical pathway bcs TEST_NAME ch100cl and LongName kokonaishemolyyttinen, klassinen tie ; in serum bcs prefix s- and prefix_meaning Serum ; no LOINC classical pathway candidate in candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "SNOMED concept lacks explicit actual/normal [%] property shown by UNIT % and values 80-133; the corresponding LOINC classical pathway actual/normal in Serum concept was not retrieved"
+        }
+      ]
+    },
+    {
+      "row_id": 5150,
+      "omop_concept_id": "44817196",
+      "omop_concept_name": "Complement lectin pathway actual/normal in Serum by Immunoassay",
+      "reasoning": "Complement lectin pathway bcs TEST_NAME ch100l and LongName aktiivisuus, lektiinitie ; actual/normal bcs UNIT % and deciles 0-134 ; in Serum bcs prefix s- and prefix_meaning Serum ; by Immunoassay not explicitly stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5151,
+      "omop_concept_id": "3031619",
+      "omop_concept_name": "Immune complex [Mass/volume] in Serum or Plasma",
+      "reasoning": "Immune complex bcs TEST_NAME cic and LongName Immunokompleksit, kiertävät ; [Mass/volume] bcs UNIT ugeq/ml and deciles 2-20 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017905",
+          "reason": "UNIT ugeq/ml represents microgram equivalents of aggregated IgG per ml, which some mappings treat as arbitrary [Units/volume] rather than [Mass/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 5152,
+      "omop_concept_id": "40758359",
+      "omop_concept_name": "Immunophenotyping study",
+      "reasoning": "Immunophenotyping study bcs TEST_NAME hemafc and LongName Immunofenotyypitys, veritauti with 100% missing numeric values ; no specimen in concept whereas code states Tissue via ts-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Tissue-specific general hematologic immunophenotyping concept is in the candidate list; Immunophenotyping study omits the Tissue specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 5153,
+      "omop_concept_id": "40758359",
+      "omop_concept_name": "Immunophenotyping study",
+      "reasoning": "Immunophenotyping study bcs TEST_NAME lmark and analyte_meaning Immunofenotyypitys, veritauti with 100% missing numeric values ; no specimen in concept whereas code states Tissue via ts-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Tissue-specific general hematologic immunophenotyping concept is in the candidate list; Immunophenotyping study omits the Tissue specimen"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 10 rows in group 118 were mapped, though several have low or medium certainty due to vocabulary and retrieval gaps. **What mapped cleanly:** `s-ch100l` (5150) matched LOINC `Complement lectin pathway actual/normal in Serum by Immunoassay` directly, and `s-ch100al` (5148), `s-cic` (5151), and `b-lymfosyyttienimmunofenotyypitys,suppea` (5146) had clear primary candidates. **Candidate gaps:** For `s-ch100cl` (5149), the search retrieved the LOINC actual/normal concepts for the alternative (`44817194`) and lectin (`44817196`) pathways, as well as SNOMED `CH100 classical pathway in serum` (`37165215`), but missed the parallel LOINC classical pathway concept, forcing fallback to SNOMED. Similarly, `b-cd34-fc` (5144) lacks both a unit and a flow-cytometry-qualified CD34 LOINC concept, leaving ambiguity between `%` and `#/volume`. **Specimen-unspecified fallback:** The four general hematologic malignancy immunophenotyping codes (`b-hemafc` 5145, `bm-hemafc` 5147, `ts-hemafc` 5152, and `ts-lmark` 5153) had guesses seeking specimen-specific `Immunophenotyping [Interpretation] in <Specimen> by Flow cytometry`, which do not exist in the candidate pool, so all four fell back to `Immunophenotyping study` (`40758359`) with `low` certainty because specimen (`Blood`, `Bone marrow`, `Tissue`) is lost."
+}

@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 4505,
+      "loinc_name_guess": "Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4506,
+      "loinc_name_guess": "Microsporum canis and Microsporum ferrugineum DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4507,
+      "loinc_name_guess": "Scopulariopsis brevicaulis DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4508,
+      "loinc_name_guess": "Base excess in Blood"
+    },
+    {
+      "row_id": 4509,
+      "loinc_name_guess": "Base excess in Blood"
+    },
+    {
+      "row_id": 4510,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 4511,
+      "loinc_name_guess": "C peptide [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 4512,
+      "loinc_name_guess": "C peptide [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 4513,
+      "loinc_name_guess": "C peptide [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 4514,
+      "loinc_name_guess": "C peptide [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 4515,
+      "loinc_name_guess": "Segmented neutrophils/Leukocytes in Blood"
+    },
+    {
+      "row_id": 4516,
+      "loinc_name_guess": "Mecillinam [Susceptibility]"
+    },
+    {
+      "row_id": 4517,
+      "loinc_name_guess": "Mecillinam [Susceptibility]"
+    },
+    {
+      "row_id": 4518,
+      "loinc_name_guess": "Metabolic age [Time]"
+    },
+    {
+      "row_id": 4519,
+      "loinc_name_guess": "Human papillomavirus high risk other than 16 and 18 DNA [Presence] in Specimen"
+    },
+    {
+      "row_id": 4520,
+      "loinc_name_guess": "C peptide [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4521,
+      "loinc_name_guess": "C peptide [Moles/volume] in Serum or Plasma --post meal"
+    },
+    {
+      "row_id": 4522,
+      "loinc_name_guess": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4523,
+      "loinc_name_guess": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4524,
+      "loinc_name_guess": "Pathologic casts [Presence] in Urine sediment"
+    },
+    {
+      "row_id": 4525,
+      "loinc_name_guess": "Short dexamethasone suppression test"
+    },
+    {
+      "row_id": 4526,
+      "loinc_name_guess": "Autopsy report"
+    },
+    {
+      "row_id": 4527,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 4528,
+      "loinc_name_guess": "Cold agglutinin [Titer] in Serum"
+    },
+    {
+      "row_id": 4529,
+      "loinc_name_guess": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4530,
+      "loinc_name_guess": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4531,
+      "loinc_name_guess": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4532,
+      "loinc_name_guess": "Theophylline [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4533,
+      "loinc_name_guess": "Hyaline casts [#/volume] in Urine"
+    },
+    {
+      "row_id": 4534,
+      "loinc_name_guess": "Yersinia sp [Presence] in Specimen"
+    },
+    {
+      "row_id": 4535,
+      "loinc_name_guess": "Yersinia sp DNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 4536,
+      "loinc_name_guess": "Base excess in Central venous blood"
+    },
+    {
+      "row_id": 4537,
+      "loinc_name_guess": "Base excess in Central venous blood"
+    },
+    {
+      "row_id": 4538,
+      "loinc_name_guess": "Pure tone audiometry"
+    }
+  ],
+  "reflection": "Key gotchas in this group include `analyte_meaning` listing `Beryllium` alongside `aBE-emäsylimäärä` for `b-be` and `zb-be` (rows 4508, 4509, 4536, 4537), where the values and reference ranges around -3 to 3 mmol/l clearly identify Base excess rather than Beryllium. Several microbiology and clinical procedure codes lack specimen information (`-microsporumaudouiniinho`, `mecillinam`, `mesillin`, `yersinia`, `muuhpvtyyppikuin16/18`) or represent non-chemistry procedures (`pt-dxm-r1`, `pt-obd-1`, `äänesaudio`, `metabolinenikä`) that do not map cleanly to standard specimen-based LOINC laboratory templates. For `s-kyhemag` (row 4528), `reference_ranges` (`AF[,16]`) together with `ABOVE`/`BELOW` shares were essential to recognize a titer rather than a simple presence/absence test. Including sample source context or microbiology sub-table metadata (e.g., whether `mecillinam` is tied to an isolate susceptibility panel or `nho` codes to dermatophyte skin/nail scrapings) would improve specificity."
+}

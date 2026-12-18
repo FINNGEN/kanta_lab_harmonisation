@@ -1,0 +1,391 @@
+{
+  "rows": [
+    {
+      "row_id": 3443,
+      "omop_concept_id": "3001964",
+      "omop_concept_name": "Herpes simplex virus Ag [Presence] in Specimen",
+      "reasoning": "Herpes simplex virus Ag bcs TEST_NAME -hsvag and LongName -Herpes simplex -virus, antigeeni ; [Presence] bcs pos_neg_p POS 12%, NEG 80% ; in Specimen bcs no specimen stated in the code (leading hyphen)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3444,
+      "omop_concept_id": "3045634",
+      "omop_concept_name": "Herpes simplex virus identified in Specimen by Shell vial culture",
+      "reasoning": "Herpes simplex virus identified bcs TEST_NAME -hsvpvi and LongName -Herpes simplex -virus, pikaviljely ; in Specimen bcs no specimen stated in the code (leading hyphen) ; by Shell vial culture bcs pvi / pikaviljely (rapid culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3445,
+      "omop_concept_id": "3010254",
+      "omop_concept_name": "Herpes simplex virus identified in Specimen by Organism specific culture",
+      "reasoning": "Herpes simplex virus identified bcs TEST_NAME -hsvvi and LongName -Herpes simplex -virus, viljely ; in Specimen bcs no specimen stated in the code (leading hyphen) ; by Organism specific culture bcs vi / viljely (culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3446,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs TEST_NAME hepatiittib-virus,s-antigeeni ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 6% ; in Serum bcs no specimen stated in the code (Serum assumed, no methodless Serum or Plasma candidate)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME, so Serum or Plasma cannot be excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 3447,
+      "omop_concept_id": "21492332",
+      "omop_concept_name": "Hepatitis C virus core Ag [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "Hepatitis C virus core Ag bcs TEST_NAME hepatiittic-virus,antigeeni (clinical HCV Ag assays target core Ag) ; [Presence] bcs pos_neg_p POS 3%, NEG 95% ; in Serum or Plasma bcs no specimen stated in the code ; by Immunoassay bcs only HCV Ag candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME does not explicitly state core Ag, Serum or Plasma, or Immunoassay, though HCV antigen testing is clinically HCV core Ag by immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 3448,
+      "omop_concept_id": "3021125",
+      "omop_concept_name": "Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs TEST_NAME hepatiittic-virus,nh (nh = nucleic acid) ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 23% ; in Serum or Plasma bcs plasmasta (from plasma) ; by NAA with probe detection bcs nh (nucleic acid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3449,
+      "omop_concept_id": "3037155",
+      "omop_concept_name": "Herpes simplex virus 1 IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus 1 IgG Ab bcs TEST_NAME li-hsv1abg and LongName Li-Herpes simplex -virus tyyppi 1, IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 41% indicating numeric cutoff-censored results ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031072",
+          "reason": "pos_neg_p shows NEG 51% alongside BELOW 41% with no numeric values or unit recorded."
+        }
+      ]
+    },
+    {
+      "row_id": 3450,
+      "omop_concept_id": "3021791",
+      "omop_concept_name": "Herpes simplex virus 2 IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus 2 IgG Ab bcs TEST_NAME li-hsv2abg and LongName Li-Herpes simplex -virus tyyppi 2, IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 43% indicating numeric cutoff-censored results ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007695",
+          "reason": "pos_neg_p shows NEG 55% alongside BELOW 43% with no numeric values or unit recorded."
+        }
+      ]
+    },
+    {
+      "row_id": 3451,
+      "omop_concept_id": "3043525",
+      "omop_concept_name": "Herpes simplex virus Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus Ab bcs TEST_NAME li-hsvab and LongName Li-Herpes simplex -virus, vasta-aineet ; [Presence] bcs value_missing_p 100 and no unit or values ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002760",
+          "reason": "Evidence level is name only; HSV antibodies in CSF can also be reported quantitatively in units/volume."
+        },
+        {
+          "omop_concept_id": "3007298",
+          "reason": "Evidence level is name only; total HSV antibodies can also be reported as a titer."
+        }
+      ]
+    },
+    {
+      "row_id": 3452,
+      "omop_concept_id": "3003400",
+      "omop_concept_name": "Herpes simplex virus IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus IgG Ab bcs TEST_NAME li-hsvabg and LongName Li-Herpes simplex -virus, IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 88% (>= 50% limit-censored numeric results) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3453,
+      "omop_concept_id": "3044212",
+      "omop_concept_name": "Herpes simplex virus 1+2 IgM Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Herpes simplex virus 1+2 IgM Ab bcs TEST_NAME li-hsvabm and LongName Li-Herpes simplex -virus, IgM-vasta-aineet (undifferentiated HSV covers types 1+2; plain HSV IgM in CSF absent from candidates) ; [Presence] bcs pos_neg_p NEG 97% ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks undifferentiated Herpes simplex virus IgM Ab [Presence] in Cerebral spinal fluid without explicit 1+2."
+        }
+      ]
+    },
+    {
+      "row_id": 3454,
+      "omop_concept_id": "3016650",
+      "omop_concept_name": "Hepatitis A virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus Ab bcs TEST_NAME s-havab and LongName S -Hepatiitti A -virus, vasta-aineet ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 11%, NEG 10% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3455,
+      "omop_concept_id": "3006631",
+      "omop_concept_name": "Hepatitis A virus IgG Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus IgG Ab bcs TEST_NAME s-havabg and LongName S -Hepatiitti A -virus, IgG-vasta-aineet ; [Presence] bcs pos_neg_p POS 49%, NEG 46% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3456,
+      "omop_concept_id": "3013327",
+      "omop_concept_name": "Hepatitis A virus IgM Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus IgM Ab bcs TEST_NAME s-havabm and LongName S -Hepatiitti A -virus, IgM-vasta-aineet ; [Presence] bcs pos_neg_p POS <1%, NEG 89% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3457,
+      "omop_concept_id": "3027974",
+      "omop_concept_name": "Hepatitis B virus e Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus e Ag bcs TEST_NAME s-hbeag and LongName S -Hepatiitti B -virus, e-antigeeni ; [Presence] bcs pos_neg_p POS 17%, NEG 78% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3458,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs TEST_NAME s-hbsag and LongName S -Hepatiitti B -virus, s-antigeeni ; [Presence] bcs pos_neg_p POS <1%, NEG 96% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3459,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs TEST_NAME s-hbsag-o ; [Presence] bcs suffix -o (qualitative test) and value_missing_p 100 ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3460,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs TEST_NAME s-hcvab and LongName S -Hepatiitti C -virus, vasta-aineet ; [Presence] bcs pos_neg_p POS 2%, NEG 91% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3461,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs TEST_NAME s-hcvab-o ; [Presence] bcs suffix -o and pos_neg_p NEG 98% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3462,
+      "omop_concept_id": "3002653",
+      "omop_concept_name": "Hepatitis C virus genotype [Identifier] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus genotype bcs TEST_NAME s-hcvnhty and LongName S -Hepatiitti C virus, genotyypin määritys ; [Identifier] bcs value_deciles [1, 1, 2, 3, 3, 3, 3, 3, 4] ; in Serum or Plasma bcs prefix s- ; by NAA with probe detection bcs nh in s-hcvnhty",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3463,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs TEST_NAME s-hepatiittib-virus,pinta-antigeeni ; [Presence] bcs pos_neg_p NEG 98% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3464,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs TEST_NAME s-hepatiittib-virus,s-antigeeni ; [Presence] bcs pos_neg_p NEG 82% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3465,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs TEST_NAME s-hepatiittibvirus,s-antigeeni ; [Presence] bcs value_missing_p 100 and routine qualitative HBsAg test ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3466,
+      "omop_concept_id": "3017979",
+      "omop_concept_name": "Hepatitis C virus IgG Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus IgG Ab bcs TEST_NAME s-hepatiittic-virus,iggvasta-aineet ; [Presence] bcs pos_neg_p POS 3%, NEG 95% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3467,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs TEST_NAME s-hepatiittic-virus,vasta-aineet ; [Presence] bcs pos_neg_p POS 1%, NEG 92% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3468,
+      "omop_concept_id": "3016650",
+      "omop_concept_name": "Hepatitis A virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus Ab bcs TEST_NAME s-hepatitisavirus,vasta-aineet ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 6%, NEG 6% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3469,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs TEST_NAME s-hepatitisbvirus,pinta-antigeeni ; [Presence] bcs pos_neg_p NEG 95% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3470,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs TEST_NAME s-hepatitisbvirus,s-antigeeni ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG 28% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3471,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs TEST_NAME s-hepatitiscvirus,vasta-aineet ; [Presence] bcs pos_neg_p POS 2%, NEG 86% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3472,
+      "omop_concept_id": "3006922",
+      "omop_concept_name": "Hepatitis E virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis E virus Ab bcs TEST_NAME s-hevab and LongName S -Hepatiitti E -virus, vasta-aineet ; [Presence] bcs value_missing_p 100 and test_outcome N[898];A[8] with NEG <1% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3473,
+      "omop_concept_id": "3012208",
+      "omop_concept_name": "Herpes simplex virus 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 1 IgG Ab bcs TEST_NAME s-hsv1abg and LongName S -Herpes simplex -virus tyyppi 1, IgG-vasta-aineet ; [Units/volume] bcs UNIT eiu and value_deciles [38..154] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3474,
+      "omop_concept_id": "3012208",
+      "omop_concept_name": "Herpes simplex virus 1 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 1 IgG Ab bcs TEST_NAME s-hsv1abg and LongName S -Herpes simplex -virus tyyppi 1, IgG-vasta-aineet ; [Units/volume] bcs value_deciles [0.1..54] and pos_neg_p ABOVE 8%, BELOW 36% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3475,
+      "omop_concept_id": "3025146",
+      "omop_concept_name": "Herpes simplex virus 2 IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus 2 IgG Ab bcs TEST_NAME s-hsv2abg and LongName S -Herpes simplex -virus tyyppi 2, IgG-vasta-aineet ; [Units/volume] bcs value_deciles [0.84..84] and pos_neg_p ABOVE 2%, BELOW 54% ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3476,
+      "omop_concept_id": "3028679",
+      "omop_concept_name": "Herpes simplex virus Ab [Presence] in Serum",
+      "reasoning": "Herpes simplex virus Ab bcs TEST_NAME s-hsvab and LongName S -Herpes simplex -virus, vasta-aineet ; [Presence] bcs value_missing_p 100 and pos_neg_p NEG <1% ; in Serum bcs prefix s-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025369",
+          "reason": "Evidence level is name only; HSV antibodies in serum can also be reported in units/volume."
+        },
+        {
+          "omop_concept_id": "3006197",
+          "reason": "Evidence level is name only; total HSV antibodies can also be reported as a titer."
+        }
+      ]
+    },
+    {
+      "row_id": 3477,
+      "omop_concept_id": "3017951",
+      "omop_concept_name": "Herpes simplex virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus IgG Ab bcs TEST_NAME s-hsvabg and LongName S -Herpes simplex -virus, IgG-vasta-aineet ; [Units/volume] bcs UNIT eiu and value_deciles [23..98] ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3478,
+      "omop_concept_id": "3017951",
+      "omop_concept_name": "Herpes simplex virus IgG Ab [Units/volume] in Serum",
+      "reasoning": "Herpes simplex virus IgG Ab bcs TEST_NAME s-hsvabg and LongName S -Herpes simplex -virus, IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 17%, BELOW 30% indicating numeric cutoff-censored results ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020134",
+          "reason": "pos_neg_p also shows POS 20%, NEG 16% with no unit or numeric deciles carried in this row."
+        }
+      ]
+    },
+    {
+      "row_id": 3479,
+      "omop_concept_id": "3010761",
+      "omop_concept_name": "Herpes simplex virus IgM Ab [Presence] in Serum",
+      "reasoning": "Herpes simplex virus IgM Ab bcs TEST_NAME s-hsvabm and LongName S -Herpes simplex -virus, IgM-vasta-aineet ; [Presence] bcs pos_neg_p POS 6%, NEG 74% (80% qualitative reporting) ; in Serum bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002236",
+          "reason": "2.22% of records carry numeric index values [0.585..2.15] and H[50] flags, plus BELOW 8%."
+        }
+      ]
+    },
+    {
+      "row_id": 3480,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs TEST_NAME tilaatämähepatiittib-virus,pinta-antigeeni,osoitusseerumista ; [Presence] bcs osoitus (detection) and value_missing_p 100 ; in Serum bcs seerumista (from serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3481,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs TEST_NAME tilaatämähepatiittic-virus,vasta-aineet,osoitus ; [Presence] bcs osoitus (detection) and pos_neg_p NEG 73% ; in Serum bcs no specimen stated in the code (Serum assumed)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME, so Serum or Plasma cannot be excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 3482,
+      "omop_concept_id": "46234931",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Hepatitis B virus surface Ag bcs analyte_meaning Hepatiitti B -virus, s-antigeeni ; [Presence] bcs value_missing_p 100 and qualitative rapid test ; in Serum, Plasma or Blood bcs vt- point-of-care test ; by Rapid immunoassay bcs prefix vt- (Point-of-care test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3483,
+      "omop_concept_id": "43055007",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Hepatitis C virus Ab bcs analyte_meaning Hepatiitti C -virus, vasta-aineet ; [Presence] bcs pos_neg_p NEG 97% ; in Serum, Plasma or Blood bcs vt- point-of-care test ; by Rapid immunoassay bcs prefix vt- (Point-of-care test)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 41 rows in group 74 (HSV, HAV, HBV, HCV, and HEV tests) could be mapped to in-target LOINC concepts. Two candidate-list gaps stood out: for `li-hsvabm` (3453), undifferentiated `Herpes simplex virus IgM Ab [Presence] in Cerebral spinal fluid` was missing from the candidates, requiring the clinically equivalent `1+2` concept (`3044212`); and for `hepatiittic-virus,antigeeni` (3447), no plain `Hepatitis C virus Ag [Presence]` concept was present, requiring `Hepatitis C virus core Ag [Presence] in Serum or Plasma by Immunoassay` (`21492332`). In addition, `pos_neg_p` (`BELOW` vs `NEG`) was crucial for distinguishing quantitative `[Units/volume]` CSF/serum HSV IgG tests (`3449`, `3450`, `3452`, `3478`) from qualitative `[Presence]` IgM (`3453`, `3479`) when numeric values and units were missing."
+}

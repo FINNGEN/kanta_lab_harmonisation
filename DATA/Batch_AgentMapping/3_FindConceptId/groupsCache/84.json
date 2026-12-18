@@ -1,0 +1,328 @@
+{
+  "rows": [
+    {
+      "row_id": 3869,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs TEST_NAME ab-vekaas and LongName Verikaasuanalyysi (pO2,pCO2,pH,laskenta) ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3870,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs TEST_NAME verikaasuanalyysi,laaja (broad blood gas panel typically adding electrolytes) ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019060",
+          "reason": "laaja does not explicitly name electrolytes, so plain Gas panel - Arterial blood is possible if electrolytes are not bundled"
+        }
+      ]
+    },
+    {
+      "row_id": 3871,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs TEST_NAME verikaasuanalyysi,laaja,astrupl (broad blood gas analyzer panel) ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019060",
+          "reason": "laaja,astrupl does not explicitly name electrolytes, so plain Gas panel - Arterial blood is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 3872,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs TEST_NAME verikaasuanalyysi,teho (ICU blood gas analysis, no electrolytes explicitly named) ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988420",
+          "reason": "ICU (teho) blood gas panels often include electrolytes, though they are not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 3873,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs TEST_NAME bikarbonaatti(aktuaali) (actual, not standard) ; [Moles/volume] bcs UNIT mmol/l and deciles 19.2-33.2 matching ref [22,27] ; in Capillary blood bcs ,kapi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3874,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs TEST_NAME bikarbonaatti(aktuaali) (actual, not standard) ; [Moles/volume] bcs UNIT mmol/l and deciles 18.5-30.9 matching ref [22,27] ; in Capillary blood bcs ,kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3875,
+      "omop_concept_id": "3006576",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Blood",
+      "reasoning": "Bicarbonate bcs TEST_NAME bikarbonaatti(aktuaali) ; [Moles/volume] bcs UNIT mmol/l and deciles 21.8-27.2 ; in Blood bcs ,koneveri (extracorporeal/machine blood without arterial/venous specification)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3876,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs TEST_NAME bikarbonaatti(aktuaali) ; [Moles/volume] bcs UNIT mmol/l and deciles 21-30.7 matching ref [22,29] ; in Venous blood bcs ,laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3877,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs TEST_NAME bikarbonaatti(aktuaali) ; [Moles/volume] bcs UNIT mmol/l and deciles 21.1-31.7 matching ref [22,27] ; in Arterial blood bcs ,valt (valtimoveri)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3878,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs TEST_NAME bikarbonaatti(aktuaali) ; [Moles/volume] bcs UNIT mmol/l and deciles 20.1-32 matching ref [22,27] ; in Arterial blood bcs ,valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3879,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs TEST_NAME cb-vekaas and LongName Verikaasuanalyysi (pO2,pCO2,pH,laskenta) ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3880,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs TEST_NAME cb-verikaasuanalyysi ; in Capillary blood bcs cb- prefix, prefix_meaning Capillary blood, and ,kapillaarinäyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3881,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs TEST_NAME glukoosi(verikaasulaite) ; [Moles/volume] bcs UNIT mmol/l and deciles 4.8-10.7 matching ref [4,6] ; in Capillary blood bcs ,kap ; no Glucometer method bcs verikaasulaite states blood gas analyzer",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3882,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs TEST_NAME glukoosi(verikaasulaite) ; [Moles/volume] bcs UNIT mmol/l and deciles 4.9-12 matching ref [4,6] ; in Capillary blood bcs ,kapillaariveri ; no Glucometer method bcs verikaasulaite states blood gas analyzer",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3883,
+      "omop_concept_id": "3038515",
+      "omop_concept_name": "Glucose [Moles/volume] in Venous blood",
+      "reasoning": "Glucose bcs TEST_NAME glukoosi(verikaasulaite) ; [Moles/volume] bcs UNIT mmol/l and deciles 5-11.6 matching ref [4,6] ; in Venous blood bcs ,laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3884,
+      "omop_concept_id": "3044242",
+      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
+      "reasoning": "Glucose bcs TEST_NAME glukoosi(verikaasulaite) ; [Moles/volume] bcs UNIT mmol/l and deciles 5.3-12.9 matching ref [4,6] ; in Arterial blood bcs ,valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3885,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs TEST_NAME kalium(verikaasulaite) ; [Moles/volume] bcs UNIT mmol/l and deciles 3.5-4.8 matching ref [3.3,4.8] ; in Serum or Plasma bcs ,plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3886,
+      "omop_concept_id": "3028271",
+      "omop_concept_name": "Lactate [Moles/volume] in Capillary blood",
+      "reasoning": "Lactate bcs TEST_NAME laktaatti(verikaasulaite) ; [Moles/volume] bcs UNIT mmol/l and deciles 0.8-2.6 matching ref [0.5,1.6] ; in Capillary blood bcs ,ka (truncated kapillaariveri)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3887,
+      "omop_concept_id": "3028271",
+      "omop_concept_name": "Lactate [Moles/volume] in Capillary blood",
+      "reasoning": "Lactate bcs TEST_NAME laktaatti(verikaasulaite) ; [Moles/volume] bcs UNIT mmol/l and deciles 0.9-3.2 matching ref [0.5,1.6] ; in Capillary blood bcs ,kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3888,
+      "omop_concept_id": "3008037",
+      "omop_concept_name": "Lactate [Moles/volume] in Venous blood",
+      "reasoning": "Lactate bcs TEST_NAME laktaatti(verikaasulaite) ; [Moles/volume] bcs UNIT mmol/l and deciles 0.8-2.9 matching ref [0.5,2.2] ; in Venous blood bcs ,laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3889,
+      "omop_concept_id": "3018405",
+      "omop_concept_name": "Lactate [Moles/volume] in Arterial blood",
+      "reasoning": "Lactate bcs TEST_NAME laktaatti(verikaasulaite) ; [Moles/volume] bcs UNIT mmol/l and deciles 0.6-2.8 matching ref [0.5,1.6] ; in Arterial blood bcs ,valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3890,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs TEST_NAME natrium(verikaasulaite) ; [Moles/volume] bcs UNIT mmol/l and deciles 130-144 matching ref [137,144] ; in Serum or Plasma bcs ,plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3891,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs TEST_NAME vb-vekaas and LongName Verikaasuanalyysi (pO2,pCO2,pH,laskenta) ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3892,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs TEST_NAME verikaasuanalyysi,laaja (broad blood gas panel typically adding electrolytes) ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000991",
+          "reason": "laaja does not explicitly name electrolytes, so plain Gas panel - Venous blood is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 3893,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs TEST_NAME verikaasuanalyysi,perus (basic blood gas analysis) ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3894,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs TEST_NAME verikaasuanalyysilaaja,elektrolyytit,glu,lakt (closest candidate, omits glucose and lactate) ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259993",
+          "reason": "Covers Gas and Lactate in Venous blood, though it omits electrolytes and glucose"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No candidate panel includes all four of blood gases, electrolytes, glucose, and lactate in venous blood"
+        }
+      ]
+    },
+    {
+      "row_id": 3895,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs TEST_NAME verikaasuanalyysi ; in Capillary blood bcs ,kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3896,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs TEST_NAME verikaasut,elektrolyytitym.(osasto) ; in Venous blood bcs ,laskimoveri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964699",
+          "reason": "(osasto) indicates a ward test, which could be a point-of-care panel, though POC is not explicitly stated"
+        }
+      ]
+    },
+    {
+      "row_id": 3897,
+      "omop_concept_id": "4081838",
+      "omop_concept_name": "Blood gas analysis",
+      "reasoning": "Blood gas analysis bcs TEST_NAME verikaasut,elektrolyytitym.,dialyysi,koneveri (no LOINC gas+electrolytes panel in Blood among candidates; SNOMED concept covers blood gases without arterial/venous restriction)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a Gas and electrolytes panel - Blood concept covering both electrolytes and generic/machine blood"
+        }
+      ]
+    },
+    {
+      "row_id": 3898,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs TEST_NAME verikaasut,elektrolyytitym. ; in Venous blood bcs ,laskimoveri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ym. (etc.) indicates additional analytes such as metabolites may be included beyond gases and electrolytes"
+        }
+      ]
+    },
+    {
+      "row_id": 3899,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs TEST_NAME verikaasut,elektrolyytitym. ; in Arterial blood bcs ,valtimoveri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ym. (etc.) indicates additional analytes such as metabolites may be included beyond gases and electrolytes"
+        }
+      ]
+    },
+    {
+      "row_id": 3900,
+      "omop_concept_id": "4081838",
+      "omop_concept_name": "Blood gas analysis",
+      "reasoning": "Blood gas analysis bcs TEST_NAME verikaasut,metaboliititym., (no specimen stated in code and no LOINC Blood gas/metabolite panel in Blood among candidates)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a Blood gas and metabolite panel - Blood concept, and no specimen is specified"
+        }
+      ]
+    },
+    {
+      "row_id": 3901,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs TEST_NAME verikaasut,metaboliititym. (closest capillary candidate, omits metabolites) ; in Capillary blood bcs ,kapillaariveri",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a Gas and metabolite panel - Capillary blood concept covering glucose/lactate"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 33 rows in group 84 were mapped, covering blood gas panels and individual blood gas analyzer analytes (bicarbonate, glucose, lactate, potassium, sodium). The individual analytes (`3873`-`3878`, `3881`-`3890`) mapped cleanly with high certainty because the unit (`mmol/l`), value deciles, reference ranges, and Finnish specimen suffixes (`kapi`/`kapillaariveri`, `laskimoveri`, `valtimoveri`/`valt`, `plasma`) aligned directly with LOINC concepts, except `bikarbonaatti(aktuaali),koneveri` (`3875`) which maps to `in Blood`. For the blood gas panels, the candidate list lacked broader multi-category panels such as `Gas and electrolytes and glucose and lactate panel - Venous blood` (`3894`), `Gas and metabolite panel - Capillary blood` (`3901`), and generic `Blood` panels (`3897`, `3900`), forcing reliance on narrower LOINC panels or SNOMED `Blood gas analysis` (`4081838`) at low certainty."
+}

@@ -1,0 +1,560 @@
+{
+  "rows": [
+    {
+      "row_id": 5487,
+      "omop_concept_id": "3010910",
+      "omop_concept_name": "Erythrocytes [#/volume] in Body fluid",
+      "reasoning": "Erythrocytes bcs eryt in -eryt ; [#/volume] bcs unit e6/l and numeric values 500-619200 ; in Body fluid bcs no specimen stated in -eryt and high values 500-619200 e6/l fit puncture/body fluid",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5488,
+      "omop_concept_id": "3009613",
+      "omop_concept_name": "Erythrocytes [#/volume] in Peritoneal fluid",
+      "reasoning": "Erythrocytes bcs eryt in as-eryt and LongName As-Erytrosyytit ; [#/volume] bcs unit e6/l and values 67-14000 ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5489,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code b-eryt names Blood Erythrocytes, but unit %, values 12-14, and reference ranges AF[0,15] AM[0,14] indicate a percentage/ratio or erythrocyte distribution width rather than #/volume; no matching Blood Erythrocytes ratio or RDW concept exists in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5490,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs eryt in b-eryt and LongName B -Erytrosyytit ; [#/volume] bcs unit e12/l, values 3.3-5.08, and ref ranges AF[3.9,5.2] AM[4.25,5.7] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5491,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs eryt in b-eryt and LongName B -Erytrosyytit ; [#/volume] bcs values 3.9-5.17 fit 10^12/L (unit e9/l at 0% share contradicts values and is a source unit typo) ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5492,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs eryt in b-eryt and LongName B -Erytrosyytit ; [#/volume] bcs ref ranges AF[3.9,5.2] AM[4.25,5.7] fit 10^12/L ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5493,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs erytrosyytit in b-erytrosyytit ; [#/volume] bcs unit e12/l, values 3.31-5.1, and ref ranges AF[3.9,5.2] AM[4.3,5.7] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5494,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs erytrosyytit in b-erytrosyytit ; [#/volume] bcs ref ranges AF[3.9,5.2] AM[4.3,5.7] fit 10^12/L ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5495,
+      "omop_concept_id": "3023520",
+      "omop_concept_name": "Reticulocytes [#/volume] in Blood",
+      "reasoning": "Reticulocytes bcs retik in b-retik and LongName B -Retikulosyytit ; [#/volume] bcs unit e9/l, values 37-131.4, and ref ranges AF[30,108] AM[30,108] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5496,
+      "omop_concept_id": "3023520",
+      "omop_concept_name": "Reticulocytes [#/volume] in Blood",
+      "reasoning": "Reticulocytes bcs retik in b-retik and LongName B -Retikulosyytit ; [#/volume] bcs ref ranges AF[30,108] AM[30,108] fit 10^9/L ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5497,
+      "omop_concept_id": "3023520",
+      "omop_concept_name": "Reticulocytes [#/volume] in Blood",
+      "reasoning": "Reticulocytes bcs retikulosyytit in b-retikulosyytit ; [#/volume] bcs unit e9/l, values 39.5-126.4, and ref ranges AF[30,108] AM[30,108] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5498,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trom in b-trom and LongName B -Trombosyytit ; [#/volume] bcs unit e9/l, values 153-375, and ref ranges AF[150,360] AM[150,360] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5499,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trom in b-trom and LongName B -Trombosyytit ; [#/volume] bcs ref ranges AF[150,360] AM[150,360] fit 10^9/L ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5500,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trombosyytit in b-trombosyytit ; [#/volume] bcs unit e9/l, values 156-367, and ref ranges AF[150,360] AM[150,360] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5501,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trombosyytit in b-trombosyytit ; [#/volume] bcs ref ranges AF[150,360] AM[150,360] fit 10^9/L ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5502,
+      "omop_concept_id": "3027945",
+      "omop_concept_name": "Reticulocytes/Erythrocytes in Blood",
+      "reasoning": "Reticulocytes/Erythrocytes bcs retik in e-retik, LongName E -Retikulosyytit, prefix e- (Erythrocyte), unit %, values 0.9-3.6, and ref ranges [0.7,2.3] ; in Blood bcs routine hematology erythrocyte fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5503,
+      "omop_concept_id": "3027945",
+      "omop_concept_name": "Reticulocytes/Erythrocytes in Blood",
+      "reasoning": "Reticulocytes/Erythrocytes bcs retik in e-retik, LongName E -Retikulosyytit, prefix e- (Erythrocyte), and ref ranges AF[0.6,2] AM[0.6,2] fitting % ; in Blood bcs routine hematology erythrocyte fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5504,
+      "omop_concept_id": "3027945",
+      "omop_concept_name": "Reticulocytes/Erythrocytes in Blood",
+      "reasoning": "Reticulocytes/Erythrocytes bcs retikulosyytit in e-retikulosyytit, prefix e- (Erythrocyte), unit %, values 1-3.1, and ref ranges AF[0.6,2] AM[0.6,2] ; in Blood bcs routine hematology erythrocyte fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5505,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs eryt and analyte_meaning Erytrosyytit ; [#/volume] bcs unit e6/l, values 3.7-43.4, and ref ranges AF[0,20] AM[0,20] ; in Urine bcs no specimen stated in code eryt, inferred from ref ranges [0,20] e6/l",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5506,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs eryt and analyte_meaning Erytrosyytit ; [#/volume] bcs ABOVE 72% censored numeric results and ref ranges AF[0,20] AM[0,20] fitting e6/l ; in Urine bcs no specimen stated in code eryt, inferred from ref ranges [0,20]",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5507,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs unit e12/l, values 3.5-5.1, and ref range AF[3.9,5.2] ; in Blood bcs no specimen stated in code erytrosyytit, inferred from unit e12/l and ref range [3.9,5.2]",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5508,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs unit e6/l, values 1.6-111.1, and ref ranges AF[0,18] AM[0,18] ; in Urine bcs no specimen stated in code erytrosyytit, inferred from unit e6/l and ref ranges [0,18]",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5509,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs erytrosyytit ; [#/volume] bcs ref ranges AF[3.9,5.2] AM[4.3,5.7] fitting 10^12/L (POS 19% NEG 14% below 80% threshold) ; in Blood bcs no specimen stated in code erytrosyytit, inferred from ref ranges [3.9,5.2] and [4.3,5.7]",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002582",
+          "reason": "No unit or numeric deciles and 33% POS/NEG results could reflect mixed urine testing under an unprefixed code"
+        },
+        {
+          "omop_concept_id": "3045424",
+          "reason": "POS 19% and NEG 14% suggest partial qualitative urine reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 5510,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit in erytrosyytit(kval) ; [Presence] bcs (kval) qualitative label, unit estimate, all-zero deciles, and N-only test_outcome ; in Urine bcs no specimen stated in code, qualitative erythrocyte strip testing is standardly urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044637",
+          "reason": "No specimen is stated in erytrosyytit(kval), so body fluid cannot be excluded from name alone"
+        },
+        {
+          "omop_concept_id": "3043714",
+          "reason": "No specimen is stated in erytrosyytit(kval), so stool cannot be excluded from name alone"
+        }
+      ]
+    },
+    {
+      "row_id": 5511,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs metamyelosyytit and prefix l- (Leukocyte fraction), unit %, values 0-3, and ref ranges AF[,0] AM[,0] ; in Blood bcs standard peripheral leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5512,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs metamyelosyytti and prefix l- (Leukocyte fraction), unit %, values 0-5, and ref range AF[0,0] ; in Blood bcs standard peripheral leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5513,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs metamyelosyytti, prefix l- (Leukocyte fraction denoting % of leukocytes), and ref ranges AF[0,0] AM[0,0] ; in Blood bcs standard peripheral leukocyte differential",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5514,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myelosyytit and prefix l- (Leukocyte fraction), unit %, values 0-3, and ref ranges AF[,0] AM[,0] ; in Blood bcs standard peripheral leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5515,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myelosyytti and prefix l- (Leukocyte fraction), unit %, values 0-4, and ref range AF[0,0] ; in Blood bcs standard peripheral leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5516,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myelosyytti, prefix l- (Leukocyte fraction denoting % of leukocytes), and ref ranges AF[0,0] AM[0,0] ; in Blood bcs standard peripheral leukocyte differential",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5517,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs promyelosyytit and prefix l- (Leukocyte fraction), unit %, values 0-1, and ref ranges AF[,0] AM[,0] ; in Blood bcs standard peripheral leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5518,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs promyelosyytti and prefix l- (Leukocyte fraction), unit %, values 0-1, and ref range AF[0,0] ; in Blood bcs standard peripheral leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5519,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs promyelosyytti, prefix l- (Leukocyte fraction denoting % of leukocytes), and ref ranges AF[0,0] AM[0,0] MM[0,0] ; in Blood bcs standard peripheral leukocyte differential",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5520,
+      "omop_concept_id": "3027475",
+      "omop_concept_name": "Erythrocytes [#/volume] in Cerebral spinal fluid",
+      "reasoning": "Erythrocytes bcs eryt in li-eryt and LongName Li-Erytrosyytit ; [#/volume] bcs unit e6/l, values 0-2145, and ref ranges [0,0]/[0,1] ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5521,
+      "omop_concept_id": "3027475",
+      "omop_concept_name": "Erythrocytes [#/volume] in Cerebral spinal fluid",
+      "reasoning": "Erythrocytes bcs eryt in li-eryt and LongName Li-Erytrosyytit ; [#/volume] bcs values 0-530 and ref ranges AF[0,1] AM[0,1] fitting 10^6/L ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5522,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs metamyelosyytit, unit %, values 0-3, and ref ranges AF[0,0] AM[0,0] excluding bone marrow ; in Blood bcs no specimen stated in code, peripheral blood differential is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024936",
+          "reason": "No specimen is stated in metamyelosyytit, so body fluid leukocyte differential is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 5523,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs metamyelosyytit and ref ranges AF[0,0] AM[0,0] excluding bone marrow ; in Blood bcs no specimen stated in code and no unit/values, peripheral blood % differential is standard",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024936",
+          "reason": "No specimen is stated in metamyelosyytit, so body fluid leukocyte differential is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 5524,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myelosyytit, unit %, values 0-3, and ref ranges AF[0,0] AM[0,0] excluding bone marrow ; in Blood bcs no specimen stated in code, peripheral blood differential is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024394",
+          "reason": "No specimen is stated in myelosyytit, so body fluid leukocyte differential is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 5525,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myelosyytit and ref ranges AF[0,0] AM[0,0] excluding bone marrow ; in Blood bcs no specimen stated in code and no unit/values, peripheral blood % differential is standard",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024394",
+          "reason": "No specimen is stated in myelosyytit, so body fluid leukocyte differential is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 5526,
+      "omop_concept_id": "3028308",
+      "omop_concept_name": "Erythrocytes [#/volume] in Pleural fluid",
+      "reasoning": "Erythrocytes bcs eryt in pf-eryt and LongName Pf-Erytrosyytit ; [#/volume] bcs unit e6/l and values 300-109000 ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5527,
+      "omop_concept_id": "3028308",
+      "omop_concept_name": "Erythrocytes [#/volume] in Pleural fluid",
+      "reasoning": "Erythrocytes bcs eryt in pf-eryt and LongName Pf-Erytrosyytit ; [#/volume] bcs numeric values 400-53300 and BELOW 49% fitting 10^6/L ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5528,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs promyelosyytit, unit %, values 0-1, and ref ranges AF[0,0] AM[0,0] excluding bone marrow ; in Blood bcs no specimen stated in code, peripheral blood differential is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023316",
+          "reason": "No specimen is stated in promyelosyytit, so body fluid leukocyte differential is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 5529,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes/Leukocytes bcs promyelosyytit and ref ranges AF[0,0] AM[0,0] MF[0,0] MM[0,0] excluding bone marrow ; in Blood bcs no specimen stated in code and no unit/values, peripheral blood % differential is standard",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023316",
+          "reason": "No specimen is stated in promyelosyytit, so body fluid leukocyte differential is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 5530,
+      "omop_concept_id": "3023520",
+      "omop_concept_name": "Reticulocytes [#/volume] in Blood",
+      "reasoning": "Reticulocytes bcs retikulosyytit ; [#/volume] bcs unit e9/l, values 39-120, and ref ranges AF[30,108] AM[30,108] ; in Blood bcs no specimen stated in code, unit e9/l and ref [30,108] identify blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5531,
+      "omop_concept_id": "3010144",
+      "omop_concept_name": "Erythrocytes [#/volume] in Synovial fluid",
+      "reasoning": "Erythrocytes bcs eryt in sy-eryt and LongName Sy-Erytrosyytit ; [#/volume] bcs unit e6/l, values 37-86500, and ref ranges AF[0,2] AM[0,2] ; in Synovial fluid bcs prefix sy- (Synovial fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5532,
+      "omop_concept_id": "3010144",
+      "omop_concept_name": "Erythrocytes [#/volume] in Synovial fluid",
+      "reasoning": "Erythrocytes bcs eryt in sy-eryt and LongName Sy-Erytrosyytit ; [#/volume] bcs values 55-66000 and BELOW 48% fitting 10^6/L ; in Synovial fluid bcs prefix sy- (Synovial fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5533,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trombosyytit ; [#/volume] bcs unit e9/l, values 167-364, and ref range AF[150,360] ; in Blood bcs no specimen stated in code, unit e9/l and ref [150,360] identify blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5534,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs trombosyytit in trombosyytit/pvk ; [#/volume] bcs unit e9/l, values 195-350, and ref ranges AF[150,360] AM[150,360] ; in Blood bcs /pvk (perusverenkuva, basic blood count)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5535,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt and LongName U -Erytrosyytit ; [#/volume] bcs unit e6/l, values 1.3-120, and ref ranges [0,15]/[0,18]/[0,10] ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5536,
+      "omop_concept_id": "3035124",
+      "omop_concept_name": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt and LongName U -Erytrosyytit ; [#/area] bcs unit form, values 0-5, and ref ranges AF[0,2] AM[0,2] fitting /HPF ; in Urine sediment by Microscopy high power field bcs prefix u- and [0,2] per-field range",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092445",
+          "reason": "U-eryt does not explicitly name microscopy, though ref [0,2] and values 0-5 fit /HPF"
+        },
+        {
+          "omop_concept_id": "3048402",
+          "reason": "Per-field urine sediment count could be automated microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 5537,
+      "omop_concept_id": "3035124",
+      "omop_concept_name": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt and LongName U -Erytrosyytit ; [#/area] bcs unit u/field, values 0-5, and ref ranges AF[0,2] AM[0,2] ; in Urine sediment by Microscopy high power field bcs prefix u-, u/field, and [0,2] /HPF range",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048402",
+          "reason": "Per-field urine sediment count could be performed by automated count"
+        },
+        {
+          "omop_concept_id": "1092445",
+          "reason": "No microscopy method is explicitly stated in u-eryt"
+        }
+      ]
+    },
+    {
+      "row_id": 5538,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt and LongName U -Erytrosyytit ; [#/volume] bcs ABOVE 42% (vs POS+NEG 15%) and ref ranges [0,10]/[0,18] fitting 10^6/L ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5539,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt-o and LongName U -Erytrosyytit (kval) ; [Presence] bcs suffix -o (qualitative), unit estimate, all-zero deciles, and N-only test_outcome ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5540,
+      "omop_concept_id": "3035124",
+      "omop_concept_name": "Erythrocytes [#/area] in Urine sediment by Microscopy high power field",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt-o and LongName U -Erytrosyytit (kval) ; [#/area] bcs unit form, numeric values 0-2, and ref range AM[0,0] ; in Urine sediment by Microscopy high power field bcs prefix u- and unit form fitting /HPF",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Code u-eryt-o has -o qualitative suffix and unit form has 0% share, so it could be a mis-united presence test"
+        },
+        {
+          "omop_concept_id": "1092445",
+          "reason": "Microscopy method is not explicitly stated in u-eryt-o"
+        }
+      ]
+    },
+    {
+      "row_id": 5541,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in u-eryt-o and LongName U -Erytrosyytit (kval) ; [Presence] bcs suffix -o, POS 33% + NEG 52% = 85% (>=80%), and N/A flags ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5542,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit in u-erytrosyytit ; [#/volume] bcs unit e6/l, values 1.6-77.7, and ref ranges [0,20]/[0,18] ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5543,
+      "omop_concept_id": "3002582",
+      "omop_concept_name": "Erythrocytes [#/volume] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit in u-erytrosyytit ; [#/volume] bcs ABOVE 62% (>=50%), values 0-79, and ref ranges AF[0,20] AM[0,20] fitting 10^6/L ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5544,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit in u-erytrosyytit(kval) ; [Presence] bcs (kval) qualitative label, unit estimate, all-zero deciles, and N-only test_outcome ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5545,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit in u-erytrosyytit(kval) ; [Presence] bcs (kval) qualitative label, POS 38% + NEG 61% = 99% (>=80%), and N/A flags ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5546,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs erytrosyytit in u-erytrosyytit,kval ; [Presence] bcs kval label, POS 40% + NEG 60% = 100% (>=80%), and A-only test_outcome ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 59 of 60 rows in group 126 covering erythrocytes, reticulocytes, platelets, and immature granulocytes (metamyelocytes, myelocytes, promyelocytes) across blood, urine, CSF, pleural, peritoneal, synovial, and generic body fluids. The single unmapped row (`5489`, `b-eryt` with unit `%`, values `12-14`, ref range `[0,15]`/`[0,14]`) appears to be a mislabelled RDW or erythrocyte ratio/percentage for which no matching Blood candidate exists in the candidate list. Two notable data/process patterns stood out: (1) local unit `form` (`5536`, `5540`) and `u/field` (`5537`) with `[0,2]` reference ranges represent `/[HPF]` urine sediment counts, where the candidate pool offers both the widely used `3035124` (`by Microscopy high power field`, 72.6M records) and the zero-count methodless `1092445`; and (2) `estimate` with all-zero deciles (`5510`, `5539`, `5544`) reflects encoded qualitative `[Presence]` results rather than quantitative counts."
+}

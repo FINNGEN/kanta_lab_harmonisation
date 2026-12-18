@@ -1,0 +1,381 @@
+{
+  "rows": [
+    {
+      "row_id": 3410,
+      "omop_concept_id": "3021879",
+      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core Ab bcs hepatiittib-virus,c-antigeeni,vasta-aineet ; [Presence] bcs qualitative viral serology with NEG 4% and no numeric values ; in Serum bcs no specimen stated in TEST_NAME and serum is standard for HBV serology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME, though serum is standard for Finnish HBV core Ab testing"
+        }
+      ]
+    },
+    {
+      "row_id": 3411,
+      "omop_concept_id": "21494565",
+      "omop_concept_name": "Hepatitis C virus core Ab+Ag [Presence] in Serum",
+      "reasoning": "Hepatitis C virus core Ab+Ag bcs hepatiittic-virus,antigeeniavasta-aineet,yhdistelmätut ; [Presence] bcs POS 1%, NEG 72% and no numeric values ; in Serum bcs no specimen stated in TEST_NAME and serum is standard for HCV serology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME, and candidate specifies core Ab+Ag while code states antigen and antibodies generally"
+        }
+      ]
+    },
+    {
+      "row_id": 3412,
+      "omop_concept_id": "21494565",
+      "omop_concept_name": "Hepatitis C virus core Ab+Ag [Presence] in Serum",
+      "reasoning": "Hepatitis C virus core Ab+Ag bcs hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätut ; [Presence] bcs POS <1%, NEG 27% and no numeric values ; in Serum bcs no specimen stated in TEST_NAME and serum is standard for HCV serology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME, and candidate specifies core Ab+Ag while code states antigen and antibodies generally"
+        }
+      ]
+    },
+    {
+      "row_id": 3413,
+      "omop_concept_id": "21494565",
+      "omop_concept_name": "Hepatitis C virus core Ab+Ag [Presence] in Serum",
+      "reasoning": "Hepatitis C virus core Ab+Ag bcs hepatiitticvirus,antigeenijavasta-aineet,yhdistelmätutkimus ; [Presence] bcs qualitative viral serology with NEG 3% and no numeric values ; in Serum bcs no specimen stated in TEST_NAME and serum is standard for HCV serology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME, and candidate specifies core Ab+Ag while code states antigen and antibodies generally"
+        }
+      ]
+    },
+    {
+      "row_id": 3414,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-virus,antigeenijavasta-aineet ; [Presence] bcs qualitative HIV serology with NEG 10% and no numeric values ; in Serum or Plasma bcs seerumista in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 3415,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus ; [Presence] bcs NEG 96% ; in Serum or Plasma bcs no specimen stated in TEST_NAME and serum or plasma is standard for HIV serology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 3416,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anca and LongName Neutrofiilien sytoplasma-antigeeni, vasta-aineet ; [Presence] bcs screening autoantibody with no unit or numeric values and N flags ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032077",
+          "reason": "adds by Immunofluorescence, though no method is stated in TEST_NAME or LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 3417,
+      "omop_concept_id": "3015171",
+      "omop_concept_name": "Extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs enaab and LongName Tuma, liukoiset antigeenit, vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles 0.1-0.9 and reference_ranges [,0.7] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3418,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs enaab and LongName Tuma, liukoiset antigeenit, vasta-aineet ; [Presence] bcs empty UNIT, value_missing_p 100 and POS 10%, NEG 56% ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015171",
+          "reason": "reference_ranges [,0.7] and H[11] suggest some laboratories attach a numeric cutoff to this un-united row"
+        },
+        {
+          "omop_concept_id": "3043496",
+          "reason": "POS+NEG is below 80%, so categorical text results could represent interpretation"
+        }
+      ]
+    },
+    {
+      "row_id": 3419,
+      "omop_concept_id": "3021879",
+      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core Ab bcs hbcab and LongName Hepatiitti B -virus, c-antigeeni, vasta-aineet ; [Presence] bcs POS 3%, NEG 93% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3420,
+      "omop_concept_id": "3013527",
+      "omop_concept_name": "Hepatitis B virus core IgM Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core IgM Ab bcs hbcabm and LongName Hepatiitti B -virus, c-antigeeni, IgM-vasta-aineet ; [Presence] bcs qualitative IgM viral serology with NEG 13% and no unit or numeric values ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3421,
+      "omop_concept_id": "3023421",
+      "omop_concept_name": "Hepatitis B virus surface Ab [Units/volume] in Serum",
+      "reasoning": "Hepatitis B virus surface Ab bcs hbsab and LongName Hepatiitti B -virus, s-antigeeni, vasta-aineet ; [Units/volume] bcs UNIT iu/l and value_deciles 19-594 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3422,
+      "omop_concept_id": "3023421",
+      "omop_concept_name": "Hepatitis B virus surface Ab [Units/volume] in Serum",
+      "reasoning": "Hepatitis B virus surface Ab bcs hbsab and LongName Hepatiitti B -virus, s-antigeeni, vasta-aineet ; [Units/volume] bcs UNIT miu/ml and value_deciles 19-633 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3423,
+      "omop_concept_id": "3023421",
+      "omop_concept_name": "Hepatitis B virus surface Ab [Units/volume] in Serum",
+      "reasoning": "Hepatitis B virus surface Ab bcs hbsab and LongName Hepatiitti B -virus, s-antigeeni, vasta-aineet ; [Units/volume] bcs UNIT u/l and value_deciles 10-652 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3424,
+      "omop_concept_id": "3023421",
+      "omop_concept_name": "Hepatitis B virus surface Ab [Units/volume] in Serum",
+      "reasoning": "Hepatitis B virus surface Ab bcs hbsab and LongName Hepatiitti B -virus, s-antigeeni, vasta-aineet ; [Units/volume] bcs ABOVE 28%, BELOW 46%, value_deciles 12.78-595 and reference_ranges [0,10] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3425,
+      "omop_concept_id": "3021879",
+      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core Ab bcs hepatiittib-virus,c-antigeeni,vasta-aineet ; [Presence] bcs POS <1%, NEG 97% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3426,
+      "omop_concept_id": "21494565",
+      "omop_concept_name": "Hepatitis C virus core Ab+Ag [Presence] in Serum",
+      "reasoning": "Hepatitis C virus core Ab+Ag bcs hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätutkimus ; [Presence] bcs NEG 98% ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "candidate specifies core Ab+Ag while code states antigen and antibodies generally and has 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 3427,
+      "omop_concept_id": "3021879",
+      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core Ab bcs hepatitisbvirus,c-antigeeni,vasta-aineet ; [Presence] bcs qualitative viral serology with NEG 30% and no numeric values ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3428,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-viruksenantigeenijavasta-aineet ; [Presence] bcs qualitative HIV serology with NEG 73% and no numeric values ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 3429,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-virus,antigeenijavasta-aine,yhdistekmätutkimus ; [Presence] bcs NEG 83% ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 3430,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-virus,antigeenijavasta-aineet ; [Presence] bcs NEG 98% ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 3431,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus ; [Presence] bcs NEG 98% ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 3432,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivagab and LongName HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus ; [Presence] bcs POS <1%, NEG 96% ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 3433,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivirus,antigeenijavasta-aine ; [Presence] bcs qualitative HIV serology with no unit or numeric values ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 3434,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivirus,antigeenijavasta-aine,yhdistelmätutkimus ; [Presence] bcs qualitative HIV serology with NEG 27% and no numeric values ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 3435,
+      "omop_concept_id": "1091714",
+      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
+      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivirus,antigeenijavasta-aineet,yhdistelmä ; [Presence] bcs qualitative HIV serology with no unit or numeric values ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760007",
+          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+        }
+      ]
+    },
+    {
+      "row_id": 3436,
+      "omop_concept_id": "3004595",
+      "omop_concept_name": "Liver cytosol Ab [Presence] in Serum",
+      "reasoning": "Liver cytosol Ab bcs lc1ab ; [Presence] bcs -o suffix and POS <1%, NEG 99% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3437,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs neutrofiiliensytoplasma-antigeeni,vasta-ainetutkimus ; [Presence] bcs screening autoantibody with no unit or numeric values and N flags ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032077",
+          "reason": "adds by Immunofluorescence, though no method is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 3438,
+      "omop_concept_id": "3045090",
+      "omop_concept_name": "Basement membrane zone BP180 Ab [Units/volume] in Serum",
+      "reasoning": "Basement membrane zone BP180 Ab bcs pemfiab and LongName Pemfigoidi, BP180-antigeeni, vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles 9-77 and reference_ranges [,9] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3439,
+      "omop_concept_id": "3045090",
+      "omop_concept_name": "Basement membrane zone BP180 Ab [Units/volume] in Serum",
+      "reasoning": "Basement membrane zone BP180 Ab bcs pemfiab and LongName Pemfigoidi, BP180-antigeeni, vasta-aineet ; [Units/volume] bcs ABOVE 1%, BELOW 81%, reference_ranges [,9] and H[28] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3440,
+      "omop_concept_id": "3020458",
+      "omop_concept_name": "Soluble liver Ab [Presence] in Serum",
+      "reasoning": "Soluble liver Ab bcs slaab ; [Presence] bcs -o suffix and NEG 99% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3441,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs tuma,liukoisetantigeenit,vasta-aineet ; [Presence] bcs empty UNIT, value_missing_p 100 and POS 10%, NEG 49% ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015171",
+          "reason": "reference_ranges [,0.7] and BELOW 5% suggest some laboratories use a numeric cutoff on this un-united row"
+        }
+      ]
+    },
+    {
+      "row_id": 3442,
+      "omop_concept_id": "46235448",
+      "omop_concept_name": "HIV 1+2 Ab and HIV1 p24 Ag [Identifier] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "HIV 1+2 Ab and HIV1 p24 Ag bcs hivagab and analyte_meaning HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus ; [Identifier] bcs no quantitative values and N flags (nearest rapid combo property available) ; in Serum, Plasma or Blood by Rapid immunoassay bcs vt- prefix (Point-of-care test) and N[142]",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492993",
+          "reason": "has [Presence] in Serum, Plasma or Blood by Rapid immunoassay, but lacks HIV1 p24 Ag"
+        },
+        {
+          "omop_concept_id": "1091714",
+          "reason": "has [Presence] and both Ab+Ag, but lacks Rapid immunoassay and Blood specimen for vt-"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 33 rows in group 73 could be mapped to `in_target = TRUE` LOINC concepts, covering HBV core/surface antibodies, HCV Ag+Ab combination assays, HIV Ag+Ab combination assays (including point-of-care `vt-hivagab`), ANCA, ENA, LC-1, SLA, and BP180 pemphigoid antibodies. Notably, `pos_neg_p` with `ABOVE`/`BELOW >= 50%` decisively settled quantitative `[Units/volume]` for un-united rows `3424` (`s-hbsab`, `ABOVE 28%, BELOW 46%`) and `3439` (`s-pemfiab`, `ABOVE 1%, BELOW 81%`). Two vocabulary/process tensions stood out: first, for HIV Ag+Ab (`3414`–`3415`, `3428`–`3435`), the methodless concept `1091714` has `0` OHDSI records while `40760007` (`by Immunoassay`) has 6.8M records; second, for HCV Ag+Ab (`3411`–`3413`, `3426`), only `21494565` (`Hepatitis C virus core Ab+Ag [Presence] in Serum`, 0 records) was available for general HCV antigen+antibody combo tests, and for `3442` (`vt-hivagab`) the only rapid Ag+Ab combo concept was `46235448` (`[Identifier]`). Un-united `s-enaab` (`3418`) and `3441` remain `low` certainty because `value_missing_p = 100` and `POS`/`NEG` suggest `[Presence]` while `reference_ranges` `[,0.7]` point to a quantitative index."
+}

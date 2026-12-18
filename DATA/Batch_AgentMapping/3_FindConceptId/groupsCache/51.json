@@ -1,0 +1,235 @@
+{
+  "rows": [
+    {
+      "row_id": 2366,
+      "omop_concept_id": "3006109",
+      "omop_concept_name": "Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor IX activity actual/normal bcs p-fix and LongName P -Hyytymistekijä IX ; [%] bcs UNIT % and values 46-143 matching ref AF/AM[70,140] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard factor activity assay (no method stated in code, chromogenic is separate)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2367,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-fs-mix is a standard/factor-sensitive aPTT (Actin FS) 1:1 mixing test with normal plasma (values 28.6-37.6 s); candidate list lacks an immediate 1:1 normal plasma mix concept for standard aPTT (only 1:1 saline, lupus-sensitive LA mix, and control/pooled plasma concepts were returned).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2368,
+      "omop_concept_id": "46235123",
+      "omop_concept_name": "aPTT.lupus sensitive with 1:1 PNP (LA mix)",
+      "reasoning": "aPTT.lupus sensitive bcs fsl (lupus-sensitive aPTT reagent) ; with 1:1 PNP (LA mix) bcs -mix suffix alongside LA1/LA2 mixing panel ; [s] bcs values 27.7-34 matching clotting time in seconds ; in Platelet poor plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2369,
+      "omop_concept_id": "3005757",
+      "omop_concept_name": "Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor V activity actual/normal bcs p-fv and LongName P -Hyytymistekijä V ; [%] bcs UNIT % and values 44-140 matching ref [65,140] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard factor activity assay (no immunoassay stated)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2370,
+      "omop_concept_id": "3011547",
+      "omop_concept_name": "Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VII activity actual/normal bcs p-fvii and LongName P -Hyytymistekijä VII ; [%] bcs UNIT % and values 48-151 matching ref [76,170] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard factor activity assay (no immunoassay stated)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2371,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII activity actual/normal bcs p-fviii and LongName P -Hyytymistekijä VIII ; [%] bcs UNIT % and values 82-325 matching ref [70,160] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard one-stage clotting assay (chromogenic/2-stage not stated)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2372,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII activity actual/normal bcs p-fviii and LongName P -Hyytymistekijä VIII ; [%] bcs values 86-234 and ref AF[60,160] AM[70,160] despite missing UNIT ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard one-stage clotting assay (chromogenic/2-stage not stated)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2373,
+      "omop_concept_id": "3004409",
+      "omop_concept_name": "Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor X activity actual/normal bcs p-fx and LongName P -Hyytymistekijä X ; [%] bcs UNIT % and values 46-123 matching ref [73,128] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard clotting factor assay (chromogenic not stated)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030959",
+          "reason": "Some laboratories measure Factor X activity by chromogenic method rather than coagulation assay, though plain P -FX is normally clotting-based."
+        }
+      ]
+    },
+    {
+      "row_id": 2374,
+      "omop_concept_id": "3004409",
+      "omop_concept_name": "Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor X activity actual/normal bcs p-fx and LongName P -Hyytymistekijä X ; [%] bcs values 66-121 and ref [73,128] despite missing UNIT ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard clotting factor assay (chromogenic not stated)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030959",
+          "reason": "Some laboratories measure Factor X activity by chromogenic method rather than coagulation assay, though plain P -FX is normally clotting-based."
+        }
+      ]
+    },
+    {
+      "row_id": 2375,
+      "omop_concept_id": "3001850",
+      "omop_concept_name": "Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor XI activity actual/normal bcs p-fxi and LongName P -Hyytymistekijä XI ; [%] bcs standard reporting for Finnish factor XI activity and ABOVE 1% censored limit ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard clotting factor assay",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2376,
+      "omop_concept_id": "3002348",
+      "omop_concept_name": "Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor XII activity actual/normal bcs p-fxii and LongName P -Hyytymistekijä XII ; [%] bcs ref AF[60,150] and BELOW 1% censored limit ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard clotting factor assay",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2377,
+      "omop_concept_id": "3020066",
+      "omop_concept_name": "Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Coagulation factor XIII activity actual/normal bcs p-fxiii and LongName P -Hyytymistekijä XIII ; [%] bcs UNIT % and values 47-142 matching ref [76,156] ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs standard photometric/chromogenic assay for quantitative % FXIII activity",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2378,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-la1-mix is a dRVVT screen (LA1) 1:1 mixing test with normal plasma (values 37-47 s); candidate list lacks a dRVVT 1:1 mix concept (only plain dRVVT (LA screen), control dRVVT, Delta dRVVT, and generic SNOMED Dilute Russell viper venom time were returned).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2379,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-la2-mix is a dRVVT confirm (LA2) 1:1 mixing test with normal plasma (values 33.9-50 s); candidate list lacks both dRVVT confirm and dRVVT 1:1 mix concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2380,
+      "omop_concept_id": "3029937",
+      "omop_concept_name": "Albumin [Presence] in Urine by Test strip",
+      "reasoning": "Albumin bcs alb in u-albstix ; [Presence] bcs POS 32%, NEG 46% and ordinal dipstick grades 1-5 in 24% of records ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "Albustix dipsticks are often used clinically as a general urine protein screening strip."
+        }
+      ]
+    },
+    {
+      "row_id": 2381,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs eryt + stix (urine dipsticks detect hemoglobin/pseudoperoxidase and report erythrocytes) ; [Presence] bcs POS 44%, NEG 31% and ordinal grades 1-4 in most numeric values ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Matches the literal component name Erythrocytes [Presence] in Urine, though it lacks the Test strip method stated by stix."
+        },
+        {
+          "omop_concept_id": "3009105",
+          "reason": "Some laboratories report numeric semi-quantitative erythrocyte counts (e.g. 25 x10^6/L at the 9th decile) from urine test strips."
+        }
+      ]
+    },
+    {
+      "row_id": 2382,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk in u-glukstix ; [Presence] bcs value_missing_p 92.05 and POS 13%, NEG 56% ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2383,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in u-ketostix ; [Presence] bcs value_missing_p 94.84 and POS 8%, NEG 72% (80% POS/NEG) ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2384,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leuk + stix (urine dipsticks detect leukocyte esterase) ; [Presence] bcs POS 48%, NEG 38% (86% POS/NEG) and ordinal grades 1-4 ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045414",
+          "reason": "Matches the literal component Leukocytes [Presence] in Urine, though it omits the Test strip method stated by stix."
+        },
+        {
+          "omop_concept_id": "3014749",
+          "reason": "Some records report numeric semi-quantitative values up to 25 (x10^6/L) from the test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 2385,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr in u-nitrstix ; [Presence] bcs value_missing_p 100 and POS 19%, NEG 67% (86% POS/NEG) ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2386,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitur (spelling variant of nitr) in u-niturstix ; [Presence] bcs value_missing_p 100 and POS 16%, NEG 52% ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2387,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph in u-phstix ; [pH] bcs values 5-7 in 0.5 increments ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2388,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs sokeri (Finnish for sugar/glucose) in u-sokeristix ; [Presence] bcs value_missing_p 97.24 and POS 11%, NEG 56% ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2389,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs bare stix code with no single analyte and 100% missing values ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "Some sites run u-stix on automated dipstick readers, though automated is not stated in TEST_NAME."
+        }
+      ]
+    }
+  ],
+  "reflection": "Group 51 contains two distinct clusters: plasma coagulation factor assays/mixing studies (`p-f*`, `p-la*`) and urine dipstick tests (`u-*stix`).\n\n- **Mapped cleanly**: Coagulation factors V, VII, VIII, IX, X, XI, XII, and XIII (`2366`, `2369`–`2377`) all mapped to their respective LOINC activity `%` concepts, as did the lupus-sensitive aPTT 1:1 mixing test `p-fsl-mix` (`2368` -> `46235123`). All ten urine dipstick rows (`2380`–`2389`) mapped to `by Test strip` concepts or the dipstick panel (`3037467`), with `2381` (`u-erytstix`) and `2384` (`u-leukstix`) noting the LOINC dipstick component convention (`Hemoglobin` and `Leukocyte esterase`) vs. literal cell names.\n- **Unmapped due to candidate gaps**: Three 1:1 normal plasma mixing tests (`2367` `p-fs-mix`, `2378` `p-la1-mix`, `2379` `p-la2-mix`) were left unmapped because the semantic search did not retrieve LOINC `1:1 mix` / `factor substitution` concepts for standard aPTT, dRVVT screen, or dRVVT confirm. Notably, the earlier pass's guesses for `2378` and `2379` used the non-standard phrasing `Russell viper venom time.screen/confirm ... 1:1 mix with normal plasma`, which failed to retrieve the corresponding LOINC `dRVVT ... with 1:1 PNP` or `factor substitution` concepts."
+}

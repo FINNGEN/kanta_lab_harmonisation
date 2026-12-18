@@ -1,0 +1,602 @@
+{
+  "rows": [
+    {
+      "row_id": 373,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs deciles [1.14..1.35] and reference_ranges AF/AM/MF[1.2,1.33] match ionized calcium ; [Moles/volume] bcs UNIT is mmol/l ; in Serum or Plasma bcs code 10299 has no specimen text and may be serum/plasma rather than whole blood 11564",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021119",
+          "reason": "Numeric code 10299 lacks LongName/specimen so whole blood ionized calcium is also possible"
+        },
+        {
+          "omop_concept_id": "3016431",
+          "reason": "Reference range [1.2,1.33] may correspond to pH 7.4 adjusted ionized calcium"
+        }
+      ]
+    },
+    {
+      "row_id": 374,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 10900 with no LongName, unit, values, reference_ranges, or pos_neg_p; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 375,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs deciles [12.4..17] and reference_ranges AF[,15] AM[,14] match RDW-CV ; [Ratio/%] bcs UNIT is % ; in Red Blood Cells bcs standard RDW system though numeric code 11086 has no LongName",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 376,
+      "omop_concept_id": "3010421",
+      "omop_concept_name": "pH of Blood",
+      "reasoning": "pH bcs deciles [7.36..7.48] with median 7.42 uniquely match physiological blood pH ; [pH] bcs value scale 7.36-7.48 with empty UNIT ; in Blood bcs numeric code 11554 does not specify arterial, venous, or capillary blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019977",
+          "reason": "Numeric code 11554 may specifically represent arterial blood pH"
+        },
+        {
+          "omop_concept_id": "3012544",
+          "reason": "Numeric code 11554 may specifically represent venous blood pH"
+        }
+      ]
+    },
+    {
+      "row_id": 377,
+      "omop_concept_id": "3021119",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Blood",
+      "reasoning": "Calcium.ionized bcs deciles [1.12..1.35] match ionized calcium ; [Moles/volume] bcs UNIT is mmol/l ; in Blood bcs numeric code 11564 co-occurs with blood pH 11554 though specimen is not stated in text",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021347",
+          "reason": "Numeric code 11564 lacks LongName/specimen and could be serum or plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 378,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 11615 with no LongName; UNIT ug/l and deciles [61..248.5] do not uniquely identify an analyte and no candidate in the group fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 379,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 11616 with no LongName; UNIT ug/l and deciles [5.2..12.6] do not uniquely identify an analyte and no candidate in the group fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 380,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 11659 with no LongName; UNIT ug/l and deciles [0.1..9.43] do not uniquely identify an analyte and no candidate in the group fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 381,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 11663 with no LongName, unit, or numeric values (only pos_neg_p BELOW 97%); analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 382,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 11664 with no LongName, unit, values, or pos_neg_p; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 383,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 13187 with no LongName; UNIT % and broad deciles [8..92] do not uniquely identify an analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 384,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 13189 with no LongName; UNIT % and deciles [36..98] do not uniquely identify an analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 385,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 13192 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 386,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 13193 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 387,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 13982 with no LongName; UNIT ug/l and deciles [0.007..0.092] do not uniquely identify an analyte and no candidate in the group fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 388,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 13982 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 389,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 13983 with no LongName; UNIT ug/l and deciles [0.014..0.749] do not uniquely identify an analyte and no candidate in the group fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 390,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 13984 with no LongName; UNIT ug/l and deciles [0.018..8.98] do not uniquely identify an analyte and no candidate in the group fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 391,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs deciles [1.08..8.02] and exact Finnish reference_ranges AF/AM[1.5,6.7] match blood neutrophils ; [#/volume] bcs UNIT is e9/l ; in Blood bcs standard absolute neutrophil count without stated method",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 392,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 14273 with no LongName or reference_ranges; UNIT e9/l and deciles [0.07..0.66] do not distinguish among minor leukocyte subsets (e.g. monocytes, eosinophils, band neutrophils) and no matching non-neutrophil subset candidates are present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 393,
+      "omop_concept_id": "3028286",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Albumin bcs deciles [35.3..47.5] and reference_ranges AF/AM[41.9,53.5] within consecutive electrophoresis panel 14346-14354 ; [Mass/volume] bcs UNIT is g/l ; in Serum or Plasma by Electrophoresis bcs panel structure 14346-14354 matches serum protein electrophoresis fractions",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 394,
+      "omop_concept_id": "3015322",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 1 globulin bcs deciles [1.3..2.5] and reference_ranges AF/AM[1,2.1] within electrophoresis panel 14346-14354 ; [Mass/volume] bcs UNIT is g/l ; in Serum or Plasma by Electrophoresis bcs panel structure 14346-14354",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 395,
+      "omop_concept_id": "3005229",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 2 globulin bcs deciles [5.5..8.7] and reference_ranges AF/AM[5.1,8.1] within electrophoresis panel 14346-14354 ; [Mass/volume] bcs UNIT is g/l ; in Serum or Plasma by Electrophoresis bcs panel structure 14346-14354",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 396,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs deciles [3.6..5.3] and reference_ranges AF/AM[3.8,5.8] within electrophoresis panel 14346-14354 ; [Mass/volume] bcs UNIT is g/l ; in Serum or Plasma by Electrophoresis bcs panel structure 14346-14354",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 397,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs deciles [1.8..4.8] and reference_ranges AF/AM[0.9,3.4] within electrophoresis panel 14346-14354 ; [Mass/volume] bcs UNIT is g/l ; in Serum or Plasma by Electrophoresis bcs panel structure 14346-14354",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 398,
+      "omop_concept_id": "3023465",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Gamma globulin bcs deciles [3.5..16.5] and reference_ranges AF/AM[4.7,12.2] within electrophoresis panel 14346-14354 ; [Mass/volume] bcs UNIT is g/l ; in Serum or Plasma by Electrophoresis bcs panel structure 14346-14354",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 399,
+      "omop_concept_id": "3046299",
+      "omop_concept_name": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal bcs zero-inflated deciles [0..0,1.9..14.5] and reference_ranges AF/AM[,0] following gamma globulin 14351 ; [Mass/volume] bcs UNIT is g/l ; in Serum or Plasma by Electrophoresis bcs panel structure 14346-14354",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029713",
+          "reason": "Sequential codes 14352-14354 may correspond to band 1, band 2, and band 3"
+        }
+      ]
+    },
+    {
+      "row_id": 400,
+      "omop_concept_id": "3035797",
+      "omop_concept_name": "Protein.monoclonal band 2 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 2 bcs sequential position 14353 after 14352 with 38 abnormal flags ; [Mass/volume] bcs UNIT is g/l ; in Serum or Plasma by Electrophoresis bcs panel structure 14346-14354",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 401,
+      "omop_concept_id": "3029338",
+      "omop_concept_name": "Protein.monoclonal band 3 [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal band 3 bcs sequential position 14354 after 14353 ; [Mass/volume] bcs UNIT is g/l ; in Serum or Plasma by Electrophoresis bcs panel structure 14346-14354",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 402,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21318 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 403,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21550 with no LongName, unit, or values (only pos_neg_p NEG 2%); analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 404,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21585 with no LongName; UNIT ug/l and deciles [0.09..10.4] do not uniquely identify an analyte and no candidate in the group fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 405,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21586 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 406,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21595 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 407,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21610 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 408,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21622 with no LongName; UNIT ug/l and deciles [4.8..12.9] do not uniquely identify an analyte and no candidate in the group fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 409,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21773 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 410,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21795 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 411,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21808 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 412,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs UNIT ml/min/173m2 and deciles [19..87] uniquely denote eGFR ; [Volume Rate/Area] bcs UNIT ml/min/173m2 ; in Serum, Plasma or Blood by based on 1.73 sq M bcs no formula is stated in code 21904",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "Numeric code 21904 may encode a specific creatinine-based CKD-EPI eGFR formula"
+        },
+        {
+          "omop_concept_id": "1619025",
+          "reason": "Numeric code 21904 may encode CKD-EPI 2021 eGFR formula"
+        }
+      ]
+    },
+    {
+      "row_id": 413,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21905 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 414,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 21909 with no LongName, unit, or values; pos_neg_p POS <1%, NEG 99% shows qualitative result but analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 415,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 22059 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 416,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 22083 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 417,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 22108 with no LongName; UNIT s and deciles [31..57] suggest a clotting time such as APTT, but analyte is unconfirmed and no coagulation candidate is present in the group",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 418,
+      "omop_concept_id": "3006576",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Blood",
+      "reasoning": "Bicarbonate bcs deciles [18.3..31.5] within blood gas panel 5381-5384 ; [Moles/volume] bcs UNIT is mmol/l ; in Blood bcs numeric code 5381 does not specify arterial, venous, or capillary specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008152",
+          "reason": "Numeric code 5381 may specifically represent arterial blood bicarbonate"
+        },
+        {
+          "omop_concept_id": "3027273",
+          "reason": "Numeric code 5381 may specifically represent venous blood bicarbonate"
+        },
+        {
+          "omop_concept_id": "3015235",
+          "reason": "Numeric code 5381 may specifically represent capillary blood bicarbonate"
+        }
+      ]
+    },
+    {
+      "row_id": 419,
+      "omop_concept_id": "3012501",
+      "omop_concept_name": "Base excess in Blood by calculation",
+      "reasoning": "Base excess bcs deciles [-7.3..6.9] centered near 0.4 within blood gas panel 5381-5384 ; [Moles/volume] bcs UNIT is mmol/l ; in Blood by calculation bcs numeric code 5382 does not specify arterial, venous, or capillary specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003396",
+          "reason": "Numeric code 5382 may specifically represent arterial blood base excess"
+        },
+        {
+          "omop_concept_id": "3002032",
+          "reason": "Numeric code 5382 may specifically represent venous blood base excess"
+        },
+        {
+          "omop_concept_id": "3003129",
+          "reason": "Numeric code 5382 may specifically represent capillary blood base excess"
+        }
+      ]
+    },
+    {
+      "row_id": 420,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs UNIT °c and deciles [35.9..37.7] centered at 37.0 within blood gas panel 5381-5384 ; no method or site stated in numeric code 5383",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 421,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs deciles [102..160] within blood gas panel 5381-5384 ; [Mass/volume] bcs UNIT is g/l ; in Blood bcs numeric code 5384 does not specify arterial, venous, or capillary specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002173",
+          "reason": "Numeric code 5384 may specifically represent arterial blood hemoglobin"
+        },
+        {
+          "omop_concept_id": "3004119",
+          "reason": "Numeric code 5384 may specifically represent venous blood hemoglobin"
+        },
+        {
+          "omop_concept_id": "3006184",
+          "reason": "Numeric code 5384 may specifically represent capillary blood hemoglobin"
+        }
+      ]
+    },
+    {
+      "row_id": 422,
+      "omop_concept_id": "3006576",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Blood",
+      "reasoning": "Bicarbonate bcs deciles [20.3..31.4] within blood gas panel 5385-5388/5408 ; [Moles/volume] bcs UNIT is mmol/l ; in Blood bcs numeric code 5385 does not specify arterial, venous, or capillary specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027273",
+          "reason": "Numeric code 5385 may specifically represent venous blood bicarbonate"
+        },
+        {
+          "omop_concept_id": "3008152",
+          "reason": "Numeric code 5385 may specifically represent arterial blood bicarbonate"
+        },
+        {
+          "omop_concept_id": "3015235",
+          "reason": "Numeric code 5385 may specifically represent capillary blood bicarbonate"
+        }
+      ]
+    },
+    {
+      "row_id": 423,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs UNIT °c and deciles [36.8..37] within blood gas panel 5385-5388 ; no site stated in numeric code 5387",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 424,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs deciles [94..160] within blood gas panel 5385-5388 ; [Mass/volume] bcs UNIT is g/l ; in Blood bcs numeric code 5388 does not specify arterial, venous, or capillary specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004119",
+          "reason": "Numeric code 5388 may specifically represent venous blood hemoglobin"
+        },
+        {
+          "omop_concept_id": "3002173",
+          "reason": "Numeric code 5388 may specifically represent arterial blood hemoglobin"
+        },
+        {
+          "omop_concept_id": "3006184",
+          "reason": "Numeric code 5388 may specifically represent capillary blood hemoglobin"
+        }
+      ]
+    },
+    {
+      "row_id": 425,
+      "omop_concept_id": "3006576",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Blood",
+      "reasoning": "Bicarbonate bcs deciles [17.9..27] co-occurring with hemoglobin 5401 ; [Moles/volume] bcs UNIT is mmol/l ; in Blood bcs numeric code 5389 does not specify arterial, venous, or capillary specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015235",
+          "reason": "Numeric code 5389 may specifically represent capillary blood bicarbonate"
+        },
+        {
+          "omop_concept_id": "3008152",
+          "reason": "Numeric code 5389 may specifically represent arterial blood bicarbonate"
+        },
+        {
+          "omop_concept_id": "3027273",
+          "reason": "Numeric code 5389 may specifically represent venous blood bicarbonate"
+        }
+      ]
+    },
+    {
+      "row_id": 426,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs deciles [104..159] co-occurring with bicarbonate 5389 ; [Mass/volume] bcs UNIT is g/l ; in Blood bcs numeric code 5401 does not specify arterial, venous, or capillary specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006184",
+          "reason": "Numeric code 5401 may specifically represent capillary blood hemoglobin"
+        },
+        {
+          "omop_concept_id": "3002173",
+          "reason": "Numeric code 5401 may specifically represent arterial blood hemoglobin"
+        },
+        {
+          "omop_concept_id": "3004119",
+          "reason": "Numeric code 5401 may specifically represent venous blood hemoglobin"
+        }
+      ]
+    },
+    {
+      "row_id": 427,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Opaque numeric code 54070 with no LongName, unit, or values; analyte cannot be identified",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 428,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs deciles [4.8..14.5] within blood gas panel 5385-5408 ; [Moles/volume] bcs UNIT is mmol/l ; in Blood bcs numeric code 5408 does not specify arterial, venous, or capillary specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "Numeric code 5408 may be measured in serum or plasma"
+        },
+        {
+          "omop_concept_id": "3038515",
+          "reason": "Numeric code 5408 may specifically represent venous blood glucose"
+        },
+        {
+          "omop_concept_id": "3044242",
+          "reason": "Numeric code 5408 may specifically represent arterial blood glucose"
+        }
+      ]
+    },
+    {
+      "row_id": 429,
+      "omop_concept_id": "3030635",
+      "omop_concept_name": "PL-7 Ab [Presence] in Serum",
+      "reasoning": "PL-7 Ab bcs TEST_NAME pl-7 is anti-PL-7 myositis antibody (prefix_meaning Placenta is a false split of PL-7) ; [Presence] bcs pos_neg_p POS 2%, NEG 87% ; in Serum bcs standard autoantibody specimen without stated method",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 11 Summary\n\n- **Mapped rows (26 of 57):**\n  - `pl-7` (row 429) mapped with **high** certainty to `3030635` (*PL-7 Ab [Presence] in Serum*), overriding the erroneous `prefix_meaning` (`Placenta`) and using `pos_neg_p` (`POS 2%, NEG 87%`) to confirm `[Presence]` without adding an unstated method.\n  - Unlabelled numeric codes with unambiguous unit/value/reference-range signatures were mapped with **medium** or **low** certainty: ionized calcium (`10299`, `11564`), blood pH (`11554`), RDW (`11086`), blood neutrophils (`14272`), eGFR (`21904`), the 9-test serum protein electrophoresis panel (`14346`–`14354`), and the blood-gas subpanels (`5381`–`5389`, `5401`, `5408` for bicarbonate, base excess, body temperature, hemoglobin, and glucose).\n- **Unmapped rows (31 of 57):**\n  - Purely numeric codes lacking `LongName` and having either no unit/values (`10900`, `11663`, `11664`, `13192`, `13193`, `13982` empty, `21318`, `21550`, `21586`, `21595`, `21610`, `21773`, `21795`, `21808`, `21905`, `21909`, `22059`, `22083`, `54070`) or generic units/distributions (`ug/l`, `%`, `e9/l`, `s` in `11615`, `11616`, `11659`, `13187`, `13189`, `13982`–`13984`, `14273`, `21585`, `21622`, `22108`) could not be safely identified or lacked candidates in the pool.\n- **Process observations:**\n  - Almost all rows in this group are raw numeric local/Kuntaliitto IDs missing `LongName` in the input table. Joining `LongName` from the Finnish national code table for numeric codes (e.g., `5381`–`5408`, `10299`, `14346`–`14354`, `22108`) would resolve both the unmapped numeric rows and the specimen ambiguities (arterial vs. venous vs. capillary blood gas) in the mapped rows.\n  - Automatic prefix parsing misclassified `pl-7` as `Placenta`, confirming the need to ignore `prefix_meaning` when it splits an established analyte acronym."
+}

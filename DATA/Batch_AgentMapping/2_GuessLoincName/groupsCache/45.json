@@ -1,0 +1,161 @@
+{
+  "rows": [
+    {
+      "row_id": 2031,
+      "loinc_name_guess": "Spermatozoa [#/volume] in Semen --post wash"
+    },
+    {
+      "row_id": 2032,
+      "loinc_name_guess": "Volume of Semen --post wash"
+    },
+    {
+      "row_id": 2033,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2034,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2035,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 2036,
+      "loinc_name_guess": "Clostridioides difficile [Presence] in Stool"
+    },
+    {
+      "row_id": 2037,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 2038,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2039,
+      "loinc_name_guess": "Blasts/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 2040,
+      "loinc_name_guess": "Epithelial cells.squamous in Urine"
+    },
+    {
+      "row_id": 2041,
+      "loinc_name_guess": "Blasts in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 2042,
+      "loinc_name_guess": "Mini-Mental State Examination total score [MMSE]"
+    },
+    {
+      "row_id": 2043,
+      "loinc_name_guess": "Alcohols in Serum or Plasma"
+    },
+    {
+      "row_id": 2044,
+      "loinc_name_guess": "Epithelial cells.non-squamous [#/volume] in Urine"
+    },
+    {
+      "row_id": 2045,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2046,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2047,
+      "loinc_name_guess": "Alcohols in Serum or Plasma"
+    },
+    {
+      "row_id": 2048,
+      "loinc_name_guess": "Extractable nuclear Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 2049,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2050,
+      "loinc_name_guess": "Prenatal screening panel - Serum"
+    },
+    {
+      "row_id": 2051,
+      "loinc_name_guess": "Prenatal screening panel - Serum"
+    },
+    {
+      "row_id": 2052,
+      "loinc_name_guess": "Epithelial cells.squamous [#/volume] in Urine"
+    },
+    {
+      "row_id": 2053,
+      "loinc_name_guess": "Epithelial cells.non-squamous [#/volume] in Urine"
+    },
+    {
+      "row_id": 2054,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 2055,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 2056,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 2057,
+      "loinc_name_guess": "Epithelial cells [#/area] in Urine sediment by Microscopy light"
+    },
+    {
+      "row_id": 2058,
+      "loinc_name_guess": "Epithelial cells [#/area] in Urine sediment by Microscopy light"
+    },
+    {
+      "row_id": 2059,
+      "loinc_name_guess": "Epithelial cells [#/volume] in Urine"
+    },
+    {
+      "row_id": 2060,
+      "loinc_name_guess": "Drugs of abuse screen panel - Urine"
+    },
+    {
+      "row_id": 2061,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 2062,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 2063,
+      "loinc_name_guess": "Urinalysis macro (dipstick) panel - Urine"
+    },
+    {
+      "row_id": 2064,
+      "loinc_name_guess": "Epithelial cells.squamous [#/volume] in Urine"
+    },
+    {
+      "row_id": 2065,
+      "loinc_name_guess": "Epithelial cells.squamous in Urine"
+    },
+    {
+      "row_id": 2066,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 2067,
+      "loinc_name_guess": "Epithelial cells.non-squamous [#/volume] in Urine"
+    },
+    {
+      "row_id": 2068,
+      "loinc_name_guess": "Epithelial cells.non-squamous in Urine"
+    },
+    {
+      "row_id": 2069,
+      "loinc_name_guess": "Leukocytes [#/volume] in Blood"
+    }
+  ],
+  "reflection": "This group highlights several data issues and local-coding ambiguities: (1) Non-analyte administrative, tube, or metadata codes (`s-10mlgeel`, `u-menetel`, `s-neulanpisto,altistunut`, and opaque `pt-miesl`) appear alongside real lab tests and lack any measurable analyte. (2) Unprefixed codes such as `epiteelit`, `levyepiteelit`, `pienetepiteelisolut`, `blastit`, and `hoikemseul` omit the specimen prefix (`u-` or `b-`/`l-`), requiring inference from the Finnish analyte name, units (`e6/l`), or reference ranges (`[0,10]`, `[0,0]`). (3) `s-äitseul` / `s-äit-seul` is locally used in Finland both for prenatal maternal infectious-disease screening and for maternal red-cell antibody screening, so the exact panel composition cannot be determined without source-laboratory context. (4) `pienetepiteelisolut` / `u-epipien` maps to non-squamous (transitional and renal tubular) epithelial cells, whereas `u-epiteelit` / `u-epitla` could represent total or automated-count epithelial cells. (5) `-pes.jäl` and `-pes.til` lack a specimen prefix entirely, but the units (`e6/ml` and `ml`) and matching population counts identify them as post-wash semen sperm concentration and volume."
+}

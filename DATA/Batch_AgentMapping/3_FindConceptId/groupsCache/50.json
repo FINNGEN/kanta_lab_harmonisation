@@ -1,0 +1,581 @@
+{
+  "rows": [
+    {
+      "row_id": 2311,
+      "omop_concept_id": "648729",
+      "omop_concept_name": "TIF1-gamma Ab [Presence] in Serum or Plasma",
+      "reasoning": "TIF1-gamma Ab bcs tif1y names transcription intermediary factor 1 gamma antibody ; [Presence] bcs pos_neg_p is NEG 98% and value_missing_p is 100 ; in Serum or Plasma bcs no specimen stated in -tif1y ; no method stated so chose methodless candidate even though in_target is FALSE",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42528593",
+          "reason": "in_target is TRUE and commonly used for myositis blot panels, though it specifies Line blot which the code does not state"
+        }
+      ]
+    },
+    {
+      "row_id": 2312,
+      "omop_concept_id": "3001894",
+      "omop_concept_name": "Volume of Semen",
+      "reasoning": "Volume bcs tilav. abbreviates Finnish tilavuus (volume) and UNIT is ml ; Semen bcs male-only reference_ranges AM[1.5,] MM[1.5,] and deciles 1-4.8 ml match WHO semen volume",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2313,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel bcs dif in b-diflave abbreviates leukocyte differential and value_missing_p is 100 ; method unspecified bcs no automated or manual method is stated ; Blood bcs b- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760140",
+          "reason": "If lave stands for laaja verenkuva (complete blood count with differential) rather than laskimoveri (venous blood)"
+        }
+      ]
+    },
+    {
+      "row_id": 2314,
+      "omop_concept_id": "40762814",
+      "omop_concept_name": "Titanium [Mass/volume] in Blood",
+      "reasoning": "Titanium bcs LongName B -Titaani and ti in b-ti ; [Mass/volume] bcs UNIT is ug/l and deciles are 2.2-6 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2315,
+      "omop_concept_id": "40762814",
+      "omop_concept_name": "Titanium [Mass/volume] in Blood",
+      "reasoning": "Titanium bcs LongName B -Titaani and ti in b-ti ; [Mass/volume] bcs pos_neg_p is BELOW 97% showing censored quantitative limits and Finnish labs commonly report B-Ti in ug/L ; in Blood bcs b- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234780",
+          "reason": "Some Finnish laboratories report B-Titaani in nmol/L (Moles/volume) and this row has no UNIT or numeric deciles"
+        }
+      ]
+    },
+    {
+      "row_id": 2316,
+      "omop_concept_id": "43055222",
+      "omop_concept_name": "Platelet function.collagen + Adenosine diphosphate induced and EPINEPHrine induced panel - Blood",
+      "reasoning": "Platelet function collagen+ADP and epinephrine panel bcs trfu abbreviates trombosyyttien funktio and pfa names the PFA-100/200 assay which bundles Col/ADP and Col/EPI cartridges with value_missing_p 100 ; Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4197648",
+          "reason": "Generic SNOMED platelet function test if the specific PFA cartridge combination is not guaranteed"
+        }
+      ]
+    },
+    {
+      "row_id": 2317,
+      "omop_concept_id": "4055338",
+      "omop_concept_name": "Platelet aggregation test",
+      "reasoning": "Platelet aggregation test bcs tr abbreviates trombosyytti and imatp names impedance aggregation with ATP secretion (lumiaggregometry) ordered as a panel (value_missing_p 100) ; no LOINC multi-agonist ATP-secretion panel exists in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4197648",
+          "reason": "Covers both aggregation and ATP secretion more broadly than Platelet aggregation test alone"
+        }
+      ]
+    },
+    {
+      "row_id": 2318,
+      "omop_concept_id": "3042234",
+      "omop_concept_name": "Platelet aggregation ADP induced [Units/volume] in Blood",
+      "reasoning": "Platelet aggregation ADP induced bcs tr (platelet), ve (VerifyNow) and adp in b-trveadp ; [Units/volume] bcs UNIT is pru (P2Y12 reaction units) and deciles 20-216 ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is pru (VerifyNow P2Y12 reaction units) rather than target_unit 10*3.[arb'U]/L, and a dedicated VerifyNow PRU LOINC concept is absent from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 2319,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in b-tt-inrv, deciles 1.9-3.3 and reference_ranges AF[2,3] AM[2,3] ; in Blood bcs b- prefix ; by Coagulation assay bcs standard INR coagulation method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2320,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in cb-tt-inrp and deciles 1.8-3.5 ; in Capillary blood bcs cb- prefix ; by Coagulation assay bcs standard INR coagulation method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2321,
+      "omop_concept_id": "3036603",
+      "omop_concept_name": "Volume of Urine",
+      "reasoning": "Volume bcs tilav abbreviates tilavuus (volume), UNIT is ml and deciles are 340-1350 ; Urine bcs cu- prefix (collected urine of unspecified duration) and no generic timed-urine LOINC concept exists in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014026",
+          "reason": "SNOMED concept explicitly capturing timed urine collection (cu- = collected urine) with high record count, though without target_unit mL"
+        },
+        {
+          "omop_concept_id": "4227850",
+          "reason": "SNOMED Timed urine volume matches cu- prefix semantically"
+        }
+      ]
+    },
+    {
+      "row_id": 2322,
+      "omop_concept_id": "3036603",
+      "omop_concept_name": "Volume of Urine",
+      "reasoning": "Volume bcs tilav abbreviates tilavuus (volume) and deciles 320-1260 indicate ml ; Urine bcs cu- prefix (collected urine of unspecified duration) and no generic timed-urine LOINC concept exists in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4014026",
+          "reason": "SNOMED concept explicitly capturing timed urine collection (cu- = collected urine)"
+        },
+        {
+          "omop_concept_id": "4227850",
+          "reason": "SNOMED Timed urine volume matches cu- prefix semantically"
+        }
+      ]
+    },
+    {
+      "row_id": 2323,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs tilav abbreviates tilavuus (volume), UNIT is ml and deciles are 800-3150 ; 24 hour Urine bcs du- prefix (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2324,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs tilavu abbreviates tilavuus (volume), UNIT is ml and deciles are 1200-3200 ; 24 hour Urine bcs du- prefix (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2325,
+      "omop_concept_id": "3004905",
+      "omop_concept_name": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Lipase bcs analyte_meaning Lipaasi and lipaas in fp-lipaas ; [Enzymatic activity/volume] bcs UNIT is u/l and reference_ranges [,50] ; in Serum or Plasma bcs fp- prefix (fasting plasma) with no --fasting lipase candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fp- prefix indicates fasting, but no --fasting Lipase candidate was present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2326,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs tffesat abbreviates transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT is % and deciles 11-45 ; in Serum or Plasma bcs fp- prefix with no --fasting candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also has unit % and matches transferrin saturation calculated from molar Fe/TIBC"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "fp- prefix indicates fasting, which is missing from the candidate concepts"
+        }
+      ]
+    },
+    {
+      "row_id": 2327,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs trfe-sa abbreviates transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT is % and reference_ranges AF[17,50] AM[17,50] ; in Serum or Plasma bcs fp- prefix with no --fasting candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also has unit % and matches molar transferrin saturation"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "fp- prefix indicates fasting, which is missing from the candidate concepts"
+        }
+      ]
+    },
+    {
+      "row_id": 2328,
+      "omop_concept_id": "3004905",
+      "omop_concept_name": "Lipase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Lipase bcs LongName fS-Lipaasi ; [Enzymatic activity/volume] bcs UNIT is u/l and reference_ranges [13,60] ; in Serum or Plasma bcs fs- prefix (fasting serum) with no --fasting lipase candidate in list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "fs- prefix indicates fasting, but no --fasting Lipase candidate was present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 2329,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fs-lipalat is a combined fasting serum panel of lipids and alanine aminotransferase (ALAT); no candidate in the table combines both lipids and ALAT (only lipid-only panels were returned)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2330,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "fs-ttpaka appears to be a local Finnish fasting serum order package (paketti) whose specific bundled analytes cannot be identified from the code and has no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2331,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs tffesat abbreviates transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT is % and reference_ranges AF[12,61] AM[14,59] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also fits % when calculated from molar concentrations"
+        }
+      ]
+    },
+    {
+      "row_id": 2332,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in p-tt-inrqc, UNIT is inr, deciles 1.9-3.5 and reference_ranges [0.9,1.2] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard INR coagulation method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2333,
+      "omop_concept_id": "3005353",
+      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Prothrombin activity actual/normal bcs tt-spr (Finnish thromboplastin time in %), UNIT is % and reference_ranges AF[75,123] AM[75,123] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard TT% coagulation assay",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2334,
+      "omop_concept_id": "3001186",
+      "omop_concept_name": "Copper [Moles/volume] in Serum or Plasma",
+      "reasoning": "Copper bcs LongName S -Kupari ; [Moles/volume] bcs UNIT is umol/l and reference_ranges AF[10.7,26.6] AM[11,24] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2335,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs ifx in s-ifx ; [Mass/volume] bcs UNIT is mg/l and deciles 2.1-16 ; in Serum or Plasma bcs s- prefix ; no method stated so chose methodless candidate",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2336,
+      "omop_concept_id": "43055457",
+      "omop_concept_name": "inFLIXimab Ab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab Ab bcs ifx-ab with suffix_meaning Antibodies ; [Mass/volume] bcs pos_neg_p BELOW 27% indicates a quantitative assay with a lower reporting limit and Finnish reference labs commonly report S-IFXAb in ug/L ; in Serum or Plasma bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175556",
+          "reason": "Some Finnish laboratories report anti-infliximab antibodies in AU/mL (Units/volume) rather than ug/L and this row lacks UNIT and numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 2337,
+      "omop_concept_id": "3001019",
+      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
+      "reasoning": "Free T4 and TSH panel bcs s-kipa abbreviates kilpirauhastutkimuspaketti (the standard Finnish thyroid panel of S-TSH and S-T4-V) with value_missing_p 100 ; Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2338,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-lipalat is a combined serum panel of lipids and alanine aminotransferase (ALAT); no candidate in the table combines both lipids and ALAT",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2339,
+      "omop_concept_id": "648729",
+      "omop_concept_name": "TIF1-gamma Ab [Presence] in Serum or Plasma",
+      "reasoning": "TIF1-gamma Ab bcs tif1g in s-tif1g-o ; [Presence] bcs -o suffix and pos_neg_p POS <1%, NEG 99% ; in Serum or Plasma bcs s- prefix ; no method stated so chose methodless candidate despite in_target FALSE",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42528593",
+          "reason": "in_target is TRUE and specifies Serum (matching s-), though it adds by Line blot which the code does not state"
+        }
+      ]
+    },
+    {
+      "row_id": 2340,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs timospe abbreviates timotei spesifinen IgE ; [Units/volume] bcs UNIT is u/ml and deciles 0.02-21.8 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2341,
+      "omop_concept_id": "3019420",
+      "omop_concept_name": "Tryptase [Mass/volume] in Serum or Plasma",
+      "reasoning": "Tryptase bcs tryptaasi in s-tryptaasi ; [Mass/volume] bcs UNIT is ug/l and reference_ranges AF[,11] AM[,11] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2342,
+      "omop_concept_id": "3001019",
+      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
+      "reasoning": "Free T4 and TSH panel bcs s-tsh,s-t4v explicitly lists TSH and free T4 with value_missing_p 100 ; Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2343,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in s-tsh-abr and deciles 0.52-4.95 match TSH ; [Units/volume] bcs UNIT is mu/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The meaning of the -abr suffix in s-tsh-abr is unclear (likely a local lab or analyzer variant), though the mu/l values 0.52-4.95 clearly represent TSH rather than TSH receptor antibody"
+        }
+      ]
+    },
+    {
+      "row_id": 2344,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in s-tsh-peg ; [Units/volume] bcs UNIT is mu/l and deciles 0.88-7.58 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The -peg suffix indicates post-PEG precipitation (macro-TSH screen), which is not represented in the candidate concepts"
+        }
+      ]
+    },
+    {
+      "row_id": 2345,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in s-tsh-peg ; [Units/volume] bcs deciles 1.21-8.7 match mU/L ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The -peg suffix indicates post-PEG precipitation (macro-TSH screen), which is not represented in the candidate concepts"
+        }
+      ]
+    },
+    {
+      "row_id": 2346,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in s-tshrefl ; [Units/volume] bcs UNIT is mu/l, deciles 0.47-3.5 and reference_ranges [0.5,3.6] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2347,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in s-tshrefl ; [Units/volume] bcs reference_ranges AF[0.5,3.6] and pos_neg_p BELOW <1% match mU/L TSH ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001019",
+          "reason": "When value_missing_p is 100, s-tshrefl can represent a reflex order yielding TSH and reflexively Free T4, though AF[0.5,3.6] points to TSH"
+        }
+      ]
+    },
+    {
+      "row_id": 2348,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh in s-tshreflpt ; [Units/volume] bcs Finnish TSH is reported in mU/L ; in Serum or Plasma bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001019",
+          "reason": "With value_missing_p 100 and suffix pt (pyyntotutkimus/order), this may be the reflex TSH/Free T4 order panel rather than the TSH result"
+        }
+      ]
+    },
+    {
+      "row_id": 2349,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs tffesat abbreviates transferriinin rautakyllasteisyys ; [Mass Fraction] bcs UNIT is % and deciles 7.7-37.1 ; in Serum or Plasma bcs no specimen stated in code, standard chemistry specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also fits % when calculated from molar concentrations"
+        }
+      ]
+    },
+    {
+      "row_id": 2350,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs tffesat abbreviates transferriinin rautakyllasteisyys ; [Mass Fraction] bcs Finnish transferrin saturation is reported in % ; in Serum or Plasma bcs no specimen stated in code, standard chemistry specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also fits % when calculated from molar concentrations"
+        }
+      ]
+    },
+    {
+      "row_id": 2351,
+      "omop_concept_id": "648729",
+      "omop_concept_name": "TIF1-gamma Ab [Presence] in Serum or Plasma",
+      "reasoning": "TIF1-gamma Ab bcs tif1y names transcription intermediary factor 1 gamma antibody ; [Presence] bcs pos_neg_p POS <1%, NEG 90% ; in Serum or Plasma bcs no specimen stated in code ; no method stated so chose methodless candidate despite in_target FALSE",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42528593",
+          "reason": "in_target is TRUE and commonly used for myositis blot panels, though it specifies Line blot which the code does not state"
+        }
+      ]
+    },
+    {
+      "row_id": 2352,
+      "omop_concept_id": "3003888",
+      "omop_concept_name": "Timothy IgE Ab [Units/volume] in Serum",
+      "reasoning": "Timothy IgE Ab bcs timotei (Finnish for timothy grass) and reference_ranges [,0.35] ; [Units/volume] bcs deciles 0.46-30 and BELOW 60% (<0.35 kU/L) ; in Serum bcs no specimen stated in code, allergen IgE is tested in serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2353,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transf-sat abbreviates transferrin saturation ; [Mass Fraction] bcs UNIT is % and reference_ranges [15,50] ; in Serum or Plasma bcs no specimen stated in code, standard chemistry specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Iron saturation [Molar fraction] in Serum or Plasma also fits % when calculated from molar concentrations"
+        }
+      ]
+    },
+    {
+      "row_id": 2354,
+      "omop_concept_id": "3001076",
+      "omop_concept_name": "Trimethoprim [Susceptibility]",
+      "reasoning": "Trimethoprim bcs trimethop truncates trimethoprim ; [Susceptibility] bcs antimicrobial susceptibility test code with no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2355,
+      "omop_concept_id": "3001076",
+      "omop_concept_name": "Trimethoprim [Susceptibility]",
+      "reasoning": "Trimethoprim bcs trimetopri truncates Finnish trimetopriimi (trimethoprim) ; [Susceptibility] bcs antimicrobial susceptibility test code with no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2356,
+      "omop_concept_id": "3019832",
+      "omop_concept_name": "Treponema pallidum Ab [Presence] in Serum",
+      "reasoning": "Treponema pallidum Ab bcs trpaab. abbreviates Treponema pallidum antibody ; [Presence] bcs pos_neg_p NEG 100% ; in Serum bcs no specimen stated in code, standard syphilis serology specimen ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2357,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tth-scrcdt is a local Finnish occupational health (tyoterveyshuolto, tth-) screening bundle including carbohydrate-deficient transferrin (CDT); no candidate covers this combined occupational health screening panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2358,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tth-screen is a local Finnish occupational health (tyoterveyshuolto, tth-) screening order bundle whose constituent tests cannot be mapped to any candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2359,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tth-screenlaajapethnextgen is a local Finnish occupational health (tth-) extended screening bundle including phosphatidylethanol (PEth); no candidate represents this multi-test bundle",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2360,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tth-screennextgen is a local Finnish occupational health (tth-) screening order bundle with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2361,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tth-screenpethnextgen is a local Finnish occupational health (tth-) screening bundle including phosphatidylethanol (PEth); no candidate represents this combined bundle",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2362,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tth-scrlaa is a local Finnish occupational health (tth-) extended screening order bundle with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2363,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tth-scrpet is a local Finnish occupational health (tth-) screening bundle including phosphatidylethanol (PEth); no candidate represents this combined bundle",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2364,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tth-scrsup is a local Finnish occupational health (tth-) narrow screening order bundle with no matching candidate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2365,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "tupakka with UNIT u/24h measures daily cigarette/tobacco consumption rather than a lab test, and the candidate list lacks a daily cigarette count concept (only returning pack-years, a tobacco panel, and nicotine lab tests)",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 50 Summary\n- **Mapped (43 rows):** Routine chemistry, coagulation, trace elements, drug/antibody levels, and single-analyte tests mapped cleanly when units or reference ranges were present (`-tilav.`, `b-ti`, `b-tt-inrv`, `cb-tt-inrp`, `du-tilav*`, `p-tt-inrqc`, `p-tt-spr`, `s-cu`, `s-ifx`, `s-timospe`, `s-tryptaasi`, `s-tsh,s-t4v`, `s-tshrefl`, `tffesat`, `transf-sat`, `trimethop`, `trimetopri`, `trpaab.`).\n- **Unmapped (12 rows):** All eight `tth-scr*` occupational health (`työterveyshuolto`) screening bundles (`2357`–`2364`), `fs-lipalat` / `s-lipalat` (`2329`, `2338`, local lipids + ALAT bundles), `fs-ttpaka` (`2330`, local package), and `tupakka` (`2365`, daily cigarettes smoked in `u/24h` where candidates only contained pack-years, panels, and urine/generic nicotine).\n\n### Candidate Gaps & Process Notes\n- **Target gaps (`in_target = FALSE`):** For `-tif1y`, `s-tif1g-o`, and `tif1y` (`2311`, `2339`, `2351`), the only methodless `[Presence]` LOINC concept (`648729`, `TIF1-gamma Ab [Presence] in Serum or Plasma`) was `in_target = FALSE`, while the `in_target = TRUE` candidate (`42528593`) added `by Line blot`.\n- **Missing qualifiers in candidates:** `--fasting` was unavailable for lipase (`2325`, `2328`) and iron saturation (`2326`, `2327`), `--post PEG precipitation` was unavailable for `s-tsh-peg` (`2344`, `2345`), and VerifyNow PRU (`b-trveadp`, `2318`) and generic `Timed urine` (`cu-tilav`, `2321`, `2322`) lacked exact LOINC matches.\n- **Misleading guesses:** For `tth-scrcdt`, `tth-screenpethnextgen`, and `tth-scrpet`, the earlier pass guessed CDT-only or PEth-only panels, ignoring the `tth-scr*` occupational health screening prefix; for `tupakka`, the guess (`Cigarettes smoked per day`) did not match any returned candidate (`903650` is pack-years). Additionally, `s-tsh-abr` (`2343`) demonstrated the value of checking deciles (`0.52–4.95 mU/L`), which confirmed TSH rather than TSH-receptor antibodies."
+}

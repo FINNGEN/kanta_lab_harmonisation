@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 230,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 231,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 232,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 233,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 234,
+      "loinc_name_guess": "Albumin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 235,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 236,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 237,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 238,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 239,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 240,
+      "loinc_name_guess": "Leukocyte esterase [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 241,
+      "loinc_name_guess": "Leukocyte esterase [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 242,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 243,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 244,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 245,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 246,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 247,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 248,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 249,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 250,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 251,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 252,
+      "loinc_name_guess": "Troponin T.cardiac [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 253,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 254,
+      "loinc_name_guess": "Glucose [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 255,
+      "loinc_name_guess": "Hemoglobin [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 256,
+      "loinc_name_guess": "INR in Blood by Coagulation assay"
+    },
+    {
+      "row_id": 257,
+      "loinc_name_guess": "Hemoglobin [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 258,
+      "loinc_name_guess": "Glucose [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 259,
+      "loinc_name_guess": "Ketones [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 260,
+      "loinc_name_guess": "Leukocyte esterase [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 261,
+      "loinc_name_guess": "Nitrite [Presence] in Urine by Test strip"
+    },
+    {
+      "row_id": 262,
+      "loinc_name_guess": "pH of Urine by Test strip"
+    },
+    {
+      "row_id": 263,
+      "loinc_name_guess": "Protein [Presence] in Urine by Test strip"
+    }
+  ],
+  "reflection": "This group consists of local point-of-care (pika-) tests and urine dipstick panel components (oma-u-tutk,u-* and pikau-stix,u-*). Two data quirks caused ambiguity: first, the urine dipstick results encode ordinal scores (0, +, ++, +++) as plain numbers 0-3 or 0-4, making value_missing_p low even though the tests are strictly ordinal ([Presence]); distinguishing ordinal small-integer scores from true quantitative measurements requires recognizing the dipstick context (e.g., nitrite and ketones having deciles of 0-1). Second, point-of-care blood tests without a specimen prefix (e.g., pika-crp, pika-tropt, pika-gluk) could map either to Blood or Serum or Plasma depending on whether the lab registers POC whole-blood assays under Blood or harmonizes them to standard serum/plasma codes; additionally, pikainr (row 256) had an anomalous reference range AF[3.5,5.5] despite actual INR values of 1.5-3.4. Knowing the actual detection-limit value strings (e.g., <5 mg/l vs <50 ng/l) for BELOW-heavy rows like pika-tropt (row 252) would also help confirm the scale and unit."
+}

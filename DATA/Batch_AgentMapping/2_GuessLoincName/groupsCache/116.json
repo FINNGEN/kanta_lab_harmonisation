@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "row_id": 5123,
+      "loinc_name_guess": "Staphylococcus aureus.methicillin resistant [Presence] in Nose by Organism specific culture"
+    },
+    {
+      "row_id": 5124,
+      "loinc_name_guess": "Staphylococcus aureus.methicillin resistant [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 5125,
+      "loinc_name_guess": "Staphylococcus aureus.methicillin resistant [Presence] in Perineum by Organism specific culture"
+    },
+    {
+      "row_id": 5126,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon [Presence] in Blood by Elispot"
+    },
+    {
+      "row_id": 5127,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 5128,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 5129,
+      "loinc_name_guess": "Mycobacterium tuberculosis stimulated gamma interferon [Units/volume] in Blood"
+    },
+    {
+      "row_id": 5130,
+      "loinc_name_guess": "Staphylococcus aureus.methicillin resistant [Presence] in Nose by Organism specific culture"
+    },
+    {
+      "row_id": 5131,
+      "loinc_name_guess": "Staphylococcus aureus.methicillin resistant [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 5132,
+      "loinc_name_guess": "Staphylococcus aureus.methicillin resistant [Presence] in Perineum by Organism specific culture"
+    }
+  ],
+  "reflection": "This group splits cleanly into two test families: MRSA screening cultures from specific anatomical sites (nose, throat, perineum) with or without a leading hyphen, and M. tuberculosis interferon-gamma release assays (IGRA). Two ambiguities stood out in the IGRA rows: first, `b-lytbifn` (5126) measures IFN-gamma secreting cells (`erittävät solut`, i.e., ELISPOT/T-SPOT.TB) with no units or numeric values, whereas `b-tbifng` (5127-5129) measures IFN-gamma secretion (`eritys`, i.e., QuantiFERON in IU/ml with a 0.35 cutoff), and LOINC represents ELISPOT vs. ELISA-based IGRA with distinct method/component concepts (and sometimes separate antigen-stimulated tubes vs. overall interpretation). Second, row 5129 (`b-tbifng` without a unit) shows mixed reporting in `pos_neg_p` (`NEG 12%, BELOW 36%`) alongside the quantitative `[0,0.35]` reference range, indicating that labs record both qualitative interpretations and below-limit quantitative values under the same unitless code; extracting the numeric part of `<` values or separating qualitative vs. quantitative IGRA result rows would make the target LOINC concept unambiguous."
+}

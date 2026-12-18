@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row_id": 4427,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4428,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4429,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4430,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4431,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4432,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4433,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4434,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 4435,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood by Automated count"
+    },
+    {
+      "row_id": 4436,
+      "loinc_name_guess": "24 hour EKG panel"
+    },
+    {
+      "row_id": 4437,
+      "loinc_name_guess": "Telemetry EKG panel"
+    },
+    {
+      "row_id": 4438,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4439,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4440,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 4441,
+      "loinc_name_guess": "Nucleated erythrocytes/100 leukocytes [Ratio] in Blood"
+    },
+    {
+      "row_id": 4442,
+      "loinc_name_guess": "3-Hydroxybutyrate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4443,
+      "loinc_name_guess": "17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4444,
+      "loinc_name_guess": "5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4445,
+      "loinc_name_guess": "Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4446,
+      "loinc_name_guess": "Erythropoietin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4447,
+      "loinc_name_guess": "Erythropoietin [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4448,
+      "loinc_name_guess": "Ceruloplasmin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4449,
+      "loinc_name_guess": "Ceruloplasmin [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4450,
+      "loinc_name_guess": "Methotrexate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4451,
+      "loinc_name_guess": "Methotrexate [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4452,
+      "loinc_name_guess": "10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 4453,
+      "loinc_name_guess": "10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "In this group, string-similarity clustering placed two electrophysiological orders (`ekg,24hrekisteröinti`, `ekg-te`) into a largely hematology/chemistry group; because these have no units or numeric values, they could only be named from the Finnish strings (`24 hour EKG panel`, `Telemetry EKG panel`), and LOINC coverage for telemetry/24h EKG varies between study/impression/panel concepts. For `l-erblast` (`u/100leuk`), the Finnish `L-` prefix indicates normalization per 100 leukocytes rather than an isolated leukocyte specimen, so the LOINC system is still `Blood`. Several unitless rows (`b-erblast` 4430, `s-mtx` 4451, `b-erytroblastit,absoluuttiset,automaattidiffi` 4435) showed high `BELOW` percentages in `pos_neg_p` alongside high `value_missing_p`, illustrating how results censored below a detection limit (e.g., `<0.02`) lose both numeric values and units in Kanta extracts; extracting the numeric cutoff from the `<` strings would make those rows much easier to disambiguate. Finally, `s-epo` appeared with both `iu/l` and `u/l` under nearly identical distributions and reference ranges, reflecting inconsistent local unit entry for international units."
+}

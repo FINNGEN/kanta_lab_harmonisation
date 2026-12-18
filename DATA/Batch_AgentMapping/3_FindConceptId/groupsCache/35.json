@@ -1,0 +1,371 @@
+{
+  "rows": [
+    {
+      "row_id": 1596,
+      "omop_concept_id": "3033229",
+      "omop_concept_name": "Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma",
+      "reasoning": "Signal Recognition Particle (SRP) Ab bcs srp in TEST_NAME ; [Presence] bcs POS <1%, NEG 98% in pos_neg_p and 100% missing values ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766285",
+          "reason": "SRP testing is often part of a myositis immunoblot panel, though immunoblot is not stated in -srp"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen or Ab suffix is explicitly stated in -srp"
+        }
+      ]
+    },
+    {
+      "row_id": 1597,
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel bcs k+na in TEST_NAME and 100% missing values ; [Moles/volume] bcs standard electrolyte quantity ; Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1598,
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel bcs k,na in TEST_NAME and 100% missing values ; [Moles/volume] bcs standard electrolyte quantity ; Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1599,
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel bcs k-na in TEST_NAME and 100% missing values ; [Moles/volume] bcs mmol/l in UNIT ; Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is mmol/l (unit_share 76%) which usually belongs to a single analyte rather than a panel, though value_missing_p is 100 and k-na names both K and Na"
+        }
+      ]
+    },
+    {
+      "row_id": 1600,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na. in TEST_NAME ; [Moles/volume] bcs mmol/l in UNIT, deciles 135-144, and AF[137,145] ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1601,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na: in TEST_NAME ; [Moles/volume] bcs mmol/l in UNIT and deciles 132-142 ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1602,
+      "omop_concept_id": "3045783",
+      "omop_concept_name": "Sodium and Potassium panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Sodium and Potassium panel bcs nak in TEST_NAME and 100% missing values ; [Moles/volume] bcs standard electrolyte quantity ; Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1603,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs anaab in TEST_NAME ; [Titer] bcs titre in UNIT, deciles 80-1280, and ref range [,320] ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1604,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs anaab in TEST_NAME ; [Titer] bcs deciles 80-1280, ref range [,320], and ABOVE 1%, BELOW 84% in pos_neg_p ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1605,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs anaab in TEST_NAME ; [Presence] bcs 100% missing values and N[869] flags with no unit or titer evidence ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037522",
+          "reason": "Could be Nuclear Ab [Titer] if -a denotes an ANA titer/analysis subcode without recorded values"
+        },
+        {
+          "omop_concept_id": "3021587",
+          "reason": "Could be quantitative Units/volume if -a denotes an automated immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 1606,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs anaab in TEST_NAME ; [Presence] bcs 100% missing values and POS 2%, NEG 10% in pos_neg_p ; in Serum bcs s- prefix meaning Serum ; no immunoblot candidate for Nuclear Ab exists in candidate table",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760543",
+          "reason": "bl suffix indicates Immunoblot and ANA-blot panels often test extractable nuclear antigens, though the code literally states anaab rather than ena"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No Nuclear Ab [Presence] in Serum by Immunoblot concept is available in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 1607,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs ancaab in TEST_NAME ; [Presence] bcs qualitative default with 100% missing values and no unit ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "ANCA screening is also commonly reported as a titer"
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "ANCA may be reported quantitatively in arbitrary units/volume if measured by ELISA/immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 1608,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnaab in TEST_NAME ; [Units/volume] bcs iu/ml in UNIT, deciles 11-93, and ref range [,10] ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1609,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnaab in TEST_NAME ; [Units/volume] bcs ref range [,10] and ABOVE <1%, BELOW 99% censored numeric reporting ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1610,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnan-ab (native DNA Ab) in TEST_NAME ; [Units/volume] bcs BELOW 49% censored numeric reporting and 0% POS/NEG ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012718",
+          "reason": "No unit or uncensored deciles are present, so a qualitative report cannot be fully excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 1611,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnanab. (native DNA Ab) in TEST_NAME ; [Units/volume] bcs kiu/l in UNIT, deciles 0.6-32, and ref range [0,10] ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1612,
+      "omop_concept_id": "3015171",
+      "omop_concept_name": "Extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs ena in TEST_NAME ; [Units/volume] bcs value_missing_p 62.4 (<=80%), deciles 0.1-1.2, H[66] flags, and POS+NEG 61% (<80%) ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013293",
+          "reason": "POS 8%, NEG 53% shows over half of records are reported qualitatively as POS/NEG and deciles 0.1-1.2 may be an assay index"
+        }
+      ]
+    },
+    {
+      "row_id": 1613,
+      "omop_concept_id": "3029075",
+      "omop_concept_name": "Extractable nuclear Ab panel - Serum",
+      "reasoning": "Extractable nuclear Ab panel bcs enaabj (j = jatkotutkimus / follow-up panel) in TEST_NAME and 100% missing values with no pos_neg_p ; Serum bcs s- prefix meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005135",
+          "reason": "Could be Extractable nuclear Ab identified if the follow-up code reports identified specificities as text rather than acting as a panel order"
+        }
+      ]
+    },
+    {
+      "row_id": 1614,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs enaab in TEST_NAME ; [Presence] bcs POS 14%, NEG 80% (>=80% POS+NEG) and 99.79% missing values ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029075",
+          "reason": "la (laaja = broad) suffix can indicate a broad ENA panel, though 94% POS/NEG reporting favors a single qualitative screen result"
+        }
+      ]
+    },
+    {
+      "row_id": 1615,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs enaab in TEST_NAME ; [Presence] bcs se (seula = screen) and POS 13%, NEG 82% (>=80% POS+NEG) ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1616,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs ena in TEST_NAME ; [Presence] bcs POS 16%, NEG 80% (>=80% POS+NEG) and 100% missing values ; in Serum bcs s- prefix meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029075",
+          "reason": "Trailing l in enal could be truncated la (laaja = broad panel), though 96% POS/NEG indicates qualitative single-result reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 1617,
+      "omop_concept_id": "40759836",
+      "omop_concept_name": "Histone Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Histone Ab bcs hisab in TEST_NAME ; [Presence] bcs POS 5%, NEG 94% and 100% missing values ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1618,
+      "omop_concept_id": "40759850",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs jo1ab in TEST_NAME ; [Presence] bcs POS <1%, NEG 99% and 100% missing values ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1619,
+      "omop_concept_id": "40759842",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs rnpab in TEST_NAME ; [Presence] bcs POS 2%, NEG 97% and 100% missing values ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1620,
+      "omop_concept_id": "40759851",
+      "omop_concept_name": "Ribosomal P Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ribosomal P Ab bcs rrnpab (ribosomal RNP / P) in TEST_NAME ; [Presence] bcs POS <1%, NEG 100% and 100% missing values ; in Serum bcs s- prefix ; by Immunoblot bcs truncated b from bl suffix in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "rrnpabb is truncated at the bl suffix, though it matches the sibling ANA immunoblot panel tests"
+        }
+      ]
+    },
+    {
+      "row_id": 1621,
+      "omop_concept_id": "40760849",
+      "omop_concept_name": "Centromere Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Centromere Ab bcs sentab (sentromeeri Ab) in TEST_NAME ; [Presence] bcs POS 4%, NEG 96% and 100% missing values ; in Serum bcs s- prefix ; by Immunoblot bcs truncated b from bl suffix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1622,
+      "omop_concept_id": "40759849",
+      "omop_concept_name": "Smith extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Smith extractable nuclear Ab bcs smab in TEST_NAME ; [Presence] bcs POS 2%, NEG 97% and 100% missing values ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1623,
+      "omop_concept_id": "3033229",
+      "omop_concept_name": "Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma",
+      "reasoning": "Signal Recognition Particle (SRP) Ab bcs srpab in TEST_NAME ; [Presence] bcs -o suffix, POS <1%, NEG 99%, and 100% missing values ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1624,
+      "omop_concept_id": "40759843",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear Ab bcs ssaab in TEST_NAME ; [Presence] bcs POS 9%, NEG 91% and 100% missing values ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1625,
+      "omop_concept_id": "40759844",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs ssbab in TEST_NAME ; [Presence] bcs POS 3%, NEG 96% and 99.85% missing values ; in Serum bcs s- prefix ; by Immunoblot bcs bl suffix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1626,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs deciles 3.7-84 and ref range [0,8] matching mg/L ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs snabb (Swedish for rapid) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Plain Serum, Plasma or Blood CRP without Rapid immunoassay method, if snabb is treated solely as a local POC label"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Rapid CRP tests are often run on capillary blood, though capillary is not stated in snabb-crp"
+        }
+      ]
+    },
+    {
+      "row_id": 1627,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and deciles 1.8-3.2 ; in Blood bcs POC rapid INR without plasma/capillary qualifier ; by Coagulation assay bcs standard INR method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051593",
+          "reason": "Rapid/POC INR (snabb-inr) is frequently measured in capillary blood, though capillary is not stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 1628,
+      "omop_concept_id": "3033229",
+      "omop_concept_name": "Signal Recognition Particle (SRP) Ab [Presence] in Serum or Plasma",
+      "reasoning": "Signal Recognition Particle (SRP) Ab bcs srp in TEST_NAME ; [Presence] bcs POS <1%, NEG 91% in pos_neg_p and 100% missing values ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766285",
+          "reason": "SRP testing is often performed by immunoblot, though no method is stated in srp"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen or Ab suffix is explicitly stated in srp"
+        }
+      ]
+    },
+    {
+      "row_id": 1629,
+      "omop_concept_id": "3004176",
+      "omop_concept_name": "fentaNYL [Presence] in Urine",
+      "reasoning": "fentaNYL bcs fenta in TEST_NAME ; [Presence] bcs -o suffix and POS 3%, NEG 96% in pos_neg_p ; in Urine bcs u- prefix meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 34 rows in group 35 could be mapped, covering electrolytes (`p-na.`, `p-na:`, `p-k+na`, `p-k,na`, `p-k-na`, `p-nak`), autoimmune antibodies (`s-anaab`, `s-ancaab`, `s-dnaab`, `s-dnanab.`, `s-ena*`, `s-srpab-o`, `-srp`, `srp`, and the `*abbl` immunoblot series), Swedish-language rapid POC tests (`snabb-crp`, `snabb-inr`), and urine fentanyl (`u-fenta-o`). **Candidate gaps:** `s-anaabbl` (1606) states `bl` (immunoblot), but no `Nuclear Ab [Presence] in Serum by Immunoblot` concept exists in the candidate list, forcing fallback to the unmethoded `3004616` (`Nuclear Ab [Presence] in Serum`). **Value and censoring evidence:** `pos_neg_p` and `value_deciles` were decisive where units were missing — `ABOVE`/`BELOW` censoring confirmed `[Titer]` for `s-anaab` (1604) and `[Units/volume]` for `s-dnaab` (1609) and `s-dnan-ab` (1610), whereas high `POS+NEG` shares separated qualitative `s-enaabla`/`s-enal` (`[Presence]`) from `s-enaabj` (panel) and numeric `s-ena` (`[Units/volume]`). **Guess issues:** the earlier pass guessed `Nuclear Ab [Presence] in Serum by Immunoblot` for `s-anaabbl` (which does not exist in the candidate pool) and missed `Rapid immunoassay` for `snabb-crp` (1626), whereas `1469985` captures the Swedish `snabb` rapid-test qualifier."
+}

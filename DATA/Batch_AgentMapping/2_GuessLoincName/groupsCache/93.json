@@ -1,0 +1,121 @@
+{
+  "rows": [
+    {
+      "row_id": 4241,
+      "loinc_name_guess": "HLA-DQ2 and HLA-DQ8 [Presence] in Blood by Molecular genetics method"
+    },
+    {
+      "row_id": 4242,
+      "loinc_name_guess": "ABO and Rh group and Antibody screen panel - Blood"
+    },
+    {
+      "row_id": 4243,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 4244,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 4245,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 4246,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 4247,
+      "loinc_name_guess": "Blood group antibodies identified in Blood"
+    },
+    {
+      "row_id": 4248,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 4249,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 4250,
+      "loinc_name_guess": "Borrelia burgdorferi Ab.IgG [Units/volume] in Serum"
+    },
+    {
+      "row_id": 4251,
+      "loinc_name_guess": "Borrelia burgdorferi Ab.IgM [Units/volume] in Serum"
+    },
+    {
+      "row_id": 4252,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab.cytoplasmic in Serum by Immunofluorescence"
+    },
+    {
+      "row_id": 4253,
+      "loinc_name_guess": "Cytomegalovirus Ab.IgG avidity [Ratio] in Serum"
+    },
+    {
+      "row_id": 4254,
+      "loinc_name_guess": "Epstein Barr virus Ab.IgG avidity in Serum"
+    },
+    {
+      "row_id": 4255,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 4256,
+      "loinc_name_guess": "HLA Class I Ab.IgG identified in Serum"
+    },
+    {
+      "row_id": 4257,
+      "loinc_name_guess": "HLA Class II Ab.IgG identified in Serum"
+    },
+    {
+      "row_id": 4258,
+      "loinc_name_guess": "HLA Ab.IgG panel reactive in Serum"
+    },
+    {
+      "row_id": 4259,
+      "loinc_name_guess": "HLA Ab.IgG [Presence] in Serum"
+    },
+    {
+      "row_id": 4260,
+      "loinc_name_guess": "Neutrophil cytoplasmic Ab.perinuclear in Serum by Immunofluorescence"
+    },
+    {
+      "row_id": 4261,
+      "loinc_name_guess": "Parvovirus B19 Ab.IgG avidity in Serum"
+    },
+    {
+      "row_id": 4262,
+      "loinc_name_guess": "Puumala virus Ab.IgG avidity in Serum"
+    },
+    {
+      "row_id": 4263,
+      "loinc_name_guess": "Toxoplasma gondii Ab.IgG avidity [Ratio] in Serum"
+    },
+    {
+      "row_id": 4264,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 4265,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 4266,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 4267,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 4268,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 4269,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    }
+  ],
+  "reflection": "In this group, 25 of 29 rows had `evidence_level = name` with 100% missing numeric values and no unit, creating recurring scale ambiguities: for `s-c-anca-vasta-aineet,immunofluoresenssi` (4252), `s-p-anca-vasta-aineet,immunofluoresenssi` (4260), and the unvalued avidity tests (`s-ebvavi`, `s-parvavi`, `s-puumavi`), it is unclear without sample text values whether laboratories report titers/indices or qualitative interpretations, so properties were omitted to keep retrieval broad. In the two avidity rows with numeric deciles (`s-cmvavi` 4253 and `s-toxoavi` 4263), the deciles mix 0-1 fractions (e.g. `0.4-0.64`) and 0-100 percentages (`51-94`) under the same unitless code, indicating heterogeneous unit conventions across source systems. `pos_neg_p` proved critical where present: `ABOVE 18%, BELOW 77%` resolved `s-borrelia,vasta-aineetiggvarmistustutkimus` (4250) as censored quantitative `[Units/volume]`, while `POS + NEG >= 80%` confirmed `[Presence]` for six blood group antibody screening rows. Finally, several codes sit on the boundary between single-result tests and order panels (`b-hlakeli`, `s-keliakia,vasta-ainetutkimus`, and the prenatal `b-vrab-gr` variants), and `spr` in row 4269 (`veriryhmävasta-aineet,seulonta,spr`) denotes the performing lab (Finnish Red Cross Blood Service) rather than a specimen; surfacing a few representative non-numeric result strings (e.g. titer strings, allele notations, or low/high avidity text) would substantially sharpen LOINC scale and panel disambiguation."
+}

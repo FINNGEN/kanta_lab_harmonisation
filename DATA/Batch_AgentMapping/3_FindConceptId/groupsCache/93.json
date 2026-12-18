@@ -1,0 +1,350 @@
+{
+  "rows": [
+    {
+      "row_id": 4241,
+      "omop_concept_id": "3046992",
+      "omop_concept_name": "HLA-DQ2 and HLA-DQ8 [Interpretation]",
+      "reasoning": "HLA-DQ2 and HLA-DQ8 bcs Keliakia, HLA-tautiassosiaatio in LongName ; [Interpretation] bcs POS 15%, NEG 16% and N[119];A[316] ; no specimen or molecular genetics method in chosen LOINC",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660223",
+          "reason": "Explicitly includes Blood or Tissue and by Molecular genetics method matching B- and DNA-tutkimus, though it is a typing panel rather than a single POS/NEG interpretation."
+        },
+        {
+          "omop_concept_id": "36660558",
+          "reason": "Panel covering celiac HLA typing, though it also bundles serology which is not in b-hlakeli."
+        }
+      ]
+    },
+    {
+      "row_id": 4242,
+      "omop_concept_id": "3044649",
+      "omop_concept_name": "Blood type and Indirect antibody screen panel - Blood",
+      "reasoning": "Blood type and Indirect antibody screen panel bcs veriryhmäjavasta-aineseulonta in TEST_NAME ; Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4243,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset in TEST_NAME ; [Presence] bcs qualitative screen with no numeric values ; in Serum or Plasma bcs tested specimen for indirect antibody screen although tube prefix is b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098070",
+          "reason": "SNOMED concept without Serum or Plasma restriction, since Finnish code carries b- blood prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 4244,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset(äidinnäyte) in TEST_NAME ; [Presence] bcs qualitative screen with no numeric values ; in Serum or Plasma bcs tested specimen for indirect antibody screen although tube prefix is b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098070",
+          "reason": "SNOMED concept without Serum or Plasma restriction, since Finnish code carries b- blood prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 4245,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs Veriryhmävasta-aineet, raskaudenaikaiset in LongName ; [Presence] bcs NEG <1% and N[7508] with no numeric values ; in Serum or Plasma bcs tested specimen for indirect antibody screen although tube prefix is B-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098070",
+          "reason": "SNOMED concept without Serum or Plasma restriction, since Finnish code carries B- blood prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 4246,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs Veriryhmävasta-aineet, raskaudenaikaiset, seurantatutkimus in LongName ; [Presence] bcs qualitative screen with no numeric values ; in Serum or Plasma bcs tested specimen for indirect antibody screen although tube prefix is B-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098070",
+          "reason": "SNOMED concept without Serum or Plasma restriction, since Finnish code carries B- blood prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 4247,
+      "omop_concept_id": "3036472",
+      "omop_concept_name": "Blood group antibodies identified in Serum or Plasma",
+      "reasoning": "Blood group antibodies identified bcs Veriryhmä, vasta-aineet, tunnistus in LongName ; in Serum or Plasma bcs tested specimen for antibody identification although tube prefix is B-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies B- (Blood) whereas LOINC specifies Serum or Plasma; the only Blood candidate (3044287) adds an unstated Chromogenic method."
+        }
+      ]
+    },
+    {
+      "row_id": 4248,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aine,seulonta in TEST_NAME ; [Presence] bcs POS 7%, NEG 92% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4249,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta in TEST_NAME ; [Presence] bcs POS 4%, NEG 79% ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4250,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs borrelia,vasta-aineetigg in TEST_NAME ; [Units/volume] bcs ABOVE 18%, BELOW 77% and H[17] ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001463",
+          "reason": "Same component and property with by Immunoassay and target_unit 10*3.[arb'U]/L, if confirmatory test is always an immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 4251,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs borrelia,vasta-aineetigm in TEST_NAME ; [Units/volume] bcs UNIT au/ml, deciles [4..52] and ref range [,18] ; in Serum bcs s- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4252,
+      "omop_concept_id": "3016193",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Presence] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anca-vasta-aineet in TEST_NAME ; [Presence] bcs NEG 4% and N[265] with no numeric values ; in Serum bcs s- prefix ; by Immunofluorescence bcs immunofluoresenssi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4253,
+      "omop_concept_id": "3041375",
+      "omop_concept_name": "Cytomegalovirus IgG Ab avidity [Ratio] in Serum or Plasma by Immunoassay",
+      "reasoning": "Cytomegalovirus IgG Ab avidity bcs Cytomegalovirus, vasta-aineet, aviditeetti in LongName ; [Ratio] bcs value_deciles [0.584, 3, 65, 79.9, 84, 87, 89, 91, 94] matching target_unit % ; in Serum or Plasma bcs S- prefix ; by Immunoassay implied as no in_target methodless LOINC exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492711",
+          "reason": "Presence concept, since 85.34% of records have no numeric value."
+        },
+        {
+          "omop_concept_id": "649568",
+          "reason": "Methodless LOINC [Measurement] concept, though in_target is FALSE and record_count is 0."
+        }
+      ]
+    },
+    {
+      "row_id": 4254,
+      "omop_concept_id": "42868438",
+      "omop_concept_name": "Epstein Barr virus capsid IgG Ab avidity [Presence] in Serum by Immunoassay",
+      "reasoning": "Epstein Barr virus capsid IgG Ab avidity bcs Epstein-Barrin virus, vasta-aineet, aviditeetti in LongName ; [Presence] bcs value_missing_p 100 and N[2391] ; in Serum bcs S- prefix ; capsid IgG and by Immunoassay not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494568",
+          "reason": "Quantitative [Ratio] avidity concept in %, if numeric avidity values were simply stripped in this extract."
+        }
+      ]
+    },
+    {
+      "row_id": 4255,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliakia,vasta-ainetutkimus in TEST_NAME ; Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870586",
+          "reason": "Specific TTG IgA + Gliadin panel if local test is strictly that bundle."
+        },
+        {
+          "omop_concept_id": "4310351",
+          "reason": "Widely used SNOMED Celiac disease screen concept if not a multi-analyte panel."
+        }
+      ]
+    },
+    {
+      "row_id": 4256,
+      "omop_concept_id": "645786",
+      "omop_concept_name": "HLA-A and B and C (class I) Ab.IgG present [Identifier] in Serum or Plasma by Immunoassay",
+      "reasoning": "HLA-A and B and C (class I) Ab.IgG present bcs Leukosyyttivasta-aineet, luokka I, IgG in LongName ; [Identifier] bcs tunnistus in LongName ; in Serum or Plasma bcs S- prefix ; by Immunoassay not stated in code (chosen despite in_target FALSE because no non-panel in_target [Identifier] exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236303",
+          "reason": "in_target panel [Identifier] concept if S-LeuAbI is treated as a panel rather than a single result."
+        },
+        {
+          "omop_concept_id": "43055286",
+          "reason": "High-count in_target [Presence] concept, though it loses the identification property (tunnistus)."
+        }
+      ]
+    },
+    {
+      "row_id": 4257,
+      "omop_concept_id": "43055285",
+      "omop_concept_name": "HLA-DP+DQ+DR (class II) IgG Ab [Presence] in Serum by Immunoassay",
+      "reasoning": "HLA-DP+DQ+DR (class II) IgG Ab bcs Leukosyyttivasta-aineet, luokka II, IgG in LongName ; [Presence] chosen as closest in_target property since no class II [Identifier] candidate exists ; in Serum bcs S- prefix ; by Immunoassay not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031463",
+          "reason": "Has [Identifier] matching tunnistus, but loses class II and IgG specificity."
+        }
+      ]
+    },
+    {
+      "row_id": 4258,
+      "omop_concept_id": "3043889",
+      "omop_concept_name": "HLA Ab in Serum",
+      "reasoning": "HLA Ab bcs Leukosyyttivasta-aineet, paneelireaktiiviset, IgG in LongName (IgG not in concept) ; target_unit % fits panel-reactive antibody % ; in Serum bcs S- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049683",
+          "reason": "HLA Ab panel if ordered as a panel, though paneelireaktiiviset means PRA rather than a panel."
+        },
+        {
+          "omop_concept_id": "3042733",
+          "reason": "Qualitative HLA Ab [Presence] in Serum if reported qualitatively rather than as % PRA."
+        }
+      ]
+    },
+    {
+      "row_id": 4259,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs Leukosyyttivasta-aineet, IgG, seulonta in LongName (IgG omitted to avoid unstated method) ; [Presence] bcs seulonta and value_missing_p 100 ; in Serum bcs S- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762648",
+          "reason": "Includes IgG specificity, but adds unstated method by Immunofluorescence."
+        },
+        {
+          "omop_concept_id": "3052599",
+          "reason": "Adds by Immunoassay if screening is known to be immunoassay, though also lacks IgG."
+        }
+      ]
+    },
+    {
+      "row_id": 4260,
+      "omop_concept_id": "3000423",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-anca-vasta-aineet in TEST_NAME ; [Presence] bcs NEG 5% and N[271] with no numeric values ; in Serum bcs s- prefix ; by Immunofluorescence bcs immunofluoresenssi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4261,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Parvovirus B19 antibody avidity concept; candidates only cover plain Parvovirus B19 IgG or IgM antibodies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4262,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Puumala virus antibody avidity concept; candidates only cover plain Hantavirus puumala IgG or IgM antibodies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4263,
+      "omop_concept_id": "40760110",
+      "omop_concept_name": "Toxoplasma gondii IgG Ab avidity [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "Toxoplasma gondii IgG Ab avidity bcs Toxoplasma, vasta-aineet, aviditeetti in LongName ; [Presence] bcs value_missing_p 96.98 and N[1385] ; in Serum or Plasma bcs S- prefix ; IgG and by Immunoassay not explicitly stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760109",
+          "reason": "Quantitative [Ratio] avidity in %, matching the 3% of records with numeric deciles [0.4..84]."
+        },
+        {
+          "omop_concept_id": "46284247",
+          "reason": "SNOMED Serum toxoplasma IgG avidity test without method or scale qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 4264,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs Veriryhmävasta-aineet, seulonta in LongName ; [Presence] bcs -o suffix, (kval) in LongName, and POS 4%, NEG 93% ; in Serum or Plasma bcs S- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4265,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset in TEST_NAME ; [Presence] bcs qualitative screen with no numeric values ; in Serum or Plasma bcs tested specimen for indirect antibody screen although name says verestä",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098070",
+          "reason": "SNOMED concept without Serum or Plasma restriction, since Finnish code says verestä."
+        }
+      ]
+    },
+    {
+      "row_id": 4266,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,raskaudenaikaiset in TEST_NAME ; [Presence] bcs qualitative screen with no numeric values ; in Serum or Plasma bcs tested specimen for indirect antibody screen although name says veri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098070",
+          "reason": "SNOMED concept without Serum or Plasma restriction, since Finnish code says veri."
+        }
+      ]
+    },
+    {
+      "row_id": 4267,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta in TEST_NAME ; [Presence] bcs POS 3%, NEG 82% ; no specimen stated in code, Serum or Plasma is standard for antibody screen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4268,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta in TEST_NAME ; [Presence] bcs POS 3%, NEG 96% ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4269,
+      "omop_concept_id": "3001079",
+      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
+      "reasoning": "Blood group antibody screen bcs veriryhmävasta-aineet,seulonta in TEST_NAME ; [Presence] bcs POS 11%, NEG 86% ; no specimen stated in code (spr is laboratory), Serum or Plasma is standard for antibody screen",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 93 Summary\n\n- **Mapped cleanly (high certainty):** `4242` (`b-veriryhmäjavasta-aineseulonta`), `4248` (`p-veriryhmävasta-aine,seulonta`), `4249` (`p-veriryhmävasta-aineet,seulonta`), `4251` (`s-borrelia,vasta-aineetigmvarmistustutkimus` confirmed quantitative by `au/ml` and deciles), `4252` (`s-c-anca-vasta-aineet,immunofluoresenssi`), `4260` (`s-p-anca-vasta-aineet,immunofluoresenssi`), `4264` (`s-vrab-o`), and `4268` (`veriryhmävasta-aineet,seulonta,plasmasta`).\n- **Specimen/property mismatches and target gaps:**\n  - Prenatal blood group antibody screens (`4243`–`4246`, `4265`, `4266`) and identification (`4247`) carry `B-` / `veri` in Finnish (representing the EDTA whole-blood tube sent to the blood bank), whereas standard LOINC concepts (`3001079`, `3036472`) use `Serum or Plasma`.\n  - For `4256` (`s-leuabi`), the best single-result `[Identifier]` concept (`645786`) has `in_target = FALSE`, while for `4257` (`s-leuabii`) no HLA class II `[Identifier]` candidate was returned at all (requiring fallback to `43055285` `[Presence]`).\n  - For `4258` (`s-leuabpr`), the guess phrasing (`panel reactive`) pulled `HLA Ab panel - Serum` (`3049683`), which is a panel order rather than % PRA (`3043889`).\n- **Unmapped due to missing candidates:** `4261` (`s-parvavi`) and `4262` (`s-puumavi`) could not be mapped because the candidate list contained no antibody avidity concepts for Parvovirus B19 or Puumala virus (only plain IgG/IgM antibody concepts)."
+}

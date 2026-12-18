@@ -1,0 +1,704 @@
+{
+  "rows": [
+    {
+      "row_id": 4567,
+      "omop_concept_id": "3964675",
+      "omop_concept_name": "Candida albicans DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Candida albicans DNA bcs candidaalbicansnho (nucleic acid detection) ; [Presence] bcs nho and NEG 97% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4568,
+      "omop_concept_id": "3965992",
+      "omop_concept_name": "Candida parapsilosis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Candida parapsilosis DNA bcs candidaparapsilosisnho (nucleic acid detection) ; [Presence] bcs nho and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4569,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19ag and LongName Panbio COVID-19 Ag Rapid Test ; [Presence] bcs NEG 88% and POS/NEG flags ; in Respiratory system specimen bcs no upper respiratory qualifier stated in code ; by Rapid immunoassay bcs LongName Rapid Test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Panbio COVID-19 Ag Rapid Test is specifically validated for nasal/nasopharyngeal (upper respiratory) swabs"
+        }
+      ]
+    },
+    {
+      "row_id": 4570,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19ag and LongName Flowflex SARS-CoV-2 Antigen rapid test ; [Presence] bcs POS 1%, NEG 99% ; in Respiratory system specimen bcs no upper respiratory qualifier stated in code ; by Rapid immunoassay bcs LongName rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Flowflex SARS-CoV-2 Antigen rapid test is used on upper respiratory nasal swabs"
+        }
+      ]
+    },
+    {
+      "row_id": 4571,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19ag and LongName STANDARD Q COVID-19 Ag ; [Presence] bcs POS 18%, NEG 81% ; in Respiratory system specimen bcs no upper respiratory qualifier stated in code ; by Rapid immunoassay bcs rapid point-of-care antigen kit STANDARD Q",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "STANDARD Q COVID-19 Ag is an upper respiratory nasopharyngeal/nasal swab rapid test"
+        }
+      ]
+    },
+    {
+      "row_id": 4572,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19ag and LongName SARS-CoV-2 Antigen Rapid Test, Roche ; [Presence] bcs POS 12%, NEG 87% ; in Respiratory system specimen bcs no upper respiratory qualifier stated in code ; by Rapid immunoassay bcs LongName Rapid Test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Roche SARS-CoV-2 Antigen Rapid Test is used on upper respiratory nasal/nasopharyngeal specimens"
+        }
+      ]
+    },
+    {
+      "row_id": 4573,
+      "omop_concept_id": "3965092",
+      "omop_concept_name": "Nannizzia gypsea DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Nannizzia gypsea DNA bcs nannizziagypseanho (nucleic acid detection) ; [Presence] bcs nho and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4574,
+      "omop_concept_id": "3965975",
+      "omop_concept_name": "Dermatophytes DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Dermatophytes DNA bcs pan-dermatofyyttinho (pan-dermatophyte nucleic acid detection) ; [Presence] bcs nho, POS 4%, NEG 48%, and value_missing_p 100 ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4575,
+      "omop_concept_id": "1091245",
+      "omop_concept_name": "Enteric bacteria panel - Stool by NAA with probe detection",
+      "reasoning": "Enteric bacteria panel bcs bakteeriulosteviljelyjanho (stool bacteria culture and NAA) ; Stool bcs uloste ; by NAA with probe detection bcs nho (note code combines both culture and NAA, no dual-method panel in candidates) ; NEG 60% consistent with screening panel",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529411",
+          "reason": "Covers culture part (viljely) of gastrointestinal bacterial pathogens panel"
+        },
+        {
+          "omop_concept_id": "3025941",
+          "reason": "Covers bacterial culture identification in stool without panel bundling"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies both culture and nucleic acid detection (viljely ja nho), whereas candidate panels list only one method"
+        }
+      ]
+    },
+    {
+      "row_id": 4576,
+      "omop_concept_id": "3013867",
+      "omop_concept_name": "Bacteria identified in Specimen by Aerobe culture",
+      "reasoning": "Bacteria identified bcs baktlm and analyte_meaning Bakteeri, aerobinen lajimaritys ; in Specimen bcs no specimen prefix in code ; by Aerobe culture bcs lm and analyte_meaning aerobinen lajimaritys",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4577,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory analyte measurement: biopankkinayte,veri,helsinginbiobankki is an administrative/sample collection code for a Helsinki Biobank blood sample, and no candidate matches it",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4578,
+      "omop_concept_id": "1091245",
+      "omop_concept_name": "Enteric bacteria panel - Stool by NAA with probe detection",
+      "reasoning": "Enteric bacteria panel bcs f-bakt.viljelyjanho ; Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nho (note code combines both culture and NAA, no dual-method panel in candidates) ; value_missing_p 100",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529411",
+          "reason": "Covers the culture component (viljely) in stool"
+        },
+        {
+          "omop_concept_id": "3025941",
+          "reason": "Covers bacteria identified in stool by culture"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code combines culture and NAA (viljely ja nho) while candidate panels carry only one method"
+        }
+      ]
+    },
+    {
+      "row_id": 4579,
+      "omop_concept_id": "1469649",
+      "omop_concept_name": "Campylobacter sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Campylobacter sp DNA bcs campylobacterspp.(jejuni&coli)nukl.haponos ; [Presence] bcs nukl.haponos and NEG 96% ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukl.haponos",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1616367",
+          "reason": "Parenthetical (jejuni&coli) narrows target species, though 1616367 also includes upsaliensis which is not named in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 4580,
+      "omop_concept_id": "1616933",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs salmonellaspp.nukl.haponos ; [Presence] bcs nukl.haponos and NEG 97% ; in Stool bcs prefix f- (Feces) ; by NAA with probe detection bcs nukl.haponos",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4581,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs parathormoni and routine intact PTH assay matching reference range [18,80] ; [Mass/volume] bcs UNIT ng/l and deciles 40.1 to 314 ; in Serum or Plasma bcs prefix fp- (Fasting plasma) ; fasting qualifier omitted bcs no --fasting PTH candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate omits the --fasting qualifier carried by fp- and adds .intact inferred from reference range rather than code text"
+        }
+      ]
+    },
+    {
+      "row_id": 4582,
+      "omop_concept_id": "3010566",
+      "omop_concept_name": "Parathyrin.intact [Moles/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs parathormoni and routine intact PTH assay matching reference range [1.6,6.9] ; [Moles/volume] bcs UNIT pmol/l and deciles 4.1 to 42.2 ; in Serum or Plasma bcs prefix fp- (Fasting plasma) ; fasting qualifier omitted bcs no --fasting PTH candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate omits the --fasting qualifier carried by fp- and adds .intact inferred from reference range rather than code text"
+        }
+      ]
+    },
+    {
+      "row_id": 4583,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs parathormoni,intakti ; [Mass/volume] bcs UNIT ng/l and deciles 41 to 193 ; in Serum or Plasma bcs prefix fp- (Fasting plasma) ; fasting qualifier omitted bcs no --fasting PTH candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate omits the --fasting qualifier carried by the fp- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 4584,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs fp-pth, LongName fP-Parathormoni, and reference range [15,70]/[18,80] ; [Mass/volume] bcs UNIT ng/l and deciles 32 to 390 ; in Serum or Plasma bcs prefix fp- (Fasting plasma) ; fasting qualifier omitted bcs no --fasting PTH candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate omits the --fasting qualifier carried by fp- and adds .intact inferred from reference range"
+        }
+      ]
+    },
+    {
+      "row_id": 4585,
+      "omop_concept_id": "3010566",
+      "omop_concept_name": "Parathyrin.intact [Moles/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs fp-pth, LongName fP-Parathormoni, and reference range [1.6,6.9] ; [Moles/volume] bcs UNIT pmol/l and deciles 3.7 to 44 ; in Serum or Plasma bcs prefix fp- (Fasting plasma) ; fasting qualifier omitted bcs no --fasting PTH candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate omits the --fasting qualifier carried by fp- and adds .intact inferred from reference range"
+        }
+      ]
+    },
+    {
+      "row_id": 4586,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs fp-pth, LongName fP-Parathormoni, and reference range [18,80] ; [Mass/volume] bcs reference range [18,80] matching ng/l (vs 1.6-6.9 for pmol/l) and BELOW 28% ; in Serum or Plasma bcs prefix fp- (Fasting plasma) ; fasting qualifier omitted bcs no --fasting PTH candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing in extract and candidate omits the --fasting qualifier carried by fp-"
+        }
+      ]
+    },
+    {
+      "row_id": 4587,
+      "omop_concept_id": "3023709",
+      "omop_concept_name": "Somatotropin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Somatotropin bcs fs-gh and LongName fS-Kasvuhormoni ; [Mass/volume] bcs UNIT ug/l and deciles 0.1 to 5.01 ; in Serum or Plasma bcs prefix fs- (Fasting serum) ; fasting qualifier omitted bcs no --fasting Somatotropin candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate omits the --fasting qualifier carried by the fs- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 4588,
+      "omop_concept_id": "3023709",
+      "omop_concept_name": "Somatotropin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Somatotropin bcs fs-gh and LongName fS-Kasvuhormoni ; [Mass/volume] bcs deciles 0.12 to 5.2, reference ranges AF[0,8] AM[0,3] matching ug/l, and BELOW 73% ; in Serum or Plasma bcs prefix fs- (Fasting serum) ; fasting qualifier omitted bcs no --fasting Somatotropin candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing in extract and candidate omits the --fasting qualifier carried by fs-"
+        }
+      ]
+    },
+    {
+      "row_id": 4589,
+      "omop_concept_id": "3000067",
+      "omop_concept_name": "Parathyrin.intact [Mass/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin.intact bcs fs-pth, LongName fS-Parathormoni, and reference range [15,65] ; [Mass/volume] bcs UNIT ng/l and deciles 30 to 408 ; in Serum or Plasma bcs prefix fs- (Fasting serum) ; fasting qualifier omitted bcs no --fasting PTH candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate omits the --fasting qualifier carried by fs- and adds .intact inferred from reference range"
+        }
+      ]
+    },
+    {
+      "row_id": 4590,
+      "omop_concept_id": "3034274",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum --fasting",
+      "reasoning": "Bile acid bcs fs-sappih and analyte_meaning Sappihapot ; [Moles/volume] bcs UNIT umol/l and deciles 1.7 to 13 ; in Serum --fasting bcs prefix fs- (Fasting serum) and reference range [,6]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4591,
+      "omop_concept_id": "3034274",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum --fasting",
+      "reasoning": "Bile acid bcs fs-sappih and analyte_meaning Sappihapot ; [Moles/volume] bcs reference range AF[,6] matching umol/l and BELOW 58% ; in Serum --fasting bcs prefix fs- (Fasting serum) and target_unit umol/L",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4592,
+      "omop_concept_id": "36305393",
+      "omop_concept_name": "Pure tone threshold audiometry panel",
+      "reasoning": "Pure tone threshold audiometry panel bcs ilmajohtotarv.luujohto (air conduction, bone conduction if needed, which is pure tone audiometry) ; no specimen or units applicable",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1617160",
+          "reason": "Broader diagnostic audiology results panel if test is not strictly pure tone threshold"
+        },
+        {
+          "omop_concept_id": "4071702",
+          "reason": "Generic SNOMED Audiometric test"
+        }
+      ]
+    },
+    {
+      "row_id": 4593,
+      "omop_concept_id": "1469856",
+      "omop_concept_name": "Bacteria identified in Mother's milk by Culture",
+      "reasoning": "Bacteria identified bcs LongName Mm-Hygienianayte, viljely (aidinmaito) ; in Mother's milk bcs prefix mm- (Maternal milk) and LongName aidinmaito ; by Culture bcs vi and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4594,
+      "omop_concept_id": "3032376",
+      "omop_concept_name": "Amino acids panel [Moles/volume] - Serum or Plasma",
+      "reasoning": "Amino acids panel bcs p-aminoh and LongName P -Aminohapot (plural) ; [Moles/volume] bcs standard SI reporting unit for amino acids in Finland ; Serum or Plasma bcs prefix p- (Plasma) and LongName P -",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4595,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs p-follikkeliastimuloivahormoni ; [Units/volume] bcs UNIT u/l and deciles 2.9 to 70.9 ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4596,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs p-fsh and LongName P -Follikkelia stimuloiva hormoni ; [Units/volume] bcs UNIT u/l, deciles 3.4 to 73, and ref ranges [26,135]/[1.5,12.4] ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4597,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs p-lh and LongName P -Luteinisoiva hormoni ; [Units/volume] bcs UNIT u/l, deciles 2.7 to 31, and ref ranges [7.7,59]/[1.7,8.6] ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4598,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs p-lh and LongName P -Luteinisoiva hormoni ; [Units/volume] bcs deciles 2.8 to 27 and ref ranges [7.7,59]/[1.7,8.6] matching IU/L ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4599,
+      "omop_concept_id": "3027653",
+      "omop_concept_name": "Mycophenolate [Mass/volume] in Serum or Plasma",
+      "reasoning": "Mycophenolate bcs p-mypa and LongName P -Mykofenolihappo ; [Mass/volume] bcs UNIT mg/l and deciles 0.63 to 6.29 ; in Serum or Plasma bcs prefix p- (Plasma) ; no method or timing stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4600,
+      "omop_concept_id": "3001501",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood by Glucometer",
+      "reasoning": "Glucose bcs gluk/glukoosi ; [Moles/volume] bcs standard Finnish mmol/L reporting for glucose ; in Capillary blood bcs patient glucometers sample capillary blood (note p- prefix indicates plasma-calibrated reporting, no Blood by Glucometer candidate exists) ; by Glucometer bcs potilasmittari",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055143",
+          "reason": "Whole blood specimen without capillary qualifier, though uses Automated test strip rather than Glucometer"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix p- indicates plasma-calibrated result rather than explicitly stating capillary blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4601,
+      "omop_concept_id": "3033670",
+      "omop_concept_name": "Parathyrin related protein [Moles/volume] in Serum or Plasma",
+      "reasoning": "Parathyrin related protein bcs p-pthrp and LongName P -Parathormonin kaltainen peptidi ; [Moles/volume] bcs reference range [0,1.3] matching pmol/L and BELOW 90% ; in Serum or Plasma bcs prefix p- (Plasma) and LongName P -",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37172540",
+          "reason": "SNOMED molar concentration in plasma concept, but LOINC 3033670 is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 4602,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs plasmankalium(k) ; [Moles/volume] bcs UNIT mmol/l, deciles 3.4 to 4.5, and ref [3.3,4.9] ; in Serum or Plasma bcs plasma in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4603,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs plasmankreatiniini(k) ; [Moles/volume] bcs UNIT umol/l, deciles 47 to 152, and ref [50,90]/[60,100] ; in Serum or Plasma bcs plasma in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4604,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs plasmannatrium(k) ; [Moles/volume] bcs UNIT mmol/l, deciles 131 to 143, and ref [137,145] ; in Serum or Plasma bcs plasma in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4605,
+      "omop_concept_id": "3001501",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood by Glucometer",
+      "reasoning": "Glucose bcs potilasmittaringlukoosi ; [Moles/volume] bcs UNIT mmol/l and deciles 5.9 to 9.7 ; in Capillary blood bcs ihopisto (skin puncture) ; by Glucometer bcs potilasmittari (patient meter/glucometer) in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4606,
+      "omop_concept_id": "3001501",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood by Glucometer",
+      "reasoning": "Glucose bcs potilasmittaringlukoosi ; [Moles/volume] bcs standard Finnish mmol/L reporting for glucose ; in Capillary blood bcs ihopisto (skin puncture) ; by Glucometer bcs potilasmittari (patient meter/glucometer) in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4607,
+      "omop_concept_id": "1091284",
+      "omop_concept_name": "Glucose [Moles/volume] in Interstitial fluid",
+      "reasoning": "Glucose bcs potilasmittaringlukoosi ; [Moles/volume] bcs standard Finnish mmol/L reporting for glucose ; in Interstitial fluid bcs sensori (CGM interstitial glucose sensor) in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1989265",
+          "reason": "Mass concentration alternative if values were in mg/dL or mg/L, though Finland uses mmol/L"
+        }
+      ]
+    },
+    {
+      "row_id": 4608,
+      "omop_concept_id": "3047826",
+      "omop_concept_name": "Mullerian inhibiting substance [Mass/volume] in Serum or Plasma",
+      "reasoning": "Mullerian inhibiting substance bcs s-amh and LongName S -Anti-Muller hormoni ; [Mass/volume] bcs UNIT ug/l, deciles 0.42 to 7.06, and ref [0.58,8.1] ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4609,
+      "omop_concept_id": "3047826",
+      "omop_concept_name": "Mullerian inhibiting substance [Mass/volume] in Serum or Plasma",
+      "reasoning": "Mullerian inhibiting substance bcs s-amh and LongName S -Anti-Muller hormoni ; [Mass/volume] bcs deciles 0.71 to 6.65, ref [0.1,7.5] matching ug/l (not pmol/l), and BELOW 83% ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4610,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs s-follikkeliastimuloivahormoni ; [Units/volume] bcs UNIT iu/l and deciles 3.3 to 76 ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4611,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs s-fsh and LongName S -Follikkelia stimuloiva hormoni ; [Units/volume] bcs UNIT iu/l, deciles 3.2 to 71.2, and ref [0.2,8]/[1,12] ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4612,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs s-fsh and LongName S -Follikkelia stimuloiva hormoni ; [Units/volume] bcs UNIT u/l, deciles 3.4 to 72.1, and ref [1.5,12.4] ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4613,
+      "omop_concept_id": "3023323",
+      "omop_concept_name": "Follitropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Follitropin bcs s-fsh and LongName S -Follikkelia stimuloiva hormoni ; [Units/volume] bcs ref AM[1,12] matching IU/L and BELOW 53% ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4614,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code s-kilpirauhashormonit (Serum thyroid hormones) is a generic panel name whose exact constituent tests are not specified, and the candidate list contains no generic thyroid hormone panel (only specific panels such as Free T4 and TSH panel 3001019 or Thyroxine and Thyroxine.free panel 1175900).",
+      "certainty": "",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001019",
+          "reason": "Standard primary thyroid panel in Finland (Free T4 and TSH), though TSH is not strictly a thyroid hormone and T3/Free T3 could be included"
+        }
+      ]
+    },
+    {
+      "row_id": 4615,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs s-lh and LongName S -Luteinisoiva hormoni ; [Units/volume] bcs UNIT iu/l, deciles 1.4 to 19.8, and ref [0.5,9]/[0.6,12.1] ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4616,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs s-lh and LongName S -Luteinisoiva hormoni ; [Units/volume] bcs UNIT u/l, deciles 2.1 to 20.4, and ref [1.5,9] ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4617,
+      "omop_concept_id": "3009214",
+      "omop_concept_name": "Lutropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Lutropin bcs s-lh and LongName S -Luteinisoiva hormoni ; [Units/volume] bcs deciles 1.9 to 24.1 and ref AM[0.6,12.1] matching IU/L ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4618,
+      "omop_concept_id": "3020485",
+      "omop_concept_name": "Acetaminophen [Moles/volume] in Serum or Plasma",
+      "reasoning": "Acetaminophen bcs s-paras and LongName S -Parasetamoli ; [Moles/volume] bcs UNIT umol/l, deciles 16 to 858, and ref [65,165] ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4619,
+      "omop_concept_id": "3020485",
+      "omop_concept_name": "Acetaminophen [Moles/volume] in Serum or Plasma",
+      "reasoning": "Acetaminophen bcs s-paras and LongName S -Parasetamoli ; [Moles/volume] bcs BELOW 96% (quantitative) and standard Finnish SI umol/l reporting for serum paracetamol ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002617",
+          "reason": "Mass concentration (mg/L) if a laboratory reported paracetamol in mass units"
+        }
+      ]
+    },
+    {
+      "row_id": 4620,
+      "omop_concept_id": "3027753",
+      "omop_concept_name": "Salmonella sp Ab [Presence] in Serum",
+      "reasoning": "Salmonella sp Ab bcs s-salmab and LongName S -Salmonella, vasta-aineet ; [Presence] bcs value_missing_p 97.53 (>80%) with POS 2% and NEG 17% ; in Serum bcs prefix s- (Serum) and LongName S -",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036071",
+          "reason": "Widal agglutination assays are sometimes reported as titers"
+        },
+        {
+          "omop_concept_id": "3014708",
+          "reason": "EIA Salmonella antibody assays can be reported quantitatively in Units/volume"
+        }
+      ]
+    },
+    {
+      "row_id": 4621,
+      "omop_concept_id": "3028110",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bile acid bcs s-sappih and LongName S -Sappihapot ; [Moles/volume] bcs UNIT umol/l, deciles 2 to 30, and ref [0,6] ; in Serum or Plasma bcs prefix s- (Serum, non-fasting code so no --fasting qualifier added when plain concept exists in candidates? Note: S-Sappih is non-fasting Serum Bile acids -> 3028110 fits best!)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4622,
+      "omop_concept_id": "3028110",
+      "omop_concept_name": "Bile acid [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bile acid bcs s-sappih and LongName S -Sappihapot ; [Moles/volume] bcs ref [0,6] matching umol/l and BELOW 73% ; in Serum or Plasma bcs prefix s- (Serum, non-fasting code matches plain Serum or Plasma concept over --fasting 3034274 which is for fS- codes!)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4623,
+      "omop_concept_id": "3050129",
+      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
+      "reasoning": "First trimester maternal screen panel bcs s-tr1horm (Serum Trimester 1 screening hormones) ; Serum or Plasma bcs prefix s- (Serum) and target panel specimen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4624,
+      "omop_concept_id": "3032674",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs salmonellaakteerinho (typo for salmonellabakteeri nho) ; [Presence] bcs nho and NEG 97% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4625,
+      "omop_concept_id": "3032674",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs salmonellaspp. (no method or specimen in code; no plain Salmonella sp [Presence] in Specimen candidate exists) ; [Presence] bcs NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs most common [Presence] in Specimen candidate (87,540 records) over 0-record culture identification",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024522",
+          "reason": "Salmonella sp identified in Specimen by Organism specific culture if test is culture-based"
+        },
+        {
+          "omop_concept_id": "42529407",
+          "reason": "Salmonella sp [Presence] in Stool by Culture if specimen is stool and method is culture"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Neither specimen nor method (NAA vs culture) is stated in salmonellaspp., and plain Salmonella sp [Presence] in Specimen is absent from candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 4626,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs u-bakteeri,partikkelilask.jatko and A[2861] (reflex bacterial culture after particle count) ; in Urine bcs prefix u- (Urine) ; by Culture bcs jatko (reflex urine culture follow-up after screening particle count) and highest record_count 49,285,820",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4627,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs u-baktlm and analyte_meaning Bakteeri, aerobinen lajimaritys ; in Urine bcs prefix u- (Urine) ; by Culture bcs lm / lajimaritys (no Urine by Aerobe culture candidate exists, routine urine culture is aerobic and 3026008 has 49.3M records vs generic Specimen 3013867 at 1.86M records!)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013867",
+          "reason": "Includes Aerobe culture qualifier matching analyte_meaning, though loses the explicit Urine specimen from u-"
+        }
+      ]
+    },
+    {
+      "row_id": 4628,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-ominaispaino ; of Urine bcs prefix u- (Urine) ; by Test strip bcs deciles [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] quantized in 0.005 increments characteristic of urine test strips",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033543",
+          "reason": "No method is explicitly written in the code name u-ominaispaino, though the 0.005 value steps indicate a test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 4629,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs u-ominp-h ; of Urine bcs prefix u- (Urine) ; no clear method bcs -h suffix is ambiguous and continuous 0.001-0.002 deciles [1.005..1.026] are non-strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019150",
+          "reason": "Refractometry fits 0.001-0.002 precision if -h is not hydrometer/other method"
+        }
+      ]
+    },
+    {
+      "row_id": 4630,
+      "omop_concept_id": "3001526",
+      "omop_concept_name": "Acetaminophen [Presence] in Urine",
+      "reasoning": "Acetaminophen bcs u-paras-o and LongName U -Parasetamoli (kval) ; [Presence] bcs suffix -o, LongName (kval), POS 8%, NEG 72%, and value_missing_p 100 ; in Urine bcs prefix u- (Urine) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4631,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search did not return the right concept for 3-part differential WBC large cell count (granulocytes / W-LCC): candidate Large unstained cells (3024944) is a distinct 5-part peroxidase-negative atypical/blast cell parameter, and Other cells (40761544) is a different unclassified cell category.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4632,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search did not return the right concept for 3-part differential WBC mid-cell ratio (monocytes/eosinophils/basophils, W-MCR): candidate Other cells/Leukocytes (40761510) is a different unclassified cell category.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 102 Mapping Reflection\n\n**Mapped vs. Unmapped Rows**\n- **Successfully mapped (62/66 rows):** Routine hormones (`fP-PTH`, `fS-GH`, `P-FSH`, `P-LH`, `S-AMH`, `S-FSH`, `S-LH`, `P-PTHrP`), electrolytes/metabolites (`K`, `Na`, `Crea`, `Bile acids`, `Mycophenolate`, `Acetaminophen`), glucose meter/sensor rows (`4600`, `4605`–`4607`), maternal screening (`s-tr1horm`), urine specific gravity (`4628`–`4629`), and targeted infectious disease PCR/culture/antigen tests (`Candida`, `Dermatophytes`, `Nannizzia`, `Campylobacter`, `Salmonella`, `SARS-CoV-2 Ag`, `mm-hygvi`, `u-baktlm`, `u-bakteeri,partikkelilask.jatko`).\n- **Left unmapped (4/66 rows):**\n  - `4577` (`biopankkinäyte,veri,helsinginbiobankki`): Administrative biobank sample collection order, not a laboratory measurement.\n  - `4614` (`s-kilpirauhashormonit`): Generic thyroid hormone panel code whose constituent tests are not specified; candidate list lacked a generic thyroid panel concept.\n  - `4631` (`wbc-largecellcount`) and `4632` (`wbc-middlecellratio`): 3-part differential hematology analyzer parameters (granulocytes / mid-cells); the candidate pool lacked the corresponding LOINC concepts (`Large cells [#/volume]` and `Mid cells/100 leukocytes`) and instead contained unrelated 5-part differential parameters (`Large unstained cells`, `Other cells`).\n\n**Candidate Pool Gaps & Ambiguities**\n- **Missing `--fasting` modifiers:** No `--fasting` candidates existed for `Parathyrin` (`fP-PTH`, `fS-PTH`) or `Somatotropin` (`fS-GH`), forcing fallback to the non-fasting concepts (`3000067`, `3010566`, `3023709`) with `medium` certainty—whereas `Bile acid` (`fS-Sappih`) had an exact `--fasting` match (`3034274`).\n- **Combined methods (`4575`, `4578`):** `bakteeriulosteviljelyjanho` and `f-bakt.viljelyjanho` represent combined culture + NAA enteric panels; LOINC candidates only represent one method at a time.\n- **Missing plain/specimen-specific microbiology concepts:** `u-baktlm` (`4627`) lacked `Bacteria identified in Urine by Aerobe culture` (mapped to `Bacteria identified in Urine by Culture`), and `salmonellaspp.` (`4625`) lacked a method-agnostic `Salmonella sp [Presence] in Specimen`.\n- **Earlier pass guesses:** The COVID-19 rapid antigen guesses (`4569`–`4572`) assumed `Upper respiratory specimen`, whereas `723477` (`Respiratory system specimen`) avoids over-specifying what the code omits while matching 3.6M OHDSI records. For `4628` (`u-ominaispaino`), the deciles quantized in `0.005` increments confirmed the `by Test strip` method (`3000330`), contrasting cleanly with the `0.001`–`0.002` increments in `4629` (`u-ominp-h`)."
+}

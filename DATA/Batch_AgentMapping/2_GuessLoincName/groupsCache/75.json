@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "row_id": 3484,
+      "loinc_name_guess": "Bacteria identified in Specimen by Culture"
+    },
+    {
+      "row_id": 3485,
+      "loinc_name_guess": "Bacteria identified in Wound.deep by Culture"
+    },
+    {
+      "row_id": 3486,
+      "loinc_name_guess": "Bacteria identified in Specimen by Aerobe culture"
+    },
+    {
+      "row_id": 3487,
+      "loinc_name_guess": "Bacteria identified in Wound.superficial by Aerobe culture"
+    },
+    {
+      "row_id": 3488,
+      "loinc_name_guess": "Bacteria identified in Catheter tip by Culture"
+    },
+    {
+      "row_id": 3489,
+      "loinc_name_guess": "Bacteria identified in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 3490,
+      "loinc_name_guess": "Bacteria and Fungi identified in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 3491,
+      "loinc_name_guess": "Bacteria identified in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 3492,
+      "loinc_name_guess": "Bacteria identified in Peritoneal dialysis fluid by Culture"
+    },
+    {
+      "row_id": 3493,
+      "loinc_name_guess": "Bacteria identified in Abscess by Culture"
+    },
+    {
+      "row_id": 3494,
+      "loinc_name_guess": "Bacteria identified in Abscess by Culture"
+    },
+    {
+      "row_id": 3495,
+      "loinc_name_guess": "Bacteria identified in Wound.deep by Culture"
+    },
+    {
+      "row_id": 3496,
+      "loinc_name_guess": "Bacteria identified in Abscess by Aerobe culture"
+    },
+    {
+      "row_id": 3497,
+      "loinc_name_guess": "Bacteria identified in Wound.superficial by Aerobe culture"
+    },
+    {
+      "row_id": 3498,
+      "loinc_name_guess": "Bacteria identified in Wound.superficial by Aerobe culture"
+    },
+    {
+      "row_id": 3499,
+      "loinc_name_guess": "Bacteria identified in Wound.deep by Culture"
+    },
+    {
+      "row_id": 3500,
+      "loinc_name_guess": "Bacteria identified in Wound.superficial by Aerobe culture"
+    },
+    {
+      "row_id": 3501,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    }
+  ],
+  "reflection": "Group 75 consists entirely of bacterial culture orders (`bakteeri, viljely` / `baktvi`), all at `evidence_level` `name` with 100% missing numeric values because results are free-text organism identifications rather than numeric measurements. Main ambiguities in this group: (1) Finnish `Pu-` (`Pus`) maps to multiple LOINC systems (`Abscess`, `Wound`, `Wound.deep`, `Wound.superficial`, `Tissue`, or `Specimen`), and local names mix deep pus (`syvämärkä`), superficial pus (`pintamärkä`), punctates, and skin, while `3484`–`3487` omit the `Pu-` prefix altogether; (2) `3484` and `3494` mention `sekä värjäys` (plus staining), making it ambiguous whether they represent a combined culture-and-Gram-stain panel or simply verbose local synonyms of `Pu-BaktVi1`; (3) `f-baktvi1`, `f-baktvi2`, and `f-baktvi3` (`3489`–`3491`) target distinct pathogen sets (including *Candida* in `f-baktvi2`), which LOINC typically collapses into `Organism specific culture` unless multi-target panel concepts exist. Providing sample text snippets of reported culture results (or knowing whether staining is reported as a separate child observation) would disambiguate panel vs. single-term mappings."
+}

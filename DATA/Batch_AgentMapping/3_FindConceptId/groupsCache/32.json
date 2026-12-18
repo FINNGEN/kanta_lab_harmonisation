@@ -1,0 +1,549 @@
+{
+  "rows": [
+    {
+      "row_id": 1441,
+      "omop_concept_id": "3015579",
+      "omop_concept_name": "Color of Body fluid",
+      "reasoning": "Color bcs -väri ; no property bracket in LOINC ; in Body fluid bcs no specimen prefix stated in -väri",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4094913",
+          "reason": "SNOMED Color of fluid does not assume body fluid specifically, though LOINC is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 1442,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs ve (verikaasu) + ion (ionit) in ab-veion ; - Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1443,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs vekaas (verikaasu) in ab-vekaasl ; - Arterial blood bcs prefix ab- ; trailing l (laaja/laktaatti) unclear",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259511",
+          "reason": "Could be Gas and Lactate panel - Arterial blood if trailing l stands for lactate."
+        },
+        {
+          "omop_concept_id": "1988420",
+          "reason": "Could include electrolytes if trailing l stands for laaja (extended)."
+        }
+      ]
+    },
+    {
+      "row_id": 1444,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (verikaasu) + ion (ionit) in ab-vekaion ; - Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1445,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs veka (verikaasu) + pkt (paketti) in ab-vekapkt ; - Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1446,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-edta is a specimen/tube collection or sample storage code (EDTA blood), not a laboratory analyte measurement, and no matching concept is in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1447,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs vervi1 (veriviljely 1) + NEG 93% ; in Blood bcs prefix b- ; by Culture bcs vi (viljely) in vervi1",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1448,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs vervi2 (veriviljely 2, second blood culture draw) + NEG 95% ; in Blood bcs prefix b- ; by Culture bcs vi (viljely) in vervi2",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1449,
+      "omop_concept_id": "3044649",
+      "omop_concept_name": "Blood type and Indirect antibody screen panel - Blood",
+      "reasoning": "Blood type and Indirect antibody screen panel bcs vr (veriryhmä) + vrab (veriryhmävasta-aineet) in b-vr+vrab ; - Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1450,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs xveri (sopivuuskoe/ristikoe) in b-xveri ; [Interpretation] bcs standard crossmatch reporting ; blood specimen bcs prefix b-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044640",
+          "reason": "Could be Blood type and Crossmatch panel - Blood if blood typing is bundled with the crossmatch order."
+        }
+      ]
+    },
+    {
+      "row_id": 1451,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs ve (verikaasu) in cb-veion ; - Capillary blood bcs prefix cb- ; ion (electrolytes) omitted because no Gas and electrolytes panel - Capillary blood candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks Gas and electrolytes panel - Capillary blood to represent the ion component."
+        }
+      ]
+    },
+    {
+      "row_id": 1452,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vekapak (verikaasupaketti) in cb-vekapak ; - Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1453,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs LongName E -Veriryhmä, ABO ja Rh and aborh ; [Type] bcs blood group typing ; in Blood bcs standard LOINC system for Finnish E- blood group codes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1454,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs veriryhmä,abojarh ; [Type] bcs blood group typing ; in Blood bcs standard LOINC system for Finnish e- blood group codes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1455,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs veriryhmä,abojarh(neuvola) ; [Type] bcs blood group typing ; in Blood bcs maternal blood sample (neuvola) with prefix e-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1456,
+      "omop_concept_id": "46236098",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood by Confirmatory method",
+      "reasoning": "ABO and Rh group bcs veriryhmä ; [Type] bcs blood group typing ; in Blood bcs prefix e- ; by Confirmatory method bcs tarkistus (verification check)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003694",
+          "reason": "Plain ABO and Rh group [Type] in Blood if tarkistus is mapped without the confirmatory method qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 1457,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs veriryhmäjarh ; [Type] bcs blood group typing ; in Blood bcs standard LOINC system for Finnish e- blood group codes",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1458,
+      "omop_concept_id": "46236098",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood by Confirmatory method",
+      "reasoning": "ABO and Rh group bcs vr (veriryhmä) in e-vrtark ; [Type] bcs blood group typing ; in Blood bcs prefix e- ; by Confirmatory method bcs tark (tarkistus)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003694",
+          "reason": "Plain ABO and Rh group [Type] in Blood if tarkistus is mapped without the confirmatory method qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 1459,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "li-vara is a reserve/backup cerebrospinal fluid sample storage code (varanäyte), not a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1460,
+      "omop_concept_id": "3039402",
+      "omop_concept_name": "Gas panel - Mixed venous blood",
+      "reasoning": "Gas panel bcs veka (verikaasu) in mb-vekaion ; - Mixed venous blood bcs prefix mb- ; ion (electrolytes) omitted because no mixed venous gas and electrolytes panel candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40492414",
+          "reason": "SNOMED Measurement of blood gases in mixed venous blood specimen has 225,280 records, though LOINC is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 1461,
+      "omop_concept_id": "4064918",
+      "omop_concept_name": "Diabetes mellitus screening",
+      "reasoning": "Diabetes mellitus screening bcs dia (diabetes) + scr (screening) in pt-diascr ; patient-level test bcs prefix pt-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758528",
+          "reason": "LOINC Diabetes tracking panel is in LOINC, though tracking differs from screening (scr)."
+        }
+      ]
+    },
+    {
+      "row_id": 1462,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-vitascr indicates a patient-level vitamin screening panel, but no suitable laboratory vitamin screening panel concept is in the candidate list (Vitamin intake panel is dietary intake, and Serum vitamin measurement is specimen-specific and unpanelled).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1463,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-vscr is too abbreviated to confirm the analyte unambiguously without LongName, and if it denotes vitamin screening, no laboratory vitamin screening panel concept is in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1464,
+      "omop_concept_id": "3031203",
+      "omop_concept_name": "Blood pressure panel",
+      "reasoning": "Blood pressure panel bcs rr (Riva-Rocci) and LongName Verenpaine ; no specimen bcs physiological measurement",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4326744",
+          "reason": "SNOMED Blood pressure has 108.9M records if mapped as a single blood pressure concept rather than a LOINC panel."
+        }
+      ]
+    },
+    {
+      "row_id": 1465,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The abbreviation aitma in s-aitma cannot be reliably identified without LongName or values, and the candidate list offers only generic SNOMED autoantibody concepts or ANA Hep2 immunofluorescence.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1466,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-aitpara indicates a qualitative serum parasite test (para + POS 6%, NEG 71%), but the candidate list contains only individual parasite species antibodies and no general parasite antibody screen concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1467,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-extra is an extra/backup serum tube administrative code, not a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1468,
+      "omop_concept_id": "1175553",
+      "omop_concept_name": "Vedolizumab and Vedolizumab Ab panel [Mass/volume] - Serum or Plasma",
+      "reasoning": "Vedolizumab and Vedolizumab Ab panel bcs vedol (vedolitsumabi) + pa (paketti/panel) in s-vedolpa ; [Mass/volume] bcs standard drug and antibody level reporting ; - Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1469,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-verikoh is an unidentifiable/administrative local code without LongName, values, or matching candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1470,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-veriläh appears to be a blood bank referral/dispatch administrative code (verilähete) without LongName, values, or matching candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1471,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-vet-koh is an unidentifiable/administrative local code without LongName, values, or matching candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1472,
+      "omop_concept_id": "3001729",
+      "omop_concept_name": "Color of Synovial fluid",
+      "reasoning": "Color bcs väri in sy-väri ; no property bracket in LOINC ; of Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1473,
+      "omop_concept_id": "3021269",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Other stain",
+      "reasoning": "Microscopic observation [Identifier] bcs tissue staining evaluation in ts-värj ; in Tissue bcs prefix ts- ; by Other stain bcs värj (värjäys) with no specific stain named",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "Hematoxylin and eosin stain is the most common routine tissue stain (49,040 records) if the generic code defaults to H&E."
+        }
+      ]
+    },
+    {
+      "row_id": 1474,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs veri (blood/hemoglobin) in u-veri-ou ; [Presence] bcs suffix -o and NEG 72% ; in Urine bcs prefix u- ; no method stated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip if performed by dipstick, though no method is stated in u-veri-ou."
+        }
+      ]
+    },
+    {
+      "row_id": 1475,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs ve (verikaasu) + ion (ionit) in vb-veionos ; - Venous blood bcs prefix vb- ; trailing os unclear",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964699",
+          "reason": "Gas and electrolytes point of care panel - Venous blood if trailing os denotes osasto (ward POC)."
+        }
+      ]
+    },
+    {
+      "row_id": 1476,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs vekaas (verikaasu) in vb-vekaasl ; - Venous blood bcs prefix vb- ; trailing l unclear",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259993",
+          "reason": "Gas and Lactate panel - Venous blood if trailing l stands for lactate."
+        },
+        {
+          "omop_concept_id": "3966454",
+          "reason": "Gas and electrolytes panel - Venous blood if trailing l stands for laaja (extended)."
+        }
+      ]
+    },
+    {
+      "row_id": 1477,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs vekaas (verikaasu) in vb-vekaast ; - Venous blood bcs prefix vb- ; trailing t unclear",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1478,
+      "omop_concept_id": "1259993",
+      "omop_concept_name": "Gas and Lactate panel - Venous blood",
+      "reasoning": "Gas and Lactate panel bcs veka (verikaasu) + cg4 (i-STAT CG4+ blood gas and lactate cartridge) in vb-vekacg4 ; - Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000991",
+          "reason": "Plain Gas panel - Venous blood if lactate is not reported under this panel code."
+        }
+      ]
+    },
+    {
+      "row_id": 1479,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (verikaasu) + ion (ionit) in vb-vekaion ; - Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1480,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs veka (verikaasu) + pkt (paketti) in vb-vekapkt ; - Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1481,
+      "omop_concept_id": "3005833",
+      "omop_concept_name": "Gas panel - Blood",
+      "reasoning": "Gas panel bcs vekapak1 (verikaasupaketti 1) ; - Blood bcs blood gas panel with no arterial/venous/capillary specimen stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1482,
+      "omop_concept_id": "3005833",
+      "omop_concept_name": "Gas panel - Blood",
+      "reasoning": "Gas panel bcs vekapak4 (verikaasupaketti 4) ; - Blood bcs blood gas panel with no arterial/venous/capillary specimen stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1483,
+      "omop_concept_id": "3044649",
+      "omop_concept_name": "Blood type and Indirect antibody screen panel - Blood",
+      "reasoning": "Blood type and Indirect antibody screen panel bcs veriryh (veriryhmä) + va (vasta-aineet) in veriryh+va ; - Blood bcs blood typing specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1484,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs veriryhmä,abojarh,punasoluista ; [Type] bcs blood group typing ; in Blood bcs standard LOINC system for RBC ABO/Rh typing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1485,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs veriryhmäjarh ; [Type] bcs blood group typing ; in Blood bcs standard LOINC system for blood grouping",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1486,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs veriryhmäjarh,spr ; [Type] bcs blood group typing ; in Blood bcs standard LOINC system for blood grouping (spr = Finnish Red Cross lab)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1487,
+      "omop_concept_id": "3044640",
+      "omop_concept_name": "Blood type and Crossmatch panel - Blood",
+      "reasoning": "Blood type and Crossmatch panel bcs veriryhmätarkistus/sopivuuskoe ; - Blood bcs blood typing and crossmatch",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236098",
+          "reason": "Confirmatory ABO and Rh typing alone if crossmatch is ordered separately."
+        },
+        {
+          "omop_concept_id": "3004592",
+          "reason": "Major crossmatch alone if blood group verification is not reported under this code."
+        }
+      ]
+    },
+    {
+      "row_id": 1488,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in vieri-crp ; [Mass/volume] bcs value_deciles [2..77] and BELOW 11% (mg/L) ; in Serum, Plasma or Blood bcs no specific specimen prefix ; by Rapid immunoassay bcs vieri (vieritesti/POC rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051387",
+          "reason": "C reactive protein [Mass/volume] in Capillary blood has 164,060 records if POC CRP is specifically capillary."
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood without the Rapid immunoassay method qualifier."
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "C reactive protein [Mass/volume] in Serum or Plasma has 19.5M records if mapped to standard CRP."
+        }
+      ]
+    },
+    {
+      "row_id": 1489,
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in vieri-inr and UNIT inr and deciles [0.9..1.4] ; in Blood bcs POC whole blood test (vieri) with no capillary qualifier stated ; by Coagulation assay bcs standard INR method",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051593",
+          "reason": "INR in Capillary blood by Coagulation assay if POC INR is specifically capillary blood."
+        }
+      ]
+    },
+    {
+      "row_id": 1490,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs virtsam. and UNIT ml ; of 24 hour Urine bcs virtsam. (urine) and deciles [460..2900] mL fitting 24-hour collection (no un-timed urine volume candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Collection duration (24h) is inferred from the value distribution rather than stated in virtsam."
+        }
+      ]
+    },
+    {
+      "row_id": 1491,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs virtsamärä? (virtsamäärä) and UNIT ml ; of 24 hour Urine bcs virtsa (urine) and deciles [1050..3000] mL fitting 24-hour collection (no un-timed urine volume candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Collection duration (24h) is inferred from the value distribution rather than stated in virtsamärä?"
+        }
+      ]
+    },
+    {
+      "row_id": 1492,
+      "omop_concept_id": "3012565",
+      "omop_concept_name": "Volume of 24 hour Urine",
+      "reasoning": "Volume bcs virtsamäärä and UNIT ml ; of 24 hour Urine bcs virtsa (urine) and deciles [1100..3160] mL fitting 24-hour collection (no un-timed urine volume candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Collection duration (24h) is inferred from the value distribution rather than stated in virtsamäärä."
+        }
+      ]
+    },
+    {
+      "row_id": 1493,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "vitascreen appears to be a vitamin screening panel, but no suitable laboratory vitamin screening panel concept is in the candidate list (Vitamin intake panel is dietary intake, and Serum vitamin measurement is specimen-specific and unpanelled).",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Of the 53 rows in group 32, 41 were mapped—primarily blood gas panels across arterial, venous, mixed venous, capillary, and unspecified blood; ABO/Rh blood grouping and crossmatch codes (including confirmatory typing for `e-veriryhmä,tarkistus` and `e-vrtark`, and the i-STAT CG4+ gas+lactate panel for `vb-vekacg4`); blood cultures; POC CRP and INR; synovial/body fluid color; urine hemoglobin; tissue staining; vedolizumab+Ab panel; blood pressure; diabetes screening; and 24-hour urine volumes. Twelve rows were left unmapped: six specimen/administrative codes (`b-edta`, `li-vara`, `s-extra`, `s-verikoh`, `s-veriläh`, `s-vet-koh`), three vitamin screening codes (`pt-vitascr`, `pt-vscr`, `vitascreen`) where the search returned dietary `Vitamin intake panel` instead of a lab screening panel, `s-aitma` (ambiguous abbreviation without LongName), and `s-aitpara` (qualitative parasite screen lacking a general parasite antibody candidate—only individual species were retrieved). Candidate gaps also reduced certainty for `cb-veion` and `mb-vekaion` (no capillary or mixed venous gas+electrolytes panel candidates) and `virtsam.`/`virtsamärä?`/`virtsamäärä` (no untimed urine volume concept)."
+}

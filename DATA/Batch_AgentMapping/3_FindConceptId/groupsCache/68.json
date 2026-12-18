@@ -1,0 +1,307 @@
+{
+  "rows": [
+    {
+      "row_id": 3165,
+      "omop_concept_id": "3011166",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi Ab bcs LongName 'Li-Borrelia, vasta-aineet' and TEST_NAME 'li-borrab' ; [Presence] bcs value_missing_p 100 and test_outcome N[703];A[9] with no quantitative CSF Ab concept in candidates ; in Cerebral spinal fluid bcs prefix 'li-' and prefix_meaning 'Cerebrospinal fluid'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "645824",
+          "reason": "Generic [Measurement] concept (in_target FALSE) if li-borrab represents an order or unspecified quantitative/qualitative assay"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No [Units/volume] in Cerebral spinal fluid candidate exists in the table if quantitative units were omitted in this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 3166,
+      "omop_concept_id": "3012952",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName 'Li-Borrelia, IgG-vasta-aineet' and TEST_NAME 'li-borrabg' ; [Presence] bcs pos_neg_p shows 50% POS/NEG and no [Units/volume] in CSF candidate is available ; in Cerebral spinal fluid bcs prefix 'li-' and prefix_meaning 'Cerebrospinal fluid'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "648561",
+          "reason": "Generic [Measurement] concept (in_target FALSE) given mixed qualitative (NEG 49%) and quantitative cutoff (BELOW 45%, reference_ranges [,3]) reporting"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Reference range [,3] and BELOW 45% suggest quantitative [Units/volume] in CSF, which is absent from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 3167,
+      "omop_concept_id": "3011050",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Presence] in Cerebral spinal fluid",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName 'Li-Borrelia, IgM-vasta-aineet' and TEST_NAME 'li-borrabm' ; [Presence] bcs pos_neg_p shows 58% NEG and no [Units/volume] in CSF candidate is available ; in Cerebral spinal fluid bcs prefix 'li-' and prefix_meaning 'Cerebrospinal fluid'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "645509",
+          "reason": "Generic [Measurement] concept (in_target FALSE) given mixed qualitative (NEG 58%) and quantitative cutoff (BELOW 37%, reference_ranges [,3]) reporting"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Reference range [,3] and BELOW 37% suggest quantitative [Units/volume] in CSF, which is absent from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 3168,
+      "omop_concept_id": "3020616",
+      "omop_concept_name": "Bordetella pertussis Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis Ab bcs LongName 'S -Bordetella pertussis, vasta-aineet' and TEST_NAME 's-bopeab' ; [Units/volume] bcs no qualitative suffix or POS/NEG dominance (pos_neg_p <1%) so standard quantitative antibody property applies ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023593",
+          "reason": "Qualitative [Presence] if s-bopeab is reported qualitatively or as a text summary"
+        },
+        {
+          "omop_concept_id": "646044",
+          "reason": "Generic [Measurement] concept (in_target FALSE) if s-bopeab is an order/umbrella code with 100% missing numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 3169,
+      "omop_concept_id": "3025149",
+      "omop_concept_name": "Bordetella pertussis IgA Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgA Ab bcs LongName 'S -Bordetella pertussis, IgA-vasta-aineet' and TEST_NAME 's-bopeaba' ; [Units/volume] bcs UNIT 'iu/ml', value_deciles [1.3..23], and reference_ranges [,10] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3170,
+      "omop_concept_id": "3025149",
+      "omop_concept_name": "Bordetella pertussis IgA Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgA Ab bcs LongName 'S -Bordetella pertussis, IgA-vasta-aineet' and TEST_NAME 's-bopeaba' ; [Units/volume] bcs ABOVE+BELOW 57% (>=50%), value_deciles [3..44], and reference_ranges [0,12] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3171,
+      "omop_concept_id": "3026048",
+      "omop_concept_name": "Bordetella pertussis IgG Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgG Ab bcs LongName 'S -Bordetella pertussis, IgG-vasta-aineet' and TEST_NAME 's-bopeabg' ; [Units/volume] bcs UNIT 'iu/ml', value_deciles [1.3..91], and reference_ranges [,40] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3172,
+      "omop_concept_id": "3026048",
+      "omop_concept_name": "Bordetella pertussis IgG Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgG Ab bcs LongName 'S -Bordetella pertussis, IgG-vasta-aineet' and TEST_NAME 's-bopeabg' ; [Units/volume] bcs ABOVE+BELOW 79% (>=50%), value_deciles [10..5900], and reference_ranges [0,40] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3173,
+      "omop_concept_id": "3026883",
+      "omop_concept_name": "Bordetella pertussis IgM Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgM Ab bcs LongName 'S -Bordetella pertussis, IgM-vasta-aineet' and TEST_NAME 's-bopeabm' ; [Units/volume] bcs BELOW 62% (>=50%), value_deciles [1..1900], and reference_ranges [,1.1] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Missing unit with mixed value magnitudes (1..1900) vs reference range [,1.1] suggests heterogeneous arbitrary/index units"
+        }
+      ]
+    },
+    {
+      "row_id": 3174,
+      "omop_concept_id": "3025090",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs LongName 'S -Borrelia, vasta-aineet' and TEST_NAME 's-borrab' ; [Units/volume] bcs quantitative reference_ranges [0,2.1] and minimal POS/NEG (<1%) ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004072",
+          "reason": "Most commonly used [Presence] concept (2.3M records) if s-borrab is reported qualitatively in text"
+        },
+        {
+          "omop_concept_id": "3044883",
+          "reason": "Borrelia burgdorferi IgG+IgM Ab [Units/volume] in Serum if the total Ab assay specifically measures combined IgG+IgM"
+        },
+        {
+          "omop_concept_id": "646918",
+          "reason": "Generic [Measurement] concept (in_target FALSE) if s-borrab acts as an order/parent code with 99.92% missing values"
+        }
+      ]
+    },
+    {
+      "row_id": 3175,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName 'S -Borrelia, IgG-vasta-aineet' and TEST_NAME 's-borrabg' ; [Units/volume] bcs UNIT 'au/ml', value_deciles [8.4..140], and reference_ranges [0,10] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3176,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName 'S -Borrelia, IgG-vasta-aineet' and TEST_NAME 's-borrabg' ; [Units/volume] bcs UNIT 'responseequivalent/ml', value_deciles [10..39], and reference_ranges [,9] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3177,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName 'S -Borrelia, IgG-vasta-aineet' and TEST_NAME 's-borrabg' ; [Units/volume] bcs UNIT 'ru/ml', value_deciles [6..118.3], and reference_ranges [,10] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3178,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs LongName 'S -Borrelia, IgG-vasta-aineet' and TEST_NAME 's-borrabg' ; [Units/volume] bcs ABOVE+BELOW 51% (>=50%), value_deciles [10..47], and reference_ranges [0,9]/[0,10] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020518",
+          "reason": "Qualitative [Presence] if the 44% POS/NEG records represent the primary reporting mode in labs without numeric units"
+        }
+      ]
+    },
+    {
+      "row_id": 3179,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName 'S -Borrelia, IgM-vasta-aineet' and TEST_NAME 's-borrabm' ; [Units/volume] bcs UNIT 'au/ml', value_deciles [3.2..57.2], and reference_ranges [0,18] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3180,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName 'S -Borrelia, IgM-vasta-aineet' and TEST_NAME 's-borrabm' ; [Units/volume] bcs UNIT 'responseequivalent/ml', value_deciles [10..24], and reference_ranges [,9] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3181,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName 'S -Borrelia, IgM-vasta-aineet' and TEST_NAME 's-borrabm' ; [Units/volume] bcs UNIT 'ru/ml', value_deciles [3.3..34.8], and reference_ranges [,18] ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3182,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs LongName 'S -Borrelia, IgM-vasta-aineet' and TEST_NAME 's-borrabm' ; [Units/volume] bcs value_deciles [10..31], reference_ranges [0,9], H[423] flags, and POS+NEG 60% (<80%) ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021623",
+          "reason": "Qualitative [Presence] given POS+NEG 60% and 97.95% missing numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 3183,
+      "omop_concept_id": "3016888",
+      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgG Ab bcs TEST_NAME 's-borrelia,iggvasta-aineet' ; [Units/volume] bcs quantitative reference_ranges [0,4], BELOW 40% / ABOVE 3%, and POS+NEG 17% (<80%) ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020518",
+          "reason": "Qualitative [Presence] if results without units are treated primarily as qualitative"
+        }
+      ]
+    },
+    {
+      "row_id": 3184,
+      "omop_concept_id": "3008230",
+      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi IgM Ab bcs TEST_NAME 's-borrelia,igmvasta-aineet' ; [Units/volume] bcs quantitative reference_ranges [0,18], BELOW 15% / ABOVE 1%, and POS+NEG 39% (<80%) ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021623",
+          "reason": "Qualitative [Presence] given 39% POS/NEG and 100% missing numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 3185,
+      "omop_concept_id": "3025090",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME 's-borrelia,vasta-aineet' ; [Units/volume] bcs no qualitative suffix or POS/NEG evidence so standard quantitative antibody property applies ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004072",
+          "reason": "Qualitative [Presence] (2.3M records) if reported qualitatively in text"
+        },
+        {
+          "omop_concept_id": "646918",
+          "reason": "Generic [Measurement] concept (in_target FALSE) if this is an order/parent code"
+        }
+      ]
+    },
+    {
+      "row_id": 3186,
+      "omop_concept_id": "3031270",
+      "omop_concept_name": "Borrelia burgdorferi C6 Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi C6 Ab bcs TEST_NAME 's-borreliaburgdorferi,c6vasta-aineet' ; [Units/volume] bcs no qualitative suffix and POS+NEG 20% (<80%) so standard quantitative antibody property applies ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761025",
+          "reason": "Qualitative [Presence] (21,440 records) given 100% missing numeric values, A[78] flags, and POS 12% / NEG 8%"
+        }
+      ]
+    },
+    {
+      "row_id": 3187,
+      "omop_concept_id": "3004072",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Presence] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME 's-borreliaburgdorferi,jatkotutkimus' ; [Presence] bcs 'jatkotutkimus' (confirmatory follow-up test) with 100% missing numeric values and POS 2% ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024784",
+          "reason": "Borrelia burgdorferi Ab [Interpretation] in Serum if the confirmatory test outputs an interpretive summary"
+        },
+        {
+          "omop_concept_id": "646918",
+          "reason": "Generic [Measurement] concept (in_target FALSE) if jatkotutkimus is a confirmatory panel/order code"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks an Immunoblot total Ab concept (Borrelia burgdorferi Ab [Presence] in Serum by Immunoblot) which jatkotutkimus typically represents"
+        }
+      ]
+    },
+    {
+      "row_id": 3188,
+      "omop_concept_id": "3025090",
+      "omop_concept_name": "Borrelia burgdorferi Ab [Units/volume] in Serum",
+      "reasoning": "Borrelia burgdorferi Ab bcs TEST_NAME 's-borreliaburgdorferi,vasta-aineet' ; [Units/volume] bcs no qualitative suffix or POS/NEG evidence so standard quantitative antibody property applies ; in Serum bcs prefix 's-' and prefix_meaning 'Serum'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004072",
+          "reason": "Qualitative [Presence] (2.3M records) if reported qualitatively in text"
+        },
+        {
+          "omop_concept_id": "646918",
+          "reason": "Generic [Measurement] concept (in_target FALSE) if this is an order/parent code"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 24 rows in group 68 (*Borrelia burgdorferi* and *Bordetella pertussis* serology) were mapped. Rows with explicit units (`iu/ml`, `au/ml`, `responseequivalent/ml`, `ru/ml`) or clear censored numeric distributions (`s-bopeaba`, `s-bopeabg`, `s-bopeabm`, `s-borrabg`, `s-borrabm`, `s-borrelia,iggvasta-aineet`, `s-borrelia,igmvasta-aineet`) mapped cleanly to serum `[Units/volume]` concepts without adding unstated methods. Several gaps in the candidate list and ambiguities remain: (1) for CSF *Borrelia* IgG and IgM (`3166`, `3167`), `reference_ranges` (`[,3]`) and `BELOW` percentages (45%, 37%) show quantitative reporting alongside `NEG`, yet no `[Units/volume] in Cerebral spinal fluid` candidate was retrieved, forcing fallback to `[Presence]` (`3012952`, `3011050`) with low certainty; (2) `s-borreliaburgdorferi,jatkotutkimus` (`3187`) denotes a confirmatory/follow-up assay (typically immunoblot), which the earlier guess missed (`Borrelia burgdorferi Ab in Serum`), and no total-Ab immunoblot concept was in the candidate pool; (3) umbrella/total antibody codes (`3165`, `3168`, `3174`, `3185`, `3188`) frequently have ~100% missing values in Kanta because they often act as order/panel headers or carry free-text comments."
+}

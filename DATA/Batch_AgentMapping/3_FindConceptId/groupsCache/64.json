@@ -1,0 +1,415 @@
+{
+  "rows": [
+    {
+      "row_id": 2958,
+      "omop_concept_id": "3030558",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs TEST_NAME '-cmvnh' and LongName '-Cytomegalovirus, nukleiinihappo (kvant)' ; [Units/volume] (viral load) bcs LongName '(kvant)' and pos_neg_p 'BELOW 59%' indicating quantitative viral load (commonly IU/ml in Finland) with no unit recorded ; in Specimen bcs leading '-' prefix with no specimen stated ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo' nucleic acid amplification",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033230",
+          "reason": "Same component and specimen in [#/volume] (copies/ml) instead of [Units/volume], since UNIT is missing on this row"
+        }
+      ]
+    },
+    {
+      "row_id": 2959,
+      "omop_concept_id": "3020229",
+      "omop_concept_name": "Cytomegalovirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs TEST_NAME '-cmvnho' and LongName '-Cytomegalovirus, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', value_missing_p 99.59, and pos_neg_p 'POS 10%, NEG 58%' ; in Specimen bcs leading '-' prefix with no specimen stated ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo' nucleic acid amplification",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2960,
+      "omop_concept_id": "3000453",
+      "omop_concept_name": "Epstein Barr virus DNA [#/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs TEST_NAME '-ebvnh' and LongName '-Epstein-Barrin virus, nukleiinihappo (kvant)' ; [#/volume] (viral load) bcs LongName '(kvant)' and pos_neg_p 'BELOW 57%' indicating quantitative viral load with no unit recorded (in-target candidate with 365,840 records) ; in Specimen bcs leading '-' prefix with no specimen stated ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "648911",
+          "reason": "Out-of-target [Units/volume] (IU/ml) equivalent if reported in international units rather than copies/ml, as UNIT is missing"
+        }
+      ]
+    },
+    {
+      "row_id": 2961,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has the right analyte and scale: TEST_NAME '-hhpvnho' and LongName '-Papilloomavirus, nukleiinihappo, suuren riskin (kval)' with pos_neg_p 'POS 33%, NEG 59%' specify a single qualitative high-risk HPV result in unspecified Specimen, whereas candidates only offer general HPV DNA [Presence] in Specimen (3029511) or Cervix genotype panels/subsets (36031337, 42870370)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2962,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs TEST_NAME '-hmpvnho' and LongName '-Humaani metapneumovirus, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'POS 1%, NEG 89%' ; in Specimen bcs leading '-' prefix with no specimen stated ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2963,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs TEST_NAME '-hpvnho' and LongName '-Papilloomavirus, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', value_missing_p 100, and pos_neg_p 'POS 10%, NEG 47%' ; in Specimen bcs leading '-' prefix with no specimen stated ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2964,
+      "omop_concept_id": "3035069",
+      "omop_concept_name": "Herpes simplex virus 1 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 1 DNA bcs TEST_NAME '-hsv1nho' ; [Presence] bcs '-o' suffix, value_missing_p 100, and pos_neg_p 'POS 18%, NEG 79%' ; in Specimen bcs leading '-' prefix with no specimen stated ; by NAA with probe detection bcs 'nh' nucleic acid amplification",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2965,
+      "omop_concept_id": "3019978",
+      "omop_concept_name": "Herpes simplex virus 2 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 2 DNA bcs TEST_NAME '-hsv2nho' ; [Presence] bcs '-o' suffix, value_missing_p 100, and pos_neg_p 'POS 9%, NEG 87%' ; in Specimen bcs leading '-' prefix with no specimen stated ; by NAA with probe detection bcs 'nh' nucleic acid amplification",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2966,
+      "omop_concept_id": "3007543",
+      "omop_concept_name": "Herpes simplex virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes simplex virus DNA bcs TEST_NAME '-hsvnho' and LongName '-Herpes simplex -virus, nukleiinihappo (kval)' without specifying 1+2 ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'POS 20%, NEG 49%' ; in Specimen bcs leading '-' prefix with no specimen stated ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028369",
+          "reason": "Herpes simplex virus 1+2 DNA [Presence] if the assay explicitly covers HSV-1 and HSV-2 together"
+        },
+        {
+          "omop_concept_id": "43534011",
+          "reason": "Herpes simplex virus DNA [Identifier] if non-POS/NEG records (31%) report HSV-1 vs HSV-2 typing"
+        }
+      ]
+    },
+    {
+      "row_id": 2967,
+      "omop_concept_id": "3042596",
+      "omop_concept_name": "Human coronavirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus RNA bcs TEST_NAME '-koronho' and LongName '-Humaani koronavirus (muu kuin SARS-koronavirus-2), nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'POS 2%, NEG 82%' ; in Specimen bcs leading '-' prefix with no specimen stated ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2968,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs TEST_NAME '-lepnnho' and LongName '-Legionella pneumophila, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'POS <1%, NEG 86%' ; in Specimen bcs leading '-' prefix with no specimen stated ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2969,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs TEST_NAME '-papilloomavirus(hpv),nukleiinihappo(kval),suu' ; [Presence] bcs '(kval)' and value_missing_p 100 ; in Specimen bcs no Mouth/Oral HPV candidate exists in the candidate table so generic Specimen is the closest fit ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies ',suu' (Mouth/Oral specimen), which is more specific than generic 'Specimen'"
+        }
+      ]
+    },
+    {
+      "row_id": 2970,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has the right analyte: TEST_NAME '-povnh' is quantitative Polyomavirus nucleic acid in unspecified specimen (pos_neg_p only 'POS 7%, NEG 16%'), whereas candidates only contain individual species (BK virus 3050099, JC virus 3031287, SV40 3030415) or qualitative BK+JC [Presence] (1176173)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2971,
+      "omop_concept_id": "3031625",
+      "omop_concept_name": "Herpes virus 6 DNA [#/volume] (viral load) in Blood by NAA with probe detection",
+      "reasoning": "Herpes virus 6 DNA bcs TEST_NAME 'b-hhv6nh' and LongName 'B -Human herpesvirus-6 (HHV-6), nukleiinihappo (kvant)' ; [#/volume] (viral load) bcs LongName '(kvant)' and pos_neg_p 'BELOW 94%' with no unit recorded (HHV-6 viral load typically in copies/ml) ; in Blood bcs 'b-' prefix and prefix_meaning 'Blood' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3965815",
+          "reason": "Same component and specimen in [Units/volume] instead of [#/volume] if reported in IU/ml, since UNIT is absent"
+        }
+      ]
+    },
+    {
+      "row_id": 2972,
+      "omop_concept_id": "3020229",
+      "omop_concept_name": "Cytomegalovirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs TEST_NAME 'cytomegalovirus,nukleiinihappo' ; [Presence] bcs absence of '(kvant)' qualifier, value_missing_p 100, test_outcome 'N[7];A[34]' without H/L flags, and no BELOW limits ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030558",
+          "reason": "Quantitative [Units/volume] in Specimen if this unlabelled code represents a quantitative CMV NAT"
+        }
+      ]
+    },
+    {
+      "row_id": 2973,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs TEST_NAME 'cytomegalovirus,nukleiinihappo(kvant),plasmasta' ; [Units/volume] (viral load) bcs '(kvant)' with no unit recorded (standard CMV viral load unit in Finland is IU/ml, highest record_count 141,110) ; in Serum or Plasma bcs ',plasmasta' in TEST_NAME ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012381",
+          "reason": "Same component and specimen in [#/volume] (copies/ml) instead of [Units/volume] if an uncalibrated copies/ml assay was used"
+        }
+      ]
+    },
+    {
+      "row_id": 2974,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has the right analyte and scale: TEST_NAME 'hhpvnho' and analyte_meaning '-Papilloomavirus, nukleiinihappo, suuren riskin (kval)' with pos_neg_p 'POS 23%, NEG 49%' represent qualitative high-risk HPV in unspecified Specimen, whereas candidates only offer general HPV DNA [Presence] in Specimen (3029511) or Cervix genotype panels/subsets (36031337, 42870370)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2975,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs TEST_NAME 'hmpvnho' and analyte_meaning '-Humaani metapneumovirus, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, analyte_meaning '(kval)', and pos_neg_p 'POS 1%, NEG 98%' ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2976,
+      "omop_concept_id": "3011927",
+      "omop_concept_name": "Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs TEST_NAME 'li-cmvnho' and LongName 'Li-Cytomegalovirus, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'NEG 98%' ; in Cerebral spinal fluid bcs 'li-' prefix and prefix_meaning 'Cerebrospinal fluid' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2977,
+      "omop_concept_id": "3046896",
+      "omop_concept_name": "Herpes virus 6 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes virus 6 DNA bcs TEST_NAME 'li-hhv6nh' and LongName 'Li -Human herpesvirus-6 (HHV-6), nukleiinihappo (kvant)' ; [Presence] bcs pos_neg_p 'NEG 99%' (more than 80% POS+NEG outranks LongName '(kvant)') and value_missing_p 100 ; in Cerebral spinal fluid bcs 'li-' prefix and prefix_meaning 'Cerebrospinal fluid' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032233",
+          "reason": "Herpes virus 6 DNA [#/volume] if the test is actually quantitative per LongName '(kvant)' and negative results were textually reported"
+        }
+      ]
+    },
+    {
+      "row_id": 2978,
+      "omop_concept_id": "3046896",
+      "omop_concept_name": "Herpes virus 6 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes virus 6 DNA bcs TEST_NAME 'li-hhv6nho' and LongName 'Li-Human herpesvirus-6, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'NEG 98%' ; in Cerebral spinal fluid bcs 'li-' prefix and prefix_meaning 'Cerebrospinal fluid' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2979,
+      "omop_concept_id": "3023671",
+      "omop_concept_name": "Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 1 DNA bcs TEST_NAME 'li-hsv1nho' and LongName 'Li-Herpes simplex -virus 1, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'POS <1%, NEG 98%' ; in Cerebral spinal fluid bcs 'li-' prefix and prefix_meaning 'Cerebrospinal fluid' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2980,
+      "omop_concept_id": "3033564",
+      "omop_concept_name": "Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 2 DNA bcs TEST_NAME 'li-hsv2nho' and LongName 'Li-Herpes simplex -virus 2, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'POS <1%, NEG 98%' ; in Cerebral spinal fluid bcs 'li-' prefix and prefix_meaning 'Cerebrospinal fluid' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2981,
+      "omop_concept_id": "3008733",
+      "omop_concept_name": "Herpes simplex virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus DNA bcs TEST_NAME 'li-hsvnho' and LongName 'Li-Herpes simplex -virus, nukleiinihappo (kval)' without specifying 1+2 ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'POS 2%, NEG 94%' ; in Cerebral spinal fluid bcs 'li-' prefix and prefix_meaning 'Cerebrospinal fluid' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002781",
+          "reason": "Herpes simplex virus 1+2 DNA [Presence] in CSF if the local assay specifically detects HSV-1 and HSV-2"
+        }
+      ]
+    },
+    {
+      "row_id": 2982,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs TEST_NAME 'p-cmvnh' and LongName 'P -Cytomegalovirus, nukleiinihappo (kvant)' ; [Units/volume] (viral load) bcs UNIT 'iu/ml', value_deciles [42..3100], and reference_ranges 'AF[,20] AM[,20]' ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2983,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs TEST_NAME 'p-cmvnh' and LongName 'P -Cytomegalovirus, nukleiinihappo (kvant)' ; [Units/volume] (viral load) bcs UNIT 'u/ml' and value_deciles [100..4700] ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2984,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs TEST_NAME 'p-cmvnh' and LongName 'P -Cytomegalovirus, nukleiinihappo (kvant)' ; [Units/volume] (viral load) bcs LongName '(kvant)', pos_neg_p 'BELOW 83%', and reference_ranges 'AF[,20] AM[,20]' with no unit recorded (IU/ml is standard and highest record_count 141,110) ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012381",
+          "reason": "Same component and specimen in [#/volume] (copies/ml) instead of [Units/volume], since UNIT is missing on this row"
+        }
+      ]
+    },
+    {
+      "row_id": 2985,
+      "omop_concept_id": "3043849",
+      "omop_concept_name": "Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs TEST_NAME 'p-ebvnh' and LongName 'P -Epstein-Barrin virus, nukleiinihappo (kvant)' ; [Units/volume] (viral load) bcs UNIT 'iu/ml' and value_deciles [43..5827] ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2986,
+      "omop_concept_id": "3043849",
+      "omop_concept_name": "Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs TEST_NAME 'p-ebvnh' and LongName 'P -Epstein-Barrin virus, nukleiinihappo (kvant)' ; [Units/volume] (viral load) bcs UNIT 'u/ml' and value_deciles [50..35000] ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2987,
+      "omop_concept_id": "3050079",
+      "omop_concept_name": "Epstein Barr virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs TEST_NAME 'p-ebvnh' and LongName 'P -Epstein-Barrin virus, nukleiinihappo (kvant)' ; [#/volume] (viral load) bcs LongName '(kvant)' and pos_neg_p 'BELOW 94%' with no unit recorded (tie broken by largest record_count 86,920) ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043849",
+          "reason": "Same component and specimen in [Units/volume] (IU/ml), which is also commonly used in Finland when UNIT is missing"
+        }
+      ]
+    },
+    {
+      "row_id": 2988,
+      "omop_concept_id": "3018447",
+      "omop_concept_name": "Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs TEST_NAME 'p-hcvnh' and LongName 'P -Hepatiitti C -virus, nukleiinihappo (kvant)' ; [Units/volume] (viral load) bcs LongName '(kvant)', pos_neg_p 'BELOW 89%', and reference_ranges 'AF[,12] AM[,12]' matching IU/ml detection limit ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016770",
+          "reason": "Same component and specimen in [#/volume] if reported in copies/ml rather than IU/ml, since UNIT is empty"
+        }
+      ]
+    },
+    {
+      "row_id": 2989,
+      "omop_concept_id": "3021125",
+      "omop_concept_name": "Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs TEST_NAME 'p-hcvnho' and LongName 'P -Hepatiitti C-virus, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'POS 13%, NEG 85%' ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2990,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs TEST_NAME 'papillomavirus,nukleiinihappo(kval)' ; [Presence] bcs '(kval)' and value_missing_p 100 ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2991,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs TEST_NAME 'papilloomavirus(hpv),nukleiinihappo(kval)' ; [Presence] bcs '(kval)' and value_missing_p 100 ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2992,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has the right analyte: TEST_NAME 'polyoomavirus,nukleiinihappo' names Polyomavirus without specifying species or scale, whereas candidates only contain individual species (BK virus, JC virus, SV40) or BK+JC [Presence] (1176173)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2993,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has the right analyte: TEST_NAME 'povnh' and analyte_meaning 'Polyoomavirus, nukleiinihappo (kvant)' with pos_neg_p 'POS 12%, NEG 32%' specify quantitative Polyomavirus nucleic acid, whereas candidates only contain individual species (BK virus 3050099, JC virus 3031287, SV40 3030415) or qualitative BK+JC [Presence] (1176173)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2994,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs TEST_NAME 'pt-papahpv' and LongName 'Pt-Gynekologinen irtosolututkimus ja papilloomavirus, nukleiinihappo, suuren riskin (kval)' ; in Cervix bcs 'Gynekologinen irtosolututkimus' (gynecological/cervical cytology)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2995,
+      "omop_concept_id": "3032567",
+      "omop_concept_name": "Hepatitis B virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis B virus DNA bcs TEST_NAME 's-hbvnh' and LongName 'S -Hepatiitti B -virus, nukleiinihappo (kvant)' ; [Units/volume] (viral load) bcs LongName '(kvant)' and pos_neg_p 'BELOW 77%' with no unit recorded (IU/ml is standard for HBV DNA, highest record_count 944,520) ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027346",
+          "reason": "Same component and specimen in [#/volume] if reported in copies/ml rather than IU/ml, since UNIT is empty"
+        }
+      ]
+    },
+    {
+      "row_id": 2996,
+      "omop_concept_id": "3022058",
+      "omop_concept_name": "Hepatitis B virus DNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis B virus DNA bcs TEST_NAME 's-hbvnho' and LongName 'S -Hepatiitti B -virus, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'POS 2%, NEG 95%, BELOW 2%' ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2997,
+      "omop_concept_id": "3018447",
+      "omop_concept_name": "Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs TEST_NAME 's-hcvnh' and LongName 'S -Hepatiitti C -virus, nukleiinihappo (kvant)' ; [Units/volume] (viral load) bcs LongName '(kvant)' and pos_neg_p 'POS 7%, NEG 38%, BELOW 30%' with no unit recorded (IU/ml is standard for HCV RNA, highest record_count 2,322,600) ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016770",
+          "reason": "Same component and specimen in [#/volume] if reported in copies/ml rather than IU/ml, since UNIT is empty"
+        }
+      ]
+    },
+    {
+      "row_id": 2998,
+      "omop_concept_id": "3021125",
+      "omop_concept_name": "Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs TEST_NAME 's-hcvnho' and LongName 'S -Hepatiitti C -virus, nukleiinihappo (kval)' ; [Presence] bcs '-o' suffix, LongName '(kval)', and pos_neg_p 'POS 15%, NEG 71%' ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2999,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has the right analyte: TEST_NAME 'u-povnh' and LongName 'U -Polyoomavirus, nukleiinihappo (kvant)' specify quantitative Polyomavirus nucleic acid in Urine, whereas Urine candidates only represent individual species (BK virus 3034629, JC virus 3032390, SV40 3031613)",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 64 (42 rows of viral and bacterial nucleic acid amplification tests), 36 rows were mapped and 6 rows were left unmapped due to gaps in the candidate list:\n\n- **Mapped cleanly**: Qualitative (`-nho` / `kval`) and quantitative (`-nh` / `kvant`) tests for CMV, EBV, HSV-1, HSV-2, generic HSV, HHV-6, hMPV, human coronavirus (non-SARS-CoV-2), *Legionella pneumophila*, HBV, HCV, general HPV, and the combined cervical cytology + high-risk HPV panel (`pt-papahpv` -> `3966445`).\n- **Notable data override**: Row 2977 (`li-hhv6nh`) has a `(kvant)` `LongName`, yet `pos_neg_p` is `NEG 99%` with `value_missing_p` 100%, so it was mapped to `[Presence]` (`3046896`) per the scale rule, with `[#/volume]` (`3032233`) noted as an alternative.\n- **Missing candidates / gaps**:\n  1. **High-risk HPV `[Presence]` in Specimen** (`-hhpvnho` row 2961, `hhpvnho` row 2974): candidates only contained general HPV `[Presence]` in Specimen (`3029511`) or Cervix-specific genotype panels/subsets (`36031337`, `42870370`).\n  2. **Polyomavirus viral load / genus-level NAT** (`-povnh` row 2970, `polyoomavirus,nukleiinihappo` row 2992, `povnh` row 2993, `u-povnh` row 2999): Finnish `PoVNh` codes cover polyomaviruses without naming a single species, whereas candidates only offered individual species (BK virus, JC virus, SV40) or qualitative BK+JC (`1176173`).\n  3. **Oral HPV specimen** (`-papilloomavirus(hpv),nukleiinihappo(kval),suu` row 2969): no `Mouth` / `Oral` HPV candidate was returned, so generic `Specimen` (`3029511`) was chosen with medium certainty.\n- **Quantitative rows without units**: Several quantitative viral load rows (`2958`, `2960`, `2971`, `2973`, `2984`, `2987`, `2988`, `2995`, `2997`) had `evidence_level = name` because censored `<threshold` results (`BELOW`) were not accompanied by a unit, leaving `[Units/volume]` vs `[#/volume]` ambiguous on individual rows (and for `2960` `-ebvnh`, the `[Units/volume]` candidate `648911` was `in_target = FALSE` with 0 records)."
+}

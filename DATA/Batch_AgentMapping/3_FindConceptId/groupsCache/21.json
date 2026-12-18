@@ -1,0 +1,338 @@
+{
+  "rows": [
+    {
+      "row_id": 864,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel bcs inrscv in -inrscvnho ; in Respiratory system specimen bcs no specimen stated in code prefix - though respiratory multiplex implied by viruses ; by NAA with probe detection bcs nho suffix and POS/NEG result reporting",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code has leading - with no explicit respiratory specimen and pos_neg_p shows POS 36%, NEG 62% rather than a pure panel order, but no Specimen-level or single-presence concept exists in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 865,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs ncov in -ncovnho ; [Presence] bcs o suffix and POS 4%, NEG 44% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "706163",
+          "reason": "Respiratory system specimen is the standard clinical sample for SARS-CoV-2 NAA and has higher record_count (16.8M vs 4.1M), though the code itself uses -"
+        }
+      ]
+    },
+    {
+      "row_id": 866,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for a respiratory bacteria DNA panel (-rbaktnho); available candidates are either broad-range Bacteria DNA [Presence] (1092116) or combined Respiratory pathogens DNA and RNA panels (37021212)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 867,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs rcom (respiratory combo) in -rcomnho with 100% missing numeric values ; in Respiratory system specimen bcs r in rcom ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "706162",
+          "reason": "Could be viral-only respiratory panel if rcom excludes bacteria"
+        }
+      ]
+    },
+    {
+      "row_id": 868,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs res in -resnho ; in Respiratory system specimen bcs res in code ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "706162",
+          "reason": "Could be viral-only respiratory panel if -resnho only targets respiratory viruses, especially given POS 11%, NEG 30%"
+        }
+      ]
+    },
+    {
+      "row_id": 869,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs resp in -respnho with 100% missing numeric values ; in Respiratory system specimen bcs resp in code ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "706162",
+          "reason": "Could be viral-only respiratory panel if -respnho targets only viruses"
+        }
+      ]
+    },
+    {
+      "row_id": 870,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rien in -riennho ; [Presence] bcs o suffix and NEG 92% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 871,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs riev in -rievnho ; [Presence] bcs o suffix and POS 8%, NEG 90% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 872,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rino/enterovirus in -rino/enterovirus,nho ; [Presence] bcs o suffix and NEG 92% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 873,
+      "omop_concept_id": "3005156",
+      "omop_concept_name": "Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus A RNA bcs rsva in -rsvanho ; [Presence] bcs o suffix and POS <1%, NEG 99% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 874,
+      "omop_concept_id": "3000108",
+      "omop_concept_name": "Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus B RNA bcs rsvb in -rsvbnho ; [Presence] bcs o suffix and POS <1%, NEG 99% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 875,
+      "omop_concept_id": "3965812",
+      "omop_concept_name": "Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton benhamiae (yellow) DNA bcs tben in -tbennho (closest available T. benhamiae candidate) ; [Presence] bcs o suffix and NEG 98% ; in Specimen bcs leading - ; by NAA with probe detection bcs nh in nho",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966285",
+          "reason": "Code -tbennho does not specify yellow vs African (Afr.) phenotype of Trichophyton benhamiae, and no unsplit T. benhamiae concept is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 876,
+      "omop_concept_id": "3965321",
+      "omop_concept_name": "Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton mentagrophytes DNA bcs tmen in -tmennho ; [Presence] bcs o suffix and NEG 98% ; in Specimen bcs leading - ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 877,
+      "omop_concept_id": "3965648",
+      "omop_concept_name": "Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton tonsurans DNA bcs tton in -ttonnho ; [Presence] bcs o suffix and NEG 98% ; in Specimen bcs leading - ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 878,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for zoonotic bacteria/pathogens DNA [Presence] (-zoonnho); individual species like Brucella or broad Bacteria DNA do not match this grouped zoonotic bacteria assay",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 879,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for an Enterovirus, Rhinovirus, and Respiratory syncytial virus RNA panel (enrirsvnho); available panels cover different organism combinations",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 880,
+      "omop_concept_id": "42868766",
+      "omop_concept_name": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Dientamoeba fragilis DNA bcs dien in f-diennho ; [Presence] bcs o suffix and POS 10%, NEG 82% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 881,
+      "omop_concept_id": "648704",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and Respiratory syncytial virus RNA panel bcs infrsv in infrsvnho ; - Specimen bcs no specimen stated in code (note: in_target is FALSE, gap in target) ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203320",
+          "reason": "In-target concept (13,580 records) if Upper respiratory specimen can be assumed for infrsvnho"
+        }
+      ]
+    },
+    {
+      "row_id": 882,
+      "omop_concept_id": "1988643",
+      "omop_concept_name": "Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Escherichia coli K1 DNA bcs ecol in li-ecolnho and CSF meningitis PCR panel context ; [Presence] bcs o suffix ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh in nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764159",
+          "reason": "Matches plain E. coli without K1 serotype qualifier, though it loses the Cerebral spinal fluid specimen"
+        },
+        {
+          "omop_concept_id": "21493348",
+          "reason": "Non-probe detection equivalent for CSF E. coli K1 DNA (8,850 records)"
+        }
+      ]
+    },
+    {
+      "row_id": 883,
+      "omop_concept_id": "1988744",
+      "omop_concept_name": "Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Listeria monocytogenes DNA bcs lmon in li-lmonnho ; [Presence] bcs o suffix ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh in nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493350",
+          "reason": "Non-probe detection equivalent (14,420 records) if assay uses melt-curve/non-probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 884,
+      "omop_concept_id": "1988730",
+      "omop_concept_name": "Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Neisseria meningitidis DNA bcs nmen in li-nmennho ; [Presence] bcs o suffix ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh in nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493351",
+          "reason": "Non-probe detection equivalent (14,420 records) if assay uses melt-curve/non-probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 885,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA bcs mers in mersnho ; [Presence] bcs o suffix ; in Respiratory system specimen bcs no specimen stated in code but no in-target Specimen concept exists ; by NAA with probe detection bcs nh in nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "647635",
+          "reason": "Uses unspecified Specimen matching lack of prefix, though it is out-of-target (FALSE) and uses non-probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 886,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no candidate for a respiratory bacteria DNA panel (resbaktnho); available candidates are broad-range Bacteria DNA [Presence] or combined DNA+RNA respiratory panels",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 887,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs resp in respnho ; in Respiratory system specimen bcs resp in code ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "706162",
+          "reason": "Could be viral-only respiratory panel if respnho targets only viruses"
+        }
+      ]
+    },
+    {
+      "row_id": 888,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rin/ent in rin/entnho ; [Presence] bcs o suffix and NEG 90% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 889,
+      "omop_concept_id": "3040684",
+      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Rhinovirus+Enterovirus RNA bcs rinoentero (10-char truncated code) ; [Presence] bcs POS 6%, NEG 94% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs standard method for Finnish rhinovirus+enterovirus testing (721,700 records)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091498",
+          "reason": "Generic Molecular genetics method without probe qualifier, since nho was truncated from the 10-character code"
+        },
+        {
+          "omop_concept_id": "3039534",
+          "reason": "Immunofluorescence antigen concept if not a nucleic acid test"
+        }
+      ]
+    },
+    {
+      "row_id": 890,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs rs in rsnho ; [Presence] bcs o suffix and POS <1%, NEG 2% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021152",
+          "reason": "Respiratory system specimen concept has higher record_count (1.53M vs 666k), though rsnho states no specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 891,
+      "omop_concept_id": "3005156",
+      "omop_concept_name": "Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus A RNA bcs rsva in rsvanho ; [Presence] bcs o suffix and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3965617",
+          "reason": "Respiratory system specimen concept if respiratory specimen is assumed despite no prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 892,
+      "omop_concept_id": "3000108",
+      "omop_concept_name": "Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus B RNA bcs rsvb in rsvbnho ; [Presence] bcs o suffix and POS 2%, NEG 98% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966646",
+          "reason": "Respiratory system specimen concept if respiratory specimen is assumed despite no prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 893,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs rsv in rsvnhho ; [Presence] bcs trailing o (nhho typo for nho) and POS 2%, NEG 96% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in nhho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021152",
+          "reason": "Respiratory system specimen concept has higher record_count (1.53M vs 666k), though rsvnhho states no specimen"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 26 of 30 rows in group 21, mostly qualitative nucleic acid (`-NhO`) microbiology assays and panels. Four rows were left unmapped because the candidate pool lacked matching analytes/panels: `-rbaktnho` (866) and `resbaktnho` (886) for respiratory bacteria DNA panels, `-zoonnho` (878) for zoonotic bacteria DNA, and `enrirsvnho` (879) for an Enterovirus+Rhinovirus+RSV RNA panel. Several earlier-pass guesses assumed `Respiratory specimen` on codes with no specimen prefix (or `-`), whereas `Specimen`-level LOINC concepts (e.g., `3040684`, `3044254`, `3005156`, `3000108`, `706170`) were available and better matched the codes; for `infrsvnho` (881), the matching `Specimen`-level concept (`648704`) is marked `in_target = FALSE` and should be flagged as a target gap. Other notable gaps in candidates include an unsplit `Trichophyton benhamiae` DNA concept for `-tbennho` (875, only yellow and Afr. subtypes available) and an unspecified `Specimen` probe-based concept for `MERS-CoV` (885)."
+}

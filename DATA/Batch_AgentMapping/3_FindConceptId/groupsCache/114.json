@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "row_id": 5094,
+      "omop_concept_id": "3008193",
+      "omop_concept_name": "Fungus identified in Specimen by Fungus stain",
+      "reasoning": "Fungus identified bcs sieni means fungus ; in Specimen bcs leading hyphen indicates unspecified specimen ; by Fungus stain bcs värjäys means stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091634",
+          "reason": "Could be [Presence] rather than identified if results are strictly positive or negative, though this drops the stain method"
+        }
+      ]
+    },
+    {
+      "row_id": 5095,
+      "omop_concept_id": "3008193",
+      "omop_concept_name": "Fungus identified in Specimen by Fungus stain",
+      "reasoning": "Fungus identified bcs -sienvr and LongName -Sieni, värjäys mean fungus ; in Specimen bcs leading hyphen indicates unspecified specimen ; by Fungus stain bcs värjäys means stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091634",
+          "reason": "Could be [Presence] rather than identified if results are strictly positive or negative, though this drops the stain method"
+        }
+      ]
+    },
+    {
+      "row_id": 5096,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs albumiini ; [Presence] bcs osoitus and unit estimate and deciles all 0 ; in Urine bcs virtsa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5097,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs albumiini ; [Presence] bcs osoitus and pos_neg_p POS 66%, NEG 26% and A[87] ; in Urine bcs virtsa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5098,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs unit e6/l and deciles 0.3 to 19.6 and ref ranges [0,10] ; in Urine bcs virtsa",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5099,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs epiteelisolut ; [#/volume] bcs unit e6/l and deciles 0.1 to 14.8 and ref ranges [,10] ; in Urine bcs virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5100,
+      "omop_concept_id": "3001355",
+      "omop_concept_name": "Fungus identified in Sputum by Culture",
+      "reasoning": "Fungus identified bcs sieni ; in Sputum bcs prefix ex- and yskös ; by Culture bcs viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5101,
+      "omop_concept_id": "40763794",
+      "omop_concept_name": "7-Aminoclonazepam [Presence] in Urine",
+      "reasoning": "7-Aminoclonazepam bcs klonatsepaamin(7acl) ; [Presence] bcs osoitus ; in Urine bcs virtsasta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761466",
+          "reason": "Confirmatory method is commonly used for 7-aminoclonazepam in urine, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5102,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieriöt ; [#/volume] bcs unit e6/l and deciles 0 to 1.12 and ref ranges [0,1] ; in Urine bcs virtsa ; by Automated count bcs no unmethoded Casts [#/volume] in Urine candidate exists and 0.13-0.14 step deciles fit automated flow cytometry",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code lieriöt,virtsa states no method; the plain LOINC concept Casts [#/volume] in Urine without a method was not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5103,
+      "omop_concept_id": "3030467",
+      "omop_concept_name": "Casts [#/volume] in Urine by Automated count",
+      "reasoning": "Casts bcs lieriöt ; [#/volume] bcs unit e6/l and deciles 0 to 0.96 and ref ranges [,1] ; in Urine bcs virtsasta ; by Automated count bcs no unmethoded Casts [#/volume] in Urine candidate exists and 0.13-0.14 step deciles fit automated flow cytometry",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code lieriöt,virtsasta states no method; the plain LOINC concept Casts [#/volume] in Urine without a method was not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5104,
+      "omop_concept_id": "3011069",
+      "omop_concept_name": "Methylphenidate [Presence] in Urine",
+      "reasoning": "Methylphenidate bcs metyylifenidaatin ; [Presence] bcs osoitus ; in Urine bcs virtsasta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034147",
+          "reason": "Confirmatory method is often used for urinary methylphenidate, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5105,
+      "omop_concept_id": "3008193",
+      "omop_concept_name": "Fungus identified in Specimen by Fungus stain",
+      "reasoning": "Fungus identified bcs sieni ; in Specimen bcs no specimen stated in the code ; by Fungus stain bcs värjäys means stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091634",
+          "reason": "Could be [Presence] rather than identified if results are strictly positive or negative, though this drops the stain method"
+        }
+      ]
+    },
+    {
+      "row_id": 5106,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus identified bcs sieni ; in Skin bcs prefix sk- and pintanäyte ; by Culture bcs viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5107,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus identified bcs sieni ; in Skin bcs prefix sk- ; by Culture bcs viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The Finnish name notes sisältää värjäyksen (includes stain), which is not captured by the culture-only LOINC concept"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 14 rows in group 114 were mapped using `in_target` LOINC concepts. Rows for urine albumin presence (`5096`, `5097`), urine epithelial cells (`5098`, `5099`), sputum fungal culture (`5100`), and superficial skin fungal culture (`5106`) matched cleanly with high certainty. A notable candidate gap affected rows `5102` and `5103` (`lieriöt,virtsa` and `lieriöt,virtsasta`): the plain method-free `Casts [#/volume] in Urine` concept was missing from the candidate table, forcing reliance on `Casts [#/volume] in Urine by Automated count` (`3030467`), although the quantized ~0.13-0.14 e6/l deciles suggest automated urine flow cytometry in practice. Similarly, for fungus stain rows (`5094`, `5095`, `5105`), the guess `Fungi [Presence] in Specimen by Stain` does not exist in the candidates, leaving a minor choice between `Fungus identified in Specimen by Fungus stain` (`3008193`) and the unmethoded `Fungus [Presence] in Specimen` (`1091634`). Finally, row `5107` bundles a stain with skin fungal culture (`sisältää värjäyksen`), which cannot be expressed in a single LOINC concept."
+}

@@ -1,0 +1,458 @@
+{
+  "rows": [
+    {
+      "row_id": 4454,
+      "omop_concept_id": "3025987",
+      "omop_concept_name": "Albumin [Presence] in Urine",
+      "reasoning": "Albumin bcs alb in TEST_NAME ; [Presence] bcs -o suffix and POS 12% NEG 88% in pos_neg_p ; in Urine bcs no specimen stated in the code, inferred from qualitative albumin testing practice",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046055",
+          "reason": "No specimen is stated in alb-o; Body fluid is an alternative if used for non-urine fluid dipsticks"
+        }
+      ]
+    },
+    {
+      "row_id": 4455,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 30 to 43 ; in Serum or Plasma bcs no specimen stated in the code, inferred from reference_ranges AF[34,45] AM[34,45] and values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4456,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 3 to 413 ; in Urine bcs no specimen stated in the code, inferred from reference_ranges AF[0,] AM[0,] and median 23 mg/l",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002000",
+          "reason": "No specimen prefix in TEST_NAME; generic Specimen concept if mixed fluids are included"
+        }
+      ]
+    },
+    {
+      "row_id": 4457,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs reference_ranges AF[39,46] AM[39,46] matching g/l ; in Serum or Plasma bcs no specimen stated in the code, inferred from reference_ranges 39 to 46",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4458,
+      "omop_concept_id": "3026692",
+      "omop_concept_name": "Albumin [Mass/volume] in Peritoneal fluid",
+      "reasoning": "Albumin bcs alb and LongName As-Albumiini ; [Mass/volume] bcs UNIT g/l and value_deciles 4 to 23.8 ; in Peritoneal fluid bcs as- prefix meaning Ascitic fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4459,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs unqualified bilirubiini in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and value_deciles 5 to 24 ; in Serum or Plasma bcs no specimen stated in the code, inferred from reference_ranges AF[5,25]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4460,
+      "omop_concept_id": "1616780",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Capillary blood",
+      "reasoning": "Bilirubin.total bcs bil and LongName cB-Bilirubiini ; [Moles/volume] bcs no unit in extract, Finnish standard SI unit for bilirubin is umol/l ; in Capillary blood bcs cb- prefix meaning Capillary blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4461,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs alb and LongName cU-Albumiini ; [Mass/time] bcs UNIT ug/min and reference_ranges AF[0,20] AM[0,20] ; in Urine collected for unspecified duration bcs cu- prefix meaning Collected urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4462,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs alb and LongName cU-Albumiini ; [Mass/time] bcs no unit in extract, inferred from cu- timed urine code, BELOW 16%, and reference_ranges AF[0,20] AM[0,20] ; in Urine collected for unspecified duration bcs cu- prefix meaning Collected urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012516",
+          "reason": "Missing UNIT; could be Mass/volume in Urine if reported as mg/l rather than ug/min"
+        }
+      ]
+    },
+    {
+      "row_id": 4463,
+      "omop_concept_id": "3027035",
+      "omop_concept_name": "Albumin [Mass/time] in 24 hour Urine",
+      "reasoning": "Albumin bcs alb and LongName dU-Albumiini ; [Mass/time] bcs UNIT mg/24h and value_deciles 7 to 1311 ; in 24 hour Urine bcs du- prefix meaning 24-hour urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4464,
+      "omop_concept_id": "3009413",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma --fasting",
+      "reasoning": "Insulin bcs insu and LongName fP-Insuliini ; [Units/volume] bcs UNIT mu/l and value_deciles 4 to 36 ; in Serum or Plasma --fasting bcs fp- prefix meaning Fasting plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4465,
+      "omop_concept_id": "3011958",
+      "omop_concept_name": "Ammonia [Moles/volume] in Plasma",
+      "reasoning": "Ammonia bcs nh4-ion and LongName fP-Ammonium-ioni ; [Moles/volume] bcs UNIT umol/l and value_deciles 17 to 93 ; in Plasma bcs fp- prefix meaning Fasting plasma (no --fasting Ammonia candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023183",
+          "reason": "Matches literal Ammonium ion wording of fP-Ammonium-ioni, though 0 OHDSI records vs 2.5M for Ammonia; neither has --fasting"
+        }
+      ]
+    },
+    {
+      "row_id": 4466,
+      "omop_concept_id": "3011958",
+      "omop_concept_name": "Ammonia [Moles/volume] in Plasma",
+      "reasoning": "Ammonia bcs nh4-ion and LongName fP-Ammonium-ioni ; [Moles/volume] bcs value_deciles 18 to 103 and reference_ranges AF[0,50] matching umol/l ; in Plasma bcs fp- prefix meaning Fasting plasma (no --fasting Ammonia candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023183",
+          "reason": "Matches literal Ammonium ion wording of fP-Ammonium-ioni, though 0 OHDSI records vs 2.5M for Ammonia; neither has --fasting"
+        }
+      ]
+    },
+    {
+      "row_id": 4467,
+      "omop_concept_id": "3009413",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma --fasting",
+      "reasoning": "Insulin bcs insu and LongName fS-Insuliini ; [Units/volume] bcs UNIT mu/l and value_deciles 4.8 to 22.9 ; in Serum or Plasma --fasting bcs fs- prefix meaning Fasting serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4468,
+      "omop_concept_id": "3024474",
+      "omop_concept_name": "Albumin [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Albumin bcs alb and LongName Li-Albumiini ; [Mass/volume] bcs UNIT mg/l and value_deciles 118 to 439 ; in Cerebral spinal fluid bcs li- prefix meaning Cerebrospinal fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4469,
+      "omop_concept_id": "3024474",
+      "omop_concept_name": "Albumin [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Albumin bcs alb and LongName Li-Albumiini ; [Mass/volume] bcs value_deciles 0.142 to 238 (mixed g/l and mg/l) and reference_ranges AF[90,290] AM[90,390] ; in Cerebral spinal fluid bcs li- prefix meaning Cerebrospinal fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4470,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs alb and analyte_meaning Albumiini ; [Mass/time] bcs UNIT ug/min and reference_ranges AM[0,20] ; in Urine collected for unspecified duration bcs nu- prefix meaning Night (morning) urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4471,
+      "omop_concept_id": "3050449",
+      "omop_concept_name": "Albumin [Mass/time] in Urine collected for unspecified duration",
+      "reasoning": "Albumin bcs alb and analyte_meaning Albumiini ; [Mass/time] bcs no unit in extract, inferred from nu- timed night urine, BELOW 21%, and reference_ranges AF[0,20] AM[0,20] ; in Urine collected for unspecified duration bcs nu- prefix meaning Night (morning) urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012516",
+          "reason": "Missing UNIT; could be Mass/volume in Urine if reported as mg/l"
+        }
+      ]
+    },
+    {
+      "row_id": 4472,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs alb and LongName P -Albumiini ; [Mass/volume] bcs UNIT g/l and value_deciles 25 to 41 ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4473,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs alb and LongName P -Albumiini ; [Mass/volume] bcs reference_ranges AF[36,45] AM[36,45] matching g/l ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4474,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 27 to 41 ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4475,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs bil and LongName P -Bilirubiini ; [Moles/volume] bcs UNIT umol/l and value_deciles 5 to 25 ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4476,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs bil and LongName P -Bilirubiini ; [Moles/volume] bcs BELOW 69% and reference_ranges AF[5,21] AM[5,21] matching umol/l ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4477,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs bil-kj and LongName P -Bilirubiinikonjugaatit ; [Moles/volume] bcs UNIT umol/l and value_deciles 3 to 25 ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4478,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs bil-kj and LongName P -Bilirubiinikonjugaatit ; [Moles/volume] bcs BELOW 86% and reference_ranges AF[0,5] AM[0,5] matching umol/l ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4479,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs unqualified bilirubiini in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and value_deciles 5 to 26 ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4480,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs bilirubiinikonjugaatit in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and value_deciles 3 to 28 ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4481,
+      "omop_concept_id": "3023091",
+      "omop_concept_name": "Interleukin 6 [Mass/volume] in Serum or Plasma",
+      "reasoning": "Interleukin 6 bcs il6 and LongName P -Interleukiini 6 ; [Mass/volume] bcs UNIT ng/l and value_deciles 3.1 to 197 ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4482,
+      "omop_concept_id": "3016244",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma",
+      "reasoning": "Insulin bcs insu and LongName P -Insuliini ; [Units/volume] bcs UNIT mu/l and value_deciles 4 to 153 ; in Serum or Plasma bcs p- prefix meaning Plasma (no fasting prefix)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4483,
+      "omop_concept_id": "3011958",
+      "omop_concept_name": "Ammonia [Moles/volume] in Plasma",
+      "reasoning": "Ammonia bcs nh4-ion and analyte_meaning Ammonium-ioni ; [Moles/volume] bcs UNIT umol/l and value_deciles 24 to 111 ; in Plasma bcs p- prefix meaning Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023183",
+          "reason": "Matches literal Ammonium ion wording of p-nh4-ion, though 0 OHDSI records vs 2.5M for Ammonia"
+        }
+      ]
+    },
+    {
+      "row_id": 4484,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealb and LongName P -Prealbumiini ; [Mass/volume] bcs UNIT g/l and value_deciles 0.09 to 0.3 ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4485,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealbumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 0.1 to 0.26 ; in Serum or Plasma bcs p- prefix meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4486,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealb and analyte_meaning Prealbumiini ; [Mass/volume] bcs UNIT g/l and value_deciles 0.11 to 0.31 ; in Serum or Plasma bcs no specimen stated in the code, inferred from reference_ranges AF[0.1,0.4] AM[0.1,0.4] and values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4487,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs alb and LongName S -Albumiini ; [Mass/volume] bcs UNIT g/l and value_deciles 34 to 45 ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4488,
+      "omop_concept_id": "3024561",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 38 to 46 ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4489,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs bil and LongName S -Bilirubiini ; [Moles/volume] bcs UNIT umol/l and value_deciles 5.6 to 22.3 ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4490,
+      "omop_concept_id": "3005772",
+      "omop_concept_name": "Bilirubin.conjugated [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.conjugated bcs bil-kj and LongName S -Bilirubiinikonjugaatit ; [Moles/volume] bcs UNIT umol/l and value_deciles 2.2 to 9 ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4491,
+      "omop_concept_id": "3045781",
+      "omop_concept_name": "Inhibin B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Inhibin B bcs inhibb and LongName S -Inhibiini B ; [Mass/volume] bcs UNIT ng/l and value_deciles 18 to 237 ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4492,
+      "omop_concept_id": "3045781",
+      "omop_concept_name": "Inhibin B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Inhibin B bcs inhibb and LongName S -Inhibiini B ; [Mass/volume] bcs ABOVE 1% BELOW 93% confirming quantitative result, Finnish SI standard is ng/l ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009325",
+          "reason": "Missing UNIT; could be Units/volume if not reported in mass concentration ng/l"
+        }
+      ]
+    },
+    {
+      "row_id": 4493,
+      "omop_concept_id": "3016244",
+      "omop_concept_name": "Insulin [Units/volume] in Serum or Plasma",
+      "reasoning": "Insulin bcs insu and LongName S -Insuliini ; [Units/volume] bcs UNIT mu/l and value_deciles 4 to 131 ; in Serum or Plasma bcs s- prefix meaning Serum (no fasting prefix)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4494,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealb and LongName S -Prealbumiini ; [Mass/volume] bcs UNIT g/l and value_deciles 0.09 to 0.29 ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4495,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealb and LongName S -Prealbumiini ; [Mass/volume] bcs UNIT mg/l and value_deciles 120 to 310 ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4496,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealb and LongName S -Prealbumiini ; [Mass/volume] bcs BELOW 84% and reference_ranges AF[170,350] MF[0.23,0.37] matching mg/l and g/l ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4497,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealbumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and value_deciles 0.12 to 0.29 ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4498,
+      "omop_concept_id": "3013742",
+      "omop_concept_name": "Prealbumin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prealbumin bcs prealbumiini in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 116 to 295 ; in Serum or Plasma bcs s- prefix meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4499,
+      "omop_concept_id": "3012310",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Body fluid",
+      "reasoning": "Bilirubin.total bcs bil and analyte_meaning Bilirubiini ; [Moles/volume] bcs UNIT umol/l and value_deciles 9 to 329 ; in Body fluid bcs se- prefix meaning Secretion",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036768",
+          "reason": "Generic Specimen concept has 381k OHDSI records vs 0 for Body fluid, though se- specifically denotes Secretion"
+        }
+      ]
+    },
+    {
+      "row_id": 4500,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs alb and LongName U -Albumiini ; [Mass/volume] bcs UNIT mg/l and value_deciles 3.4 to 276 ; in Urine bcs u- prefix meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4501,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs alb and LongName U -Albumiini ; [Mass/volume] bcs BELOW 97% and reference_ranges AF[0,25] AM[0,25] matching mg/l ; in Urine bcs u- prefix meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4502,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 4 to 199.5 ; in Urine bcs u- prefix meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4503,
+      "omop_concept_id": "3012516",
+      "omop_concept_name": "Albumin [Mass/volume] in Urine",
+      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs BELOW 98% and reference_ranges AF[0,25] AM[0,25] matching mg/l ; in Urine bcs u- prefix meaning Urine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4504,
+      "omop_concept_id": "3011258",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine",
+      "reasoning": "Bilirubin.total bcs bil and LongName U -Bilirubiini (kval) ; [Presence] bcs -o suffix and POS 2% NEG 93% ; in Urine bcs u- prefix meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 51 rows in group 99 (covering albumin, prealbumin, total and conjugated bilirubin, ammonia/ammonium ion, insulin, interleukin 6, and inhibin B) were mapped to `in_target = TRUE` LOINC concepts. Two notable vocabulary/candidate gaps appeared: (1) `fp-nh4-ion` (rows 4465-4466) had no `--fasting` plasma ammonia candidate, and the Finnish naming `Ammonium-ioni` leaves an ambiguity between standard `Ammonia [Moles/volume] in Plasma` (`3011958`, 2.5M records) and unused `Ammonium ion [Moles/volume] in Plasma` (`3023183`, 0 records); (2) `alb-o` (row 4454) lacked a specimen prefix in `TEST_NAME`, requiring reliance on `POS/NEG` prevalence to infer Urine rather than Body fluid. Rows with missing units were generally well constrained by `reference_ranges` and `BELOW` censoring percentages (e.g., `p-bil`, `p-bil-kj`, `s-prealb`, `u-alb`), while `li-alb` (row 4469) showed mixed `g/l` and `mg/l` magnitudes within the same un-united extract."
+}

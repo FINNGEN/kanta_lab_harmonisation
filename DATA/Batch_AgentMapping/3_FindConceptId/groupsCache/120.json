@@ -1,0 +1,264 @@
+{
+  "rows": [
+    {
+      "row_id": 5218,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs baso in TEST_NAME and deciles 0.001-0.007 with UNIT ratio (fraction of leukocytes) ; in Blood bcs no specimen stated in -baso, inferred from routine blood leukocyte differential values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022055",
+          "reason": "TEST_NAME -baso lacks a specimen prefix, so in Specimen matches the literal name without assuming blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5219,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs baso and LongName B -Basofiiliset leukosyytit ; percentage bcs UNIT % and deciles 0-1 and reference_ranges [0,1] ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5220,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs baso and LongName B -Basofiiliset leukosyytit ; [#/volume] bcs UNIT e9/l and deciles 0.01-0.09 and reference_ranges [0,0.1] ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5221,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs baso and LongName B -Basofiiliset leukosyytit ; [#/volume] bcs reference_ranges [0.01,0.09] and [0,0.1] matching 10*9/L despite missing UNIT ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5222,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs basofiilisetleukosyytit in TEST_NAME ; [#/volume] bcs UNIT e9/l and deciles 0.01-0.14 and reference_ranges [0,0.1] ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5223,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs basofiilisetleukosyytit in TEST_NAME ; [#/volume] bcs deciles 0.01-0.08 and reference_ranges [0.01,0.09] matching 10*9/L ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5224,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs cd3-positiivisett-lymfosyytit in TEST_NAME ; [#/volume] bcs UNIT e6/l and deciles 295-2512 ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5225,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4-positiivisett-lymfosyytit (CD4-positive T-lymphocytes, which express CD3+CD4+) ; [#/volume] bcs UNIT e6/l and deciles 116-1290 ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5226,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Candidate list lacks CD8 cells [#/volume] in Blood or CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood for b-cd8-positiivisett-lymfosyytit; search only returned specialized double-marker subsets such as CD8+CD38+ and CD8+CD57+",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5227,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs baso and analyte_meaning Basofiiliset leukosyytit with UNIT % and deciles 0-1 and reference_ranges [0,1] ; in Blood bcs no specimen stated in TEST_NAME, inferred from routine blood leukocyte differential ranges",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022055",
+          "reason": "TEST_NAME baso has no specimen prefix, so in Specimen avoids assuming blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5228,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs baso and analyte_meaning Basofiiliset leukosyytit ; [#/volume] bcs UNIT e9/l and reference_ranges [0,0.1] ; in Blood bcs no specimen stated in TEST_NAME, inferred from routine blood CBC reference ranges",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in baso; blood is inferred rather than stated"
+        }
+      ]
+    },
+    {
+      "row_id": 5229,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs ekg-24h and LongName EKG:n pitkäaikaisrekisteröinti 24 h, sisältää lausunnon, EKG 24h amb",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013512",
+          "reason": "More general EKG study concept if Holter specificity is not desired"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The 24-hour duration in ekg-24h is not captured by the candidate concept"
+        }
+      ]
+    },
+    {
+      "row_id": 5230,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs ekg-48l and LongName EKG, pitkäaikaisrekisteröinti (48 h), kytkentä, analysointi, lausunto",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013512",
+          "reason": "More general EKG study concept"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The 48-hour duration in LongName is not captured by the candidate concept"
+        }
+      ]
+    },
+    {
+      "row_id": 5231,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg-atk and LongName EKG, sisältäen tietokoneanalyysin (neither TEST_NAME nor LongName specifies 12 lead)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Standard resting ECG with computer analysis is typically 12-lead, though 12 lead is not explicitly stated in the code or LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 5232,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs l-baso (prefix_meaning Leukocyte) and LongName L -Basofiiliset leukosyytit with UNIT % and deciles 0-1 and reference_ranges [0,1] ; in Blood bcs blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5233,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs l-baso and LongName L -Basofiiliset leukosyytit ; [#/volume] bcs UNIT e9/l and deciles 0.01-0.07 and reference_ranges [0,0.09] override the l- prefix ; in Blood bcs blood cell count",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5234,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs l-baso (prefix_meaning Leukocyte) and LongName L -Basofiiliset leukosyytit and reference_ranges [0,1] matching % ; in Blood bcs blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5235,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs l-basofiilisetleukosyytit (prefix_meaning Leukocyte) with UNIT % and deciles 0-1 and reference_ranges [0,1] ; in Blood bcs blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5236,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg,eteisvärinänseulonta,valvontamonitori-ekg (monitor ECG for atrial fibrillation screening, no AF-screening or monitor-specific EKG concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003981",
+          "reason": "Could apply if the code records only a narrative observation from the monitor ECG"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Atrial fibrillation screening and patient monitor qualifiers are not represented in EKG study"
+        }
+      ]
+    },
+    {
+      "row_id": 5237,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg,eteisvärinänseulonta,valvontamonitori-ekg,lisätallenne (additional monitor ECG recording for atrial fibrillation screening, no specific concept in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003981",
+          "reason": "Could apply if the additional recording is stored as a narrative observation"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Atrial fibrillation screening, monitor ECG, and additional recording qualifiers are not represented in EKG study"
+        }
+      ]
+    },
+    {
+      "row_id": 5238,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs pt-ekg,pitkäaikaisrekisteröinti(24h),kytkentä,analys,lausunto (24h long-term ECG recording)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013512",
+          "reason": "More general EKG study concept"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "24h duration and hookup/analysis/statement bundle details are not captured in the candidate name"
+        }
+      ]
+    },
+    {
+      "row_id": 5239,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg,sisältäentietokoneanalyysin (ECG including computer analysis; 12 lead is not stated in TEST_NAME)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Standard resting ECG with computer analysis is typically 12-lead, though 12 lead is not explicitly stated"
+        }
+      ]
+    },
+    {
+      "row_id": 5240,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg,sisältäätietokoneanalyysin (ECG includes computer analysis; 12 lead is not stated in TEST_NAME)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Standard resting ECG with computer analysis is typically 12-lead, though 12 lead is not explicitly stated"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 120, 22 of 23 rows were mapped and 1 row (5226, b-cd8-positiivisett-lymfosyytit) had to be left unmapped because the candidate list lacked any general CD8 or CD3+CD8+ T-cell count concept (only specialized double-marker CD8 subsets like CD8+CD38+ and CD8+CD57+ were retrieved, likely because the guess CD8 cells [#/volume] in Blood is not an exact LOINC name whereas LOINC uses CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood). The basophil rows (5218-5223, 5227-5228, 5232-5235) mapped cleanly using units, deciles, and reference ranges; notably, rows 5221 and 5234 had missing UNITs yet decisive reference ranges ([0.01,0.09] vs [0,1]), and row 5233 (l-baso in e9/l) showed that unit and values must override the L- prefix. For the EKG rows, the earlier pass guessed 12 lead EKG panel for computer-analyzed ECGs (5231, 5239, 5240) and non-existent 24/48 hour EKG panel names for Holter recordings (5229, 5230, 5238); EKG study and Ambulatory cardiac rhythm monitor (Holter) study in the pooled list fit better without inventing an unstated 12-lead qualifier."
+}
