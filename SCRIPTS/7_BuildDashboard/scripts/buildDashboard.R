@@ -21,6 +21,7 @@ changesFile <- args[11]
 outDir <- args[12]
 rangeWarningFile <- args[13]
 specimenWarningFile <- args[14]
+mappingFile <- args[15]
 
 # The scripts folder of this step, where the HTML template is.
 scriptDir <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])))
@@ -62,6 +63,7 @@ ParallelLogger::logInfo("  outDir = ", outDir)
 ParallelLogger::logInfo("  ksAgree = ", ksAgree)
 ParallelLogger::logInfo("  ksDisagree = ", ksDisagree)
 ParallelLogger::logInfo("  changesFile = ", changesFile)
+ParallelLogger::logInfo("  mappingFile = ", mappingFile)
 ParallelLogger::logInfo("  githubUrl = ", githubUrl)
 
 #
@@ -757,6 +759,25 @@ if (nrow(unknownChanges) > 0) {
 }
 ParallelLogger::logInfo(sum(!is.na(pairChanges$changes)), " pairs with a Change Log")
 table$changes <- pairChanges$changes
+
+# The Mapping Notes of each pair: group_id, confidence, reason and alternative_mapping of mapping.tsv (written by
+# Batch_AgentMapping; empty for a pair it did not map, or when mapping.tsv has no such columns). Joined on
+# TEST_NAME + UNIT, the key of mapping.tsv.
+noteColumns <- c("group_id", "confidence", "reason", "alternative_mapping")
+mappingNotes <- readr::read_tsv(mappingFile, col_types = readr::cols(.default = chr()), na = "")
+for (column in setdiff(noteColumns, names(mappingNotes))) mappingNotes[[column]] <- NA_character_
+mappingNotes <- mappingNotes |>
+  dplyr::distinct(TEST_NAME, UNIT, .keep_all = TRUE) |>
+  dplyr::select(TEST_NAME, UNIT, dplyr::all_of(noteColumns))
+pairNotes <- evaluated |>
+  dplyr::select(TEST_NAME, UNIT) |>
+  dplyr::left_join(mappingNotes, by = c("TEST_NAME", "UNIT"), na_matches = "na")
+stopifnot(nrow(pairNotes) == nrow(evaluated))
+ParallelLogger::logInfo(sum(!is.na(pairNotes$confidence)), " pairs with Mapping Notes (a confidence)")
+table$map_group <- pairNotes$group_id
+table$map_conf <- pairNotes$confidence
+table$map_reason <- pairNotes$reason
+table$map_alt <- pairNotes$alternative_mapping
 
 toJson <- function(x) {
   json <- jsonlite::toJSON(x, na = "null", digits = NA, auto_unbox = TRUE)
