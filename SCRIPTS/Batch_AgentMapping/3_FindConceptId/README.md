@@ -74,7 +74,10 @@ for each pair, one of the real concepts found, with the reason and a confidence.
    the same test, and the missing unit is a gap of the extract. The answer of the LLM for it is replaced, also when most of its
    values are missing (in the evals, 288 of 291 such pairs with more than 80% missing values are quantitative in the
    reference). Unless the pair reads as qualitative and the LLM chose a concept that needs no unit (no target
-   unit: a qualitative concept or a panel), which the pair then keeps. A pair reads as qualitative when its code
+   unit: a qualitative concept or a panel), which the pair then keeps; and unless the LLM chose a panel for it
+   (`is_panel` of `targetTable.tsv`, or `panel` in the name of a concept outside the target), which the pair also
+   keeps: a pair with no unit read as a panel is the order of the bundle (e.g. `b-pvk[]`, the order of the blood
+   count), not a component value that lost its unit. A pair reads as qualitative when its code
    does (the `-O` suffix, an immunoblot `bl` ending, `kval` in the `LongName`) or when at least `pos_neg_share` of
    its records were written as positive or negative (`POS` + `NEG` in `pos_neg_p`), and never when at least
    `above_below_share` were written above or below a limit (`ABOVE` + `BELOW`: censored numbers). In the mapped
