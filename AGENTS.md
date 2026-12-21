@@ -72,9 +72,11 @@ How to work:
    commit. If `DATA/` has uncommitted changes, ask the user to commit them and wait.
 2. **Select** the errors to work on: from the dashboard, a `*.validation.md`, `mapping_status` /
    `harmonisation_values_status` of the step 4 and 5 tables, or the user (the `next-errors` skill).
-3. **Suggest** fixes (the `fix-errors` skill): it evaluates the error type, gathers the evidence, tests each
-   scenario in its own git worktree (`.worktrees/S1`, `S2`, ...) with the pair as accepted, evaluates the real
-   effects against `HEAD`, side effects included, and presents ranked suggestions in a fixed case report.
+3. **Fix** (the `fix-errors` skill): given the pairs and optional hints, it iterates: reads their status,
+   fetches only the evidence that helps (repo and batch mapping first, then the web and Hecate), tests each
+   scenario in its own git worktree (`.worktrees/S1`, `S2`, ...) with the pairs as accepted, evaluates the real
+   effects against `HEAD`, side effects included, and repeats (at most `fix_errors.max_rounds` rounds) until each
+   pair is `MAPPED` or `UNDECIDED` with its options, then gives one case report.
    Every `concept_id` it gives a pair, `ignore_undecided` it sets and warning `ignore` = `TRUE` it sets is
    listed under "Decisions for you".
 4. **Accept or reject** (the `accept-fix` skill, only when the user picks): copies the chosen scenario to the

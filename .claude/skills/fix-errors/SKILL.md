@@ -1,51 +1,52 @@
 ---
 name: fix-errors
-description: Use when the user (or the next-errors skill) gives one or more Kanta pairs with an error the pipeline reports, or a pair to map (e.g. "fix p-inr SpecimenMismatch", "why does s-tsh disagree", "map p-xyz", "fix these errors"). With DATA committed, evaluates the error type, gathers the evidence (repo data and Finnish lab catalogues online), suggests fix scenarios, tests each in its own git worktree, evaluates the real effects against HEAD (expected, fixed, side effects), and returns ranked suggestions in a fixed case report. It does not choose the cases (next-errors) nor apply the chosen one (accept-fix).
+description: Use when the user (or another step) gives one or more Kanta pairs TEST_NAME[UNIT] to fix, with or without hints on why or how (e.g. "fix p-inr SpecimenMismatch", "why does s-tsh disagree", "map p-xyz", "fix these errors, the unit is mmol/l"). With DATA committed, it iterates: reads the pairs' status, reasons about what is missing, fetches only the evidence that helps (repo first, then Finnish lab catalogues online, then Hecate), tests fixes in git worktrees against HEAD, and repeats until each pair is MAPPED or, after the rounds allowed, UNDECIDED with its options. It does not choose the pairs, nor merge the result into the working branch (accept-fix).
 ---
 
 # Fix errors
 
-**Given an error, or a group of errors with the same cause, return ranked, tested fix suggestions in a fixed
-format for a reviewer.** The aim is to **map as many correct pairs as possible** (`MAPPED`): every scenario tests
-what happens if the pair is accepted. Tools suggest, the user decides (`README.md`, "Harmonisation workflow").
+**Given one or more pairs, and optionally hints on them, make each pair `MAPPED`, or leave it `UNDECIDED` with
+the options a person has to choose from.** This is the **fix-errors** action of the Harmonisation workflow
+(`README.md`): fix, test, and fix again until the errors are gone, or until they cannot be fixed with certainty.
 
-**Fix the error you were given.** A fix can bring out other errors (a pair that is compared for the first time can
-disagree with its reference, or move other pairs). Those may need new evidence to be decided: report them under
-"Left out / reported", where they become their own case (next-errors), and do not fix or accept them in this case.
+**Fetch only what helps.** Each round starts from what the last one showed and asks what is still unknown. The
+repo is cheap and always read first; the web and Hecate are slow and read only when the repo cannot settle the case.
 
 ```
-next-errors (or the user) -> fix-errors: 1 evaluate, 2 evidence, 3 suggest, 4 test, 5 evaluate, 6 present
-                          -> the user decides -> accept-fix S<n> | reject -> commit skill (when asked)
+pairs + hints
+ └─ 0 local pull: status, batch mapping, warnings, history (always, once for all the pairs)
+    1 reason:  what is the problem of each pair, and what would settle it?
+    2 fetch:   only that, cheapest source first
+    3 propose: one or more fixes (scenarios)
+    4 test:    one worktree each, rerun, compare with HEAD
+    5 judge:   MAPPED                          -> done for that pair
+               not settled, rounds left         -> back to 1 with what the test showed
+               nothing left, or no rounds left  -> UNDECIDED (options + reason)
+    6 present: one case report for the call
 ```
+
+Who picks the pairs, and who merges the result into the working branch (`accept-fix`), is outside this skill.
 
 ## Input
 
-- **Errors:** one or more pairs `TEST_NAME[MEASUREMENT_UNIT]` and their labels (`ERROR:SpecimenMismatch`,
-  Values mismatch, `MISSING`, ...). A group is pairs with the same cause (e.g. every `p-` INR pair).
-- **Suggestions (optional):** a hint ("remap to 3022217", "the unit is mmol/l", issue #n). Tested like any other
-  scenario, never assumed right.
-- **Output instructions (optional):** where or how to give the report (e.g. a file, a short batch summary), or a
-  step to skip (e.g. step 7). By default, in the chat, with every step.
+- **Pairs:** one or more `TEST_NAME[MEASUREMENT_UNIT]` (any unitFix form, see "Selecting pairs").
+- **Hints (optional):** why the pair fails, how to fix it, or knowledge about it ("remap to 3022217", "the unit is
+  mmol/l", "this is a rapid test", issue #n). A hint is evidence to test, never assumed right.
+- **Output instructions (optional):** where or how to give the report (a file, a short summary), or a step to skip
+  (e.g. step 7). By default, in the chat, with every step.
 
-**The statuses of a pair** (`mapping_status`, first that applies; `README.md`, "Harmonisation workflow" and
-"Mapping") say where to start. A pair with a `concept_id` (not `0`) and no flag is always tested: there is no
-separate approval.
+**One loop per call.** The pairs of a call share the rounds: fetch what any of them needs, and test one scenario
+per alternative across all of them when they share a cause. Pairs with different causes can be fixed by
+different rows of the same scenario.
 
-- `MISSING`: not in `mapping.tsv` (set by step 5). Add the row and **Map** it, or **Fix unit** first.
-- `NOT-MAPPED`: in `mapping.tsv` with `concept_id` = `0`. **Map** it (its earlier candidate, if any, may be in the
-  history of `mapping.tsv`).
-- `ERROR:<reason>`: has a `concept_id`, and the pipeline finds an error: the scenarios of the reason.
-- `MAPPED`: has a `concept_id` and no error; a case only for a values problem (`WARNING`, `DISAGREE`, `Error`).
-- `UNDECIDED`: `ignore_undecided` = `UNDECIDED`: errors no one could fix yet, with the reason. A case only with new
-  evidence or when the caller reopens it.
-- `IGNORE`: `ignore_undecided` = `IGNORE`: a person decided to leave it out, with the reason. A case only when the
-  caller reopens it.
+**Rounds.** A round is one set of scenarios tested in worktrees (step 4). At most `fix_errors.max_rounds` rounds
+per call (`DATA/settings.yaml`). Gathering evidence is not a round.
 
-**Preconditions** — stop and say so when one fails:
+**Preconditions:** stop and say so when one fails.
 
-- `git status -- DATA` is clean: `HEAD` is the baseline of every scenario, and one case is one commit.
+- `git status -- DATA` is clean: `HEAD` is the baseline of every scenario, and one call is one commit.
   Uncommitted code, docs or skills are fine, but say the scenarios run the committed code.
-- `git worktree list` shows no `.worktrees/` left from another case: ask the user to finish it with `accept-fix`
+- `git worktree list` shows no `.worktrees/` left from another call: ask the user to finish it with `accept-fix`
   (accept or reject) first.
 
 ## Guardrails
@@ -54,219 +55,213 @@ separate approval.
   worktrees (`scripts/setRow.py` refuses the main tree). The main tree stays at `HEAD`. Never edit a step output
   or `3_Target` by hand.
 - A problem in the code or the input data is reported, not fixed (mode 1 or the user).
+- **No circles.** Never set a row back to a value it had before (`showHistory.py` prints `CIRCLE`, or shows the
+  earlier value) unless the evidence that changed it is shown wrong. Read the commit that changed it first.
 - Three ways to set a finding aside, always named like this (`references/errors.md`):
   - **Ignore warning `<label>`**: `ignore` = `TRUE` in a `_warning.tsv`. The mapping is right; the pair ends
-    `MAPPED`. Only for the warning of the case, and only with evidence that the difference is real.
+    `MAPPED`. Only for a warning of the pairs of the call, and only with evidence that the difference is real.
   - **Leave undecided**: `ignore_undecided` = `UNDECIDED` and an `ignore_undecided_reason` in `mapping.tsv`. The
-    errors cannot be fixed with the evidence at hand; the pair ends `UNDECIDED`, to be retried.
-  - **Ignore mapping**: `ignore_undecided` = `IGNORE` and an `ignore_undecided_reason`. No correct mapping exists,
-    or the code is not a lab test; the pair ends `IGNORE`. A decision of a person: suggest it, never assume it.
-- Never leave a pair it edits at `concept_id` = `0` with no flag (`NOT-MAPPED`) as an outcome: map it, or Leave
-  undecided. `ignore_undecided` always goes with a reason.
-- **Decisions for you** lists every new `concept_id` given to a pair (Map, Remap), every `ignore_undecided` set
-  (`IGNORE` or `UNDECIDED`) and every warning `ignore` = `TRUE`; each is final only through `accept-fix`.
-- Never commit, and never commit in a worktree.
+    errors cannot be fixed with certainty; the reason names the options left (`<concept_id> <name>: <for/against>`).
+  - **Ignore mapping**: `ignore_undecided` = `IGNORE`. A decision of a person: suggest it in the report, never set it.
+- Never leave a pair at `concept_id` = `0` with no flag (`NOT-MAPPED`) as an outcome: map it, or Leave undecided.
+- Fix the pairs you were given. Errors a fix brings out in other pairs (a reference that moves, a sibling that now
+  disagrees) are reported under "Left out / reported", not fixed.
+- Never commit, never commit in a worktree, never merge a worktree into the main tree.
 
-## 1. Evaluate the error type
+## 0. Local pull (always, once)
 
-- Look up each label in **`references/errors.md`**, the catalogue of this skill: where it is flagged, the first
-  check that usually decides it, its fix scenarios and its pitfalls. Its scenarios are the allowed fixes.
-- Read the rows that hold the errors (`showWarnings.py`): every warning of the pair, not only the one in its
-  status (a pair shows only its first mapping error).
-- Read the earlier changes of the pairs (`showHistory.py`, then `git show <hash>`): was this decided before? A
-  deleted row has no history there: `git log -S '<TEST_NAME>	<UNIT>' -- DATA/2_Harmonisation/<table>`.
-- If the group mixes causes, split it and say so. If the cause is in the code or the input, report it and stop.
+Run for all the pairs of the call at once, from the root of the repo:
 
-## 2. Gather the evidence
+```
+S=.claude/skills/fix-errors/scripts
+python3 $S/showPairs.py <pairs>       # status, values, concept, specimen, batch confidence / reason / alternatives
+python3 $S/showWarnings.py <pairs>    # every warning row of the pairs, with message and ignore
+python3 $S/showHistory.py <pairs>     # the values each row had, and CIRCLE; the cases logged for the pairs
+```
 
-The guide below gives the usual evidence per error type. **It is a guide, not a limit**: gather whatever settles
-the case, and say which evidence decided it.
+- `showPairs.py` reads `DATA/5_EvaluateHarmonisedData/evaluatedHarmonisedKantaAgregatedTable.tsv`: the current
+  `mapping_status` and `harmonisation_values_status` say where each pair stands. A pair shows only its first
+  mapping error: `showWarnings.py` gives all of them.
+- The batch mapping (`group_id`, `confidence`, `reason`, `alternative_mapping` of `mapping.tsv`) says how the concept
+  was chosen and what else was considered. A `low` or `medium` confidence, or an alternative that fits the error,
+  is often the fix.
+- `showHistory.py`: was this decided before, and why (`git show <hash>`)?
 
-**Selecting pairs.** Every script takes the same terms: an exact pair `TEST_NAME[UNIT]` (any unitFix form:
-`p-tsh[mlu/l]`, `p-tsh[miu/l]`, `p-tsh[mlu/l->miu/l]`), a `/regex/` on `TEST_NAME[UNIT]` (`/^mono\[/`), a
-`concept_id` or Group id, or a part of `TEST_NAME` (`tsh|prl` is two parts; a plain part matches every test that
-contains it, so prefer exact pairs). Options can go anywhere; put `--` before a term that starts with `-`. A script
-says so when nothing matches.
+## 1. Reason
 
-Scripts run from the root of the repo, or inside a worktree to read that scenario's tables
-(`cd .worktrees/S1 && python3 ../../.claude/skills/fix-errors/scripts/<script>`).
+For each pair: what is the error, what is its likely cause, and what single piece of evidence would tell the
+scenarios apart? Look each label up in **`references/errors.md`** (its first check, its scenarios, its pitfalls).
+Group the pairs that share a cause. If the cause is in the code or the input, report it and stop for that pair.
 
-| Tool | Gives |
+## 2. Fetch (only what is missing)
+
+Pick the cheapest source that can answer the question of step 1. Say in the report which evidence decided.
+
+| Order | Question | Tool |
+|---|---|---|
+| repo | How were the other pairs of its batch group mapped, and what did the batch find hard there? | `showGroup.py <pairs> [--brief] [--guess]` |
+| repo | Which concepts did Hecate already return for the batch's guessed LOINC name? | `showGroup.py <pairs> --candidates` |
+| repo | Which concepts of the target fit (property, system, scale)? | `findConcepts.py <word> ... [--property P] [--system S] [--scale Qn]` |
+| repo | Which unit rules apply, and do they conflict? | `showUnitRules.py <has_property\|concept_id> [--unit U]` |
+| repo | What is the pair compared with (values errors)? | `showReference.py <pairs>` |
+| repo | The rows of a concept or a LOINC Group | `showPairs.py <concept_id\|group_concept_id>` |
+| web | What is the lab test: specimen, method, unit, ranges? | web search, Finnish sources only (`references/outsideEvidence.md`) |
+| Hecate | A concept no one has suggested yet, or a replacement | `hecate.py search "<LOINC long name>"`, `similar`, `concept` (`references/hecate.md`) |
+
+- **Siblings come from the batch group** (`showGroup.py`), not from matching strings of `TEST_NAME`: the group
+  holds the codes the batch saw together, with the reason of each choice.
+- **Web**: one or two targeted searches; never risteys.finngen.fi (it is made from this harmonisation). Not
+  needed when the error is about a concept (a target unit, a Group's units) or a pure 10^n factor. Cite only pages
+  you opened. No Finnish source found does not lower the confidence when the repo evidence is strong.
+- **Hecate**: write the query as a LOINC long name (`<Component> [<Property>] in <System>[ by <Method>]`); check
+  `--candidates` first, the batch may have searched it already. A concept not in `targetTable.tsv` cannot be mapped:
+  report it as a gap of the target.
+
+Usual first evidence per error (a guide, not a limit):
+
+| Error | Usually decides it |
 |---|---|
-| `scripts/showPairs.py <terms> [--min-n N]` | the pairs: statuses, units, `n`, concept, specimen (prefix against `has_system`: OK / MISMATCH / not checked), target unit, conversion, KS, `log10_D5` (and shift), `range_match`, reference, ranges, outcomes, raw deciles; **mapped pairs per concept** (sibling consensus); **the same stem mapped by unit**; their rows of `mapping.tsv` (with a note on a lost ignore) and `unitFix.tsv`; for a MISSING pair, the `unitFix.tsv` rows of other tests with its unit (e.g. every `form`); their concepts and Groups |
-| `scripts/showWarnings.py <terms> [--open]` | the rows of every warning table (steps 4 and 5) of the pairs, with `message` and `ignore` |
-| `scripts/showHistory.py <terms>` | the commits that changed the pairs, with their subjects |
-| `scripts/showReference.py <terms>` | the pairs that make up each pair's reference, their deciles and ranges; FRAGILE when 2-3 pairs |
-| `scripts/findConcepts.py <word> ... [--property P] [--system S] [--scale Qn]` | candidate concepts in `targetTable.tsv`, with Groups, target unit and the mapped pairs using them |
-| `scripts/showUnitRules.py <has_property\|concept_id> [--unit U]` | the rules of `unitHarmonisation.tsv` of a property or its concepts; with `--unit`, the **analogous rules** (same targets, other units); **CONFLICTs** (a concept rule with another factor than the property rule); the target units of its concepts; the overwrites |
-| `scripts/hecate.py` (read `references/hecate.md`) | concepts outside `targetTable.tsv`, replacements, "Maps to" |
-| web search (read `references/outsideEvidence.md`) | what the lab code is: specimen, method, unit, ranges, from **Finnish** lab catalogues only; cite only pages you opened |
+| `NOT-MAPPED`, `MISSING` | batch reason and alternatives, `showGroup.py`, `--candidates`, `findConcepts.py`; then web, Hecate |
+| `MissingConceptId` | `hecate.py concept <id>` (replacement) |
+| `PropertyUnitMismatch` | the deciles and the unit against the concept's property, `findConcepts.py --property`, `showUnitRules.py` |
+| `SharedProperty` | deciles per unit, `showWarnings.py` (precedents), web |
+| `MissingConversion`, `LoincGroupUnitsMissmatch` | `showUnitRules.py --unit`, deciles |
+| `SpecimenMismatch` | `showGroup.py` (which system the group's pairs took), `findConcepts.py --system`, web |
+| Values mismatch (KS, shift) | raw deciles against the reference (`showReference.py`), `showUnitRules.py` (conflicts), web |
+| Reference ranges mismatch | ranges per bin, `test_outcome`, `showReference.py`, web (rapid test, therapeutic range) |
 
-| Error type | Usual evidence |
-|---|---|
-| `NOT-MAPPED` | `showPairs.py` (the same stem by unit, mapped pairs per concept, other units of the `TEST_NAME`), the earlier candidate (`git log -S '<TEST_NAME>	<UNIT>' -- DATA/2_Harmonisation/mapping.tsv`), `findConcepts.py`, `hecate.py`, outside |
-| `MISSING` | `showPairs.py` (the same stem by unit, mapped pairs per concept), `findConcepts.py`, `hecate.py`, outside |
-| `MissingConceptId` | `showPairs.py`, `hecate.py concept <id>` (replacement), outside |
-| `PropertyUnitMismatch` | `showPairs.py` (other pairs of the analyte and unit, per concept), `findConcepts.py` (the property of the unit), `showUnitRules.py`, outside |
-| `SharedProperty` | `showPairs.py` (deciles per unit), `showWarnings.py` (precedents: other `TRUE` rows), `findConcepts.py`, outside |
-| `MissingConversion` | `showUnitRules.py --unit` (analogous rules, the overwrites of the Group siblings), `showPairs.py` (deciles to confirm the factor) |
-| `LoincGroupUnitsMissmatch` | `showPairs.py <group_id>`, `showUnitRules.py` |
-| `SpecimenMismatch` | `showPairs.py` (siblings per concept), `findConcepts.py ... --system <system of the prefix>`, outside (the specimen of the lab code) |
-| Values mismatch (KS, shift) | `showPairs.py` (raw deciles against the siblings', `log10_D5`, other units), `showUnitRules.py` (conflicts), `showReference.py`, `showWarnings.py`, outside |
-| Reference ranges mismatch | `showPairs.py` (ranges per bin, `test_outcome`), `showReference.py`, outside (rapid test, therapeutic range) |
-| Values with missing units | `showPairs.py` (deciles and ranges against the candidate units), `showUnitRules.py`, outside |
+## 3. Propose
 
-**Outside evidence** (`references/outsideEvidence.md`): Finnish sources only, **never risteys.finngen.fi** (it is
-made from this harmonisation, so it is circular). Usually one or two targeted searches; not needed when the error is
-about a concept (a missing target unit, a Group's units) or a pure 10^n factor. Cite only pages you opened. When no
-Finnish source is found, say so and say that the decision rests on the repo data; that does not lower the
-confidence when the repo evidence is strong.
+- Go through the scenarios of the label in `references/errors.md`; keep or rule out each with a reason from the
+  evidence. Add the hint of the caller, if any.
+- Each scenario is concrete: the exact rows of each table, for all the pairs of the call it touches.
+- **One scenario is enough at high confidence.** Test two or more only when the evidence leaves a real choice.
+  Don't test scenarios equivalent by construction: list them as equivalent.
+- **Leave undecided** is the scenario of a pair when no other one is reliable and nothing is left to fetch, or when
+  the rounds run out. Its reason names the options and what would decide between them.
 
-## 3. Suggest fix scenarios
+## 4. Test, in parallel worktrees
 
-- Go through every scenario of the label in `references/errors.md` and keep or rule out each one, with a reason
-  from the evidence. Add the caller's suggestion, if any.
-- Each kept scenario is concrete: the exact rows of each table.
-- **Scope:** a scenario fixes the error of the case. It does not accept or fix other errors it brings out (report
-  them), and an Ignore warning is a scenario only for the warning of the case, with its own evidence.
-- **Leave undecided** when no other scenario is reliable: the errors stay, with the reason, for another round or a
-  person. **Ignore mapping** when the evidence points to it (e.g. a lost ignore: the same `TEST_NAME` or concept
-  is already ignored with a reason that fits; a code that is not a lab test). Neither next to a high-confidence
-  scenario that maps the pair.
-- Test what is worth testing: **one scenario is enough at high confidence**. Don't test scenarios that are
-  equivalent by construction (e.g. deleting a wrong concept rule vs setting it to the property rule's factor): list
-  them as equivalent. The ones ruled out go in the report.
-
-## 4. Test the scenarios in parallel worktrees
-
-Name the scenarios in the order of their ranking when you can (S1 = the one you expect to recommend); otherwise
-rename with `git worktree move` before presenting. For each scenario:
+Number the scenarios across the rounds of the call (`S1`, `S2` in round 1, `S3` in round 2, ...). For each one:
 
 1. Create the worktree and write what it is expected to do, **before** the edit:
    ```
-   python3 .claude/skills/fix-errors/scripts/newScenario.py S1 --expect "p-inr[inr]|MAPPED|AGREE"
+   python3 $S/newScenario.py S1 --expect "p-inr[inr]|MAPPED|AGREE"
    ```
-   (`expected.tsv`: a status is matched as a prefix, empty = any; the pair in any unitFix form.)
-2. Write the rows in the worktree, every scenario tested **as accepted** (the `concept_id` set, with no flag;
-   `ignore` = `TRUE` for an Ignore warning; `ignore_undecided` and its reason for Leave undecided or Ignore mapping):
+   (`expected.tsv`: a status is matched as a prefix, empty = any.) A scenario of a later round that builds on an
+   earlier one starts from its tables: copy the changed files of `2_Harmonisation` (and `ignore` flags) into the
+   new worktree before the new edit.
+2. Write the rows, tested **as accepted** (the `concept_id` set with no flag; `ignore` = `TRUE`; `ignore_undecided`
+   and its reason):
    ```
-   cd .worktrees/S1 && python3 ../../.claude/skills/fix-errors/scripts/setRow.py mapping --key TEST_NAME=p-inr UNIT=inr --set concept_id=3022217
+   cd .worktrees/S1 && python3 ../../$S/setRow.py mapping --key TEST_NAME=p-inr UNIT=inr --set concept_id=3022217
    ```
-   Formats and the rules of each table: `references/tableFormats.md`.
-3. Rerun, all worktrees in parallel: from step 4 for `2_Harmonisation` and step 4 `ignore` flags, from 5 for step 5
-   `ignore` flags; then 5 and 7, unless the output instructions skip step 7 (`--to 5`):
+   Formats and rules of each table: `references/tableFormats.md`.
+3. Rerun all the worktrees of the round in parallel: from step 4 for `2_Harmonisation` and step 4 `ignore` flags,
+   from 5 for step 5 `ignore` flags; then 5 and 7, unless step 7 is skipped (`--to 5`):
    ```
-   python3 .claude/skills/fix-errors/scripts/rerunWorktrees.py S1 S2 [--from 5] [--to 5]
+   python3 $S/rerunWorktrees.py S1 S2 [--from 5] [--to 5]
    ```
-   It prints the exit code of each step and the new ERROR / WARNING lines of the validation. Keep your own logs
-   out of `.worktrees/`.
+   Keep your own logs out of `.worktrees/`.
 
-A scenario that is another one plus step 5 `ignore` flags only may start from that scenario's tables: create its
-worktree, copy the changed files of `2_Harmonisation` and the step 4 and 5 outputs from it, set the flags, and rerun
-from step 5.
-
-## 5. Evaluate the tested scenarios
+## 5. Judge, and loop
 
 In each worktree:
 
 ```
-cd .worktrees/S1 && python3 ../../.claude/skills/fix-errors/scripts/compareWithHead.py --case <terms of the case>
+cd .worktrees/S1 && python3 ../../$S/compareWithHead.py --case <pairs of the call>
 ```
 
-Give the exact pairs of the case; a concept or Group id adds its pairs to the ones checked. It prints:
+It prints **Expected -> result** (explain every `DIFFERS`: a wrong expectation is a finding), **Fixed: yes / no**
+(the README rule: the problem of every pair is gone, and no pair of the call or of their concepts and Groups has a
+new problem), **Side effects** (pairs whose mapping or conversion changed or with a new problem: explain each; an
+unwanted one means the change is too wide), **Reference changes only** (one line), the warning rows added or
+removed, and the change of the status counts.
 
-- **Expected -> result**, from `expected.tsv`: explain every `DIFFERS`. An expectation that was wrong is a
-  finding, not something to make go away.
-- **Fixed: yes / no (...)**, the README rule: the problem of every case pair is gone, and no pair of the case or
-  of their concepts and Groups has a new problem. A values warning accepted with `ignore` = `TRUE` shows
-  "(ignored)" and is no problem.
-- **Side effects**: pairs whose mapping or conversion changed, or with a new problem. Explain each one. A wanted
-  one (another pair fixed by the same rule) is listed; an unwanted one means the change is too wide: narrow it
-  (a concept rule instead of a property rule) and rerun, or drop the scenario.
-- **Reference changes only**: pairs with the same mapping and conversion whose KS / `log10_D5` moved because a
-  case pair joined or left their reference. Against `HEAD` (the broken state) this is usually a return to normal:
-  one line, not a side effect.
-- **Warning rows added or removed**, also of mapped rows with no Kanta records (not in the evaluated table), and
-  the new validation lines.
-- The records newly `MAPPED` and the change of the status counts.
+Then, per pair:
 
-**Rank** the scenarios: the ones that fix the error of the case first; among those, the one with the fewest changes
-and the fewest Decisions for you first (a scenario that also accepts or fixes other things needs more evidence),
-then no unwanted side effects, then strength of evidence. Give each a recommendation (**Recommended**, S1 only;
-**Alternative**; **Not recommended (tested for completeness)**) and a **confidence** (**high / medium / low**).
+- **`MAPPED`, no unwanted side effect:** done.
+- **Not settled, and rounds left:** what did the test show that was not known (a new error, a reference that
+  disagrees, a factor off by 10^n)? Go back to step 1 with that question only, and fetch what answers it.
+- **Nothing left to fetch, or `max_rounds` reached:** the last round includes **Leave undecided** for it, tested
+  like any scenario, with the options in the reason.
 
-**Confidence is about the error the case aims to fix.** If the scenario fixes it (e.g. the mapping is right and
-`MAPPED`), the confidence can be high even when a less problematic error appears, such as a values disagreement:
-that one is reported and left to another fix-errors round, which may gather more evidence.
+A pair that is `MAPPED` but brings out an error in other pairs is still done: that error is reported.
+
+**Rank** the final scenarios: those that make the pairs `MAPPED` first; among them the fewest changes and Decisions
+for you, then no unwanted side effects, then strength of evidence. One is **Recommended** (high / medium / low
+confidence, about the error of the call); the rest **Alternative** or **Not recommended (tested for completeness)**.
 
 ## 6. Present
 
-### Show the pairs in the dashboard
-
-When step 7 ran, the filter of the case is used for the link to the current dashboard and for the side-by-side
-view (URL parameters: `SCRIPTS/7_BuildDashboard/README.md`):
-
-```
-file://<repo>/DATA/7_BuildDashboard/dashboard.html?tab=mappingtable&testcodeunit=<filter>
-```
-
-- One parameter per column filter, as typed in the filter box; `|` separates alternatives; `/.../` is a regular
-  expression, anchored to show exactly the case (e.g. `testcodeunit=/^(-neut|-mono)\[/`); `status` takes a whole
-  `mapping_status`. URL-encode the values (`%20`, `%2F`, `%3A`, `%5B`, `%5D`).
-- To open it: `osascript -e 'open location "<url>"'` (`open "<url>"` drops the query of a `file://` URL on macOS).
-
-Open the dashboards side by side with the same filter (when the code of step 7 has uncommitted changes, rebuild
-each worktree's dashboard with the main tree's step first: `./SCRIPTS/7_BuildDashboard/run.sh .worktrees/S1/DATA --env build`):
+When step 7 ran, give the dashboard links with the filter of the call (URL parameters:
+`SCRIPTS/7_BuildDashboard/README.md`; `|` separates alternatives, `/.../` is a regular expression, URL-encode the
+values; open with `osascript -e 'open location "<url>"'`) and the side-by-side view:
 
 ```
-python3 .claude/skills/fix-errors/scripts/compareDashboards.py "tab=mappingtable&testcodeunit=<...>" S1 S2
+python3 $S/compareDashboards.py "tab=mappingtable&testcodeunit=<...>" S1 S2
 ```
 
-Then give the case report, always in this layout, so many cases read the same. If accepted, it becomes the body
-of the `DATA (Harmonisation)` commit. The worktrees stay for `accept-fix`.
+Then one case report for the call, in this layout. If accepted, it becomes the body of the `DATA (Harmonisation)`
+commit. The worktrees stay for `accept-fix`.
 
 ```
 ## <Case title> — <label(s)> — <n pairs, records>
 
-**Input:** <pairs and labels> · **Source:** <pipeline flag | user | next-errors | issue #n> · **Suggestion given:** <none | ...>
+**Input:** <pairs and labels> · **Source:** <pipeline flag | user | another step | issue #n> · **Hints:** <none | ...>
+**Rounds:** <n of max_rounds>
 
-### Summary
-| | Solution | Recommendation | Fixed | Side effects | Decisions for you |
+### Outcome
+| pair | before | after | concept | how | worktree |
 |---|---|---|---|---|---|
-| S1 | <one line> (<scenario>) | Recommended · high | yes | none | 1 |
-| S2 | <one line> (<scenario>) | Alternative · medium | yes | 3 pairs moved | 0 |
+| p-inr[inr] | ERROR:SpecimenMismatch | MAPPED | 3022217 <name> | Remap | S3 |
+| p-xyz[u/l] | NOT-MAPPED | UNDECIDED | <options> | Leave undecided | S3 |
+
+### Summary of the scenarios
+| | Round | Solution | Recommendation | Fixed | Side effects | Decisions for you |
+|---|---|---|---|---|---|---|
+| S3 | 2 | <one line> | Recommended · high | yes | none | 1 |
+| S1 | 1 | <one line> | superseded by S3: <what it showed> | no | ... | ... |
+
+### Rounds
+- **Round 1:** <what was fetched and why> -> <scenarios> -> <what the test showed>
+- **Round 2:** <the new question> -> <what was fetched> -> <scenarios> -> <result>
 
 ### Evidence
 <table of the pairs in HEAD, only the relevant columns; the cells that make no sense in **bold**>
-- <one point per finding>
-- **Decided by:** <the evidence that carried the decision (e.g. sibling consensus, the values after the test, a Finnish catalogue page)>
-- Sources: <URLs of the pages you opened | "no Finnish source found; the decision rests on the repo data" | "not needed: <why>">
+- <one point per finding, the batch reason and alternatives when they mattered>
+- **Decided by:** <the evidence that carried the decision>
+- Sources: <URLs of the pages opened | "no Finnish source found; the decision rests on the repo data" | "not needed: <why>">
 
-### S1 — <title> (recommended) — .worktrees/S1
+### S<n> — <title> (recommended) — .worktrees/S<n>
 **Changes:** <rows per table, in the order unitFix, mapping, unitHarmonisation, harmonisedUnitOverwrite, Ignore warning flags>
 **Why:** <the evidence that supports it>
 **Expected -> Result:** <pairs before -> after; matches / differs, why>
 **Side effects:** <none | each pair and why> (reference changes only: <one line>)
 **Dashboard counts:** <before -> after>
-**Decisions for you:** <each new concept_id (Map, Remap), each ignore_undecided set (Leave undecided, Ignore mapping), each Ignore warning; each pair mapped through an existing row (e.g. a Fix unit to a mapped UNIT); each choice between concepts or between equivalent scenarios>
-
-### S2 — <title> — .worktrees/S2
-<same blocks>
+**Decisions for you:** <each new concept_id, each ignore_undecided set, each Ignore warning, each pair mapped through an existing row, each choice between concepts or equivalent scenarios>
 
 ### Ruled out
-- <scenario>: <why not> (equivalent scenarios: <which, and why not tested>)
+- <scenario>: <why not> (equivalent scenarios: <which>)
 
 ### Left out / reported
-- <errors the fix brings out, left for another case; problems seen outside the case; code or input problems to report>
+- <errors the fix brings out in other pairs; gaps of the target; code or input problems; Ignore mapping suggested to a person>
 
-**Dashboard (HEAD):** file://<repo>/DATA/7_BuildDashboard/dashboard.html?tab=mappingtable&<filter> | not built (step 7 skipped: <reason>)
-**Side by side:** file://<repo>/.worktrees/compare.html | not built (step 7 skipped: <reason>)
-**Next:** accept-fix S1 | accept-fix S2 | reject
+**Dashboard (HEAD):** file://<repo>/DATA/7_BuildDashboard/dashboard.html?tab=mappingtable&<filter> | not built (<reason>)
+**Side by side:** file://<repo>/.worktrees/compare.html | not built (<reason>)
+**Next:** accept-fix S<n> | reject
 ```
+
+## Selecting pairs
+
+Every script takes the same terms: an exact pair `TEST_NAME[UNIT]` (any unitFix form: `p-tsh[mlu/l]`,
+`p-tsh[miu/l]`, `p-tsh[mlu/l->miu/l]`), a `/regex/` on `TEST_NAME[UNIT]`, a `concept_id` or Group id, or a part of
+`TEST_NAME` (prefer exact pairs). Put `--` before a term that starts with `-`. Scripts run from the root of the
+repo, or inside a worktree to read that scenario's tables (`cd .worktrees/S1 && python3 ../../$S/<script>`).
 
 ## Learning
 
-Each case is recorded in the body of the commit that fixes it, and logged against its pairs in
-`DATA/6_TrackChanges/TestCodeUnitChanges.tsv`. When a case teaches a general rule, add it as one line where it
+Each call is recorded in the body of the commit that fixes it, and logged against its pairs in
+`DATA/6_TrackChanges/TestCodeUnitChanges.tsv`. When a call teaches a general rule, add it as one line where it
 belongs (`references/errors.md` for an error, this file for the procedure), with no case narrative. The evals of
 this skill (`evals/`) test these rules on cases made from correct data.

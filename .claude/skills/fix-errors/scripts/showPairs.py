@@ -1,22 +1,23 @@
 #
-# Evidence (step 2 of the fix-errors skill): the pairs of evaluatedHarmonisedKantaAgregatedTable.tsv whose
-# TEST_NAME contains one of the patterns, or whose concept_id or group_concept_id is one of the given ids, with
-# their statuses, units, values tests (KS, log10_D5, range_match) and specimen (the prefix against has_system of
-# the concept, from specimenSystems.tsv); their rows of mapping.tsv and unitFix.tsv; and their concepts.
+# Evidence, always first (the local pull of the fix-errors skill): the pairs of
+# evaluatedHarmonisedKantaAgregatedTable.tsv selected by the terms, with their statuses, units, values tests (KS,
+# log10_D5, range_match) and specimen (the prefix against has_system of the concept, from specimenSystems.tsv); how
+# the batch mapping chose their concept (group_id, confidence, reason, alternative_mapping of mapping.tsv); their
+# rows of mapping.tsv and unitFix.tsv; and their concepts.
 #
 # Usage: python3 .claude/skills/fix-errors/scripts/showPairs.py <TEST_NAME[UNIT]|/regex/|pattern|concept_id> [...]
 #            [--min-n N]
 #
 # The terms are described in _common.py (an exact pair, a /regex/, a concept_id, or a part of TEST_NAME; put "--"
 # before a term that starts with "-"). Pairs with fewer than --min-n records (default 0) are left out of the pairs
-# table. Besides the pairs it prints the evidence most cases turn on:
-#   - the MAPPED pairs and records of each concept of these pairs (sibling consensus: an outlier concept);
-#   - the same stem (TEST_NAME without its prefix) mapped by unit, across all TEST_NAMEs;
-#   - the rows of mapping.tsv and unitFix.tsv, with a note on a row that looks like a lost ignore (NOT-MAPPED with
-#     no flag, while rows of the same TEST_NAME or concept are IGNORE or UNDECIDED);
+# table. Besides the pairs it prints:
+#   - the batch mapping of each pair: group_id, confidence, reason and alternative_mapping (mapping.tsv);
+#   - the rows of mapping.tsv of these TEST_NAMEs and of unitFix.tsv, with a note on a row that looks like a lost
+#     ignore (NOT-MAPPED with no flag, while rows of the same TEST_NAME are IGNORE or UNDECIDED);
 #   - for a MISSING pair, the unitFix.tsv rows of other tests with the same MEASUREMENT_UNIT (e.g. every `form`).
-# The deciles are the raw values (decile_value, before conversion). The target units of a property are in
-# showUnitRules.py, the warning rows in showWarnings.py.
+# The deciles are the raw values (decile_value, before conversion). The other pairs of the batch group, its
+# reflection and the Hecate candidates already searched are in showGroup.py; the target units of a property in
+# showUnitRules.py; the warning rows in showWarnings.py.
 #
 
 #
@@ -24,7 +25,6 @@
 #
 import argparse
 import collections
-import re
 import sys
 
 from _common import (
@@ -63,14 +63,7 @@ pairs = sorted(
     key=lambda r: (r["concept_id"], -number(r["n"])),
 )
 testNames = {r["TEST_NAME"] for r in pairs}
-STEM = re.compile(r"^[a-z]*-")
-
-
-def stem(testName: str) -> str:
-    return STEM.sub("", testName.lower())
-
-
-stems = {stem(t) for t in testNames}
+mappingRow = {(r["TEST_NAME"], r["UNIT"]): r for r in mapping}
 conceptIds = {r["concept_id"] for r in pairs if r["concept_id"] not in ("", "0")} | ids
 
 
@@ -134,40 +127,31 @@ for r in pairs:
 
 selection.warnIfEmpty(pairs)
 
-# Sibling consensus: the MAPPED pairs (and records) of each concept of these pairs and of their stems.
-mapped = collections.defaultdict(lambda: [0, 0.0])
-for r in evaluated:
-    if r["mapping_status"] == "MAPPED" and r["concept_id"]:
-        mapped[r["concept_id"]][0] += 1
-        mapped[r["concept_id"]][1] += number(r["n"])
-nameOf = {r["concept_id"]: r["concept_name"] for r in target}
-stemConcepts = {r["concept_id"] for r in mapping if stem(r["TEST_NAME"]) in stems and r["concept_id"]}
-print("\n## Mapped pairs per concept (these pairs and their stems)\n")
-for cid in sorted(conceptIds | stemConcepts, key=lambda x: -mapped[x][0]):
-    if cid in ("", "0"):
-        continue
-    n, records = mapped[cid]
-    print(f"{cid}\t{n} mapped pairs ({records / 1e6:.2f} M records)\t{nameOf.get(cid, '')[:70]}")
+print("\n## Batch mapping (mapping.tsv: group_id, confidence, reason, alternative_mapping)\n")
+for r in pairs:
+    m = mappingRow.get((r["TEST_NAME"], r["UNIT"]))
+    if not m:
+        print(f"{pairLabel(r)}\tnot in mapping.tsv")
+    elif not (m.get("group_id") or m.get("reason")):
+        print(f"{pairLabel(r)}\tnot mapped by the batch")
+    else:
+        print(f'{pairLabel(r)}\tgroup {m.get("group_id") or "-"}\t{m.get("confidence") or "-"}\t{m["concept_id"]}')
+        print(f'  reason: {m.get("reason") or "-"}')
+        if m.get("alternative_mapping"):
+            for alternative in m["alternative_mapping"].split("; "):
+                print(f"  alternative: {alternative}")
 
-print("\n## Same stem, mapping by unit (all TEST_NAMEs whose stem is one of these)\n")
-byUnit = collections.defaultdict(collections.Counter)
-for r in mapping:
-    if stem(r["TEST_NAME"]) in stems:
-        state = r["ignore_undecided"] and f'{r["ignore_undecided"]} ({r["concept_id"]}): {r["ignore_undecided_reason"]}' or (
-            r["concept_id"] if r["concept_id"] not in ("", "0") else "0 (not mapped)")
-        byUnit[r["UNIT"] or "(no unit)"][state] += 1
-for unit, states in sorted(byUnit.items()):
-    print(f"{unit}\t" + "; ".join(f"{s} x{n}" for s, n in states.most_common()))
-
-print("\n## mapping.tsv rows of these TEST_NAMEs or concepts\n")
-rows = [r for r in mapping if r["TEST_NAME"] in testNames or r["concept_id"] in conceptIds]
+print("\n## mapping.tsv rows of these TEST_NAMEs (the reasons are in showGroup.py)\n")
+rows = [r for r in mapping if r["TEST_NAME"] in testNames]
+MAPPING_COLUMNS = ("TEST_NAME", "UNIT", "concept_id", "ignore_undecided", "ignore_undecided_reason", "group_id", "confidence")
+print("\t".join(MAPPING_COLUMNS))
 for r in rows:
-    print("\t".join(v or "" for v in r.values()))
+    print("\t".join(r.get(c) or "" for c in MAPPING_COLUMNS))
 reasons = {f'{r["ignore_undecided"]}: {r["ignore_undecided_reason"]}' for r in rows if r["ignore_undecided"]}
 lost = [r for r in rows if r["concept_id"] in ("", "0") and not r["ignore_undecided"]]
 if reasons and lost:
     print(f"\nNote: {', '.join(r['TEST_NAME'] + '[' + r['UNIT'] + ']' for r in lost)} not mapped (concept_id 0) with no "
-          f"flag, while rows of the same TEST_NAME or concept are flagged ({'; '.join(sorted(reasons))}): a lost ignore?")
+          f"flag, while rows of the same TEST_NAME are flagged ({'; '.join(sorted(reasons))}): a lost ignore?")
 
 print("\n## unitFix.tsv rows of these TEST_NAMEs\n")
 for r in unitFix:

@@ -79,7 +79,9 @@ concept with no Group is compared with the other pairs of the same concept (`ref
 (unless ignored).
 
 **Precedents.** Earlier decisions are evidence: the `TRUE` rows of a warning table, the `ignore_undecided_reason`s
-of the same `TEST_NAME` or concept, the mapping of the siblings. Check that a precedent fits the case before following it: a
+of the same `TEST_NAME` or concept, the mapping of the other pairs of its batch group (`showGroup.py`), the earlier
+values of the row (`showHistory.py`: never set a row back to a value it had without showing the reason for the
+change wrong). Check that a precedent fits the case before following it: a
 precedent can itself be wrong.
 
 ## Reading a unit
@@ -96,9 +98,9 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 
 ### MISSING
 - Flagged in: `mapping_status` = `MISSING` (only in the step 5 table: step 4 builds its rows from `mapping.tsv`).
-- First check: how the same stem is mapped, by unit (`showPairs.py`, "Same stem, mapping by unit" and "Mapped
-  pairs per concept"). When the pairs of the analyte and unit sit on one concept and the deciles match, **Map** to
-  it. When the `TEST_NAME` has a mapped unit whose deciles match, **Fix unit** to that unit (e.g.
+- First check: the batch mapping of the pair, when it has one (`showPairs.py`: confidence, reason, alternatives),
+  and how the other pairs of its batch group are mapped (`showGroup.py`). When the pairs of the analyte and unit sit
+  on one concept and the deciles match, **Map** to it. When the `TEST_NAME` has a mapped unit whose deciles match, **Fix unit** to that unit (e.g.
   `pt-gfreepi[form]` -> `ml/min/173m2`): `mapping.tsv` needs no edit.
 - Scenarios: **Map**; **Fix unit** (+ **Map** when the fixed unit is not mapped); **Ignore mapping** (not a lab test,
   a panel, a procedure, sample metadata such as bladder time); **Leave undecided** (a row with `concept_id` `0` and
@@ -108,12 +110,13 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 - If `unitFix.tsv` already fixes it (validation WARNING "TEST_NAME + UNIT is used downstream"), map the fixed
   `UNIT`.
 - Pitfalls: two concepts that differ only in the method can both have mapped pairs (e.g. RDW 3002385 and 3019897
-  "by Automated count"): take the one most siblings of the same stem use, and say so. Keep the pair in the same
-  Group as its siblings when it is the same test.
+  "by Automated count"): take the one the pairs of the same test in its batch group use (`showGroup.py`), and say so.
+  Keep the pair in the same LOINC Group as those pairs when it is the same test.
 
 ### NOT-MAPPED
 - Flagged in: `mapping_status` = `NOT-MAPPED`: the row of `mapping.tsv` has `concept_id` = `0`.
-- First check: as for MISSING (the same stem by unit, the mapped pairs per concept). A row that had a candidate
+- First check: as for MISSING (the batch reason and alternatives, the pairs of its batch group; the batch leaves
+  `concept_id` `0` when no candidate was right, and its group reflection often says why: `showGroup.py`). A row that had a candidate
   concept before the change of the mapping model (`APPROVED` = `FALSE`) lost it: find it in the history
   (`git log -S '<TEST_NAME>	<UNIT>' -- DATA/2_Harmonisation/mapping.tsv`, then `git show <hash>:DATA/2_Harmonisation/mapping.tsv`)
   and test it as a candidate, never assume it.
@@ -146,9 +149,9 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 ### ERROR:SpecimenMismatch
 - Flagged in: `testname_specimen_mismatch_warning.tsv` (`ignore` = `FALSE`); the prefix against
   `DATA/2_Harmonisation/specimenSystems.tsv`.
-- First check: the siblings of the stem per concept (`showPairs.py`). A concept of the same name with a qualifier
-  in the system (`Blood^Fetus`, `Blood cord`) is usually a wrong pick among near-identical names: **Remap** to the
-  plain concept the siblings use.
+- First check: the concepts the other pairs of the same test took in its batch group (`showGroup.py`), and the
+  alternatives of the pair. A concept of the same name with a qualifier in the system (`Blood^Fetus`, `Blood cord`)
+  is usually a wrong pick among near-identical names: **Remap** to the plain concept those pairs use.
 - Scenarios: **Remap** to the same component + property in a system of the prefix (`findConcepts.py ...
   --system`); **Ignore warning SpecimenMismatch** (a LOINC convention, or no concept of the right system).
 - Outside evidence settles the specimen of the lab code (e.g. `P -TT-INR` is citrate plasma).
@@ -211,7 +214,7 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 - First check:
   - the reference (`showReference.py`): with 2-3 pairs, one wrong pair can make right pairs disagree. When the
     pair is right and another pair of its reference is off, fix that pair instead;
-  - the raw deciles of the pair against the raw deciles of its siblings (`showPairs.py`). When they match and only
+  - the raw deciles of the pair against the raw deciles of the other pairs of its concept (`showPairs.py <concept_id>`). When they match and only
     the harmonised values are off, the conversion is wrong (**Fix conversion**); when the raw values are off by the
     same factor, the unit is wrong (**Fix unit**);
   - a concept rule that overrides the property rule with another factor (`showUnitRules.py`, CONFLICT, a ratio of

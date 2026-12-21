@@ -35,6 +35,15 @@ UNIT_OVERWRITE_FILE = "DATA/2_Harmonisation/harmonisedUnitOverwrite.tsv"
 SPECIMEN_SYSTEMS_FILE = "DATA/2_Harmonisation/specimenSystems.tsv"
 TARGET_FILE = "DATA/3_Target/4_BuildTargetTable/targetTable.tsv"
 CHANGES_FILE = "DATA/6_TrackChanges/TestCodeUnitChanges.tsv"
+SETTINGS_FILE = "DATA/settings.yaml"
+# The batch mapping (SCRIPTS/Batch_AgentMapping): its proposals, the reflection of each group and the Hecate
+# candidates of each guessed LOINC name. group_id in mapping.tsv is the group_id of these files.
+BATCH_CONCEPTS_FILE = "DATA/Batch_AgentMapping/3_FindConceptId/codesWithConceptIds.tsv"
+BATCH_CANDIDATES_FILE = "DATA/Batch_AgentMapping/3_FindConceptId/hecateCandidates.tsv"
+BATCH_REFLECTIONS_FILES = {
+    "guess LOINC name": "DATA/Batch_AgentMapping/2_GuessLoincName/reflections.md",
+    "choose concept": "DATA/Batch_AgentMapping/3_FindConceptId/reflections.md",
+}
 # The warning tables, with the error they hold (the label of the skill: "Ignore warning <label>").
 WARNING_FILES = {
     "PropertyUnitMismatch": "DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv",
