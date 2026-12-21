@@ -6,7 +6,8 @@ description: Use when the user (or another step) gives one or more Kanta pairs T
 # Fix errors
 
 **Given one or more pairs, and optionally hints on them, make each pair `MAPPED`, or leave it `UNDECIDED` with
-the options a person has to choose from.** This is the **fix-errors** action of the Harmonisation workflow
+the options a person has to choose from** (or, when the evidence shows the code should not be mapped, propose
+`IGNORE` for a person to confirm). This is the **fix-errors** action of the Harmonisation workflow
 (`README.md`): fix, test, and fix again until the errors are gone, or until they cannot be fixed with certainty.
 
 **Fetch only what helps.** Each round starts from what the last one showed and asks what is still unknown. The
@@ -62,7 +63,9 @@ per call (`DATA/settings.yaml`). Gathering evidence is not a round.
     `MAPPED`. Only for a warning of the pairs of the call, and only with evidence that the difference is real.
   - **Leave undecided**: `ignore_undecided` = `UNDECIDED` and an `ignore_undecided_reason` in `mapping.tsv`. The
     errors cannot be fixed with certainty; the reason names the options left (`<concept_id> <name>: <for/against>`).
-  - **Ignore mapping**: `ignore_undecided` = `IGNORE`. A decision of a person: suggest it in the report, never set it.
+  - **Ignore mapping**: `ignore_undecided` = `IGNORE`. A decision of a person: it can be tested in a worktree like
+    any scenario (e.g. a lost ignore: siblings of the same group or unit are `IGNORE` with a reason that fits), and is
+    listed under Decisions for you; it reaches the main tree only when a person accepts it. Never set it otherwise.
 - Never leave a pair at `concept_id` = `0` with no flag (`NOT-MAPPED`) as an outcome: map it, or Leave undecided.
 - Fix the pairs you were given. Errors a fix brings out in other pairs (a reference that moves, a sibling that now
   disagrees) are reported under "Left out / reported", not fixed.
@@ -99,20 +102,25 @@ Pick the cheapest source that can answer the question of step 1. Say in the repo
 
 | Order | Question | Tool |
 |---|---|---|
-| repo | How were the other pairs of its batch group mapped, and what did the batch find hard there? | `showGroup.py <pairs> [--brief] [--guess]` |
+| repo | How were the other pairs of its batch group mapped, and what did the batch find hard there? | `showGroup.py <pairs> [--full] [--guess]` |
 | repo | Which concepts did Hecate already return for the batch's guessed LOINC name? | `showGroup.py <pairs> --candidates` |
-| repo | Which concepts of the target fit (property, system, scale)? | `findConcepts.py <word> ... [--property P] [--system S] [--scale Qn]` |
+| repo | Which concepts of the target fit (property, system, scale)? | `findConcepts.py <word> ... [--property P] [--system S] [--scale Qn]` (P a `has_property` name: `references/errors.md`, "Reading a unit") |
 | repo | Which unit rules apply, and do they conflict? | `showUnitRules.py <has_property\|concept_id> [--unit U]` |
-| repo | What is the pair compared with (values errors)? | `showReference.py <pairs>` |
+| repo | What is the pair compared with (values errors)? | `showReference.py <pairs>`, then `showUnitRules.py` on the concepts of the reference pairs |
 | repo | The rows of a concept or a LOINC Group | `showPairs.py <concept_id\|group_concept_id>` |
 | web | What is the lab test: specimen, method, unit, ranges? | web search, Finnish sources only (`references/outsideEvidence.md`) |
 | Hecate | A concept no one has suggested yet, or a replacement | `hecate.py search "<LOINC long name>"`, `similar`, `concept` (`references/hecate.md`) |
 
 - **Siblings come from the batch group** (`showGroup.py`), not from matching strings of `TEST_NAME`: the group
-  holds the codes the batch saw together, with the reason of each choice.
+  holds the codes the batch saw together, with the reason of each choice. For a values error the siblings are the
+  reference (the pairs of its concept or LOINC Group), not the batch group. A MISSING pair takes the group of the
+  other units of its `TEST_NAME` (`showGroup.py` shows it). **No group at all** (the batch never saw the code): find
+  the siblings by the analyte part of the name (`showPairs.py <analyte>`, e.g. `kloridi`, `kokojakauma`) and by the
+  candidate concepts (`findConcepts.py <analyte>`, then `showPairs.py <concept_id>`).
 - **Web**: one or two targeted searches; never risteys.finngen.fi (it is made from this harmonisation). Not
-  needed when the error is about a concept (a target unit, a Group's units) or a pure 10^n factor. Cite only pages
-  you opened. No Finnish source found does not lower the confidence when the repo evidence is strong.
+  needed when the error is about a concept (a target unit, a Group's units) or a pure 10^n factor, or when the
+  repo siblings of the same test already agree on the concept and the deciles and ranges match. Cite only pages you
+  opened (never a search result you did not open). No Finnish source found does not lower the confidence when the repo evidence is strong.
 - **Hecate**: write the query as a LOINC long name (`<Component> [<Property>] in <System>[ by <Method>]`); check
   `--candidates` first, the batch may have searched it already. A concept not in `targetTable.tsv` cannot be mapped:
   report it as a gap of the target.
@@ -146,13 +154,14 @@ Number the scenarios across the rounds of the call (`S1`, `S2` in round 1, `S3` 
 
 1. Create the worktree and write what it is expected to do, **before** the edit:
    ```
-   python3 $S/newScenario.py S1 --expect "p-inr[inr]|MAPPED|AGREE"
+   python3 $S/newScenario.py S1 --expect "p-inr[inr]|MAPPED|AGREE" "p-inr[]|MAPPED|"
    ```
-   (`expected.tsv`: a status is matched as a prefix, empty = any.) A scenario of a later round that builds on an
+   (`expected.tsv`: one value per pair; a pair that starts with `-` goes as `--expect=-h-ind[]|MAPPED|`; a status is matched as a prefix, empty = any. An Ignore warning
+   ValuesMismatch leaves the values status as it is: expect `<pair>|MAPPED|`.) A scenario of a later round that builds on an
    earlier one starts from its tables: copy the changed files of `2_Harmonisation` (and `ignore` flags) into the
    new worktree before the new edit.
-2. Write the rows, tested **as accepted** (the `concept_id` set with no flag; `ignore` = `TRUE`; `ignore_undecided`
-   and its reason):
+2. Write the rows, tested **as accepted** (the `concept_id` set with no flag, and the batch columns as in
+   `references/tableFormats.md`; `ignore` = `TRUE`; `ignore_undecided` and its reason):
    ```
    cd .worktrees/S1 && python3 ../../$S/setRow.py mapping --key TEST_NAME=p-inr UNIT=inr --set concept_id=3022217
    ```
@@ -254,7 +263,8 @@ commit. The worktrees stay for `accept-fix`.
 
 ## Selecting pairs
 
-Every script takes the same terms: an exact pair `TEST_NAME[UNIT]` (any unitFix form: `p-tsh[mlu/l]`,
+Every script takes the same terms, each its own argument (split a comma-separated list of the user, quote each
+pair for the shell): an exact pair `TEST_NAME[UNIT]` (any unitFix form: `p-tsh[mlu/l]`,
 `p-tsh[miu/l]`, `p-tsh[mlu/l->miu/l]`), a `/regex/` on `TEST_NAME[UNIT]`, a `concept_id` or Group id, or a part of
 `TEST_NAME` (prefer exact pairs). Put `--` before a term that starts with `-`. Scripts run from the root of the
 repo, or inside a worktree to read that scenario's tables (`cd .worktrees/S1 && python3 ../../$S/<script>`).

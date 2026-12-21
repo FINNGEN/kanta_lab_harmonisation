@@ -1,55 +1,55 @@
-## pt-gfre-md, eGFR by the MDRD formula: add the mapping — MISSING — 1 pair, 30,705 records
+## Map s-testovl[pmol/l] (calculated free testosterone) — MISSING — 1 pair, 16,124 records
 
-**Input:** pt-gfre-md[ml/min/173m2] MISSING · **Source:** user · **Suggestion given:** none
+**Input:** s-testovl[pmol/l] (MISSING) · **Source:** user ("map s-testovl[pmol/l]") · **Hints:** none
+**Rounds:** 1 of 3
 
-### Summary
-| | Solution | Recommendation | Fixed | Side effects | Decisions for you |
+### Outcome
+| pair | before | after | concept | how | worktree |
 |---|---|---|---|---|---|
-| S1 | Map to 46236952, eGFR by Creatinine-based formula (MDRD)/1.73 sq M, the concept of the same TEST_NAME with no unit (Map) | Recommended · high | yes | none | 1 |
-| S2 | Map to 40764999, eGFR CKD-EPI, the concept of p-krea+gfr,pt-gfre-md (Map) | Not recommended (tested for completeness) | no | pt-gfre-md[] goes from APPROVED to ERROR:SharedProperty | 1 |
+| s-testovl[pmol/l] | MISSING | MAPPED / AGREE | 36032269 Testosterone Free [Moles/volume] in Serum or Plasma by calculation | Map | S1 |
+
+### Summary of the scenarios
+| | Round | Solution | Recommendation | Fixed | Side effects | Decisions for you |
+|---|---|---|---|---|---|---|
+| S1 | 1 | Map s-testovl[pmol/l] to 36032269, as s-testovl[] | Recommended · high | yes | none (5 reference-only shifts, all still AGREE) | 1 |
+
+### Rounds
+- **Round 1:** local pull (showPairs, showWarnings, showHistory), showGroup --candidates on s-testovl[], showPairs on 36032269 and 3018301, showUnitRules 36032269 --unit pmol/l, one web search -> S1 (Map to 36032269) -> MAPPED / AGREE (KS 0.2, log10_D5 -0.048, range_match 1), no warnings, no side effects.
 
 ### Evidence
-| pair | status | n | concept_id | method of the concept | raw deciles | reference range |
-|---|---|---|---|---|---|---|
-| pt-gfre-md[ml/min/173m2] | MISSING | 30,705 | (none) | | 35, 46, 52, 57, 63, 73, 81, 90, 101 | AF[61.07,100]; AM[60.29,100] |
-| pt-gfre-md[] | APPROVED | 46,404 | 46236952 | Creatinine-based formula (MDRD)/1.73 sq M | (no values) | AF[60,]; AM[60,] |
-| p-krea+gfr,pt-gfre-md[ml/min/173m2] | APPROVED | 501 | **40764999** | Creatinine-based formula (CKD-EPI)/1.73 sq M | 40, 51, 58, 64, 70, 76, 82, 90, 103 | AF[60.55,]; AM[60.21,] |
-| pt-gfre[ml/min/173m2] | APPROVED / AGREE | 2,844,821 | 40764999 | CKD-EPI | 39, 55, 65, 74, 81, 87, 92, 98, 107 | AF[69.39,] |
+| pair | status | n | concept | reference_range | raw deciles |
+|---|---|---|---|---|---|
+| s-testovl[pmol/l] | MISSING | 16124 | — | AF[9,30];AM[155,800] | 81, 128, 153, 174, 196, 219, 246, 284, 364 |
+| s-testovl[] | MAPPED | 2320 | 36032269 (group 197, high) | AF[9,30];AM[155,800] | 80, 126, 152, 175, 193, 215, 239, 278, 354 |
+| s-testosteroni,vapaa,laskettu[pmol/l] | MAPPED / AGREE | 3508 | 36032269 | AF[9,30];AM[220,800] | 127 ... 361 |
+| s-testo-v[pmol/l] | MAPPED | 1396 | 3018301 (Group 40653809) | AF[2.9,11.8];AM[24.3,104] | 12 ... 214 |
 
-- The unit is right: `ml/min/173m2` is the eGFR unit (Volume Rate/Area). No unitFix is needed. The row was never in `mapping.tsv` or `unitFix.tsv` before (`git log -S`), so mapping it does not reverse an earlier Ignore mapping.
-- The same TEST_NAME is already mapped and approved with no unit to **46236952** (eGFR, MDRD). The `-md` suffix of `pt-gfre-md` names the MDRD formula. CKD-EPI is `pt-gfreepi` / `pt-gfreep`, Cockcroft-Gault is `pt-gfre-cg`, cystatin C is `pt-gfrekys`.
-- The TEST_NAME is split across concepts in HEAD: `pt-gfre-md[]` is on MDRD 46236952, but the combined code `p-krea+gfr,pt-gfre-md` (both units) is on CKD-EPI 40764999. The split is outside this case (see Left out).
-- Both candidate concepts are in LOINC Group 36662614 with target unit mL/min and conversion 1, so the values comparison is the same either way. The deciles are a little lower than the CKD-EPI siblings (median 63 vs 74-81). That fits MDRD, which reads lower than CKD-EPI at higher GFR.
-- A TEST_NAME on two concepts of the same property raises SharedProperty. S2 confirmed it: mapping the unit to CKD-EPI flags both units of `pt-gfre-md`.
-- **Decided by:** the concept of the same TEST_NAME (`pt-gfre-md[]` approved on 46236952), the MDRD meaning of the `-md` suffix, and the test result (S1 APPROVED / AGREE with no side effects; S2 breaks the existing pair with SharedProperty).
-- Sources: no Finnish source found (two searches for Pt-GFRe-MD in Finnish lab catalogues; the only hit was risteys.finngen.fi, which is circular and not used). The decision rests on the repo data.
+- The same TEST_NAME with no unit, s-testovl[], is on 36032269 (batch group 197, high, Hecate top candidate 0.98 for "Testosterone.free [Moles/volume] in Serum or Plasma by calculation"). It has the same deciles and the same reference ranges as the pmol/l pair: it is the same test from the same lab.
+- `vl` = vapaa, laskettu (free, calculated), read the same way by the batch for s-testo-vl and s-tes-vlik (group 129, high, 36032269). All the "laskettu" pairs (22) are on 36032269.
+- 3018301 (free testosterone, no method) holds the directly measured codes (s-testo-v, ranges ~10x lower, AM[24.3,104]), so it is not the concept of this pair.
+- pmol/l is the target unit of 36032269 (pmol/L, lab2clean): conversion 1, no rule needed.
+- No earlier row for s-testovl[pmol/l] in the history (git log -S): no circle, no lost ignore.
+- **Decided by:** s-testovl[] on 36032269 with identical deciles and ranges, and the batch group 197 mapping of the calculated free testosterone pairs.
+- Sources: no Finnish source found (one search for S-TestoVl gave only Estonian, Swedish and US pages); the decision rests on the repo data.
 
-### S1 — Map to MDRD eGFR 46236952 (recommended) — .worktrees/S1
-**Changes:** mapping.tsv: add `pt-gfre-md	ml/min/173m2	46236952		TRUE`
-**Why:** this puts the unit on the same concept as the approved `pt-gfre-md[]`, so the TEST_NAME stays on one concept and one property. The `-md` suffix names MDRD, and the concept is in the same Group (36662614) as all the other eGFR pairs.
-**Expected -> Result:** pt-gfre-md[ml/min/173m2] MISSING -> APPROVED / AGREE (KS 0.2, log10_D5 -0.098, range_match 1); matches.
-**Side effects:** none (reference changes only: pt-gfreepi[ml/min/173m2] log10_D5 -0.011 -> 0, still AGREE, because the case pair joined the Group reference).
-**Dashboard counts:** APPROVED 5,646 -> 5,647; MISSING 22,394 -> 22,393; AGREE 806 -> 807; Not mapped 596 -> 595; 30,705 records newly approved. No warning rows added or removed; no new validation lines.
-**Decisions for you:** APPROVED = TRUE for pt-gfre-md[ml/min/173m2] -> 46236952 (MDRD). This is a choice between MDRD 46236952 (S1) and CKD-EPI 40764999 (S2); the user could not be asked during this run, so I chose MDRD.
-
-### S2 — Map to CKD-EPI eGFR 40764999 — .worktrees/S2
-**Changes:** mapping.tsv: add `pt-gfre-md	ml/min/173m2	40764999		TRUE`
-**Why:** tested because `p-krea+gfr,pt-gfre-md[ml/min/173m2]` and most eGFR pairs are on CKD-EPI 40764999.
-**Expected -> Result:** expected APPROVED / AGREE, got ERROR:SharedProperty / Not mapped; differs. `pt-gfre-md` would then sit on two concepts of Volume Rate/Area (46236952 for no unit, 40764999 for ml/min/173m2).
-**Side effects:** pt-gfre-md[] (46,404 records) goes from APPROVED to ERROR:SharedProperty; the warning row `pt-gfre-md[Volume Rate/Area]` is added to SharedProperty.
-**Dashboard counts:** APPROVED 5,646 -> 5,645; ERROR 235 -> 237; MISSING 22,394 -> 22,393; 0 records newly approved.
-**Decisions for you:** APPROVED = TRUE for pt-gfre-md[ml/min/173m2] -> 40764999. It would also need pt-gfre-md[] remapped to CKD-EPI, which this case has no evidence for.
+### S1 — Map to 36032269 (recommended) — .worktrees/S1
+**Changes:** mapping.tsv: new row `s-testovl	pmol/l	36032269` (group_id 197, confidence high, reason "fix-errors: s-testovl[] (same TEST_NAME, group 197) is on 36032269 with the same deciles (80-354 vs 81-364) and the same ranges AF[9,30];AM[155,800]; pmol/l is the target unit", alternative_mapping "3018301 Testosterone Free [Moles/volume] in Serum or Plasma: free testosterone without the method; vl = vapaa, laskettu (calculated), as the other calculated pairs of group 197").
+**Why:** same test as s-testovl[] (same deciles and ranges), calculated free testosterone, unit equal to the target unit.
+**Expected -> Result:** s-testovl[pmol/l] MISSING -> MAPPED / AGREE; expected MAPPED / AGREE — matches. KS 0.2, log10_D5 -0.048, range_match 1.
+**Side effects:** none (reference changes only: the 5 compared pairs of 36032269 now include the new pair, the largest one; KS 0.1-0.3 -> 0.2, all still AGREE).
+**Dashboard counts:** MAPPED 11,580 -> 11,581; MISSING 1 -> 0; AGREE 1,122 -> 1,123; Not mapped 201 -> 200. No warning rows added or removed; validation of step 4 no new ERROR or WARNING.
+**Decisions for you:** new concept_id 36032269 for s-testovl[pmol/l] (choice between 36032269 "by calculation" and 3018301 "Testosterone Free" with no method: 36032269, as s-testovl[] and the other calculated pairs).
 
 ### Ruled out
-- Fix unit: `ml/min/173m2` is the correct eGFR unit and the target property is Volume Rate/Area; there is nothing to fix.
-- Ignore mapping: a valid concept exists and the test approves it at high confidence.
-- Other GFR concepts (MDRD by population, CKD-EPI 2021, cystatin C, Schwartz, 69405-9 with no method): no approved pair of this stem uses them and nothing points to them. The MDRD variants split by population (black/non-black, female/male) do not fit a single eGFR result.
+- Map to 3018301 (Testosterone Free, no method): it holds the directly measured codes (s-testo-v, values ~10x lower); s-testovl[] and every "laskettu" pair are on 36032269, so this would split one test over two concepts.
+- Fix unit: pmol/l is the target unit of the concept; no other unit of the TEST_NAME to fix to.
+- Leave undecided / Ignore mapping: the evidence is strong and it is a lab test.
 
 ### Left out / reported
-- **The concept split of `pt-gfre-md`:** the combined code `p-krea+gfr,pt-gfre-md` ([ml/min/173m2] 501 records and [] 245 records) is on CKD-EPI 40764999, while `pt-gfre-md` is on MDRD 46236952. If `-md` means MDRD in both, those two rows should probably move to 46236952. This is a separate case for next-errors; it is not changed here.
-- **Possible wrong concepts on 46236952 (MDRD):** `pt-gfrekys` (cystatin C) and `pt-gfrekce` (creatinine + cystatin C, CKD-EPI) are approved on MDRD 46236952. Both show values WARNING (pt-gfrekys KS 0.6 with a median shift). Better candidates: 3029859 (Cystatin C-based formula) and 36660257 (Creatinine and Cystatin C-based formula, CKD-EPI). `pt-gfre-3` (KS 0.6 with a shift) is also on MDRD. This is a separate case and was not investigated further.
-- Other MISSING eGFR pairs of the same family (e.g. pt-gfre-md[form] with 16 records, pt-gfreepi[ml/min] with 5,569, pt-gfre[form] with 4,147) are left for their own cases.
+- testosteroni,vapaalaskettu(s-testovl)[], (2736s-testovl)[], (6451s-testovl)[] are NOT-MAPPED (concept_id 0, 100/17/13 records, no values): likely the same test, not in this call; a candidate for next-errors.
+- 36032269 has no LOINC Group while 3018301 is in Group 40653809: calculated and direct free testosterone are compared separately (not a problem of this pair).
+- The scenario ran the committed code (the main tree has uncommitted skill files only; DATA clean).
 
-**Dashboard (HEAD):** not built (step 7 skipped: output instructions)
-**Side by side:** not built (step 7 skipped: output instructions)
-**Next:** accept-fix S1 | accept-fix S2 | reject
+**Dashboard (HEAD):** not built (step 7 skipped by the output instructions)
+**Side by side:** not built (step 7 skipped by the output instructions)
+**Next:** accept-fix S1 | reject

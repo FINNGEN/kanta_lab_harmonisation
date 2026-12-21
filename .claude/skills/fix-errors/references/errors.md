@@ -94,6 +94,11 @@ pH, specific gravity. `miu/l` and `mu/l` are the same unit for WHO-calibrated ho
 (-3, -1, 2, 3) is a factor of 10^n: a unit or conversion problem, not a different test. Near ±0.3 is a factor 2; a
 molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass against moles.
 
+The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC text in brackets: `Mass Concentration`
+([Mass/volume]), `Substance Concentration` ([Moles/volume]), `Catalytic Concentration`, `Arbitrary Concentration`,
+`Number Concentration` ([#/volume]), `Mass Fraction`, `Number Fraction`, `Volume Fraction`, `Log molar concentration`
+(pH), `Relative time` (INR) (e.g. `findConcepts.py cholesterol ldl --property "Substance Concentration"`).
+
 ## Mapping
 
 ### MISSING
@@ -102,6 +107,10 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
   and how the other pairs of its batch group are mapped (`showGroup.py`). When the pairs of the analyte and unit sit
   on one concept and the deciles match, **Map** to it. When the `TEST_NAME` has a mapped unit whose deciles match, **Fix unit** to that unit (e.g.
   `pt-gfreepi[form]` -> `ml/min/173m2`): `mapping.tsv` needs no edit.
+- **Fix unit or Map:** Fix unit when the same `TEST_NAME` is already mapped with a valid unit and the unit of the
+  pair has no rule for the property (`showUnitRules.py <concept> --unit <unit>`: e.g. `s-ph[1]` -> `ph`, since pH has a
+  rule only for `ph`); Map when the unit of the pair is valid for the property (a rule exists, or the target unit).
+  A Map to a concept with no rule for the unit ends `ERROR:PropertyUnitMismatch`: check the rule before testing.
 - Scenarios: **Map**; **Fix unit** (+ **Map** when the fixed unit is not mapped); **Ignore mapping** (not a lab test,
   a panel, a procedure, sample metadata such as bladder time); **Leave undecided** (a row with `concept_id` `0` and
   the reason, when no concept can be concluded).
@@ -164,12 +173,20 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 ### ERROR:PropertyUnitMismatch
 - Flagged in: `testname_unit_property_missmatch_warning.tsv`; no rule of `unitHarmonisation.tsv` for the
   property (or concept) + `UNIT`.
-- First check: how the other pairs of the same analyte and unit are mapped (`showPairs.py`, mapped pairs per
-  concept). When they use another concept that has a rule for this unit (e.g. HbA1c in mmol/mol on 3004410 with the
+- First check: how the other pairs of the same analyte and unit are mapped: the pairs of its batch group
+  (`showGroup.py <pair>`), and the concepts of the property the unit implies (`findConcepts.py <analyte> --property
+  <has_property>`; `showPairs.py <concept_id>` for their pairs). When they use another concept that has a rule for this unit (e.g. HbA1c in mmol/mol on 3004410 with the
   concept rule `(X+23.50)/10.93`), **Remap** to it. The unit alone can point to the current concept and still be
   the wrong choice.
 - Scenarios: **Remap**; **Fix unit**; **Add conversion** (the unit is right for the property); **Ignore warning
-  PropertyUnitMismatch**.
+  PropertyUnitMismatch**; **Ignore mapping** (a lost ignore, see below).
+- A remap can need a rule too: check `showUnitRules.py <new concept> --unit <UNIT>` before testing. When the unit is
+  a synonym of the right concept's unit (`pg/cell` for `pg`), Remap + a property rule `<property> <UNIT> <unit> 1`;
+  Fix unit to that unit is the equivalent alternative (prefer the rule: it keeps the row and its batch columns).
+- **Lost ignore, any status:** a row with a concept and no flag, whose siblings of the same batch group and unit
+  are `IGNORE` with a reason that fits (`showGroup.py --full`), is a lost ignore as under NOT-MAPPED; an empty batch
+  `reason` on a row whose siblings all have one is a hint. **Ignore mapping** with the siblings' reason, tested and
+  listed under Decisions for you.
 - Pitfalls: a count (`e9/l`) against a fraction (`%`) is another concept, not a conversion. A concept with no
   Group leaves the pair compared only with its own concept.
 
@@ -179,7 +196,9 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 - First check:
   - "has no target unit": look at the Group siblings (`showUnitRules.py <concept>`). When they all have the same
     `harmonisedUnitOverwrite.tsv` row and only this concept lacks it, copy the row with the same note. A concept with
-    no unit from anywhere (SNOMED, not in lab2clean) also needs a concept rule `<concept_id> <UNIT> <unit> 1`.
+    no Group: take the target unit of the other concepts of the same analyte (`findConcepts.py <analyte>`) and of the
+    other tests mapped to them. Add a concept rule `<concept_id> <UNIT> <unit> 1` only when no property rule from the
+    `UNIT` to the chosen unit exists.
   - no rule: many mapped pairs of several tests with the same missing unit means one missing property rule. Find
     the analogous rule (`showUnitRules.py <property> --unit <UNIT>`, e.g. `mu/l -> 10*-3.[iU]/L x 1` for a missing
     `miu/l`).
@@ -211,6 +230,8 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
 ### Values mismatch (KS WARNING / DISAGREE, median shift)
 - Flagged in: `ks_test_warning.tsv` (`KS` over 0.5, or |`log10_D5`| from 0.3 with `log10_D5_warning`);
   thresholds in `DATA/settings.yaml`.
+- Siblings here are the reference (the pairs of its concept or LOINC Group, `showReference.py`, `showPairs.py
+  <group_concept_id>`), not the batch group: a batch group gathers similar names, a reference the same measurement.
 - First check:
   - the reference (`showReference.py`): with 2-3 pairs, one wrong pair can make right pairs disagree. When the
     pair is right and another pair of its reference is off, fix that pair instead;
@@ -218,10 +239,14 @@ molar mass factor (e.g. 88.4 for creatinine, `log10` 1.95) points to mass agains
     the harmonised values are off, the conversion is wrong (**Fix conversion**); when the raw values are off by the
     same factor, the unit is wrong (**Fix unit**);
   - a concept rule that overrides the property rule with another factor (`showUnitRules.py`, CONFLICT, a ratio of
-    10^n): delete it (the property rule applies), or correct it.
+    10^n or 2): delete it (the property rule applies), or correct it. Run it on the concept of the pair and on the
+    concepts of the reference pairs (a doubled reference makes a right pair disagree).
 - Scenarios: **Fix unit** or **Fix conversion** (`log10_D5` near a whole number or a molar mass); **Remap**
   (another specimen or test); **Overwrite target unit** (no pair agrees with the others); **Ignore warning
   ValuesMismatch** (a real difference: specimen, population, assay, a rapid test, with evidence).
+- **Ignore warning ValuesMismatch** keeps `harmonisation_values_status` as it is (WARNING or DISAGREE: only a
+  RangesMismatch ignore counts as passing). Write the expectation as `<pair>|MAPPED|` and check the `ignore` column;
+  the `setRow.py` table is `ValuesMismatch` (`RangesMismatch` for the range test).
 - Pitfalls: a DISAGREE pair is left out of the references; ignoring it puts it back and moves the other pairs. A
   Group that mixes specimens (e.g. Oxygen saturation 40654168: arterial, capillary, venous) has specimen-driven
   warnings that are not mapping errors. A pair near or below 0 (base excess) has no meaningful `log10_D5`.

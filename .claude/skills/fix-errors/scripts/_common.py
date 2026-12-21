@@ -119,7 +119,8 @@ class Selection:
             return
         for r in readTable(UNIT_FIX_FILE):
             name, raw, fixed = r["TEST_NAME"].lower(), r["MEASUREMENT_UNIT"].lower(), (r["UNIT"] or "").lower()
-            if {f"{name}[{raw}]", f"{name}[{raw}->{fixed}]"} & self.pairs:
+            # the fixed form TEST[UNIT] too (e.g. -h-ind[index] for -h-ind[] -> index; p-tsh[miu/l] for p-tsh[mlu/l])
+            if {f"{name}[{raw}]", f"{name}[{raw}->{fixed}]", f"{name}[{fixed}]"} & self.pairs:
                 self.pairs |= {f"{name}[{raw}]", f"{name}[{raw}->{fixed}]"}
                 self.byUnit.add(f"{name}[{fixed}]")
 
@@ -207,6 +208,13 @@ def pairLabel(row: dict) -> str:
     measurement, unit = row.get("MEASUREMENT_UNIT", ""), row.get("UNIT", "")
     shown = measurement if measurement == unit or not unit else f"{measurement}->{unit}"
     return f'{row["TEST_NAME"]}[{shown}]'
+
+
+def mappingKey(row: dict):
+    """The key of the row of mapping.tsv of a pair of the evaluated table: (TEST_NAME, UNIT), or None for a MISSING
+    pair (it has no row; its UNIT is empty in the evaluated table, so (TEST_NAME, UNIT) would be the row of the same
+    TEST_NAME with no unit)."""
+    return None if row.get("mapping_status") == "MISSING" else (row["TEST_NAME"], row.get("UNIT", ""))
 
 
 def prefix(testName: str) -> str:

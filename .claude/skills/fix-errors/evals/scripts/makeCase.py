@@ -4,6 +4,12 @@
 # committed as the only commit of a new git repo, so HEAD is the mutated state and nothing in it points to the
 # truth. The case is kept only when its pairs show the expected error.
 #
+# The batch mapping would also point to the truth: for the rows of mapping.tsv a mutation changes, their confidence,
+# reason and alternative_mapping are cleared (group_id kept: the group context is evidence; cleared too, with the
+# guessed LOINC name, for a case with "hide_group"), the reasons of other rows that name them are cleared, their rows of
+# codesWithConceptIds.tsv lose the chosen concept, the lines of the reflections that name their TEST_NAME are dropped,
+# and the groupsCache of 3_FindConceptId (the raw answers) is removed.
+#
 # A case with "control" has no mutation: its pairs must already show the error. The pairs of "prompt_excludes" (the
 # broken pair of a fragile_reference case) are never named in the prompt.
 #
@@ -92,6 +98,8 @@ def makeCase(repo: str, base: str, case: dict, out: str, skillFrom: str, env: st
     for operation in case["mutation"]:
         c.applyOperation(os.path.join(caseRepo, operation["file"]), operation)
 
+    hideBatchAnswer(caseRepo, case)
+
     # 3. Steps 4 and 5.
     for step in STEPS:
         t = time.time()
@@ -144,6 +152,62 @@ def copySkill(repo: str, skillFrom: str, target: str) -> None:
                                  capture_output=True).stdout
         subprocess.run(["tar", "-x", "-C", tmp], input=archive, check=True)
         shutil.copytree(os.path.join(tmp, c.SKILL_DIR), target, ignore=ignore)
+
+
+BATCH_COLUMNS = ("confidence", "reason", "alternative_mapping")
+BATCH_CONCEPT_COLUMNS = ("concept_id", "concept_source", "concept_name", "vocabulary_id", "in_target", "target_gap",
+                         "target_unit", "confidence", "reason", "alternative_mapping")
+
+
+def hideBatchAnswer(caseRepo: str, case: dict) -> None:
+    """Removes what the batch mapping says about the concept of the mapping.tsv rows the mutation changes."""
+    keys = {(o["key"]["TEST_NAME"], o["key"].get("UNIT", "")) for o in case["mutation"]
+            if o["file"] == c.MAPPING_FILE and "key" in o}
+    if not keys:
+        return
+    clearColumns(os.path.join(caseRepo, c.MAPPING_FILE), keys, BATCH_COLUMNS)
+    batch = os.path.join(caseRepo, "DATA/Batch_AgentMapping/3_FindConceptId")
+    clearColumns(os.path.join(batch, "codesWithConceptIds.tsv"), keys, BATCH_CONCEPT_COLUMNS)
+    # the reasons of other rows that name a changed pair (a pair with no unit: "same concept as <pair>")
+    labels = {f"{k[0]}[{k[1]}]" for k in keys}
+    for path in (os.path.join(caseRepo, c.MAPPING_FILE), os.path.join(batch, "codesWithConceptIds.tsv")):
+        clearColumns(path, None, ("reason", "alternative_mapping"), lambda cell: any(l in cell for l in labels))
+    shutil.rmtree(os.path.join(batch, "groupsCache"), ignore_errors=True)
+    if case.get("hide_group"):  # unmap_cold: the batch group and the guessed LOINC name too
+        clearColumns(os.path.join(caseRepo, c.MAPPING_FILE), keys, ("group_id",))
+        for path in (os.path.join(batch, "codesWithConceptIds.tsv"),
+                     os.path.join(caseRepo, "DATA/Batch_AgentMapping/2_GuessLoincName/codesWithLoincNames.tsv")):
+            clearColumns(path, keys, ("group_id", "loinc_name_guess"))
+    names = {k[0] for k in keys}
+    for path in (os.path.join(batch, "reflections.md"),
+                 os.path.join(caseRepo, "DATA/Batch_AgentMapping/2_GuessLoincName/reflections.md"),
+                 os.path.join(caseRepo, "DATA/Batch_AgentMapping/runReport/runReport.md")):
+        if os.path.exists(path):
+            lines = open(path, encoding="utf-8").read().split("\n")
+            keep = [l for l in lines if not any(f"`{n}`" in l or f"`{n}[" in l for n in names)]
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("\n".join(keep))
+
+
+def clearColumns(path: str, keys, columns: tuple, cellMatches=None) -> None:
+    """Empties the columns of the rows keyed (TEST_NAME, UNIT) of a TSV (keys None: every row), keeping every other
+    byte; with cellMatches, only the cells it accepts."""
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    header = lines[0].split("\t")
+    iName, iUnit = header.index("TEST_NAME"), header.index("UNIT")
+    targets = [header.index(col) for col in columns if col in header]
+    for n, line in enumerate(lines[1:], start=1):
+        cells = line.split("\t")
+        if len(cells) > max(iName, iUnit) and (keys is None or (cells[iName], cells[iUnit]) in keys):
+            for i in targets:
+                if i < len(cells) and (cellMatches is None or cellMatches(cells[i])):
+                    cells[i] = ""
+            lines[n] = "\t".join(cells)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
 
 
 def stripChanges(path: str, pairs: list) -> None:

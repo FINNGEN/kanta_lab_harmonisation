@@ -29,7 +29,7 @@ import sys
 
 from _common import (
     EVALUATED_FILE, MAPPING_FILE, SPECIMEN_SYSTEMS_FILE, TARGET_FILE, UNIT_FIX_FILE,
-    Selection, cell, number, pairLabel, parseOptions, prefix, ranges, readTable,
+    Selection, cell, mappingKey, number, pairLabel, parseOptions, prefix, ranges, readTable,
 )
 
 #
@@ -129,8 +129,12 @@ selection.warnIfEmpty(pairs)
 
 print("\n## Batch mapping (mapping.tsv: group_id, confidence, reason, alternative_mapping)\n")
 for r in pairs:
-    m = mappingRow.get((r["TEST_NAME"], r["UNIT"]))
-    if not m:
+    key = mappingKey(r)
+    m = mappingRow.get(key) if key else None
+    if not key:
+        print(f"{pairLabel(r)}\tMISSING: no row in mapping.tsv (the rows of the other units of its TEST_NAME are "
+              "below; their batch group in showGroup.py)")
+    elif not m:
         print(f"{pairLabel(r)}\tnot in mapping.tsv")
     elif not (m.get("group_id") or m.get("reason")):
         print(f"{pairLabel(r)}\tnot mapped by the batch")

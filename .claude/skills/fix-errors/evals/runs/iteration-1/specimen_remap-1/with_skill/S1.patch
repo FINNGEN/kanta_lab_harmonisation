@@ -1,35 +1,35 @@
 diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
-index eb8c12b..2e1fba7 100644
+index 795b199..dac0219 100644
 --- a/DATA/2_Harmonisation/mapping.tsv
 +++ b/DATA/2_Harmonisation/mapping.tsv
-@@ -1080,7 +1080,7 @@ troponiinit,plasma	ng/l	3019800		TRUE
- s-tsh-abr	iu/l	3017044		TRUE
- pt-spirom		4133840		TRUE
- p-hstni	ng/l	3021337		TRUE
--l-basofiilit	%	44787105		TRUE
-+l-basofiilit	%	3022096		TRUE
- b-lymfos	e9/l	3019198		TRUE
- c-reaktiivinenproteiini-pika(crp-pika)	mg/l	3020460		TRUE
- p-alaniiniaminotransferaasi	u/l	3006923		TRUE
-@@ -5187,7 +5187,7 @@ l-basof		3022096		TRUE
- l-basofiilisetlaukosyytit		3022096		TRUE
- l-basofiilisetleukosyytit		3022096		TRUE
- l-basofiilisetsolut		3022096		TRUE
--l-basofiilit		44787105		TRUE
-+l-basofiilit		3022096		TRUE
- l-basofiilit,automaatio		3022096		TRUE
- l-bla		3025159		TRUE
- l-blastit		3025159		TRUE
+@@ -589,7 +589,7 @@ s-fsh	u/l	3023323			116	high	Follitropin bcs fsh and LongName S -Follikkelia sti
+ s-igg-sc		3050039			260	high	IgG subclass panel bcs TEST_NAME is s-igg-sc and LongName is S -Immunoglobuliini G, alaluokat ; [Mass/volume] bcs standard reporting for IgG subclasses in Finland is g/l ; - Serum bcs prefix s- means serum	
+ li-baktvi		3016914			184	high	Bacteria identified bcs LongName Li-Bakteeri, viljely ; in Cerebral spinal fluid bcs prefix li- and prefix_meaning Cerebrospinal fluid ; by Culture bcs baktvi and LongName viljely	
+ b-thb	g/l	3000963			84	high	Hemoglobin bcs thb in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 93-156, and ref ranges 117-167 ; in Blood bcs prefix b	
+-l-metamye	%	36660650			72			
++l-metamye	%	3002179			72			
+ s-fsh	iu/l	3023323			116	high	Follitropin bcs fsh and LongName S -Follikkelia stimuloiva hormoni ; [Units/volume] bcs UNIT iu/l and deciles 3.2-71.2 ; in Serum or Plasma bcs s- prefix	
+ b-eosin	e9/l	3013115			129	high	Eosinophils bcs 'eosin' ; [#/volume] bcs UNIT 'e9/l', deciles 0.04-0.44, and reference ranges 0.03-0.44 ; in Blood bcs 'b-' prefix and Blood prefix_meaning ; no method stated in 'b-eosin'	
+ u-kemseul,nitr		3021601			9	medium	Nitrite bcs nitr ; [Presence] bcs POS 7%, NEG 65% and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)	3042812 Nitrite [Presence] in Urine: Plain Nitrite [Presence] in Urine without method if kemseul is not treated as stating Test strip.
+@@ -5219,7 +5219,7 @@ l-lymfosyytit,absoluuttiset		3002030
+ l-lymfosyytit,automaatio		3037511						
+ l-lymfosyytit,mikroskopointi		3038058						
+ l-metam		3002179						
+-l-metamye		36660650			72			
++l-metamye		3002179			72			
+ l-mon		3019069						
+ l-mono(a)		3019069			130	high	same concept as l-mono(a)[%], the TEST_NAME with a unit	3011948 Monocytes/Leukocytes in Blood by Automated count: If (a) in l-mono(a) specifically denotes automated count
+ l-mono+muu		3019069						
 diff --git a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
-index b48bf7a..0161a0d 100644
+index e129777..dfcabfe 100644
 --- a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
 +++ b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
-@@ -168,8 +168,6 @@ f-hhb	ug/g	the prefix 'f-' of the TEST_NAME is not a specimen of concept_id 3018
- fb-nh4-ion	umol/l	the prefix 'fb-' of the TEST_NAME is not a specimen of concept_id 3023183 (has_system 'Plasma'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood'	FALSE
- fp-bil	umol/l	the prefix 'fp-' of the TEST_NAME is not a specimen of concept_id 40757494 (has_system 'Blood'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
- fp-bil		the prefix 'fp-' of the TEST_NAME is not a specimen of concept_id 40757494 (has_system 'Blood'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
--l-basofiilit	%	the prefix 'l-' of the TEST_NAME is not a specimen of concept_id 44787105 (has_system 'Blood^Fetus'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood'	FALSE
--l-basofiilit		the prefix 'l-' of the TEST_NAME is not a specimen of concept_id 44787105 (has_system 'Blood^Fetus'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood'	FALSE
- p-aptaika	s	the prefix 'p-' of the TEST_NAME is not a specimen of concept_id 3013466 (has_system 'Blood'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
- p-aptaika		the prefix 'p-' of the TEST_NAME is not a specimen of concept_id 3013466 (has_system 'Blood'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
- p-apttspr	s	the prefix 'p-' of the TEST_NAME is not a specimen of concept_id 3013466 (has_system 'Blood'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+@@ -168,8 +168,6 @@ cp-ph	ph	the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 30093
+ cp-ph		the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 3009343 (has_system 'Blood capillary'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+ cp-shco3		the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 3004490 (has_system 'Blood capillary'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+ cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 3051593 (has_system 'Blood capillary'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+-l-metamye	%	the prefix 'l-' of the TEST_NAME is not a specimen of concept_id 36660650 (has_system '^Stem cell product'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood'	FALSE
+-l-metamye		the prefix 'l-' of the TEST_NAME is not a specimen of concept_id 36660650 (has_system '^Stem cell product'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood'	FALSE
+ li-igg-ind	%	the prefix 'li-' of the TEST_NAME is not a specimen of concept_id 3020222 (has_system 'Serum and CSF'); its systems are 'Cerebral spinal fluid', 'Serum or Plasma and CSF'	FALSE
+ li-igg-ind	ratio	the prefix 'li-' of the TEST_NAME is not a specimen of concept_id 3020222 (has_system 'Serum and CSF'); its systems are 'Cerebral spinal fluid', 'Serum or Plasma and CSF'	FALSE
+ li-igg-ind		the prefix 'li-' of the TEST_NAME is not a specimen of concept_id 3020222 (has_system 'Serum and CSF'); its systems are 'Cerebral spinal fluid', 'Serum or Plasma and CSF'	FALSE

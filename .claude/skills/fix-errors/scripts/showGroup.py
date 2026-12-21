@@ -9,10 +9,12 @@
 #     (hecateCandidates.tsv), so Hecate is called again only for a new query.
 #
 # Usage: python3 .claude/skills/fix-errors/scripts/showGroup.py <TEST_NAME[UNIT]|/regex/|pattern> [...]
-#            [--group N ...] [--guess] [--candidates] [--brief]
+#            [--group N ...] [--guess] [--candidates] [--full]
 #
 # The terms are those of _common.py (a number is a concept_id, as in the other scripts; a group is given with
-# --group). --brief leaves out the reasons of the other pairs of the group (only concept and confidence).
+# --group). By default only the reasons of the pairs of the case are printed (a group can have 100 pairs); --full
+# prints the reason and alternatives of every pair of the group. A MISSING pair has no row, so no group_id: the
+# groups of the other units of its TEST_NAME are shown instead.
 #
 
 #
@@ -26,7 +28,7 @@ import sys
 
 from _common import (
     BATCH_CANDIDATES_FILE, BATCH_CONCEPTS_FILE, BATCH_REFLECTIONS_FILES, EVALUATED_FILE, MAPPING_FILE,
-    Selection, number, pairLabel, parseOptions, readTable,
+    Selection, mappingKey, number, pairLabel, parseOptions, readTable,
 )
 
 #
@@ -37,10 +39,11 @@ parser.add_argument("terms", nargs="*")
 parser.add_argument("--group", nargs="+", default=[])
 parser.add_argument("--guess", action="store_true")
 parser.add_argument("--candidates", action="store_true")
-parser.add_argument("--brief", action="store_true")
+parser.add_argument("--full", action="store_true")
+parser.add_argument("--brief", action="store_true", help="the default; kept for old calls")
 args = parseOptions(parser, sys.argv[1:])
 print(f"Configuration: terms = {args.terms}, group = {args.group}, guess = {args.guess}, "
-      f"candidates = {args.candidates}, brief = {args.brief}")
+      f"candidates = {args.candidates}, full = {args.full}")
 
 #
 # --- Input -------------------------------------------------------------
@@ -56,19 +59,28 @@ if not batch:
 #
 selection = Selection(args.terms) if args.terms else None
 casePairs = [r for r in evaluated if selection and selection.matches(r)]
-caseKeys = {(r["TEST_NAME"], r["UNIT"]) for r in casePairs}
+caseKeys = {mappingKey(r) for r in casePairs if mappingKey(r)}
+missingPairs = [r for r in casePairs if not mappingKey(r)]
 mappingRow = {(r["TEST_NAME"], r["UNIT"]): r for r in mapping}
-evaluatedRow = {(r["TEST_NAME"], r["UNIT"]): r for r in evaluated}
+evaluatedRow = {mappingKey(r): r for r in evaluated if mappingKey(r)}
 batchRow = {(r["TEST_NAME"], r["UNIT"]): r for r in batch}
 
 groups = list(dict.fromkeys(args.group))
-noGroup = []
+noGroup, notes = [], []
 for key in caseKeys:
     g = (mappingRow.get(key) or {}).get("group_id", "")
     if g and g not in groups:
         groups.append(g)
     elif not g:
         noGroup.append(key)
+for r in missingPairs:
+    others = [m for m in mapping if m["TEST_NAME"] == r["TEST_NAME"] and m.get("group_id")]
+    for m in others:
+        if m["group_id"] not in groups:
+            groups.append(m["group_id"])
+    found = ", ".join(f'{m["group_id"]} (from {m["TEST_NAME"]}[{m["UNIT"]}])' for m in others)
+    notes.append(f"{pairLabel(r)} (MISSING): no row in mapping.tsv; "
+                 + (f"groups of the other units of its TEST_NAME: {found}" if found else "no other unit of its TEST_NAME has a group"))
 groups.sort(key=number)
 
 membersOf = collections.defaultdict(list)
@@ -91,6 +103,8 @@ def reflection(path: str, group: str) -> str:
 #
 if selection:
     selection.warnIfEmpty(casePairs)
+for note in notes:
+    print(f"\n{note}")
 for key in sorted(noGroup):
     print(f"\n{key[0]}[{key[1]}]: no group_id in mapping.tsv (not mapped by the batch, or not in mapping.tsv)")
 
@@ -108,7 +122,7 @@ for g in groups:
     print()
     for r in members:
         key = (r["TEST_NAME"], r["UNIT"])
-        if args.brief and key not in caseKeys:
+        if not args.full and key not in caseKeys:
             continue
         print(f'{"* " if key in caseKeys else ""}{r["TEST_NAME"]}[{r["UNIT"]}] -> {r["concept_id"]}: {r.get("reason") or "-"}')
         for alternative in (r.get("alternative_mapping") or "").split("; "):
@@ -126,9 +140,11 @@ if args.candidates:
         for r in readTable(BATCH_CANDIDATES_FILE):
             candidates[r["value"]].append(r)
     print("\n## Hecate candidates already searched (hecateCandidates.tsv)\n")
-    for key in sorted(caseKeys):
+    # a MISSING pair: the batch row of its own unit, when the batch saw it
+    lookups = [(pairLabel(evaluatedRow[k]), k) for k in sorted(caseKeys)] + \
+              [(pairLabel(r), (r["TEST_NAME"], r["MEASUREMENT_UNIT"])) for r in missingPairs]
+    for label, key in lookups:
         guess = (batchRow.get(key) or {}).get("loinc_name_guess", "")
-        label = pairLabel(evaluatedRow[key])
         if not guess:
             print(f"{label}: no guessed LOINC name")
             continue

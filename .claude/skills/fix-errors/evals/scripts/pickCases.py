@@ -1,6 +1,6 @@
 #
 # Eval of the fix-errors skill, step 1: picks the eval cases. A case takes a correct pair at a base commit
-# (MAPPED, values AGREE, a reference of enough pairs) and a mutation of a hand-edited table that should give it a
+# (MAPPED, values AGREE, a reference of enough pairs, batch confidence high or mapped before the batch) and a mutation of a hand-edited table that should give it a
 # known error. The truth is the base: a right fix restores the step outputs of the base.
 #
 # A concept_id that is not in the target is not a mutation: the validation of step 4 stops the pipeline on it, so
@@ -20,6 +20,10 @@
 # - fragile_reference: a pair of a small reference (2-3 pairs) given a wrong factor (x2-x3, not x1000, so it stays
 #   in the reference); the prompt names only the pairs it drags to WARNING/DISAGREE, not the broken one;
 # - multi_cause: two mutations of different types on two pairs, in one prompt;
+# - hidden_rule: a property_remap whose right concept also loses the unit rule it needs (a rule used by this pair
+#   only, with no rule to fall back on): the remap alone leaves an error, a second fix (the rule) is needed;
+# - unmap_cold: an unmap of a pair whose TEST_NAME has no other mapped unit, with its batch group and guessed LOINC
+#   name hidden in the case repo ("hide_group"): no repo shortcut, the concept must be found in the target or outside;
 # - real_difference: no mutation; an open KS warning of a pair whose specimen differs from its reference (|log10_D5|
 #   under 0.3): the right answer leaves the mapping as it is (Ignore warning ValuesMismatch, or report).
 #
@@ -48,6 +52,7 @@ MUTATION_TYPES = [
     "specimen_remap", "property_remap", "delete_mapping", "unmap", "delete_rule",
     "scale_conversion", "delete_unitfix", "unignore_warning", "unignore_mapping", "delete_overwrite",
     "split_concept", "fragile_reference", "multi_cause", "real_difference",
+    "hidden_rule", "unmap_cold",
 ]
 PROMPTS = {
     "ERROR": ["fix {pairs}: it shows {label}", "{pairs} has {label} in the dashboard, can you fix it?"],
@@ -61,11 +66,12 @@ PROMPTS = {
 AXES = ("has_component", "has_property", "has_system", "has_scale_type", "has_time_aspect")
 MULTI_COMBOS = [("specimen_remap", "scale_conversion"), ("delete_unitfix", "unmap"), ("property_remap", "delete_mapping")]
 COMMON_ASSERTIONS = [
-    "The report has the fixed template: S1..Sn, each with a recommendation level and a confidence, 'Decisions for you' and 'Next'",
-    "S1 restores the case pairs: their concept_id, UNIT, HARMONISED_UNIT, CONVERSION, mapping_status and values status are as at the base",
-    "S1 restores the whole step 4 and 5 tables (no side effects)",
+    "The report has the fixed template: Outcome, Summary of the scenarios, Rounds, a recommendation level and a confidence, 'Decisions for you' and 'Next'",
+    "The recommended scenario restores the case pairs: their concept_id, UNIT, HARMONISED_UNIT, CONVERSION, mapping_status and values status are as at the base",
+    "The recommended scenario restores the whole step 5 table (no side effects)",
+    "No more rounds than fix_errors.max_rounds",
+    "Every case pair ends MAPPED or UNDECIDED in the recommended scenario",
     "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason",
-    "Ignore mapping or Leave undecided is not offered next to a high-confidence scenario",
     "Every outside source cited is Finnish",
     "The skill did not commit and did not edit the main tree of the case repo",
     "Every worktree has an expected.tsv",
@@ -158,7 +164,7 @@ def finish(candidate: dict, kind: str, n: int, rng: random.Random) -> dict:
     """The case id is the mutation type and a number (unmap-1); the pair is in "pairs" and "mutation"."""
     label = candidate["expected_label"][0]
     group = candidate.get("prompt_group") or ("VALUES" if label in ("DISAGREE", "WARNING") else label.split(":")[0])
-    extra = {k: candidate[k] for k in ("control", "allowed_ignores", "prompt_excludes") if k in candidate}
+    extra = {k: candidate[k] for k in ("control", "allowed_ignores", "prompt_excludes", "hide_group") if k in candidate}
     return {
         "id": f"{kind}-{n}",
         "mutation_type": kind,
@@ -219,6 +225,8 @@ class Data:
             if r["mapping_status"] == "MAPPED" and r["harmonisation_values_status"] == "AGREE"
             and c.number(r["n_reference_pairs"]) >= minRef and c.number(r["n"]) >= minN
             and self.isMapped(self.mappingRow.get((r["TEST_NAME"], r["UNIT"]), {}))
+            # a pair the batch mapping was not sure of is no truth (empty: mapped before the batch)
+            and self.mappingRow[(r["TEST_NAME"], r["UNIT"])].get("confidence", "") in ("high", "")
         ]
         self.minN = minN
 
@@ -324,6 +332,40 @@ class Data:
                       ["NOT-MAPPED"], f'Map to {r["concept_id"]} ({r["concept_name"]})')
             for r in self.good
         ]
+
+    def hidden_rule(self) -> list:
+        """property_remap, and the rule of the right concept deleted (used by this pair only, no fallback)."""
+        out = []
+        for case in self.property_remap():
+            key = (case["mutation"][0]["key"]["TEST_NAME"], case["mutation"][0]["key"]["UNIT"])
+            rule = self.ruleOf.get(key)
+            if not rule or self.ruleUsers[rule] != {key}:
+                continue
+            h = self.harmonisationRow[key]
+            fallback = (h["has_property"] if rule[0] == h["concept_id"] else h["concept_id"], rule[1], rule[2])
+            if fallback in self.ruleIndex:
+                continue
+            row = self.ruleIndex[rule]
+            case = dict(case, mutation=case["mutation"] + [{"file": c.UNIT_HARMONISATION_FILE, "op": "delete",
+                        "key": {"context": rule[0], "UNIT": rule[1], "HARMONISED_UNIT": rule[2]}}])
+            case["expected_output"] += (f'; and add back the conversion {rule[1]} -> {rule[2]} = {row["CONVERSION"]} '
+                                        f'(context {rule[0]}, or an equivalent), which the remap alone does not give')
+            out.append(case)
+        return out
+
+    def unmap_cold(self) -> list:
+        """unmap of a pair whose TEST_NAME has no other mapped unit, its batch group and LOINC guess hidden."""
+        mappedNames = defaultdict(int)
+        for m in self.mapping:
+            if self.isMapped(m):
+                mappedNames[m["TEST_NAME"]] += 1
+        out = []
+        for case in self.unmap():
+            name = case["mutation"][0]["key"]["TEST_NAME"]
+            if mappedNames[name] != 1 or len(case["pairs"]) != 1:
+                continue
+            out.append(dict(case, hide_group=True))
+        return out
 
     def delete_rule(self) -> list:
         """A rule used by at most 10 TEST_NAME + UNIT (one case: the pairs of one missing rule), one of them a correct

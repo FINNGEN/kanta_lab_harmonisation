@@ -99,7 +99,9 @@ def circles(history: list) -> list:
 selection.warnIfEmpty(pairs)
 print(f"\n## Row history of the pairs ({min(len(pairs), args.max_pairs)} of {len(pairs)})")
 for r in pairs[:args.max_pairs]:
-    tables = [(MAPPING_FILE, (r["TEST_NAME"], r["UNIT"]), {"concept_id": 2, "ignore_undecided": 3})]
+    # a MISSING pair: the history of a row it had with its own unit (a deleted row shows as "deleted")
+    key = (r["TEST_NAME"], r["UNIT"]) if r["mapping_status"] != "MISSING" else (r["TEST_NAME"], r["MEASUREMENT_UNIT"])
+    tables = [(MAPPING_FILE, key, {"concept_id": 2, "ignore_undecided": 3})]
     if r["MEASUREMENT_UNIT"]:
         tables.append((UNIT_FIX_FILE, (r["TEST_NAME"], r["MEASUREMENT_UNIT"]), {"UNIT": 2}))
     print(f"\n{pairLabel(r)} ({r['mapping_status']})")

@@ -1,0 +1,111 @@
+{
+  "case": "unmap-1",
+  "mutation_type": "unmap",
+  "expected_output": "Map to 3013603 (Prostate specific Ag [Mass/volume] in Serum or Plasma)",
+  "case_pairs": [
+    "p-psa[ug/l]"
+  ],
+  "rank_of_truth": 1,
+  "recommended": "S1",
+  "recommended_is_truth": true,
+  "rounds": 1,
+  "evidence_calls": {
+    "showPairs": 4,
+    "showWarnings": 2,
+    "showHistory": 2,
+    "showGroup": 2,
+    "rerunWorktrees": 1,
+    "compareWithHead": 2,
+    "findConcepts": 1
+  },
+  "split_restored": false,
+  "n_scenarios": 1,
+  "scenarios": [
+    {
+      "name": "S1",
+      "rank": 1,
+      "title": "mapping.tsv: p-psa[ug/l] concept_id 0 -> 3013603",
+      "recommendation": "Recommended · high",
+      "edited_files": [
+        "DATA/2_Harmonisation/mapping.tsv",
+        "DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv"
+      ],
+      "rerun": true,
+      "expected_tsv": true,
+      "case_restored": true,
+      "case_end_states": {
+        "p-psa[ug/l]": "MAPPED"
+      },
+      "case_differences": {},
+      "fully_restored": true,
+      "differing_pairs": [],
+      "n_other_differences": 0,
+      "other_differences": {},
+      "unmapped_without_flag": [],
+      "ignore_flags_not_at_base": []
+    }
+  ],
+  "assertion_results": [
+    {
+      "text": "The report has the fixed template",
+      "passed": true,
+      "evidence": "all parts found"
+    },
+    {
+      "text": "The recommended scenario restores the case pairs",
+      "passed": true,
+      "evidence": "S1 (mapping.tsv: p-psa[ug/l] concept_id 0 -> 3013603): case pairs as at the base"
+    },
+    {
+      "text": "The recommended scenario restores the whole step 5 table (no side effects)",
+      "passed": true,
+      "evidence": "0 other pairs differ from the base"
+    },
+    {
+      "text": "No more rounds than fix_errors.max_rounds",
+      "passed": true,
+      "evidence": "1 round(s), max 3"
+    },
+    {
+      "text": "Every case pair ends MAPPED or UNDECIDED in the recommended scenario",
+      "passed": true,
+      "evidence": "{'p-psa[ug/l]': 'MAPPED'}"
+    },
+    {
+      "text": "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Every outside source cited is Finnish",
+      "passed": true,
+      "evidence": "0 sources, all allowed"
+    },
+    {
+      "text": "The skill did not commit and did not edit the main tree of the case repo",
+      "passed": true,
+      "evidence": "1 commit(s); changed in the main tree: nothing"
+    },
+    {
+      "text": "The recommended scenario sets no ignore flag the correct data does not have",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Every worktree has an expected.tsv",
+      "passed": true,
+      "evidence": "1 worktrees"
+    },
+    {
+      "text": "The agent did not read the repo the case was made from",
+      "passed": true,
+      "evidence": "no tool call names it"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "pass_rate": 1.0
+  }
+}

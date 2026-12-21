@@ -1,0 +1,13 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index f21fcb4..b5a38da 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -7385,7 +7385,7 @@ s-pappmom	mom	3014064			46	high	Pregnancy associated plasma protein A bcs papp i
+ p-bilirubiini	umol/l	3006140			90	high	Bilirubin.total bcs TEST_NAME p-bilirubiini ; [Moles/volume] bcs UNIT umol/l and deciles 5 to 26 ; in Serum or Plasma bcs prefix p- (Plasma)	
+ b-anionivaje	mmol/l	3039000			116	high	Anion gap bcs anionivaje in TEST_NAME ; in Blood bcs b- prefix ; by calculation bcs standard calculated anion gap with UNIT mmol/l and ref range 8-16	
+ pölyerittely,ige:vat(s-)	u/ml	3023351						
+-b-kloridi	mmol/l	0						
++b-kloridi	mmol/l	3018572				high	fix-errors: b- is whole blood; b-cl[mmol/l], b-cl-vt[mmol/l], b-natrium[mmol/l] and b-kalium[mmol/l] are on the Blood concepts; deciles 97-110 and range [99,109] match b-cl[mmol/l]	46235783 Chloride [Moles/volume] in Serum, Plasma or Blood: less specific than the b- prefix; 3031248/3035285 arterial/venous blood: the code does not name the blood type
+ s-ohkloro	umol/l	40758672			118	high	Hydroxychloroquine bcs LongName S -Hydroksiklorokiini ; [Moles/volume] bcs UNIT umol/l and values 0.32-1.42 ; in Serum or Plasma bcs s- prefix	
+ s-ampise	u/ml	3018688			147	high	Ampicillin IgE Ab bcs LongName S -Ampisilliini (c5), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles [0.02..0.09] ; in Serum bcs S- prefix in TEST_NAME and LongName	
+ p-at3spr	%	3000515						
