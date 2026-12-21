@@ -16,6 +16,9 @@ an interactive table with one row per pair.
   the repository the Change Log column links to.
 - `DATA/6_TrackChanges/TestCodeUnitChanges.tsv` — the commits that changed each pair, for the Change Log
   column. The step stops if a `TEST_NAME` + `MEASUREMENT_UNIT` is repeated in it.
+- `DATA/2_Harmonisation/mapping.tsv` — only its columns `group_id`, `confidence`, `reason` and `alternative_mapping`
+  (written there from `Batch_AgentMapping`), for the Mapping Notes column, joined on `TEST_NAME` + `UNIT`; empty
+  when the table has no such columns.
 - `DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv` and `range_test_warning.tsv` — the KS and range
   warnings, for the `Warnings(total)` of the Harmonised Values table.
 - `DATA/3_Target/4_BuildTargetTable/targetTable.tsv`, `DATA/3_Target/1_GetMeasurementOmopData/measurementOmopData.tsv`
@@ -79,7 +82,10 @@ In `DATA/7_BuildDashboard/`:
       concept id), and `Group Name`.
     - `OMOP Concept` (id) with `(<n>/<index>)` below it: the number of `MAPPED` pairs mapped to that
       concept and the index of the pair among them (in the order of the table, largest `N records` first),
-      `OMOP Name` (with ` (panel)` added when the concept is a panel), `Harm. Unit` (the target unit of the
+      `OMOP Name` (with ` (panel)` added when the concept is a panel), `Mapping Notes` (the `group_id` of the
+      `Batch_AgentMapping` call, and below it its `confidence` in a box: green `high`, yellow `medium`, red `low`;
+      hover for its `reason` and `alternative_mapping`, in the same hover table as the source bars; empty for a
+      pair the batch did not map; sorted by confidence; the filter takes group ids, exact, `|` between several), `Harm. Unit` (the target unit of the
       concept, `target_unit` of the harmonisation table: `harmonisedUnitOverwrite.tsv` or `targetTable.tsv`;
       empty for a qualitative concept or a panel) and the quantity (`has_property`).
     - Grey: `Unit change` (`MEASUREMENT_UNIT->UNIT`, only when the two differ and the pair is mapped),
