@@ -10,6 +10,8 @@ ab-hbo2	%	has_property 'Decimal mass fraction' and UNIT '%' are not in unitHarmo
 ab-hkr	osuus	has_property 'Volume Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 ab-o2-sis	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 ab-o2-sis	ml/l	has_property 'Substance Concentration' and UNIT 'ml/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ab-o2-vol	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ab-o2-vol	vol%	has_property 'Substance Concentration' and UNIT 'vol%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 ab-o2hb	%	has_property 'Decimal mass fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 ab-pco2	%	has_property 'Partial pressure' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 ab-ph	form	has_property 'Log molar concentration' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -26,12 +28,11 @@ b-6-tgn	umol/l	has_property 'Substance concentration' and UNIT 'umol/l' are not 
 b-adp	auc	has_property 'Arbitrary Concentration' and UNIT 'auc' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-aspi	auc	has_property 'Arbitrary Concentration' and UNIT 'auc' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-bcr-qr	form	has_property 'Number Ratio' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-b-dpyd-d	form	has_property 'Presence or Identity' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-b-eryt	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+b-dpyd-d	form	has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-erytbl	u/100l	has_property 'Ratio' and UNIT 'u/100l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-erytrosyytit(tilavuusosuus)	osuus	has_property 'Volume Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-erytrosyytit,normoblastit,mikroskopointi	u/100l	has_property 'Ratio' and UNIT 'u/100l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-b-fii-d	form	has_property 'Presence or Identity' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+b-fii-d	form	has_property 'Genotype' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-fv-d	form	has_property 'Presence or Threshold' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-ghb-a1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-ghb-a1cv	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -50,6 +51,7 @@ b-hba1cp	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not 
 b-hba1cpi	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-hba1cvt	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-hemoglobiini-a1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+b-hemoglobiini-a1c,(mmol/mol)pika,hoitoyksiköt	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-hemoglobiini-a1c,glykoitunut	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-hemoglobiini-a1c,verestä	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-hemoglobiini-a1c,vieritesti	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -69,18 +71,15 @@ b-pvk+t	%l	has_property 'Number Fraction' and UNIT '%l' are not in unitHarmonisa
 b-pvk+t	%m	has_property 'Number Fraction' and UNIT '%m' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-pvk+t	form	has_property '-' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-pvk+t	paketti	has_property '-' and UNIT 'paketti' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-b-pvk+tmd	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-retik	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-retikulosyytit,tuotantoindeksi	osuus	has_property 'Number Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-retikulosyyttientuotantoindeksi	osuus	has_property 'Number Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-retlnd	osuus	has_property 'Number Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-tioguaniini	pmol/02ml	has_property 'Substance concentration' and UNIT 'pmol/02ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-trap	auc	has_property 'Arbitrary Concentration' and UNIT 'auc' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-b-trveadp	pru	has_property 'Arbitrary Concentration' and UNIT 'pru' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-b-trveasa	au	has_property 'Arbitrary Concentration' and UNIT 'au' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+b-trom	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 b-vthba1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 bm-hemafc	form	has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-bm-mggfe	form	has_property 'Presence or Identity' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 bmind	kg/m2	has_property 'Ratio' and UNIT 'kg/m2' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 c-reaktiivinenproteiini	1	has_property 'Mass Concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 cb-hba1cnla	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -88,7 +87,6 @@ cb-o2-sis	%	has_property 'Substance Concentration' and UNIT '%' are not in unitH
 cb-o2-sis	ml/l	has_property 'Substance Concentration' and UNIT 'ml/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 cb-o2hb	%	has_property 'Decimal mass fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 cd4	%/lymf	has_property 'Number Fraction' and UNIT '%/lymf' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-diabetes	form	has_property 'Score' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 dokosaheksaeenihappo	%	has_property 'Substance Fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 du-5hiaa	umol	has_property 'Substance Rate' and UNIT 'umol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 du-aldos	nmol	has_property 'Substance Rate' and UNIT 'nmol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -116,26 +114,26 @@ e-mch	g/l	has_property 'Entitic mass' and UNIT 'g/l' are not in unitHarmonisatio
 e-mchc	e9/l	has_property 'Entitic Mass/volume' and UNIT 'e9/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 e-mcv	l/l	has_property 'Volume Fraction' and UNIT 'l/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 e-mcv	pg	has_property 'Entitic mean volume' and UNIT 'pg' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+eikosapentaeenihappo	%	has_property 'Substance Fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 eosinofiilit,absoluuttiset/tvk	%	has_property 'Number Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 fp-ca-ion.	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 fs-bkarot	umol/l	has_property 'Substance concentration' and UNIT 'umol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-fs-lipidit	g/l	has_property '-' and UNIT 'g/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 fs-lipidit	paketti	has_property '-' and UNIT 'paketti' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ghb-a1c(vo.hoitaja)	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 ghbpika	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 glukoosinpikamittaus	1	has_property 'Substance Concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-happi	%	has_property 'Decimal volume fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 happi	l	has_property 'Volume Rate' and UNIT 'l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+happisisältö,kapillaariveri	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 happisisältö,laskimoveri	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+happisisältö,valtimoveri	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 hba1c-pika	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 hba1c-vieri	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 hba1cpika	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 hba1cvieri	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-hba1cvieritestipoliklinikoille	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 hemoglobiini-a1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 hemoglobiini-a1c,glykoitunut(6128b-hba1c)	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 hemoglobiini-a1c,glykoitunut(b-hba1c)	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 hemoglobiini-a1c,verestä	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-hoitajienhemoglobiini-a1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 kardiolipiini,iggvasta-aineet,plasma	gpl	has_property 'Arbitrary Concentration' and UNIT 'gpl' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 kardiolipiini,igmvasta-aineet,plasma	mpl	has_property 'Arbitrary Concentration' and UNIT 'mpl' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 kol-hdl/kol	mmol/l	has_property 'Substance Ratio' and UNIT 'mmol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -160,12 +158,7 @@ oma-ca++(kalsiumioni)epoc	1	has_property 'Substance Concentration' and UNIT '1' 
 oma-chco3-(karbonaatti)epoc	1	has_property 'Substance Concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 oma-chgb(hemoglobiini)epoc	1	has_property 'Mass Concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 oma-cl-(kloridi)epoc	1	has_property 'Substance Concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-oma-ghb-a1	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-oma-ghb-a1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-oma-ghba1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 oma-glu(glukoosi)epoc	1	has_property 'Substance Concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-oma-hba1c	mmol	has_property 'Substance Fraction' and UNIT 'mmol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-oma-hba1c	mmol/mol	has_property 'Substance Fraction' and UNIT 'mmol/mol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 oma-hct(hematokriitti)epoc	1	has_property 'Volume Fraction' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 oma-k+(kalium)epoc	1	has_property 'Substance Concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 oma-kreaepoc	1	has_property 'Substance Concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -182,7 +175,6 @@ p-ebvnh	gekv/ml	has_property 'Number Concentration' and UNIT 'gekv/ml' are not i
 p-etanoli	promille	has_property 'Mass Concentration' and UNIT 'promille' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 p-etoh	promille	has_property 'Mass Concentration' and UNIT 'promille' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 p-etoh	promillea	has_property 'Mass Concentration' and UNIT 'promillea' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-p-fii	%	has_property 'Arbitrary concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 p-gluk	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 p-gluk	mmol	has_property 'Substance Concentration' and UNIT 'mmol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 p-gluk-vt	1	has_property 'Substance Concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -197,7 +189,8 @@ p-kardabm	mpl	has_property 'Arbitrary Concentration' and UNIT 'mpl' are not in u
 p-kopept	pmol/l	has_property 'Substance concentration' and UNIT 'pmol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 p-krea	umol	has_property 'Substance Concentration' and UNIT 'umol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 p-luakptt	ratio	has_property 'Relative time' and UNIT 'ratio' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-p-luakrvv	ratio	has_property 'Relative time' and UNIT 'ratio' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+p-proteiinis,antigeeni,vapaa	%	has_property 'Arbitrary Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+p-ps-agv	%	has_property 'Arbitrary Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 p-psa-suh	form	has_property 'Mass fraction' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 p-tromboplastiiniaika,inr-tulos	1	has_property 'Relative time' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 p-viskos	mpas	has_property 'Viscosity' and UNIT 'mpas' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -217,11 +210,9 @@ pt-pituus	cm	has_property 'Length' and UNIT 'cm' are not in unitHarmonisation.ts
 pt-pulssi	times/min	has_property 'Number Rate' and UNIT 'times/min' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 pt-syke	times/min	has_property 'Number Rate' and UNIT 'times/min' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 pulssi	form	has_property 'Number Rate' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-rasvahappoprofiili	paketti	has_property '-' and UNIT 'paketti' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 retikulosyytit,indeksi	osuus	has_property 'Number Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 retikulosyytit,tuotantoindeksi	osuus	has_property 'Number Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-adenabg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-s-bopeabm	index	has_property 'Arbitrary Concentration' and UNIT 'index' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-borrabg	responseequivalent/ml	has_property 'Arbitrary Concentration' and UNIT 'responseequivalent/ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-borrabg	ru/ml	has_property 'Arbitrary Concentration' and UNIT 'ru/ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-borrabm	responseequivalent/ml	has_property 'Arbitrary Concentration' and UNIT 'responseequivalent/ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -229,7 +220,6 @@ s-borrabm	ru/ml	has_property 'Arbitrary Concentration' and UNIT 'ru/ml' are not 
 s-ccpab	form	has_property 'Arbitrary Concentration' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-cer1/3	umol/l	has_property 'Substance Ratio' and UNIT 'umol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-cer2/3	umol/l	has_property 'Substance Ratio' and UNIT 'umol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-s-ch100cl	%	has_property 'Percent' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-chpnaba	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-chpnabg	bu/ml	has_property 'Arbitrary Concentration' and UNIT 'bu/ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-chpnabg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -241,14 +231,12 @@ s-crp-o	form	has_property 'Mass Concentration' and UNIT 'form' are not in unitHa
 s-dgpaba	au	has_property 'Arbitrary Concentration' and UNIT 'au' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-dgpabg	au	has_property 'Arbitrary Concentration' and UNIT 'au' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-dokosaheksaeenihaponsuhdekokonaisrasvahappoih	%	has_property 'Substance Fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-s-ebvabg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-etoh	promille	has_property 'Mass Concentration' and UNIT 'promille' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-fascab	od	has_property 'Arbitrary Concentration' and UNIT 'od' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-filaab.	od	has_property 'Arbitrary Concentration' and UNIT 'od' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-gadab	ru	has_property 'Arbitrary Concentration' and UNIT 'ru' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-glpepabg	au	has_property 'Arbitrary Concentration' and UNIT 'au' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-hepyabg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-s-hepyabg	index	has_property 'Arbitrary Concentration' and UNIT 'index' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-hhv6abg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-hsv1abg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-hsv1abg	index	has_property 'Arbitrary Concentration' and UNIT 'index' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -262,7 +250,7 @@ s-infbabg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in u
 s-kardabg	gpl	has_property 'Arbitrary Concentration' and UNIT 'gpl' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-kardabm	mpl	has_property 'Arbitrary Concentration' and UNIT 'mpl' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-kopept	pmol/l	has_property 'Substance concentration' and UNIT 'pmol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-s-leuabpr	form	has_property 'Presence or Threshold' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+s-leuabpr	form	has_property 'Number Fraction' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-mycoplasmapneumoniae,iggvasta-aineet	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-mypnabg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-mypnabg	ru/ml	has_property 'Arbitrary Concentration' and UNIT 'ru/ml' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -294,22 +282,21 @@ s-ttgaba	form	has_property 'Arbitrary Concentration' and UNIT 'form' are not in 
 s-tyypin2diabetesriski	%	has_property 'Likelihood' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-valpr	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 s-vzvabg	eiu	has_property 'Arbitrary Concentration' and UNIT 'eiu' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+s-vzvabg	index	has_property 'Arbitrary Concentration' and UNIT 'index' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 seeruminph	1	has_property 'Log molar concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 sulfatidi,igmvasta-aineet	e6/l	has_property 'Arbitrary Concentration' and UNIT 'e6/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 sy-mononuk	osuus	has_property 'Number Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 sy-polymor	osuus	has_property 'Number Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 transferiininrautakyllästeisyys,seerumista,paastotilassa	osuus	has_property 'Mass fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 tromboplastiiniaika,inr-tulostus	1	has_property 'Relative time' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-ts-dnamut	form	has_property 'Presence or Identity' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 ts-hemafc	form	has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-ts-padendo	form	has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ts-padendo	form	has_property 'Impression/interpretation of study' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 ts-padkolp	form	has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-ts-tupa15	form	has_property 'Finding' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 tu-fish	form	has_property 'Presence or Identity' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-alb-o	form	has_property 'Presence or Threshold' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-u-annat	u/field	has_property 'Presence or Identity' and UNIT 'u/field' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+u-annat	u/field	has_property '-' and UNIT 'u/field' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-eryt	form	has_property 'Number Areic (per area)' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-u-eryt-o	form	has_property 'Number Areic (per area)' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+u-eryt-o	form	has_property 'Presence or Threshold' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-gluk-o	form	has_property 'Presence or Threshold' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-happamuusaste	1	has_property 'Log molar concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-happamuusaste(kval)	form	has_property 'Log molar concentration' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -317,7 +304,7 @@ u-i/u-kreaosatutkimus	ug/g	has_property 'Mass Ratio' and UNIT 'ug/g' are not in 
 u-intp	nmol/mmol	has_property 'Substance Ratio' and UNIT 'nmol/mmol' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-keto-o	form	has_property 'Presence or Threshold' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-leuk-o	form	has_property 'Presence or Threshold' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-u-muuta	u/field	has_property '-' and UNIT 'u/field' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+u-muuta	u/field	has_property 'Presence or Identity' and UNIT 'u/field' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-nitr-o	form	has_property 'Presence or Threshold' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-osmoest	e6/l	has_property 'Osmolality' and UNIT 'e6/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-ph	1	has_property 'Log molar concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
@@ -325,7 +312,9 @@ u-prot-o	form	has_property 'Presence or Threshold' and UNIT 'form' are not in un
 u-suhteellinentiheys	1	has_property 'Specific gravity' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 u-suhti	1	has_property 'Specific gravity' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 vb-happamuusaste	1	has_property 'Log molar concentration' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
-vb-o2-sis	ml/l	has_property 'Volume Fraction' and UNIT 'ml/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+vb-hbo2	%	has_property 'Decimal mass fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+vb-o2-sis	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+vb-o2-sis	ml/l	has_property 'Substance Concentration' and UNIT 'ml/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 vb-o2hb	%	has_property 'Decimal mass fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 vi	form	has_property 'Presence or Identity' and UNIT 'form' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
 virtsanliuskakoe(labmuu),osavastausu-eryt-o	1	has_property 'Presence or Threshold' and UNIT '1' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
