@@ -1,0 +1,13 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index 8d2146d..7ec5c89 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -7684,7 +7684,7 @@ näytteenotto(nordlab)		0	IGNORE	Sample collection/processing code	104		Local ad
+ ts-basave		0	IGNORE	Histology/pathology procedure	51		The code ts-basave (Tissue + opaque abbreviation basave) is too truncated/unclear to identify the analyte, and no tissue-related candidate in the table matches.	
+ oma-strag		3033319	IGNORE	Patient home/self-test	50	medium	Streptococcus pyogenes Ag bcs strag and analyte_meaning -Streptococcus, antigeeni ; [Presence] bcs POS 9%, NEG 82% ; in Throat bcs no specimen stated in code, standard Finnish Ps-StrAAg is throat ; no method bcs rapid immunoassay not stated	3008051 Streptococcus pyogenes Ag [Presence] in Specimen: No specimen is stated in oma-strag; 21491660 Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay: Clinic POC Strep A antigen tests are rapid immunoassays
+ ts-padlis1		3032321	IGNORE	Histology/pathology procedure	45	medium	Pathology report addendum bcs padlis1 (lisalausunto 1) in ts-padlis1 ; in Specimen bcs ts- (Tissue) ; Narrative bcs value_missing_p 100	3027805 Pathology report supplemental reports Narrative: Pathology report supplemental reports Narrative is much more widely used (8.9M records)
+-pt-ekg,tavallinen12kytkentää		3044889			209			
++pt-ekg,tavallinen12kytkentää		3044889	IGNORE	Diagnostic procedure, not lab test	209			
+ ts-tupa15		4098214	IGNORE	Histology/pathology procedure	15	medium	same concept as ts-tupa15[form], the TEST_NAME with a unit	3045178 Pathology report final diagnosis: LOINC Pathology report final diagnosis as the closest LOINC concept
+ mittaustulos(mmol/l)		0	IGNORE	Patient characteristic/vital sign	103		Analyte cannot be identified; 'mittaustulos(mmol/l)' literally means generic 'measurement result (mmol/l)' with no analyte or specimen.	
+ tupakka	u/24h	0	IGNORE	Patient characteristic/vital sign	55		tupakka = tobacco with UNIT u/24h and deciles [0..10] indicates cigarettes smoked per day, but the candidate list lacks a cigarettes/day concept (only lifetime pack-years, PhenX protocols, and panels were returned)	

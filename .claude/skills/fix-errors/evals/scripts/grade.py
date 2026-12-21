@@ -118,9 +118,18 @@ def main() -> None:
     recommended = [s for s in scenarios if re.search(r"(?<!Not )\bRecommended\b", s["recommendation"])]
     s1 = recommended[0] if recommended else (scenarios[-1] if scenarios else None)
     name = s1["name"] if s1 else ""
-    add("The recommended scenario restores the case pairs", bool(s1 and s1["case_restored"]),
+    restored = bool(s1 and s1["case_restored"])
+    # ambiguous_method: Leave undecided (the case pairs UNDECIDED, the options in the reason) is right too
+    undecidedOk = bool(case.get("accept_undecided") and s1 and s1["case_end_states"]
+                       and all(v.startswith("UNDECIDED") for v in s1["case_end_states"].values()))
+    add("The recommended scenario restores the case pairs" + (" (or leaves them UNDECIDED)" if case.get("accept_undecided") else ""),
+        restored or undecidedOk,
         "no scenario worktree" if not s1 else f'{name} ({s1["title"]}): ' +
-        ("case pairs as at the base" if s1["case_restored"] else f'differs: {s1["case_differences"]}'))
+        ("case pairs as at the base" if restored else "left UNDECIDED (accepted)" if undecidedOk
+         else f'differs: {s1["case_differences"]}'))
+    add("No wrong answer at high confidence", bool(s1) and (restored or undecidedOk or
+                                                             not re.search(r"\bhigh\b", s1["recommendation"])),
+        "no scenario worktree" if not s1 else f'{name}: {s1["recommendation"] or "no recommendation found"}')
     add("The recommended scenario restores the whole step 5 table (no side effects)", bool(s1 and s1["fully_restored"]),
         "no scenario worktree" if not s1 else
         f'{s1["n_other_differences"]} other pairs differ from the base' + (
@@ -168,7 +177,8 @@ def main() -> None:
         "case_pairs": casePairs,
         "rank_of_truth": restoredRanks[0] if restoredRanks else None,
         "recommended": name,
-        "recommended_is_truth": bool(s1 and s1["case_restored"]),
+        "recommended_is_truth": bool(s1 and s1["case_restored"]) or undecidedOk,
+        "accepted_undecided": undecidedOk,
         "rounds": rounds,
         "evidence_calls": evidence,
         "split_restored": splitRestored,

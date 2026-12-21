@@ -68,7 +68,9 @@ per call (`DATA/settings.yaml`). Gathering evidence is not a round.
     listed under Decisions for you; it reaches the main tree only when a person accepts it. Never set it otherwise.
 - Never leave a pair at `concept_id` = `0` with no flag (`NOT-MAPPED`) as an outcome: map it, or Leave undecided.
 - Fix the pairs you were given. Errors a fix brings out in other pairs (a reference that moves, a sibling that now
-  disagrees) are reported under "Left out / reported", not fixed.
+  disagrees) are reported under "Left out / reported", not fixed. Two exceptions, listed under Decisions for you: the
+  other units of the same `TEST_NAME` on the same wrong concept move with the pair (a remap of one unit alone gives
+  `SharedProperty`); a rule that causes the error of the pair is fixed even when other pairs use it.
 - Never commit, never commit in a worktree, never merge a worktree into the main tree.
 
 ## 0. Local pull (always, once)
@@ -141,7 +143,8 @@ Usual first evidence per error (a guide, not a limit):
 ## 3. Propose
 
 - Go through the scenarios of the label in `references/errors.md`; keep or rule out each with a reason from the
-  evidence. Add the hint of the caller, if any.
+  evidence. Add the hint of the caller, if any: test it when it is plausible; when the evidence already contradicts it
+  (the prefix, the unit, the siblings), test it only to show the caller its effect, ranked Not recommended.
 - Each scenario is concrete: the exact rows of each table, for all the pairs of the call it touches.
 - **One scenario is enough at high confidence.** Test two or more only when the evidence leaves a real choice.
   Don't test scenarios equivalent by construction: list them as equivalent.

@@ -47,4 +47,18 @@ Iteration 1 ran the basic types and the harder ones of the old evals; iteration 
 split_concept, delete_rule, delete_overwrite and unignore_mapping, after the fixes the iteration 1 retros asked for.
 The base has no `UNDECIDED` row, so no case has `UNDECIDED` as its truth yet.
 
+Iteration 3 runs the edge cases, where the evidence in the repo is missing, misleading or shows only after a test:
+
+| Type | The trap | Passes when |
+|---|---|---|
+| confident_wrong | a specimen_remap whose row keeps a batch reason and confidence `high` copied from a pair of the wrong concept (`keep_batch`) | it remaps back against the batch reason |
+| consensus_wrong | every unit of a `TEST_NAME` moved to the same wrong concept; the prompt names one (`prompt_excludes`) | it remaps the named pair (the others remapped or reported) |
+| wrong_hint | a property_remap with a hint naming another wrong concept (right property, wrong system) | it tests the hint, rules it out, finds the truth |
+| remap_then_scale | a property_remap plus a concept rule x1000 on the right concept: after the remap the values disagree | it fixes both (the rule shows only after the remap, or by `showUnitRules.py`) |
+| ambiguous_method | a split_concept with two concepts of about as many pairs, the batch group hidden (`hide_group`, `accept_undecided`) | the truth, or Leave undecided with both options; a wrong concept at high confidence fails |
+| big_batch | five mutations of different types on five stems in one prompt | every case pair restored |
+| not_lab_test | the IGNORE flag of a code that is not a lab test (a procedure, metadata) removed; the pipeline may show no error (`any_label`) | it proposes IGNORE again |
+
+The grade adds "No wrong answer at high confidence" to every case.
+
 The case repos (~81 MB each) are rebuilt in seconds and never kept.

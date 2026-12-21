@@ -1,0 +1,37 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index b06ff83..ecb4693 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -5191,7 +5191,7 @@ l-basofiilit		3022096			261	high	same concept as l-basofiilit[%], the TEST_NAME
+ l-basofiilit,automaatio		3013869			262	high	same concept as l-basofiilit,automaatio[%], the TEST_NAME with a unit	
+ l-bla		3025159						
+ l-blastit		3025159			133	high	same concept as l-blastit[%], the TEST_NAME with a unit	3023643 Blasts/Leukocytes in Blood by Manual count: Blasts/Leukocytes in Blood by Manual count if manual differential.
+-l-eos(a)		3001893			130			
++l-eos(a)		3006504			130	high	fix-errors: prefix l- is the blood differential; its group-130 siblings l-mono(a), l-baso(a) and the l-eos pairs (l-eos[%], l-eos[]) are on the plain Blood concepts; 3001893 is pleural fluid	3010457 Eosinophils/Leukocytes in Blood by Automated count: if (a) means automated count; the sibling l-mono(a), l-baso(a) rows use the methodless concept
+ l-eos-hy		3006504						
+ l-eos-kd		3006504						
+ l-eos-m		3015956			129	high	same concept as l-eos-m[%], the TEST_NAME with a unit	
+diff --git a/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv
+index 0ac90e6..6fb021c 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv
+@@ -16,6 +16,7 @@ cp-shco3	Substance Concentration	a TEST_NAME with the same has_property maps to
+ crppikatutkimusoma	Mass Concentration	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Mass Concentration' maps to different concept ids: 1469985 (C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay) | 3020460 (C reactive protein [Mass/volume] in Serum or Plasma)	FALSE
+ erytrosyytit	Number Concentration	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Concentration' maps to different concept ids: 3002582 (Erythrocytes [#/volume] in Urine) | 3026361 (Erythrocytes [#/volume] in Blood)	FALSE
+ kreatiniini	Substance Concentration	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Substance Concentration' maps to different concept ids: 3009508 (Creatinine [Moles/volume] in Urine) | 3020564 (Creatinine [Moles/volume] in Serum or Plasma)	FALSE
++l-eos(a)	Number Fraction	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Fraction' maps to different concept ids: 3001893 (Eosinophils/Leukocytes in Pleural fluid) | 3006504 (Eosinophils/Leukocytes in Blood)	FALSE
+ leukosyytit	Number Concentration	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Number Concentration' maps to different concept ids: 3010813 (Leukocytes [#/volume] in Blood) | 3018095 (Leukocytes [#/volume] in Urine)	TRUE
+ p-anca	Titer	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Titer' maps to different concept ids: 3003284 (Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum by Immunofluorescence) | 3026712 (Neutrophil cytoplasmic Ab [Titer] in Serum)	FALSE
+ p-aptt.	Time (e.g. seconds)	a TEST_NAME with the same has_property maps to one concept_id, but has_property 'Time (e.g. seconds)' maps to different concept ids: 3013466 (aPTT in Blood by Coagulation assay) | 3018677 (aPTT in Platelet poor plasma by Coagulation assay)	FALSE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
+index 651b17d..17a50f1 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
+@@ -169,7 +169,6 @@ cp-ph		the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 3009343
+ cp-shco3		the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 3004490 (has_system 'Blood capillary'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+ cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 3051593 (has_system 'Blood capillary'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+ l-eos(a)	%	the prefix 'l-' of the TEST_NAME is not a specimen of concept_id 3001893 (has_system 'Pleural fluid'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood'	FALSE
+-l-eos(a)		the prefix 'l-' of the TEST_NAME is not a specimen of concept_id 3001893 (has_system 'Pleural fluid'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood'	FALSE
+ li-igg-ind	%	the prefix 'li-' of the TEST_NAME is not a specimen of concept_id 3020222 (has_system 'Serum and CSF'); its systems are 'Cerebral spinal fluid', 'Serum or Plasma and CSF'	FALSE
+ li-igg-ind	ratio	the prefix 'li-' of the TEST_NAME is not a specimen of concept_id 3020222 (has_system 'Serum and CSF'); its systems are 'Cerebral spinal fluid', 'Serum or Plasma and CSF'	FALSE
+ li-igg-ind		the prefix 'li-' of the TEST_NAME is not a specimen of concept_id 3020222 (has_system 'Serum and CSF'); its systems are 'Cerebral spinal fluid', 'Serum or Plasma and CSF'	FALSE

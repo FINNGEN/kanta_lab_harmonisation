@@ -1,0 +1,35 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index b06ff83..3e28f00 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -186,7 +186,7 @@ pt-fvspido		21493451			222	medium	Spirometry panel bcs pt-fvspido and analyte_me
+ u-veri-o		1092452			188	high	Blood bcs veri and LongName Veri ; [Presence] bcs -o suffix, LongName (kval), and POS 23%, NEG 67% ; in Urine bcs u- prefix	
+ l-baso(a)	%	3022096			130	high	Basophils/Leukocytes bcs l-baso (Leukocyte prefix + baso) and UNIT % ; in Blood bcs standard blood leukocyte differential with deciles 0-1 and ref range 0-1 ; no method bcs (a) does not clearly specify automated count	3013869 Basophils/Leukocytes in Blood by Automated count: If (a) in l-baso(a) specifically denotes automated count
+ l-mono	%	3019069			105	high	Monocytes bcs mono in l-mono ; /Leukocytes (%) bcs UNIT %, deciles 4-14, and ref [3,11] ; in Blood bcs l- (leukocyte differential) prefix	
+-l-eos(a)	%	3001893			130			
++l-eos(a)	%	3006504			130	high	fix-errors: prefix l- is the blood differential; its group-130 siblings l-mono(a), l-baso(a) and the l-eos pairs (l-eos[%], l-eos[]) are on the plain Blood concepts; 3001893 is pleural fluid	3010457 Eosinophils/Leukocytes in Blood by Automated count: if (a) means automated count; the sibling l-mono(a), l-baso(a) rows use the methodless concept
+ s-tfr	mg/l	3015399			194	high	Transferrin receptor.soluble bcs s-tfr and LongName S -Transferriinireseptori, liukoinen ; [Mass/volume] bcs UNIT mg/l and values [1..5.6] with ref [0.8,1.8] ; in Serum or Plasma bcs s- prefix	
+ p-t4v	pmol/l	3008486			56	high	Thyroxine (T4) free bcs t4v (T4 vapaa) in p-t4v ; [Moles/volume] bcs UNIT pmol/l and values 12.6-20 ; in Serum or Plasma bcs p- prefix	
+ u-suhti	kg/l	3033543			243	high	Specific gravity bcs LongName U -Suhteellinen tiheys, UNIT kg/l (equivalent to dimensionless SG for water-based urine), deciles 1.01-1.025, and ref ranges 1.01-1.02 ; of Urine bcs u- prefix (Urine) ; no method bcs no method stated in code	
+@@ -5191,7 +5191,7 @@ l-basofiilit		3022096			261	high	same concept as l-basofiilit[%], the TEST_NAME
+ l-basofiilit,automaatio		3013869			262	high	same concept as l-basofiilit,automaatio[%], the TEST_NAME with a unit	
+ l-bla		3025159						
+ l-blastit		3025159			133	high	same concept as l-blastit[%], the TEST_NAME with a unit	3023643 Blasts/Leukocytes in Blood by Manual count: Blasts/Leukocytes in Blood by Manual count if manual differential.
+-l-eos(a)		3001893			130			
++l-eos(a)		3006504			130	high	fix-errors: prefix l- is the blood differential; its group-130 siblings l-mono(a), l-baso(a) and the l-eos pairs (l-eos[%], l-eos[]) are on the plain Blood concepts; 3001893 is pleural fluid	3010457 Eosinophils/Leukocytes in Blood by Automated count: if (a) means automated count; the sibling l-mono(a), l-baso(a) rows use the methodless concept
+ l-eos-hy		3006504						
+ l-eos-kd		3006504						
+ l-eos-m		3015956			129	high	same concept as l-eos-m[%], the TEST_NAME with a unit	
+diff --git a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
+index 651b17d..dfcabfe 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
+@@ -168,8 +168,6 @@ cp-ph	ph	the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 30093
+ cp-ph		the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 3009343 (has_system 'Blood capillary'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+ cp-shco3		the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 3004490 (has_system 'Blood capillary'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+ cp-tromboplastiiniaika,ihopistosnäyte,vieritesti		the prefix 'cp-' of the TEST_NAME is not a specimen of concept_id 3051593 (has_system 'Blood capillary'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+-l-eos(a)	%	the prefix 'l-' of the TEST_NAME is not a specimen of concept_id 3001893 (has_system 'Pleural fluid'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood'	FALSE
+-l-eos(a)		the prefix 'l-' of the TEST_NAME is not a specimen of concept_id 3001893 (has_system 'Pleural fluid'); its systems are 'Blood', 'Blood venous', 'Blood arterial', 'Blood capillary', 'Blood mixed venous', 'Blood central venous', 'Blood cord', 'Blood cord arterial', 'Blood cord venous', 'Red Blood Cells', 'Reticulocytes', 'Leukocytes', 'Platelets', 'Blood or Tissue', 'Serum, Plasma or Blood'	FALSE
+ li-igg-ind	%	the prefix 'li-' of the TEST_NAME is not a specimen of concept_id 3020222 (has_system 'Serum and CSF'); its systems are 'Cerebral spinal fluid', 'Serum or Plasma and CSF'	FALSE
+ li-igg-ind	ratio	the prefix 'li-' of the TEST_NAME is not a specimen of concept_id 3020222 (has_system 'Serum and CSF'); its systems are 'Cerebral spinal fluid', 'Serum or Plasma and CSF'	FALSE
+ li-igg-ind		the prefix 'li-' of the TEST_NAME is not a specimen of concept_id 3020222 (has_system 'Serum and CSF'); its systems are 'Cerebral spinal fluid', 'Serum or Plasma and CSF'	FALSE

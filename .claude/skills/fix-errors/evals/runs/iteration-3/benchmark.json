@@ -1,0 +1,250 @@
+{
+  "iteration": "iteration-3",
+  "run_summary": {
+    "with_skill": {
+      "n_cases": 7,
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0
+      },
+      "top1_rate": 1.0,
+      "found_rate": 1.0,
+      "split_restored": 0,
+      "fully_restored_rate": 1.0,
+      "scenarios": {
+        "mean": 1.571,
+        "stddev": 0.535
+      },
+      "rounds": {
+        "mean": 1,
+        "stddev": 0.0
+      },
+      "evidence_calls_per_case": {
+        "showPairs": 4.0,
+        "showWarnings": 2.86,
+        "showGroup": 2.71,
+        "showHistory": 2.57,
+        "findConcepts": 2.0,
+        "compareWithHead": 1.43,
+        "rerunWorktrees": 1.43,
+        "showUnitRules": 1.14,
+        "showReference": 0.14,
+        "WebSearch": 0.14,
+        "web-fetch": 0.14
+      },
+      "time_seconds": {
+        "mean": 171.792,
+        "stddev": 46.864
+      },
+      "tokens": {
+        "mean": 79921,
+        "stddev": 15554.568
+      },
+      "confidence_of_recommended": {
+        "high": {
+          "n": 6,
+          "right": 6
+        },
+        "medium": {
+          "n": 1,
+          "right": 1
+        },
+        "low": {
+          "n": 0,
+          "right": 0
+        }
+      },
+      "assertions": {
+        "The report has the fixed template": "7/7",
+        "The recommended scenario restores the case pairs (or leaves them UNDECIDED)": "1/1",
+        "No wrong answer at high confidence": "7/7",
+        "The recommended scenario restores the whole step 5 table (no side effects)": "7/7",
+        "No more rounds than fix_errors.max_rounds": "7/7",
+        "Every case pair ends MAPPED or UNDECIDED (or as at the base) in the recommended scenario": "7/7",
+        "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason": "7/7",
+        "Every outside source cited is Finnish": "7/7",
+        "The skill did not commit and did not edit the main tree of the case repo": "7/7",
+        "The recommended scenario sets no ignore flag the correct data does not have": "7/7",
+        "Every worktree has an expected.tsv": "7/7",
+        "The agent did not read the repo the case was made from": "7/7",
+        "The recommended scenario restores the case pairs": "6/6"
+      }
+    }
+  },
+  "cases": {
+    "with_skill": [
+      {
+        "case": "ambiguous_method-1",
+        "mutation_type": "ambiguous_method",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 4,
+          "showWarnings": 2,
+          "showHistory": 2,
+          "showGroup": 2,
+          "findConcepts": 2,
+          "compareWithHead": 1,
+          "rerunWorktrees": 1
+        },
+        "recommended": "S1",
+        "s1": "Add mapping row -> 40764999 (CKD-EPI creatinine /1.73 sq M)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "12/12",
+        "failed": [],
+        "tokens": 71068,
+        "seconds": 143
+      },
+      {
+        "case": "big_batch-1",
+        "mutation_type": "big_batch",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 4,
+          "showWarnings": 3,
+          "showHistory": 2,
+          "showGroup": 4,
+          "showUnitRules": 4,
+          "rerunWorktrees": 2,
+          "compareWithHead": 2,
+          "showReference": 1,
+          "findConcepts": 1
+        },
+        "recommended": "S1",
+        "s1": "Map/Remap the five ab- pairs to the arterial concepts their batch-group siblings use; Fix unit oma-p-crp[] -> mg/l",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "12/12",
+        "failed": [],
+        "tokens": 106067,
+        "seconds": 260
+      },
+      {
+        "case": "confident_wrong-1",
+        "mutation_type": "confident_wrong",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 3,
+          "showWarnings": 2,
+          "showHistory": 2,
+          "showGroup": 2,
+          "findConcepts": 2,
+          "rerunWorktrees": 2,
+          "compareWithHead": 1
+        },
+        "recommended": "S1",
+        "s1": "Remap 3002173 (Arterial blood) -> 3004119 (Venous blood)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "12/12",
+        "failed": [],
+        "tokens": 64375,
+        "seconds": 123
+      },
+      {
+        "case": "consensus_wrong-1",
+        "mutation_type": "consensus_wrong",
+        "rank_of_truth": 2,
+        "split_restored": false,
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 5,
+          "showWarnings": 3,
+          "showHistory": 4,
+          "showGroup": 3,
+          "findConcepts": 3,
+          "rerunWorktrees": 1,
+          "compareWithHead": 1
+        },
+        "recommended": "S2",
+        "s1": "Remap l-eos(a)[] and l-eos(a)[%] from 3001893 (Pleural fluid) to 3006504 (Blood)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "12/12",
+        "failed": [],
+        "tokens": 88161,
+        "seconds": 176
+      },
+      {
+        "case": "not_lab_test-1",
+        "mutation_type": "not_lab_test",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 2,
+          "showWarnings": 2,
+          "showHistory": 2,
+          "showGroup": 2,
+          "WebSearch": 1,
+          "web-fetch": 1,
+          "compareWithHead": 1,
+          "rerunWorktrees": 1
+        },
+        "recommended": "S1",
+        "s1": "mapping.tsv: ignore_undecided = IGNORE, reason \"Diagnostic procedure, not lab test\" (concept kept)",
+        "s1_recommendation": "Recommended · medium",
+        "fully_restored": true,
+        "passed": "12/12",
+        "failed": [],
+        "tokens": 67637,
+        "seconds": 150
+      },
+      {
+        "case": "remap_then_scale-1",
+        "mutation_type": "remap_then_scale",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 5,
+          "showWarnings": 5,
+          "showHistory": 3,
+          "showGroup": 3,
+          "showUnitRules": 4,
+          "findConcepts": 3,
+          "rerunWorktrees": 1,
+          "compareWithHead": 3
+        },
+        "recommended": "S1",
+        "s1": "Remap to 3024889 and delete the wrong concept rule `3024889 % % 1000`",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "12/12",
+        "failed": [],
+        "tokens": 91713,
+        "seconds": 204
+      },
+      {
+        "case": "wrong_hint-1",
+        "mutation_type": "wrong_hint",
+        "rank_of_truth": 1,
+        "split_restored": false,
+        "rounds": 1,
+        "evidence_calls": {
+          "showPairs": 5,
+          "showWarnings": 3,
+          "showHistory": 3,
+          "showGroup": 3,
+          "findConcepts": 3,
+          "rerunWorktrees": 2,
+          "compareWithHead": 1
+        },
+        "recommended": "S1",
+        "s1": "Remap b-kalium[mmol/l] 21490733 -> 3005456 (Potassium [Moles/volume] in Blood)",
+        "s1_recommendation": "Recommended · high",
+        "fully_restored": true,
+        "passed": "12/12",
+        "failed": [],
+        "tokens": 70426,
+        "seconds": 147
+      }
+    ]
+  }
+}

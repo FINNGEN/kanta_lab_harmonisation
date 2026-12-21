@@ -107,6 +107,8 @@ The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC te
   and how the other pairs of its batch group are mapped (`showGroup.py`). When the pairs of the analyte and unit sit
   on one concept and the deciles match, **Map** to it. When the `TEST_NAME` has a mapped unit whose deciles match, **Fix unit** to that unit (e.g.
   `pt-gfreepi[form]` -> `ml/min/173m2`): `mapping.tsv` needs no edit.
+- A pair with no unit but with values (`value_missing_p` under 100): **Fix unit** to the unit of the same test (its
+  deciles); a Map with no unit ends `Error: values with missing units`.
 - **Fix unit or Map:** Fix unit when the same `TEST_NAME` is already mapped with a valid unit and the unit of the
   pair has no rule for the property (`showUnitRules.py <concept> --unit <unit>`: e.g. `s-ph[1]` -> `ph`, since pH has a
   rule only for `ph`); Map when the unit of the pair is valid for the property (a rule exists, or the target unit).
@@ -158,12 +160,16 @@ The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC te
 ### ERROR:SpecimenMismatch
 - Flagged in: `testname_specimen_mismatch_warning.tsv` (`ignore` = `FALSE`); the prefix against
   `DATA/2_Harmonisation/specimenSystems.tsv`.
-- First check: the concepts the other pairs of the same test took in its batch group (`showGroup.py`), and the
-  alternatives of the pair. A concept of the same name with a qualifier in the system (`Blood^Fetus`, `Blood cord`)
+- First check: the concepts the pairs of the same test **and the same prefix** use (`showGroup.py`, then
+  `findConcepts.py <analyte> --system <system of the prefix>` and `showPairs.py <concept_id>`), and the alternatives of
+  the pair. A sibling that differs only by its prefix (`ab-` for a `vb-` pair) is not the model. A batch `reason` that
+  names another prefix than the pair's (copied from a group sibling) is wrong, whatever its confidence. A concept of the same name with a qualifier in the system (`Blood^Fetus`, `Blood cord`)
   is usually a wrong pick among near-identical names: **Remap** to the plain concept those pairs use.
 - Scenarios: **Remap** to the same component + property in a system of the prefix (`findConcepts.py ...
   --system`); **Ignore warning SpecimenMismatch** (a LOINC convention, or no concept of the right system).
 - Outside evidence settles the specimen of the lab code (e.g. `P -TT-INR` is citrate plasma).
+- Remap every unit of the `TEST_NAME` that is on the same wrong concept in one scenario: a remap of one unit alone
+  leaves the `TEST_NAME` on two concepts of one property (`SharedProperty`).
 - Pitfalls: the values may agree whatever the specimen; a remap moves the references of both the old and the new
   concept or Group. A wrong row of `specimenSystems.tsv` itself is a change of that table, not an Ignore warning:
   report it.
@@ -180,7 +186,9 @@ The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC te
   the wrong choice.
 - Scenarios: **Remap**; **Fix unit**; **Add conversion** (the unit is right for the property); **Ignore warning
   PropertyUnitMismatch**; **Ignore mapping** (a lost ignore, see below).
-- A remap can need a rule too: check `showUnitRules.py <new concept> --unit <UNIT>` before testing. When the unit is
+- A remap can need a rule too: check `showUnitRules.py <new concept> --unit <UNIT>` before testing. A CONFLICT there
+  (a concept rule over the property rule with a factor 10^n) is fixed in the same scenario: a remap alone lands on a
+  DISAGREE with `log10_D5` near a whole number (`compareWithHead.py` says so). When the unit is
   a synonym of the right concept's unit (`pg/cell` for `pg`), Remap + a property rule `<property> <UNIT> <unit> 1`;
   Fix unit to that unit is the equivalent alternative (prefer the rule: it keeps the row and its batch columns).
 - **Lost ignore, any status:** a row with a concept and no flag, whose siblings of the same batch group and unit
@@ -260,6 +268,15 @@ The scripts take the `has_property` names of `targetTable.tsv`, not the LOINC te
 - Pitfalls: the ranges are means of the lab limits upstream; a low limit pulled toward 0 is not a unit problem.
   Ignoring a range warning changes only the status of that pair (ranges are not in the references of others).
 - Rerun from: 5 for the `ignore` flag.
+
+## Review of a MAPPED pair (the caller asks "is it right?")
+
+- First check: is the code a measurement at all (values, a property, a target unit, a Group)? A procedure (EKG,
+  imaging), a histology report or an admin field is not: **Ignore mapping** with the reason of the other rows of
+  its concept or group (`Diagnostic procedure, not lab test`, ...), tested, listed under Decisions for you.
+- Compare with the flags of the same concept and batch group (`showGroup.py --full`). When they are split (some
+  `IGNORE`, some `MAPPED`), the recommendation is medium at most, and the split is reported as a question of policy.
+- "Keep as is" is the untested alternative; say why it is or is not right.
 
 ## Not errors
 

@@ -116,7 +116,9 @@ def makeCase(repo: str, base: str, case: dict, out: str, skillFrom: str, env: st
     after = {c.pairKey(r): c.problem(r) for r in c.readFile(os.path.join(caseRepo, c.EVALUATED_FILE))}
     changed = {p: {"base": before.get(p, ""), "case": a} for p, a in after.items() if a != before.get(p, "")}
     broken = sorted(p for p, v in changed.items() if v["case"] and c.labelMatches(v["case"], case["expected_label"]))
-    if case.get("control"):  # no mutation: the case pairs already show the error at the base
+    if case.get("any_label"):  # not_lab_test: the pairs may show no error at all
+        broken = sorted(p for p in case["pairs"] if p in after)
+    elif case.get("control"):  # no mutation: the case pairs already show the error at the base
         broken = sorted(p for p in case["pairs"] if c.labelMatches(after.get(p, ""), case["expected_label"]))
     broken = [p for p in broken if p not in case.get("prompt_excludes", [])]  # the prompt does not name them
     meta["changed"] = changed
@@ -126,7 +128,7 @@ def makeCase(repo: str, base: str, case: dict, out: str, skillFrom: str, env: st
                          ", ".join(f'{p}: {after.get(p, "not in the table") or "no problem"}' for p in case["pairs"])
         meta["seconds"]["total"] = round(time.time() - start, 1)
         return meta
-    label = Counter(after[p] for p in broken).most_common(1)[0][0]
+    label = Counter(after[p] for p in broken).most_common(1)[0][0] or "no error"
     meta.update(ok=True, label=label, pairs=broken,
                 other_changes={p: v for p, v in changed.items() if p not in broken},
                 prompt=case["prompt"].format(pairs=", ".join(broken), label=label))
@@ -165,7 +167,8 @@ def hideBatchAnswer(caseRepo: str, case: dict) -> None:
             if o["file"] == c.MAPPING_FILE and "key" in o}
     if not keys:
         return
-    clearColumns(os.path.join(caseRepo, c.MAPPING_FILE), keys, BATCH_COLUMNS)
+    if not case.get("keep_batch"):  # confident_wrong writes a misleading batch reason on purpose
+        clearColumns(os.path.join(caseRepo, c.MAPPING_FILE), keys, BATCH_COLUMNS)
     batch = os.path.join(caseRepo, "DATA/Batch_AgentMapping/3_FindConceptId")
     clearColumns(os.path.join(batch, "codesWithConceptIds.tsv"), keys, BATCH_CONCEPT_COLUMNS)
     # the reasons of other rows that name a changed pair (a pair with no unit: "same concept as <pair>")

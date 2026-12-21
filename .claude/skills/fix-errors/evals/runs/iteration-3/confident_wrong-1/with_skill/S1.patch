@@ -1,0 +1,25 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index 3fc7c98..d60cc24 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -3749,7 +3749,7 @@ prostataspesifinenantigeeni,vapaa(psa-v)	ug/l	3005013
+ p-prostataspesifinenantigeeni,vapaa	ug/l	3005013			200	high	Prostate Specific Ag Free bcs prostataspesifinenantigeeni,vapaa (free) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.4-1.7 ; in Serum or Plasma bcs prefix p- (Plasma)	
+ nt-probnp	ng/l	3029187						
+ p-prbnpvt	ng/l	1469712			79	medium	Natriuretic peptide.B prohormone N-Terminal bcs prbnp ; [Mass/volume] bcs UNIT ng/l, deciles 89-5537, and ref range [,125] ; in Serum, Plasma or Blood bcs p- prefix ; by Rapid immunoassay bcs vt (vieritutkimus / point-of-care rapid test)	3029187 Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma: If vt is not treated as specifying a rapid point-of-care immunoassay, the plain Serum or Plasma concept applies.
+-vb-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	3002173			233	high	Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs UNIT is g/l and value_deciles [87..140] with reference_ranges AF[117,155] AM[134,167] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated	
++vb-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	3004119			233	high	fix-errors: prefix vb- is venous blood (specimenSystems.tsv); the vb- hemoglobin g/l pairs (vb-hb, vb-thb, vb-hemoglobiini) are on 3004119; the batch reason cited prefix ab- by mistake	3002173 Hemoglobin [Mass/volume] in Arterial blood: the ab- sibling, not this vb- code
+ probnp	ng/l	3029187						
+ b-probnpo	ng/l	3029187						
+ s-prostataspesifinenantigeeni,vapaa	ug/l	3005013			200	high	Prostate Specific Ag Free bcs s-prostataspesifinenantigeeni,vapaa (free) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.39-1.8 ; in Serum or Plasma bcs prefix s- (Serum)	
+diff --git a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
+index 64f456b..dfcabfe 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
+@@ -221,7 +221,6 @@ vb-he-tase-pika,p-k	mmol/l	the prefix 'vb-' of the TEST_NAME is not a specimen o
+ vb-he-tase-pika,p-k		the prefix 'vb-' of the TEST_NAME is not a specimen of concept_id 3023103 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood mixed venous', 'Blood central venous'	FALSE
+ vb-he-tase-pika,p-na	mmol/l	the prefix 'vb-' of the TEST_NAME is not a specimen of concept_id 3019550 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood mixed venous', 'Blood central venous'	FALSE
+ vb-he-tase-pika,p-na		the prefix 'vb-' of the TEST_NAME is not a specimen of concept_id 3019550 (has_system 'Serum or Plasma'); its systems are 'Blood', 'Blood venous', 'Blood mixed venous', 'Blood central venous'	FALSE
+-vb-kokonaishemoglobiini,verikaasuanalysaattorista	g/l	the prefix 'vb-' of the TEST_NAME is not a specimen of concept_id 3002173 (has_system 'Blood arterial'); its systems are 'Blood', 'Blood venous', 'Blood mixed venous', 'Blood central venous'	FALSE
+ vp-cl	mmol/l	the prefix 'vp-' of the TEST_NAME is not a specimen of concept_id 3035285 (has_system 'Blood venous'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+ vp-cl		the prefix 'vp-' of the TEST_NAME is not a specimen of concept_id 3035285 (has_system 'Blood venous'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE
+ vp-hco3st		the prefix 'vp-' of the TEST_NAME is not a specimen of concept_id 3007628 (has_system 'Blood venous'); its systems are 'Serum or Plasma', 'Serum', 'Plasma', 'Platelet poor plasma', 'Serum, Plasma or Blood', 'Serum or Plasma and CSF'	FALSE

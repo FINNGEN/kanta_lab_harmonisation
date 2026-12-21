@@ -1,0 +1,9 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index 5bb66eb..249dd7c 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -30151,3 +30151,4 @@ vpenisilliini(c2),ige-vasta-aineet		0
+ vu-syto		0						
+ yersinia,vasta-aineet,seerumista		0						
+ yleis		0						
++pt-glomerulussuodusnopeus,estimoitu,ckd-epi-kaava	ml/min/173m2	40764999				high	fix-errors: ckd-epi-kaava names the creatinine CKD-EPI formula (no kys/cystatin C, no 2021); the 30+ ckd-epi-kaava ml/min/173m2 spellings (e.g. pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava, 309174 records) are on 40764999 and AGREE; deciles 40-95 and ranges AF/AM[60,] match them	1619025 Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M: only if the lab reports the 2021 equation, the code does not say so and no Kanta pair uses it; 40771922 Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M: if the formula should not be trusted from the name

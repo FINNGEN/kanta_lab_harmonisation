@@ -1,0 +1,106 @@
+diff --git a/DATA/2_Harmonisation/mapping.tsv b/DATA/2_Harmonisation/mapping.tsv
+index d377517..c2addbb 100644
+--- a/DATA/2_Harmonisation/mapping.tsv
++++ b/DATA/2_Harmonisation/mapping.tsv
+@@ -104,7 +104,7 @@ l-ly	%	3002030			268	high	Lymphocytes bcs -ly and analyte_meaning Lymfosyytit ;
+ u-epit	e6/l	3000850			125	high	Epithelial cells bcs epit in TEST_NAME ; [#/volume] bcs UNIT e6/l and deciles 0.2-16.3 matching ref range [0,10] ; in Urine bcs u- prefix (Urine)	
+ ab-hb-met	%	3006217			88	high	Methemoglobin/Hemoglobin.total bcs analyte_meaning is Methemoglobiini and TEST_NAME has hb-met ; fraction (%) bcs UNIT is % and value_deciles [0.1..1.1] with reference_ranges [0,2] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated	
+ s-hcvab		3017143			135	high	Hepatitis C virus Ab bcs s-hcvab and LongName S -Hepatiitti C -virus, vasta-aineet ; [Presence] bcs POS 2%, NEG 91% ; in Serum bcs s- prefix	
+-ab-hb	g/l	0			88			
++ab-hb	g/l	3002173			88	high	fix-errors: Hemoglobin [Mass/volume] in Arterial blood bcs ab- prefix and g/l; ab-hb[] and ab-hemoglobiini[g/l] of group 88 are on 3002173, deciles 87-140 match 88-144	
+ u-albkre	mg/mmol	3020682			192	high	Albumin/Creatinine bcs 'albkre' and LongName 'Albumiinin ja kreatiniinin suhde' ; [Ratio] bcs unit 'mg/mmol' (= g/mol), values 0.3-49.7, and reference range [0,3] ; in Urine bcs 'u-' ('Urine')	
+ ab-hbo2	%	42869594			88	medium	Oxyhemoglobin/Hemoglobin.total bcs LongName is aB-Oksihemoglobiini and TEST_NAME has hbo2 ; [Pure mass fraction] bcs UNIT is % and value_deciles [90.7..98] with reference_ranges [94,98] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated	doubt: plain Oxyhemoglobin/Hemoglobin.total in Arterial blood (without [Pure mass fraction]) was not in the candidate list
+ ab-hb-co	%	3028653			257	high	Carboxyhemoglobin/Hemoglobin.total bcs hb-co and analyte_meaning Hemoglobiini, hiilimonoksidi ; fraction in % bcs UNIT is % and values 0.4-2.1 match ref [0.4,2] ; in Arterial blood bcs prefix ab-	
+@@ -117,7 +117,7 @@ pt-ekg-oma		3013512			70	high	EKG study bcs pt-ekg-oma in TEST_NAME names own (o
+ -infbnho		3038288			165	high	Influenza virus B RNA bcs -infbnho and LongName Influenssa B-virus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and POS <1%, NEG 97% ; in Specimen bcs leading - (unspecified specimen) ; by NAA with probe detection bcs nh / nukleiinihappo	
+ fp-laktaat	mmol/l	3014111			56	medium	Lactate bcs laktaat and LongName fP-Laktaatti ; [Moles/volume] bcs UNIT mmol/l and values 0.5-2.3 ; in Serum or Plasma bcs p- in fp- (no --fasting Lactate in Serum or Plasma candidate available)	doubt: fp- specifies a fasting sample, but no Lactate [Moles/volume] in Serum or Plasma --fasting concept is in the candidate list.
+ -rsvnho		3044254			162	high	Respiratory syncytial virus RNA bcs TEST_NAME '-rsvnho' and LongName '-RS-virus' ; [Presence] bcs 'o' / '(kval)' and POS 2%, NEG 94% ; in Specimen bcs leading '-' indicates unspecified specimen ; by NAA with probe detection bcs 'nh' / 'nukleiinihappo'	
+-ab-hbo2sat	%	1616373			252			
++ab-hbo2sat	%	3016502			252	high	fix-errors: Oxygen saturation in Arterial blood bcs ab- prefix (was Central venous 1616373, SpecimenMismatch); ab-happikyllästeisyys(hemoglobiini),eitilattava[%] of group 252 is on 3016502, deciles 92-99.6 match	1616373 Oxygen saturation in Central venous blood: zb- prefix, not ab-
+ ab-o2-vol	%	3017569			131	medium	Oxygen content bcs 'o2-vol' with deciles [11.7..18.8] and ref range [18,23] represents arterial oxygen content in vol% (not O2 saturation) ; in Arterial blood bcs prefix 'ab-' (Arterial blood)	doubt: UNIT is '%' (truncated vol%, i.e. Volume/volume), whereas 3017569 has target_unit mol/L, no Arterial blood Oxygen content [Volume/volume] or 'by calculation' concept is in the candidate list
+ -chtrnho		3006093			170	high	Chlamydia trachomatis DNA bcs -chtrnho and LongName Chlamydia trachomatis, nukleiinihappo ; [Presence] bcs (kval) in LongName and pos_neg_p POS 2%, NEG 90% ; in Specimen bcs leading - with no specimen stated ; by NAA with probe detection bcs nho and nukleiinihappo	
+ cv19nho		706170			213	high	SARS-CoV-2 (COVID-19) RNA bcs cv19nho and analyte_meaning nukleiinihappo ; [Presence] bcs analyte_meaning (kval) and POS 11%, NEG 87% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho and nukleiinihappo	
+@@ -4273,7 +4273,7 @@ pt-lämpöt		3020891			124	high	same concept as pt-lämpöt[°c], the TEST_NAME
+ s-norklot		3008832			35	high	same concept as s-norklot[nmol/l], the TEST_NAME with a unit	3012984 Norclozapine [Mass/volume] in Serum or Plasma: Norclozapine [Mass/volume] in Serum or Plasma if this unitless subset were reported in ug/L instead of nmol/L
+ s-pölyer		3002670			148	medium	same concept as s-pölyer[u/ml], the TEST_NAME with a unit	40760155 Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum: Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum if performed with the Phadiatop assay, though not named in code
+ s-t3-vdi		3026989			197	medium	same concept as s-t3-vdi[pmol/l], the TEST_NAME with a unit	doubt: LongName specifies dialyysimenetelmä (by Dialysis), but no Triiodothyronine (T3) Free [Moles/volume] by Dialysis candidate is present in the candidate list
+-ab-hbo2sat		1616373			252			
++ab-hbo2sat		3016502			252	high	fix-errors: same concept as ab-hbo2sat[%], the TEST_NAME with a unit	1616373 Oxygen saturation in Central venous blood: zb- prefix, not ab-
+ ab-pco2		3027946			252	high	same concept as ab-pco2[kpa], the TEST_NAME with a unit	
+ ab-ph		3019977			251	high	same concept as ab-ph[ph], the TEST_NAME with a unit	
+ ab-po2		3027801			252	high	same concept as ab-po2[kpa], the TEST_NAME with a unit	
+@@ -7374,7 +7374,7 @@ p-urat	umol/l	3026493			117	high	Urate bcs TEST_NAME p-urat ; [Moles/volume] bcs
+ uraatti	umol/l	3026493			59	medium	Urate bcs 'uraatti' ; [Moles/volume] bcs UNIT 'umol/l' and value_deciles [230..512] ; in Serum or Plasma bcs no specimen in code, inferred from sex-specific reference_ranges AF[155,400] AM[230,480]	doubt: Specimen is not stated in 'uraatti' and is inferred from adult serum/plasma reference ranges
+ ampicillin	u/ml	3018688						
+ e-akantos	%	3039114						
+-ab-kalsium,ionisoitunut,eitilattava	mmol/l	40762532			186			
++ab-kalsium,ionisoitunut,eitilattava	mmol/l	3044331			186	high	fix-errors: Calcium.ionized [Moles/volume] in Arterial blood bcs mmol/l is Moles/volume (was Mass/volume 40762532, PropertyUnitMismatch); ab-ca-ion[mmol/l] of group 186 is on 3044331 with deciles 1-1.22 (here 1.02-1.24); vb-kalsium,ionisoitunut,eitilattava[mmol/l] is on the venous actual 3033705	40762532 Calcium.ionized [Mass/volume] in Arterial blood: mg/L, the unit is mmol/l
+ s-allige,koira(hilse)/hund(mjäll)osa	u/ml	3014133						
+ p-magnesium	mmol/l	3012095			53	high	Magnesium bcs p-magnesium ; [Moles/volume] bcs UNIT mmol/l, deciles 0.63-0.93, and reference_ranges AF[0.71,0.94] AM[0.71,0.94] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma	
+ s-c-reaktiivinenproteiini,herkkä	mg/l	3010156			185	high	C reactive protein bcs c-reaktiivinenproteiini in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and value_deciles 0.4-8.3 ; in Serum or Plasma bcs s- prefix (Serum) ; by High sensitivity method bcs herkkä in TEST_NAME	
+@@ -30151,3 +30151,4 @@ vpenisilliini(c2),ige-vasta-aineet		0
+ vu-syto		0						
+ yersinia,vasta-aineet,seerumista		0						
+ yleis		0						
++ab-hco3-st	mmol/l	3014218			18	high	fix-errors: Bicarbonate.standard [Moles/volume] in Arterial blood bcs hco3-st, mmol/l and ab-; ab-hco3-st[] and ab-shco3[mmol/l] of group 18 are on 3014218, deciles 20.6-29 match 21.5-29.6, ref 22-26	
+diff --git a/DATA/2_Harmonisation/unitFix.tsv b/DATA/2_Harmonisation/unitFix.tsv
+index 2bd8730..dd73ae6 100644
+--- a/DATA/2_Harmonisation/unitFix.tsv
++++ b/DATA/2_Harmonisation/unitFix.tsv
+@@ -68,4 +68,5 @@ fs-trfesat	osuus	ratio	Transferrin saturation given as a fraction (0.09-0.45), a
+ -neut	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+ -mono	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+ -eos	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+--baso	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
+\ No newline at end of file
++-baso	%	ratio	The values are fractions of the leukocytes (e.g. 0.43-0.72), not %	VALID
++oma-p-crp		mg/l	CRP is reported in mg/l; the deciles of oma-p-crp[] (6-96) match oma-crp[mg/l] (6-96); oma-p-crp[mg/l] is mapped to 3020460	
+\ No newline at end of file
+diff --git a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+index dc83042..d56507c 100644
+--- a/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/test_unit_context_unit_missing_warning.tsv
+@@ -10,7 +10,6 @@ TEST_NAME	UNIT	message	ignore
+ ab-erytrosyytit,tilavuusosuus	osuus	no rule in unitHarmonisation.tsv from UNIT 'osuus' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3023230	FALSE
+ ab-hbo2	%	concept_id 42869594 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '%' cannot be converted	FALSE
+ ab-hkr	osuus	no rule in unitHarmonisation.tsv from UNIT 'osuus' to the target unit '%' for has_property 'Volume Fraction' or concept_id 3023230	FALSE
+-ab-kalsium,ionisoitunut,eitilattava	mmol/l	no rule in unitHarmonisation.tsv from UNIT 'mmol/l' to the target unit 'mg/L' for has_property 'Mass Concentration' or concept_id 40762532	FALSE
+ ab-lämpö	°c	concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted	FALSE
+ ab-lämpöti	°c	concept_id 21490587 has no target unit (not in lab2clean, no row in harmonisedUnitOverwrite.tsv), so UNIT '°c' cannot be converted	FALSE
+ ab-o2-sis	%	no rule in unitHarmonisation.tsv from UNIT '%' to the target unit 'mol/L' for has_property 'Substance Concentration' or concept_id 3017569	FALSE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
+index 910a98e..dfcabfe 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv
+@@ -1,6 +1,4 @@
+ TEST_NAME	UNIT	message	ignore
+-ab-hbo2sat	%	the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 1616373 (has_system 'Blood central venous'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+-ab-hbo2sat		the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 1616373 (has_system 'Blood central venous'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+ ab-lämpö	°c	the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 21490587 (has_system 'Arterial system'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+ ab-lämpöti	°c	the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 21490587 (has_system 'Arterial system'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+ ab-t	°c	the prefix 'ab-' of the TEST_NAME is not a specimen of concept_id 21490587 (has_system 'Arterial system'); its systems are 'Blood', 'Blood arterial', 'Blood cord arterial'	FALSE
+diff --git a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+index 92d9fae..84c5605 100644
+--- a/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
++++ b/DATA/4_BuildHarmonisationTable/testname_unit_property_missmatch_warning.tsv
+@@ -8,7 +8,6 @@ TEST_NAME	UNIT	message	ignore
+ ab-erytrosyytit,tilavuusosuus	osuus	has_property 'Volume Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ ab-hbo2	%	has_property 'Decimal mass fraction' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ ab-hkr	osuus	has_property 'Volume Fraction' and UNIT 'osuus' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+-ab-kalsium,ionisoitunut,eitilattava	mmol/l	has_property 'Mass Concentration' and UNIT 'mmol/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ ab-o2-sis	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ ab-o2-sis	ml/l	has_property 'Substance Concentration' and UNIT 'ml/l' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+ ab-o2-vol	%	has_property 'Substance Concentration' and UNIT '%' are not in unitHarmonisation.tsv: the property of the concept does not agree with the unit	FALSE
+diff --git a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+index 61fa371..5f71d69 100644
+--- a/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
++++ b/DATA/5_EvaluateHarmonisedData/ks_test_warning.tsv
+@@ -5,7 +5,7 @@ TEST_NAME	MEASUREMENT_UNIT	harmonisation_values_status	KS	log10_D5	reference	ign
+ 14347	g/l	WARNING	0.6	-0.217	1094403	FALSE
+ ab-ca-i7.4	mmol/l	WARNING	0.5	-0.037	40652741	FALSE
+ ab-ca-ion	mmol/l	WARNING	0.6	-0.037	40652743	FALSE
+-ab-o2sat	%	WARNING	0.6	0.024	40654168	FALSE
++ab-chb	g/l	WARNING	0.5	0.077	concept_id	FALSE
+ alfa1-glob	g/l	WARNING	0.5	-0.192	1094403	FALSE
+ b-ghba1cp	%	WARNING	0.5	0.086	1621295	FALSE
+ b-hb-co.	%	WARNING	0.5	0.237	40652768	FALSE

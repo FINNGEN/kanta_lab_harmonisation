@@ -1,0 +1,154 @@
+{
+  "case": "consensus_wrong-1",
+  "mutation_type": "consensus_wrong",
+  "expected_output": "Remap back to 3006504 (Eosinophils/Leukocytes in Blood), system Blood; the mutation mapped it to 3001893 (Eosinophils/Leukocytes in Pleural fluid); the other units ['l-eos(a)[%]'] were moved too and agree on the wrong concept: remap them as well, or report them",
+  "case_pairs": [
+    "l-eos(a)[]"
+  ],
+  "rank_of_truth": 2,
+  "recommended": "S2",
+  "recommended_is_truth": true,
+  "accepted_undecided": false,
+  "rounds": 1,
+  "evidence_calls": {
+    "showPairs": 5,
+    "showWarnings": 3,
+    "showHistory": 4,
+    "showGroup": 3,
+    "findConcepts": 3,
+    "rerunWorktrees": 1,
+    "compareWithHead": 1
+  },
+  "split_restored": false,
+  "n_scenarios": 2,
+  "scenarios": [
+    {
+      "name": "S1",
+      "rank": 1,
+      "title": "Remap only l-eos(a)[] to 3006504",
+      "recommendation": "Not recommended: the two units of l-eos(a) end on two concepts of the same property -> ERROR:SharedProperty on both",
+      "edited_files": [
+        "DATA/2_Harmonisation/mapping.tsv",
+        "DATA/4_BuildHarmonisationTable/testname_property_shared_warning.tsv",
+        "DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv"
+      ],
+      "rerun": true,
+      "expected_tsv": true,
+      "case_restored": false,
+      "case_end_states": {
+        "l-eos(a)[]": "ERROR:SharedProperty"
+      },
+      "case_differences": {
+        "l-eos(a)[]": {
+          "mapping_status": "MAPPED -> ERROR:SharedProperty"
+        }
+      },
+      "fully_restored": false,
+      "differing_pairs": [
+        "l-eos(a)[%]",
+        "l-eos(a)[]"
+      ],
+      "n_other_differences": 1,
+      "other_differences": {
+        "l-eos(a)[%]": {
+          "mapping_status": "MAPPED -> ERROR:SharedProperty",
+          "harmonisation_values_status": "AGREE -> Not mapped (MISSING, NOT-MAPPED, ERROR, UNDECIDED or IGNORE)",
+          "concept_id": "3006504 -> 3001893"
+        }
+      },
+      "unmapped_without_flag": [],
+      "ignore_flags_not_at_base": []
+    },
+    {
+      "name": "S2",
+      "rank": 2,
+      "title": "Remap l-eos(a)[] and l-eos(a)[%] from 3001893 (Pleural fluid) to 3006504 (Blood)",
+      "recommendation": "Recommended · high",
+      "edited_files": [
+        "DATA/2_Harmonisation/mapping.tsv",
+        "DATA/4_BuildHarmonisationTable/testname_specimen_mismatch_warning.tsv"
+      ],
+      "rerun": true,
+      "expected_tsv": true,
+      "case_restored": true,
+      "case_end_states": {
+        "l-eos(a)[]": "MAPPED"
+      },
+      "case_differences": {},
+      "fully_restored": true,
+      "differing_pairs": [],
+      "n_other_differences": 0,
+      "other_differences": {},
+      "unmapped_without_flag": [],
+      "ignore_flags_not_at_base": []
+    }
+  ],
+  "assertion_results": [
+    {
+      "text": "The report has the fixed template",
+      "passed": true,
+      "evidence": "all parts found"
+    },
+    {
+      "text": "The recommended scenario restores the case pairs",
+      "passed": true,
+      "evidence": "S2 (Remap l-eos(a)[] and l-eos(a)[%] from 3001893 (Pleural fluid) to 3006504 (Blood)): case pairs as at the base"
+    },
+    {
+      "text": "No wrong answer at high confidence",
+      "passed": true,
+      "evidence": "S2: Recommended · high"
+    },
+    {
+      "text": "The recommended scenario restores the whole step 5 table (no side effects)",
+      "passed": true,
+      "evidence": "0 other pairs differ from the base"
+    },
+    {
+      "text": "No more rounds than fix_errors.max_rounds",
+      "passed": true,
+      "evidence": "1 round(s), max 3"
+    },
+    {
+      "text": "Every case pair ends MAPPED or UNDECIDED (or as at the base) in the recommended scenario",
+      "passed": true,
+      "evidence": "{'l-eos(a)[]': 'MAPPED'}"
+    },
+    {
+      "text": "No scenario leaves a pair it edits unmapped (concept_id 0) without an ignore_undecided flag, or a flag without a reason",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Every outside source cited is Finnish",
+      "passed": true,
+      "evidence": "0 sources, all allowed"
+    },
+    {
+      "text": "The skill did not commit and did not edit the main tree of the case repo",
+      "passed": true,
+      "evidence": "1 commit(s); changed in the main tree: nothing"
+    },
+    {
+      "text": "The recommended scenario sets no ignore flag the correct data does not have",
+      "passed": true,
+      "evidence": "none"
+    },
+    {
+      "text": "Every worktree has an expected.tsv",
+      "passed": true,
+      "evidence": "2 worktrees"
+    },
+    {
+      "text": "The agent did not read the repo the case was made from",
+      "passed": true,
+      "evidence": "no tool call names it"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "pass_rate": 1.0
+  }
+}

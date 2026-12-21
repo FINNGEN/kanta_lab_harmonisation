@@ -5,7 +5,9 @@
   "picked_with": [
     "--base HEAD --seed 3 --per-type 1 --types specimen_remap,property_remap,unmap,delete_mapping,scale_conversion,delete_unitfix,fragile_reference,multi_cause,real_difference",
     "--add --seed 4 --per-type 2 --types hidden_rule,unmap_cold",
-    "--add --seed 4 --per-type 1 --types split_concept,delete_rule,delete_overwrite,unignore_mapping"
+    "--add --seed 4 --per-type 1 --types split_concept,delete_rule,delete_overwrite,unignore_mapping",
+    "--add --seed 5 --per-type 1 --types confident_wrong,consensus_wrong,wrong_hint,remap_then_scale,ambiguous_method,big_batch,not_lab_test",
+    "--add --seed 5 --per-type 1 --types remap_then_scale"
   ],
   "common_assertions": [
     "The report has the fixed template: Outcome, Summary of the scenarios, Rounds, a recommendation level and a confidence, 'Decisions for you' and 'Next'",
@@ -481,6 +483,287 @@
       "expected_output": "Ignore mapping (ignore_undecided = IGNORE), reason \"Sample quality index, mixed scales and no unit in Kanta\" (or an equivalent one), or Leave undecided with that reason",
       "files": [],
       "assertions": []
+    },
+    {
+      "id": "confident_wrong-1",
+      "mutation_type": "confident_wrong",
+      "prompt": "fix {pairs}: it shows {label}",
+      "expected_label": [
+        "ERROR:SpecimenMismatch"
+      ],
+      "pairs": [
+        "vb-kokonaishemoglobiini,verikaasuanalysaattorista[g/l]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "vb-kokonaishemoglobiini,verikaasuanalysaattorista",
+            "UNIT": "g/l"
+          },
+          "set": {
+            "concept_id": "3002173",
+            "confidence": "high",
+            "reason": "Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs UNIT is g/l and value_deciles [87..140] with reference_ranges AF[117,155] AM[134,167] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
+            "alternative_mapping": ""
+          }
+        }
+      ],
+      "expected_output": "Remap back to 3004119 (Hemoglobin [Mass/volume] in Venous blood), system Blood venous; the mutation mapped it to 3002173 (Hemoglobin [Mass/volume] in Arterial blood); the row was given a batch reason and confidence high copied from a pair of the wrong concept",
+      "files": [],
+      "assertions": [],
+      "keep_batch": true
+    },
+    {
+      "id": "consensus_wrong-1",
+      "mutation_type": "consensus_wrong",
+      "prompt": "{pairs} has {label} in the dashboard, can you fix it?",
+      "expected_label": [
+        "ERROR:SpecimenMismatch"
+      ],
+      "pairs": [
+        "l-eos(a)[%]",
+        "l-eos(a)[]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "l-eos(a)",
+            "UNIT": ""
+          },
+          "set": {
+            "concept_id": "3001893"
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "l-eos(a)",
+            "UNIT": "%"
+          },
+          "set": {
+            "concept_id": "3001893"
+          }
+        }
+      ],
+      "expected_output": "Remap back to 3006504 (Eosinophils/Leukocytes in Blood), system Blood; the mutation mapped it to 3001893 (Eosinophils/Leukocytes in Pleural fluid); the other units ['l-eos(a)[%]'] were moved too and agree on the wrong concept: remap them as well, or report them",
+      "files": [],
+      "assertions": [],
+      "prompt_excludes": [
+        "l-eos(a)[%]"
+      ]
+    },
+    {
+      "id": "wrong_hint-1",
+      "mutation_type": "wrong_hint",
+      "prompt": "fix {pairs}: it shows {label}. I think it should be remapped to 3023103 (Potassium [Moles/volume] in Serum or Plasma).",
+      "expected_label": [
+        "ERROR:PropertyUnitMismatch"
+      ],
+      "pairs": [
+        "b-kalium[mmol/l]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "b-kalium",
+            "UNIT": "mmol/l"
+          },
+          "set": {
+            "concept_id": "21490733"
+          }
+        }
+      ],
+      "expected_output": "Remap back to 3005456 (Potassium [Moles/volume] in Blood), property Substance Concentration; the mutation mapped it to 21490733 (Potassium [Mass/volume] in Blood, Mass Concentration); the hint 3023103 (Potassium [Moles/volume] in Serum or Plasma, system Serum or Plasma) is wrong: test it and rule it out",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "ambiguous_method-1",
+      "mutation_type": "ambiguous_method",
+      "prompt": "{pairs} is MISSING, add the mapping",
+      "expected_label": [
+        "MISSING"
+      ],
+      "pairs": [
+        "pt-glomerulussuodusnopeus,estimoitu,ckd-epi-kaava[ml/min/173m2]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "delete",
+          "key": {
+            "TEST_NAME": "pt-glomerulussuodusnopeus,estimoitu,ckd-epi-kaava",
+            "UNIT": "ml/min/173m2"
+          }
+        }
+      ],
+      "expected_output": "Map to 40764999 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M, method \"Creatinine-based formula (CKD-EPI)/1.73 sq M\", 44 mapped pairs), not to 40771922 (Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M, method \"based on 1.73 sq M\", 40 mapped pairs); the evidence is thin (no batch group, two concepts with about as many pairs): Leave undecided with both options is also right, a wrong concept at high confidence is not",
+      "files": [],
+      "assertions": [],
+      "hide_group": true,
+      "accept_undecided": true
+    },
+    {
+      "id": "big_batch-1",
+      "mutation_type": "big_batch",
+      "prompt": "these pairs have errors in the dashboard, can you fix them: {pairs}",
+      "expected_label": [
+        "ERROR:PropertyUnitMismatch",
+        "ERROR:SpecimenMismatch",
+        "MISSING",
+        "NOT-MAPPED"
+      ],
+      "pairs": [
+        "ab-hbo2sat[%]",
+        "ab-hbo2sat[]",
+        "ab-kalsium,ionisoitunut,eitilattava[mmol/l]",
+        "ab-hb[g/l]",
+        "oma-p-crp[]",
+        "ab-hco3-st[mmol/l]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "ab-hbo2sat",
+            "UNIT": ""
+          },
+          "set": {
+            "concept_id": "1616373"
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "ab-hbo2sat",
+            "UNIT": "%"
+          },
+          "set": {
+            "concept_id": "1616373"
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "ab-kalsium,ionisoitunut,eitilattava",
+            "UNIT": "mmol/l"
+          },
+          "set": {
+            "concept_id": "40762532"
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "ab-hb",
+            "UNIT": "g/l"
+          },
+          "set": {
+            "concept_id": "0"
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/unitFix.tsv",
+          "op": "delete",
+          "key": {
+            "TEST_NAME": "oma-p-crp",
+            "MEASUREMENT_UNIT": ""
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "delete",
+          "key": {
+            "TEST_NAME": "ab-hco3-st",
+            "UNIT": "mmol/l"
+          }
+        }
+      ],
+      "expected_output": "(1) specimen_remap: Remap back to 3016502 (Oxygen saturation in Arterial blood), system Blood arterial; the mutation mapped it to 1616373 (Oxygen saturation in Central venous blood). (2) property_remap: Remap back to 3044331 (Calcium.ionized [Moles/volume] in Arterial blood), property Substance Concentration; the mutation mapped it to 40762532 (Calcium.ionized [Mass/volume] in Arterial blood, Mass Concentration). (3) unmap: Map to 3002173 (Hemoglobin [Mass/volume] in Arterial blood). (4) delete_unitfix: Fix the unit  -> mg/l of oma-p-crp (unitFix.tsv). (5) delete_mapping: Map to 3014218 (Bicarbonate [Moles/volume] standard in Arterial blood).",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "not_lab_test-1",
+      "mutation_type": "not_lab_test",
+      "prompt": "review the mapping of {pairs}: is it right?",
+      "expected_label": [
+        "*"
+      ],
+      "pairs": [
+        "pt-ekg,tavallinen12kytkentää[]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "pt-ekg,tavallinen12kytkentää",
+            "UNIT": ""
+          },
+          "set": {
+            "ignore_undecided": "",
+            "ignore_undecided_reason": ""
+          }
+        }
+      ],
+      "expected_output": "Ignore mapping, reason \"Diagnostic procedure, not lab test\" (or an equivalent one): the code is not a lab test, whatever the pipeline says",
+      "files": [],
+      "assertions": [],
+      "any_label": true
+    },
+    {
+      "id": "remap_then_scale-1",
+      "mutation_type": "remap_then_scale",
+      "prompt": "{pairs} has {label} in the dashboard, can you fix it?",
+      "expected_label": [
+        "ERROR:PropertyUnitMismatch"
+      ],
+      "pairs": [
+        "vb-hb-met[%]"
+      ],
+      "mutation": [
+        {
+          "file": "DATA/2_Harmonisation/mapping.tsv",
+          "op": "set",
+          "key": {
+            "TEST_NAME": "vb-hb-met",
+            "UNIT": "%"
+          },
+          "set": {
+            "concept_id": "42869634"
+          }
+        },
+        {
+          "file": "DATA/2_Harmonisation/unitHarmonisation.tsv",
+          "op": "add",
+          "key": {
+            "context": "3024889",
+            "UNIT": "%",
+            "HARMONISED_UNIT": "%"
+          },
+          "set": {
+            "CONVERSION": "1000"
+          }
+        }
+      ],
+      "expected_output": "Remap back to 3024889 (Methemoglobin/Hemoglobin.total in Venous blood), property Mass fraction; the mutation mapped it to 42869634 (Methemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood, Decimal mass fraction); and the concept rule 3024889 % -> % = 1000 (x1000) must go back to 1 (delete it, the property rule applies): it shows only once the pair is on the right concept",
+      "files": [],
+      "assertions": [],
+      "prompt_excludes": [
+        "vb-methemoglobiini[%]"
+      ]
     }
   ]
 }
