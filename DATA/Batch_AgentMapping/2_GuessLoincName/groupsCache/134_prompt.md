@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,35 +158,40 @@ Here is group 134 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5823 | bm-pad |  |  | 6783 | 5012 | 100% | name | 100 |  |  | N[953];A[63];AA[801] |  | Bm-Luuytimen histologinen tutkimus |  | Bone marrow |  |
-| 5824 | bo-pad |  |  | 1237 | 1106 | 100% | name | 100 |  |  | N[47];AA[27] |  | Bo-Luun tai kovakudoksen histologinen tutkimus |  | Bone |  |
-| 5825 | gastroskopianäytteidenhistologinentutkimus |  |  | 1088 | 856 | 100% | name | 100 |  |  | A[13] |  |  |  |  |  |
-| 5826 | he-pad |  |  | 2081 | 444 | 100% | name | 100 |  |  | N[515] |  | He-Endomyocardiumin histologinen tutkimus |  | Heart |  |
-| 5827 | ihottumanäytteenhistologinentutkimus |  |  | 797 | 684 | 100% | name | 100 |  |  | N[93];A[19] |  |  |  |  |  |
-| 5828 | ki-pad |  |  | 3598 | 2044 | 100% | name | 100 |  |  | N[1143] |  | Ki-Munuaisen histologinen tutkimus |  | Kidney |  |
-| 5829 | kolonoskopianäytteenhistologinentutkimus |  |  | 710 | 547 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5830 | kolonoskopianäytteidenhistologinentutkimus |  |  | 1765 | 1357 | 100% | name | 100 |  |  | A[86] |  |  |  |  |  |
-| 5831 | kolposkopianäytteidenhistologinentutkimus |  |  | 2147 | 1354 | 100% | name | 100 |  |  | A[95] |  |  |  |  |  |
-| 5832 | ln-pad |  |  | 4329 | 3219 | 100% | name | 100 |  |  | N[460];A[76];AA[838] |  | Ln-Imusolmukkeen histologinen tutkimus |  | Lymph node |  |
-| 5833 | lr-pad |  |  | 5026 | 3491 | 100% | name | 100 |  |  | N[994];A[57];AA[379] |  | Lr-Maksan histologinen tutkimus |  | Liver |  |
-| 5834 | m-pad |  |  | 816 | 747 | 100% | name | 100 |  |  | N[82] |  | M -Lihaksen histologinen tutkimus |  | Muscle |  |
-| 5835 | pl-pad |  |  | 1275 | 1199 | 100% | name | 100 |  |  | N[258] |  | Pl-Istukan histologinen tutkimus |  | Placenta |  |
-| 5836 | rinnanpaksuneulabiopsianhistologinentutkimus |  |  | 732 | 558 | 100% | name | 100 |  |  | N[76];A[52] |  |  |  |  |  |
-| 5837 | sk-ihottumanäytteenhistologinentutkimus |  |  | 1149 | 862 | 100% | name | 100 |  |  | A[34] |  |  |  | Skin |  |
-| 5838 | sk-padihot |  |  | 26373 | 21421 | 100% | name | 100 |  |  | N[2775];A[78];AA[242] |  | Sk-Ihottumanäytteen histologinen tutkimus |  | Skin |  |
-| 5839 | ts-colonoskopianäytteidenhistologinentutkimus |  |  | 770 | 535 | 100% | name | 100 |  |  | A[49] |  |  |  | Tissue |  |
-| 5840 | ts-gastroskopianäytteidenhistologinentutkimus |  |  | 2970 | 2364 | 100% | name | 100 |  |  | N[8];A[40] |  |  |  | Tissue |  |
-| 5841 | ts-kolonoskopianäytteidenhistologinentutkimus |  |  | 1810 | 1401 | 100% | name | 100 |  |  | N[7];A[84] |  |  |  | Tissue |  |
-| 5842 | ts-kolposkopianäytteidenhistologinentutkimus |  |  | 513 | 313 | 100% | name | 100 |  |  | A[115] |  |  |  | Tissue |  |
-| 5843 | ts-pad |  |  | 7322 | 3974 | 100% | name | 100 |  |  |  |  |  | Endomyocardiumin histologinen tutkimus; Hermon histologinen tutkimus; Imusolmukkeen histologinen tutkimus; Lihaksen histologinen tutkimus; Luun tai kovakudoksen histologinen tutkimus; Luuytimen histologinen tutkimus; Maksan histologinen tutkimus; Munuaisen histologinen tutkimus; Aivolisäkkeen histologinen tutkimus; Keskushermoston erillinen neuropatologinen tutkimus, obduktionäyte; Keuhkon histologinen tutkimus, parenkyymitaudin selvittely; Istukan histologinen tutkimus; Keuhkon parenkyymitaudin selvittely, biopsianäyte | Tissue |  |
-| 5844 | ts-pad-pnb |  |  | 7449 | 6628 | 100% | name | 100 |  |  | N[1012];A[100];AA[1019] |  | Ts-Paksuneulabiopsian histologinen tutkimus |  | Tissue |  |
-| 5845 | ts-padbrea |  |  | 13445 | 10610 | 100% | name | 100 |  |  | N[1561];A[126];AA[1272] |  | Ts-Rinnan paksuneulabiopsian histologinen tutkimus |  | Tissue |  |
-| 5846 | ts-padcolo |  |  | 77083 | 54443 | 100% | name | 100 |  |  | N[11731];A[249];AA[1827] |  | Ts-Kolonoskopianäytteiden histologinen tutkimus |  | Tissue |  |
-| 5847 | ts-padendo | form | form | 1320 | 1064 | 9% | name+unit | 100 |  |  |  |  | Ts-Kohdun limakalvon histologisen materiaalin tutkimus |  | Tissue |  |
-| 5848 | ts-padendo |  |  | 12727 | 10353 | 91% | name | 100 |  |  | N[2139];A[21];AA[143] |  | Ts-Kohdun limakalvon histologisen materiaalin tutkimus |  | Tissue |  |
-| 5849 | ts-padgast |  |  | 80718 | 63769 | 100% | name | 100 |  |  | N[10308];A[89];AA[601] |  | Ts-Gastroskopianäytteiden histologinen tutkimus |  | Tissue |  |
-| 5850 | ts-padkolp | form | form | 769 | 628 | 7% | name+unit | 100 |  |  |  |  | Ts-Kolposkopianäytteiden histologinen tutkimus |  | Tissue |  |
-| 5851 | ts-padkolp |  |  | 10357 | 7250 | 93% | name | 100 |  |  | N[1081];A[80];AA[1524] |  | Ts-Kolposkopianäytteiden histologinen tutkimus |  | Tissue |  |
-| 5852 | ts-padpros |  |  | 9866 | 8041 | 100% | name | 100 |  |  | N[340];A[362];AA[1839] |  | Ts-Prostatabiopsian histologinen tutkimus |  | Tissue |  |
-| 5853 | ts-paksuneulabiopsianhistologinentutkimus |  |  | 784 | 574 | 100% | name | 100 |  |  | N[8];A[40] |  |  |  | Tissue |  |
+| 6125 | hoikemseul |  |  | 526 | 384 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  |
+| 6126 | hoitajiencrp | mg/l | mg/l | 394 | 318 | 49% | name+unit+values | 0.76 | [5, 6, 8, 12, 17, 27, 43, 69, 103] |  | A[258] |  |  |  |  |  |
+| 6127 | hoitajiencrp |  |  | 410 | 347 | 51% | name+values | 67.32 | [1.3, 2.5, 3.6, 5.2, 7, 12, 25, 55, 92] |  |  | ABOVE 3%, BELOW 63% |  |  |  |  |
+| 6128 | hoitajienglukoosi |  |  | 173 | 153 | 100% | name+values | 0.58 | [5.3, 5.8, 6.2, 6.4, 6.9, 7.7, 8.6, 9.9, 12.8] |  |  |  |  |  |  |  |
+| 6129 | hoitajienu-eryt-o,kemseul |  |  | 230 | 195 | 100% | name | 100 |  |  | A[103] | POS 45%, NEG 55% |  |  |  |  |
+| 6130 | hoitajienu-gluk-o,kemseul |  |  | 234 | 197 | 100% | name | 100 |  |  | A[21] | POS 9%, NEG 91% |  |  |  |  |
+| 6131 | hoitajienu-kemseul |  |  | 188 | 161 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 6132 | hoitajienu-keto-o,kemseul |  |  | 232 | 195 | 100% | name | 100 |  |  | A[25] | POS 11%, NEG 89% |  |  |  |  |
+| 6133 | hoitajienu-leuk-o,kemseul |  |  | 232 | 196 | 100% | name | 100 |  |  | A[95] | POS 41%, NEG 59% |  |  |  |  |
+| 6134 | hoitajienu-nitr-o,kemseul |  |  | 234 | 197 | 100% | name | 100 |  |  | A[24] | POS 10%, NEG 90% |  |  |  |  |
+| 6135 | hoitajienu-ph,kemseul |  |  | 220 | 187 | 100% | name+values | 0 | [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  |  |  |
+| 6136 | hoitajienu-prot(kval) |  |  | 229 | 193 | 100% | name | 100 |  |  | A[89] | POS 39%, NEG 61% |  |  |  |  |
+| 6137 | hoitajienu-suhti,kemseul |  |  | 219 | 185 | 100% | name+values | 3.65 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  |  |  |
+| 6138 | hörsel |  |  | 112 | 104 | 100% | name | 100 |  |  | N[112] |  |  |  |  |  |
+| 6139 | luov.seul. |  |  | 121 | 66 | 100% | name | 100 |  |  | N[62] |  |  |  |  |  |
+| 6140 | näköseula |  |  | 207 | 183 | 100% | name+values | 3.86 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  |
+| 6141 | rhdnegseul |  |  | 160 | 140 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 6142 | s-desvenl | nmol/l | nmol/l | 301 | 180 | 89% | name+unit+values | 0 | [391, 513, 673, 787, 946, 1083, 1224, 1440, 1759] |  | N[194] |  |  |  | Serum |  |
+| 6143 | s-enaseul |  |  | 1444 | 1367 | 100% | name | 100 |  |  | N[853] | POS 10%, NEG 89% |  |  | Serum |  |
+| 6144 | s-ivfseul |  |  | 168 | 117 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 6145 | s-trseul |  |  | 125 | 117 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 6146 | s-ypstu1a |  |  | 116 | 111 | 100% | name | 100 |  |  | N[17] | NEG 9%, BELOW 77% |  |  | Serum |  |
+| 6147 | s-äit-seul |  |  | 7994 | 4516 | 100% | name | 100 |  |  | N[130] |  |  |  | Serum |  |
+| 6148 | s-äit-seula |  |  | 117 | 112 | 100% | name | 100 |  |  | N[55] |  |  |  | Serum |  |
+| 6149 | s-äitseul |  |  | 25593 | 16497 | 100% | name | 100 |  |  | N[5523] |  |  |  | Serum |  |
+| 6150 | u-huseula |  |  | 2599 | 1450 | 100% | name | 100 |  |  | N[993] |  |  |  | Urine |  |
+| 6151 | u-solutsiskem.seul |  |  | 362 | 184 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 6152 | vb-he-tase,vb-be.b |  |  | 133 | 108 | 100% | name+values | 6.77 | [-4, -2, 0, 1, 2, 3, 3, 5, 6] |  |  |  |  |  | Venous blood |  |
+| 6153 | vb-he-tase,vb-beecf | mmol/l | mmol/l | 202 | 152 | 100% | name+unit+values | 0 | [-3, -2, 0, 1, 2, 2, 3, 4, 6] | AF[-2.5,2.5] AM[-2.5,2.5] | N[96];L[27];H[79] |  |  |  | Venous blood |  |
+| 6154 | vb-he-tase,vb-hb |  |  | 327 | 239 | 100% | name+values | 0 | [116, 122, 129, 136, 139, 143, 150, 153, 160] |  |  |  |  |  | Venous blood |  |
+| 6155 | vb-he-tase,vb-hco3 | mmol/l | mmol/l | 330 | 240 | 100% | name+unit+values | 0 | [21.7, 23.2, 24.3, 25.4, 26.2, 26.9, 27.5, 28.6, 30.2] | AF[24,28] AM[24,28] | N[162];L[87];H[81] |  |  |  | Venous blood |  |
+| 6156 | vb-he-tase,vb-k | mmol/l | mmol/l | 328 | 240 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.5] | AF[3.5,4.8] AM[3.5,4.8] | N[279];L[35];H[14] |  |  |  | Venous blood |  |
+| 6157 | vb-he-tase,vb-na | mmol/l | mmol/l | 330 | 241 | 100% | name+unit+values | 0 | [129, 133, 135, 138, 139, 140, 140, 141, 142] | AF[137,144] AM[137,144] | N[210] |  |  |  | Venous blood | Native preparation |
+| 6158 | vb-he-tase,vb-pco2 |  |  | 337 | 244 | 88% | name+values | 0 | [4.2, 4.73, 5.05, 5.35, 5.61, 5.78, 5.99, 6.34, 6.9] |  |  |  |  |  | Venous blood |  |
+| 6159 | vb-he-tase,vb-ph |  |  | 385 | 279 | 100% | name+values | 0.52 | [7.34, 7.36, 7.38, 7.39, 7.4, 7.41, 7.43, 7.44, 7.48] | AF[7.32,7.42] AM[7.32,7.42] | N[234];L[19];H[120] |  |  |  | Venous blood |  |
+| 6160 | äit-seula |  |  | 210 | 159 | 100% | name | 100 |  |  | N[52] |  |  |  |  |  |
 

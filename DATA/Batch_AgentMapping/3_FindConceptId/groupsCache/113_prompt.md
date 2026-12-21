@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,144 +142,238 @@ Here is group 113.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3020682 | Albumin/Creatinine [Ratio] in Urine | LOINC | TRUE | g/mol | 1.000 | 547,330 |
-| 3023419 | Bacteria identified in Sputum by Culture | LOINC | TRUE |  | 1.000 | 992,120 |
-| 3026008 | Bacteria identified in Urine by Culture | LOINC | TRUE |  | 1.000 | 49,285,820 |
-| 3034485 | Albumin/Creatinine [Mass Ratio] in Urine | LOINC | TRUE | /10*3 | 0.957 | 18,042,310 |
-| 3002812 | Albumin/Creatinine [Molar ratio] in Urine | LOINC | TRUE | /10*3 | 0.947 | 77,890 |
-| 46235897 | Albumin/Creatinine [Ratio] in 24 hour Urine | LOINC | TRUE | g/mol | 0.946 | 0 |
-| 3025099 | Bacteria identified in Sputum by Respiratory culture | LOINC | TRUE |  | 0.945 | 835,070 |
-| 3023601 | Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.943 | 68,020 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.935 | 3,119,440 |
-| 649500 | Albumin/Creatinine [Measurement] in Urine | LOINC | FALSE |  | 0.927 | 0 |
-| 3025233 | Bacteria identified in Sputum by Aerobe culture | LOINC | TRUE |  | 0.921 | 29,730 |
-| 3000819 | Albumin/Creatinine [Mass Ratio] in 24 hour Urine | LOINC | TRUE | /10*3 | 0.918 | 137,720 |
-| 3009451 | Bacteria identified in 24 hour Urine by Culture | LOINC | TRUE |  | 0.916 | 46,470 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.905 | 225,450 |
-| 1761558 | Vancomycin resistant enterococcus [Identifier] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.899 | 0 |
-| 3029287 | Urinalysis microscopic panel [#/volume] - Urine by Automated count | LOINC | TRUE |  | 0.897 | 131,020 |
-| 3022826 | Microalbumin/Creatinine [Ratio] in Urine | LOINC | TRUE | g/mol | 0.897 | 527,850 |
-| 40762244 | Vancomycin resistant enterococcus [Presence] in Urine by Organism specific culture | LOINC | TRUE |  | 0.896 | 0 |
-| 3019479 | Bacteria # 2 identified in Urine by Culture | LOINC | TRUE |  | 0.896 | 9,020 |
-| 3014320 | Bacteria identified in Urethra by Culture | LOINC | TRUE |  | 0.893 | 45,780 |
-| 3041668 | Urinalysis microscopic panel [#/area] - Urine sediment by Automated count | LOINC | TRUE |  | 0.886 | 69,690 |
-| 3003392 | Bacteria # 4 identified in Urine by Culture | LOINC | TRUE |  | 0.885 | 8,980 |
-| 40762243 | Vancomycin resistant enterococcus [Presence] in Anal by Organism specific culture | LOINC | TRUE |  | 0.884 | 0 |
-| 37173201 | Albumin/creatinine mass concentration ratio in urine | SNOMED | TRUE |  | 0.880 | 0 |
-| 3046484 | Bacteria # 8 identified in Urine by Culture | LOINC | TRUE |  | 0.879 | 0 |
-| 3045335 | Bacteria # 7 identified in Urine by Culture | LOINC | TRUE |  | 0.879 | 0 |
-| 1246791 | Identification of bacteria in sputum by culture | SNOMED | TRUE |  | 0.879 | 0 |
-| 1091341 | Vancomycin resistant enterococcus [Presence] in Specimen | LOINC | TRUE |  | 0.878 | 0 |
-| 3003113 | Bacteria # 5 identified in Urine by Culture | LOINC | TRUE |  | 0.878 | 0 |
-| 3005024 | Bacteria # 3 identified in Urine by Culture | LOINC | TRUE |  | 0.877 | 8,980 |
-| 1092049 | Bacteria identified in Bronchial specimen by Culture | LOINC | TRUE |  | 0.877 | 0 |
-| 3002013 | Bacteria # 6 identified in Urine by Culture | LOINC | TRUE |  | 0.876 | 0 |
-| 3040138 | Bacteria identified in Sputum tracheal aspirate by Culture | LOINC | TRUE |  | 0.875 | 0 |
-| 3000850 | Epithelial cells [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.873 | 667,050 |
-| 3000837 | Albumin/Creatinine [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.863 | 19,700 |
-| 4108431 | Albumin/creatinine ratio measurement | SNOMED | TRUE |  | 0.861 | 2,174,500 |
-| 3000448 | Bacteria # 2 identified in Sputum by Aerobe culture | LOINC | TRUE |  | 0.858 | 0 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.854 | 989,750 |
-| 3023764 | Bacteria identified in Specimen by Respiratory culture | LOINC | TRUE |  | 0.852 | 1,460,670 |
-| 3002611 | Bacteria # 4 identified in Sputum by Aerobe culture | LOINC | TRUE |  | 0.851 | 0 |
-| 3020072 | Bacteria # 6 identified in Sputum by Aerobe culture | LOINC | TRUE |  | 0.850 | 0 |
-| 21491103 | Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture | LOINC | TRUE |  | 0.849 | 15,120 |
-| 40766210 | Pseudomonas aeruginosa.multidrug resistant isolate [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.835 | 0 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 0.833 | 282,360 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.829 | 1,136,100 |
-| 645112 | Stenotrophomonas maltophilia.multidrug resistant [Presence] in Specimen by Organism specific culture | LOINC | FALSE |  | 0.828 | 0 |
-| 3004391 | Epithelial cells [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.827 | 139,050 |
-| 36303442 | Epithelial cells [#/volume] in Urine by Automated | LOINC | TRUE | 10*6/L | 0.826 | 211,150 |
-| 3040541 | Urinalysis other formed elements panel - Urine by Computer assisted method | LOINC | TRUE |  | 0.826 | 0 |
-| 1761775 | Enterobacteriaceae.extended spectrum beta lactamase resistance phenotype [Identifier] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.824 | 0 |
-| 43054874 | Cells [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.824 | 17,590 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.824 | 267,200 |
-| 1469591 | Tubular cells [#/volume] in Urine sediment | LOINC | TRUE | /uL | 0.817 | 0 |
-| 3002582 | Erythrocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.816 | 2,559,630 |
-| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.805 | 2,371,690 |
-| 4033233 | Peripheral blood smear interpretation | SNOMED | TRUE |  | 0.805 | 2,052,220 |
-| 4304958 | Vancomycin resistant Enterococcus culture | SNOMED | TRUE |  | 0.803 | 0 |
-| 4328024 | Vancomycin resistant Enterococcus isolated by culture | SNOMED | TRUE |  | 0.802 | 0 |
-| 43533858 | Bacteria.extended spectrum beta lactamase resistance [Identifier] in Anal by Organism specific culture | LOINC | TRUE |  | 0.801 | 0 |
-| 3041369 | Urinalysis other formed elements panel [#/area] - Urine by Computer assisted method | LOINC | TRUE |  | 0.800 | 0 |
-| 3022036 | Colony count [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.798 | 131,340 |
-| 40770392 | Thromboelastography panel - Blood | LOINC | TRUE |  | 0.794 | 82,760 |
-| 3039350 | Urinalysis other formed elements panel [#/volume] - Urine by Computer assisted method | LOINC | TRUE |  | 0.794 | 0 |
-| 4150222 | Blood coagulation panel | SNOMED | TRUE |  | 0.791 | 520,380 |
-| 1091200 | Bacteria [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.790 | 0 |
-| 3019902 | Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.789 | 5,977,360 |
-| 4195642 | Thrombophilia screening test | SNOMED | TRUE |  | 0.787 | 0 |
-| 3001695 | Erythrocytes [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.783 | 221,540 |
-| 4106876 | Coagulation panel for thrombosis | SNOMED | TRUE |  | 0.782 | 0 |
-| 1092301 | Erythrocytes [#/volume] in Urine sediment | LOINC | TRUE | 10*12/L | 0.782 | 0 |
-| 3038950 | Acinetobacter sp multidrug resistant identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.780 | 0 |
-| 40761535 | Cells panel - Urine sediment | LOINC | TRUE |  | 0.777 | 0 |
-| 3048571 | Activated protein C resistance panel - Platelet poor plasma | LOINC | TRUE |  | 0.773 | 0 |
-| 4202372 | Blood coagulation panel, DIC | SNOMED | TRUE |  | 0.773 | 0 |
-| 46235561 | Vancomycin resistance vanD gene [Presence] by Molecular method | LOINC | TRUE |  | 0.770 | 0 |
-| 43055052 | Vancomycin resistance vanB gene [Presence] by Molecular method | LOINC | TRUE |  | 0.768 | 1,260 |
-| 1616701 | Thrombin generation test panel - Platelet poor plasma | LOINC | TRUE |  | 0.758 | 0 |
-| 3048268 | PT and aPTT and Fibrinogen panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.757 | 0 |
-| 1092259 | Beta lactamase.extended spectrum [Presence] | LOINC | TRUE |  | 0.753 | 0 |
-| 3964720 | Bacteria.extended spectrum beta lactamase (ESBL) [Presence] in Stool based on lab data | LOINC | TRUE |  | 0.750 | 0 |
-| 3028334 | Neisseria gonorrhoeae [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.747 | 10,740 |
-| 46236183 | Bacillus cereus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.744 | 0 |
-| 3041678 | Intrinsic coagulation system thromboelastography panel - Blood | LOINC | TRUE |  | 0.743 | 11,540 |
-| 3051608 | Shigella sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.742 | 0 |
-| 1091107 | Blood smear finding [Identifier] in Blood | LOINC | TRUE |  | 0.741 | 0 |
-| 3043075 | Burkholderia sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.740 | 0 |
-| 3045509 | PT and aPTT panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.740 | 160,480 |
-| 3006863 | Aeromonas sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.739 | 80,560 |
-| 3041106 | Extrinsic coagulation system thromboelastography panel - Blood | LOINC | TRUE |  | 0.739 | 11,540 |
-| 3024740 | Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.739 | 1,086,600 |
-| 3031750 | Smear morphology panel - Blood | LOINC | TRUE |  | 0.738 | 65,850 |
-| 3018760 | Blood smear finding [Identifier] in Blood by Light microscopy | LOINC | TRUE |  | 0.738 | 998,290 |
-| 43055495 | Intrinsic coagulation factor activity 4 panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.737 | 0 |
-| 1616369 | Campylobacter sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.737 | 0 |
-| 1761890 | Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.735 | 0 |
-| 3017803 | Neisseria meningitidis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.734 | 0 |
-| 3044762 | Menorrhagia coagulation panel - Platelet poor plasma | LOINC | TRUE |  | 0.733 | 0 |
-| 43055496 | Extrinsic coagulation factor activity 4 panel - Platelet poor plasma | LOINC | TRUE |  | 0.733 | 0 |
-| 1617361 | Intravascular coagulation and fibrinolysis panel | LOINC | TRUE |  | 0.729 | 0 |
-| 1176129 | Coagulation factor VII activity and inhibitor panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.729 | 0 |
-| 36032226 | Coagulation factor XI activity and inhibitor panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.725 | 0 |
-| 37398157 | Thrombophilia deoxyribonucleic marker screening test | SNOMED | TRUE |  | 0.723 | 0 |
-| 3049242 | von Willebrand panel - Platelet poor plasma | LOINC | TRUE |  | 0.721 | 2,800 |
-| 4143609 | Blood cell morphology | SNOMED | TRUE |  | 0.720 | 0 |
-| 40480557 | Thrombophilia deoxyribonucleic acid marker screening test | SNOMED | TRUE |  | 0.717 | 0 |
-| 3051257 | Erythrocyte morphology [Interpretation] in Urine sediment by Light microscopy Narrative | LOINC | TRUE |  | 0.704 | 154,800 |
-| 3028315 | Blood smear finding positive [Identifier] in Blood by Light microscopy | LOINC | TRUE |  | 0.690 | 0 |
-| 3015697 | Hemoglobin pattern [Interpretation] in Blood | LOINC | TRUE |  | 0.686 | 385,130 |
-| 3048249 | Leukocytes+Platelets [Morphology] in Blood | LOINC | TRUE |  | 0.685 | 0 |
-| 3008757 | Leukocyte morphology finding [Identifier] in Blood | LOINC | TRUE |  | 0.684 | 1,063,690 |
+| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
+| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 535,060 |
+| 3051714 | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma | LOINC | TRUE | ug/L | 1.000 | 1,760,430 |
+| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 19,218,720 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3004410 | Hemoglobin A1c/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 107,300,520 |
+| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
+| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 23,396,520 |
+| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 124,044,480 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 1.000 | 125,016,930 |
+| 723477 | SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay | LOINC | TRUE |  | 1.000 | 3,649,880 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 11,465,700 |
+| 757685 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay | LOINC | TRUE |  | 0.964 | 52,460 |
+| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.952 | 3,676,940 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.951 | 38,655,570 |
+| 3052648 | Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.FEU | LOINC | TRUE | mg/L | 0.950 | 176,770 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.948 | 2,507,330 |
+| 3005446 | Hemoglobin A1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.948 | 124,890 |
+| 42870366 | Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.947 | 26,150 |
+| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.945 | 3,680,570 |
+| 3022008 | Streptococcus agalactiae Ag [Presence] in Specimen | LOINC | TRUE |  | 0.943 | 46,680 |
+| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.942 | 562,590 |
+| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.942 | 3,683,640 |
+| 36033641 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.940 | 2,410 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.931 | 0 |
+| 3048530 | Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma | LOINC | TRUE | ug/L | 0.931 | 228,960 |
+| 3043649 | Fibrin monomer [Presence] in Platelet poor plasma by Hemagglutination | LOINC | TRUE |  | 0.923 | 3,280 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.920 | 35,200 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.914 | 2,453,870 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.914 | 19,578,100 |
+| 3005673 | Hemoglobin A1c/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.912 | 3,919,530 |
+| 36032419 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay | LOINC | TRUE |  | 0.912 | 17,080 |
+| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.912 | 3,340 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
+| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 0.910 | 11,820,360 |
+| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 0.910 | 8,603,460 |
+| 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 596,910 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.906 | 164,060 |
+| 3036000 | Streptococcus agalactiae [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.905 | 196,250 |
+| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.904 | 6,760,160 |
+| 3020428 | Hemoglobin A/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.904 | 765,260 |
+| 37209010 | D-dimer FEU (fibrinogen equivalent units) mass concentration in whole blood | SNOMED | TRUE |  | 0.903 | 0 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.902 | 16,525,740 |
+| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.901 | 4,841,100 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.901 | 130,388,900 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
+| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.898 | 2,700 |
+| 3002937 | Fibrinogen [Presence] in Platelet poor plasma | LOINC | TRUE |  | 0.897 | 134,990 |
+| 3007263 | Hemoglobin A1c/Hemoglobin.total in Blood by calculation | LOINC | TRUE | % | 0.896 | 242,730 |
+| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.896 | 1,355,120 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
+| 649086 | Fibrin monomer [Measurement] in Platelet poor plasma | LOINC | FALSE |  | 0.895 | 0 |
+| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.893 | 0 |
+| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.890 | 2,422,920 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.890 | 1,516,890 |
+| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 0.889 | 10,082,680 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 36660607 | Microalbumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.888 | 0 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.886 | 4,275,810 |
+| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 0.885 | 1,498,510 |
+| 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.884 | 121,712,060 |
+| 3023539 | Ketones [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.884 | 123,481,110 |
+| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 0.882 | 38,093,470 |
+| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.882 | 1,444,360 |
+| 3052716 | Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.DDU | LOINC | TRUE | ug/L | 0.881 | 3,550 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 3003868 | Streptococcus agalactiae Ag [Presence] in Specimen by Latex agglutination | LOINC | TRUE |  | 0.878 | 3,100 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.878 | 410,617,930 |
+| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.877 | 0 |
+| 647499 | Fibrin D-dimer [Mass/volume] in Serum, Plasma or Blood by Immunoassay.FEU | LOINC | FALSE |  | 0.876 | 0 |
+| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.875 | 0 |
+| 3009105 | Erythrocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.874 | 21,201,480 |
+| 3003453 | Glucose [Presence] in Urine by Test strip --30 minutes post dose glucose | LOINC | TRUE |  | 0.873 | 414,910 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.873 | 4,910 |
+| 3002638 | Streptococcus agalactiae [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.871 | 182,970 |
+| 3019493 | Glucose [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.871 | 8,430 |
+| 37173023 | D-dimer mass concentration in plasma expressed in FEU (fibrinogen equivalent units) | SNOMED | TRUE |  | 0.871 | 0 |
+| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.870 | 0 |
+| 40766103 | Ketones [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.868 | 0 |
+| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.867 | 0 |
+| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.866 | 0 |
+| 3005589 | Glucose [Presence] in Urine by Test strip --1.5 hours post dose glucose | LOINC | TRUE |  | 0.865 | 0 |
+| 37021210 | Fibrin D-dimer [Mass/volume] in Blood by Immunoassay.DDU | LOINC | TRUE | ug/L | 0.864 | 0 |
+| 42869630 | Hemoglobin A1c/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.861 | 0 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 3038383 | Fibrin D-dimer [Titer] in Platelet poor plasma | LOINC | TRUE | 1 | 0.860 | 26,440 |
+| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.859 | 3,590 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 3020784 | Hemoglobin A2/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.857 | 751,980 |
+| 3041096 | Erythrocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.857 | 3,715,640 |
+| 1259611 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen | LOINC | TRUE |  | 0.855 | 0 |
+| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.854 | 16,821,960 |
+| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.854 | 127,870 |
+| 648018 | Fibrin D-dimer [Measurement] in Platelet poor plasma | LOINC | FALSE |  | 0.853 | 0 |
+| 40766104 | Ketones [Presence] in Urine by Test strip --3 hours post dose glucose | LOINC | TRUE |  | 0.853 | 0 |
+| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
+| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.853 | 220,360 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.852 | 167,470 |
+| 1091604 | Streptococcus agalactiae DNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.852 | 0 |
+| 3022380 | Streptococcus agalactiae Ag [Presence] in Urine | LOINC | TRUE |  | 0.852 | 0 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.852 | 1,614,860 |
+| 3031973 | Hemoglobin A/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.851 | 37,940 |
+| 3030830 | pH of Body fluid by Test strip | LOINC | TRUE | [pH] | 0.851 | 0 |
+| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.851 | 2,477,530 |
+| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.849 | 407,940 |
+| 40766105 | Ketones [Presence] in Urine by Test strip --4 hours post dose glucose | LOINC | TRUE |  | 0.849 | 6,950 |
+| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.849 | 379,610 |
+| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.848 | 73,560,830 |
+| 3002957 | Hemoglobin A3/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.848 | 0 |
+| 46285889 | Plasma D-dimer (D-E-D) expressed in FEU (fibrinogen equivalent units) | SNOMED | TRUE |  | 0.847 | 0 |
+| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.847 | 16,700 |
+| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.847 | 39,235,080 |
+| 3034309 | Streptococcus agalactiae Ag [Presence] in Body fluid | LOINC | TRUE |  | 0.847 | 0 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 3007339 | Hemoglobin H/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.844 | 0 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.843 | 34,440 |
+| 3015823 | Fibrin D-dimer [Presence] in Platelet poor plasma | LOINC | TRUE |  | 0.843 | 524,360 |
+| 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.842 | 754,820 |
+| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.842 | 102,610 |
+| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.837 | 94,940 |
+| 43055234 | pH of Vaginal fluid by Test strip | LOINC | TRUE | [pH] | 0.836 | 0 |
+| 3046030 | Erythrocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.835 | 827,210 |
+| 3042206 | Streptococcus agalactiae Ag [Presence] in Vaginal fluid | LOINC | TRUE |  | 0.834 | 0 |
+| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 0.833 | 15,315,560 |
+| 1091110 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen | LOINC | TRUE |  | 0.832 | 0 |
+| 3048882 | Streptococcus agalactiae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.831 | 313,510 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.829 | 0 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.827 | 0 |
+| 1092202 | Streptococcus pyogenes [Presence] in Specimen | LOINC | TRUE |  | 0.827 | 0 |
+| 36661377 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by Sequencing | LOINC | TRUE |  | 0.826 | 101,230 |
+| 706160 | SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.826 | 220,570 |
+| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.822 | 6,953,000 |
+| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.819 | 0 |
+| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
+| 40760857 | Erythrocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.813 | 211,150 |
+| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.811 | 1,410 |
+| 40762352 | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol | LOINC | TRUE | % | 0.811 | 2,545,970 |
+| 3036634 | Albumin [Presence] in 24 hour Urine by Electrophoresis | LOINC | TRUE |  | 0.809 | 29,280 |
+| 1001737 | Fibrin monomer [Mass/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE | g/L | 0.809 | 0 |
+| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.808 | 0 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 1,518,890 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 0.805 | 125,271,600 |
+| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.804 | 3,715,660 |
+| 40771046 | pH of Peritoneal fluid by Test strip | LOINC | TRUE | [pH] | 0.800 | 0 |
+| 3020276 | Fibrin monomer [Units/volume] in Platelet poor plasma by Latex agglutination | LOINC | TRUE | 10*3.[arb'U]/L | 0.798 | 4,110 |
+| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.798 | 0 |
+| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.797 | 754,820 |
+| 3046055 | Albumin [Presence] in Body fluid | LOINC | TRUE |  | 0.796 | 0 |
+| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.789 | 15,320 |
+| 3008766 | Fibrinogen [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.788 | 0 |
+| 646825 | Fibrinogen [Measurement] in Platelet poor plasma | LOINC | FALSE |  | 0.786 | 0 |
+| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.786 | 2,313,390 |
+| 1077392 | Presence of erythrocytes in urine | SNOMED | TRUE |  | 0.785 | 0 |
+| 40761558 | Sulfites [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.784 | 0 |
+| 40765129 | Hemoglobin A1c/Hemoglobin.total in Blood by JDS/JSCC protocol | LOINC | TRUE | % | 0.782 | 0 |
+| 40770969 | pH of Synovial fluid by Test strip | LOINC | TRUE | [pH] | 0.772 | 0 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.771 | 72,776,170 |
+| 3043714 | Erythrocytes [Presence] in Stool | LOINC | TRUE |  | 0.770 | 15,200 |
+| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
+| 3043136 | Platelet factor 4 [Presence] in Platelet poor plasma | LOINC | TRUE |  | 0.767 | 32,850 |
+| 3000401 | Fibrin+Fibrinogen fragments [Mass/volume] in Platelet poor plasma | LOINC | TRUE | mg/L | 0.766 | 54,090 |
+| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
+| 42869632 | Hemoglobin A/Hemoglobin.total [Pure mass fraction] in Blood by HPLC | LOINC | TRUE |  | 0.750 | 0 |
+| 3034639 | Hemoglobin A1c [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.746 | 212,050 |
+| 42869628 | Hemoglobin A2/Hemoglobin.total [Pure mass fraction] in Blood by HPLC | LOINC | TRUE |  | 0.738 | 0 |
+| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
+| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
+| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.697 | 0 |
+| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
+| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.695 | 192,170 |
+| 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
+| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
+| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
+| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
+| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
+| 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
+| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
+| 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5069 | -esblvi |  |  | 2661 | 1256 | 100% | name | 100 |  |  | N[713];A[57] | NEG 2% | -Bakteeri, laajakirjoista beta-laktamaasia tuottava, viljely |  |  |  | Extended spectrum beta-lactamase producing bacteria [Presence] in Specimen by Organism specific culture |
-| 5070 | -lisämaksukiireellisenäpyydetyllenäytteelle |  |  | 801 | 721 | 100% | name | 100 |  |  | N[177] |  |  |  |  |  |  |
-| 5071 | -lisävastaus2laskutuskuitatullenäytteelle |  |  | 641 | 604 | 100% | name | 100 |  |  | N[135] |  |  |  |  |  |  |
-| 5072 | -lisävastauslaskutuskuitatullenäytteelle |  |  | 4384 | 3523 | 100% | name | 100 |  |  | N[880] |  |  |  |  |  |  |
-| 5073 | -mdrsvi |  |  | 5345 | 2555 | 100% | name | 100 |  |  | N[1105];A[81] | NEG 23% | -Moniresistentit gramnegatiiviset sauvat, viljely |  |  |  | Multidrug resistant gram negative rods [Presence] in Specimen by Organism specific culture |
-| 5074 | -vrevi |  |  | 11412 | 4120 | 100% | name | 100 |  |  | N[370];A[35] | NEG 12% | -Enterokokki, vankomysiiniresistentti, viljely |  |  |  | Enterococcus sp.vancomycin resistant [Presence] in Specimen by Organism specific culture |
-| 5075 | b-morfo |  |  | 5181 | 4507 | 97% | name | 100 |  |  | N[677];A[30] |  | B -Solujen morfologinen tarkastelu |  | Blood |  | Blood smear morphology [Interpretation] in Blood |
-| 5076 | b-trombot |  |  | 1568 | 1458 | 100% | name | 100 |  |  | N[19] |  | B -Tromboositaipumuksen selvittely |  | Blood |  | Thrombophilia panel - Blood |
-| 5077 | lisävastauslaskutuskuitatullenäytteelle |  |  | 544 | 524 | 100% | name | 100 |  |  | N[100] |  |  |  |  |  |  |
-| 5078 | p-trombot |  |  | 8368 | 7029 | 100% | name | 100 |  |  | N[1820];A[12] |  | P -Tromboositaipumuksen selvittely |  | Plasma |  | Thrombophilia panel - Plasma |
-| 5079 | p-vuotot |  |  | 2132 | 1716 | 100% | name | 100 |  |  | N[329] |  | P -Vuototaipumuksen selvittely |  | Plasma |  | Coagulation disorder panel - Plasma |
-| 5080 | pt-meeting |  |  | 13276 | 10531 | 100% | name | 100 |  |  | N[1017];A[36];AA[2761] |  | Pt-Potilastapauksen kliinispatologinen käsittely |  | Patient |  |  |
-| 5081 | pt-näytteensaapuminenjakäsittely |  |  | 1323 | 731 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 5082 | u-bakteeri,virtsanäytteenjatkoviljely |  |  | 6177 | 2860 | 100% | name | 100 |  |  |  | NEG 5% |  |  | Urine |  | Bacteria identified in Urine by Culture |
-| 5083 | u-bakteeriviljely,seulottunäyte,jatkoviljely |  |  | 759 | 272 | 100% | name | 100 |  |  | A[440] |  |  |  | Urine |  | Bacteria identified in Urine by Culture |
-| 5084 | u-partikkelienperuslaskenta,koneellinen |  |  | 16093 | 6866 | 100% | name | 100 |  |  | N[389] |  |  |  | Urine |  | Urinalysis microscopic panel - Urine by Automated count |
-| 5085 | virtsanalb/kreasuhde | mg/mmol | mg/mmol | 6300 | 4828 | 65% | name+unit+values | 0 | [0.4, 0.5, 0.7, 0.9, 1.2, 1.7, 2.7, 4.7, 10.9] | AF[0,3] AM[0,3] | N[4571];H[1729] |  |  |  |  |  | Albumin/Creatinine [Ratio] in Urine |
-| 5086 | virtsanalb/kreasuhde |  |  | 3329 | 2825 | 35% | name | 100 |  |  |  |  |  |  |  |  | Albumin/Creatinine [Ratio] in Urine |
-| 5087 | virtsanbakteeriviljely |  |  | 13498 | 6448 | 100% | name | 100 |  |  | N[10];A[318] | NEG 37% |  |  |  |  | Bacteria identified in Urine by Culture |
-| 5088 | virtsanbakteeriviljely,erikoisviljely |  |  | 540 | 335 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  | Bacteria identified in Urine by Culture |
-| 5089 | virtsanpartikkelienlaskenta(solut) |  |  | 3892 | 1779 | 100% | name | 100 |  |  |  |  |  |  |  |  | Urinalysis microscopic panel - Urine |
-| 5090 | virtsanpartikkelienperuslaskenta |  |  | 10265 | 3293 | 100% | name | 100 |  |  | N[34] |  |  |  |  |  | Urinalysis microscopic panel - Urine |
-| 5091 | virtsansolujenhl7-siirtoon | e6/l | e6/l | 5530 | 3080 | 94% | name+unit+values | 0 | [0.1, 0.3, 0.6, 0.9, 1.3, 2.1, 3.3, 5.9, 12.6] | AF[0,10] AM[0,10] MM[0,10] | N[1911];A[618];H[472] |  |  |  |  |  | Cells [#/volume] in Urine |
-| 5092 | vrevi |  |  | 5662 | 1930 | 100% | name | 100 |  |  |  | NEG 2% |  | -Enterokokki, vankomysiiniresistentti, viljely |  |  | Enterococcus sp.vancomycin resistant [Presence] in Specimen by Organism specific culture |
-| 5093 | ysköksenkolonisaatioviljely |  |  | 863 | 502 | 100% | name | 100 |  |  |  |  |  |  |  |  | Bacteria identified in Sputum by Culture |
+| 5078 | -fidd-vt |  |  | 110 | 85 | 100% | name+values | 6.36 | [0.14, 0.2, 0.23, 0.28, 0.33, 0.43, 0.54, 0.82, 1.5] |  | A[23] |  |  |  |  |  | Fibrin D-dimer FEU [Mass/volume] in Blood |
+| 5079 | b-fidd | mg/l | mg/l | 1820 | 1414 | 82% | name+unit+values | 0.16 | [0.16, 0.2, 0.25, 0.3, 0.37, 0.47, 0.59, 0.8, 1.4] | AF[0,0.5] AM[0,0.49] | N[898];A[525];H[133] |  | B -Fibriinin D-dimeerit |  | Blood |  | Fibrin D-dimer FEU [Mass/volume] in Blood |
+| 5080 | b-fidd |  |  | 391 | 330 | 18% | name+values | 39.64 | [0.17, 0.24, 0.31, 0.38, 0.47, 0.6, 0.85, 1.1, 1.98] | AF[0,0.5] AM[0,0.5] | N[73];A[100] | NEG 3%, ABOVE 9%, BELOW 25% | B -Fibriinin D-dimeerit |  | Blood |  | Fibrin D-dimer FEU [Mass/volume] in Blood |
+| 5081 | b-fidd-o | mg/l | mg/l | 814 | 627 | 67% | name+unit+values | 0 | [0.16, 0.21, 0.27, 0.32, 0.4, 0.5, 0.62, 0.9, 1.51] | AF[0.1,0.5] AM[0.1,0.5] | N[342];A[64];H[208] |  |  | Fibriinin D-dimeerit (kval) | Blood | Qualitative test (also semi-quantitative) | Fibrin D-dimer FEU [Mass/volume] in Blood |
+| 5082 | b-fidd-o |  |  | 392 | 343 | 33% | name+values | 32.91 | [0.1, 0.2, 0.3, 0.35, 0.45, 0.56, 0.7, 0.9, 1.77] | AF[0,0.4] AM[0,0.4] | N[124];H[73] | ABOVE 4%, BELOW 20% |  | Fibriinin D-dimeerit (kval) | Blood | Qualitative test (also semi-quantitative) | Fibrin D-dimer FEU [Mass/volume] in Blood |
+| 5083 | b-fidd-vt | mg/l | mg/l | 2438 | 2239 | 73% | name+unit+values | 0.12 | [0.13, 0.16, 0.2, 0.23, 0.28, 0.33, 0.4, 0.53, 0.89] | AF[,0.5] AM[,0.5] | N[1862];A[16];H[539] |  | B -Fibriinin D-dimeerit, vieritutkimus |  | Blood |  | Fibrin D-dimer FEU [Mass/volume] in Blood |
+| 5084 | b-fidd-vt |  |  | 922 | 852 | 27% | name+values | 63.99 | [0.18, 0.25, 0.31, 0.37, 0.45, 0.58, 0.77, 1.08, 1.82] | AF[,0.5] AM[,0.5] | N[407];A[66];H[34] | ABOVE 5%, BELOW 57% | B -Fibriinin D-dimeerit, vieritutkimus |  | Blood |  | Fibrin D-dimer FEU [Mass/volume] in Blood |
+| 5085 | b-inrvieri |  |  | 978 | 41 | 100% | name | 0.31 |  |  |  |  |  |  | Blood |  | INR in Blood by Coagulation assay |
+| 5086 | crp-vieri |  |  | 1762 | 505 | 100% | name+values | 35.58 | [6, 8, 10, 15, 21, 30, 42, 64, 103] | AF[0,10] | N[955];H[807] | ABOVE <1%, BELOW 35% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
+| 5087 | crpvieri | mg/l | mg/l | 4902 | 2452 | 61% | name+unit+values | 0 | [4, 6, 10, 14, 20, 28, 42, 62, 94] |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Blood |
+| 5088 | crpvieri |  |  | 3096 | 1956 | 39% | name+values | 82.27 | [1.3, 1.7, 2.3, 3.1, 4.1, 5.4, 7.2, 9, 24] |  |  | ABOVE 3%, BELOW 79% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
+| 5089 | cv19vieri |  |  | 1789 | 1281 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  | SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay |
+| 5090 | ekgvieri |  |  | 429 | 346 | 100% | name | 100 |  |  |  |  |  |  |  |  | 12 lead EKG panel |
+| 5091 | fibriinind-dimeerit,pikatesti,veri | mg/l | mg/l | 281 | 258 | 83% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 0.8, 1.2] |  | A[92] |  |  |  |  |  | Fibrin D-dimer FEU [Mass/volume] in Blood |
+| 5092 | hba1c-vieri | mmol/mol | mmol/mol | 111 | 65 | 100% | name+unit+values | 0 | [38, 41, 43, 48, 51, 54, 59, 64, 77] | AF[20,42] AM[20,42] | N[31];H[80] |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood by IFCC protocol |
+| 5093 | hba1cvieri | % | % | 243 | 126 | 19% | name+unit+values | 0 | [5.6, 5.8, 6.1, 6.3, 6.6, 6.9, 7.4, 7.8, 8.3] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 5094 | hba1cvieri | mmol/mol | mmol/mol | 593 | 293 | 46% | name+unit+values | 0 | [38, 42, 44, 47, 50, 54, 59, 64, 72] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood by IFCC protocol |
+| 5095 | hba1cvieri |  |  | 467 | 213 | 36% | name | 96.79 |  |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 5096 | hbvieri | g/l | g/l | 1634 | 1035 | 98% | name+unit+values | 0.06 | [96, 106, 114, 120, 125, 130, 135, 141, 149] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 5097 | inr-vieri |  |  | 8661 | 209 | 100% | name+values | 0.31 | [1.8, 2, 2.2, 2.3, 2.4, 2.6, 2.8, 3, 3.4] | AF[0.8,3.5] AM[0.8,3.5] | N[7305];L[21];H[513] |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 5098 | inrvieri | inr | inr | 1325 | 69 | 96% | name+unit+values | 0.08 | [1.8, 2, 2.2, 2.3, 2.4, 2.5, 2.7, 2.9, 3.3] |  |  |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 5099 | multistix-vieri,alb |  |  | 136 | 98 | 100% | name | 100 |  |  |  | POS 37%, NEG 63% |  |  |  |  | Albumin [Presence] in Urine by Test strip |
+| 5100 | multistix-vieri,eryt |  |  | 137 | 98 | 100% | name | 100 |  |  |  | POS 48%, NEG 52% |  |  |  |  | Erythrocytes [Presence] in Urine by Test strip |
+| 5101 | multistix-vieri,gluk |  |  | 136 | 98 | 100% | name | 100 |  |  |  | POS 15%, NEG 85% |  |  |  |  | Glucose [Presence] in Urine by Test strip |
+| 5102 | multistix-vieri,keto |  |  | 136 | 98 | 100% | name | 100 |  |  |  | POS 10%, NEG 90% |  |  |  |  | Ketones [Presence] in Urine by Test strip |
+| 5103 | multistix-vieri,leuk |  |  | 137 | 98 | 100% | name | 100 |  |  |  | POS 39%, NEG 61% |  |  |  |  | Leukocytes [Presence] in Urine by Test strip |
+| 5104 | multistix-vieri,nitr |  |  | 137 | 98 | 100% | name | 100 |  |  |  | POS 13%, NEG 87% |  |  |  |  | Nitrite [Presence] in Urine by Test strip |
+| 5105 | multistix-vieri,ph |  |  | 134 | 97 | 100% | name+values | 1.49 | [5, 5, 5, 6, 6, 6, 6, 6.5, 7] |  |  |  |  |  |  |  | pH of Urine by Test strip |
+| 5106 | na-hepveri |  |  | 102 | 83 | 100% | name | 100 |  |  |  |  |  |  | Nail |  | Sodium [Moles/volume] in Blood |
+| 5107 | p-fibriinidimeerit | mg/l | mg/l | 591 | 536 | 91% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.4, 0.5, 0.7, 0.9, 1.4, 2.3] | AF[0,0.5] AM[0,0.5] | N[317];H[274] |  |  |  | Plasma |  | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5108 | p-fibriinind-dimeerit | mg/l | mg/l | 1586 | 1358 | 86% | name+unit+values | 0.19 | [0.3, 0.3, 0.4, 0.6, 0.7, 0.9, 1.3, 1.9, 3.8] | AF[,0.5] AM[,0.5] | N[22];A[1021];H[16] |  |  |  | Plasma |  | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5109 | p-fibriinind-dimeerit |  |  | 250 | 234 | 14% | name | 100 |  | AF[0,0.5] AM[,0.5] | N[14] | BELOW 91% |  |  | Plasma |  | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5110 | p-fibriinind-dimeerit,laskimon.vierit.lab:ssa | mg/l | mg/l | 127 | 105 | 93% | name+unit+values | 0 | [0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 0.8, 1.1, 1.9] |  | H[61] |  |  |  | Plasma |  | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5111 | p-fibriinind-dimeeritpika,hoitoyksiköt | mg/l | mg/l | 120 | 118 | 58% | name+unit+values | 0 | [0.16, 0.22, 0.3, 0.34, 0.38, 0.45, 0.66, 0.87, 1.22] |  | H[45] |  |  |  | Plasma |  | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5112 | p-fidd | mg/l | mg/l | 135920 | 75985 | 81% | name+unit+values | 0.52 | [0.22, 0.3, 0.4, 0.53, 0.7, 1, 1.4, 2.1, 4.3] | AF[0,0.5] AM[0,0.5] MF[,0.5] MM[,0.5] | N[14555];A[48914];AA[14];H[35105];HH[242] |  | P -Fibriinin D-dimeerit |  | Plasma |  | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5113 | p-fidd |  |  | 30907 | 23342 | 19% | name | 100 |  | AF[0,0.5] AM[0,0.5] MF[,0.5] MM[,0.5] | N[7782];A[903];AA[18];L[8];H[118];HH[9] | POS <1%, NEG 2%, ABOVE 2%, BELOW 90% | P -Fibriinin D-dimeerit |  | Plasma |  | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5114 | p-fidd-o | mg/l | mg/l | 13715 | 11102 | 82% | name+unit+values | 0 | [0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.4, 0.6, 1] | AF[0,0.5] AM[0,0.5] | N[1006];A[291];H[2580] |  | P -Fibriinin D-dimeerit (kval) |  | Plasma | Qualitative test (also semi-quantitative) | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5115 | p-fidd-o |  |  | 2981 | 2625 | 18% | name+values | 77.52 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.7, 0.9, 1.6] | AF[,0.5] AM[,0.5] | N[59];A[48];H[265] | POS 1%, NEG 4%, ABOVE 4%, BELOW 61% | P -Fibriinin D-dimeerit (kval) |  | Plasma | Qualitative test (also semi-quantitative) | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5116 | p-fidd-vt | mg/l | mg/l | 624 | 504 | 71% | name+unit+values | 0.8 | [0.16, 0.2, 0.3, 0.35, 0.4, 0.5, 0.7, 1.1, 2] |  | N[57];A[246] |  |  | Fibriinin D-dimeerit, vieritutkimus | Plasma |  | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5117 | p-fidd-vt |  |  | 256 | 228 | 29% | name+values | 25 | [0.14, 0.19, 0.26, 0.38, 0.44, 0.52, 0.72, 1.1, 1.83] | AF[,0.5] AM[,0.5] | N[14];A[70] | ABOVE 7%, BELOW 14% |  | Fibriinin D-dimeerit, vieritutkimus | Plasma |  | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma |
+| 5118 | p-fimo-o |  |  | 129 | 118 | 100% | name | 100 |  |  | A[9] | NEG 87% | P -Fibriinimonomeerit (kval) |  | Plasma | Qualitative test (also semi-quantitative) | Fibrin monomer [Presence] in Platelet poor plasma |
+| 5119 | s-aspvere | u/ml | u/ml | 106 | 106 | 52% | name+unit+values | 0 | [0, 0, 0, 0, 0.01, 0.01, 0.01, 0.01, 0.03] |  | N[9] |  |  |  | Serum |  |  |
+| 5120 | strbvieri |  |  | 511 | 404 | 100% | name | 100 |  |  | A[28] | NEG 82% |  |  |  |  | Streptococcus agalactiae [Presence] in Specimen |
+| 5121 | tntvieri |  |  | 185 | 146 | 89% | name | 100 |  |  |  | BELOW 86% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Blood |
 

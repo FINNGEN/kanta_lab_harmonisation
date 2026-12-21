@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,68 +158,51 @@ Here is group 119 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5154 | -eos | % | ratio | 1176 | 341 | 100% | name+unit+values | 0 | [0.006, 0.013, 0.019, 0.023, 0.027, 0.033, 0.04, 0.051, 0.067] |  | A[309] |  |  |  |  |  |
-| 5155 | ..-gonokokki/neisserea,nukl.haponos.(kval),pcr |  |  | 606 | 321 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 5156 | ab-lämpötila(he-tase) | °c | °c | 660 | 404 | 100% | name+unit+values | 0 | [36.3, 36.8, 37, 37, 37, 37, 37, 37.5, 38.1] |  |  |  |  |  | Arterial blood |  |
-| 5157 | b-bcr-qr |  |  | 1649 | 298 | 91% | name | 100 |  |  | N[30];A[31] |  | B -BCR-ABL1 -geenien fuusio-RNA: t(9:22), (kvant) |  | Blood |  |
-| 5158 | b-hfe-d |  |  | 789 | 768 | 100% | name | 100 |  |  | N[155] | NEG 1% | B -Periytyvään hemokromatoosiin liittyvien HFE-geenin valtamutaatioiden tutkimus |  | Blood | DNA test |
-| 5159 | b-lap | mm/h | mm/h | 2727 | 2271 | 100% | name+unit+values | 0 | [2, 3, 5, 5, 7, 8, 10, 15, 23] | AF[,20] AM[,20] MF[,20] | H[234] |  |  | Leusiiniaminopeptidaasi | Blood |  |
-| 5160 | b-mksyn |  |  | 614 | 605 | 99% | name | 100 |  |  | N[92];A[9] |  | B -Molekyylikaryotyypitys, synnynnäiset poikkeavuudet (array) |  | Blood |  |
-| 5161 | b-sikiönrhd-veriryhmäsuojaustavarten |  |  | 717 | 585 | 100% | name | 100 |  |  | N[48];A[57] | POS 51%, NEG 26% |  |  | Blood |  |
-| 5162 | b-varfa-d |  |  | 884 | 837 | 100% | name | 100 |  |  | N[261] |  | B -Varfariinin yksilölliseen annostukseen liittyvät VKORC1- ja CYP2C9-geenivariaatiot, DNA-tutkimus verestä |  | Blood | DNA test |
-| 5163 | dcos-b1 |  |  | 5320 | 3403 | 100% | name | 100 |  |  | N[7] |  | Diffuusiokapasiteetti, single-breath-menetelmä, tavallinen perusmittaus |  |  |  |
-| 5164 | eos | % | % | 64284 | 17994 | 93% | name+unit+values | 0 | [0, 1, 2, 2, 3, 3, 4, 5, 7] | AF[1,5] AM[1,5] MF[1,5] MM[1,5] | N[8873];A[20038];L[54];H[958] |  |  | Eosinofiilit nenän limakalvolta; Eosinofiilit; Eosinofiilit, yskös |  |  |
-| 5165 | eos | e9/l | e9/l | 4351 | 591 | 6% | name+unit+values | 0 | [0, 0, 0.01, 0.07, 0.11, 0.16, 0.21, 0.28, 0.41] | AF[0.01,0.4] AM[0.01,0.4] | A[1558] |  |  | Eosinofiilit nenän limakalvolta; Eosinofiilit; Eosinofiilit, yskös |  |  |
-| 5166 | eso-pai |  |  | 1065 | 953 | 100% | name | 100 |  |  |  |  | Esofaguksen ja kardian painemittaus |  |  |  |
-| 5167 | f-yersiniaenterocoliticanukl.haponos. |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 96% |  |  | Feces |  |
-| 5168 | huumeseulonta(amfet.,bents.,opiaatit,kannabis,kokaiini,buprenorfiini) |  |  | 544 | 486 | 100% | name | 100 |  |  | N[510];A[34] |  |  |  |  |  |
-| 5169 | kreatiniini,virtsasta(huumeseulonnanyhteydessä) | mmol/l | mmol/l | 874 | 756 | 99% | name+unit+values | 0 | [2.2, 3.1, 4.2, 5.5, 6.8, 8.5, 10.5, 13.2, 17.6] | AF[2.1,99999] AM[2.1,99999] | N[798];A[76] |  |  |  |  |  |
-| 5170 | laajahuumeseulonta,varmistustasoinen,virtsasta |  |  | 1455 | 290 | 100% | name | 100 |  |  | N[265] | NEG 9% |  |  |  |  |
-| 5171 | li-cxcl13 | ng/l | ng/l | 642 | 594 | 28% | name+unit+values | 4.05 | [0, 0, 8, 16, 25, 41, 72, 143, 470] |  | N[106];A[242];H[13] |  | Li-CXCL13 -kemokiinipitoisuus |  | Cerebrospinal fluid |  |
-| 5172 | li-cxcl13 |  |  | 1632 | 1524 | 72% | name | 98.59 |  | AF[,7.8] AM[,7.8] | N[215];A[34] | NEG <1%, ABOVE 3%, BELOW 88% | Li-CXCL13 -kemokiinipitoisuus |  | Cerebrospinal fluid |  |
-| 5173 | metak-p |  |  | 1734 | 1612 | 100% | name | 100 |  |  |  |  | Metakoliinialtistuskoe, keuhkoputket |  |  | Upright (standing) |
-| 5174 | n-terminaalinenpro-bnp(nt-probnp) | ng/l | ng/l | 3619 | 2432 | 99% | name+unit+values | 0 | [68, 125, 212, 345, 634, 1133, 1858, 2879, 5490] | AF[0,1800] | N[2397] |  |  |  |  |  |
-| 5175 | neutrofiilit+eosinofiilit,nivelneste | % | % | 694 | 466 | 57% | name+unit+values | 0 | [10, 22, 43, 60, 71, 79, 86, 90, 94] | AF[0,25] AM[0,25] | N[38];A[317];H[109] |  |  |  |  |  |
-| 5176 | neutrofiilit+eosinofiilit,nivelneste |  |  | 534 | 398 | 43% | name | 100 |  |  |  |  |  |  |  |  |
-| 5177 | normaaliekgrekisteröinti,osastollaotettava |  |  | 778 | 586 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5178 | ns-eos |  |  | 1464 | 1156 | 100% | name+values | 92.01 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  | N[247];A[63] | POS 10%, NEG 47% | Ns-Eosinofiilit nenän limakalvolta |  | Nasal secretion |  |
-| 5179 | osmolaliteetinestimaatti | mosm/kgh2o | mosm/kgh2o | 8791 | 5090 | 95% | name+unit+values | 0 | [197, 251, 295, 335, 378, 421, 476, 548, 656] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[8401] |  |  |  |  |  |
-| 5180 | otettujenpurkkien/putkienlkm | u | u | 34426 | 23998 | 100% | name+unit+values | 0 | [1, 1, 1, 1, 1, 2, 3, 3, 4] |  |  |  |  |  |  |  |
-| 5181 | p-afxaapi | ug/l | ug/l | 1052 | 644 | 83% | name+unit+values | 0.19 | [28, 41, 54, 69, 88, 114, 138, 177, 252] |  | N[780] |  | P -Apiksabaani, estovaikutus hyytymistekijä Xa:han |  | Plasma |  |
-| 5182 | p-antifxa | iu/ml | iu/ml | 25470 | 7465 | 52% | name+unit+values | 0 | [0.13, 0.17, 0.21, 0.25, 0.3, 0.36, 0.43, 0.52, 0.69] |  | N[9364];A[10];HH[68] |  | P -Antifactori X-aktiivisuus (hepariinin estovaikutus aktivoituneeseen hyytymistekijä X) |  | Plasma |  |
-| 5183 | p-antifxa | u/ml | u/ml | 11380 | 3835 | 23% | name+unit+values | 1.7 | [0.14, 0.2, 0.27, 0.31, 0.4, 0.5, 0.59, 0.7, 0.9] |  | N[87];A[23] |  | P -Antifactori X-aktiivisuus (hepariinin estovaikutus aktivoituneeseen hyytymistekijä X) |  | Plasma |  |
-| 5184 | p-antifxa |  |  | 12120 | 6784 | 25% | name | 100 |  |  | N[5337];HH[8] | ABOVE 2%, BELOW 93% | P -Antifactori X-aktiivisuus (hepariinin estovaikutus aktivoituneeseen hyytymistekijä X) |  | Plasma |  |
-| 5185 | p-osmol | mosm/kgh2o | mosm/kgh2o | 1028 | 700 | 89% | name+unit+values | 0 | [255, 266, 276, 283, 289, 294, 298, 305, 321] |  | N[173];A[342];L[255];H[111] |  | P -Osmolaliteetti |  | Plasma |  |
-| 5186 | pf-eos | % | % | 1318 | 992 | 82% | name+unit+values | 3.57 | [0, 0, 0, 0, 1, 1, 2, 3, 7] |  |  |  |  | Eosinofiilit nenän limakalvolta; Eosinofiilit; Eosinofiilit, yskös | Pleural fluid |  |
-| 5187 | pt-diffuusiokapasiteetti,single-breath-menetelmä,tavallinenperusmittaus |  |  | 4781 | 2437 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 5188 | pt-down,trisomianmääritettyriskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 5189 | pt-down,äidiniänmukainenriskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 5190 | pt-enmgbo2 |  |  | 523 | 88 | 100% | name | 100 |  |  |  |  | Pt-Botuliinihoito elektromyografia (EMG) ohjauksessa, vaativa |  | Patient |  |
-| 5191 | pt-spirom |  |  | 821 | 673 | 100% | name | 100 |  |  | N[159] |  |  | Spirometria, tavallinen dynaaminen aikatilavuusmittaus | Patient |  |
-| 5192 | s-allige,dermatophagoidespteronyssinus,pölypun |  |  | 515 | 511 | 85% | name | 100 |  |  | N[431] | NEG 4%, BELOW 78% |  |  | Serum |  |
-| 5193 | s-aqp4ab |  |  | 999 | 867 | 97% | name | 100 |  |  | N[337] | NEG 26%, BELOW 69% | S -Akvaporiini 4, vasta-aineet (Neuromyelitis optica’n diagnostiikka) |  | Serum |  |
-| 5194 | s-dpteroe | u/ml | u/ml | 5946 | 5387 | 50% | name+unit+values | 1.65 | [0.03, 0.04, 0.05, 0.09, 0.13, 0.22, 0.41, 0.79, 2.36] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1954];A[807];H[981] |  | S -Dermatophagoides pteronyssinus (d1), IgE-vasta-aineet |  | Serum |  |
-| 5195 | s-dpteroe |  |  | 5888 | 5622 | 50% | name+values | 91.78 | [0.03, 0.06, 0.11, 0.16, 0.29, 0.44, 0.74, 1.18, 2.89] | AF[,0.35] AM[,0.35] MF[0,0.35] MM[,0.35] | N[1162];A[112];H[105] | NEG <1%, ABOVE <1%, BELOW 79% | S -Dermatophagoides pteronyssinus (d1), IgE-vasta-aineet |  | Serum |  |
-| 5196 | s-ecp | ug/l | ug/l | 5078 | 1992 | 96% | name+unit+values | 0.02 | [6.8, 9.5, 12, 14.8, 17.5, 20.6, 24.7, 31, 43.2] | AF[,16] AM[,16] MF[,16] MM[,16] | N[931];A[1108];H[1743] |  | S -Eosinofiilisten granulosyyttien kationinen proteiini |  | Serum |  |
-| 5197 | s-igf1 | nmol/l | nmol/l | 10402 | 4140 | 97% | name+unit+values | 0.03 | [9, 12, 15, 17, 20, 22.1, 26, 31, 41] | AF[6,30] AM[7,33] | N[2359];A[914];L[158];H[326] |  | S -Insuliinin kaltainen kasvutekijä 1 |  | Serum |  |
-| 5198 | s-leveti | umol/l | umol/l | 510 | 221 | 83% | name+unit+values | 0.39 | [22.05, 32, 42, 53.92, 70, 93, 123, 157, 220] |  | N[108];A[132];L[77];H[9] |  | S -Levetirasetaami |  | Serum |  |
-| 5199 | s-nse | ug/l | ug/l | 10781 | 5433 | 98% | name+unit+values | 0.04 | [9.3, 11, 12, 13, 14.34, 16, 19, 24, 44.4] | AF[0,17] AM[0,17] MF[,18] MM[,18] | N[1667];A[2848];H[994];HH[9] |  | S -Neuronispesifinen enolaasi |  | Serum |  |
-| 5200 | s-osmol | mosm/kgh2o | mosm/kgh2o | 5706 | 3865 | 87% | name+unit+values | 0.12 | [254, 264, 272, 279, 285, 289, 292, 296, 302] | AF[285,300] AM[285,300] MF[285,300] MM[285,300] | N[437];A[2770];L[333];H[94] |  | S -Osmolaliteetti |  | Serum |  |
-| 5201 | s-osmol |  |  | 815 | 675 | 12% | name+values | 19.39 | [255, 263, 267, 272, 277, 283, 288, 292, 297] | AF[280,300] AM[280,300] | N[30];A[321];L[108];H[27] |  | S -Osmolaliteetti |  | Serum |  |
-| 5202 | s-tati | nmol/l | nmol/l | 551 | 482 | 51% | name+unit+values | 0 | [1.3, 1.5, 1.6, 1.8, 2.1, 2.4, 2.7, 3.4, 6.1] | AF[,2.9] | N[68];A[133];H[36] |  | S -Tuumoriin liittyvä trypsiini-inhibiittori |  | Serum |  |
-| 5203 | s-vapaanjakokonais-psa:nsuhde | % | % | 816 | 543 | 25% | name+unit+values | 0 | [12, 15, 17, 19, 22, 24, 28, 31, 37] | AM[15,] | N[646];L[43];H[127] |  |  |  | Serum |  |
-| 5204 | s-vapaanjakokonais-psa:nsuhde |  |  | 2478 | 1465 | 75% | name | 100 |  |  | N[1808] |  |  |  | Serum |  |
-| 5205 | seeruminkokonais-iga-pitoisuusphadiaprimella |  |  | 3030 | 2847 | 100% | name | 100 |  |  | N[1087] |  |  |  |  |  |
-| 5206 | spirom |  |  | 645 | 575 | 100% | name | 98.6 |  |  | N[105];L[18] |  | Spirometria, tavallinen dynaaminen aikatilavuusmittaus |  |  |  |
-| 5207 | timeintherapeuticrange(sis.inr:n) | % | % | 1524 | 92 | 73% | name+unit+values | 0 | [47, 57, 65, 71, 76, 81, 85, 89, 95] |  | N[1032] |  |  |  |  |  |
-| 5208 | timeintherapeuticrange(sis.inr:n) |  |  | 555 | 161 | 27% | name | 100 |  |  | N[371] |  |  |  |  |  |
-| 5209 | tth-pakettia(ilmanpaastoa) |  |  | 1845 | 1753 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5210 | täydellinennimi:pt-näytteenotto0maksu,kierronulkopuolisetnäytteet |  |  | 1688 | 890 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5211 | täydellinenverenkuva,sis.perusverenkuvanjaleukosyyttienerittelylaskennan |  |  | 13262 | 3064 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5212 | u-amfetct |  |  | 598 | 269 | 100% | name | 100 |  |  | N[59];A[30] | POS 14%, NEG 14% | U -Amfetamiini ja sen johdannaiset, varmistus |  | Urine |  |
-| 5213 | u-huumeseulonta(amfet.,bents.,opiaatit,kannabis,kokaiini,buprenorfiini) |  |  | 732 | 631 | 100% | name | 100 |  |  | N[732] |  |  |  | Urine |  |
-| 5214 | u-osmol | mosm/kgh2o | mosm/kgh2o | 11357 | 8195 | 97% | name+unit+values | 0.09 | [172, 230, 278, 321, 367, 415, 471, 543, 642] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[2580];A[1086];L[45];LL[11] |  | U -Osmolaliteetti |  | Urine |  |
-| 5215 | u-osmolaliteetti | mosm/kgh2o | mosm/kgh2o | 5218 | 2852 | 94% | name+unit+values | 0 | [226, 280, 324, 366, 407, 447, 496, 562, 653] | AF[50,1200] AM[50,1200] | N[39];A[22] |  |  |  | Urine |  |
-| 5216 | vp-ple |  |  | 839 | 588 | 100% | name | 100 |  |  | N[9] |  | Valtimopaine ja verenvirtaus, pletysmografi |  |  |  |
-| 5217 | yersinia(lajitenterocolitica,pseudotuberculosis,pestis)nho,ulosteesta |  |  | 607 | 495 | 100% | name | 100 |  |  | A[12] | NEG 98% |  |  |  |  |
+| 5408 | -mesillinaami |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5409 | b-6-metyyli-merkaptopuriini | pmol/02ml | pmol/02ml | 202 | 131 | 72% | name+unit+values | 0 | [85, 173, 268, 482, 941, 1240, 2010, 3750, 6140] |  |  |  |  |  | Blood |  |
+| 5410 | b-asyykar |  |  | 103 | 69 | 100% | name | 100 |  |  | N[16] |  | B -Asyylikarnitiini |  | Blood |  |
+| 5411 | b-be | mmol/l | mmol/l | 36182 | 9297 | 98% | name+unit+values | 1.76 | [-5.1, -3, -1.5, -0.4, 0.6, 1.6, 2.8, 4.4, 7.1] | AF[-3,3] AM[-3,3] MF[-3,3] MM[-3,3] | A[16908] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Blood |  |
+| 5412 | b-be |  |  | 657 | 509 | 2% | name | 100 |  | AF[-3,3] AM[-3,3] MM[-3,3] |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Blood |  |
+| 5413 | b-elinkim |  |  | 152 | 126 | 100% | name | 100 |  |  | N[107] |  |  |  | Blood |  |
+| 5414 | b-fosfatidyylietanoli | umol/l | umol/l | 7580 | 4210 | 48% | name+unit+values | 0.07 | [0.06, 0.1, 0.15, 0.21, 0.29, 0.41, 0.6, 0.89, 1.48] | AF[0,0.3] AM[0,0.3] | N[2460];A[1749];H[1910] |  |  |  | Blood |  |
+| 5415 | b-fosfatidyylietanoli |  |  | 8332 | 6260 | 52% | name+values | 90.59 | [0.08, 0.12, 0.19, 0.28, 0.39, 0.57, 0.79, 1.13, 1.86] | AF[0,0.3] AM[0,0.3] | N[4361];A[510];H[24] | ABOVE <1%, BELOW 84% |  |  | Blood |  |
+| 5416 | b-fosfatidyylietanoli,verestä | umol/l | umol/l | 2216 | 1304 | 43% | name+unit+values | 0 | [0.07, 0.1, 0.14, 0.2, 0.28, 0.41, 0.57, 0.86, 1.42] | AF[,0.3] AM[0,0.3] | N[527];A[988];H[81] |  |  |  | Blood |  |
+| 5417 | b-fosfatidyylietanoli,verestä |  |  | 2918 | 1979 | 57% | name | 98.25 |  | AF[0,0.3] AM[0,0.3] | N[801];A[55] | ABOVE <1%, BELOW 48% |  |  | Blood |  |
+| 5418 | b-fosfatidyylietanolivita |  |  | 145 | 127 | 61% | name | 100 |  | AF[0,0.3] AM[0,0.3] |  |  |  |  | Blood |  |
+| 5419 | desmetyyliklotsapiini | nmol/l | nmol/l | 1484 | 101 | 97% | name+unit+values | 0 | [350, 513, 643, 756, 879, 1030, 1168, 1368, 1692] |  | N[20] |  |  |  |  |  |
+| 5420 | e-fenoty |  |  | 5197 | 1528 | 100% | name | 100 |  |  | N[744] |  | E -Fenotyypitys |  | Erythrocyte |  |
+| 5421 | e-fenotyypitys |  |  | 554 | 232 | 100% | name | 100 |  |  | N[28] |  |  |  | Erythrocyte |  |
+| 5422 | fentanyyli |  |  | 710 | 88 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
+| 5423 | fosfatidyylietanoli | umol/l | umol/l | 2589 | 1587 | 47% | name+unit+values | 0 | [0.05, 0.08, 0.13, 0.19, 0.26, 0.39, 0.56, 0.89, 1.53] | AF[0,0.3] AM[0,0.3] | N[1001];A[707];H[476] |  |  |  |  |  |
+| 5424 | fosfatidyylietanoli |  |  | 2973 | 2191 | 53% | name+values | 95.9 | [0.07, 0.18, 0.3, 0.41, 0.59, 0.87, 1.13, 1.38, 1.76] | AF[0,0.3] AM[0,0.3] | N[1396];A[93];H[7] | ABOVE <1%, BELOW 85% |  |  |  |  |
+| 5425 | fosfatidyylietanoli,verestä | umol/l | umol/l | 4935 | 3369 | 48% | name+unit+values | 0 | [0.06, 0.08, 0.11, 0.15, 0.21, 0.29, 0.42, 0.64, 1.13] | AF[,0.3] AM[,0.3] | N[2442];A[641];H[1240] |  |  |  |  |  |
+| 5426 | fosfatidyylietanoli,verestä |  |  | 5412 | 4636 | 52% | name | 99.21 |  | AF[0,0.3] AM[,0.3] | N[2545];A[30] | ABOVE <1%, BELOW 23% |  |  |  |  |
+| 5427 | fosfatidyylietanoli,veri | umol/l | umol/l | 480 | 251 | 51% | name+unit+values | 0 | [0.06, 0.1, 0.15, 0.2, 0.29, 0.41, 0.6, 0.91, 1.44] |  | A[220];H[12] |  |  |  |  |  |
+| 5428 | fosfatidyylietanoli,veri |  |  | 453 | 302 | 49% | name | 94.04 |  |  | A[21] | BELOW 90% |  |  |  |  |
+| 5429 | mecillinam |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  |
+| 5430 | mesillin |  |  | 709 | 356 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5431 | metyylifenidaatti |  |  | 109 | 57 | 100% | name | 100 |  |  |  | NEG 89% |  |  |  |  |
+| 5432 | s-desmetyyliklotsapiini | nmol/l | nmol/l | 2873 | 507 | 96% | name+unit+values | 0 | [262, 462, 582, 705, 837, 964, 1123, 1306, 1594] |  | N[12] |  |  |  | Serum |  |
+| 5433 | s-dmklots | nmol/l | nmol/l | 15797 | 1572 | 59% | name+unit+values | 0.18 | [356, 495, 612, 727, 850, 986, 1141, 1337, 1634] |  | N[661] |  | S -Desmetyyliklotsapiini |  | Serum |  |
+| 5434 | s-dmklots | umol/l | umol/l | 9715 | 1092 | 36% | name+unit+values | 0 | [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1, 1.2, 1.5] |  | N[704] |  | S -Desmetyyliklotsapiini |  | Serum |  |
+| 5435 | s-dmklots |  |  | 1173 | 543 | 4% | name | 100 |  |  | N[27] | BELOW 33% | S -Desmetyyliklotsapiini |  | Serum |  |
+| 5436 | s-fenob | umol/l | umol/l | 232 | 27 | 90% | name+unit | 0 |  |  | A[29] |  | S -Fenobarbitaali |  | Serum |  |
+| 5437 | s-fenyt | umol/l | umol/l | 1456 | 452 | 82% | name+unit+values | 0.07 | [16, 26, 34, 39, 45, 50, 57, 65, 78] | AF[40,80] AM[40,80] | N[104];A[589];L[108];H[26] |  | S -Fenytoiini |  | Serum |  |
+| 5438 | s-fenyt |  |  | 325 | 129 | 18% | name | 70.77 |  | AF[40,80] | A[161];L[23] | BELOW 27% | S -Fenytoiini |  | Serum |  |
+| 5439 | s-fenytv | umol/l | umol/l | 245 | 109 | 63% | name+unit+values | 0 | [3.1, 3.6, 4.2, 4.7, 5.2, 5.9, 6.9, 8.1, 9.4] |  | N[40];A[33] |  | S -Fenytoiini, vapaa |  | Serum |  |
+| 5440 | s-fenytv |  |  | 141 | 61 | 37% | name | 79.43 |  |  | N[38];A[33] | BELOW 78% | S -Fenytoiini, vapaa |  | Serum |  |
+| 5441 | s-fenyylialaniini | mmol/l | mmol/l | 267 | 245 | 100% | name+unit+values | 0 | [0.054, 0.059, 0.062, 0.065, 0.068, 0.07, 0.074, 0.078, 0.088] | AF[0.04,0.09] AM[0.04,0.09] | N[237];H[30] |  |  |  | Serum |  |
+| 5442 | s-gliadie | u/ml | u/ml | 579 | 538 | 83% | name+unit+values | 0.35 | [0, 0, 0, 0, 0.01, 0.01, 0.02, 0.07, 0.26] |  | N[287];A[18];H[29] |  |  |  | Serum |  |
+| 5443 | s-gliadie |  |  | 118 | 117 | 17% | name+values | 6.78 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Serum |  |
+| 5444 | s-keliakia |  |  | 224 | 218 | 100% | name | 100 |  |  | N[149] |  |  |  | Serum |  |
+| 5445 | s-metmal | nmol/l | nmol/l | 212 | 191 | 72% | name+unit+values | 0 | [129, 152, 174, 196, 212, 246, 280, 356, 608] | AF[50,300] AM[50,300] | N[46];A[36];H[23] |  | S -Metyylimalonaatti |  | Serum |  |
+| 5446 | s-mtx | umol/l | umol/l | 4974 | 528 | 88% | name+unit+values | 0.72 | [0.09, 0.12, 0.16, 0.24, 0.4, 0.72, 1.13, 2, 6.8] |  | N[846];A[26] |  | S -Metotreksaatti |  | Serum |  |
+| 5447 | s-mtx |  |  | 684 | 241 | 12% | name | 82.46 |  |  | N[12] | BELOW 53% | S -Metotreksaatti |  | Serum |  |
+| 5448 | s-teofy | umol/l | umol/l | 621 | 346 | 77% | name+unit+values | 0 | [20, 28, 34, 40, 45, 52, 58, 69, 84] | AF[25,100] AM[25,100] | N[96];A[200];L[30];H[6] |  | S -Teofylliini |  | Serum |  |
+| 5449 | s-teofy |  |  | 179 | 136 | 22% | name+values | 26.82 | [12, 22, 32, 39, 43, 48, 52, 67, 87] | AF[50,100] AM[55,110] | A[96];L[28] | BELOW 21% | S -Teofylliini |  | Serum |  |
+| 5450 | ua-be |  | mmol/l | 329 | 319 | 73% | name+unit+values | 2.74 | [-8.1, -6.7, -5.7, -4.6, -3.7, -2.8, -2.2, -1.6, -0.9] |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Umbilical artery blood |  |
+| 5451 | ua-be | mmol/l | mmol/l | 120 | 119 | 27% | name+unit+values | 0 | [-8.5, -5.7, -4.3, -3, -1.6, -0.5, 0.2, 0.5, 1.5] |  | N[62] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Umbilical artery blood |  |
+| 5452 | uv-be |  |  | 125 | 118 | 76% | name+values | 4 | [-7.8, -6.4, -4.8, -3.9, -3.4, -3, -2.3, -1.5, -1] |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Umbilical venous blood |  |
+| 5453 | zb-be | mmol/l | mmol/l | 4875 | 687 | 88% | name+unit+values | 0 | [-4.1, -2.6, -1.6, -0.8, -0.1, 0.8, 1.7, 2.9, 4.9] | AF[-2.5,2.5] AM[-2.5,2.5] | A[1795] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Central blood |  |
+| 5454 | zb-be |  |  | 695 | 120 | 12% | name | 100 |  |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Central blood |  |
 

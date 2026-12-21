@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "row_id": 6827,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6828,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6829,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6830,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6831,
+      "loinc_name_guess": "Tissue transglutaminase IgG Ab [Units/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 6832,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6833,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6834,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6835,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6836,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6837,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6838,
+      "loinc_name_guess": "Tissue transglutaminase IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6839,
+      "loinc_name_guess": "Tissue transglutaminase IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6840,
+      "loinc_name_guess": "Tissue transglutaminase Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6841,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6842,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6843,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6844,
+      "loinc_name_guess": "Tissue transglutaminase IgA Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6845,
+      "loinc_name_guess": "Tissue transglutaminase IgG Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 6846,
+      "loinc_name_guess": "Tissue transglutaminase IgG Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "All 20 rows in group 151 represent tissue transglutaminase antibody tests (kudostransglutaminaasi vasta-aineet, tTGAbA/tTGAbG), mostly in serum. Key observations and data issues in this group: (1) High prevalence of BELOW censoring in rows without units (e.g., rows 6828, 6832, 6835, 6836, 6844 with 56-96% BELOW), because typical results fall below the assay cut-off (e.g., <0.2 or <1 U/ml) and are stored as censored text strings rather than numeric values, leaving value_missing_p near 100% even though the underlying assay is quantitative with numeric reference ranges (typically 0-7 or 0-10 U/ml). (2) Corrupted or non-standard unit strings: row 6842 has UNIT='form' (0% share) with the exact same value deciles [0.2..2.1] and reference range [0,7] as u/ml in row 6843, and row 6841 uses 'eliau/ml' (EliA U/ml, reflecting the Phadia EliA immunoassay platform rather than a different LOINC property). (3) Ambiguity in row 6840 (s-transglutaminaasivasta-aineet), which omits the immunoglobulin class (IgA vs IgG); it could be a generic/combined order or locally abbreviated IgA test, though its reference range [,7] matches the single-isotype assays. (4) Row 6833 includes the Finnish qualifier 'osatutk.' (osatutkimus, sub-test), which reflects local panel reporting structure rather than a distinct analyte. Normalizing censored '<X' strings to numeric values or exposing the cutoff number in pos_neg_p, and flagging analyzer-specific unit prefixes like 'eliau/ml', would make unit/method decisions even clearer."
+}

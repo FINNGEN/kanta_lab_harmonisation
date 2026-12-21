@@ -1,0 +1,376 @@
+{
+  "rows": [
+    {
+      "row_id": 11732,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs LongName states histologinen tutkimus (pad-4) ; no site or extent in chosen concept bcs candidates lack bone/soft tissue surgical resection LOINC concepts (only biopsy report)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768791",
+          "reason": "LOINC concept specifying Bone site, though restricted to biopsy report rather than extensive surgical specimen and omitting soft tissue"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Chosen SNOMED concept omits Bone or soft tissue site and laaja leikkauspreparaatti extent"
+        }
+      ]
+    },
+    {
+      "row_id": 11733,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs LongName states histologinen tutkimus (br-pad-4) ; no site or extent in chosen concept bcs LOINC candidates specify biopsy or cancer-only protocols rather than general extensive surgical resection",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768793",
+          "reason": "LOINC concept specifying Breast site, though restricted to biopsy report rather than extensive surgical specimen"
+        },
+        {
+          "omop_concept_id": "36203795",
+          "reason": "LOINC Breast surgical specimen concept, though restricted to cancer pathology by CAP protocols while test_outcome includes normal results"
+        }
+      ]
+    },
+    {
+      "row_id": 11734,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states histologinentutkimus ; no site or extent in chosen concept bcs LOINC candidates specify biopsy or cancer-only protocols rather than general extensive surgical resection",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768793",
+          "reason": "LOINC concept specifying Breast site, though restricted to biopsy report rather than extensive surgical specimen"
+        },
+        {
+          "omop_concept_id": "36203795",
+          "reason": "LOINC Breast surgical specimen concept, though restricted to cancer pathology by CAP protocols"
+        }
+      ]
+    },
+    {
+      "row_id": 11735,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states histologinentutkimus ; no site or extent in chosen concept bcs candidate GI LOINC concepts are endoscopy-specific (in_target FALSE) or stomach biopsy only",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Chosen SNOMED concept omits Gastrointestinal tract site (gi-alueen) and laajaleikkauspreparaatti extent"
+        }
+      ]
+    },
+    {
+      "row_id": 11736,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs LongName states histologinen tutkimus (gi-pad-4) ; no site or extent in chosen concept bcs candidate GI LOINC concepts are endoscopy-specific (in_target FALSE) or stomach biopsy only",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Chosen SNOMED concept omits Gastrointestinal tract site (Gi-alueen) and laaja leikkauspreparaatti extent"
+        }
+      ]
+    },
+    {
+      "row_id": 11737,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME kudosnäyte-suppealeikkauspreparaatti denotes histological examination of a limited surgical tissue specimen ; no LOINC surgical pathology study candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "Widely used LOINC Tissue concept, though it specifies biopsy report rather than surgical resection specimen"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section rather than the full examination"
+        }
+      ]
+    },
+    {
+      "row_id": 11738,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states hist.tutk. on kudosnäytteen ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than extensive surgical specimen (laajaleik.prep.)"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11739,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states hist.tutk. on kudosnäytteen ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than limited surgical specimen (suppealeikkauspreparaatti)"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11740,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states histologinentutkimus on kudosnäytteen ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than extensive surgical specimen"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11741,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states histologinentutkimus on kudosnäytteen ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than limited surgical specimen"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11742,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs LongName states histologinen tutkimus (lu-pad-4) ; no site or extent in chosen concept bcs only Lung LOINC candidate specifies biopsy report",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768790",
+          "reason": "LOINC concept specifying Lung site, though restricted to biopsy report rather than extensive surgical specimen (laaja leikkauspreparaatti)"
+        }
+      ]
+    },
+    {
+      "row_id": 11743,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states histologinentutkimus ; no site or extent in chosen concept bcs Breast LOINC candidates specify biopsy or cancer-only CAP protocol",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768793",
+          "reason": "LOINC concept specifying Breast site, though restricted to biopsy report rather than extensive surgical specimen"
+        },
+        {
+          "omop_concept_id": "36203795",
+          "reason": "LOINC Breast surgical specimen concept, though restricted to cancer pathology by CAP protocols"
+        }
+      ]
+    },
+    {
+      "row_id": 11744,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states histologinentutkimus with prefix ts- (Tissue) ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than extensive surgical specimen"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11745,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states histologinentutkimus with prefix ts- (Tissue) ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than limited surgical specimen"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11746,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states hist.tutk. with prefix ts- (Tissue) ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than limited surgical specimen"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11747,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states hist.tutkimus with prefix ts- (Tissue) ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than extensive surgical specimen"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11748,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states histol.tutk. with prefix ts- (Tissue) ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than limited surgical specimen"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11749,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs TEST_NAME states histologinentutkimus with prefix ts- (Tissue) ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than limited surgical specimen"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11750,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs LongName states histologinen tutkimus (ts-pad-3) ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than limited surgical specimen (suppea leikkauspreparaatti)"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11751,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs LongName states histologinen tutkimus (ts-pad-4) ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than extensive surgical specimen (laaja leikkauspreparaatti)"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11752,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs LongName states histologinen tutkimus (ts-pad-5) ; no LOINC surgical pathology study candidate available without wrong biopsy qualifier",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768804",
+          "reason": "LOINC Tissue concept, though it specifies biopsy report rather than very extensive or multi-organ surgical specimen"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "High-count LOINC Pathology concept, though restricted to final diagnosis section"
+        }
+      ]
+    },
+    {
+      "row_id": 11753,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs LongName states histologinen tutkimus (ts-pad4-hn) ; no site or extent in chosen concept bcs Head and Neck LOINC candidates are all Endoscopy (in_target FALSE)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Chosen SNOMED concept omits Head and neck region (Pään ja kaulan alueen) and extensive surgical specimen extent"
+        }
+      ]
+    },
+    {
+      "row_id": 11754,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs LongName states histologinen tutkimus (ug-pad-4) ; no site or extent in chosen concept bcs only Genitourinary LOINC pathology candidate is Urinary bladder biopsy report",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768808",
+          "reason": "LOINC pathology concept in genitourinary tract, though restricted to Urinary bladder and biopsy report rather than general urogenital extensive surgical specimen"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 23 rows in Group 270 are surgical pathology histological examinations (PAD-3, PAD-4, PAD-5 and spelled-out variants for limited, extensive, or multi-organ surgical resection specimens). All were mapped to the standard SNOMED concept `4098214` (`Histopathology test`, 2.72M OHDSI records), with `medium` certainty for generic tissue rows and `low` certainty for organ-specific rows (`bo-pad-4`, `br-pad-4`, `gi-pad-4`, `lu-pad-4`, `ts-pad4-hn`, `ug-pad-4` and spelled-out equivalents). The candidate list had two clear gaps: first, general LOINC surgical pathology study concepts (such as `Pathology study` / `Surgical pathology study`) were not retrieved by the search, which instead returned `... Pathology biopsy report` concepts (wrong specimen/procedure type since `leikkauspreparaatti` is a surgical resection rather than a biopsy), endoscopy-specific concepts (`Histopathological diagnosis ... Endoscopy`, mostly `in_target = FALSE`), or single report sections (`Pathology report final diagnosis`, `Pathology report microscopic observation in Specimen`); second, there were no surgical pathology concepts covering GI tract, head and neck, bone/soft tissue, or general urogenital tract."
+}

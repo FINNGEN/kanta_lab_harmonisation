@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,241 +142,52 @@ Here is group 63.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3041623 | Adenovirus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 722,170 |
-| 3002482 | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 170,740 |
-| 37019628 | Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 37021229 | Gastrointestinal viral pathogens panel - Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3042194 | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 330,480 |
-| 3044938 | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 704,380 |
-| 3038288 | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 706,020 |
-| 3025634 | Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 329,480 |
-| 3012158 | Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 329,480 |
-| 3006262 | Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 329,480 |
-| 3038297 | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 328,080 |
-| 3005156 | Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 59,790 |
-| 3044254 | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 666,060 |
-| 3000108 | Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 59,780 |
-| 3040684 | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 721,700 |
-| 40770421 | Human metapneumovirus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.988 | 0 |
-| 40770420 | Parainfluenza virus 4b RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.987 | 0 |
-| 40770419 | Parainfluenza virus 4a RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.987 | 0 |
-| 646127 | Influenza virus B RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.980 | 0 |
-| 645902 | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.978 | 0 |
-| 3031478 | Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.977 | 170,410 |
-| 649026 | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.976 | 0 |
-| 1988089 | Influenza virus A N1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.974 | 0 |
-| 647029 | Human metapneumovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.974 | 0 |
-| 645627 | Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.974 | 0 |
-| 40765199 | Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.974 | 54,600 |
-| 40770422 | Human metapneumovirus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
-| 1092373 | Respiratory syncytial virus B RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
-| 647393 | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.972 | 0 |
-| 1091113 | Influenza virus B RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
-| 648689 | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.970 | 0 |
-| 647158 | Influenza virus A RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.970 | 0 |
-| 649299 | Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.969 | 0 |
-| 645310 | Adenovirus DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.969 | 0 |
-| 647882 | Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.969 | 0 |
-| 37019683 | Rhinovirus+Enterovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
-| 3041642 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 714,800 |
-| 40764126 | Parainfluenza virus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
-| 1469765 | Mycoplasma pneumoniae DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.967 | 0 |
-| 21492659 | Gastrointestinal pathogens panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.967 | 72,560 |
-| 37021152 | Respiratory syncytial virus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.966 | 1,529,540 |
-| 3966646 | Respiratory syncytial virus B RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.965 | 0 |
-| 3965617 | Respiratory syncytial virus A RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.965 | 0 |
-| 1091251 | Parainfluenza virus 4 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.965 | 0 |
-| 36304133 | Respiratory syncytial virus B RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 0 |
-| 37019752 | Respiratory syncytial virus B RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 19,790 |
-| 1091042 | Respiratory syncytial virus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 0 |
-| 36203323 | Respiratory syncytial virus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 263,600 |
-| 1091048 | Respiratory syncytial virus A RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.961 | 0 |
-| 36203958 | Adenovirus E(4) DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 0 |
-| 37019690 | Mycoplasma pneumoniae DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 16,980 |
-| 37021346 | Parainfluenza virus 2 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 0 |
-| 37020335 | Parainfluenza virus 4 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 0 |
-| 3030120 | Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 96,550 |
-| 1091967 | Parainfluenza virus 2 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 0 |
-| 36304237 | Mycoplasma pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 37021252 | Influenza virus B RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 10,706,190 |
-| 1092023 | Parainfluenza virus 3 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 37020808 | Human metapneumovirus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 3038546 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 714,730 |
-| 37019510 | Respiratory syncytial virus A RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 37019984 | Parainfluenza virus 4 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 36203322 | Influenza virus B RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 181,810 |
-| 1176171 | Respiratory syncytial virus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 36031829 | Adenovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 37019613 | Parainfluenza virus 2 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 36304319 | Parainfluenza virus 2 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
-| 40761091 | Influenza virus A H2 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
-| 36303588 | Respiratory syncytial virus A RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
-| 37019853 | Mycoplasma pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 89,710 |
-| 1091332 | Parainfluenza virus 1 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
-| 37019976 | Parainfluenza virus 3 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 19,790 |
-| 1091752 | Human metapneumovirus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
-| 37020057 | Human metapneumovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 19,790 |
-| 37019589 | Parainfluenza virus 1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
-| 36304298 | Parainfluenza virus 4 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
-| 37021465 | Parainfluenza virus 3 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 19,220 |
-| 3027467 | Mycoplasma sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 43,790 |
-| 40763309 | Parainfluenza virus 1+2+3 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 1,370 |
-| 1091443 | Influenza virus A RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
-| 36203321 | Influenza virus A RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 191,140 |
-| 37020881 | Parainfluenza virus 1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
-| 647875 | Respiratory pathogens DNA and RNA panel - Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.952 | 0 |
-| 36305681 | Parainfluenza virus 1 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 0 |
-| 3036107 | Influenza virus A H5 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 0 |
-| 3040359 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 720,260 |
-| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 3,940 |
-| 3047713 | Influenza virus A cDNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 102,220 |
-| 40763620 | Respiratory pathogens DNA and RNA 12b panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 3,990 |
-| 40765160 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 720,310 |
-| 36303784 | Parainfluenza virus 3 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
-| 646724 | Human coronavirus 229E RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.948 | 0 |
-| 3030134 | Influenza virus B RNA [Presence] in Isolate by NAA with probe detection | LOINC | TRUE |  | 0.947 | 392,430 |
-| 3029826 | Respiratory pathogens DNA and RNA 12a panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 40,080 |
-| 646649 | Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.947 | 0 |
-| 37020093 | Adenovirus DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 0 |
-| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 0 |
-| 1091683 | Adenovirus DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
-| 1091652 | Human metapneumovirus RNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
-| 36304919 | Influenza virus B RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 645449 | Human coronavirus OC43 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.944 | 0 |
-| 1616605 | Rhinovirus+Enterovirus A+B+C RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
-| 1176113 | Human metapneumovirus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
-| 36304423 | Rhinovirus+Enterovirus RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.943 | 14,450 |
-| 37020896 | Mycoplasma pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.942 | 180,010 |
-| 37021212 | Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.942 | 0 |
-| 40763471 | Parainfluenza virus 3 RNA [Presence] in Isolate by NAA with probe detection | LOINC | TRUE |  | 0.942 | 392,440 |
-| 36306047 | Chlamydophila pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.941 | 0 |
-| 36032114 | Adenovirus DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.941 | 1,270 |
-| 36659876 | Respiratory viral pathogens DNA and RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
-| 36203953 | Adenovirus B(21) DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.938 | 0 |
-| 46236734 | Human metapneumovirus RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.938 | 44,490 |
-| 46234983 | Respiratory syncytial virus B RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.938 | 24,090 |
-| 3025023 | Rhinovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.938 | 139,720 |
-| 37020101 | Chlamydophila pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.938 | 0 |
-| 706162 | Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection | LOINC | TRUE |  | 0.937 | 15,350 |
-| 36305584 | Mycoplasma pneumoniae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.937 | 314,170 |
-| 37020392 | Chlamydophila pneumoniae DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.937 | 16,990 |
-| 37021047 | Adenovirus B+E DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.937 | 0 |
-| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.937 | 2,160 |
-| 1091221 | Influenza virus B RNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.937 | 0 |
-| 36203959 | Adenovirus B(3) DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
-| 46235759 | Influenza virus B RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.936 | 205,840 |
-| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.935 | 1,380 |
-| 37020792 | Rhinovirus+Enterovirus RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.934 | 10,940 |
-| 37020146 | Rhinovirus+Enterovirus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 36304464 | Human coronavirus OC43 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 343,340 |
-| 3965970 | Human coronavirus 229E RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 0 |
-| 645895 | Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.930 | 0 |
-| 36304601 | Human coronavirus 229E RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 21,030 |
-| 1092421 | Human coronavirus OC43 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
-| 646769 | Human coronavirus NL63 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.929 | 0 |
-| 37019511 | Chlamydophila pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.927 | 180,020 |
-| 21491816 | Respiratory pathogens DNA and RNA panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.925 | 1,550 |
-| 36305676 | Human coronavirus HKU1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 308,090 |
-| 3966673 | Human coronavirus OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
-| 21493341 | Rhinovirus+Enterovirus RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.924 | 228,640 |
-| 37021149 | Gastrointestinal parasitic pathogens panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.923 | 0 |
-| 36304330 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 2,720 |
-| 1091709 | Human coronavirus NL63 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 0 |
-| 1092353 | Enteric parasite panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
-| 3964787 | Human coronavirus HKU1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.919 | 0 |
-| 36660039 | Respiratory pathogens DNA and RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.919 | 0 |
-| 36304484 | Chlamydophila pneumoniae DNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.918 | 0 |
-| 36304548 | Human coronavirus NL63 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 316,240 |
-| 37019747 | Rhinovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
-| 36660491 | Human coronavirus 229E RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.915 | 0 |
-| 1091933 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
-| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.913 | 0 |
-| 36305656 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.912 | 0 |
-| 46235394 | Respiratory pathogens RNA 8 panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.912 | 0 |
-| 36304961 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.912 | 2,720 |
-| 36660364 | Human coronavirus OC43 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.911 | 3,100 |
-| 36303621 | Chlamydophila pneumoniae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.910 | 314,180 |
-| 3965395 | Human coronavirus NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 0 |
-| 36305349 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 2,720 |
-| 3034878 | Chlamydia sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.907 | 14,480 |
-| 36660329 | Human coronavirus NL63 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.907 | 0 |
-| 21493148 | Human coronavirus OC43 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.906 | 110,260 |
-| 1091342 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.906 | 0 |
-| 37020776 | Human coronavirus 229E+NL63 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.906 | 0 |
-| 21493361 | Gastrointestinal pathogens DNA and RNA panel - Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.905 | 2,480 |
-| 1091866 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
-| 37021437 | Respiratory pathogens DNA and RNA panel - Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.903 | 0 |
-| 1091444 | Human coronavirus 229E RNA [Presence] in Specimen | LOINC | TRUE |  | 0.902 | 0 |
-| 36659667 | Human coronavirus HKU1 RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.901 | 0 |
-| 36303607 | Human coronavirus 229E RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
-| 706169 | SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.899 | 224,890 |
-| 21493147 | Human coronavirus 229E RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.898 | 388,100 |
-| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.897 | 13,580 |
-| 36304729 | Human coronavirus OC43 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.896 | 0 |
-| 1091245 | Enteric bacteria panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.895 | 0 |
-| 36305615 | Human coronavirus NL63 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 1092191 | Enteric pathogen panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.889 | 0 |
-| 21493331 | Human coronavirus NL63 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.888 | 110,260 |
-| 36305386 | Human coronavirus HKU1 RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.888 | 0 |
-| 21493330 | Human coronavirus HKU1 RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.888 | 110,260 |
-| 37019802 | Human coronavirus HKU1+OC43 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
-| 46236739 | Respiratory pathogens DNA and RNA 14 panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.885 | 1,260 |
-| 36032352 | SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.884 | 0 |
-| 46235796 | Respiratory pathogens DNA and RNA 4 panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
-| 706158 | SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.880 | 40,630 |
-| 21492668 | Gastrointestinal pathogens identified in Stool by NAA with probe detection | LOINC | TRUE |  | 0.877 | 0 |
-| 36661375 | Influenza virus A and B and SARS-CoV-2 (COVID-19) identified in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.873 | 0 |
-| 36303358 | Gastrointestinal pathogens identified in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.847 | 0 |
-| 36305767 | Norovirus genogroups I and II RNA panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.840 | 0 |
-| 42529411 | Gastrointestinal pathogens panel - Stool by Culture | LOINC | TRUE |  | 0.826 | 0 |
-| 1175392 | Giardia sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.801 | 0 |
-| 37020937 | Giardia lamblia DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.798 | 0 |
+| 1091762 | Alpha 1 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 0 |
+| 1092292 | Alpha 2 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 0 |
+| 1091526 | Gamma globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 0 |
+| 3043723 | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.936 | 486,640 |
+| 3043747 | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.934 | 489,520 |
+| 3023465 | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.933 | 2,355,980 |
+| 3015322 | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.922 | 2,246,980 |
+| 3005229 | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.919 | 2,244,770 |
+| 1091804 | Beta globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.914 | 0 |
+| 1988791 | Gamma globulin [Mass/volume] in Serum or Plasma by Immunofixation | LOINC | TRUE | g/L | 0.887 | 0 |
+| 3005719 | IgG [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.886 | 2,866,830 |
+| 3012584 | Beta 2 glycoprotein 1 [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.882 | 0 |
+| 3009827 | Alpha-2-Macroglobulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.882 | 117,980 |
+| 3048248 | Gamma 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.880 | 0 |
+| 3046681 | Beta 2 globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.879 | 0 |
+| 3013201 | Beta-2-Microglobulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.877 | 409,800 |
+| 3005166 | Alpha 1 globulin [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.875 | 55,930 |
+| 3026285 | Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.873 | 522,450 |
+| 3049125 | Alpha-1-Microglobulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.873 | 0 |
+| 3010541 | Alpha 2 globulin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.871 | 55,520 |
+| 3030664 | Beta 1 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.866 | 12,710 |
+| 3021886 | Globulin [Mass/volume] in Serum | LOINC | TRUE | g/L | 0.866 | 12,450,240 |
+| 3044821 | Beta 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.863 | 146,840 |
+| 3008877 | Alpha-1-acid glycoprotein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.859 | 0 |
+| 3010568 | Globulin [Mass/volume] in Plasma | LOINC | TRUE | g/L | 0.854 | 5,787,200 |
+| 3020192 | Gamma globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.851 | 163,820 |
+| 3026848 | Alpha subunit [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.848 | 10,230 |
+| 3016520 | Beta globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.845 | 1,936,440 |
+| 3010043 | Alpha 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.833 | 146,640 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2915 | -chlamydiapneumoniae,nukleiinihappo(kval) |  |  | 587 | 491 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Chlamydia pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 2916 | -chpnnho |  |  | 13746 | 9589 | 100% | name | 100 |  |  | N[738] | POS <1%, NEG 90% | -Chlamydia pneumoniae, nukleiinihappo (kval) |  |  |  | Chlamydia pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 2917 | -influenssaavirus,nukleiinihaponosoitus |  |  | 661 | 429 | 100% | name | 100 |  |  | A[49] | NEG 92% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2918 | -influenssavirusb,nukleiinihaponositus(kval) |  |  | 661 | 429 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2919 | -koronavirus229e,nukleiinihaponosoitus |  |  | 835 | 524 | 100% | name | 100 |  |  | N[205] |  |  |  |  |  | Coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection |
-| 2920 | -koronavirusnl63,nukleiinihaponosoitus |  |  | 835 | 524 | 100% | name | 100 |  |  | N[208] |  |  |  |  |  | Coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection |
-| 2921 | -koronavirusoc43,nukleiinihaponosoitus |  |  | 835 | 524 | 100% | name | 100 |  |  | N[203];A[11] | NEG 98% |  |  |  |  | Coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection |
-| 2922 | -metapneumovirus,nukleiinihaponosoitus |  |  | 835 | 524 | 100% | name | 100 |  |  | N[201];A[22] | POS 3%, NEG 97% |  |  |  |  | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection |
-| 2923 | -metapneumovirus,nukleiinihappo(kval) |  |  | 1038 | 779 | 100% | name | 100 |  |  | N[10];A[17] | NEG 98% |  |  |  |  | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection |
-| 2924 | -parainfluenssa1virus,nukleiinihaponosoittaminen(kval) |  |  | 835 | 524 | 100% | name | 100 |  |  | N[208] |  |  |  |  |  | Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection |
-| 2925 | -parainfluenssa2virus,nukleiinihaponosoittaminen(kval) |  |  | 835 | 524 | 100% | name | 100 |  |  | N[208] |  |  |  |  |  | Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection |
-| 2926 | -parainfluenssa3virus,nukleiinihaponosoittaminen(kval) |  |  | 835 | 524 | 100% | name | 100 |  |  | N[204];A[25] | POS 3%, NEG 97% |  |  |  |  | Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection |
-| 2927 | -parainfluenssa4virus,nukleiinihaponosoitus |  |  | 835 | 524 | 100% | name | 100 |  |  | N[208] |  |  |  |  |  | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection |
-| 2928 | -respiratorisetvirukset,nukleiinihaponosoittaminen(kval) |  |  | 855 | 555 | 100% | name | 100 |  |  | N[208] |  |  |  |  |  | Respiratory viral pathogens DNA and RNA panel - Specimen by NAA with probe detection |
-| 2929 | -respiratorysyncytialavirus,nukleiinihaponosoittaminen(kval) |  |  | 780 | 485 | 100% | name | 100 |  |  | N[204];A[7] | NEG 99% |  |  |  |  | Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2930 | -respiratorysyncytialbvirus,nukleiinihaponosoittaminen(kval) |  |  | 780 | 485 | 100% | name | 100 |  |  | N[208];A[8] | NEG 99% |  |  |  |  | Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2931 | adenovirus,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Adenovirus DNA [Presence] in Specimen by NAA with probe detection |
-| 2932 | chlamydiapneumoniae,nukleiinihappo(kval) |  |  | 591 | 512 | 100% | name | 100 |  |  |  | NEG 83% |  |  |  |  | Chlamydia pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 2933 | chlamydiapneumoniae,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chlamydia pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 2934 | chpnnho |  |  | 647 | 535 | 100% | name | 100 |  |  |  |  |  | -Chlamydia pneumoniae, nukleiinihappo (kval) |  |  | Chlamydia pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 2935 | coronavirus229e,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection |
-| 2936 | coronavirushku1,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  | Coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection |
-| 2937 | coronavirusnl63,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  | Coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection |
-| 2938 | coronavirusoc43,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection |
-| 2939 | covid-19,influenssaajab,rs-virus,nukleiinihaponosoitus |  |  | 4235 | 2359 | 100% | name | 100 |  |  |  |  |  |  |  |  | SARS-CoV-2 (COVID-19), Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2940 | f-bakteeripatogeenit,nukleiinihaponosoitus(pcr) |  |  | 690 | 543 | 100% | name | 100 |  |  | N[13];A[16] | NEG 91% |  |  | Feces |  | Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection |
-| 2941 | f-ulosteenbakteeripatogeenit,nukleiinihaponosoitus |  |  | 1260 | 1022 | 100% | name | 100 |  |  | N[20];A[73] | NEG 45% |  |  | Feces |  | Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection |
-| 2942 | f-ulosteenparasiitit,nukleiinihappo(kval) |  |  | 558 | 469 | 100% | name | 100 |  |  |  | NEG 50% |  |  | Feces |  | Gastrointestinal parasites DNA panel - Stool by NAA with probe detection |
-| 2943 | influenssaa,nukleiinihaponosoitus(kval) |  |  | 542 | 424 | 100% | name | 100 |  |  | A[42] | NEG 92% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2944 | influenzaavirus,nukleiinihappoosoitus |  |  | 1300 | 733 | 100% | name | 100 |  |  |  | NEG 94% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2945 | influenzabvirus,nukleiinihappoosoitus |  |  | 1300 | 733 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2946 | metapneumovirus,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection |
-| 2947 | mycoplasmapneumoniae,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  | Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
-| 2948 | parainfluenza1,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  | Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection |
-| 2949 | parainfluenza2,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  | Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection |
-| 2950 | parainfluenzavirus3,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection |
-| 2951 | respiratorisetbakteerit,nukleiinihaponosoitus(pcr) |  |  | 578 | 502 | 100% | name | 100 |  |  | N[48] |  |  |  |  |  | Respiratory bacterial pathogens DNA panel - Specimen by NAA with probe detection |
-| 2952 | respiratorysyncyticalvirus,nukleiinihappoosoitus |  |  | 1300 | 733 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection |
-| 2953 | rino7enterovirus,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 90% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection |
-| 2954 | ulosteenbakteeripatogeenit,nukleiinihaponosoitus(pcr) |  |  | 3870 | 3142 | 100% | name | 100 |  |  | N[502];A[19] | NEG 10% |  |  |  |  | Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection |
-| 2955 | ulosteenparasiitit,nukleiinihappo-osoitus |  |  | 555 | 481 | 100% | name | 100 |  |  | N[109] |  |  |  |  |  | Gastrointestinal parasites DNA panel - Stool by NAA with probe detection |
-| 2956 | ulosteenripulivirukset,nukleiinihaponosoittaminen(kval) |  |  | 640 | 275 | 100% | name | 100 |  |  | A[7] | NEG 51% |  |  |  |  | Gastrointestinal viral pathogens panel - Stool by NAA with probe detection |
-| 2957 | ulosteenripulivirukset,nukleiinihappo-osoitus(kval) |  |  | 1613 | 1255 | 100% | name | 100 |  |  | N[325];A[17] |  |  |  |  |  | Gastrointestinal viral pathogens panel - Stool by NAA with probe detection |
+| 2928 | alfa1-glob | g/l | g/l | 2875 | 728 | 90% | name+unit+values | 0 | [1.3, 1.4, 1.5, 1.6, 1.8, 1.9, 2.2, 2.7, 3.1] | AF[1,2] AM[1,2] | N[29];A[516] |  |  |  |  |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma |
+| 2929 | alfa1-glob |  |  | 317 | 112 | 10% | name | 100 |  | AF[1,2] AM[1,2] | A[50] |  |  |  |  |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma |
+| 2930 | alfa2-glob | g/l | g/l | 2875 | 727 | 90% | name+unit+values | 0 | [5.5, 6, 6.3, 6.6, 6.9, 7.2, 7.6, 8.1, 8.8] | AF[5,7] AM[5,7] | N[18];A[1194] |  |  |  |  |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma |
+| 2931 | alfa2-glob |  |  | 317 | 112 | 10% | name | 100 |  | AF[5,7] AM[5,7] | A[182] |  |  |  |  |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma |
+| 2932 | beta1-glob | g/l | g/l | 2866 | 719 | 90% | name+unit+values | 0 | [3.4, 3.7, 3.8, 4, 4.2, 4.3, 4.5, 4.8, 5.1] | AF[4,6] AM[4,6] | N[26];A[912] |  |  |  |  |  | Beta 1 globulin [Mass/volume] in Serum or Plasma |
+| 2933 | beta1-glob |  |  | 317 | 112 | 10% | name | 100 |  | AF[4,6] AM[4,6] | A[88] |  |  |  |  |  | Beta 1 globulin [Mass/volume] in Serum or Plasma |
+| 2934 | beta2-glob | g/l | g/l | 2874 | 727 | 90% | name+unit+values | 0 | [1.7, 1.9, 2, 2.1, 2.3, 2.5, 2.7, 3.1, 3.8] | AF[1,3] AM[1,3] | N[28];A[479] |  |  |  |  |  | Beta 2 globulin [Mass/volume] in Serum or Plasma |
+| 2935 | beta2-glob |  |  | 317 | 112 | 10% | name | 100 |  | AF[1,3] AM[1,3] | A[51] |  |  |  |  |  | Beta 2 globulin [Mass/volume] in Serum or Plasma |
+| 2936 | gamma-glob | g/l | g/l | 2898 | 745 | 90% | name+unit+values | 0 | [2.5, 3.5, 4.8, 6.3, 7.6, 8.9, 10.5, 13, 17.9] | AF[5,11] AM[5,11] | N[29];A[1732] |  |  |  |  |  | Gamma globulin [Mass/volume] in Serum or Plasma |
+| 2937 | gamma-glob |  |  | 317 | 112 | 10% | name | 100 |  | AF[5,11] AM[5,11] | A[168] |  |  |  |  |  | Gamma globulin [Mass/volume] in Serum or Plasma |
+| 2938 | s-a1glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [1.4, 1.6, 1.7, 1.9, 2.2, 2.5, 2.7, 3, 3.5] |  | A[83] |  |  |  | Serum |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma |
+| 2939 | s-a2glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [5.6, 6, 6.4, 6.7, 7.1, 7.5, 7.8, 8.3, 9.2] |  | A[71] |  |  |  | Serum |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma |
+| 2940 | s-b1glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [3.4, 3.7, 3.9, 4.2, 4.4, 4.6, 4.8, 5.1, 5.6] |  | A[138] |  |  |  | Serum |  | Beta 1 globulin [Mass/volume] in Serum or Plasma |
+| 2941 | s-b2glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [1.9, 2.1, 2.4, 2.7, 2.9, 3.1, 3.5, 4.1, 5.1] |  | A[149] |  |  |  | Serum |  | Beta 2 globulin [Mass/volume] in Serum or Plasma |
 

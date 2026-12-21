@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,80 +142,203 @@ Here is group 86.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 1.000 | 613,875,770 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 375,926,800 |
-| 3003338 | MCHC [Entitic Mass/volume] in Red Blood Cells | LOINC | TRUE | g/L | 0.936 | 412,003,450 |
-| 3008511 | Leukocytes other [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.905 | 21,580 |
-| 3022174 | Leukocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.890 | 11,507,800 |
-| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.887 | 213,920,280 |
-| 3035941 | MCH [Entitic mass] | LOINC | TRUE | pg | 0.886 | 347,881,280 |
-| 3003282 | Leukocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.885 | 5,093,210 |
-| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.878 | 267,765,170 |
-| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.875 | 237,200 |
-| 3001657 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Blood | LOINC | TRUE | 10*9/L | 0.873 | 1,860,570 |
-| 40762530 | MCHC [Entitic Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.870 | 0 |
-| 3018095 | Leukocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.868 | 1,687,850 |
-| 3031639 | Reticulocytes panel - Blood | LOINC | TRUE |  | 0.864 | 79,990 |
-| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.864 | 1,890 |
-| 3032393 | Leukocytes [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.862 | 5,921,990 |
-| 42870592 | CBC W Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.857 | 15,180,960 |
-| 3047146 | Leukocytes [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*9/L | 0.857 | 2,900 |
-| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.853 | 0 |
-| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.845 | 2,670 |
-| 3051341 | MCH [Entitic mass] in Cord blood | LOINC | TRUE | pg | 0.831 | 11,720 |
-| 3009744 | MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count | LOINC | TRUE | g/L | 0.829 | 210,549,670 |
-| 3051314 | MCHC [Entitic Mass/volume] in Red Blood Cells from Cord blood | LOINC | TRUE | g/L | 0.825 | 1,350 |
-| 40761511 | CBC panel - Blood by Automated count | LOINC | TRUE |  | 0.821 | 5,911,060 |
-| 3012030 | MCH [Entitic mass] by Automated count | LOINC | TRUE | pg | 0.814 | 223,843,360 |
-| 40762531 | MCH [Entitic substance] | LOINC | TRUE | fmol | 0.810 | 71,840 |
-| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.802 | 0 |
-| 3024731 | MCV [Entitic mean volume] in Red Blood Cells | LOINC | TRUE | fL | 0.784 | 360,858,490 |
-| 40765004 | MCH [Entitic mass] in Fetus by Automated count | LOINC | TRUE | pg | 0.776 | 0 |
-| 37393850 | MCHC - Mean corpuscular haemoglobin concentration | SNOMED | TRUE |  | 0.763 | 0 |
-| 36660656 | CBC W Differential panel - Stem cell product | LOINC | TRUE |  | 0.760 | 0 |
-| 40765007 | MCHC [Entitic Mass/volume] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | g/L | 0.760 | 0 |
-| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.729 | 684,850 |
-| 3050452 | Leukogram panel - Blood | LOINC | TRUE |  | 0.710 | 0 |
-| 40761509 | Erythrocyte morphology panel - Blood | LOINC | TRUE |  | 0.702 | 87,200 |
-| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.698 | 169,163,810 |
-| 2721185 | Eosinophil count, blood, direct | HCPCS | TRUE |  | 0.690 | 18,810 |
-| 37208633 | Eosinophil count in blood | SNOMED | TRUE |  | 0.681 | 0 |
-| 40761508 | Leukocyte morphology panel - Blood | LOINC | TRUE |  | 0.663 | 0 |
-| 40758558 | Short blood count panel - Blood | LOINC | TRUE |  | 0.645 | 0 |
+| 3024390 | 25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 14,300 |
+| 3051659 | 25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 40771025 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 340,880 |
+| 3009172 | Alanine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 36,790 |
+| 3036152 | Amikacin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 28,680 |
+| 3011391 | Calcitriol [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 423,790 |
+| 3009035 | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 175,910 |
+| 40764997 | Pyridoxal phosphate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 28,890 |
+| 3007430 | Valine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 30,650 |
+| 44816932 | Pyridoxal [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.968 | 0 |
+| 40765040 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.949 | 12,297,920 |
+| 3000208 | Alpha tocopherol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.939 | 1,000 |
+| 3013005 | Retinol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.938 | 13,370 |
+| 42529188 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.937 | 0 |
+| 3027163 | Valine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.937 | 0 |
+| 44787085 | Pyridoxal phosphate [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.936 | 0 |
+| 3008884 | Ascorbate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.934 | 1,050 |
+| 3033504 | Pyridoxal phosphate [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.934 | 27,790 |
+| 1469740 | 24,25-dihydroxyvitamin D3+24,25-dihydroxyvitamin D2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.931 | 0 |
+| 3014173 | Calcitriol [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.931 | 775,070 |
+| 3028717 | Thiamine [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.928 | 107,930 |
+| 3049536 | 25-hydroxyvitamin D2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.927 | 446,260 |
+| 3020149 | 25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.924 | 36,451,450 |
+| 3037123 | Amikacin [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.923 | 249,460 |
+| 3006653 | Thiamine [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.922 | 261,650 |
+| 3000593 | Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 25,971,160 |
+| 40759747 | Amikacin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.920 | 0 |
+| 3025348 | Alanine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.917 | 0 |
+| 646074 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.915 | 0 |
+| 36660461 | Valine [Moles/volume] in Serum or Plasma --post therapeutic diet | LOINC | TRUE | umol/L | 0.912 | 0 |
+| 40760580 | Calcitriol [Moles/volume] in Serum or Plasma --pre dose calcium | LOINC | TRUE | pmol/L | 0.911 | 0 |
+| 3008819 | Pyridoxal [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.906 | 2,330 |
+| 3042585 | Pyridoxine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.905 | 2,970 |
+| 40763547 | Calcidiol+Calciferol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.902 | 0 |
+| 40760678 | 25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma --pre dose calcium | LOINC | TRUE | nmol/L | 0.900 | 0 |
+| 3008977 | Amikacin [Mass/volume] in Serum or Plasma --peak | LOINC | TRUE | mg/L | 0.899 | 12,650 |
+| 3010028 | Valine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.898 | 0 |
+| 21494227 | Amikacin free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.898 | 0 |
+| 3014814 | Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.896 | 252,300 |
+| 3039550 | Methamphetamine [Presence] in Specimen | LOINC | TRUE |  | 0.895 | 26,740 |
+| 40760581 | Calcitriol [Moles/volume] in Serum or Plasma --2 hours post dose calcium | LOINC | TRUE | pmol/L | 0.895 | 0 |
+| 3051595 | Calciferol (Vit D2) [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.894 | 1,960 |
+| 3019381 | Alanine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.893 | 0 |
+| 3046609 | Cholecalciferol (Vit D3) [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.893 | 0 |
+| 3051863 | Ascorbate [Moles/volume] in Serum or Plasma --post dose | LOINC | TRUE | umol/L | 0.892 | 0 |
+| 40760585 | Calcitriol [Moles/volume] in Serum or Plasma --1 hour post dose calcium | LOINC | TRUE | pmol/L | 0.892 | 0 |
+| 1091049 | Amphetamine [Presence] in Urine | LOINC | TRUE |  | 0.890 | 0 |
+| 649454 | 25-hydroxyvitamin D3 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.890 | 0 |
+| 3022338 | Retinol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.887 | 154,780 |
+| 3049118 | Thiamine.free [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.887 | 12,430 |
+| 3035423 | Riboflavin [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.885 | 12,960 |
+| 3024865 | Alpha tocopherol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.885 | 107,400 |
+| 36659751 | 24,25-dihydroxyvitamin D3+24,25-dihydroxyvitamin D2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.885 | 0 |
+| 40760583 | Calcitriol [Moles/volume] in Serum or Plasma --3 hours post dose calcium | LOINC | TRUE | pmol/L | 0.883 | 0 |
+| 40760679 | 25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma --2 hours post dose calcium | LOINC | TRUE | nmol/L | 0.881 | 0 |
+| 3028101 | Alanine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.881 | 1,990 |
+| 3027476 | Ascorbate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.879 | 491,880 |
+| 3005574 | Amikacin [Mass/volume] in Serum or Plasma --trough post extended interval dosing | LOINC | TRUE | mg/L | 0.879 | 0 |
+| 3006398 | Tocopherols [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.878 | 11,050 |
+| 3019258 | Amikacin [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.877 | 0 |
+| 3035510 | Gentamicin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.876 | 148,440 |
+| 40760681 | 25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma --1 hour post dose calcium | LOINC | TRUE | nmol/L | 0.874 | 0 |
+| 3052507 | Netilmicin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.874 | 0 |
+| 3007201 | Alanine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.873 | 0 |
+| 40757507 | Cobalamin (Vitamin B12) [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.873 | 0 |
+| 40762469 | Amikacin [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.873 | 0 |
+| 3003570 | Valine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.872 | 0 |
+| 40757481 | Ascorbate+Dehydroascorbate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.871 | 0 |
+| 3027944 | Amphetamines [Presence] in Urine | LOINC | TRUE |  | 0.866 | 9,018,420 |
+| 3007771 | Amphetamines [Presence] in Specimen | LOINC | TRUE |  | 0.866 | 51,190 |
+| 3026328 | Valine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.864 | 0 |
+| 647520 | Thiamine [Measurement] in Blood | LOINC | FALSE |  | 0.864 | 0 |
+| 3024120 | Thiamine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.864 | 103,840 |
+| 44787087 | Thiamine pyrophosphate [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.863 | 21,500 |
+| 3015063 | Valine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.862 | 0 |
+| 3001293 | Alanine [Moles/volume] in Vitreous fluid | LOINC | TRUE | umol/L | 0.857 | 0 |
+| 3052614 | Alanine [Moles/volume] in DBS | LOINC | TRUE | umol/L | 0.857 | 0 |
+| 3023669 | Thiamine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.856 | 92,560 |
+| 37169868 | Alanine molar concentration in serum | SNOMED | TRUE |  | 0.856 | 0 |
+| 37172204 | Valine molar concentration in serum | SNOMED | TRUE |  | 0.856 | 0 |
+| 40762296 | Gamma tocopherol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.856 | 1,520 |
+| 40759002 | Hydroxocobalamin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.854 | 0 |
+| 40757509 | Cobalamin (Vitamin B12) [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.851 | 0 |
+| 40763341 | Ascorbate [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.851 | 0 |
+| 37160125 | Alanine molar concentration in plasma | SNOMED | TRUE |  | 0.850 | 0 |
+| 3008862 | Alanine [Moles/volume] in Amniotic fluid | LOINC | TRUE | umol/L | 0.849 | 0 |
+| 3008524 | Methamphetamine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.849 | 5,360 |
+| 3013348 | Retinol [Mass/volume] in Serum or Plasma --3 hours post dose | LOINC | TRUE | mg/L | 0.847 | 0 |
+| 3000930 | Valine [Moles/volume] in Vitreous fluid | LOINC | TRUE | umol/L | 0.847 | 0 |
+| 37168949 | Valine molar concentration in plasma | SNOMED | TRUE |  | 0.846 | 0 |
+| 3001088 | Ascorbate [Mass/volume] in Serum or Plasma --post dose | LOINC | TRUE | mg/L | 0.844 | 0 |
+| 3013990 | Amphetamines [Presence] in Unknown substance | LOINC | TRUE |  | 0.843 | 0 |
+| 3012235 | Retinol [Mass/volume] in Serum or Plasma --6 hours post dose | LOINC | TRUE | mg/L | 0.842 | 0 |
+| 3002080 | Retinol [Mass/volume] in Serum or Plasma --pre 5000 units | LOINC | TRUE | mg/L | 0.842 | 0 |
+| 3037701 | Pyridoxine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.840 | 217,850 |
+| 3025198 | Riboflavin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.840 | 12,270 |
+| 3027515 | Transcobalamin II [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.839 | 0 |
+| 44816947 | Pyridoxal phosphate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.839 | 0 |
+| 40757517 | Dehydroascorbate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.838 | 0 |
+| 43055127 | Homocyst(e)ine [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | umol/L | 0.834 | 0 |
+| 3011152 | Cobalamin (Vitamin B12) [Mass/volume] in Blood | LOINC | TRUE | ng/L | 0.833 | 96,780 |
+| 37473909 | Pyridoxal 5 phosphate molar concentration in plasma | SNOMED | FALSE |  | 0.832 | 0 |
+| 3022781 | Retinol Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.828 | 11,220 |
+| 3023022 | Amphetaminil [Presence] in Urine | LOINC | TRUE |  | 0.824 | 0 |
+| 3015850 | Thiamine [Presence] in Blood | LOINC | TRUE |  | 0.823 | 16,370 |
+| 40757482 | Ascorbate+Dehydroascorbate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.823 | 0 |
+| 3049793 | Tocopherols [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.821 | 3,200 |
+| 3013120 | Amphetamines [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.820 | 44,050 |
+| 3021311 | Cobalt [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.820 | 0 |
+| 3041440 | Amphetamine+Methamphetamine [Presence] in Specimen | LOINC | TRUE |  | 0.819 | 13,700 |
+| 3034711 | Retinyl esters [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.818 | 0 |
+| 3040922 | Methamphetamine [Presence] in Hair | LOINC | TRUE |  | 0.818 | 0 |
+| 3016773 | Delta tocopherol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.817 | 0 |
+| 3006352 | Retinol [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.817 | 10,560 |
+| 1247087 | Thiamine in whole blood | SNOMED | TRUE |  | 0.817 | 0 |
+| 3022648 | Aquacobalamin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.816 | 0 |
+| 3005213 | Thiamine pyrophosphate [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.816 | 1,270 |
+| 646487 | Riboflavin [Measurement] in Blood | LOINC | FALSE |  | 0.815 | 0 |
+| 3017901 | Methamphetamine [Presence] in Meconium | LOINC | TRUE |  | 0.814 | 3,620 |
+| 44816933 | Pyridoxal [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.814 | 0 |
+| 3045782 | Ascorbate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.810 | 0 |
+| 3051447 | Retinyl palmitate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.810 | 62,880 |
+| 37208943 | Pyridoxal phosphate substance concentration in blood | SNOMED | TRUE |  | 0.809 | 0 |
+| 3016724 | Homocysteine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.809 | 1,050,440 |
+| 43533748 | Riboflavin [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.807 | 0 |
+| 3044552 | Amphetamine+Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.807 | 634,720 |
+| 3004278 | Retinol [Mass/volume] in Serum or Plasma --3 hours post 5000 units | LOINC | TRUE | mg/L | 0.801 | 0 |
+| 3009303 | Riboflavin [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.801 | 0 |
+| 3038163 | Amphetamines [Presence] in Meconium | LOINC | TRUE |  | 0.799 | 7,180 |
+| 3014028 | Methamphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.799 | 155,360 |
+| 3017233 | Pyridoxine [Moles/volume] in Serum or Plasma --post 250 mg pyridoxine PO | LOINC | TRUE | nmol/L | 0.799 | 0 |
+| 40766102 | Gamma tocopherol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.798 | 26,490 |
+| 3026641 | Ascorbate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.798 | 0 |
+| 40763810 | Methylenedioxyamphetamine [Presence] in Specimen | LOINC | TRUE |  | 0.797 | 2,340 |
+| 3041060 | Methylenedioxymethamphetamine [Presence] in Specimen | LOINC | TRUE |  | 0.794 | 25,560 |
+| 3005244 | Beta+gamma tocopherol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.793 | 51,260 |
+| 3016700 | Pyridoxine [Moles/volume] in Serum or Plasma --pre 250 mg pyridoxine PO | LOINC | TRUE | nmol/L | 0.793 | 0 |
+| 3042190 | Amphetamines [Presence] in Hair | LOINC | TRUE |  | 0.790 | 0 |
+| 3012491 | Riboflavin [Presence] in Blood | LOINC | TRUE |  | 0.776 | 0 |
+| 3048773 | Triglyceride [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | mmol/L | 0.771 | 0 |
+| 3048234 | Riboflavin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.770 | 22,930 |
+| 3006096 | Cobalamin (Vitamin B12).unsaturated Binding Capacity [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.764 | 2,550 |
+| 4308989 | Red cell vitamin B2 level | SNOMED | TRUE |  | 0.762 | 0 |
+| 3035569 | Folate [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.747 | 903,400 |
+| 37473924 | Vitamin B2 molar concentration in red blood cell | SNOMED | FALSE |  | 0.744 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3957 | b-perusverenkuva+trombosyytit |  |  | 181476 | 47780 | 100% | name | 100 |  |  | N[15841] |  |  |  | Blood |  | CBC panel - Blood |
-| 3958 | b-perusverenkuva,leuk.erittelylaskentakoneella |  |  | 7550 | 1760 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC W Auto Differential panel - Blood |
-| 3959 | b-perusverenkuva,leukos.kon.eritt.,trombos.jaretikulos. |  |  | 875 | 518 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC W Auto Differential and Reticulocytes panel - Blood |
-| 3960 | b-perusverenkuva,leukosyyttienerittelylaskenta,koneellinen |  |  | 14549 | 5019 | 100% | name | 100 |  |  | N[24] |  |  |  | Blood |  | CBC W Auto Differential panel - Blood |
-| 3961 | b-perusverenkuva,paikallisanalytiikka |  |  | 1868 | 1193 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC panel - Blood |
-| 3962 | b-perusverenkuva,tromb+neutr |  |  | 2128 | 695 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC and Neutrophils panel - Blood |
-| 3963 | b-perusverenkuva,trombosyytit |  |  | 1472 | 632 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC panel - Blood |
-| 3964 | b-perusverenkuva,trombosyytitjaeosinofiilit |  |  | 1151 | 961 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC and Eosinophils panel - Blood |
-| 3965 | b-perusverenkuva,trombosyytitjakonediffi |  |  | 4338 | 1256 | 100% | name | 100 |  |  | N[24] |  |  |  | Blood |  | CBC W Auto Differential panel - Blood |
-| 3966 | b-perusverenkuva,trombosyytitjaneutrofiilit |  |  | 34879 | 7648 | 100% | name | 100 |  |  | N[11] |  |  |  | Blood |  | CBC and Neutrophils panel - Blood |
-| 3967 | b-perusverenkuva,trombosyytitjaneutrofiilit,pvk+neut |  |  | 11874 | 3180 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC and Neutrophils panel - Blood |
-| 3968 | b-perusverenkuvajatrombosyytit |  |  | 186864 | 52523 | 100% | name | 100 |  |  | N[3753] |  |  |  | Blood |  | CBC panel - Blood |
-| 3969 | b-perusverenkuvajatrombosyytit,osatutk. |  |  | 5504 | 2063 | 100% | name | 100 |  |  | N[5504] |  |  |  | Blood |  | CBC panel - Blood |
-| 3970 | b-perusverenkuvajatrombosyytit,osavastausleuk |  |  | 682 | 672 | 100% | name | 100 |  |  | A[13] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 3971 | b-pvk+t | % | % | 16803 | 6664 | 0% | name+unit+values | 0 | [1, 1, 1, 1, 6, 12, 13, 30, 52] | AF[0,15] AM[20,45] | N[10480];A[73];L[191];H[247] |  | B -Perusverenkuva ja trombosyytit |  | Blood |  | CBC panel - Blood |
-| 3972 | b-pvk+t | e9/l | e9/l | 5192 | 2524 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 4.4, 5.1, 5.8, 6.6, 7.9] | AF[3.4,8.2] AM[3.4,8.2] | N[2772];L[90];H[411] |  | B -Perusverenkuva ja trombosyytit |  | Blood |  | Leukocytes [#/volume] in Blood |
-| 3973 | b-pvk+t | g/l | g/l | 3042 | 1097 | 0% | name+unit+values | 0 | [322, 327, 330, 333, 335, 338, 341, 344, 349] | AF[320,355] AM[320,355] | N[711];L[193];H[56] |  | B -Perusverenkuva ja trombosyytit |  | Blood |  | MCHC [Mass/volume] in Red Blood Cells |
-| 3974 | b-pvk+t | pg | pg | 3065 | 1108 | 0% | name+unit+values | 0 | [29, 30, 30, 31, 31, 31, 32, 32, 33.5] | AF[27,33] | N[712];L[56];H[313] |  | B -Perusverenkuva ja trombosyytit |  | Blood |  | MCH [Entitic mass] in Red Blood Cells |
-| 3975 | b-pvk+t |  |  | 4812991 | 418254 | 99% | name | 100 |  | AF[20,45] AM[20,45] | N[264703];A[51574];L[16] |  | B -Perusverenkuva ja trombosyytit |  | Blood |  | CBC panel - Blood |
-| 3976 | b-pvk+tkd | % | % | 567 | 157 | 0% | name+unit+values | 0 | [7.1, 8.6, 10.9, 25.1, 32.1, 38, 46.4, 52, 59.5] |  | L[28] |  | B -Perusverenkuva, leukosyyttien erittelylaskenta koneella, solujakauma, trombosyytit |  | Blood |  | CBC W Auto Differential panel - Blood |
-| 3977 | b-pvk+tkd |  |  | 348491 | 62318 | 100% | name+values | 99.78 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  | N[4953];A[14] |  | B -Perusverenkuva, leukosyyttien erittelylaskenta koneella, solujakauma, trombosyytit |  | Blood |  | CBC W Auto Differential panel - Blood |
-| 3978 | b-pvk+tmd |  |  | 32630 | 14922 | 100% | name | 100 |  |  | N[5011] |  | B -Perusverenkuva, minidiffi, trombosyytit (erytrosyytit, Hb, leukosyytit, 2-3 leukosyyttiryhmää) |  | Blood |  | CBC W Auto Differential panel - Blood |
-| 3979 | b-retikulosyytit,perusverenkuvajatrombosyytit |  |  | 1061 | 903 | 100% | name | 100 |  |  | N[77] |  |  |  | Blood |  | CBC and Reticulocytes panel - Blood |
-| 3980 | perusverenkuva+trombosyytit |  |  | 3721 | 1523 | 100% | name | 100 |  |  |  |  |  |  |  |  | CBC panel - Blood |
-| 3981 | perusverenkuva,trombosyytitjaneutrofiilit,verestä |  |  | 4749 | 1349 | 100% | name | 100 |  |  |  |  |  |  |  |  | CBC and Neutrophils panel - Blood |
-| 3982 | perusverenkuvajatrombosyytit |  |  | 107781 | 18454 | 100% | name | 100 |  |  | N[5121] |  |  |  |  |  | CBC panel - Blood |
-| 3983 | perusverenkuvajatrombosyytit(2474b-pvk) |  |  | 702 | 575 | 100% | name | 100 |  |  | N[702] |  |  |  |  |  | CBC panel - Blood |
-| 3984 | perusverenkuvajatrombosyytit(b-pvk) |  |  | 2619 | 1613 | 100% | name | 100 |  |  | N[2619] |  |  |  |  |  | CBC panel - Blood |
-| 3985 | perusverenkuvajatrombosyytit(pvk) |  |  | 2213 | 1533 | 100% | name | 100 |  |  | N[2213] |  |  |  |  |  | CBC panel - Blood |
-| 3986 | perusverenkuvajatrombosyytit,verestä |  |  | 27884 | 7457 | 100% | name | 100 |  |  |  |  |  |  |  |  | CBC panel - Blood |
-| 3987 | pieniverenkuvajatrombosyytit(k) |  |  | 3429 | 866 | 100% | name | 100 |  |  |  |  |  |  |  |  | CBC panel - Blood |
+| 3830 | amfetamiini |  |  | 127 | 74 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  | Amphetamine [Presence] |
+| 3831 | b12-vitamiini | pmol/l | pmol/l | 245 | 231 | 97% | name+unit+values | 0 | [278, 327, 385, 422, 460, 501, 574, 655, 812] | AF[145,570] AM[145,570] | N[169];A[76] |  |  |  |  |  | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
+| 3832 | d-vitamiini-25-oh | nmol/l | nmol/l | 3477 | 2710 | 98% | name+unit+values | 0 | [49, 58, 65, 72, 79, 85, 93, 103, 119] | AF[50,] AM[50,] | N[467];A[394] |  |  |  |  |  | 25-hydroxyvitamin D [Moles/volume] in Serum or Plasma |
+| 3833 | d-vitamiini-25-oh,d3-jad2-muodot | nmol/l | nmol/l | 219 | 200 | 100% | name+unit+values | 0 | [48, 56, 62, 69, 74, 79, 84, 90, 107] | AF[50,] | N[194];A[25] |  |  |  |  |  | 25-hydroxyvitamin D3+25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
+| 3834 | d-vitamiini-25-oh,plasmasta | nmol/l | nmol/l | 694 | 485 | 100% | name+unit+values | 0 | [45, 53, 59, 65, 70, 76, 82, 92, 105] |  | N[592];A[102] |  |  |  |  |  | 25-hydroxyvitamin D [Moles/volume] in Serum or Plasma |
+| 3835 | fb-b1-vit | nmol/l | nmol/l | 3260 | 2578 | 72% | name+unit+values | 0.06 | [94, 106, 115, 125, 132, 141, 150, 165, 186] | AF[60,230] AM[60,230] MF[60,230] MM[60,230] | N[764];A[118];L[9];H[26] |  | B1-vitamiini |  | Fasting blood; Foreign body / implant | Vitamin | Thiamine [Moles/volume] in Blood --fasting |
+| 3836 | fb-b1-vit | ug/l | ug/l | 862 | 721 | 19% | name+unit+values | 0 | [44, 50, 54, 57, 59, 63, 67, 74, 82] | AF[28,85] AM[28,85] | N[221];A[52];H[10] |  | B1-vitamiini |  | Fasting blood; Foreign body / implant | Vitamin | Thiamine [Mass/volume] in Blood --fasting |
+| 3837 | fb-b1-vit |  |  | 397 | 353 | 9% | name+values | 47.1 | [50, 65, 85, 101, 113, 129, 143, 155, 174] | AF[60,230] AM[60,230] | N[41];H[6] |  | B1-vitamiini |  | Fasting blood; Foreign body / implant | Vitamin | Thiamine [Moles/volume] in Blood --fasting |
+| 3838 | fb-b1-vitamiini | nmol/l | nmol/l | 138 | 121 | 67% | name+unit+values | 0 | [99, 113, 122, 127, 134, 141, 148, 157, 176] | AF[60,230] | N[37] |  |  |  | Fasting blood; Foreign body / implant |  | Thiamine [Moles/volume] in Blood --fasting |
+| 3839 | fb-b6-vit | nmol/l | nmol/l | 832 | 640 | 76% | name+unit+values | 0 | [66, 80, 91, 101, 112, 126, 144, 170, 233] | AF[35,110] AM[35,110] | N[9];A[258];H[76] |  |  | B6-vitamiini | Fasting blood; Foreign body / implant | Vitamin | Pyridoxal phosphate [Moles/volume] in Blood --fasting |
+| 3840 | fb-b6-vit |  |  | 264 | 226 | 24% | name+values | 11.74 | [69, 83, 92, 106, 118, 135, 170, 207, 350] | AF[35,110] AM[35,110] | N[14];A[90];H[10] | ABOVE 5% |  | B6-vitamiini | Fasting blood; Foreign body / implant | Vitamin | Pyridoxal phosphate [Moles/volume] in Blood --fasting |
+| 3841 | fb-b6-vitamiini | nmol/l | nmol/l | 155 | 125 | 90% | name+unit+values | 0 | [72, 83, 96, 106, 120, 127, 150, 195, 321] | AF[51,183] | N[102];A[29];H[9] |  |  |  | Fasting blood; Foreign body / implant |  | Pyridoxal phosphate [Moles/volume] in Blood --fasting |
+| 3842 | fe-b2-vit | ug/l | ug/l | 144 | 127 | 100% | name+unit+values | 0 | [158, 169, 175, 182, 186, 199, 204, 213, 230] | AF[136,370] AM[136,370] |  |  | fE-B2-vitamiini |  | Fasting erythrocyte | Vitamin | Riboflavin [Mass/volume] in Red Blood Cells --fasting |
+| 3843 | fp-a-vit | umol/l | umol/l | 548 | 272 | 91% | name+unit+values | 0 | [0.9, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.6] |  | N[23];A[92] |  | fP-A-vitamiini |  | Fasting plasma | Vitamin | Retinol [Moles/volume] in Serum or Plasma --fasting |
+| 3844 | fp-b6-vit | nmol/l | nmol/l | 829 | 684 | 61% | name+unit+values | 0.72 | [28, 39, 50, 60, 77, 96, 130, 178, 347] | AF[20,120] AM[20,120] | N[223];A[135];L[13];H[117] |  | fP-B6-vitamiini |  | Fasting plasma | Vitamin | Pyridoxal phosphate [Moles/volume] in Serum or Plasma --fasting |
+| 3845 | fp-b6-vit |  |  | 539 | 416 | 39% | name+values | 16.51 | [53, 73, 89, 100, 111, 128, 149, 195, 342] | AF[20,120] | N[281];A[91];L[27];H[64] | ABOVE 2%, BELOW 4% | fP-B6-vitamiini |  | Fasting plasma | Vitamin | Pyridoxal phosphate [Moles/volume] in Serum or Plasma --fasting |
+| 3846 | fp-c-vit |  |  | 132 | 67 | 100% | name | 71.97 |  |  |  | BELOW 67% | fP-C-vitamiini |  | Fasting plasma | Vitamin | Ascorbate [Moles/volume] in Serum or Plasma --fasting |
+| 3847 | fp-e-vit | umol/l | umol/l | 236 | 122 | 90% | name+unit+values | 0 | [16.8, 19.6, 20.7, 22.5, 23.6, 25.3, 27.9, 30.9, 35.6] |  | A[15] |  |  | E-Vitamiini | Fasting plasma | Vitamin | Alpha tocopherol [Moles/volume] in Serum or Plasma --fasting |
+| 3848 | fs-a-vit | umol/l | umol/l | 4959 | 2424 | 96% | name+unit+values | 0.06 | [1, 1.2, 1.4, 1.6, 1.76, 1.9, 2.17, 2.4, 2.9] | AF[0.7,4.2] AM[0.7,4.2] | N[2142];A[342];L[49];H[112] |  | fS-A-vitamiini |  | Fasting serum | Vitamin | Retinol [Moles/volume] in Serum or Plasma --fasting |
+| 3849 | fs-a-vit |  |  | 215 | 175 | 4% | name+values | 9.77 | [1, 1.3, 1.5, 1.6, 1.8, 2, 2, 2.3, 2.9] | AF[0.7,4.2] AM[0.7,4.2] | N[10];A[17] |  | fS-A-vitamiini |  | Fasting serum | Vitamin | Retinol [Moles/volume] in Serum or Plasma --fasting |
+| 3850 | fs-b12-vit | pmol/l | pmol/l | 159 | 143 | 100% | name+unit+values | 0 | [219, 270, 317, 351, 378, 408, 477, 565, 684] |  | A[18] |  |  | B12-vitamiini; B-12-Vitamiini | Fasting serum | Vitamin | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma --fasting |
+| 3851 | fs-e-vit | umol/l | umol/l | 4694 | 2299 | 98% | name+unit+values | 0.06 | [15, 19, 22, 24, 26, 28.79, 31, 34, 40] | AF[12,37] AM[12,37] | N[1561];A[884];L[39];H[367] |  | fS-E-Vitamiini |  | Fasting serum | Vitamin | Alpha tocopherol [Moles/volume] in Serum or Plasma --fasting |
+| 3852 | fs-e-vit |  |  | 103 | 70 | 2% | name | 29.13 |  | AF[12,37] AM[12,37] | A[27] |  | fS-E-Vitamiini |  | Fasting serum | Vitamin | Alpha tocopherol [Moles/volume] in Serum or Plasma --fasting |
+| 3853 | metamfetamiini |  |  | 116 | 53 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Methamphetamine [Presence] |
+| 3854 | p-b-12-vitamiini | pmol/l | pmol/l | 594 | 561 | 100% | name+unit+values | 0 | [230, 277, 339, 381, 445, 516, 587, 697, 968] | AF[145,570] AM[145,570] | N[389];L[10];H[195] |  |  |  | Plasma |  | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
+| 3855 | p-b12-vit | pmol/l | pmol/l | 46783 | 30755 | 98% | name+unit+values | 0 | [205, 256, 296, 337, 379, 428, 490, 577, 744] | AF[145,570] AM[145,570] MF[145,570] MM[145,570] | N[7319];A[8604];L[179];H[2197];HH[450] |  | P -B-12-Vitamiini |  | Plasma | Vitamin | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
+| 3856 | p-b12-vit |  |  | 1135 | 1012 | 2% | name | 100 |  | AF[145,570] AM[145,570] | N[23];A[619];L[8];H[12];HH[25] | ABOVE 53%, BELOW 5% | P -B-12-Vitamiini |  | Plasma | Vitamin | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
+| 3857 | p-d-25 | nmol/l | nmol/l | 110291 | 59484 | 99% | name+unit+values | 0 | [48, 58, 65, 72, 79, 86, 94, 105, 122] | AF[50,] AM[50,] MF[50,] MM[50,] | N[18855];A[9963];L[1018];H[1889] |  | P -D-vitamiini-25-OH |  | Plasma |  | 25-hydroxyvitamin D [Moles/volume] in Serum or Plasma |
+| 3858 | p-d-25 |  |  | 1219 | 1140 | 1% | name | 100 |  | AF[50,12] AM[50,12] | N[24];A[85];H[8] | BELOW 9% | P -D-vitamiini-25-OH |  | Plasma |  | 25-hydroxyvitamin D [Moles/volume] in Serum or Plasma |
+| 3859 | p-d-vitamiini-25-oh | nmol/l | nmol/l | 1647 | 1524 | 100% | name+unit+values | 0.06 | [51, 59, 66, 71, 77, 84, 91, 100, 114] | AF[50,] AM[50,] | N[1177];A[150] |  |  |  | Plasma |  | 25-hydroxyvitamin D [Moles/volume] in Serum or Plasma |
+| 3860 | pt-v |  |  | 910 | 909 | 100% | name | 100 |  |  |  |  |  | Vanadiini | Patient | Free or unconjugated |  |
+| 3861 | s-alaniini | mmol/l | mmol/l | 267 | 245 | 100% | name+unit+values | 0 | [0.279, 0.309, 0.331, 0.345, 0.365, 0.387, 0.412, 0.454, 0.496] | AF[0.2,0.58] AM[0.2,0.58] | N[261] |  |  |  | Serum |  | Alanine [Moles/volume] in Serum or Plasma |
+| 3862 | s-ami | mg/l | mg/l | 323 | 87 | 50% | name+unit+values | 0 | [1.3, 1.5, 1.7, 2.3, 2.9, 3.7, 5.6, 8, 14.8] |  | N[50] |  | S -Amikasiini |  | Serum |  | Amikacin [Mass/volume] in Serum or Plasma |
+| 3863 | s-ami |  |  | 326 | 56 | 50% | name | 100 |  |  | N[49] |  | S -Amikasiini |  | Serum |  | Amikacin [Mass/volume] in Serum or Plasma |
+| 3864 | s-b12-vit | pmol/l | pmol/l | 101930 | 59920 | 97% | name+unit+values | 0.07 | [231, 281, 322, 362, 406, 456, 520, 611, 782] | AF[145,570] AM[145,570] MF[140,652] MM[138,652] | N[19733];A[16489];AA[30];L[353];H[6530] |  | S -B12-vitamiini |  | Serum | Vitamin | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
+| 3865 | s-b12-vit |  |  | 3375 | 2962 | 3% | name | 100 |  | AF[145,652] AM[145,652] | N[61];A[772];L[169];H[92] | ABOVE 23%, BELOW 8% | S -B12-vitamiini |  | Serum | Vitamin | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
+| 3866 | s-b12-vitamiini | pmol/l | pmol/l | 1030 | 946 | 96% | name+unit+values | 0.39 | [231, 289, 329, 371, 424, 490, 565, 681, 862] | AF[180,700] AM[145,570] | N[115];A[291];H[20] |  |  |  | Serum |  | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
+| 3867 | s-b6-vit | nmol/l | nmol/l | 623 | 550 | 95% | name+unit+values | 0 | [39, 61, 76, 88, 102, 119, 148, 202, 338] | AF[51,183] AM[51,183] | N[86];A[190];H[39] |  | S -B6-vitamiini |  | Serum | Vitamin | Pyridoxal phosphate [Moles/volume] in Serum or Plasma |
+| 3868 | s-d-1,25 | pmol/l | pmol/l | 5788 | 4851 | 87% | name+unit+values | 0.03 | [55, 72, 86, 96, 107, 118, 130, 146, 170] | AF[48,190] AM[48,190] MF[48,190] MM[48,190] | N[1703];A[500];L[93];H[75] |  | S -D-vitamiini-1,25-OH |  | Serum |  | Calcitriol [Moles/volume] in Serum or Plasma |
+| 3869 | s-d-1,25 |  |  | 846 | 751 | 13% | name+values | 14.3 | [54, 70, 82, 94, 103, 114, 125, 142, 168] | AF[48,190] AM[48,190] | N[46];A[106];L[15] | BELOW 3% | S -D-vitamiini-1,25-OH |  | Serum |  | Calcitriol [Moles/volume] in Serum or Plasma |
+| 3870 | s-d-25 | nmol/l | nmol/l | 441144 | 183517 | 99% | name+unit+values | 0.01 | [47, 56, 63, 70, 76, 83, 90, 101, 117] | AF[50,] AM[50,] MF[50,] MM[50,] | N[156653];A[27932];L[32700];H[906] |  | S -D-vitamiini-25-OH |  | Serum |  | 25-hydroxyvitamin D [Moles/volume] in Serum or Plasma |
+| 3871 | s-d-25 |  |  | 5601 | 4920 | 1% | name | 100 |  | AF[50,] AM[50,] MF[50,] MM[50,] | N[98];A[408];L[105] | ABOVE <1%, BELOW 4% | S -D-vitamiini-25-OH |  | Serum |  | 25-hydroxyvitamin D [Moles/volume] in Serum or Plasma |
+| 3872 | s-d-vitamiini-25-oh | nmol/l | nmol/l | 10069 | 6741 | 99% | name+unit+values | 0.02 | [49, 59, 67, 73, 79, 85, 93, 103, 120] | AF[50,] AM[50,] MF[50,] MM[50,] | N[2204];A[897];L[159] |  |  |  | Serum |  | 25-hydroxyvitamin D [Moles/volume] in Serum or Plasma |
+| 3873 | s-d-vitamiini-oh | nmol/l | nmol/l | 337 | 317 | 100% | name+unit+values | 0 | [43, 56, 64, 72, 78, 88, 94, 103, 126] |  | N[286];L[51] |  |  |  | Serum |  | 25-hydroxyvitamin D [Moles/volume] in Serum or Plasma |
+| 3874 | s-d2-25 | nmol/l | nmol/l | 143 | 104 | 23% | name+unit+values | 0 | [10, 11, 12, 14, 16, 18, 21, 26, 34] |  | N[34] |  | S -D2-vitamiini-25-OH |  | Serum |  | 25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
+| 3875 | s-d2-25 |  |  | 478 | 342 | 77% | name | 100 |  |  | N[136] | BELOW 77% | S -D2-vitamiini-25-OH |  | Serum |  | 25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
+| 3876 | s-d3-25 | nmol/l | nmol/l | 2314 | 1510 | 93% | name+unit+values | 0 | [41, 52, 59, 66, 72, 78, 85, 93, 108] |  | N[494] |  | S -D3-vitamiini-25-OH |  | Serum |  | 25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma |
+| 3877 | s-d3-25 |  |  | 184 | 167 | 7% | name+values | 53.26 | [44, 51, 58, 64, 70, 76, 85, 91, 101] | AF[20,100] AM[20,100] |  |  | S -D3-vitamiini-25-OH |  | Serum |  | 25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma |
+| 3878 | s-valiini | mmol/l | mmol/l | 267 | 245 | 100% | name+unit+values | 0 | [0.189, 0.204, 0.214, 0.224, 0.233, 0.245, 0.254, 0.278, 0.31] | AF[0.13,0.31] AM[0.13,0.31] | N[245];H[22] |  |  |  | Serum |  | Valine [Moles/volume] in Serum or Plasma |
 

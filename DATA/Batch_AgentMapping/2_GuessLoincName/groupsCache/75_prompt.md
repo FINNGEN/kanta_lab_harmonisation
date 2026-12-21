@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,22 +158,27 @@ Here is group 75 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3484 | bakteeri,viljely1(anaerobi-sekäaerobiviljelysekävärjäys) |  |  | 1174 | 618 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3485 | bakteeri,viljely1,syvämärkänäyte(anaerobi+aerobi) |  |  | 1146 | 610 | 100% | name | 100 |  |  | A[362] |  |  |  |  |  |
-| 3486 | bakteeri,viljely2(aerobiviljely) |  |  | 535 | 366 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3487 | bakteeri,viljely2,pinnallinenmärkänäyte(aerobi) |  |  | 985 | 578 | 100% | name | 100 |  |  | A[371] |  |  |  |  |  |
-| 3488 | ca-baktvi |  |  | 1648 | 1207 | 100% | name | 100 |  |  | A[118] | NEG 20% | Ca-Bakteeri, viljely suonikanyylista |  |  |  |
-| 3489 | f-baktvi1 |  |  | 33380 | 26722 | 100% | name | 100 |  |  | N[3211];A[200] | NEG 21% | F -Bakteeri, viljely 1 (Salmonella, Shigella, Yersinia, Campylobacter) |  | Feces |  |
-| 3490 | f-baktvi2 |  |  | 739 | 656 | 100% | name | 100 |  |  | N[140];A[12] | NEG 1% | F -Bakteeri, viljely 2 (Clostridium difficile, Staphylococcus aureus, candida) |  | Feces |  |
-| 3491 | f-baktvi3 |  |  | 1454 | 1377 | 100% | name | 100 |  |  | N[111];A[56] | NEG 7% | F -Bakteeri, viljely 3 (viljely 1 + Bacillus cereus, Clostridium perfringens, Staphylococcus aureus) |  | Feces |  |
-| 3492 | pd-baktvi |  |  | 980 | 268 | 100% | name | 100 |  |  | N[119];A[81] | NEG 18% | Pd-Bakteeri, viljely peritoneaalidialyysinesteestä |  | Peritoneal dialysis fluid |  |
-| 3493 | pu-bakteeri,viljely1(anaerobi+aerobiviljely, |  |  | 1767 | 1009 | 100% | name | 100 |  |  | N[99];A[814] |  |  |  | Pus |  |
-| 3494 | pu-bakteeri,viljely1(anaerobi-jaaerobiviljelysekävärjäys) |  |  | 634 | 364 | 100% | name | 100 |  |  |  |  |  |  | Pus |  |
-| 3495 | pu-bakteeri,viljely1(punk,kudos,ymsyvät) |  |  | 919 | 556 | 100% | name | 100 |  |  |  | NEG 7% |  |  | Pus |  |
-| 3496 | pu-bakteeri,viljely2(aerobiviljely) |  |  | 704 | 487 | 100% | name | 100 |  |  |  |  |  |  | Pus |  |
-| 3497 | pu-bakteeri,viljely2(aerobiviljely,pintamärkä) |  |  | 2496 | 1752 | 100% | name | 100 |  |  | N[163];A[643] | NEG <1% |  |  | Pus |  |
-| 3498 | pu-bakteeri,viljely2(pintamärkä,iho,ym) |  |  | 912 | 627 | 100% | name | 100 |  |  |  | NEG 2% |  |  | Pus |  |
-| 3499 | pu-baktvi1 |  |  | 140459 | 67343 | 100% | name | 100 |  |  | N[17244];A[18979] | POS <1%, NEG 5% | Pu-Bakteeri, viljely 1 (anaerobi + aerobiviljely, syvämärkä) |  | Pus |  |
-| 3500 | pu-baktvi2 |  |  | 102865 | 57148 | 100% | name | 100 |  |  | N[11446];A[19581] | POS <1%, NEG 2% | Pu-Bakteeri, viljely 2 (aerobiviljely, pintamärkä) |  | Pus |  |
-| 3501 | u-bakteeri,viljelytk(suupohja,kuusiokunnat,jik) |  |  | 1415 | 618 | 100% | name | 100 |  |  |  | NEG 8% |  |  | Urine |  |
+| 3313 | ab-veion |  |  | 1783 | 564 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3314 | ab-vekaasl |  |  | 48521 | 10011 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3315 | ab-vekaast |  |  | 355 | 273 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3316 | ab-vekael3 |  |  | 155 | 73 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3317 | ab-vekaion |  |  | 2435 | 1071 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3318 | ab-vekapkt |  |  | 1226 | 582 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3319 | cb-veion |  |  | 8955 | 4963 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 3320 | cb-vekaasl |  |  | 314 | 109 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 3321 | cb-vekacg4 |  |  | 276 | 246 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 3322 | cb-vekaos |  |  | 135 | 100 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 3323 | cb-vekapak |  |  | 3149 | 1982 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 3324 | cb-vekapkt |  |  | 467 | 276 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 3325 | mb-vekaion |  |  | 2607 | 51 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3326 | vb-veion |  |  | 160 | 50 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
+| 3327 | vb-veionos |  |  | 959 | 712 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
+| 3328 | vb-vekaasl |  |  | 20214 | 6708 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
+| 3329 | vb-vekaast |  |  | 10980 | 4562 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
+| 3330 | vb-vekacg4 |  |  | 929 | 723 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
+| 3331 | vb-vekaion |  |  | 16754 | 5393 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
+| 3332 | vb-vekalab |  |  | 190 | 112 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
+| 3333 | vb-vekapkt |  |  | 1489 | 752 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
+| 3334 | vekapak1 |  |  | 306782 | 25977 | 100% | name | 100 |  |  | N[216700] |  |  |  |  |  |
+| 3335 | vekapak4 |  |  | 1936 | 51 | 100% | name | 100 |  |  | N[946] |  |  |  |  |  |
 

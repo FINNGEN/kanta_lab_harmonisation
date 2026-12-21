@@ -1,0 +1,670 @@
+{
+  "rows": [
+    {
+      "row_id": 10310,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 Ag bcs cv19ag2 and LongName mariPOC SARS-CoV-2 ; [Presence] bcs pos_neg_p NEG 78% and value_missing_p 100 ; in Respiratory system specimen bcs mariPOC SARS-CoV-2 antigen test targets respiratory specimens though no specimen stated in code ; by Rapid immunoassay bcs LongName mariPOC platform",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Upper respiratory specimen is the typical swab site for mariPOC SARS-CoV-2, though the code does not state upper vs general respiratory."
+        }
+      ]
+    },
+    {
+      "row_id": 10311,
+      "omop_concept_id": "36033643",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 Ag panel bcs cv19ag3 (3-analyte COVID/flu code) and LongName mariPOC Quick Flu+ ; in Upper respiratory specimen bcs respiratory antigen panel though specimen not stated in code ; by Rapid immunoassay bcs LongName mariPOC Quick Flu+",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "646531",
+          "reason": "mariPOC Quick Flu+ can include RSV in addition to Influenza A/B and SARS-CoV-2, though this candidate is out of target and narrows specimen to Nose."
+        },
+        {
+          "omop_concept_id": "36031949",
+          "reason": "Covers SARS-CoV+SARS-CoV-2 rather than SARS-CoV-2 specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 10312,
+      "omop_concept_id": "40762143",
+      "omop_concept_name": "Chromosome analysis.interphase [Interpretation] in Specimen by FISH Narrative",
+      "reasoning": "Chromosome analysis.interphase bcs hematologisenpotilaandiagnoosivaiheenfish-tutkimus (interphase assumed for diagnostic FISH) ; [Interpretation] bcs test_outcome N[28] and narrative clinical FISH report ; in Specimen bcs leading hyphen states no specimen ; by FISH Narrative bcs fish-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760911",
+          "reason": "Hematological diagnosis FISH is typically performed on Blood or Marrow, though the code itself specifies no specimen."
+        },
+        {
+          "omop_concept_id": "40765108",
+          "reason": "Could be represented as a generic FISH chromosome analysis panel if multiple probes are reported separately."
+        }
+      ]
+    },
+    {
+      "row_id": 10313,
+      "omop_concept_id": "3965092",
+      "omop_concept_name": "Nannizzia gypsea DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Nannizzia gypsea DNA bcs nannizziagypsea and nh (nucleic acid) ; [Presence] bcs suffix o, value_missing_p 100, and test_outcome N[33] ; in Specimen bcs leading hyphen states no specimen ; by NAA with probe detection bcs nh",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10314,
+      "omop_concept_id": "3965975",
+      "omop_concept_name": "Dermatophytes DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Dermatophytes DNA bcs pan-dermatofyytit and nukl ; [Presence] bcs pos_neg_p POS 52% and value_missing_p 100 ; in Specimen bcs leading hyphen states no specimen ; by NAA with probe detection bcs nukl",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10315,
+      "omop_concept_id": "3965975",
+      "omop_concept_name": "Dermatophytes DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Dermatophytes DNA bcs pan-dermatofyytti and nh ; [Presence] bcs suffix o and pos_neg_p POS 4%, NEG 48% ; in Specimen bcs leading hyphen states no specimen ; by NAA with probe detection bcs nh",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10316,
+      "omop_concept_id": "3965179",
+      "omop_concept_name": "Scopulariopsis brevicaulis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Scopulariopsis brevicaulis DNA bcs scopulariopsisbrevicaulis and nh ; [Presence] bcs suffix o, value_missing_p 100, and test_outcome N[33] ; in Specimen bcs leading hyphen states no specimen ; by NAA with probe detection bcs nh",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10317,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches alcoholic liver disease risk (alkoholimaksasairausriski); candidates only include liver fibrosis, liver steatosis, nonalcoholic steatohepatitis, or alcohol intake panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10318,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches alcoholic liver disease risk comparison (alkoholimaksasairausriski,vertailu); candidates only include liver fibrosis, liver steatosis, nonalcoholic steatohepatitis, or alcohol intake panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10319,
+      "omop_concept_id": "3000788",
+      "omop_concept_name": "Lamellar bodies [#/volume] in Amniotic fluid",
+      "reasoning": "Lamellar bodies bcs am-lamel and LongName Am-Lamellaarikappaleet ; [#/volume] bcs UNIT e9/l and value_deciles [8..62] ; in Amniotic fluid bcs prefix am- and prefix_meaning Amniotic fluid",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10320,
+      "omop_concept_id": "3030728",
+      "omop_concept_name": "Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative",
+      "reasoning": "Chromosome analysis.interphase bcs b-fishhem and LongName Hematologinen fluoresenssi in situ hybridisaatio ; [Interpretation] bcs narrative clinical FISH report ; in Blood bcs prefix b-, prefix_meaning Blood, and LongName veri ; by FISH Narrative bcs fish and LongName fluoresenssi in situ hybridisaatio",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765086",
+          "reason": "Could be a FISH interphase panel if multiple probe results are reported under this code."
+        }
+      ]
+    },
+    {
+      "row_id": 10321,
+      "omop_concept_id": "40765089",
+      "omop_concept_name": "Chromosome analysis panel - Blood by G-banded",
+      "reasoning": "Chromosome analysis panel bcs peruskaryotyypinmaaritys (basic karyotype determination) ; in Blood bcs prefix b- and prefix_meaning Blood ; by G-banded bcs standard cytogenetic karyotyping though banding method not explicitly stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765098",
+          "reason": "Code has test_outcome N[38] and value_missing_p 100, which could match a single overall qualitative interpretation without specimen."
+        },
+        {
+          "omop_concept_id": "46236024",
+          "reason": "Generic cytogenetics associated observations panel, though broader specimen (Blood or Tissue)."
+        }
+      ]
+    },
+    {
+      "row_id": 10322,
+      "omop_concept_id": "3029715",
+      "omop_concept_name": "Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative",
+      "reasoning": "Chromosome analysis.interphase bcs bm-fish (interphase standard for routine diagnostic FISH) ; [Interpretation] bcs test_outcome N[241] and value_missing_p 100 ; in Bone marrow bcs prefix bm- and prefix_meaning Bone marrow (ignoring analyte_meaning from urine code) ; by FISH Narrative bcs fish",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10323,
+      "omop_concept_id": "3029715",
+      "omop_concept_name": "Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative",
+      "reasoning": "Chromosome analysis.interphase bcs bm-fishhem and LongName Hematologinen fluoresenssi in situ hybridisaatio ; [Interpretation] bcs narrative FISH result ; in Bone marrow bcs prefix bm-, prefix_meaning Bone marrow, and LongName luuydin ; by FISH Narrative bcs fish and LongName fluoresenssi in situ hybridisaatio",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10324,
+      "omop_concept_id": "738874",
+      "omop_concept_name": "Bronchodilatation test",
+      "reasoning": "Bronchodilatation test bcs brdil and LongName Bronkodilaatiokoe, spirometria tai PEF ; OMOP Extension concept chosen because no LOINC candidate covers the bronchodilation test as a whole",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493450",
+          "reason": "LOINC Pulmonary function test panel, though it omits the bronchodilation challenge qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 10325,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches docratessytostaattirutiinit1, a local clinic-specific chemotherapy routine lab panel; candidate chemotherapy concepts are timestamps, treatment concepts, or tumor effectiveness panels.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10326,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte bcs redcelldistributionwidth and prefix e- ; [DistWidth] bcs distributionwidth, UNIT %, value_deciles [12.6..16.7], and reference_ranges AF[,15] ; in Red Blood Cells bcs prefix e- and prefix_meaning Erythrocyte",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10327,
+      "omop_concept_id": "3030793",
+      "omop_concept_name": "Esophageal manometry study",
+      "reasoning": "Esophageal manometry study bcs eso-pai and LongName Esofaguksen ja kardian painemittaus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4049641",
+          "reason": "SNOMED Esophageal manometry has 28,870 records, though LOINC is preferred when a LOINC candidate fits."
+        }
+      ]
+    },
+    {
+      "row_id": 10328,
+      "omop_concept_id": "4036125",
+      "omop_concept_name": "Inhalation bronchial challenge testing",
+      "reasoning": "Inhalation bronchial challenge testing bcs hengalp and LongName Hengityksen allergeenialtistus (spirometria tai PEF) ; SNOMED concept chosen because no LOINC candidate covers bronchial inhalation provocation testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4064734",
+          "reason": "SNOMED Bronchial provocation test has higher record_count (159,060) though does not state inhalation."
+        }
+      ]
+    },
+    {
+      "row_id": 10329,
+      "omop_concept_id": "4091112",
+      "omop_concept_name": "Histamine challenge",
+      "reasoning": "Histamine challenge bcs histamp and LongName Histamiinialtistuskoe, keuhkoputket ; SNOMED concept chosen because no LOINC candidate covers histamine bronchial provocation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4064734",
+          "reason": "Broader SNOMED Bronchial provocation test with 159,060 records, though omits histamine."
+        }
+      ]
+    },
+    {
+      "row_id": 10330,
+      "omop_concept_id": "36305393",
+      "omop_concept_name": "Pure tone threshold audiometry panel",
+      "reasoning": "Pure tone threshold audiometry panel bcs ilmajohtotarv.luujohto (air conduction threshold, bone conduction if needed)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4069408",
+          "reason": "SNOMED Basic pure tone audiometry, air and bone explicitly names both air and bone conduction."
+        }
+      ]
+    },
+    {
+      "row_id": 10331,
+      "omop_concept_id": "36305393",
+      "omop_concept_name": "Pure tone threshold audiometry panel",
+      "reasoning": "Pure tone threshold audiometry panel bcs ilmajohtotarv.luujohto,kuulontutkija (air conduction threshold, bone conduction if needed, performed by audiometrist)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4069408",
+          "reason": "SNOMED Basic pure tone audiometry, air and bone explicitly names both air and bone conduction."
+        }
+      ]
+    },
+    {
+      "row_id": 10332,
+      "omop_concept_id": "3039150",
+      "omop_concept_name": "Biopsy [Interpretation] in Specimen Narrative",
+      "reasoning": "Biopsy [Interpretation] bcs kohdunlimakalvonhistologinentutkimus (histological tissue examination) ; in Specimen Narrative bcs endometrium-specific non-cancer histology LOINC not in candidates so generalized to Specimen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768796",
+          "reason": "Uterus Pathology biopsy report captures the uterus organ, though it is a document report rather than an interpretation and has 0 records."
+        },
+        {
+          "omop_concept_id": "4154953",
+          "reason": "SNOMED Histopathology interpretation matches histology specifically without specifying specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 10333,
+      "omop_concept_id": "3039150",
+      "omop_concept_name": "Biopsy [Interpretation] in Specimen Narrative",
+      "reasoning": "Biopsy [Interpretation] bcs kohdunlimakalvonhistologisenmateriaalintutkimus and test_outcome N[9];A[10] ; in Specimen Narrative bcs no non-cancer endometrial histology LOINC in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768796",
+          "reason": "Uterus Pathology biopsy report captures the uterus organ, though it is a report concept."
+        },
+        {
+          "omop_concept_id": "4154953",
+          "reason": "SNOMED Histopathology interpretation matches histological examination."
+        }
+      ]
+    },
+    {
+      "row_id": 10334,
+      "omop_concept_id": "3039150",
+      "omop_concept_name": "Biopsy [Interpretation] in Specimen Narrative",
+      "reasoning": "Biopsy [Interpretation] bcs kohdunlimakalvonkudosnayte (endometrial tissue sample) ; in Specimen Narrative bcs no non-cancer endometrial histology LOINC in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768796",
+          "reason": "Uterus Pathology biopsy report captures the uterus organ."
+        },
+        {
+          "omop_concept_id": "4154953",
+          "reason": "SNOMED Histopathology interpretation matches histology."
+        }
+      ]
+    },
+    {
+      "row_id": 10335,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Administrative consultation request to a specialist physician (konsultaatiopyyntoerikoislaakarille), not a laboratory test or measurement, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10336,
+      "omop_concept_id": "3051296",
+      "omop_concept_name": "Copper [Moles/volume] in Red Blood Cells",
+      "reasoning": "Copper bcs kupari ; [Moles/volume] bcs UNIT umol/l and value_deciles [8.2..10.9] ; in Red Blood Cells bcs punasolun",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10337,
+      "omop_concept_id": "36304928",
+      "omop_concept_name": "Liver fibrosis interpretation in Serum Qualitative",
+      "reasoning": "Liver fibrosis interpretation bcs maksanfibroosijakirroosiriski ; in Serum bcs standard serum biomarker algorithm though no specimen stated in code ; Qualitative bcs value_missing_p 100 and test_outcome N[4331];A[1466]",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10338,
+      "omop_concept_id": "4091113",
+      "omop_concept_name": "Methacholine challenge",
+      "reasoning": "Methacholine challenge bcs metak-p and LongName Metakoliinialtistuskoe, keuhkoputket ; SNOMED concept chosen because no LOINC candidate covers methacholine bronchial provocation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4064734",
+          "reason": "Broader SNOMED Bronchial provocation test with 159,060 records, though omits methacholine."
+        }
+      ]
+    },
+    {
+      "row_id": 10339,
+      "omop_concept_id": "3025662",
+      "omop_concept_name": "Manual Differential panel - Blood",
+      "reasoning": "Manual Differential panel bcs mikroskooppidiffi (microscopic leukocyte differential) and test_outcome N[39] ; in Blood bcs standard blood smear differential though no specimen prefix in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10340,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches the combined needlestick panel (neulanpistopaketti(kohde), typically HIV, HBV, and HCV); candidates only include separate HIV, HBV, or HCV panels or a prenatal HBV+HCV panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10341,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches the combined needlestick panel (neulanpistopaketti(kohde)pyydaerikseenp-alat); candidates only include separate HIV, HBV, or HCV panels or a prenatal HBV+HCV panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10342,
+      "omop_concept_id": "44786875",
+      "omop_concept_name": "Dabigatran [Mass/volume] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Dabigatran bcs p-dabi-ta and LongName Dabigatraani ; [Mass/volume] bcs UNIT ug/l and value_deciles [35..231] ; in Platelet poor plasma bcs prefix p- and coagulation testing ; by Coagulation assay bcs LongName estovaikutus trombiiniaikaan (thrombin time inhibition)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10343,
+      "omop_concept_id": "3001501",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood by Glucometer",
+      "reasoning": "Glucose bcs omagluk and potilasmittaringlukoosi ; [Moles/volume] bcs standard Finnish glucose reporting in mmol/l though no unit/values in row ; in Capillary blood bcs patient home glucometer uses capillary blood despite plasma-calibrated p- prefix ; by Glucometer bcs potilasmittaringlukoosi",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "35609594",
+          "reason": "SNOMED Blood glucose concentration using glucometer avoids specifying capillary blood over plasma, though it is non-LOINC and lacks unit/property."
+        },
+        {
+          "omop_concept_id": "43055143",
+          "reason": "Glucose [Moles/volume] in Blood by Automated test strip avoids capillary vs plasma conflict, though omits glucometer."
+        }
+      ]
+    },
+    {
+      "row_id": 10344,
+      "omop_concept_id": "3004248",
+      "omop_concept_name": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sex hormone binding globulin bcs p-shbg and analyte_meaning Sukupuolihormoneja sitova globuliini ; [Moles/volume] bcs UNIT nmol/l, value_deciles [18..64], and reference_ranges AM[18,54] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10345,
+      "omop_concept_id": "3004248",
+      "omop_concept_name": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sex hormone binding globulin bcs p-shbg and analyte_meaning Sukupuolihormoneja sitova globuliini ; [Moles/volume] bcs value_deciles [17..71] and reference_ranges AF[32,128] AM[21,77] matching nmol/l ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10346,
+      "omop_concept_id": "3004248",
+      "omop_concept_name": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sex hormone binding globulin bcs p-sukupuolihormonejasitovaglobuliini ; [Moles/volume] bcs UNIT nmol/l, value_deciles [16..81], and reference_ranges AM[18,54] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10347,
+      "omop_concept_id": "3001501",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood by Glucometer",
+      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs UNIT mmol/l and value_deciles [5.9..9.7] ; in Capillary blood bcs ihopisto (skin puncture) ; by Glucometer bcs potilasmittari",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10348,
+      "omop_concept_id": "3001501",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood by Glucometer",
+      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs standard Finnish glucose reporting in mmol/l though unit absent in row ; in Capillary blood bcs ihopisto (skin puncture) ; by Glucometer bcs potilasmittari",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10349,
+      "omop_concept_id": "1091284",
+      "omop_concept_name": "Glucose [Moles/volume] in Interstitial fluid",
+      "reasoning": "Glucose bcs potilasmittaringlukoosi ; [Moles/volume] bcs UNIT mmol/l and value_deciles [5.6..13.7] ; in Interstitial fluid bcs sensori (CGM interstitial sensor)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10350,
+      "omop_concept_id": "1091284",
+      "omop_concept_name": "Glucose [Moles/volume] in Interstitial fluid",
+      "reasoning": "Glucose bcs potilasmittaringlukoosi ; [Moles/volume] bcs standard Finnish glucose reporting in mmol/l though unit absent in row ; in Interstitial fluid bcs sensori (CGM interstitial sensor)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10351,
+      "omop_concept_id": "738874",
+      "omop_concept_name": "Bronchodilatation test",
+      "reasoning": "Bronchodilatation test bcs pt-brdil and analyte_meaning Bronkodilaatiokoe, spirometria tai PEF ; OMOP Extension concept chosen because no LOINC candidate covers the bronchodilation test as a whole",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493450",
+          "reason": "LOINC Pulmonary function test panel, though it omits the bronchodilation challenge qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 10352,
+      "omop_concept_id": "3030243",
+      "omop_concept_name": "Pathologist interpretation of Specimen tests",
+      "reasoning": "Pathologist interpretation bcs konsultaatiopyyntokliinikolta,valmisnayte and test_outcome A[95] (clinician consultation on prepared pathology specimen) ; of Specimen tests bcs valmisnayte",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765106",
+          "reason": "Diagnostic impression [Interpretation] in Specimen Narrative is another general pathology interpretation concept with 115,300 records."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The code is phrased as an administrative consultation request from a clinician rather than the pathology result itself."
+        }
+      ]
+    },
+    {
+      "row_id": 10353,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Therapeutic procedure (pt-magneettistimulaatiohoito, transcranial magnetic stimulation therapy), not a laboratory measurement, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10354,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Therapeutic procedure (pt-vaativainhalaatiohoito, demanding inhalation therapy), not a laboratory measurement, and no candidate matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10355,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte bcs redcelldistributionwidth ; [DistWidth] bcs distributionwidth, UNIT %, value_deciles [12..14], and reference_ranges AF[,15] AM[,14] ; in Red Blood Cells bcs redcell",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10356,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches branched-chain amino acids sum (s-haaraketjuistenaminohappojen(leusiini+isole, value_deciles [0.331..0.553] mmol/l); candidates only offer total Amino acids (incompatible concentration range) or individual leucine, isoleucine, and valine.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10357,
+      "omop_concept_id": "3017762",
+      "omop_concept_name": "Acid phosphatase tartrate resistant [Enzymatic activity/volume] in Serum",
+      "reasoning": "Acid phosphatase tartrate resistant bcs s-hfostr and LongName Hapan fosfataasi, tartraattiresistentti 5b ; [Enzymatic activity/volume] bcs UNIT u/l and value_deciles [1.48..4.2] ; in Serum bcs prefix s-, prefix_meaning Serum, and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10358,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches the combined needlestick exposure panel (s-neulanpisto,altistunut, typically HIV, HBV, and HCV); candidates only include separate HIV, HBV, or HCV panels or a prenatal HBV+HCV panel.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10359,
+      "omop_concept_id": "3004248",
+      "omop_concept_name": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sex hormone binding globulin bcs s-shbg and LongName Sukupuolihormoneja sitova globuliini ; [Moles/volume] bcs UNIT nmol/l, value_deciles [17..65], and reference_ranges AF[26,128] AM[18,71] ; in Serum or Plasma bcs prefix s-, prefix_meaning Serum, and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10360,
+      "omop_concept_id": "3004248",
+      "omop_concept_name": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sex hormone binding globulin bcs s-shbg and LongName Sukupuolihormoneja sitova globuliini ; [Moles/volume] bcs reference_ranges AM[11,48] matching nmol/l ; in Serum or Plasma bcs prefix s-, prefix_meaning Serum, and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10361,
+      "omop_concept_id": "3004248",
+      "omop_concept_name": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sex hormone binding globulin bcs s-sukupuolihormonejasitovaglobuliini ; [Moles/volume] bcs UNIT nmol/l, value_deciles [16..65], and reference_ranges AF[26,110] AM[15,48] ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10362,
+      "omop_concept_id": "3032674",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs salmonellaakteerinho (typo for salmonellabakteerinho) and nh ; [Presence] bcs suffix o and pos_neg_p NEG 97% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10363,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs seeruminkokonais-iga-pitoisuusphadiaprimella ; [Mass/volume] bcs pitoisuus (concentration) and standard Finnish reporting of serum IgA in g/l though unit absent in row ; in Serum or Plasma bcs seerumin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3047712",
+          "reason": "Phadia Prime total IgA assays can occasionally be reported in arbitrary units (U/L or kU/L) rather than mass/volume."
+        }
+      ]
+    },
+    {
+      "row_id": 10364,
+      "omop_concept_id": "3007164",
+      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
+      "reasoning": "IgA bcs seeruminkokonaisiga-pitoisuusphadiaprimella ; [Mass/volume] bcs pitoisuus (concentration) and standard Finnish reporting of serum IgA in g/l though unit absent in row ; in Serum or Plasma bcs seerumin",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3047712",
+          "reason": "Phadia Prime total IgA assays can occasionally be reported in arbitrary units (U/L or kU/L) rather than mass/volume."
+        }
+      ]
+    },
+    {
+      "row_id": 10365,
+      "omop_concept_id": "3004248",
+      "omop_concept_name": "Sex hormone binding globulin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sex hormone binding globulin bcs sukupuolihormonejasitovaglobuliini ; [Moles/volume] bcs UNIT nmol/l, value_deciles [16..60], and reference_ranges AM[14,71] ; in Serum or Plasma bcs standard specimen for SHBG though no prefix in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10366,
+      "omop_concept_id": "40762143",
+      "omop_concept_name": "Chromosome analysis.interphase [Interpretation] in Specimen by FISH Narrative",
+      "reasoning": "Chromosome analysis.interphase bcs ts-fish (interphase standard for tissue paraffin FISH) ; [Interpretation] bcs test_outcome N[60] and value_missing_p 100 ; in Specimen bcs prefix ts- (Tissue) generalized to Specimen as no general tissue FISH interpretation LOINC in candidates (ignoring urine analyte_meaning) ; by FISH Narrative bcs fish",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40765108",
+          "reason": "Chromosome analysis panel by FISH has 86,190 records if reported as a panel rather than a narrative interpretation."
+        }
+      ]
+    },
+    {
+      "row_id": 10367,
+      "omop_concept_id": "3039150",
+      "omop_concept_name": "Biopsy [Interpretation] in Specimen Narrative",
+      "reasoning": "Biopsy [Interpretation] bcs ts-kohdunlimakalvonhistologisenmateriaalintutkimus and test_outcome N[37] ; in Specimen Narrative bcs prefix ts- (Tissue) generalized to Specimen as no non-cancer endometrial histology LOINC in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768796",
+          "reason": "Uterus Pathology biopsy report captures the uterus organ, though it is a report concept with 0 records."
+        },
+        {
+          "omop_concept_id": "4154953",
+          "reason": "SNOMED Histopathology interpretation matches histological examination."
+        }
+      ]
+    },
+    {
+      "row_id": 10368,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No LOINC measurement/interpretation candidate covers general tissue in situ hybridization (ts-pad-ish, LongName Ts-Kudosnayte, in situ-hybridisaatiotutkimus); candidates are either narrow chromosomal FISH, single-marker tissue tests, or CPT4 billing procedure codes.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10369,
+      "omop_concept_id": "3039150",
+      "omop_concept_name": "Biopsy [Interpretation] in Specimen Narrative",
+      "reasoning": "Biopsy [Interpretation] bcs ts-padendo and LongName Ts-Kohdun limakalvon histologisen materiaalin tutkimus (UNIT form is a text-format placeholder) ; in Specimen Narrative bcs prefix ts- (Tissue) generalized to Specimen as no non-cancer endometrial histology LOINC in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768796",
+          "reason": "Uterus Pathology biopsy report captures the uterus organ, though it is a report concept."
+        },
+        {
+          "omop_concept_id": "4154953",
+          "reason": "SNOMED Histopathology interpretation matches histological examination."
+        }
+      ]
+    },
+    {
+      "row_id": 10370,
+      "omop_concept_id": "3039150",
+      "omop_concept_name": "Biopsy [Interpretation] in Specimen Narrative",
+      "reasoning": "Biopsy [Interpretation] bcs ts-padendo, LongName Ts-Kohdun limakalvon histologisen materiaalin tutkimus, and test_outcome N[2139];A[21];AA[143] ; in Specimen Narrative bcs prefix ts- (Tissue) generalized to Specimen as no non-cancer endometrial histology LOINC in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768796",
+          "reason": "Uterus Pathology biopsy report captures the uterus organ, though it is a report concept."
+        },
+        {
+          "omop_concept_id": "4154953",
+          "reason": "SNOMED Histopathology interpretation matches histological examination."
+        }
+      ]
+    },
+    {
+      "row_id": 10371,
+      "omop_concept_id": "3050126",
+      "omop_concept_name": "Yersinia sp DNA [Identifier] in Specimen by NAA with probe detection",
+      "reasoning": "Yersinia sp DNA bcs yersiniabakteerinho and nh ; [Identifier] bcs closest genus-level Yersinia DNA candidate though suffix o and pos_neg_p NEG 98% indicate [Presence] ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091300",
+          "reason": "Has [Presence] property matching -nho and NEG 98%, though restricts the organism to Yersinia enterocolitica rather than Yersinia sp."
+        }
+      ]
+    }
+  ],
+  "reflection": "Most routine chemistry, hematology, microbiology NAA, and point-of-care glucose rows mapped cleanly in group 240, including `am-lamel` (`3000788`), `kupari,punasolun` (`3051296`), `p-dabi-ta` (`44786875`), `s-hfostr` (`3017762`), `e-redcelldistributionwidth` / `redcelldistributionwidth` (`3002385`), `p-shbg` / `s-shbg` (`3004248`), `potilasmittaringlukoosi,ihopisto` (`3001501`), `potilasmittaringlukoosi,sensori` (`1091284`), dermatophyte/Salmonella/Yersinia NAA tests, and hematological FISH/karyotype tests. Several clear gaps in the candidate list forced rows to remain unmapped: `alkoholimaksasairausriski` (10317, 10318) had no alcoholic liver disease risk concept (only nonalcoholic steatohepatitis or liver fibrosis), the three needlestick exposure panel rows (`neulanpistopaketti` 10340, 10341 and `s-neulanpisto,altistunut` 10358) lacked any combined HIV + HBV + HCV panel, `s-haaraketjuistenaminohappojen(leusiini+isole` (10356) lacked a summed branched-chain amino acids concept, `ts-pad-ish` (10368) lacked a general pathology ISH interpretation LOINC (retrieval returned CPT4 billing codes and chromosomal FISH), and `docratessytostaattirutiinit1` (10325) is a local clinic panel. Three rows (`konsultaatiopyyntöerikoislääkärille`, `pt-magneettistimulaatiohoito`, `pt-vaativainhalaatiohoito`) are non-lab consultation requests or therapies. Note also two recurring retrieval issues: functional lung/manometry tests (`brdil`, `hengalp`, `histamp`, `metak-p`) required non-LOINC (SNOMED or OMOP Extension) concepts because LOINC lacks those procedure-level concepts, and endometrial histology codes (`ts-padendo` etc.) had to fall back to generic `Biopsy [Interpretation] in Specimen Narrative` (`3039150`) because the only endometrium LOINC concepts retrieved were restricted to cytology stains or endometrial cancer specimens."
+}

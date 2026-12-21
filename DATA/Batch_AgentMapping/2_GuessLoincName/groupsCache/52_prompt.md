@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,46 +158,76 @@ Here is group 52 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2390 | -respvt |  |  | 3458 | 2723 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2391 | -rsvvt |  |  | 3458 | 2723 | 100% | name | 100 |  |  | A[92] | POS 3%, NEG 96% |  |  |  |  |
-| 2392 | b-mito |  |  | 1191 | 978 | 100% | name | 100 |  |  | N[12] |  |  |  | Blood |  |
-| 2393 | b-mito. |  |  | 4095 | 3713 | 100% | name | 100 |  |  | N[2343] |  |  |  | Blood |  |
-| 2394 | b-ristaus |  |  | 4487 | 2025 | 100% | name | 100 |  |  | N[2801] | POS 3%, NEG 94% |  |  | Blood |  |
-| 2395 | e-rdv | % | % | 3960 | 1415 | 99% | name+unit+values | 0 | [12.7, 13, 13, 13.8, 14, 14, 15, 15, 17] | AF[0,15] AM[0,14] | N[960];A[1012];H[30] |  |  |  | Erythrocyte |  |
-| 2396 | fp-fe | umol/l | umol/l | 170684 | 63198 | 99% | name+unit+values | 0.03 | [5, 7, 8.7, 10.3, 11.9, 13.6, 15.5, 18, 22] | AF[9,34] AM[9,34] MF[9,34] MM[9,34] | N[49631];A[32146];L[22762];H[1108] |  | fP-Rauta |  | Fasting plasma |  |
-| 2397 | fp-fe |  |  | 1548 | 1267 | 1% | name | 100 |  | AF[9,34] AM[9,34] | N[38];A[19];L[13] | BELOW 2% | fP-Rauta |  | Fasting plasma |  |
-| 2398 | fp-rauta | umol/l | umol/l | 6749 | 3757 | 93% | name+unit+values | 0.03 | [5, 7.1, 9, 10.6, 12.3, 14.2, 16, 18.6, 22.5] | AF[9,34] AM[9,34] | N[404];A[2057];L[84] |  |  |  | Fasting plasma |  |
-| 2399 | fp-rauta |  |  | 543 | 470 | 7% | name+values | 11.05 | [5, 7, 8, 10, 12, 14, 16, 18, 22] | AF[9,34] AM[9,34] | N[328];A[155] |  |  |  | Fasting plasma |  |
-| 2400 | fs-fe | umol/l | umol/l | 44959 | 21495 | 97% | name+unit+values | 0 | [5, 7.5, 9, 11, 13, 15, 17, 20, 24] | AF[9,34] AM[9,34] MF[9,34] MM[9,34] | N[4910];A[11156];L[1320];H[209] |  | fS-Rauta |  | Fasting serum |  |
-| 2401 | fs-fe |  |  | 1241 | 816 | 3% | name+values | 52.86 | [5, 7, 9, 10, 12, 13.4, 15, 18, 23] | AF[9,34] AM[9,34] | N[293];A[344];AA[22];L[32] | BELOW <1% | fS-Rauta |  | Fasting serum |  |
-| 2402 | i-statcl |  |  | 574 | 347 | 93% | name+values | 0 | [96, 99, 100, 101, 102, 103, 104, 105, 107] |  |  |  |  |  |  |  |
-| 2403 | i-statcrea | umol/l | umol/l | 1603 | 781 | 100% | name+unit+values | 0 | [55, 64, 71, 78, 87, 96, 109, 126, 162] |  | N[208] |  |  |  |  |  |
-| 2404 | i-statglu |  |  | 575 | 347 | 93% | name+values | 0.35 | [5.3, 5.6, 5.9, 6.3, 6.6, 6.9, 7.5, 8.4, 10] |  |  |  |  |  |  |  |
-| 2405 | i-stathct |  |  | 1243 | 619 | 89% | name+values | 0.16 | [0.34, 0.37, 0.4, 0.41, 0.43, 0.45, 0.47, 0.52, 40] |  |  |  |  |  |  |  |
-| 2406 | i-statk | mmol/l | mmol/l | 1405 | 668 | 100% | name+unit+values | 0 | [3.3, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.5] |  |  |  |  |  |  |  |
-| 2407 | i-statna | mmol/l | mmol/l | 1409 | 667 | 100% | name+unit+values | 0 | [133, 135, 137, 138, 139, 140, 141, 142, 143] |  |  |  |  |  |  |  |
-| 2408 | i-staturea |  |  | 525 | 329 | 93% | name+values | 0.38 | [3.7, 4.5, 5.2, 6.1, 6.9, 7.8, 8.8, 10.5, 13.5] |  |  |  |  |  |  |  |
-| 2409 | ihopisto | mmol/l | mmol/l | 4295 | 2058 | 49% | name+unit+values | 0 | [5.7, 6.2, 6.7, 7, 7.4, 7.8, 8.3, 9.1, 10.4] |  |  |  |  |  |  |  |
-| 2410 | ihopisto |  |  | 4472 | 3002 | 51% | name+values | 94.92 | [5.4, 6, 6.4, 6.8, 7.1, 7.8, 8.5, 9.5, 11.5] |  |  |  |  |  |  |  |
-| 2411 | ly-tbspota | spot/e6lymfos | spot/e6lymfos | 701 | 660 | 58% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 3, 10] |  | N[260];A[17];H[18] |  |  |  | Lymphocyte |  |
-| 2412 | ly-tbspotb | spot/e6lymfos | spot/e6lymfos | 701 | 660 | 60% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 2, 3, 16] |  | N[252];A[28];H[26] |  |  |  | Lymphocyte |  |
-| 2413 | ly-tbspppd |  |  | 607 | 558 | 52% | name+values | 57 | [0, 9, 19, 32, 59, 96, 132, 198, 330] |  | N[145];H[83] |  |  |  | Lymphocyte |  |
-| 2414 | p-fe | umol/l | umol/l | 2840 | 1754 | 79% | name+unit+values | 0 | [5.5, 7.7, 9.5, 11.2, 13.2, 14.9, 16.9, 19.4, 23.3] | AF[9,34] AM[9,34] MF[9,34] | A[211];L[584];H[45] |  |  | Rauta | Plasma |  |
-| 2415 | p-fe |  |  | 760 | 564 | 21% | name+values | 35.66 | [5.1, 6.8, 8.6, 10, 12.2, 14, 16.4, 19.5, 23.5] |  | L[162];H[13] |  |  | Rauta | Plasma |  |
-| 2416 | p-rvvt-l |  |  | 1905 | 1521 | 100% | name | 100 |  |  | N[34] | POS 6%, NEG 76% |  |  | Plasma |  |
-| 2417 | phadiatop |  |  | 1814 | 1701 | 83% | name+values | 80.71 | [0.5, 0.82, 1.2, 2, 3.6, 6.2, 10, 18, 35] | AF[,0.35] AM[,0.35] MF[,0.35] | N[7];A[360] | ABOVE <1%, BELOW 79% |  |  |  |  |
-| 2418 | rasvat |  |  | 811 | 461 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2419 | rauta | umol/l | umol/l | 4737 | 2896 | 97% | name+unit+values | 0 | [5.2, 7.4, 9.2, 10.9, 12.5, 14.2, 16.1, 18.6, 22.9] | AF[9,34] AM[9,34] MM[5,25] | N[3068];A[127];L[1227];H[91] |  |  |  |  |  |
-| 2420 | resgnsvi |  |  | 2111 | 966 | 100% | name | 100 |  |  |  | NEG 11% |  |  |  |  |
-| 2421 | rsv |  |  | 1507 | 946 | 100% | name | 100 |  |  |  | POS 2%, NEG 98% |  |  |  |  |
-| 2422 | s-hstesto | nmol/l | nmol/l | 613 | 418 | 96% | name+unit+values | 0 | [0.4, 1.5, 6.1, 8.2, 10.6, 12.2, 14.6, 16.8, 22.7] |  | A[96];L[115];H[13] |  |  |  | Serum |  |
-| 2423 | s-pisto1 |  |  | 533 | 426 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2424 | s-pisto2 |  |  | 912 | 358 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2425 | s-rsvcf | titre | titre | 605 | 521 | 58% | name+unit+values | 0 | [8, 8, 8, 8, 8, 16, 16, 32, 32] |  | N[11];H[6] |  |  |  | Serum |  |
-| 2426 | s-tbetot |  |  | 604 | 547 | 87% | name | 100 |  |  | N[53] | POS 3%, NEG 19%, BELOW 71% |  |  | Serum |  |
-| 2427 | s-testo-vl | pmol/l | pmol/l | 1580 | 911 | 81% | name+unit+values | 0 | [89, 124, 145, 163, 183, 203, 230, 266, 334] | AM[190,560] | N[12];A[815] |  |  |  | Serum |  |
-| 2428 | s-testoms | nmol/l | nmol/l | 869 | 572 | 90% | name+unit+values | 0 | [0.4, 0.6, 0.9, 1.2, 1.8, 3.5, 7.3, 11.3, 15.5] | AF[0.4,2] | N[409];A[84];L[118];H[101] |  |  |  | Serum |  |
-| 2429 | testo/shbg |  |  | 667 | 523 | 100% | name+values | 0 | [9.3, 15.3, 23.3, 36.8, 69, 220.6, 343.8, 438, 592.6] | AM[410,1400] | A[244] |  |  |  |  |  |
-| 2430 | ts-resepto |  |  | 1079 | 933 | 100% | name | 100 |  |  | A[74] |  |  |  | Tissue |  |
-| 2431 | u-resist. |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  | Urine |  |
+| 2387 | ab-k | mmol/l | mmol/l | 1089 | 614 | 97% | name+unit+values | 0 | [3.4, 3.6, 3.8, 3.9, 4, 4.1, 4.2, 4.5, 4.8] | AM[3.3,4.8] | A[159] |  |  | Kalium | Arterial blood |  |
+| 2388 | ab-kalium | mmol/l | mmol/l | 656 | 403 | 99% | name+unit+values | 0 | [3.3, 3.5, 3.7, 3.8, 4, 4.1, 4.2, 4.4, 5] |  | L[61];H[80] |  |  |  | Arterial blood |  |
+| 2389 | ab-na | mmol/l | mmol/l | 1125 | 635 | 100% | name+unit+values | 0 | [131, 135, 137, 138, 139, 140, 141, 143, 145] |  | A[439] |  |  | Natrium | Arterial blood | Native preparation |
+| 2390 | ab-natrium | mmol/l | mmol/l | 659 | 404 | 100% | name+unit+values | 0 | [130, 134, 136, 138, 139, 140, 141, 142, 143] |  | L[218];H[45] |  |  |  | Arterial blood |  |
+| 2391 | ap-kalium | mmol/l | mmol/l | 5236 | 2324 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 4, 4.1, 4.2, 4.4, 4.8] | AF[3.4,4.7] AM[3.4,4.7] | N[2583];A[732];L[145];H[140] |  |  |  |  |  |
+| 2392 | ap-natrium | mmol/l | mmol/l | 5198 | 2303 | 100% | name+unit+values | 0 | [132, 135, 136, 137, 138, 139, 140, 141, 143] | AF[137,144] AM[137,144] | N[2132];A[1280];L[524];H[82] |  |  |  |  |  |
+| 2393 | b-k | mmol/l | mmol/l | 60110 | 9453 | 86% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.9, 4, 4.1, 4.2, 4.4, 4.8] | AF[3.5,4.8] AM[3.5,4.8] MF[3.5,4.8] MM[3.5,4.8] | A[11719] |  |  | Kalium | Blood |  |
+| 2394 | b-k |  |  | 9830 | 2074 | 14% | name+values | 94.62 | [3.5, 3.7, 3.9, 4, 4, 4.1, 4.3, 4.4, 4.6] | AF[3.5,4.8] AM[3.5,4.8] MF[3.5,4.8] MM[3.5,4.8] | A[1896] |  |  | Kalium | Blood |  |
+| 2395 | b-kalium | mmol/l | mmol/l | 13294 | 3300 | 99% | name+unit+values | 0 | [3.5, 3.7, 3.8, 4, 4.1, 4.2, 4.4, 4.6, 5.1] | AF[3.5,4.8] AM[3.5,4.8] MF[3.5,4.8] MM[3.5,4.8] | N[3062];A[1962];L[356];H[627] |  |  |  | Blood |  |
+| 2396 | b-kalium |  |  | 192 | 166 | 1% | name+values | 33.33 | [3.6, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.4, 4.6] | AF[3.5,4.8] AM[3.5,4.8] | N[87];A[10] |  |  |  | Blood |  |
+| 2397 | b-na | mmol/l | mmol/l | 60049 | 9401 | 86% | name+unit+values | 0 | [133, 135, 136, 138, 138, 139, 140, 142, 144] | AF[137,144] AM[137,144] MF[137,144] | A[23430] |  |  | Natrium | Blood | Native preparation |
+| 2398 | b-na |  |  | 9831 | 2074 | 14% | name+values | 94.63 | [133, 136, 137, 139, 139, 140, 141, 141, 142] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | A[3113] |  |  | Natrium | Blood | Native preparation |
+| 2399 | b-natrium | mmol/l | mmol/l | 13266 | 3295 | 99% | name+unit+values | 0 | [131, 134, 136, 137, 138, 139, 140, 141, 144] | AF[137,144] AM[137,144] MM[137,144] | N[2207];A[3718];L[1689];H[139] |  |  |  | Blood |  |
+| 2400 | b-natrium |  |  | 195 | 173 | 1% | name+values | 34.36 | [134, 137, 138, 139, 140, 141, 141, 142, 143] | AF[137,144] AM[137,144] | N[78];A[19] |  |  |  | Blood |  |
+| 2401 | di-na | mmol/l | mmol/l | 307 | 48 | 100% | name+unit | 0 |  |  | A[97] |  | Di-Natrium |  | Dialysis fluid | Native preparation |
+| 2402 | du-ca | mmol | mmol/24h | 14429 | 8046 | 88% | name+unit+values | 0.08 | [1.77, 2.76, 3.64, 4.5, 5.4, 6.31, 7.4, 8.7, 10.71] | AF[1.3,6.5] AM[1.3,6.5] MF[1.3,6.5] | N[1703];A[4628];L[210];H[1334] |  | dU-Kalsium |  | 24-hour urine |  |
+| 2403 | du-ca | mmol/24h | mmol/24h | 208 | 156 | 1% | name+unit+values | 0 | [1.72, 2.94, 3.61, 4.41, 5.44, 6.5, 7.7, 9.1, 10.8] | AF[2.5,7.5] | N[17];A[46];L[14];H[34] |  | dU-Kalsium |  | 24-hour urine |  |
+| 2404 | du-ca |  |  | 1843 | 1309 | 11% | name | 100 |  | AF[1.2,5.5] AM[1.3,6.5] | N[24];A[184];L[25] | BELOW 8% | dU-Kalsium |  | 24-hour urine |  |
+| 2405 | du-k | mmol | mmol | 2179 | 1788 | 72% | name+unit+values | 0.37 | [39, 50, 59, 68, 77, 86, 95, 108, 133] | AF[60,90] AM[60,90] | N[160];A[1059];L[157];H[205] |  | dU-Kalium |  | 24-hour urine |  |
+| 2406 | du-k |  |  | 840 | 658 | 28% | name+values | 74.64 | [41, 50, 57, 67, 78, 89, 103, 114, 132] | AF[60,90] AM[60,90] | N[14];A[120];L[14];H[27] |  | dU-Kalium |  | 24-hour urine |  |
+| 2407 | du-kalsium | mmol | mmol | 215 | 191 | 80% | name+unit+values | 0 | [1.67, 2.46, 3.27, 4.15, 4.68, 5.5, 6.2, 7.06, 9.2] | AF[1.25,7.5] AM[1.25,7.5] | N[42];A[52];H[10] |  |  |  | 24-hour urine |  |
+| 2408 | du-na | mmol | mmol/24h | 2947 | 2295 | 73% | name+unit+values | 0.24 | [77, 98, 115, 133, 152, 170, 194, 225, 274] | AF[130,240] AM[130,240] | N[448];A[1095];L[167];H[116] |  | dU-Natrium |  | 24-hour urine | Native preparation |
+| 2409 | du-na |  |  | 1051 | 856 | 26% | name+values | 70.69 | [65, 84, 104, 118, 139, 156, 171, 208, 275] | AF[130,240] AM[130,240] | N[40];A[155];L[34];H[20] | BELOW 4% | dU-Natrium |  | 24-hour urine | Native preparation |
+| 2410 | fp-ca | mmol/l | mmol/l | 64672 | 31052 | 99% | name+unit+values | 0 | [2.2, 2.26, 2.29, 2.33, 2.35, 2.38, 2.42, 2.45, 2.51] | AF[2.15,2.51] AM[2.15,2.51] MF[2.15,2.51] MM[2.15,2.51] | N[5563];A[8916];L[298];H[712] |  | fP-Kalsium |  | Fasting plasma |  |
+| 2411 | fp-ca |  |  | 417 | 397 | 1% | name | 100 |  | AF[2.15,2.51] AM[2.15,2.51] | N[22];A[7] |  | fP-Kalsium |  | Fasting plasma |  |
+| 2412 | fp-k | mmol/l | mmol/l | 4399 | 1405 | 100% | name+unit+values | 0 | [3.6, 3.8, 3.9, 3.9, 4, 4.1, 4.2, 4.3, 4.5] | AF[3.5,4.8] AM[3.5,4.8] | A[279] |  |  | Kalium | Fasting plasma |  |
+| 2413 | fp-na | mmol/l | mmol/l | 6047 | 1562 | 100% | name+unit+values | 0 | [136, 138, 139, 140, 140, 141, 141, 142, 143] | AF[137,144] AM[137,144] | A[920] |  |  | Natrium | Fasting plasma | Native preparation |
+| 2414 | fs-ca | mmol/l | mmol/l | 1580 | 1112 | 99% | name+unit+values | 0 | [2.25, 2.3, 2.33, 2.36, 2.39, 2.41, 2.44, 2.47, 2.52] | AF[2.15,2.51] | N[8];A[157];H[37] |  |  | Kalsium | Fasting serum |  |
+| 2415 | kalium | mmol/l | mmol/l | 629 | 515 | 36% | name+unit+values | 0 | [3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.1, 4.2, 4.4] | AF[3.3,4.8] AM[3.3,4.8] | N[619];A[10] |  |  |  |  |  |
+| 2416 | kalium |  |  | 1079 | 798 | 62% | name | 100 |  |  | N[193] |  |  |  |  |  |
+| 2417 | kalsium | mmol/l | mmol/l | 2506 | 1923 | 94% | name+unit+values | 0.04 | [2.21, 2.26, 2.29, 2.32, 2.34, 2.37, 2.4, 2.43, 2.49] | AF[2.15,2.51] AM[2.15,2.51] | N[182];A[274] |  |  |  |  |  |
+| 2418 | kalsium |  |  | 136 | 126 | 5% | name | 100 |  |  |  |  |  |  |  |  |
+| 2419 | kalsium(7.4) | mmol/l | mmol/l | 142 | 76 | 100% | name+unit+values | 0 | [1.14, 1.17, 1.19, 1.2, 1.23, 1.24, 1.25, 1.27, 1.29] |  | A[26] |  |  |  |  |  |
+| 2420 | natrium | mmol/l | mmol/l | 562 | 463 | 35% | name+unit+values | 0 | [136, 137, 138, 139, 139, 140, 140, 141, 142] | AF[137,144] AM[137,144] | N[481];A[81] |  |  |  |  |  |
+| 2421 | natrium |  |  | 1045 | 790 | 65% | name | 100 |  |  | N[187] |  |  |  |  |  |
+| 2422 | p-ca | mmol/l | mmol/l | 460902 | 120058 | 99% | name+unit+values | 0.01 | [2.21, 2.27, 2.31, 2.34, 2.37, 2.4, 2.43, 2.47, 2.53] | AF[2.15,2.51] AM[2.15,2.51] MF[2.15,2.51] MM[2.15,2.51] | N[133833];A[38470];L[7631];LL[44];H[33484];HH[188] |  | P -Kalsium |  | Plasma |  |
+| 2423 | p-ca |  |  | 5915 | 3438 | 1% | name | 100 |  | AF[2.15,2.51] AM[2.15,2.51] | N[27];A[796] | BELOW <1% | P -Kalsium |  | Plasma |  |
+| 2424 | p-k | mmol/l | mmol/l | 8010147 | 428004 | 99% | name+unit+values | 0.03 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.6] | AF[3.3,4.8] AM[3.3,4.8] MF[3.3,5.2] MM[3.3,5.2] | N[2311816];A[472058];AA[250];L[122630];LL[8884];H[111947];HH[4717] |  | P -Kalium |  | Plasma |  |
+| 2425 | p-k | mmol/mol | mmol/mol | 148 | 130 | 0% | name+unit+values | 0 | [3.3, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.5] | AF[3.5,4.8] | A[24] |  | P -Kalium |  | Plasma |  |
+| 2426 | p-k |  |  | 106074 | 54980 | 1% | name | 100 |  | AF[3.5,4.8] AM[3.5,4.8] MF[3.5,4.8] MM[3.3,4.8] | N[3388];A[3962];AA[18];L[33];H[86] | ABOVE <1% | P -Kalium |  | Plasma |  |
+| 2427 | p-kalium | mmol/l | mmol/l | 203372 | 57776 | 99% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.6] | AF[3.3,4.8] AM[3.3,4.8] MF[3.3,4.9] | N[62260];A[12630];L[1388];LL[229];H[2698];HH[47] |  |  |  | Plasma |  |
+| 2428 | p-kalium | mmol/mol | mmol/mol | 162 | 132 | 0% | name+unit+values | 0 | [3.3, 3.6, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.5] | AF[3.3,4.8] AM[3.3,4.8] | N[63];A[25] |  |  |  | Plasma |  |
+| 2429 | p-kalium |  |  | 1992 | 1443 | 1% | name | 100 |  | AF[3.3,4.8] AM[3.3,4.8] | N[70];A[7] |  |  |  | Plasma |  |
+| 2430 | p-kalium+natrium |  |  | 489 | 329 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 2431 | p-kalsium | mmol/l | mmol/l | 7850 | 5546 | 99% | name+unit+values | 0 | [2.25, 2.29, 2.33, 2.35, 2.38, 2.41, 2.44, 2.48, 2.55] | AF[2.15,2.51] AM[2.15,2.51] | N[5274];A[568];L[76];H[598] |  |  |  | Plasma |  |
+| 2432 | p-na | mmol/l | mmol/l | 7876560 | 428034 | 99% | name+unit+values | 0.02 | [134, 136, 138, 139, 140, 140, 141, 142, 143] | AF[137,144] AM[137,144] MF[137,145] MM[137,145] | N[1836407];A[1192275];AA[19];L[634526];LL[8935];H[90631];HH[520] |  | P -Natrium |  | Plasma | Native preparation |
+| 2433 | p-na |  |  | 89310 | 45771 | 1% | name | 100 |  | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | N[1334];A[6987];AA[12];L[64];H[12] | ABOVE <1% | P -Natrium |  | Plasma | Native preparation |
+| 2434 | p-natrium | mmol/l | mmol/l | 201650 | 57760 | 99% | name+unit+values | 0 | [135, 137, 138, 139, 140, 141, 141, 142, 143] | AF[137,144] AM[137,144] MF[137,145] MM[137,145] | N[55425];A[32740];L[8431];LL[289];H[1174] |  |  |  | Plasma |  |
+| 2435 | p-natrium |  |  | 1014 | 827 | 1% | name | 100 |  | AF[137,144] AM[137,144] | N[30];A[7] |  |  |  | Plasma |  |
+| 2436 | p-natrium,kalium |  |  | 210 | 140 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 2437 | p-natriumjakalium |  |  | 79106 | 15822 | 100% | name | 100 |  |  | N[15129] |  |  |  | Plasma |  |
+| 2438 | pika-kalium | mmol/l | mmol/l | 186 | 104 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.5] |  |  |  |  |  |  |  |
+| 2439 | pika-natrium | mmol/l | mmol/l | 184 | 102 | 100% | name+unit+values | 0 | [133, 136, 138, 140, 141, 142, 143, 144, 145] |  |  |  |  |  |  |  |
+| 2440 | s-ca | mmol/l | mmol/l | 24988 | 19293 | 99% | name+unit+values | 0 | [2.22, 2.26, 2.3, 2.32, 2.35, 2.37, 2.4, 2.43, 2.48] | AF[2.15,2.51] AM[2.15,2.51] MF[2.15,2.51] MM[2.15,2.51] | N[11730];A[205];L[400];H[1172] |  | S -Kalsium |  | Serum |  |
+| 2441 | s-ca |  |  | 295 | 290 | 1% | name+values | 75.25 | [2.11, 2.22, 2.24, 2.3, 2.33, 2.36, 2.4, 2.42, 2.5] | AF[2.15,2.51] | N[8];L[17] |  | S -Kalsium |  | Serum |  |
+| 2442 | s-k | mmol/l | mmol/l | 158734 | 80052 | 99% | name+unit+values | 0 | [3.8, 4, 4.1, 4.2, 4.2, 4.3, 4.4, 4.5, 4.6] | AF[3.6,5] AM[3.6,5] MF[3.6,5] MM[3.6,5] | N[60650];A[255];L[2666];H[1676] |  | S -Kalium |  | Serum |  |
+| 2443 | s-k |  |  | 1609 | 1325 | 1% | name+values | 78.31 | [3.6, 4, 4.1, 4.2, 4.2, 4.3, 4.4, 4.6, 4.8] | AF[3.6,5] AM[3.6,5] | N[176];L[364] |  | S -Kalium |  | Serum |  |
+| 2444 | s-kalium | mmol/l | mmol/l | 936 | 727 | 95% | name+unit+values | 0.32 | [3.9, 4, 4.1, 4.1, 4.2, 4.3, 4.3, 4.4, 4.6] | AF[3.5,5.1] AM[3.5,5.1] | N[925];A[11] |  |  |  | Serum |  |
+| 2445 | s-kalsium | mmol/l | mmol/l | 1466 | 922 | 100% | name+unit+values | 0.2 | [2.24, 2.29, 2.31, 2.35, 2.38, 2.4, 2.42, 2.46, 2.5] | AF[2.15,2.51] AM[2.15,2.51] | N[1311];A[155] |  |  |  | Serum |  |
+| 2446 | s-li | mmol/l | mmol/l | 41410 | 3040 | 96% | name+unit+values | 0.03 | [0.4, 0.5, 0.55, 0.6, 0.69, 0.7, 0.8, 0.9, 1] | AF[0.5,1.2] AM[0.5,1.2] MF[0.5,1.2] | N[9477];A[7255];L[3374];H[624] |  | S -Litium |  | Serum |  |
+| 2447 | s-li |  |  | 1773 | 1019 | 4% | name | 100 |  | AF[0.5,1.2] AM[0.4,1.2] | N[24];A[563];L[437] | BELOW 53% | S -Litium |  | Serum |  |
+| 2448 | s-litium | mmol/l | mmol/l | 892 | 213 | 98% | name+unit+values | 0 | [0.4, 0.5, 0.5, 0.6, 0.67, 0.7, 0.8, 0.9, 1] | AF[0.6,1.2] AM[0.6,1.2] | N[244];A[204];L[84] |  |  |  | Serum |  |
+| 2449 | s-na | mmol/l | mmol/l | 141108 | 75514 | 99% | name+unit+values | 0 | [137, 139, 139, 140, 140, 141, 141, 142, 143] | AF[137,145] AM[137,145] MF[137,145] MM[137,145] | N[53253];A[559];L[7513];H[525] |  | S -Natrium |  | Serum | Native preparation |
+| 2450 | s-na |  |  | 1010 | 794 | 1% | name+values | 69.6 | [134, 137, 138, 139, 140, 140, 141, 141, 142] | AF[137,145] AM[137,145] | N[160];A[12];L[291] |  | S -Natrium |  | Serum | Native preparation |
+| 2451 | s-natrium | mmol/l | mmol/l | 879 | 678 | 100% | name+unit+values | 0 | [137, 138, 138, 139, 140, 140, 141, 141, 142] | AF[137,145] AM[137,145] | N[816] |  |  |  | Serum |  |
+| 2452 | u-ca | mmol/l | mmol/l | 2229 | 1048 | 92% | name+unit+values | 0 | [0.73, 1.19, 1.6, 2.01, 2.51, 3.08, 3.8, 4.68, 6.41] |  | N[312] |  | U -Kalsium |  | Urine |  |
+| 2453 | u-ca |  |  | 188 | 154 | 8% | name+values | 66.49 | [1.03, 1.34, 1.77, 1.9, 2.02, 2.25, 2.9, 4.11, 5] |  | N[15] | BELOW 51% | U -Kalsium |  | Urine |  |
+| 2454 | u-k | mmol/l | mmol/l | 3795 | 2826 | 89% | name+unit+values | 0.34 | [12, 17, 22, 27, 32, 38, 44, 53, 71] |  | N[546] |  | U -Kalium |  | Urine |  |
+| 2455 | u-k |  |  | 489 | 440 | 11% | name+values | 24.54 | [13, 17, 21, 24, 28, 33, 39, 47, 59] |  | N[42] | ABOVE 5% | U -Kalium |  | Urine |  |
+| 2456 | u-na | mmol/l | mmol/l | 9746 | 6910 | 77% | name+unit+values | 1.22 | [24, 32, 40, 48, 57, 68, 81, 98, 128] |  | N[1269] |  | U -Natrium |  | Urine | Native preparation |
+| 2457 | u-na |  |  | 2974 | 2419 | 23% | name+values | 77.27 | [27, 36, 43, 52, 60, 68, 78, 92, 111] |  | N[189] | ABOVE <1%, BELOW 66% | U -Natrium |  | Urine | Native preparation |
+| 2458 | u-natrium | mmol/l | mmol/l | 257 | 224 | 78% | name+unit+values | 0 | [25, 33, 41, 51, 59, 66, 77, 88, 101] |  |  |  |  |  | Urine |  |
 

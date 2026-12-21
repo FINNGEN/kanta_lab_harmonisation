@@ -1,313 +1,36 @@
 {
   "rows": [
     {
-      "row_id": 2432,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Administrative or diagnostic code (-diagn.) with no identifiable laboratory analyte, no unit, and no values",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2433,
-      "omop_concept_id": "1469793",
-      "omop_concept_name": "Spermatozoa [#] in Semen",
-      "reasoning": "Spermatozoa bcs s in -s.yht. (siittiöt yhteensä, total spermatozoa) and AM/MM lower ref 39 ; [#] bcs UNIT e6 and value_deciles 1.75-260 ; in Semen bcs semen analysis code -s.yht.",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2434,
-      "omop_concept_id": "3000606",
-      "omop_concept_name": "Spermatozoa [#/volume] in Semen",
-      "reasoning": "Spermatozoa bcs siitt. in -siitt. (siittiöt, spermatozoa) and AM/MM lower ref 15 ; [#/volume] bcs UNIT e6/ml and value_deciles 1.8-96 ; in Semen bcs semen analysis code -siitt.",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2435,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Bare numeric code 30431 with no LongName, unit, or values; analyte cannot be identified",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2436,
-      "omop_concept_id": "21490587",
-      "omop_concept_name": "Arterial blood temperature",
-      "reasoning": "temperature bcs temp in ab-temp, UNIT °c, and value_deciles 36.5-37.7 ; Arterial blood bcs prefix ab-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2437,
-      "omop_concept_id": "3019060",
-      "omop_concept_name": "Gas panel - Arterial blood",
-      "reasoning": "Gas panel bcs vk in ab-vkteho (verikaasu, blood gas) ; Arterial blood bcs prefix ab-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1988420",
-          "reason": "ICU blood gas panels (vkteho) sometimes bundle electrolytes"
-        },
-        {
-          "omop_concept_id": "1259511",
-          "reason": "ICU blood gas panels (vkteho) sometimes bundle lactate"
-        }
-      ]
-    },
-    {
-      "row_id": 2438,
-      "omop_concept_id": "21490587",
-      "omop_concept_name": "Arterial blood temperature",
-      "reasoning": "temperature bcs temp in ab-vktemp ; Arterial blood bcs prefix ab- (verikaasu temperature)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 2439,
-      "omop_concept_id": "3041106",
-      "omop_concept_name": "Extrinsic coagulation system thromboelastography panel - Blood",
-      "reasoning": "Extrinsic coagulation system thromboelastography panel bcs extem in b-extem (ROTEM EXTEM) ; Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2440,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "b-fibtem is ROTEM FIBTEM (extrinsic coagulation with platelet inhibition), whose specific LOINC panel concept is missing from the candidate table",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2441,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb in b-hb,tk ; [Mass/volume] bcs value_deciles 99-150 (g/L) ; in Blood bcs prefix b-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "The ,tk suffix is unclear (likely terveyskeskus/tarkistus, not a specific blood source or method)"
-        }
-      ]
-    },
-    {
-      "row_id": 2442,
-      "omop_concept_id": "3041678",
-      "omop_concept_name": "Intrinsic coagulation system thromboelastography panel - Blood",
-      "reasoning": "Intrinsic coagulation system thromboelastography panel bcs intem in b-intem (ROTEM INTEM) ; Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2443,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Sample storage/archiving administrative code (b-talt.kn, talteenotto), not a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2444,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Sample storage/archiving administrative code (b-talt.kt, talteenotto), not a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2445,
-      "omop_concept_id": "40770392",
-      "omop_concept_name": "Thromboelastography panel - Blood",
-      "reasoning": "Thromboelastography panel bcs tem in b-tem (thromboelastometry) ; Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2446,
-      "omop_concept_id": "21490586",
-      "omop_concept_name": "Blood temperature",
-      "reasoning": "temperature bcs temp in b-temp, UNIT °c, and value_deciles 36.7-37.7 ; Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2447,
-      "omop_concept_id": "3048529",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
-      "reasoning": "Troponin T.cardiac bcs tnt in b-tnt- ; [Mass/volume] bcs standard Finnish reporting for troponin T ; in Blood bcs prefix b-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469858",
-          "reason": "Whole blood Troponin T orders are sometimes point-of-care rapid immunoassays"
-        }
-      ]
-    },
-    {
-      "row_id": 2448,
-      "omop_concept_id": "1469858",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "Troponin T.cardiac bcs tnt in b-tntp ; [Mass/volume] bcs reference_ranges [,50] and BELOW 96% ; in Serum, Plasma or Blood bcs prefix b- ; by Rapid immunoassay bcs suffix p (pikatesti, rapid test) and cutoff at 50",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3048529",
-          "reason": "Specifies Blood rather than Serum, Plasma or Blood if the p suffix is not taken as rapid immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 2449,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Local study/administrative code (botnia) with no identifiable laboratory analyte",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2450,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs tth in fs-tth (older Finnish abbreviation tyreotrooppinen hormoni) ; [Units/volume] bcs standard reporting for TSH ; in Serum or Plasma bcs prefix fs- (fasting serum, no fasting TSH candidate available)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 2451,
-      "omop_concept_id": "3007368",
-      "omop_concept_name": "IgG [Mass/volume] in Cerebral spinal fluid",
-      "reasoning": "IgG bcs igg in li-igg. ; [Mass/volume] bcs UNIT mg/l and value_deciles 13-86 ; in Cerebral spinal fluid bcs prefix li- (likvori)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2452,
-      "omop_concept_id": "3027572",
-      "omop_concept_name": "Xanthochromia [Presence] of Cerebral spinal fluid Qualitative",
-      "reasoning": "Xanthochromia bcs li-spektri and LongName Li-Spektri (320-640 nm) used to detect CSF xanthochromia ; [Presence] Qualitative bcs 100% missing numeric values and N[135] ; of Cerebral spinal fluid bcs prefix li-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "43533387",
-          "reason": "Explicitly includes by Spectrophotometry, though Sample icteric usually refers to automated HIL indices"
-        }
-      ]
-    },
-    {
-      "row_id": 2453,
-      "omop_concept_id": "3030960",
-      "omop_concept_name": "Fetal nuchal translucency measured by US",
-      "reasoning": "Fetal nuchal translucency bcs nt- (niskaturvotus) and value_deciles 0.8-1.8 (mm) ; measured by US bcs nuchal translucency is an ultrasound measurement",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3005033",
-          "reason": "Fetal Nuchal fold Thickness US is a related ultrasound measurement with high record count, though nuchal translucency is first-trimester NT (0.8-1.8 mm)"
-        }
-      ]
-    },
-    {
-      "row_id": 2454,
-      "omop_concept_id": "3027184",
-      "omop_concept_name": "Lupus anticoagulant [Interpretation] in Platelet poor plasma",
-      "reasoning": "Lupus anticoagulant bcs aptt-l in p-aptt-l (lupus-sensitive aPTT) ; [Interpretation] bcs POS 3%, NEG 88% qualitative reporting ; in Platelet poor plasma bcs prefix p-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1259791",
-          "reason": "Mentions aPTT screening, though it is a panel rather than a single POS/NEG result"
-        }
-      ]
-    },
-    {
-      "row_id": 2455,
-      "omop_concept_id": "3013466",
-      "omop_concept_name": "aPTT in Blood by Coagulation assay",
-      "reasoning": "aPTT bcs aptt in p-aptt., UNIT s, value_deciles 25-39, and reference_ranges AF[28,37] ; in Blood bcs closest available specimen (plain Platelet poor plasma concept missing from candidates) ; by Coagulation assay bcs standard aPTT method",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3042436",
-          "reason": "Has Platelet poor plasma specimen, though it adds an unstated --baseline qualifier"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Exact concept aPTT in Platelet poor plasma by Coagulation assay is missing from the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 2456,
-      "omop_concept_id": "40766287",
-      "omop_concept_name": "aPTT actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "aPTT actual/normal bcs apttm/m in p-apttm/m (measured/mean) and value_deciles 0.9-1.11 ; in Platelet poor plasma bcs prefix p- ; by Coagulation assay bcs standard aPTT method",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013176",
-          "reason": "Inverse ratio (normal/actual) with higher record count if m/m were inverted"
-        }
-      ]
-    },
-    {
-      "row_id": 2457,
-      "omop_concept_id": "3000515",
-      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
-      "reasoning": "Antithrombin bcs at3 in p-at3. ; actual/normal bcs UNIT %, value_deciles 83-124, and reference_ranges 85-125 ; in Platelet poor plasma bcs prefix p- ; by Chromogenic method bcs standard routine antithrombin activity assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4268295",
-          "reason": "SNOMED concept Plasma antithrombin III activity avoids specifying chromogenic method"
-        },
-        {
-          "omop_concept_id": "3003771",
-          "reason": "Antithrombin antigen if this were an antigenic rather than functional assay"
-        }
-      ]
-    },
-    {
-      "row_id": 2458,
-      "omop_concept_id": "36306105",
-      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
-      "reasoning": "Troponin I.cardiac bcs tni in p-hstni ; [Mass/volume] bcs UNIT ng/l, value_deciles 1-62, and reference_ranges AF[0,16] AM[0,34] ; in Serum or Plasma bcs prefix p- ; by High sensitivity method bcs hs in p-hstni",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
       "row_id": 2459,
-      "omop_concept_id": "4150222",
-      "omop_concept_name": "Blood coagulation panel",
-      "reasoning": "Blood coagulation panel bcs p-hyyttek (hyytymistekijät, coagulation factors panel) ; no plain LOINC Coagulation factor panel in candidates",
-      "certainty": "low",
+      "omop_concept_id": "1091215",
+      "omop_concept_name": "Spermatozoa IgA Ab/Spermatozoa in Semen",
+      "reasoning": "Spermatozoa IgA Ab bcs -mar-iga (Mixed Antiglobulin Reaction for IgA) ; ratio (%) bcs MAR test is reported as % bound spermatozoa and pos_neg_p shows BELOW 9% ; in Semen bcs MAR antisperm antibody test is performed on semen (no specimen prefix in code)",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "43055496",
-          "reason": "Extrinsic coagulation factor activity 4 panel if only extrinsic factors were included"
-        },
-        {
-          "omop_concept_id": "43055495",
-          "reason": "Intrinsic coagulation factor activity 4 panel if only intrinsic factors were included"
+          "omop_concept_id": "3043733",
+          "reason": "Unit is missing and value_missing_p is 100, so if reported qualitatively as presence/absence rather than a % threshold, [Presence] in Semen would fit."
         }
       ]
     },
     {
       "row_id": 2460,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "p-ig represents a plain plasma immunoglobulins panel (IgG, IgA, IgM), which is missing from the candidate table (only heavy-light chain and IgA subclass panels are present)",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "1091099",
+      "omop_concept_name": "Spermatozoa IgG Ab/Spermatozoa in Semen",
+      "reasoning": "Spermatozoa IgG Ab bcs -mar-igg (Mixed Antiglobulin Reaction for IgG) ; ratio (%) bcs MAR test is reported as % bound spermatozoa and pos_neg_p shows BELOW 9% ; in Semen bcs MAR antisperm antibody test is performed on semen (no specimen prefix in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043988",
+          "reason": "Unit is missing and value_missing_p is 100, so if reported qualitatively as presence/absence rather than a % threshold, [Presence] in Semen would fit."
+        }
+      ]
     },
     {
       "row_id": 2461,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Specimen/anticoagulant tube code (p-sit3.1, 3.1% citrate), not a laboratory analyte",
+      "reasoning": "The code -pakfin1 appears to be a local package or administrative identifier with no LongName, unit, or numeric values, and no candidate matches it.",
       "certainty": "",
       "alternatives": []
     },
@@ -315,83 +38,68 @@
       "row_id": 2462,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Specimen/anticoagulant tube code (p-sitr3.8, 3.8% citrate), not a laboratory analyte",
+      "reasoning": "The code -pakfinag3 appears to be a local package or unspecified antigen test (NEG 3%) with no LongName, unit, or identifiable analyte, and no candidate matches it.",
       "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 2463,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Sample storage/archiving administrative code (p-talt.kn, talteenotto), not a laboratory measurement",
-      "certainty": "",
+      "omop_concept_id": "3017937",
+      "omop_concept_name": "Magnesium [Moles/time] in 24 hour Urine",
+      "reasoning": "Magnesium bcs du-mg and LongName dU-Magnesium ; [Moles/time] bcs UNIT mmol over 24h collection, deciles 2.1-7, and reference_ranges AF[1,12] AM[1,12] ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2464,
+      "omop_concept_id": "3017937",
+      "omop_concept_name": "Magnesium [Moles/time] in 24 hour Urine",
+      "reasoning": "Magnesium bcs du-mg and LongName dU-Magnesium ; [Moles/time] bcs Finnish dU-Mg standard reporting in mmol/24h supported by reference_ranges AF[0.6,12] ; in 24 hour Urine bcs prefix du- and prefix_meaning 24-hour urine",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025734",
+          "reason": "UNIT is missing and 72.12% of values are missing; if reported as concentration (mmol/L) in 24h urine rather than 24h output (mmol/24h), [Moles/volume] would apply."
+        }
+      ]
+    },
+    {
+      "row_id": 2465,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Sample storage/archiving administrative code (p-talt.kt, talteenotto), not a laboratory measurement",
+      "reasoning": "The code li-varlikv represents a stored spare cerebrospinal fluid specimen (varalikvori) rather than a laboratory analyte, and no candidate matches it.",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 2465,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs tnt in p-tnt-hy ; [Mass/volume] bcs reference_ranges [0,40] and BELOW 91% ; in Serum or Plasma bcs prefix p-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40769783",
-          "reason": "High sensitivity Troponin T if hy indicates a high-sensitivity assay (though ref range 0-40 and 91% BELOW fit a higher cutoff)"
-        }
-      ]
-    },
-    {
       "row_id": 2466,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs tnt in p-tnt-lb ; [Mass/volume] bcs reference_ranges [,50] and BELOW 93% ; in Serum or Plasma bcs prefix p-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40769783",
-          "reason": "High sensitivity Troponin T if lb used a high-sensitivity assay, though cutoff 50 suggests non-hs"
-        }
-      ]
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs p-magnesium ; [Moles/volume] bcs UNIT mmol/l, deciles 0.63-0.93, and reference_ranges AF[0.71,0.94] AM[0.71,0.94] ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2467,
-      "omop_concept_id": "3005353",
-      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Prothrombin activity bcs tt in p-tt- (tromboplastiiniaika) ; actual/normal bcs UNIT %, value_deciles 60.1-122, and reference_ranges 70-130 ; in Platelet poor plasma bcs prefix p- ; by Coagulation assay bcs standard PT assay",
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs p-magnesium ; [Moles/volume] bcs deciles 0.64-0.94 and reference_ranges AF[0.7,1] AM[0.7,1] fitting mmol/L ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
       "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3033658",
-          "reason": "Specimenless Prothrombin time (PT) actual/Normal has no method qualifier and higher record count"
-        }
-      ]
+      "alternatives": []
     },
     {
       "row_id": 2468,
-      "omop_concept_id": "3005353",
-      "omop_concept_name": "Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Prothrombin activity bcs tt in p-tt. (tromboplastiiniaika) ; actual/normal bcs UNIT %, value_deciles 64-131, and reference_ranges 70-130 ; in Platelet poor plasma bcs prefix p- ; by Coagulation assay bcs standard PT assay",
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs p-mg and LongName P -Magnesium ; [Moles/volume] bcs UNIT mmol/l, deciles 0.64-0.94, and reference_ranges 0.71-0.94 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
       "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3033658",
-          "reason": "Specimenless Prothrombin time (PT) actual/Normal has no method qualifier and higher record count"
-        }
-      ]
+      "alternatives": []
     },
     {
       "row_id": 2469,
-      "omop_concept_id": "43055246",
-      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
-      "reasoning": "Days in therapeutic INR range/Days INR result determined [Ratio] bcs ttr in p-ttr (time in therapeutic range), UNIT %, and value_deciles 51-100",
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs p-mg and LongName P -Magnesium ; [Moles/volume] bcs reference_ranges 0.71-0.94 fitting mmol/L ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
       "certainty": "high",
       "alternatives": []
     },
@@ -399,7 +107,7 @@
       "row_id": 2470,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code pt-vartig cannot be identified as a known laboratory analyte from name alone and has no unit, values, or LongName",
+      "reasoning": "The code paketinosa ('paketin osa', part of a package) is an administrative placeholder rather than an identifiable laboratory test, and no candidate matches it.",
       "certainty": "",
       "alternatives": []
     },
@@ -407,7 +115,7 @@
       "row_id": 2471,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Sample storage/archiving administrative code (s-talt.kn, talteenotto), not a laboratory measurement",
+      "reasoning": "The code pt-taksim1 cannot be identified as a known laboratory or clinical test from the name alone, has no LongName, unit, or values, and has no matching candidate.",
       "certainty": "",
       "alternatives": []
     },
@@ -415,7 +123,7 @@
       "row_id": 2472,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Sample storage/archiving administrative code (s-talt.kt, talteenotto), not a laboratory measurement",
+      "reasoning": "The code pt-taksim3 cannot be identified as a known laboratory or clinical test from the name alone, has no LongName, unit, or values, and has no matching candidate.",
       "certainty": "",
       "alternatives": []
     },
@@ -423,136 +131,85 @@
       "row_id": 2473,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Sample storage/archiving administrative code (s-talteen, talteenotto), not a laboratory measurement",
+      "reasoning": "The code pt-valtim is truncated ('valtimo...' = artery) with no LongName, unit, or values to establish what arterial parameter is measured, and no artery-specific candidate is present in the candidate table.",
       "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 2474,
-      "omop_concept_id": "36305790",
-      "omop_concept_name": "Ustekinumab [Mass/volume] in Serum or Plasma by Immunoassay",
-      "reasoning": "Ustekinumab bcs usteki in s-usteki ; [Mass/volume] bcs UNIT mg/l and value_deciles 1-8.5 ; in Serum or Plasma bcs prefix s- ; by Immunoassay bcs standard drug level assay (trough not stated in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2475,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Specimen/anticoagulant code (sitrver3.8, sitraattiveri 3.8%), not a laboratory analyte",
+      "reasoning": "The code pt-vartig cannot be identified as a known laboratory or clinical test from the name alone, has no LongName, unit, or values, and has no matching candidate.",
       "certainty": "",
       "alternatives": []
     },
     {
+      "row_id": 2475,
+      "omop_concept_id": "3012095",
+      "omop_concept_name": "Magnesium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium bcs s-mg and LongName S -Magnesium ; [Moles/volume] bcs UNIT mmol/l, deciles 0.77-0.95, and reference_ranges 0.71-0.94 ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
       "row_id": 2476,
-      "omop_concept_id": "3022113",
-      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
-      "reasoning": "Urinalysis microscopic panel bcs partik in u-partik (partikkelit, formed elements) ; Urine sediment bcs prefix u-",
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt in u-baktvi/oma and pos_neg_p POS 3%, NEG 43% ; in Urine bcs prefix u- and prefix_meaning Urine ; by Culture bcs suffix vi (viljely) in baktvi/oma",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2477,
-      "omop_concept_id": "3022113",
-      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
-      "reasoning": "Urinalysis microscopic panel bcs partikk in u-partikk (partikkelit, formed elements) ; Urine sediment bcs prefix u-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2478,
-      "omop_concept_id": "3000330",
-      "omop_concept_name": "Specific gravity of Urine by Test strip",
-      "reasoning": "Specific gravity bcs sg in u-sg, UNIT kg/l, and value_deciles 1.005-1.025 ; of Urine bcs prefix u- ; by Test strip bcs all deciles are strictly 0.005 increments",
+      "omop_concept_id": "40762154",
+      "omop_concept_name": "Adulterants [Interpretation] in Urine",
+      "reasoning": "Adulterants bcs manip (manipulaatiotesti, urine adulteration/manipulation check) ; [Interpretation] bcs test_outcome N[28] indicating qualitative/interpretive validity result ; in Urine bcs prefix u- and prefix_meaning Urine",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3033543",
-          "reason": "Plain Specific gravity of Urine without method qualifier since test strip is not stated in the name"
+          "omop_concept_id": "40761809",
+          "reason": "If u-manip is used as an order panel bundling urine creatinine, pH, and oxidants rather than a single interpretive result, Adulterants panel - Urine would fit."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Adulterants [Presence] in Urine (as guessed) was not present among the retrieved candidates."
         }
       ]
     },
     {
+      "row_id": 2478,
+      "omop_concept_id": "3017400",
+      "omop_concept_name": "Magnesium [Moles/volume] in Urine",
+      "reasoning": "Magnesium bcs u-mg and LongName U -Magnesium ; [Moles/volume] bcs UNIT mmol/l and deciles 0.82-6.38 ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
       "row_id": 2479,
-      "omop_concept_id": "3000330",
-      "omop_concept_name": "Specific gravity of Urine by Test strip",
-      "reasoning": "Specific gravity bcs suht in u-suht-hy (suhteellinen tiheys), reference_ranges [1,1.03], and value_deciles 1.01-1.025 ; of Urine bcs prefix u- ; by Test strip bcs all deciles are 0.005 increments",
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs partik (partikkelit, urine formed elements/particles panel) and value_missing_p 100 ; in Urine sediment bcs prefix u- and prefix_meaning Urine",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3033543",
-          "reason": "Plain Specific gravity of Urine without method qualifier since test strip is not stated in the name"
+          "omop_concept_id": "3041668",
+          "reason": "If u-partik specifically denotes an automated particle count panel rather than general urine sediment microscopy, the automated count panel could apply, though the code does not state automated."
         }
       ]
     },
     {
       "row_id": 2480,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhti in u-suhti. (suhteellinen tiheys) and value_deciles 1.009-1.025 (0.001 increments, not test strip) ; of Urine bcs prefix u- ; no method stated",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3019150",
-          "reason": "0.001 resolution deciles are consistent with refractometry, though not stated in name"
-        }
-      ]
-    },
-    {
-      "row_id": 2481,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhtih in u-suhtih (suhteellinen tiheys), UNIT kg/l, reference_ranges 1-1.03, and value_deciles 1.01-1.025 (0.001 increments) ; of Urine bcs prefix u- ; no method stated",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3019150",
-          "reason": "0.001 resolution deciles are consistent with refractometry, though not stated in name"
-        }
-      ]
-    },
-    {
-      "row_id": 2482,
-      "omop_concept_id": "3033543",
-      "omop_concept_name": "Specific gravity of Urine",
-      "reasoning": "Specific gravity bcs suhtih in u-suhtih (suhteellinen tiheys) and reference_ranges [1.01,1.02] [1.01,1.03] ; of Urine bcs prefix u- ; no method stated",
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs partikk (partikkelit, urine formed elements/particles panel) and value_missing_p 100 ; in Urine sediment bcs prefix u- and prefix_meaning Urine",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3000330",
-          "reason": "Could be test strip if this unitless subset represents dipstick readings"
+          "omop_concept_id": "3041668",
+          "reason": "If u-partikk specifically denotes an automated particle count panel rather than general urine sediment microscopy, the automated count panel could apply, though the code does not state automated."
         }
       ]
-    },
-    {
-      "row_id": 2483,
-      "omop_concept_id": "3000330",
-      "omop_concept_name": "Specific gravity of Urine by Test strip",
-      "reasoning": "Specific gravity bcs suhtiv in u-suhtiv (suhteellinen tiheys) and value_deciles 1.01-1.025 ; of Urine bcs prefix u- ; by Test strip bcs v suffix (vieritesti/liuska) and 0.005 increment deciles",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3033543",
-          "reason": "Plain Specific gravity of Urine without method qualifier"
-        }
-      ]
-    },
-    {
-      "row_id": 2484,
-      "omop_concept_id": "21490769",
-      "omop_concept_name": "Venous blood temperature",
-      "reasoning": "temperature bcs temp in vb-temp, UNIT °c, and value_deciles 37 ; Venous blood bcs prefix vb-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2485,
-      "omop_concept_id": "21490769",
-      "omop_concept_name": "Venous blood temperature",
-      "reasoning": "temperature bcs temp in vb-temp ; Venous blood bcs prefix vb-",
-      "certainty": "medium",
-      "alternatives": []
     }
   ],
-  "reflection": "In group 53 (54 rows), 39 rows were mapped and 15 were left unmapped. Most unmapped rows were non-analyte administrative, sample-storage (`-talt.kn`, `-talt.kt`, `-talteen`), specimen/anticoagulant (`p-sit3.1`, `p-sitr3.8`, `sitrver3.8`), or unidentifiable (`-diagn.`, `30431`, `botnia`, `pt-vartig`) codes. Two clinically clear rows could not be mapped cleanly due to missing exact LOINC concepts in the candidate list: `b-fibtem` (ROTEM FIBTEM, platelet-inhibited extrinsic thromboelastometry) and `p-ig` (plain plasma immunoglobulins panel, as only heavy/light-chain and IgA subclass panels were retrieved). Additionally, `p-aptt.` lacked the standard `aPTT in Platelet poor plasma by Coagulation assay` candidate (only Blood, Control, Pooled, or `--baseline` plasma variants were present), so it was mapped to the widely used `aPTT in Blood by Coagulation assay` with medium certainty and flagged. Value deciles were particularly helpful for distinguishing urine specific gravity methods (`0.005` steps for test strip in `u-sg`, `u-suht-hy`, `u-suhtiv` vs `0.001` steps in `u-suhti.`, `u-suhtih`) and for confirming `p-ttr` as Time in Therapeutic Range (`51-100%`) rather than transthyretin."
+  "reflection": "In group 53, 14 of 22 rows were mapped: all magnesium tests (`du-mg`, `p-magnesium`, `p-mg`, `s-mg`, `u-mg`) mapped cleanly to the corresponding LOINC concepts, along with urine bacterial culture (`u-baktvi/oma`), urine sediment particle panels (`u-partik`, `u-partikk`), urine adulteration testing (`u-manip`), and semen MAR antisperm antibody tests (`-mar-iga`, `-mar-igg`). Eight rows were left unmapped: administrative/specimen-storage codes (`li-varlikv`, `paketinosa`), opaque local package/test codes (`-pakfin1`, `-pakfinag3`, `pt-taksim1`, `pt-taksim3`, `pt-vartig`), and the truncated code `pt-valtim` where the specific arterial measurement is unknown and no artery-specific concept was in the candidate pool (the earlier guess `Physical findings of Artery` only retrieved broader vessel/extremity concepts). For `u-manip`, `Adulterants [Presence] in Urine` was missing from the candidate list, leaving `Adulterants [Interpretation] in Urine` and `Adulterants panel - Urine` as the available options."
 }

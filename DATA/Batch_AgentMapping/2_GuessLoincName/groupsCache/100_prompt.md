@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,38 +158,17 @@ Here is group 100 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4505 | -microsporumaudouiniinho |  |  | 697 | 626 | 100% | name | 100 |  |  | N[70] |  |  |  |  |  |
-| 4506 | -microsporumcanis/ferrugineumnho |  |  | 692 | 621 | 100% | name | 100 |  |  | N[57] |  |  |  |  |  |
-| 4507 | -scopulariopsisbrevicaulisnho |  |  | 502 | 457 | 100% | name | 100 |  |  | N[33] |  |  |  |  |  |
-| 4508 | b-be | mmol/l | mmol/l | 36182 | 9297 | 98% | name+unit+values | 1.76 | [-5.1, -3, -1.5, -0.4, 0.6, 1.6, 2.8, 4.4, 7.1] | AF[-3,3] AM[-3,3] MF[-3,3] MM[-3,3] | A[16908] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Blood |  |
-| 4509 | b-be |  |  | 657 | 509 | 2% | name | 100 |  | AF[-3,3] AM[-3,3] MM[-3,3] |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Blood |  |
-| 4510 | e-redcelldistributionwidth | % | % | 5372 | 2061 | 100% | name+unit+values | 0 | [12.6, 13, 13, 13.3, 13.9, 14, 14.6, 15, 16.7] | AF[,15] | N[3907];A[1465] |  |  |  | Erythrocyte |  |
-| 4511 | fp-c-pept | nmol/l | nmol/l | 3321 | 1885 | 82% | name+unit+values | 0.66 | [0.29, 0.46, 0.58, 0.7, 0.83, 0.97, 1.12, 1.37, 1.78] | AF[0.37,1.47] AM[0.37,1.47] | N[442];A[765];L[12];H[26] |  | fP-C-peptidi, proinsuliinin |  | Fasting plasma |  |
-| 4512 | fp-c-pept |  |  | 728 | 581 | 18% | name+values | 24.59 | [0.25, 0.4, 0.53, 0.69, 0.83, 1, 1.3, 1.5, 2] | AF[0.37,1.47] AM[0.37,1.47] | N[11];A[296] | BELOW 10% | fP-C-peptidi, proinsuliinin |  | Fasting plasma |  |
-| 4513 | fs-c-pept | nmol/l | nmol/l | 15731 | 6715 | 95% | name+unit+values | 0.01 | [0.24, 0.406, 0.54, 0.67, 0.79, 0.93, 1.12, 1.39, 1.905] | AF[0.26,1.72] AM[0.26,1.72] MF[0.26,1.72] MM[0.26,1.72] | N[5158];A[2948];L[693];H[806] |  | fS-C-peptidi, proinsuliinin |  | Fasting serum |  |
-| 4514 | fs-c-pept |  |  | 873 | 704 | 5% | name | 100 |  | AF[0.2,1] AM[0.2,1] MF[0.26,1.72] MM[0.26,1.72] | N[315];A[344];L[57] | BELOW 45% | fS-C-peptidi, proinsuliinin |  | Fasting serum |  |
-| 4515 | l-liuskatumaisetneutrofiilit | % | % | 1558 | 476 | 100% | name+unit+values | 0 | [12, 25, 35, 42, 47, 54, 61, 69, 78] | AM[40,75] | A[765] |  |  |  | Leukocyte |  |
-| 4516 | mecillinam |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  |
-| 4517 | mesillin |  |  | 709 | 356 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4518 | metabolinenikä |  |  | 4000 | 3943 | 100% | name+values | 3.3 | [35, 40, 45, 50, 53, 57, 61, 64, 69] |  | N[1759];H[2215] | ABOVE <1%, BELOW 2% |  |  |  |  |
-| 4519 | muuhpvtyyppikuin16/18 |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[67] | POS 10%, NEG 90% |  |  |  |  |
-| 4520 | p-c-pept | nmol/l | nmol/l | 1625 | 793 | 77% | name+unit+values | 0 | [0.39, 0.63, 0.83, 1.1, 1.4, 1.7, 2.25, 2.8, 3.8] | AF[0.3,0.8] AM[0.3,0.8] | N[12];A[12] |  |  | C-peptidi, proinsuliinin; C-peptidi | Plasma |  |
-| 4521 | p-c-pepta | nmol/l | nmol/l | 2173 | 1610 | 93% | name+unit+values | 0.83 | [0.58, 0.8, 1.02, 1.23, 1.43, 1.7, 1.99, 2.4, 3.11] | AF[0.7,1.6] AM[0.7,1.6] | N[144];A[975];L[26];H[102] |  | P -C-peptidi, proinsuliinin, aterianjälkeinen |  | Plasma |  |
-| 4522 | p-shbg | nmol/l | nmol/l | 791 | 465 | 51% | name+unit+values | 0 | [18, 23, 27, 30, 34, 38, 43, 51, 64] | AM[18,54] | N[17];A[160] |  |  | Sukupuolihormoneja sitova globuliini | Plasma |  |
-| 4523 | p-shbg |  |  | 771 | 423 | 49% | name+values | 4.15 | [17, 22, 26, 31, 35, 41, 47, 56, 71] | AF[32,128] AM[21,77] | A[245] |  |  | Sukupuolihormoneja sitova globuliini | Plasma |  |
-| 4524 | patologisetlieriöt |  |  | 508 | 307 | 100% | name | 100 |  |  | N[96] | POS 95% |  |  |  |  |
-| 4525 | pt-dxm-r1 |  |  | 6485 | 5002 | 99% | name | 99.8 |  |  | N[158] |  | Pt-Deksametasoni-koe, lyhyt |  | Patient |  |
-| 4526 | pt-obd-1 |  |  | 1721 | 1663 | 100% | name | 100 |  |  | N[332];A[16];AA[55] |  | Pt-Obduktio, aikuinen |  | Patient |  |
-| 4527 | redcelldistributionwidth | % | % | 3647 | 3268 | 99% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 13, 14, 14] | AF[,15] AM[,14] | N[3311] |  |  |  |  |  |
-| 4528 | s-kyhemag |  |  | 877 | 724 | 83% | name | 100 |  | AF[,16] | N[160];A[71];H[68] | NEG 44%, ABOVE 16%, BELOW 33% | S -Kylmähemagglutiniinit |  | Serum |  |
-| 4529 | s-shbg | nmol/l | nmol/l | 33706 | 18032 | 98% | name+unit+values | 0 | [17, 21, 25, 29, 33, 38, 44, 52, 65] | AF[26,128] AM[18,71] | N[10671];A[2163];L[1893];LL[16];H[1414] |  | S -Sukupuolihormoneja sitova globuliini |  | Serum |  |
-| 4530 | s-shbg |  |  | 755 | 542 | 2% | name | 100 |  | AM[11,48] | N[12];L[7] |  | S -Sukupuolihormoneja sitova globuliini |  | Serum |  |
-| 4531 | s-sukupuolihormonejasitovaglobuliini | nmol/l | nmol/l | 569 | 377 | 90% | name+unit+values | 0 | [16, 21, 26, 30, 33, 37, 43, 50, 65] | AF[26,110] AM[15,48] | N[280];A[37];L[18];H[55] |  |  |  | Serum |  |
-| 4532 | s-teofy | umol/l | umol/l | 621 | 346 | 77% | name+unit+values | 0 | [20, 28, 34, 40, 45, 52, 58, 69, 84] | AF[25,100] AM[25,100] | N[96];A[200];L[30];H[6] |  | S -Teofylliini |  | Serum |  |
-| 4533 | u-hyaliinilieriöt | e6/l | e6/l | 742 | 437 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.1, 0.1, 0.3, 0.7] |  | N[361];A[18];H[27] |  |  |  | Urine |  |
-| 4534 | yersinia |  |  | 1278 | 1026 | 100% | name | 100 |  |  | N[391];A[7] | NEG 99% |  |  |  |  |
-| 4535 | yersiniabakteerinho |  |  | 579 | 557 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
-| 4536 | zb-be | mmol/l | mmol/l | 4875 | 687 | 88% | name+unit+values | 0 | [-4.1, -2.6, -1.6, -0.8, -0.1, 0.8, 1.7, 2.9, 4.9] | AF[-2.5,2.5] AM[-2.5,2.5] | A[1795] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Central blood |  |
-| 4537 | zb-be |  |  | 695 | 120 | 12% | name | 100 |  |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Central blood |  |
-| 4538 | äänesaudio |  |  | 2795 | 2573 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4531 | -lisäma1 |  |  | 427 | 417 | 100% | name | 100 |  |  | N[246] |  |  |  |  |  |
+| 4532 | lisälaus |  |  | 148 | 129 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4533 | lisäpyyntö |  |  | 1898 | 1615 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4534 | lisätutkim |  |  | 179 | 166 | 100% | name | 100 |  |  | N[6];A[58] |  |  |  |  |  |
+| 4535 | lisäv2 |  |  | 168 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4536 | lisävast |  |  | 15264 | 11276 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4537 | lisävast2 |  |  | 542 | 517 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4538 | lisävast3 |  |  | 105 | 102 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4539 | pt-lisäla2 |  |  | 1136 | 1062 | 100% | name | 100 |  |  | N[194];A[37];AA[719] |  |  |  | Patient |  |
+| 4540 | pt-lisäla3 |  |  | 162 | 162 | 100% | name | 100 |  |  | N[20];A[6];AA[114] |  |  |  | Patient |  |
+| 4541 | pt-lisälau |  |  | 13570 | 10648 | 100% | name | 100 |  |  | N[2565];A[245];AA[5071] |  |  |  | Patient |  |
+| 4542 | pt-lisäsyt |  |  | 2729 | 2228 | 100% | name | 100 |  |  | N[105];AA[30] |  |  |  | Patient |  |
+| 4543 | ts-lisähis |  |  | 608 | 589 | 100% | name | 100 |  |  | N[134];AA[195] |  |  |  | Tissue |  |
 

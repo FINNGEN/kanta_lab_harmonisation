@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,170 +142,91 @@ Here is group 104.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
-| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 1.000 | 10,082,680 |
-| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 1.000 | 38,093,470 |
-| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 1.000 | 11,820,360 |
-| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,498,510 |
-| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 1.000 | 8,603,460 |
-| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 1.000 | 15,315,560 |
-| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 1.000 | 38,093,470 |
-| 4147583 | Specific gravity of urine | SNOMED | TRUE |  | 1.000 | 0 |
-| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 1.000 | 125,271,600 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
-| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
-| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.956 | 0 |
-| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.955 | 0 |
-| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.938 | 0 |
-| 3039919 | Specific gravity of Urine by Automated test strip | LOINC | TRUE | 1 | 0.920 | 3,737,220 |
-| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
-| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.915 | 16,700 |
-| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.911 | 102,610 |
-| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 23,396,520 |
-| 3001501 | Glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.910 | 15,729,290 |
-| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 124,044,480 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
-| 3004077 | Glucose [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.904 | 14,238,870 |
-| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.901 | 3,902,940 |
-| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
-| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.898 | 407,940 |
-| 3007308 | Glucose [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.895 | 0 |
-| 3041096 | Erythrocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.892 | 3,715,640 |
-| 3046030 | Erythrocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.890 | 827,210 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.889 | 164,060 |
-| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.889 | 3,590 |
-| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
-| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.885 | 379,610 |
-| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.884 | 3,676,940 |
-| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.883 | 73,560,830 |
-| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.882 | 19,218,720 |
-| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
-| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.881 | 3,680,570 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.879 | 3,540,080 |
-| 1077392 | Presence of erythrocytes in urine | SNOMED | TRUE |  | 0.877 | 0 |
-| 4077498 | Leukocytes in urine | SNOMED | TRUE |  | 0.876 | 37,480 |
-| 3025791 | Fasting glucose [Presence] in Urine | LOINC | TRUE |  | 0.876 | 3,060 |
-| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.874 | 0 |
-| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.873 | 98,080 |
-| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.873 | 14,910 |
-| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
-| 3035132 | Ketones [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.866 | 233,350 |
-| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.863 | 2,313,390 |
-| 647477 | Ketones [Measurement] in Urine | LOINC | FALSE |  | 0.858 | 0 |
-| 3030814 | Protein [Interpretation] in Urine | LOINC | TRUE |  | 0.856 | 7,230 |
-| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.852 | 3,683,640 |
-| 3003556 | Acetoacetate [Presence] in Urine | LOINC | TRUE |  | 0.852 | 0 |
-| 647761 | Protein [Measurement] in Urine | LOINC | FALSE |  | 0.851 | 0 |
-| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.851 | 0 |
-| 3018095 | Leukocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.849 | 1,687,850 |
-| 3044629 | Leukocytes [Presence] in Body fluid | LOINC | TRUE |  | 0.848 | 1,250 |
-| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.847 | 3,715,660 |
-| 645854 | Glucose [Measurement] in Urine | LOINC | FALSE |  | 0.846 | 0 |
-| 1091414 | Leukocyte esterase [Presence] in Urine | LOINC | TRUE |  | 0.846 | 0 |
-| 3044637 | Erythrocytes [Presence] in Body fluid | LOINC | TRUE |  | 0.846 | 2,430 |
-| 3028016 | Galactose [Presence] in Urine | LOINC | TRUE |  | 0.841 | 0 |
-| 3043714 | Erythrocytes [Presence] in Stool | LOINC | TRUE |  | 0.841 | 15,200 |
-| 3044864 | Leukocytes [Presence] in Semen | LOINC | TRUE |  | 0.837 | 2,760 |
-| 647347 | Glucose [Measurement] in Capillary blood | LOINC | FALSE |  | 0.835 | 0 |
-| 3039379 | Sucrose [Presence] in Urine | LOINC | TRUE |  | 0.834 | 0 |
-| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.833 | 1,410 |
-| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.833 | 1,504,690 |
-| 3019518 | Acetone [Presence] in Urine | LOINC | TRUE |  | 0.833 | 39,870 |
-| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 0.833 | 125,016,930 |
-| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.832 | 22,960 |
-| 3032459 | Ketones [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.831 | 3,753,420 |
-| 3017756 | Protein [Units/volume] in Urine | LOINC | TRUE | 10*3.[arb'U]/L | 0.830 | 999,130 |
-| 3020399 | Glucose [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.830 | 12,905,940 |
-| 3037121 | Protein [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.826 | 18,259,490 |
-| 3034076 | Specific gravity of 24 hour Urine | LOINC | TRUE |  | 0.823 | 8,130 |
-| 3023858 | Phenylketones [Presence] in Urine | LOINC | TRUE |  | 0.822 | 0 |
-| 35609595 | Urine specific gravity | SNOMED | TRUE |  | 0.820 | 0 |
-| 3002582 | Erythrocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.819 | 2,559,630 |
-| 3019150 | Specific gravity of Urine by Refractometry | LOINC | TRUE | 1 | 0.819 | 3,768,370 |
-| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.817 | 0 |
-| 3040980 | Glucose [Presence] in Stool | LOINC | TRUE |  | 0.816 | 0 |
-| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.816 | 1,355,120 |
-| 3051266 | Erythrocytes.non-dysmorphic [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.815 | 0 |
-| 3033543 | Specific gravity of Urine | LOINC | TRUE | 1 | 0.815 | 92,125,400 |
-| 3038906 | Protein [Presence] in Urine by SSA method | LOINC | TRUE |  | 0.815 | 899,490 |
-| 1092452 | Blood [Presence] in Urine | LOINC | TRUE |  | 0.812 | 0 |
-| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.804 | 15,320 |
-| 3040042 | pH of 4 hour Urine | LOINC | TRUE | [pH] | 0.804 | 0 |
-| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.803 | 6,760,160 |
-| 4175470 | Specific gravity | SNOMED | TRUE |  | 0.801 | 108,390 |
-| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
-| 4198267 | Nitrite not detected in urine | SNOMED | TRUE |  | 0.796 | 0 |
-| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.796 | 4,841,100 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
-| 3043812 | Specific gravity of 24 hour Urine by Refractometry | LOINC | TRUE |  | 0.786 | 0 |
-| 3015501 | pH of 24 hour Urine | LOINC | TRUE | [pH] | 0.786 | 81,270 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
-| 40761501 | Specimen pH acceptable of Urine | LOINC | TRUE |  | 0.780 | 150,700 |
-| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.775 | 130,388,900 |
-| 3040007 | pH of 2 hour Urine | LOINC | TRUE | [pH] | 0.775 | 0 |
-| 3046619 | Specific gravity of Specimen | LOINC | TRUE |  | 0.771 | 396,160 |
-| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.769 | 2,700 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
-| 3037850 | Specific gravity of Body fluid | LOINC | TRUE |  | 0.763 | 217,740 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
-| 3029991 | Specific gravity of Urine by Refractometry automated | LOINC | TRUE | 1 | 0.750 | 1,672,410 |
-| 4055298 | Urine pH test | SNOMED | TRUE |  | 0.742 | 6,066,250 |
-| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.738 | 4,910 |
-| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.736 | 83,500 |
-| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
-| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 0.733 | 116,475,150 |
-| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.728 | 1,518,890 |
-| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.722 | 72,776,170 |
-| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.685 | 220,360 |
-| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
-| 646570 | Warfarin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.665 | 0 |
-| 3002252 | Warfarin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.664 | 7,750 |
-| 3040344 | Warfarin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.660 | 0 |
-| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.658 | 0 |
-| 37170592 | Warfarin mass concentration in plasma | SNOMED | TRUE |  | 0.644 | 0 |
-| 3039326 | INR in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | 1 | 0.639 | 0 |
+| 3042242 | Collection method - Specimen | LOINC | TRUE |  | 0.945 | 66,180 |
+| 3026893 | Collection duration of Specimen | LOINC | TRUE | h | 0.828 | 47,710 |
+| 3033173 | Hemoglobin [Presence] in Specimen | LOINC | TRUE |  | 0.826 | 153,620 |
+| 1091594 | Streptococcus.beta-hemolytic [Presence] in Specimen | LOINC | TRUE |  | 0.825 | 0 |
+| 3028410 | Acid hemolysis [Presence] of Blood | LOINC | TRUE |  | 0.809 | 1,230 |
+| 3004309 | Sample hemolyzed [Presence] of Serum or Plasma Qualitative | LOINC | TRUE |  | 0.806 | 6,822,150 |
+| 3047289 | Bacteria producing hemolysis [Presence] in Isolate | LOINC | TRUE |  | 0.755 | 0 |
+| 3028647 | Sucrose hemolysis [Presence] of Blood | LOINC | TRUE |  | 0.750 | 1,150 |
+| 4039373 | Examination of specimen for hemolysis | SNOMED | TRUE |  | 0.747 | 0 |
+| 3045738 | Collection method - | LOINC | TRUE |  | 0.744 | 0 |
+| 3029752 | Hemosiderin [Presence] in Specimen | LOINC | TRUE |  | 0.738 | 26,560 |
+| 3015749 | Type of Urine collection method | LOINC | TRUE |  | 0.734 | 153,390 |
+| 3008563 | Sucrose hemolysis [Presence] of Red Blood Cells | LOINC | TRUE |  | 0.730 | 0 |
+| 3016750 | Collection duration of Urine | LOINC | TRUE | h | 0.730 | 1,005,460 |
+| 3021329 | Hemoglobin F [Presence] in Specimen | LOINC | TRUE |  | 0.726 | 1,220 |
+| 3017294 | Collection duration of Stool | LOINC | TRUE | h | 0.715 | 6,960 |
+| 3031791 | Collection method - Semen | LOINC | TRUE |  | 0.713 | 19,170 |
+| 1091911 | Volume of unspecified time Specimen | LOINC | TRUE | mL | 0.704 | 0 |
+| 3052350 | Collection duration of Dialysis fluid | LOINC | TRUE | h | 0.690 | 0 |
+| 3029815 | Collection interval from baseline of Unspecified specimen | LOINC | TRUE | min | 0.677 | 1,590 |
+| 40769406 | Specimen type | LOINC | TRUE |  | 0.669 | 2,876,440 |
+| 3014910 | Collection duration of Gastric fluid | LOINC | TRUE | min | 0.657 | 0 |
+| 21492828 | Urine collection device | LOINC | TRUE |  | 0.656 | 0 |
+| 21491190 | Collection method - DBS | LOINC | TRUE |  | 0.647 | 0 |
+| 21492887 | Urine collection associated observations panel - 24 hour Urine | LOINC | TRUE |  | 0.645 | 0 |
+| 21492827 | Other elements in Urine | LOINC | TRUE |  | 0.637 | 35,190 |
+| 3019656 | Events counted [#] in Specimen | LOINC | TRUE | 1 | 0.634 | 28,900 |
+| 40761009 | Age of Specimen | LOINC | TRUE | d | 0.633 | 0 |
+| 3025954 | Urinalysis specimen collection method | LOINC | TRUE |  | 0.630 | 397,190 |
+| 1176375 | Specimen collection setting type | LOINC | TRUE |  | 0.629 | 87,350 |
+| 4091341 | Contents of urine | SNOMED | TRUE |  | 0.623 | 0 |
+| 3004775 | Volume in Urine collected for unspecified duration | LOINC | TRUE | mL | 0.622 | 540,620 |
+| 3024853 | Stain method [Type] in Specimen | LOINC | TRUE |  | 0.611 | 1,510 |
+| 3030078 | Cell type in Specimen | LOINC | TRUE |  | 0.604 | 51,930 |
+| 37021329 | Specimen condition [Type] | LOINC | TRUE |  | 0.603 | 9,000 |
+| 3045711 | Specimen length | LOINC | TRUE | cm | 0.593 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4681 | asetoniaineet(kval),virtsasta,osatutk. |  |  | 1832 | 931 | 100% | name | 96.78 |  |  | A[60] | POS 3%, NEG 95% |  |  |  |  | Ketones [Presence] in Urine |
-| 4682 | asetoniaineet(kval),virtsasta,vieritesti |  |  | 751 | 552 | 100% | name | 100 |  |  |  | POS 11%, NEG 89% |  |  |  |  | Ketones [Presence] in Urine |
-| 4683 | cp-glukoosi,ihopistosn,vieritestihoitoyksikössä | mmol/l | mmol/l | 9030 | 492 | 100% | name+unit+values | 0 | [5.4, 6.4, 7.2, 8.2, 9.2, 10.4, 12.1, 14.1, 17] | AM[4,11] | A[3329];H[134] |  |  |  |  |  | Glucose [Moles/volume] in Capillary blood |
-| 4684 | erytrosyytit(kval),virtsasta,vieritesti |  |  | 745 | 543 | 100% | name | 100 |  |  |  | POS 37%, NEG 41% |  |  |  |  | Erythrocytes [Presence] in Urine |
-| 4685 | glukoosi(kval),virtsasta,osatutk. |  |  | 1832 | 931 | 100% | name+values | 88.97 | [2, 2, 2, 3, 3, 3, 3, 3, 3] |  | A[204] | POS 11%, NEG 87% |  |  |  |  | Glucose [Presence] in Urine |
-| 4686 | glukoosi(kval),virtsasta,vieritesti |  |  | 758 | 555 | 100% | name | 100 |  |  |  | POS 11%, NEG 89% |  |  |  |  | Glucose [Presence] in Urine |
-| 4687 | leukosyytit(kval),virtsasta,vieritesti |  |  | 760 | 555 | 100% | name | 100 |  |  |  | NEG 56% |  |  |  |  | Leukocytes [Presence] in Urine |
-| 4688 | nitriitti(kval),virtsasta,osatutk. |  |  | 1832 | 931 | 100% | name | 100 |  |  | A[174] | POS 10%, NEG 88% |  |  |  |  | Nitrite [Presence] in Urine |
-| 4689 | nitriitti(kval),virtsasta,vieritesti |  |  | 761 | 556 | 100% | name | 100 |  |  |  | POS 14%, NEG 86% |  |  |  |  | Nitrite [Presence] in Urine |
-| 4690 | p-crp-hy,osoitushoitoyksikössä | mg/l | mg/l | 994 | 676 | 53% | name+unit+values | 0 | [6, 8, 11, 14, 19, 28, 40, 59, 91] | AF[0,10] | A[703] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 4691 | p-crp-hy,osoitushoitoyksikössä |  |  | 888 | 662 | 47% | name | 100 |  | AF[0,10] | A[20] | ABOVE 2%, BELOW 98% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 4692 | p-inr-hy,hoitoyksikkö | 1 | 1 | 573 | 56 | 65% | name+unit | 0 |  |  |  |  |  |  | Plasma |  | INR in Plasma |
-| 4693 | proteiini(kval),virtsasta,vieritesti |  |  | 757 | 554 | 100% | name | 100 |  |  |  | POS 37%, NEG 56% |  |  |  |  | Protein [Presence] in Urine |
-| 4694 | proteiini,(kval),virtsasta,osatutk. |  |  | 1832 | 931 | 100% | name+values | 88.92 | [1, 1, 1, 1, 1, 2, 2, 2, 2] |  | A[208] | POS 11%, NEG 87% |  |  |  |  | Protein [Presence] in Urine |
-| 4695 | suhteellinentiheys,virtsasta |  |  | 5954 | 2871 | 100% | name+values | 0.66 | [1.01, 1.012, 1.013, 1.015, 1.016, 1.018, 1.019, 1.022, 1.025] |  |  |  |  |  |  |  | Specific gravity of Urine |
-| 4696 | suhteellinentiheys,virtsasta,osatutk. |  |  | 1773 | 916 | 100% | name+values | 2.09 | [1.008, 1.01, 1.011, 1.013, 1.014, 1.016, 1.018, 1.021, 1.025] | AF[1,1.03] | A[106] | ABOVE <1%, BELOW <1% |  |  |  |  | Specific gravity of Urine |
-| 4697 | suhteellinentiheys,virtsasta,vieritesti |  |  | 709 | 529 | 100% | name+values | 0 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  |  |  | Specific gravity of Urine |
-| 4698 | u-asetoniaineet,kval,vieritestihoitoyksikössä |  |  | 589 | 419 | 100% | name | 100 |  |  | A[58] | NEG 90% |  |  | Urine |  | Ketones [Presence] in Urine |
-| 4699 | u-erytrosyytit,kval,vieritestihoitoyksikössä |  |  | 580 | 411 | 100% | name | 100 |  |  | A[281] | POS 48%, NEG 49% |  |  | Urine |  | Erythrocytes [Presence] in Urine |
-| 4700 | u-glukoosi,kvalvieritestihoitoyksikössä |  |  | 597 | 423 | 100% | name | 100 |  |  | A[84] | NEG 86% |  |  | Urine |  | Glucose [Presence] in Urine |
-| 4701 | u-happamuusaste,vieritestihoitoyksikössä |  |  | 521 | 369 | 100% | name+values | 0.38 | [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  | pH of Urine |
-| 4702 | u-leukosyytit,kval,vieritestihoitoyksikössä |  |  | 596 | 421 | 100% | name | 100 |  |  | A[231] | NEG 61% |  |  | Urine |  | Leukocytes [Presence] in Urine |
-| 4703 | u-liuska,seulontahoitoyksiköt |  |  | 637 | 502 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
-| 4704 | u-nitriitti,kval,vieritestihoitoyksikössä |  |  | 590 | 420 | 100% | name | 100 |  |  | A[89] | NEG 84% |  |  | Urine |  | Nitrite [Presence] in Urine |
-| 4705 | u-proteiini,kval,vieritestihoitoyksikössä |  |  | 595 | 421 | 100% | name | 100 |  |  | A[205] | POS 34%, NEG 64% |  |  | Urine |  | Protein [Presence] in Urine |
-| 4706 | u-suhteellinentiheys | 1 | 1 | 25445 | 13916 | 95% | name+unit+values | 0 | [1.01, 1.012, 1.015, 1.015, 1.017, 1.02, 1.02, 1.023, 1.025] | AF[1.01,1.02] AM[1.01,1.02] MF[1,1.02] | N[5985];A[2339];L[2223];H[2943] |  |  |  | Urine |  | Specific gravity of Urine |
-| 4707 | u-suhteellinentiheys |  |  | 1383 | 1204 | 5% | name | 100 |  | AF[1,1.03] AM[1,1.03] | N[75];A[942];L[21];H[130] | ABOVE 50%, BELOW 25% |  |  | Urine |  | Specific gravity of Urine |
-| 4708 | u-suhteellinentiheys,kval |  |  | 4143 | 1806 | 100% | name+values | 18.22 | [1.01, 1.011, 1.014, 1.015, 1.016, 1.019, 1.02, 1.023, 1.025] | AF[1,1.03] AM[1,1.03] MM[1,1.03] | H[89] | ABOVE 6%, BELOW <1% |  |  | Urine |  | Specific gravity of Urine |
-| 4709 | u-suhteellinentiheys,kval,vierit.hoitoyksikös |  |  | 544 | 390 | 100% | name+values | 11.21 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] |  |  | ABOVE 2% |  |  | Urine |  | Specific gravity of Urine |
-| 4710 | u-suhteellinentiheyskg/l |  |  | 2143 | 1215 | 100% | name+values | 1.91 | [1.011, 1.013, 1.015, 1.016, 1.018, 1.019, 1.021, 1.024, 1.028] | AF[1.01,1.02] AM[1.01,1.02] | A[1241] | ABOVE <1% |  |  | Urine |  | Specific gravity of Urine |
-| 4711 | u-suhteellinentiheysstix |  |  | 1514 | 1011 | 100% | name+values | 0.86 | [1.005, 1.01, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.025] |  | N[1054] |  |  |  | Urine |  | Specific gravity of Urine by Test strip |
-| 4712 | u-suhti | 1 | 1 | 664 | 536 | 0% | name+unit+values | 0 | [1.007, 1.01, 1.011, 1.012, 1.014, 1.015, 1.018, 1.02, 1.024] |  |  |  | U -Suhteellinen tiheys |  | Urine |  | Specific gravity of Urine |
-| 4713 | u-suhti | kg/l | kg/l | 327992 | 88146 | 89% | name+unit+values | 0 | [1.01, 1.012, 1.015, 1.015, 1.017, 1.02, 1.02, 1.024, 1.025] | AF[1.01,1.02] AM[1.01,1.02] MF[1.01,1.02] MM[1.01,1.02] | N[30536];A[51611];L[24279];H[29995] |  | U -Suhteellinen tiheys |  | Urine |  | Specific gravity of Urine |
-| 4714 | u-suhti | g/ml | kg/l | 3084 | 2234 | 1% | name+unit+values | 0.03 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] | AF[1.01,] AM[1.01,] MF[1.01,] MM[1.01,] | N[7];L[533] |  | U -Suhteellinen tiheys |  | Urine |  | Specific gravity of Urine |
-| 4715 | u-suhti | ratio | ratio | 607 | 94 | 0% | name+unit+values | 0.16 | [1.005, 1.008, 1.01, 1.012, 1.013, 1.015, 1.016, 1.018, 1.02] |  | N[12];A[299] |  | U -Suhteellinen tiheys |  | Urine |  | Specific gravity of Urine |
-| 4716 | u-suhti |  |  | 34878 | 22184 | 9% | name | 100 |  | AF[1,1.03] AM[1,1.03] MF[1.01,1.03] MM[1,1.03] | N[1743];A[4861];L[2276];H[1771] | POS <1%, NEG <1%, ABOVE 18%, BELOW 7% | U -Suhteellinen tiheys |  | Urine |  | Specific gravity of Urine |
-| 4717 | u-suhti-o |  |  | 47147 | 10381 | 100% | name+values | 2.56 | [1.011, 1.013, 1.015, 1.016, 1.018, 1.02, 1.021, 1.024, 1.028] | AF[1.01,] AM[1.01,] MF[1.01,] MM[1.01,] | N[13507];A[12532] | ABOVE <1%, BELOW <1% |  |  | Urine | Qualitative test (also semi-quantitative) | Specific gravity of Urine |
+| 4691 | -näythem |  |  | 258 | 86 | 100% | name | 100 |  |  |  |  |  |  |  |  | Hemolysis [Presence] in Specimen |
+| 4692 | -näytkäs |  |  | 143 | 29 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4693 | bm-notto |  |  | 364 | 338 | 100% | name | 100 |  |  | N[19] |  |  |  | Bone marrow |  |  |
+| 4694 | gyn.notto |  |  | 1754 | 1400 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4695 | huumn.otto |  |  | 1041 | 1008 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4696 | n-otto |  |  | 165 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4697 | n.otto |  |  | 258 | 189 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4698 | notto |  |  | 4008 | 1107 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4699 | notto,neuv |  |  | 634 | 353 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4700 | notto,tyks |  |  | 417 | 293 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4701 | notto/eris |  |  | 444 | 352 | 100% | name | 100 |  |  | N[133] |  |  |  |  |  |  |
+| 4702 | nottopkl |  |  | 3516 | 1203 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4703 | nottoverikoe |  |  | 2399 | 919 | 100% | name | 100 |  |  | N[2106] |  |  |  |  |  |  |
+| 4704 | näyt.käsit |  |  | 520 | 271 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4705 | näyt.ot-1 |  |  | 174 | 112 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4706 | näyt.ot. |  |  | 10009 | 1303 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4707 | näyt.otto |  |  | 5063 | 1490 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4708 | näyte |  |  | 2563 | 468 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4709 | näytekulje |  |  | 408 | 287 | 100% | name | 100 |  |  | N[35] |  |  |  |  |  |  |
+| 4710 | näytt.otto |  |  | 7190 | 2560 | 100% | name | 100 |  |  | N[6543] |  |  |  |  |  |  |
+| 4711 | näytteenlausunto |  |  | 140 | 97 | 100% | name | 100 |  |  | N[18] |  |  |  |  |  |  |
+| 4712 | näytteenot |  |  | 601 | 273 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4713 | näytteenotto |  |  | 1478 | 401 | 100% | name | 100 |  |  | N[204] |  |  |  |  |  |  |
+| 4714 | näytteenotto(nordlab) |  |  | 604 | 477 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4715 | näytteenottoislab |  |  | 549 | 400 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4716 | näytteenottomaksu |  |  | 177 | 140 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4717 | ottotapa | h | h | 452 | 304 | 1% | name+unit+values | 0 | [2, 3, 4, 4, 4, 5, 6, 7, 8] |  |  |  |  |  |  |  | Collection duration [Time] in Specimen |
+| 4718 | ottotapa |  |  | 73400 | 24977 | 99% | name | 100 |  |  | N[3574] |  |  |  |  |  | Collection method in Specimen |
+| 4719 | pt-notto |  |  | 2853 | 832 | 100% | name | 100 |  |  | N[34] |  |  |  | Patient |  |  |
+| 4720 | pt-notto-h |  |  | 253 | 188 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4721 | pt-notto1 |  |  | 126737 | 12262 | 100% | name | 100 |  |  | N[128] |  |  |  | Patient |  |  |
+| 4722 | pt-notto2 |  |  | 352 | 146 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4723 | pt-notto3 |  |  | 8766 | 4039 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4724 | pt-notto4 |  |  | 5585 | 2779 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4725 | pt-nottono |  |  | 15734 | 1797 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4726 | pt-nottopä |  |  | 1201 | 663 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4727 | pt-näytott |  |  | 669 | 101 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4728 | pt-näytteenotto,normaali |  |  | 4951 | 1344 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4729 | pt-näytteenotto,päivystys |  |  | 302 | 218 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4730 | pt-näytteenottomaksu(oletus) |  |  | 40311 | 8480 | 100% | name | 100 |  |  | N[38546] |  |  |  | Patient |  |  |
+| 4731 | s-näytteenotto,veriviljely |  |  | 1279 | 759 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 4732 | ts-näytker |  |  | 488 | 487 | 100% | name | 100 |  |  | N[184] |  |  |  | Tissue |  |  |
+| 4733 | u-näytk10 |  |  | 391 | 129 | 100% | name | 100 |  |  | N[40] |  |  |  | Urine |  |  |
+| 4734 | u-näytkäs |  |  | 240 | 121 | 100% | name | 100 |  |  | N[17] |  |  |  | Urine |  |  |
+| 4735 | u-ottotap |  |  | 363 | 248 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Collection method in Urine |
+| 4736 | u-tutk/ottotapa |  |  | 5923 | 4065 | 100% | name | 100 |  |  | N[1556] |  |  |  | Urine |  | Collection method in Urine |
 

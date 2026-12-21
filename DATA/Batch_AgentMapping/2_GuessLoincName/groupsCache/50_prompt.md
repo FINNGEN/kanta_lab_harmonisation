@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,59 +158,73 @@ Here is group 50 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2311 | -tif1y |  |  | 874 | 765 | 100% | name | 100 |  |  | A[14] | NEG 98% |  |  |  |  |
-| 2312 | -tilav. | ml | ml | 1937 | 1317 | 100% | name+unit+values | 0 | [1, 1.5, 2, 2.2, 2.5, 3, 3.5, 4, 4.8] | AM[1.5,] MM[1.5,] | N[998];A[104];L[180] |  |  |  |  |  |
-| 2313 | b-diflave |  |  | 1310 | 141 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2314 | b-ti | ug/l | ug/l | 605 | 312 | 39% | name+unit+values | 0 | [2.2, 2.3, 2.5, 2.7, 2.9, 3.2, 3.6, 4.2, 6] |  | A[432] |  | B -Titaani |  | Blood |  |
-| 2315 | b-ti |  |  | 959 | 447 | 61% | name | 97.91 |  |  | N[151];A[11] | BELOW 97% | B -Titaani |  | Blood |  |
-| 2316 | b-trfupfa |  |  | 855 | 640 | 100% | name | 100 |  |  | N[181] |  |  |  | Blood |  |
-| 2317 | b-trimatp |  |  | 1179 | 1165 | 100% | name | 100 |  |  | N[1037];A[10] |  |  |  | Blood |  |
-| 2318 | b-trveadp | pru | pru | 767 | 577 | 97% | name+unit+values | 0 | [20, 50, 75, 98, 121, 142, 166, 188, 216] |  | N[319];A[39];H[13] |  |  |  | Blood |  |
-| 2319 | b-tt-inrv |  |  | 3466 | 162 | 100% | name+values | 0.35 | [1.9, 2.1, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 3.3] | AF[2,3] AM[2,3] | A[914] |  |  |  | Blood |  |
-| 2320 | cb-tt-inrp |  |  | 7496 | 219 | 100% | name+values | 0.15 | [1.8, 2, 2.2, 2.4, 2.5, 2.7, 2.8, 3.1, 3.5] |  |  |  |  |  | Capillary blood |  |
-| 2321 | cu-tilav | ml | ml | 2549 | 1068 | 71% | name+unit+values | 0.04 | [340, 440, 550, 630, 710, 800, 950, 1100, 1350] |  | N[14] |  |  |  | Collected urine |  |
-| 2322 | cu-tilav |  |  | 1023 | 703 | 29% | name+values | 22.58 | [320, 430, 500, 580, 665, 760, 870, 990, 1260] |  |  |  |  |  | Collected urine |  |
-| 2323 | du-tilav | ml | ml | 3559 | 1921 | 89% | name+unit+values | 0.93 | [800, 1150, 1400, 1650, 1900, 2150, 2400, 2700, 3150] |  |  |  |  |  | 24-hour urine |  |
-| 2324 | du-tilavu | ml | ml | 611 | 317 | 96% | name+unit+values | 0 | [1200, 1500, 1770, 2000, 2200, 2400, 2550, 2860, 3200] |  |  |  |  |  | 24-hour urine |  |
-| 2325 | fp-lipaas | u/l | u/l | 2257 | 508 | 96% | name+unit+values | 0 | [20, 26, 31, 34, 37, 41, 46, 54, 71] | AF[,50] AM[,50] MM[,50] | N[697];A[420];H[48] |  |  | Lipaasi | Fasting plasma |  |
-| 2326 | fp-tffesat | % | % | 1121 | 322 | 98% | name+unit+values | 0 | [11, 15, 20, 24, 27, 30, 33, 38, 45] |  |  |  |  |  | Fasting plasma |  |
-| 2327 | fp-trfe-sa | % | % | 1262 | 658 | 84% | name+unit+values | 0 | [11, 14, 17, 20, 22, 25, 28, 32, 38] | AF[17,50] AM[17,50] | A[396] |  |  |  | Fasting plasma |  |
-| 2328 | fs-lipaas | u/l | u/l | 2067 | 381 | 99% | name+unit+values | 0 | [17, 22, 26, 30, 35, 41, 48, 61, 95] | AF[13,60] AM[13,60] | N[386];A[402];H[56] |  | fS-Lipaasi |  | Fasting serum |  |
-| 2329 | fs-lipalat |  |  | 2055 | 1547 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 2330 | fs-ttpaka |  |  | 5425 | 4680 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 2331 | p-tffesat | % | % | 2969 | 1611 | 94% | name+unit+values | 0 | [9, 13, 16, 19, 22, 25, 29, 33, 40] | AF[12,61] AM[14,59] | A[216];L[395];H[41] |  |  |  | Plasma |  |
-| 2332 | p-tt-inrqc | inr | inr | 767 | 157 | 71% | name+unit+values | 0 | [1.9, 2, 2.2, 2.4, 2.5, 2.6, 2.8, 3.1, 3.5] | AF[0.9,1.2] AM[0.9,1.2] | A[759] |  |  |  | Plasma |  |
-| 2333 | p-tt-spr | % | % | 512 | 464 | 84% | name+unit+values | 0.2 | [72, 81, 86, 90, 95, 100, 107, 112, 124] | AF[75,123] AM[75,123] | A[115] |  |  |  | Plasma |  |
-| 2334 | s-cu | umol/l | umol/l | 1718 | 1300 | 92% | name+unit+values | 0 | [11.5, 13, 13.9, 14.9, 15.8, 16.76, 17.9, 19.4, 22] | AF[10.7,26.6] AM[11,24] | N[581];A[173];L[66];H[30] |  | S -Kupari |  | Serum |  |
-| 2335 | s-ifx | mg/l | mg/l | 1299 | 395 | 93% | name+unit+values | 0 | [2.1, 3.7, 4.8, 5.7, 6.7, 7.9, 9.5, 12, 16] |  | N[45] |  |  |  | Serum |  |
-| 2336 | s-ifx-ab |  |  | 1032 | 358 | 96% | name | 100 |  |  | N[38];A[6] | ABOVE <1%, BELOW 27% |  |  | Serum | Antibodies |
-| 2337 | s-kipa |  |  | 39615 | 24193 | 100% | name | 100 |  |  | N[600] |  |  |  | Serum |  |
-| 2338 | s-lipalat |  |  | 4025 | 2974 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2339 | s-tif1g-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 2340 | s-timospe | u/ml | u/ml | 739 | 706 | 73% | name+unit+values | 6.36 | [0.02, 0.1, 0.27, 0.6, 1.32, 2.72, 5.11, 9.11, 21.8] |  | A[349] |  |  |  | Serum |  |
-| 2341 | s-tryptaasi | ug/l | ug/l | 534 | 421 | 100% | name+unit+values | 0 | [3, 3.8, 4.5, 5.2, 6, 6.8, 8.3, 12.5, 21.2] | AF[,11] AM[,11] | N[330];A[79];H[24] |  |  |  | Serum |  |
-| 2342 | s-tsh,s-t4v |  |  | 1243 | 1008 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2343 | s-tsh-abr | mu/l | mu/l | 2402 | 947 | 88% | name+unit+values | 0 | [0.52, 0.75, 0.97, 1.22, 1.5, 1.83, 2.29, 3.13, 4.95] |  | N[115] |  |  |  | Serum |  |
-| 2344 | s-tsh-peg | mu/l | mu/l | 565 | 315 | 50% | name+unit+values | 0 | [0.88, 1.65, 2.24, 2.8, 3.28, 3.72, 4.48, 5.38, 7.58] |  |  |  |  |  | Serum |  |
-| 2345 | s-tsh-peg |  |  | 568 | 216 | 50% | name+values | 68.13 | [1.21, 1.69, 2.12, 2.56, 3.14, 3.52, 4.16, 5.4, 8.7] |  |  |  |  |  | Serum |  |
-| 2346 | s-tshrefl | mu/l | mu/l | 1735 | 921 | 19% | name+unit+values | 0 | [0.47, 0.81, 1.1, 1.3, 1.5, 1.7, 2, 2.6, 3.5] | AF[0.5,3.6] AM[0.5,3.6] | N[288];A[297] |  |  |  | Serum |  |
-| 2347 | s-tshrefl |  |  | 7194 | 5470 | 81% | name | 100 |  | AF[0.5,3.6] | N[5340];A[18] | BELOW <1% |  |  | Serum |  |
-| 2348 | s-tshreflpt |  |  | 1404 | 1278 | 100% | name | 100 |  |  | N[1404] |  |  |  | Serum |  |
-| 2349 | tffesat | % | % | 3996 | 2697 | 87% | name+unit+values | 0 | [7.7, 10.9, 14, 17, 19.8, 22.9, 26.3, 30.6, 37.1] |  |  |  |  |  |  |  |
-| 2350 | tffesat |  |  | 575 | 442 | 13% | name | 100 |  |  |  |  |  |  |  |  |
-| 2351 | tif1y |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | POS <1%, NEG 90% |  |  |  |  |
-| 2352 | timotei |  |  | 541 | 521 | 67% | name+values | 61.74 | [0.46, 0.72, 1.1, 1.8, 3.2, 5.3, 8, 15, 30] | AF[,0.35] AM[,0.35] | N[12];A[204] | ABOVE 2%, BELOW 60% |  |  |  |  |
-| 2353 | transf-sat | % | % | 1644 | 689 | 99% | name+unit+values | 0 | [9, 12, 15, 18, 21, 23, 26, 31, 37] | AF[15,50] AM[15,50] | A[504] |  |  |  |  |  |
-| 2354 | trimethop |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2355 | trimetopri |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  |
-| 2356 | trpaab. |  |  | 527 | 524 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 2357 | tth-scrcdt |  |  | 6584 | 5855 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2358 | tth-screen |  |  | 64145 | 47720 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2359 | tth-screenlaajapethnextgen |  |  | 598 | 549 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2360 | tth-screennextgen |  |  | 19213 | 17571 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2361 | tth-screenpethnextgen |  |  | 3291 | 3101 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2362 | tth-scrlaa |  |  | 2683 | 2311 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2363 | tth-scrpet |  |  | 748 | 737 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2364 | tth-scrsup |  |  | 3842 | 3599 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2365 | tupakka | u/24h | u/24h | 599 | 593 | 85% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 10] |  |  |  |  |  |  |  |
+| 2265 | oma,pvk+t |  |  | 218 | 150 | 55% | name | 83.49 |  |  |  |  |  |  |  |  |
+| 2266 | oma,pvk+tv |  |  | 137 | 111 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2267 | oma-b-fid |  |  | 116 | 110 | 89% | name+values | 6.03 | [0.15, 0.2, 0.23, 0.29, 0.34, 0.4, 0.52, 0.79, 1.6] |  |  |  |  |  |  |  |
+| 2268 | oma-b-fidd | mg/l | mg/l | 397 | 353 | 92% | name+unit+values | 0 | [0.16, 0.19, 0.26, 0.3, 0.39, 0.46, 0.64, 0.99, 1.89] |  |  |  |  |  |  |  |
+| 2269 | oma-b-hb | g/l | g/l | 614 | 435 | 68% | name+unit+values | 0 | [91, 102, 112, 117, 123, 128, 133, 139, 147] |  |  |  |  |  |  |  |
+| 2270 | oma-b-hb |  |  | 285 | 190 | 32% | name+values | 5.96 | [96, 111, 118, 122, 124, 128, 134, 139, 148] |  |  |  |  |  |  |  |
+| 2271 | oma-b-pvk+ |  |  | 419 | 275 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2272 | oma-cp-glu |  |  | 171 | 137 | 96% | name+values | 1.17 | [5, 5.4, 5.9, 6.2, 6.5, 6.9, 7.8, 9.2, 13.1] |  |  |  |  |  |  |  |
+| 2273 | oma-crp-pi |  |  | 2049 | 1055 | 100% | name+values | 37.77 | [8, 11, 14, 18, 26, 34, 47, 70, 104] | AF[0,10] AM[0,10] | N[89];H[67] | ABOVE 1%, BELOW 35% |  |  |  |  |
+| 2274 | oma-crp-pika |  |  | 1928 | 1025 | 99% | name+values | 31.64 | [8, 10, 14, 19, 26, 37, 49, 66, 95] | AF[0,10] AM[0,10] | N[168];H[190] | ABOVE 1%, BELOW 30% |  |  |  |  |
+| 2275 | oma-ekg |  |  | 833 | 560 | 100% | name | 98.8 |  |  |  |  |  |  |  |  |
+| 2276 | oma-fp-glu |  |  | 538 | 228 | 100% | name+values | 0.37 | [5.2, 5.6, 5.8, 6, 6.2, 6.5, 6.9, 7.3, 8.2] |  |  |  |  |  |  |  |
+| 2277 | oma-fp-gluk |  |  | 1667 | 427 | 100% | name+values | 0.42 | [5.1, 5.4, 5.7, 6, 6.3, 6.6, 7, 7.7, 8.9] |  |  |  |  |  |  |  |
+| 2278 | oma-ghb-a1 | mmol/mol | mmol/mol | 787 | 373 | 42% | name+unit+values | 0 | [50, 55, 59, 63, 66, 69, 74, 79, 87] |  |  |  |  |  |  |  |
+| 2279 | oma-ghb-a1 |  |  | 1087 | 477 | 58% | name+values | 2.85 | [40, 43, 49, 53, 57, 62, 66, 73, 79] |  |  |  |  |  |  |  |
+| 2280 | oma-ghb-a1c | mmol/mol | mmol/mol | 3249 | 1035 | 71% | name+unit+values | 0 | [46, 51, 55, 58, 62, 65, 69, 75, 82] |  |  |  |  |  |  |  |
+| 2281 | oma-ghb-a1c |  |  | 1331 | 516 | 29% | name+values | 1.35 | [39, 43, 46, 50, 53, 56, 60, 65, 71] |  |  |  |  |  |  |  |
+| 2282 | oma-ghba1c | % | % | 1078 | 465 | 40% | name+unit+values | 0 | [6.3, 6.8, 7.2, 7.5, 7.8, 8.1, 8.5, 9, 9.8] |  |  |  |  |  |  |  |
+| 2283 | oma-ghba1c | mmol/mol | mmol/mol | 1077 | 413 | 40% | name+unit+values | 0 | [48, 54, 57, 61, 64, 67, 72, 77, 87] |  |  |  |  |  |  |  |
+| 2284 | oma-ghba1c |  |  | 546 | 257 | 20% | name | 83.7 |  |  |  |  |  |  |  |  |
+| 2285 | oma-gluk | mmol/l | mmol/l | 18900 | 3038 | 98% | name+unit+values | 0 | [5.4, 6.1, 6.8, 7.5, 8.3, 9.3, 10.5, 12, 14.6] |  |  |  |  | Glukoosi; -Glukoosi |  |  |
+| 2286 | oma-gluk |  |  | 292 | 223 | 2% | name | 100 |  |  |  |  |  | Glukoosi; -Glukoosi |  |  |
+| 2287 | oma-hb |  |  | 6322 | 2617 | 100% | name+values | 0.27 | [104, 115, 122, 127, 131, 136, 141, 146, 154] | AF[120,160] AM[130,180] MF[120,160] | N[362];L[193] |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  |
+| 2288 | oma-hb-a1c |  |  | 306 | 93 | 100% | name+values | 29.74 | [6.9, 7.4, 7.6, 7.9, 8.1, 8.4, 8.8, 9.2, 13.4] |  |  |  |  | Hemoglobiini-A1C, glykoitunut |  |  |
+| 2289 | oma-hba1c | mmol | mmol | 443 | 181 | 11% | name+unit+values | 0 | [40, 44, 47, 50, 53, 58, 63, 67, 74] |  |  |  |  | Hemoglobiini-A1c |  |  |
+| 2290 | oma-hba1c | mmol/mol | mmol/mol | 922 | 353 | 23% | name+unit+values | 0 | [43, 47, 50, 53, 56, 60, 63, 68, 76] |  |  |  |  | Hemoglobiini-A1c |  |  |
+| 2291 | oma-hba1c |  |  | 2563 | 904 | 65% | name+values | 8.58 | [43, 49, 53, 57, 61, 65, 68, 75, 83] |  |  | ABOVE <1% |  | Hemoglobiini-A1c |  |  |
+| 2292 | oma-hcg-o |  |  | 135 | 117 | 100% | name | 80 |  |  |  | NEG 70% |  | Koriongonadotropiini (kval) |  | Qualitative test (also semi-quantitative) |
+| 2293 | oma-huums-o |  |  | 349 | 13 | 100% | name | 100 |  |  |  |  |  |  |  | Qualitative test (also semi-quantitative) |
+| 2294 | oma-huumse |  |  | 345 | 19 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2295 | oma-i-stat |  |  | 152 | 111 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2296 | oma-inr |  |  | 6426 | 361 | 100% | name+values | 2.75 | [1.8, 2, 2.2, 2.3, 2.5, 2.6, 2.7, 2.9, 3.3] |  |  |  |  |  |  |  |
+| 2297 | oma-inr-pi |  |  | 966 | 86 | 100% | name+values | 2.69 | [1.8, 2, 2.2, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2] |  |  |  |  |  |  |  |
+| 2298 | oma-inr-pika |  |  | 212 | 53 | 100% | name | 3.77 |  |  |  |  |  |  |  |  |
+| 2299 | oma-k |  |  | 157 | 147 | 100% | name+values | 0 | [3.3, 3.6, 3.7, 3.8, 3.9, 4.1, 4.1, 4.3, 4.5] |  |  |  |  | Kalium |  |  |
+| 2300 | oma-kemseu |  |  | 242 | 171 | 100% | name | 100 |  |  |  | NEG 13% |  |  |  |  |
+| 2301 | oma-kemseula |  |  | 108 | 88 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2302 | oma-kol |  |  | 350 | 154 | 100% | name+values | 3.43 | [4.32, 4.68, 4.94, 5.22, 5.53, 5.81, 6.15, 6.54, 6.93] |  |  | BELOW 2% |  | Kolesteroli |  |  |
+| 2303 | oma-na |  |  | 157 | 147 | 100% | name+values | 0 | [132, 135, 138, 139, 140, 141, 142, 142, 143] |  |  |  |  | Natrium |  | Native preparation |
+| 2304 | oma-p-gluk |  |  | 6012 | 1556 | 100% | name+values | 21.32 | [5.4, 5.9, 6.4, 7.1, 7.7, 8.6, 9.6, 11.1, 13.2] |  |  |  |  |  |  |  |
+| 2305 | oma-p-tnt |  |  | 2260 | 1438 | 100% | name+values | 90.27 | [41, 44, 49, 58, 65, 70, 95, 138, 272] |  |  | ABOVE <1%, BELOW 77% |  |  |  |  |
+| 2306 | oma-pt-ekg |  |  | 14257 | 5122 | 100% | name+values | 97.36 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  |
+| 2307 | oma-straag |  |  | 361 | 341 | 100% | name | 100 |  |  |  | POS 17%, NEG 80% |  | Streptococcus pyogenes (A), antigeeni |  |  |
+| 2308 | oma-strag |  |  | 636 | 532 | 100% | name | 100 |  |  |  | POS 9%, NEG 82% |  | -Streptococcus, antigeeni |  |  |
+| 2309 | oma-strepa |  |  | 379 | 347 | 100% | name | 100 |  |  |  | POS 9%, NEG 87% |  |  |  |  |
+| 2310 | oma-strept |  |  | 121 | 103 | 100% | name | 100 |  |  |  | NEG 82% |  |  |  |  |
+| 2311 | oma-strepta |  |  | 252 | 183 | 100% | name | 100 |  |  |  | POS 17%, NEG 78% |  |  |  |  |
+| 2312 | oma-tnt |  |  | 584 | 434 | 100% | name+values | 83.22 | [42, 45, 49, 51, 55, 62, 85, 137, 235] |  |  | NEG 9%, BELOW 72% |  | Troponiini T |  |  |
+| 2313 | oma-trop-2 |  |  | 1066 | 670 | 99% | name+values | 87.62 | [0.05, 41, 45, 48, 52, 58, 66, 113, 209] |  |  | NEG 2%, BELOW 79% |  |  |  |  |
+| 2314 | oma-tropon |  |  | 131 | 110 | 100% | name | 100 |  |  |  | BELOW 93% |  |  |  |  |
+| 2315 | oma-u-kems |  |  | 761 | 529 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2316 | oma-u-kemseul |  |  | 234 | 194 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2317 | oma-u-tutk |  |  | 2419 | 1415 | 100% | name | 100 |  |  |  | POS 3%, NEG 18% |  |  |  |  |
+| 2318 | oma-u-tutk,u-alb |  |  | 1592 | 865 | 100% | name+values | 78.14 | [0, 0, 1, 1, 1, 1, 2, 2, 3] |  |  | POS 28%, NEG 6% |  |  |  |  |
+| 2319 | oma-u-tutk,u-alb-o |  |  | 962 | 640 | 100% | name+values | 32.74 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  |  | POS 15%, NEG 3% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2320 | oma-u-tutk,u-eryt |  |  | 1589 | 866 | 100% | name+values | 67.59 | [0, 1, 1, 2, 2, 3, 3, 3, 4] |  |  | POS 40%, NEG 5% |  |  |  |  |
+| 2321 | oma-u-tutk,u-eryt-o |  |  | 958 | 639 | 100% | name+values | 31.11 | [0, 0, 0, 0, 0, 1, 2, 3, 3] |  |  | POS 20%, NEG 3% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2322 | oma-u-tutk,u-gluk |  |  | 1602 | 866 | 100% | name+values | 86.52 | [0, 0, 0, 0, 0, 0, 1, 2, 4] |  |  | POS 4%, NEG 9% |  |  |  |  |
+| 2323 | oma-u-tutk,u-gluk-o |  |  | 961 | 640 | 100% | name+values | 24.77 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | POS 2%, NEG 5% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2324 | oma-u-tutk,u-keto-o |  |  | 962 | 641 | 100% | name+values | 25.68 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  | POS 5%, NEG 5% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2325 | oma-u-tutk,u-leuk |  |  | 1604 | 869 | 100% | name+values | 68.64 | [0, 1, 1, 2, 2, 3, 3, 3, 3] |  |  | POS 38%, NEG 5% |  |  |  |  |
+| 2326 | oma-u-tutk,u-leuk-o |  |  | 970 | 643 | 100% | name+values | 28.66 | [0, 0, 0, 0, 0, 1, 2, 3, 3] |  |  | POS 19%, NEG 3% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2327 | oma-u-tutk,u-nitr |  |  | 1599 | 867 | 100% | name+values | 89.12 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  | POS 12%, NEG 10% |  |  |  |  |
+| 2328 | oma-u-tutk,u-nitr-o |  |  | 968 | 642 | 100% | name+values | 30.68 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | POS 7%, NEG 5% |  |  |  | Qualitative test (also semi-quantitative) |
+| 2329 | oma-u-tutk,u-ph |  |  | 2541 | 1480 | 100% | name+values | 2.44 | [5, 5, 5, 5, 6, 6, 6, 7, 7] |  |  |  |  |  |  |  |
+| 2330 | p-omagluk | mmol/l | mmol/l | 1464 | 1043 | 11% | name+unit+values | 0 | [5.5, 6, 6.4, 6.8, 7.3, 7.8, 8.5, 9.5, 12] |  |  |  |  |  | Plasma |  |
+| 2331 | p-omagluk |  |  | 11398 | 4352 | 89% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 2332 | pt-omaekg |  |  | 522 | 375 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 2333 | ts-tmrfuus |  |  | 150 | 143 | 100% | name | 100 |  |  | N[120] |  |  |  | Tissue |  |
 

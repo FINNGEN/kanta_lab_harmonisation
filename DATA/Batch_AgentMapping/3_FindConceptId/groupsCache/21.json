@@ -1,338 +1,497 @@
 {
   "rows": [
     {
-      "row_id": 864,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel bcs inrscv in -inrscvnho ; in Respiratory system specimen bcs no specimen stated in code prefix - though respiratory multiplex implied by viruses ; by NAA with probe detection bcs nho suffix and POS/NEG result reporting",
+      "row_id": 994,
+      "omop_concept_id": "43534056",
+      "omop_concept_name": "CYP2B6 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "CYP2B6 gene allele bcs TEST_NAME is -cyp2b6 ; [Genotype] bcs pharmacogenetic allele test with N[1450] and no numeric values ; in Blood or Tissue bcs no specimen stated in the code so standard germline specimen assumed ; by Molecular genetics method Nominal bcs standard genotyping method not stated explicitly",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code has leading - with no explicit respiratory specimen and pos_neg_p shows POS 36%, NEG 62% rather than a pure panel order, but no Specimen-level or single-presence concept exists in candidates"
+          "omop_concept_id": "43055138",
+          "reason": "Targeted mutation analysis is possible if the local panel only tests specific CYP2B6 alleles rather than full allele calling."
         }
       ]
     },
     {
-      "row_id": 865,
-      "omop_concept_id": "706170",
-      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs ncov in -ncovnho ; [Presence] bcs o suffix and POS 4%, NEG 44% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
+      "row_id": 995,
+      "omop_concept_id": "3049082",
+      "omop_concept_name": "CYP2C9 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "CYP2C9 gene allele bcs TEST_NAME is -cyp2c9 ; [Genotype] bcs pharmacogenetic allele test with N[1450] and no numeric values ; in Blood or Tissue bcs no specimen stated in the code so standard germline specimen assumed ; by Molecular genetics method Nominal bcs standard genotyping method not stated explicitly",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "706163",
-          "reason": "Respiratory system specimen is the standard clinical sample for SARS-CoV-2 NAA and has higher record_count (16.8M vs 4.1M), though the code itself uses -"
+          "omop_concept_id": "21493567",
+          "reason": "Targeted mutation analysis is possible if the local panel tests only specific CYP2C9 variants."
         }
       ]
     },
     {
-      "row_id": 866,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned no candidate for a respiratory bacteria DNA panel (-rbaktnho); available candidates are either broad-range Bacteria DNA [Presence] (1092116) or combined Respiratory pathogens DNA and RNA panels (37021212)",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 867,
-      "omop_concept_id": "37021212",
-      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Respiratory pathogens DNA and RNA panel bcs rcom (respiratory combo) in -rcomnho with 100% missing numeric values ; in Respiratory system specimen bcs r in rcom ; by NAA with probe detection bcs nho",
+      "row_id": 996,
+      "omop_concept_id": "21494697",
+      "omop_concept_name": "CYP3A5 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "CYP3A5 gene allele bcs TEST_NAME is -cyp3a5 ; [Genotype] bcs pharmacogenetic allele test with N[1450] and no numeric values ; in Blood or Tissue bcs no specimen stated in the code so standard germline specimen assumed ; by Molecular genetics method Nominal bcs standard genotyping method not stated explicitly",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "706162",
-          "reason": "Could be viral-only respiratory panel if rcom excludes bacteria"
+          "omop_concept_id": "43055531",
+          "reason": "Possible if the assay only tests the c.6986A>G (*3) variant, though the code does not specify a single variant."
         }
       ]
     },
     {
-      "row_id": 868,
-      "omop_concept_id": "37021212",
-      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Respiratory pathogens DNA and RNA panel bcs res in -resnho ; in Respiratory system specimen bcs res in code ; by NAA with probe detection bcs nho",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "706162",
-          "reason": "Could be viral-only respiratory panel if -resnho only targets respiratory viruses, especially given POS 11%, NEG 30%"
-        }
-      ]
-    },
-    {
-      "row_id": 869,
-      "omop_concept_id": "37021212",
-      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Respiratory pathogens DNA and RNA panel bcs resp in -respnho with 100% missing numeric values ; in Respiratory system specimen bcs resp in code ; by NAA with probe detection bcs nho",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "706162",
-          "reason": "Could be viral-only respiratory panel if -respnho targets only viruses"
-        }
-      ]
-    },
-    {
-      "row_id": 870,
-      "omop_concept_id": "3040684",
-      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Rhinovirus+Enterovirus RNA bcs rien in -riennho ; [Presence] bcs o suffix and NEG 92% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 871,
-      "omop_concept_id": "3040684",
-      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Rhinovirus+Enterovirus RNA bcs riev in -rievnho ; [Presence] bcs o suffix and POS 8%, NEG 90% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 872,
-      "omop_concept_id": "3040684",
-      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Rhinovirus+Enterovirus RNA bcs rino/enterovirus in -rino/enterovirus,nho ; [Presence] bcs o suffix and NEG 92% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 873,
-      "omop_concept_id": "3005156",
-      "omop_concept_name": "Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus A RNA bcs rsva in -rsvanho ; [Presence] bcs o suffix and POS <1%, NEG 99% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 874,
-      "omop_concept_id": "3000108",
-      "omop_concept_name": "Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus B RNA bcs rsvb in -rsvbnho ; [Presence] bcs o suffix and POS <1%, NEG 99% ; in Specimen bcs leading - indicates unspecified specimen ; by NAA with probe detection bcs nh in nho",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 875,
-      "omop_concept_id": "3965812",
-      "omop_concept_name": "Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Trichophyton benhamiae (yellow) DNA bcs tben in -tbennho (closest available T. benhamiae candidate) ; [Presence] bcs o suffix and NEG 98% ; in Specimen bcs leading - ; by NAA with probe detection bcs nh in nho",
+      "row_id": 997,
+      "omop_concept_id": "1001906",
+      "omop_concept_name": "CYP4F2 gene c.1297G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "CYP4F2 gene c.1297G>A bcs TEST_NAME is -cyp4f2 and deciles [11..13] reflect two-allele genotype codes such as *1/*1 and *1/*3 where *3 is c.1297G>A ; [Genotype] bcs pharmacogenetic allele test with N[1450] ; in Blood or Tissue bcs no specimen stated in the code ; by Molecular genetics method Nominal bcs standard genotyping method not stated explicitly",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3966285",
-          "reason": "Code -tbennho does not specify yellow vs African (Afr.) phenotype of Trichophyton benhamiae, and no unsplit T. benhamiae concept is in candidates"
+          "omop_concept_id": "",
+          "reason": "c.1297G>A is more specific than -cyp4f2, and a generic CYP4F2 gene allele [Genotype] concept is missing from the candidate list."
         }
       ]
     },
     {
-      "row_id": 876,
-      "omop_concept_id": "3965321",
-      "omop_concept_name": "Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Trichophyton mentagrophytes DNA bcs tmen in -tmennho ; [Presence] bcs o suffix and NEG 98% ; in Specimen bcs leading - ; by NAA with probe detection bcs nh in nho",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 877,
-      "omop_concept_id": "3965648",
-      "omop_concept_name": "Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Trichophyton tonsurans DNA bcs tton in -ttonnho ; [Presence] bcs o suffix and NEG 98% ; in Specimen bcs leading - ; by NAA with probe detection bcs nh in nho",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 878,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned no candidate for zoonotic bacteria/pathogens DNA [Presence] (-zoonnho); individual species like Brucella or broad Bacteria DNA do not match this grouped zoonotic bacteria assay",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 879,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned no candidate for an Enterovirus, Rhinovirus, and Respiratory syncytial virus RNA panel (enrirsvnho); available panels cover different organism combinations",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 880,
-      "omop_concept_id": "42868766",
-      "omop_concept_name": "Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection",
-      "reasoning": "Dientamoeba fragilis DNA bcs dien in f-diennho ; [Presence] bcs o suffix and POS 10%, NEG 82% ; in Stool bcs f- prefix (Feces) ; by NAA with probe detection bcs nh in nho",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 881,
-      "omop_concept_id": "648704",
-      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and Respiratory syncytial virus RNA panel bcs infrsv in infrsvnho ; - Specimen bcs no specimen stated in code (note: in_target is FALSE, gap in target) ; by NAA with probe detection bcs nho",
+      "row_id": 998,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in b-crp-0 ; [Mass/volume] bcs UNIT is mg/l and deciles [6..95] with AF[,10] match standard non-hs CRP ; in Serum, Plasma or Blood bcs b- prefix indicates Blood and no plain Blood-only CRP concept exists in candidates",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "36203320",
-          "reason": "In-target concept (13,580 records) if Upper respiratory specimen can be assumed for infrsvnho"
+          "omop_concept_id": "3020460",
+          "reason": "Most heavily used routine CRP concept (Serum or Plasma), though the b- prefix specifies Blood."
         }
       ]
     },
     {
-      "row_id": 882,
-      "omop_concept_id": "1988643",
-      "omop_concept_name": "Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
-      "reasoning": "Escherichia coli K1 DNA bcs ecol in li-ecolnho and CSF meningitis PCR panel context ; [Presence] bcs o suffix ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh in nho",
+      "row_id": 999,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in b-crp-0 ; [Mass/volume] bcs BELOW 95% censored results and AF[,10] indicate quantitative mg/l reporting ; in Serum, Plasma or Blood bcs b- prefix indicates Blood",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40764159",
-          "reason": "Matches plain E. coli without K1 serotype qualifier, though it loses the Cerebral spinal fluid specimen"
+          "omop_concept_id": "3020460",
+          "reason": "Most heavily used routine CRP concept (Serum or Plasma), though the b- prefix specifies Blood."
+        }
+      ]
+    },
+    {
+      "row_id": 1000,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in b-crp-os ; [Mass/volume] bcs deciles [8..103] and ABOVE 2%, BELOW 33% indicate quantitative mg/l CRP ; in Serum, Plasma or Blood bcs b- prefix indicates Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Most heavily used routine CRP concept (Serum or Plasma), though the b- prefix specifies Blood."
+        }
+      ]
+    },
+    {
+      "row_id": 1001,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in b-crp-ospkl ; [Mass/volume] bcs deciles [7..116] and ABOVE 3%, BELOW 29% indicate quantitative mg/l CRP ; in Serum, Plasma or Blood bcs b- prefix indicates Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Most heavily used routine CRP concept (Serum or Plasma), though the b- prefix specifies Blood."
+        }
+      ]
+    },
+    {
+      "row_id": 1002,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in b-crp-poc ; [Mass/volume] bcs UNIT is mg/l and deciles [6..85] ; in Serum, Plasma or Blood bcs b- prefix indicates Blood ; by Rapid immunoassay bcs -poc denotes point-of-care rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Same analyte, property, and specimen without specifying the rapid immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 1003,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in b-crp-poc ; [Mass/volume] bcs ABOVE 2%, BELOW 93% (>=50% censored numeric) indicates quantitative mg/l reporting ; in Serum, Plasma or Blood bcs b- prefix indicates Blood ; by Rapid immunoassay bcs -poc denotes point-of-care rapid test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Same analyte, property, and specimen without specifying the rapid immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 1004,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in b-crp-pt ; [Mass/volume] bcs UNIT is mg/l, deciles [7..108], and AF[0,9] AM[0,10] ; in Serum, Plasma or Blood bcs b- prefix indicates Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "If -pt in b-crp-pt abbreviates pikatesti (rapid test), Rapid immunoassay would be more specific."
+        }
+      ]
+    },
+    {
+      "row_id": 1005,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in b-crp-pt ; [Mass/volume] bcs deciles [7..119], AF[0,10] AM[0,10], and ABOVE 1%, BELOW 67% indicate mg/l ; in Serum, Plasma or Blood bcs b- prefix indicates Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "If -pt in b-crp-pt abbreviates pikatesti (rapid test), Rapid immunoassay would be more specific."
+        }
+      ]
+    },
+    {
+      "row_id": 1006,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in b-crp-v ; [Mass/volume] bcs UNIT is mg/l, deciles [4.8..107], and AF[0,10] AM[0,10] ; in Serum, Plasma or Blood bcs b- prefix indicates Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "If -v abbreviates vieritesti (point-of-care/rapid test), Rapid immunoassay would apply."
+        }
+      ]
+    },
+    {
+      "row_id": 1007,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in b-crp-v ; [Mass/volume] bcs deciles [1.3..7.9], AF[0,10] AM[0,10], and ABOVE 3%, BELOW 75% indicate quantitative mg/l ; in Serum, Plasma or Blood bcs b- prefix indicates Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "If -v abbreviates vieritesti (point-of-care/rapid test), Rapid immunoassay would apply."
+        }
+      ]
+    },
+    {
+      "row_id": 1008,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in b-crpp ; [Mass/volume] bcs UNIT is mg/l, deciles [6..76], and AF[,10] AM[,10] ; in Serum, Plasma or Blood bcs b- prefix indicates Blood ; by Rapid immunoassay bcs trailing p in crpp denotes pikatesti (rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Same analyte, property, and specimen without specifying Rapid immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 1009,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in b-crpp ; [Mass/volume] bcs ABOVE 2%, BELOW 98% and AF[,10] AM[,10] indicate quantitative mg/l reporting ; in Serum, Plasma or Blood bcs b- prefix indicates Blood ; by Rapid immunoassay bcs trailing p in crpp denotes pikatesti (rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Same analyte, property, and specimen without specifying Rapid immunoassay."
+        }
+      ]
+    },
+    {
+      "row_id": 1010,
+      "omop_concept_id": "3051387",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Capillary blood",
+      "reasoning": "C reactive protein bcs crp in cb-crp(qr) ; [Mass/volume] bcs UNIT is mg/l, deciles [6..81], and AF[0,10] ; in Capillary blood bcs cb- prefix denotes Capillary blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1011,
+      "omop_concept_id": "3051387",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Capillary blood",
+      "reasoning": "C reactive protein bcs crp in cb-crp(qr) ; [Mass/volume] bcs ABOVE 2%, BELOW 97% and AF[0,10] indicate quantitative mg/l reporting ; in Capillary blood bcs cb- prefix denotes Capillary blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1012,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in crp-p ; [Mass/volume] bcs UNIT is mg/l, deciles [7..105], and AF[0,10] AM[0,10] ; in Serum, Plasma or Blood bcs no specimen prefix in crp-p",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469985",
+          "reason": "If -p in crp-p stands for pikatesti (rapid test), Rapid immunoassay would apply."
         },
         {
-          "omop_concept_id": "21493348",
-          "reason": "Non-probe detection equivalent for CSF E. coli K1 DNA (8,850 records)"
+          "omop_concept_id": "3020460",
+          "reason": "Standard Serum or Plasma CRP concept with highest record count, if specimen is serum or plasma."
         }
       ]
     },
     {
-      "row_id": 883,
-      "omop_concept_id": "1988744",
-      "omop_concept_name": "Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
-      "reasoning": "Listeria monocytogenes DNA bcs lmon in li-lmonnho ; [Presence] bcs o suffix ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh in nho",
+      "row_id": 1013,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in crp-p ; [Mass/volume] bcs ABOVE 4%, BELOW 93% and AF[0,10] AM[0,10] indicate quantitative mg/l reporting ; in Serum, Plasma or Blood bcs no specimen prefix in crp-p",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "21493350",
-          "reason": "Non-probe detection equivalent (14,420 records) if assay uses melt-curve/non-probe detection"
+          "omop_concept_id": "1469985",
+          "reason": "If -p in crp-p stands for pikatesti (rapid test), Rapid immunoassay would apply."
+        },
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Standard Serum or Plasma CRP concept with highest record count, if specimen is serum or plasma."
         }
       ]
     },
     {
-      "row_id": 884,
-      "omop_concept_id": "1988730",
-      "omop_concept_name": "Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
-      "reasoning": "Neisseria meningitidis DNA bcs nmen in li-nmennho ; [Presence] bcs o suffix ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh in nho",
+      "row_id": 1014,
+      "omop_concept_id": "3032836",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --fasting",
+      "reasoning": "C peptide bcs c-pept in fs-jc-pept ; [Moles/volume] bcs UNIT is nmol/l and deciles [0.37..1.8] ; in Serum or Plasma --fasting bcs fs- prefix denotes Fasting serum",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "21493351",
-          "reason": "Non-probe detection equivalent (14,420 records) if assay uses melt-curve/non-probe detection"
+          "omop_concept_id": "3027923",
+          "reason": "Non-fasting C peptide concept (25,620 records) if the unexplained j in jc-pept alters the timing or context."
         }
       ]
     },
     {
-      "row_id": 885,
-      "omop_concept_id": "706164",
-      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA bcs mers in mersnho ; [Presence] bcs o suffix ; in Respiratory system specimen bcs no specimen stated in code but no in-target Specimen concept exists ; by NAA with probe detection bcs nh in nho",
+      "row_id": 1015,
+      "omop_concept_id": "3025156",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
+      "reasoning": "Microscopic observation bcs j-papa is the Finnish Pap smear cytology code ; [Identifier] bcs qualitative cytology classification ; in Cervical or vaginal smear or scraping bcs Pap smear samples vaginal/cervical smear ; by Cyto stain bcs Papanicolaou stain",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "647635",
-          "reason": "Uses unspecified Specimen matching lack of prefix, though it is out-of-target (FALSE) and uses non-probe detection"
-        }
-      ]
-    },
-    {
-      "row_id": 886,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned no candidate for a respiratory bacteria DNA panel (resbaktnho); available candidates are broad-range Bacteria DNA [Presence] or combined DNA+RNA respiratory panels",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 887,
-      "omop_concept_id": "37021212",
-      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Respiratory pathogens DNA and RNA panel bcs resp in respnho ; in Respiratory system specimen bcs resp in code ; by NAA with probe detection bcs nho",
-      "certainty": "medium",
-      "alternatives": [
+          "omop_concept_id": "3025378",
+          "reason": "Microscopic observation [Identifier] in Cervix by Cyto stain has 2.28M records if reported specifically as cervix."
+        },
         {
-          "omop_concept_id": "706162",
-          "reason": "Could be viral-only respiratory panel if respnho targets only viruses"
+          "omop_concept_id": "3025991",
+          "reason": "Narrative form for cervical or vaginal smear or scraping by Cyto stain if results are free-text cytology reports."
         }
       ]
     },
     {
-      "row_id": 888,
-      "omop_concept_id": "3040684",
-      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Rhinovirus+Enterovirus RNA bcs rin/ent in rin/entnho ; [Presence] bcs o suffix and NEG 90% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in nho",
+      "row_id": 1016,
+      "omop_concept_id": "3049479",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "C peptide bcs c-pept in p-c-pept-120min ; [Moles/volume] bcs deciles [0.44..2.7] match nmol/l range rather than ug/l ; in Serum or Plasma bcs p- prefix denotes Plasma ; --2 hours post dose glucose bcs -120min suffix denotes 2h post-glucose challenge",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 889,
-      "omop_concept_id": "3040684",
-      "omop_concept_name": "Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Rhinovirus+Enterovirus RNA bcs rinoentero (10-char truncated code) ; [Presence] bcs POS 6%, NEG 94% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs standard method for Finnish rhinovirus+enterovirus testing (721,700 records)",
+      "row_id": 1017,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs c-peptidi in p-c-peptidi ; [Moles/volume] bcs UNIT is nmol/l and deciles [0.45..3] ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1018,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp-hoi ; [Mass/volume] bcs UNIT is mg/l and deciles [5..106] ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1019,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp-hoi ; [Mass/volume] bcs BELOW 89% censored results indicates quantitative mg/l reporting ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1020,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp-hy ; [Mass/volume] bcs UNIT is mg/l, deciles [7..94], and ref ranges [0,10] ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1021,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp-hy ; [Mass/volume] bcs ABOVE 2%, BELOW 95% and ref ranges [0,10] indicate quantitative mg/l reporting ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1022,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp-oma ; [Mass/volume] bcs UNIT is mg/l, deciles [6..83], and ref ranges [0,10] ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1023,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp-oma ; [Mass/volume] bcs ABOVE 1%, BELOW 97% and ref ranges [0,10] indicate quantitative mg/l reporting ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1024,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp-p ; [Mass/volume] bcs UNIT is mg/l, deciles [1.2..70], and AF[,10] AM[,10] ; in Serum or Plasma bcs p- prefix denotes Plasma",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "1091498",
-          "reason": "Generic Molecular genetics method without probe qualifier, since nho was truncated from the 10-character code"
-        },
-        {
-          "omop_concept_id": "3039534",
-          "reason": "Immunofluorescence antigen concept if not a nucleic acid test"
+          "omop_concept_id": "1469985",
+          "reason": "If -p in p-crp-p stands for pikatesti (rapid test) rather than paivystys (stat), Rapid immunoassay would apply."
         }
       ]
     },
     {
-      "row_id": 890,
-      "omop_concept_id": "3044254",
-      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus RNA bcs rs in rsnho ; [Presence] bcs o suffix and POS <1%, NEG 2% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in nho",
+      "row_id": 1025,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp-p ; [Mass/volume] bcs deciles [4.3..89], AF[,10] AM[,10], and BELOW 28% indicate mg/l ; in Serum or Plasma bcs p- prefix denotes Plasma",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "37021152",
-          "reason": "Respiratory system specimen concept has higher record_count (1.53M vs 666k), though rsnho states no specimen"
+          "omop_concept_id": "1469985",
+          "reason": "If -p in p-crp-p stands for pikatesti (rapid test) rather than paivystys (stat), Rapid immunoassay would apply."
         }
       ]
     },
     {
-      "row_id": 891,
-      "omop_concept_id": "3005156",
-      "omop_concept_name": "Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus A RNA bcs rsva in rsvanho ; [Presence] bcs o suffix and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in nho",
+      "row_id": 1026,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in p-crp-poc ; [Mass/volume] bcs UNIT is mg/l and deciles [4.4..100] ; in Serum, Plasma or Blood bcs p- prefix denotes Plasma ; by Rapid immunoassay bcs -poc denotes point-of-care rapid test",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3965617",
-          "reason": "Respiratory system specimen concept if respiratory specimen is assumed despite no prefix"
+          "omop_concept_id": "3020460",
+          "reason": "Standard Serum or Plasma CRP concept without method qualifier (19.5M records)."
         }
       ]
     },
     {
-      "row_id": 892,
-      "omop_concept_id": "3000108",
-      "omop_concept_name": "Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus B RNA bcs rsvb in rsvbnho ; [Presence] bcs o suffix and POS 2%, NEG 98% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in nho",
+      "row_id": 1027,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in p-crp-poc ; [Mass/volume] bcs deciles [1.3..79] and BELOW 45% indicate quantitative mg/l reporting ; in Serum, Plasma or Blood bcs p- prefix denotes Plasma ; by Rapid immunoassay bcs -poc denotes point-of-care rapid test",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3966646",
-          "reason": "Respiratory system specimen concept if respiratory specimen is assumed despite no prefix"
+          "omop_concept_id": "3020460",
+          "reason": "Standard Serum or Plasma CRP concept without method qualifier (19.5M records)."
         }
       ]
     },
     {
-      "row_id": 893,
-      "omop_concept_id": "3044254",
-      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Respiratory syncytial virus RNA bcs rsv in rsvnhho ; [Presence] bcs trailing o (nhho typo for nho) and POS 2%, NEG 96% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh in nhho",
+      "row_id": 1028,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp-pai ; [Mass/volume] bcs UNIT is mg/l and deciles [0..44] ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1029,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp. ; [Mass/volume] bcs UNIT is mg/l, deciles [2..106], and AF[,10] ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1030,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crp. ; [Mass/volume] bcs ref ranges AF[,10] AM[,10] match mg/l CRP ; in Serum or Plasma bcs p- prefix denotes Plasma",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "37021152",
-          "reason": "Respiratory system specimen concept has higher record_count (1.53M vs 666k), though rsvnhho states no specimen"
-        }
-      ]
+      "alternatives": []
+    },
+    {
+      "row_id": 1031,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crphoi ; [Mass/volume] bcs UNIT is mg/l, deciles [6..97], and ref ranges [,8] ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1032,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crphoi ; [Mass/volume] bcs deciles [9..91], ref ranges [,8], and ABOVE 2%, BELOW 93% indicate mg/l ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1033,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crpos ; [Mass/volume] bcs UNIT is mg/l and deciles [7..81] ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1034,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in p-crpos ; [Mass/volume] bcs BELOW 97% censored results indicate quantitative mg/l reporting ; in Serum or Plasma bcs p- prefix denotes Plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1035,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs c-pep in s-c-pep-a ; [Moles/volume] bcs UNIT is nmol/l, deciles [0.3..2.5], and ref ranges [0.7,1.6] ; in Serum or Plasma bcs s- prefix denotes Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1036,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs c-pep in s-c-pep-a ; [Moles/volume] bcs deciles [0.3..2.37] and ref ranges [0.7,1.6] match nmol/l ; in Serum or Plasma bcs s- prefix denotes Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1037,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs LongName is S -C-peptidi ; [Moles/volume] bcs UNIT is nmol/l and deciles [0.25..2.34] ; in Serum or Plasma bcs s- prefix denotes Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1038,
+      "omop_concept_id": "3027923",
+      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
+      "reasoning": "C peptide bcs LongName is S -C-peptidi ; [Moles/volume] bcs deciles [0.29..2.61] and BELOW 23% match nmol/l ; in Serum or Plasma bcs s- prefix denotes Serum",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "Mapped 26 of 30 rows in group 21, mostly qualitative nucleic acid (`-NhO`) microbiology assays and panels. Four rows were left unmapped because the candidate pool lacked matching analytes/panels: `-rbaktnho` (866) and `resbaktnho` (886) for respiratory bacteria DNA panels, `-zoonnho` (878) for zoonotic bacteria DNA, and `enrirsvnho` (879) for an Enterovirus+Rhinovirus+RSV RNA panel. Several earlier-pass guesses assumed `Respiratory specimen` on codes with no specimen prefix (or `-`), whereas `Specimen`-level LOINC concepts (e.g., `3040684`, `3044254`, `3005156`, `3000108`, `706170`) were available and better matched the codes; for `infrsvnho` (881), the matching `Specimen`-level concept (`648704`) is marked `in_target = FALSE` and should be flagged as a target gap. Other notable gaps in candidates include an unsplit `Trichophyton benhamiae` DNA concept for `-tbennho` (875, only yellow and Afr. subtypes available) and an unspecified `Specimen` probe-based concept for `MERS-CoV` (885)."
+  "reflection": "All 45 rows in group 21 were mapped, though several required careful handling of local Finnish suffixes and candidate gaps:\n\n- **Pharmacogenetic alleles (`-cyp2b6`, `-cyp2c9`, `-cyp3a5`, `-cyp4f2`):** Rows 994–996 mapped cleanly to `CYP... gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal`. For row 997 (`-cyp4f2`), no generic `CYP4F2 gene allele [Genotype]` concept appeared in the candidates, so it was mapped with low certainty to `CYP4F2 gene c.1297G>A [Genotype]` (consistent with the numeric genotype encodings `11`/`13` for `*1/*1` and `*1/*3`), flagging the missing generic concept.\n- **Whole-blood and point-of-care CRP (`b-crp*`, `p-crp-poc`, `cb-crp(qr)`):** No plain `C reactive protein [Mass/volume] in Blood` concept exists in the candidate list (the guess `C reactive protein [Mass/volume] in Blood` does not correspond to a standard LOINC concept without a High sensitivity qualifier). Whole-blood codes were therefore mapped to `C reactive protein [Mass/volume] in Serum, Plasma or Blood` (`1091617`), and explicitly point-of-care/rapid codes (`b-crp-poc`, `p-crp-poc`, `b-crpp`) to `C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay` (`1469985`). Capillary blood `cb-crp(qr)` mapped directly to `in Capillary blood` (`3051387`), as no Rapid immunoassay variant in Capillary blood was offered.\n- **Misleading automated metadata:** On `crp-p` (1012–1013) and `p-crp-p` (1024–1025), `suffix_meaning` decoded `-p` as `Upright (standing)` and `analyte_meaning` for `crp-p` pointed to `Metakoliinialtistuskoe, keuhkoputket`; similarly `b-crp-v` (1006–1007) had `Free or unconjugated`. All were safely overridden using the actual `TEST_NAME`, `mg/l` units, deciles, and `[0,10]` reference ranges.\n- **C-peptide and Pap smear (`1014`–`1017`, `1035`–`1038`):** `p-c-pept-120min` (`1016`, no unit) had deciles `[0.44..2.7]` confirming `nmol/l` (`[Moles/volume]`), matching `--2 hours post dose glucose`. `j-papa` (`1015`) mapped to `Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain`."
 }

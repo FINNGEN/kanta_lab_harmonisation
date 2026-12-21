@@ -1,0 +1,105 @@
+{
+  "rows": [
+    {
+      "row_id": 7554,
+      "loinc_name_guess": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7555,
+      "loinc_name_guess": "Respiratory viral and bacterial pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7556,
+      "loinc_name_guess": "Respiratory pathogens panel - Respiratory system specimen"
+    },
+    {
+      "row_id": 7557,
+      "loinc_name_guess": "Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7558,
+      "loinc_name_guess": "Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7559,
+      "loinc_name_guess": "Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7560,
+      "loinc_name_guess": "Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7561,
+      "loinc_name_guess": "Respiratory viral pathogens Ag panel - Respiratory system specimen"
+    },
+    {
+      "row_id": 7562,
+      "loinc_name_guess": "Respiratory bacterial pathogens DNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7563,
+      "loinc_name_guess": "Respiratory bacterial pathogens DNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7564,
+      "loinc_name_guess": "Respiratory bacterial pathogens DNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7565,
+      "loinc_name_guess": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7566,
+      "loinc_name_guess": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7567,
+      "loinc_name_guess": "Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7568,
+      "loinc_name_guess": "Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7569,
+      "loinc_name_guess": "Respiratory viral and bacterial pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7570,
+      "loinc_name_guess": "Respiratory bacterial pathogens DNA panel - Respiratory system specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7571,
+      "loinc_name_guess": "Respiratory pathogens panel - Respiratory system specimen"
+    },
+    {
+      "row_id": 7572,
+      "loinc_name_guess": "Respiratory viral pathogens Ag panel - Respiratory system specimen"
+    },
+    {
+      "row_id": 7573,
+      "loinc_name_guess": "Respiratory syncytial virus Ag [Presence] in Specimen"
+    },
+    {
+      "row_id": 7574,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7575,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7576,
+      "loinc_name_guess": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7577,
+      "loinc_name_guess": "Respiratory viral pathogens Ag panel - Respiratory system specimen"
+    },
+    {
+      "row_id": 7578,
+      "loinc_name_guess": "Sexually transmitted infections DNA and RNA panel - Specimen by NAA with probe detection"
+    }
+  ],
+  "reflection": "This group consists mostly of microbiology multiplex panels (respiratory microbes, viruses, bacteria, and one STI panel in row 7578) alongside single-pathogen RSV A/B/total tests, all lacking units and numeric values. Two main ambiguities arise here: first, none of the codes specify the exact specimen (e.g., nasopharynx vs. throat vs. sputum vs. unspecified respiratory specimen), forcing a choice between generic `Specimen` and `Respiratory system specimen` (for respiratory-named codes). Second, Finnish source systems sometimes attach `POS`/`NEG` or `N`/`A` flags even to panel-level codes (`-respiratorisetviruksetjabakteerit,nukleiinihappo` in row 7555 has `POS 26%, NEG 66%`, and `respiratoristenbakteereidennukleiinihaponosoitus` in row 7570 has `NEG 38%`), which could reflect either a summary screening flag or local sub-reporting; additionally, `respiratorysyncytialvirus,nukleiinihaponosoitusosatutkimus` (row 7575) explicitly marks itself as a panel sub-component (`osatutkimus`), whereas the broader panel codes lack `LongName` entries showing which specific pathogens are included in each Finnish lab's kit. Having the child component codes or specimen source text from the source EHR would make panel-vs-single and specimen disambiguation much sharper."
+}

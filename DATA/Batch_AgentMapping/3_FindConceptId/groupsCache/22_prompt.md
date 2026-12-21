@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,108 +142,237 @@ Here is group 22.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3024390 | 25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 14,300 |
-| 40771025 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 340,880 |
-| 3011391 | Calcitriol [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 423,790 |
-| 3009035 | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 175,910 |
-| 40764997 | Pyridoxal phosphate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 28,890 |
-| 44816932 | Pyridoxal [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.968 | 0 |
-| 3051659 | 25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.963 | 0 |
-| 40765040 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.949 | 12,297,920 |
-| 3000208 | Alpha tocopherol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.939 | 1,000 |
-| 3013005 | Retinol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.938 | 13,370 |
-| 42529188 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.937 | 0 |
-| 44787085 | Pyridoxal phosphate [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.936 | 0 |
-| 3033504 | Pyridoxal phosphate [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.934 | 27,790 |
-| 1469740 | 24,25-dihydroxyvitamin D3+24,25-dihydroxyvitamin D2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.931 | 0 |
-| 3014173 | Calcitriol [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.931 | 775,070 |
-| 3028717 | Thiamine [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.928 | 107,930 |
-| 3020149 | 25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.924 | 36,451,450 |
-| 3006653 | Thiamine [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.922 | 261,650 |
-| 3000593 | Cobalamin (Vitamin B12) [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 25,971,160 |
-| 646074 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.915 | 0 |
-| 40760580 | Calcitriol [Moles/volume] in Serum or Plasma --pre dose calcium | LOINC | TRUE | pmol/L | 0.911 | 0 |
-| 3008819 | Pyridoxal [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.906 | 2,330 |
-| 3042585 | Pyridoxine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.905 | 2,970 |
-| 40763547 | Calcidiol+Calciferol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.902 | 0 |
-| 40760678 | 25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma --pre dose calcium | LOINC | TRUE | nmol/L | 0.900 | 0 |
-| 40760581 | Calcitriol [Moles/volume] in Serum or Plasma --2 hours post dose calcium | LOINC | TRUE | pmol/L | 0.895 | 0 |
-| 3051595 | Calciferol (Vit D2) [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.894 | 1,960 |
-| 3046609 | Cholecalciferol (Vit D3) [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.893 | 0 |
-| 3049536 | 25-hydroxyvitamin D2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.893 | 446,260 |
-| 40760585 | Calcitriol [Moles/volume] in Serum or Plasma --1 hour post dose calcium | LOINC | TRUE | pmol/L | 0.892 | 0 |
-| 649454 | 25-hydroxyvitamin D3 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.890 | 0 |
-| 3022338 | Retinol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.887 | 154,780 |
-| 3049118 | Thiamine.free [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.887 | 12,430 |
-| 3024865 | Alpha tocopherol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.885 | 107,400 |
-| 36659751 | 24,25-dihydroxyvitamin D3+24,25-dihydroxyvitamin D2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.885 | 0 |
-| 40760583 | Calcitriol [Moles/volume] in Serum or Plasma --3 hours post dose calcium | LOINC | TRUE | pmol/L | 0.883 | 0 |
-| 3006398 | Tocopherols [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.878 | 11,050 |
-| 40757507 | Cobalamin (Vitamin B12) [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.873 | 0 |
-| 647520 | Thiamine [Measurement] in Blood | LOINC | FALSE |  | 0.864 | 0 |
-| 3024120 | Thiamine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.864 | 103,840 |
-| 44787087 | Thiamine pyrophosphate [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.863 | 21,500 |
-| 3023669 | Thiamine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.856 | 92,560 |
-| 40762296 | Gamma tocopherol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.856 | 1,520 |
-| 40759002 | Hydroxocobalamin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.854 | 0 |
-| 40757509 | Cobalamin (Vitamin B12) [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.851 | 0 |
-| 3013348 | Retinol [Mass/volume] in Serum or Plasma --3 hours post dose | LOINC | TRUE | mg/L | 0.847 | 0 |
-| 3012235 | Retinol [Mass/volume] in Serum or Plasma --6 hours post dose | LOINC | TRUE | mg/L | 0.842 | 0 |
-| 3002080 | Retinol [Mass/volume] in Serum or Plasma --pre 5000 units | LOINC | TRUE | mg/L | 0.842 | 0 |
-| 3037701 | Pyridoxine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.840 | 217,850 |
-| 3027515 | Transcobalamin II [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.839 | 0 |
-| 44816947 | Pyridoxal phosphate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.839 | 0 |
-| 3011152 | Cobalamin (Vitamin B12) [Mass/volume] in Blood | LOINC | TRUE | ng/L | 0.833 | 96,780 |
-| 37473909 | Pyridoxal 5 phosphate molar concentration in plasma | SNOMED | FALSE |  | 0.832 | 0 |
-| 3022781 | Retinol Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.828 | 11,220 |
-| 3015850 | Thiamine [Presence] in Blood | LOINC | TRUE |  | 0.823 | 16,370 |
-| 3049793 | Tocopherols [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.821 | 3,200 |
-| 3021311 | Cobalt [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.820 | 0 |
-| 3034711 | Retinyl esters [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.818 | 0 |
-| 3016773 | Delta tocopherol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.817 | 0 |
-| 3006352 | Retinol [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.817 | 10,560 |
-| 1247087 | Thiamine in whole blood | SNOMED | TRUE |  | 0.817 | 0 |
-| 3022648 | Aquacobalamin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.816 | 0 |
-| 3005213 | Thiamine pyrophosphate [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.816 | 1,270 |
-| 44816933 | Pyridoxal [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.814 | 0 |
-| 3051447 | Retinyl palmitate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.810 | 62,880 |
-| 37208943 | Pyridoxal phosphate substance concentration in blood | SNOMED | TRUE |  | 0.809 | 0 |
-| 3016724 | Homocysteine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.809 | 1,050,440 |
-| 3004278 | Retinol [Mass/volume] in Serum or Plasma --3 hours post 5000 units | LOINC | TRUE | mg/L | 0.801 | 0 |
-| 3017233 | Pyridoxine [Moles/volume] in Serum or Plasma --post 250 mg pyridoxine PO | LOINC | TRUE | nmol/L | 0.799 | 0 |
-| 40766102 | Gamma tocopherol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.798 | 26,490 |
-| 3005244 | Beta+gamma tocopherol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.793 | 51,260 |
-| 3016700 | Pyridoxine [Moles/volume] in Serum or Plasma --pre 250 mg pyridoxine PO | LOINC | TRUE | nmol/L | 0.793 | 0 |
-| 3048773 | Triglyceride [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | mmol/L | 0.771 | 0 |
-| 43055127 | Homocyst(e)ine [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | umol/L | 0.746 | 0 |
+| 3044331 | Calcium.ionized [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 2,055,570 |
+| 3021347 | Calcium.ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,440,160 |
+| 3006588 | Cancer Ag 15-3 [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U] | 1.000 | 422,700 |
+| 3022914 | Cancer Ag 19-9 [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U] | 1.000 | 1,531,330 |
+| 3003785 | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,311,620 |
+| 3035457 | Cefaclor IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 4,550 |
+| 3014576 | Chloride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 394,272,380 |
+| 40759848 | Cladosporium cladosporioides IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 0 |
+| 3005136 | Cladosporium herbarum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 508,870 |
+| 3032068 | Clostridioides difficile toxin A+B [Presence] in Stool | LOINC | TRUE |  | 1.000 | 4,120,010 |
+| 3014792 | Clue cells [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 1.000 | 12,060 |
+| 36032419 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay | LOINC | TRUE |  | 1.000 | 17,080 |
+| 36033641 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 1.000 | 2,410 |
+| 3042514 | Cladosporium sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.977 | 63,620 |
+| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 16,821,960 |
+| 3019084 | Cladosporium sphaerospermum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.966 | 13,560 |
+| 42529200 | Cancer Ag 15-3 [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [arb'U] | 0.964 | 67,130 |
+| 3006832 | Cladosporium herbarum IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.960 | 5,000 |
+| 3023270 | Clostridioides difficile toxin B [Presence] in Stool | LOINC | TRUE |  | 0.958 | 264,680 |
+| 706170 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 4,132,310 |
+| 3015531 | Creatine kinase.macromolecular [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.957 | 0 |
+| 46235783 | Chloride [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.955 | 1,125,480 |
+| 586515 | SARS-CoV-2 (COVID-19) Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.955 | 132,670 |
+| 3026402 | Cephalexin [Susceptibility] | LOINC | TRUE |  | 0.955 | 0 |
+| 647478 | Clue cells [Presence] in Vaginal fluid by Gram stain | LOINC | FALSE |  | 0.955 | 0 |
+| 42529201 | Cancer Ag 19-9 [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [arb'U] | 0.953 | 415,740 |
+| 3003568 | Cladosporium cladosporioides IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.953 | 0 |
+| 647567 | Cladosporium herbarum IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.952 | 0 |
+| 3047152 | Clue cells [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.948 | 85,900 |
+| 3038057 | Cladosporium herbarum IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.945 | 0 |
+| 42529202 | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.945 | 516,400 |
+| 36033652 | SARS-CoV-2 (COVID-19) lineage [Identifier] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.943 | 45,850 |
+| 3023355 | Cladosporium herbarum IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.942 | 0 |
+| 723477 | SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay | LOINC | TRUE |  | 0.940 | 3,649,880 |
+| 645908 | Cancer Ag 15-3 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.940 | 0 |
+| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.940 | 127,870 |
+| 3027694 | Calcium.ionized [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.940 | 1,648,920 |
+| 3027089 | Cancer Ag 15-3 [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.938 | 38,870 |
+| 3044936 | Clostridioides difficile toxin A+B [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.938 | 449,910 |
+| 3021119 | Calcium.ionized [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.937 | 5,502,240 |
+| 3007220 | Creatine kinase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.935 | 25,107,120 |
+| 3009004 | Clostridioides difficile toxin A [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.935 | 54,420 |
+| 3015774 | Calcium.ionized [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | mmol/L | 0.934 | 71,120 |
+| 3044297 | Cefaclor IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.933 | 0 |
+| 40762532 | Calcium.ionized [Mass/volume] in Arterial blood | LOINC | TRUE | mg/L | 0.932 | 1,625,070 |
+| 3016431 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma | LOINC | TRUE | mmol/L | 0.932 | 288,870 |
+| 1989163 | SARS-CoV-2 (COVID-19) lineage [Type] in Specimen by Sequencing | LOINC | TRUE |  | 0.931 | 0 |
+| 3041706 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Arterial blood | LOINC | TRUE | mmol/L | 0.931 | 0 |
+| 3013784 | Calcium.ionized [Moles/volume] in Serum or Plasma by Ion-selective membrane electrode (ISE) | LOINC | TRUE | mmol/L | 0.930 | 42,760 |
+| 3020472 | Cancer Ag 19-9 [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 39,160 |
+| 647002 | Cancer Ag 19-9 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.922 | 0 |
+| 40764010 | Cladosporium herbarum IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.922 | 0 |
+| 40758733 | Microscopic observation [Identifier] in Endometrium by Cyto stain | LOINC | TRUE |  | 0.921 | 0 |
+| 649402 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.919 | 0 |
+| 757685 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay | LOINC | TRUE |  | 0.919 | 52,460 |
+| 3013735 | Carcinoembryonic Ag [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.918 | 88,120 |
+| 3025307 | Clostridioides difficile toxin A+B [Presence] in Stool by Cytotoxin tissue culture assay | LOINC | TRUE |  | 0.918 | 17,460 |
+| 3027665 | Carcinoembryonic Ag [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.915 | 0 |
+| 3029790 | Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.914 | 756,270 |
+| 647174 | Calcium.ionized [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.913 | 0 |
+| 3035279 | Calcium.ionized [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.911 | 544,330 |
+| 586526 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.910 | 134,970 |
+| 3033705 | Calcium.ionized [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.909 | 349,580 |
+| 1092214 | Calcium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 0 |
+| 723474 | SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.909 | 820,670 |
+| 46284058 | ELF (Enhanced Liver Fibrosis) score | SNOMED | TRUE |  | 0.909 | 0 |
+| 3039152 | Microscopic observation [Identifier] in Blood by Giemsa stain | LOINC | TRUE |  | 0.907 | 0 |
+| 3013444 | Carcinoembryonic Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.907 | 37,600 |
+| 3034610 | Cladosporium cladosporioides IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.907 | 0 |
+| 36031764 | Microscopic observation [Identifier] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.906 | 0 |
+| 1091171 | Clostridioides difficile toxin A+B tcdA+tcdB genes [Presence] in Stool | LOINC | TRUE |  | 0.906 | 0 |
+| 36661369 | SARS-CoV-2 (COVID-19) Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.906 | 0 |
+| 3015377 | Calcium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.904 | 6,801,420 |
+| 3000337 | Cancer Ag 15-3 [Units/volume] in Pleural fluid | LOINC | TRUE | [arb'U]/L | 0.903 | 0 |
+| 706160 | SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.903 | 220,570 |
+| 706161 | SARS-CoV-2 (COVID-19) N gene [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.903 | 11,070 |
+| 3032057 | Clostridioides difficile [Presence] in Stool | LOINC | TRUE |  | 0.902 | 64,100 |
+| 3031852 | SARS coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.901 | 109,410 |
+| 723479 | SARS-CoV-2 (COVID-19) IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.900 | 44,210 |
+| 1988202 | SARS-CoV-2 (COVID-19) S protein IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.898 | 0 |
+| 647668 | Carcinoembryonic Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.897 | 0 |
+| 3013754 | Clostridioides difficile [Presence] in Stool by Agglutination | LOINC | TRUE |  | 0.897 | 27,050 |
+| 1616400 | Cancer Ag 15-3 [Units/volume] in Aspirate | LOINC | TRUE | 10*3.[arb'U]/L | 0.897 | 0 |
+| 3031327 | Cancer Ag 15-3 [Units/volume] in Peritoneal fluid | LOINC | TRUE | [arb'U]/L | 0.897 | 0 |
+| 757677 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.896 | 6,690 |
+| 706158 | SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.895 | 40,630 |
+| 40759814 | Cephalexin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.895 | 0 |
+| 3046198 | Clostridioides difficile toxin B [Presence] in Stool by Cytotoxin tissue culture assay | LOINC | TRUE |  | 0.894 | 34,040 |
+| 3030402 | Cephalosporin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.894 | 1,180 |
+| 3009804 | Carcinoembryonic Ag [Mass/volume] in Pleural fluid | LOINC | TRUE | ug/L | 0.893 | 33,930 |
+| 3050931 | Microscopic observation [Identifier] in Endometrium by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.890 | 0 |
+| 3047163 | Microscopic observation [Identifier] in Buffy Coat by Light microscopy | LOINC | TRUE |  | 0.889 | 4,000 |
+| 723475 | SARS-CoV-2 (COVID-19) IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.889 | 137,630 |
+| 3035741 | Cefuroxime IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.888 | 0 |
+| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.888 | 6,720,790 |
+| 3004191 | Cefonicid [Susceptibility] | LOINC | TRUE |  | 0.887 | 0 |
+| 723473 | SARS-CoV-2 (COVID-19) IgA Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.885 | 28,850 |
+| 36305723 | Liver fibrosis score in Serum or Plasma by Calculated by ELF | LOINC | TRUE | 1 | 0.884 | 3,910 |
+| 3015205 | Calcium.ionized [Moles/volume] in Serum or Plasma --5th specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.884 | 0 |
+| 647267 | Clostridioides difficile toxin A+B [Measurement] in Stool | LOINC | FALSE |  | 0.884 | 0 |
+| 3011269 | Cephradine [Susceptibility] | LOINC | TRUE |  | 0.883 | 0 |
+| 3032226 | Cancer Ag 19-9 [Units/volume] in Peritoneal fluid | LOINC | TRUE | [arb'U]/L | 0.883 | 0 |
+| 723480 | SARS-CoV-2 (COVID-19) Ab [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.882 | 165,250 |
+| 1616377 | Carcinoembryonic Ag [Mass/volume] in Aspirate | LOINC | TRUE | ug/L | 0.881 | 0 |
+| 3048816 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood | LOINC | TRUE | mmol/L | 0.881 | 10,440 |
+| 1091424 | SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Specimen | LOINC | TRUE |  | 0.881 | 0 |
+| 3006742 | Cancer Ag 15-3 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.881 | 9,160 |
+| 3024552 | Cancer Ag 19-9 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.879 | 90,820 |
+| 3015486 | Cefaclor [Susceptibility] | LOINC | TRUE |  | 0.878 | 0 |
+| 3042038 | Carcinoembryonic Ag [Mass/volume] in Peritoneal fluid | LOINC | TRUE | ug/L | 0.878 | 6,280 |
+| 42529204 | Clostridioides difficile glutamate dehydrogenase [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.877 | 15,440 |
+| 3031930 | Cancer Ag 15-3 [Units/volume] in Pericardial fluid | LOINC | TRUE | [arb'U]/L | 0.877 | 0 |
+| 3042086 | Cefuroxime [Susceptibility] | LOINC | TRUE |  | 0.876 | 81,560 |
+| 3041671 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Venous blood | LOINC | TRUE | mmol/L | 0.875 | 0 |
+| 3025483 | Cancer Ag 19-9 [Units/volume] in Pleural fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.874 | 0 |
+| 3009024 | Chloride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.873 | 34,820 |
+| 1617385 | Cephalothin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.873 | 0 |
+| 21492321 | Clostridioides difficile glutamate dehydrogenase and toxins A+B [Presence] in Stool by Rapid immunoassay | LOINC | TRUE |  | 0.873 | 25,890 |
+| 3038224 | Microscopic observation [Identifier] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.871 | 15,257,480 |
+| 40758038 | Cefminox [Susceptibility] | LOINC | TRUE |  | 0.871 | 0 |
+| 3024141 | Cephalothin [Susceptibility] | LOINC | TRUE |  | 0.871 | 51,760 |
+| 3000531 | Carcinoembryonic Ag [Mass/volume] in Semen | LOINC | TRUE | ug/L | 0.871 | 0 |
+| 1617235 | Cancer Ag 19-9 [Units/volume] in Aspirate | LOINC | TRUE | 10*3.[arb'U]/L | 0.867 | 0 |
+| 1988397 | SARS-CoV-2 (COVID-19) N protein IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.867 | 0 |
+| 3027141 | Cefotaxime [Susceptibility] | LOINC | TRUE |  | 0.866 | 269,690 |
+| 40758754 | Cefacetrile [Susceptibility] | LOINC | TRUE |  | 0.866 | 0 |
+| 40759829 | Clarithromycin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.866 | 0 |
+| 3015792 | Cefadroxil [Susceptibility] | LOINC | TRUE |  | 0.866 | 0 |
+| 1091110 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen | LOINC | TRUE |  | 0.859 | 0 |
+| 36305203 | Microscopic observation [Identifier] in Blood by Gram stain | LOINC | TRUE |  | 0.859 | 416,560 |
+| 40759815 | Cloxacillin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.858 | 0 |
+| 3045707 | Microscopic observation [Identifier] in Blood by Malaria smear | LOINC | TRUE |  | 0.858 | 7,750 |
+| 3005785 | Creatine kinase.MB [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.858 | 8,158,990 |
+| 3032127 | Clindamycin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.857 | 0 |
+| 37170979 | Cefaclor specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.857 | 0 |
+| 3016070 | Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | U/L | 0.851 | 42,220 |
+| 3016913 | Creatine kinase.MM [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | U/L | 0.851 | 10,080 |
+| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.849 | 4,788,950 |
+| 1469864 | Clostridioides difficile toxin A+B DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.847 | 0 |
+| 3965594 | SARS-CoV-2 Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.846 | 0 |
+| 36031453 | SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.846 | 0 |
+| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.845 | 78,560 |
+| 3966351 | Clostridioides difficile DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.844 | 0 |
+| 3047195 | Microscopic observation [Identifier] in Blood by Malaria thin smear | LOINC | TRUE |  | 0.843 | 1,090 |
+| 36305564 | Microscopic observation [Identifier] in Body fluid by Giemsa stain | LOINC | TRUE |  | 0.843 | 0 |
+| 3013566 | Clostridioides difficile [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.842 | 60,350 |
+| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.841 | 534,400 |
+| 3020527 | Microscopic observation [Identifier] in Blood by Brilliant cresyl blue | LOINC | TRUE |  | 0.840 | 0 |
+| 3042836 | Microscopic observation [Identifier] in Blood by Acid fast stain | LOINC | TRUE |  | 0.840 | 0 |
+| 36033667 | SARS-CoV-2 (COVID-19) variant [Type] in Specimen by Sequencing | LOINC | TRUE |  | 0.839 | 0 |
+| 3013194 | Chloride [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.838 | 350,670 |
+| 3006044 | Creatine kinase.total/Creatine kinase.MB [Enzymatic activity ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.837 | 268,020 |
+| 3023980 | Creatine kinase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.836 | 85,240 |
+| 42529209 | Creatine kinase.MB [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.835 | 957,450 |
+| 3007733 | Chloride [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.834 | 1,267,800 |
+| 37208555 | Creatine kinase enzyme activity in serum | SNOMED | TRUE |  | 0.834 | 0 |
+| 37174432 | Clue cells in high vaginal swab microscopy qualitative result | SNOMED | TRUE |  | 0.831 | 0 |
+| 36033645 | SARS-CoV-2 (COVID-19) M gene [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.829 | 0 |
+| 645450 | SARS-CoV-2 (COVID-19) lineage [Type] in Nasopharynx by Sequencing | LOINC | FALSE |  | 0.826 | 0 |
+| 36033643 | Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.824 | 0 |
+| 40757500 | Chloride [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.821 | 6,590 |
+| 36031949 | Influenza virus A and B and SARS-CoV+SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.818 | 0 |
+| 3022667 | Microscopic observation [Identifier] in Cervix by Wet preparation | LOINC | TRUE |  | 0.804 | 0 |
+| 3011241 | Epithelial cells [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.804 | 3,590 |
+| 1091136 | Microscopic observation [Identifier] in Specimen | LOINC | TRUE |  | 0.799 | 0 |
+| 36033664 | SARS-CoV-2 (COVID-19) S gene mutation detected [Identifier] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.795 | 12,530 |
+| 3037998 | Microscopic observation [Identifier] in Specimen by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.795 | 0 |
+| 3011173 | Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.791 | 49,040 |
+| 3049840 | Microscopic observation [Identifier] in Endocervical brush by Cyto stain | LOINC | TRUE |  | 0.790 | 0 |
+| 1988376 | SARS-CoV-2 (COVID-19) RdRp gene mutation detected [Identifier] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.790 | 0 |
+| 3047074 | Bacteria [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.789 | 14,770 |
+| 3045918 | Clue cells [#/area] in Vaginal fluid by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.784 | 18,510 |
+| 3025378 | Microscopic observation [Identifier] in Cervix by Cyto stain | LOINC | TRUE |  | 0.783 | 2,280,550 |
+| 3025156 | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain | LOINC | TRUE |  | 0.778 | 17,230 |
+| 3021466 | Microscopic observation [Identifier] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.777 | 17,550 |
+| 646672 | Respiratory syncytial virus lineage [Identifier] in Specimen by Molecular genetics method | LOINC | FALSE |  | 0.777 | 0 |
+| 586517 | SARS-CoV-2 (COVID-19) whole genome [Nucleotide sequence] in Isolate or Specimen by Sequencing | LOINC | TRUE |  | 0.770 | 0 |
+| 3001496 | Yeast [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.769 | 15,520 |
+| 3035363 | Trichomonas vaginalis [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.767 | 61,170 |
+| 36033653 | SARS-CoV-2 (COVID-19) clade [Type] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.767 | 38,760 |
+| 3002766 | Leukocytes [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.764 | 7,890 |
+| 1761552 | Liver fibrosis score in Serum or Plasma by Calculated.Agile3+ | LOINC | TRUE | 1 | 0.762 | 0 |
+| 46236279 | Liver fibrosis score in Serum or Plasma Calculated by FibroMeter | LOINC | TRUE | 1 | 0.755 | 5,250 |
+| 1761797 | Liver fibrosis score in Serum or Plasma by Calculated.Agile4 | LOINC | TRUE | 1 | 0.750 | 0 |
+| 1989033 | SARS-CoV-2 (COVID-19) variant [Type] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.748 | 0 |
+| 37398307 | Sample microscopy - clue cells | SNOMED | TRUE |  | 0.747 | 13,860 |
+| 36674756 | Liver transient elastography fibrosis score | SNOMED | TRUE |  | 0.742 | 0 |
+| 21491594 | Liver fibrosis score in Serum or Plasma Calculated by HepaScore | LOINC | TRUE | 1 | 0.733 | 0 |
+| 21491255 | Liver fibrosis score panel - Serum or Plasma Calculated by FibroMeter | LOINC | TRUE |  | 0.731 | 0 |
+| 1616554 | Liver fibrosis score in Serum Calculated by FIB4 | LOINC | TRUE | 1 | 0.730 | 10,600 |
+| 21491254 | Liver fibrosis score panel - Serum or Plasma Calculated by HepaScore | LOINC | TRUE |  | 0.716 | 0 |
+| 3029735 | Chlamydia sp Ag [Presence] in Vaginal fluid | LOINC | TRUE |  | 0.699 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 894 | d-vitamiini-25-oh | nmol/l | nmol/l | 3477 | 2710 | 98% | name+unit+values | 0 | [49, 58, 65, 72, 79, 85, 93, 103, 119] | AF[50,] AM[50,] | N[467];A[394] |  |  |  |  |  | 25-hydroxyvitamin D3+25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
-| 895 | fb-b1-vit | nmol/l | nmol/l | 3260 | 2578 | 72% | name+unit+values | 0.06 | [94, 106, 115, 125, 132, 141, 150, 165, 186] | AF[60,230] AM[60,230] MF[60,230] MM[60,230] | N[764];A[118];L[9];H[26] |  | B1-vitamiini |  | Fasting blood; Foreign body / implant | Vitamin | Thiamine [Moles/volume] in Blood --fasting |
-| 896 | fb-b1-vit | ug/l | ug/l | 862 | 721 | 19% | name+unit+values | 0 | [44, 50, 54, 57, 59, 63, 67, 74, 82] | AF[28,85] AM[28,85] | N[221];A[52];H[10] |  | B1-vitamiini |  | Fasting blood; Foreign body / implant | Vitamin | Thiamine [Mass/volume] in Blood --fasting |
-| 897 | fb-b6-vit | nmol/l | nmol/l | 832 | 640 | 76% | name+unit+values | 0 | [66, 80, 91, 101, 112, 126, 144, 170, 233] | AF[35,110] AM[35,110] | N[9];A[258];H[76] |  |  | B6-vitamiini | Fasting blood; Foreign body / implant | Vitamin | Pyridoxal phosphate [Moles/volume] in Blood --fasting |
-| 898 | fp-a-vit | umol/l | umol/l | 548 | 272 | 91% | name+unit+values | 0 | [0.9, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.6] |  | N[23];A[92] |  | fP-A-vitamiini |  | Fasting plasma | Vitamin | Retinol [Moles/volume] in Serum or Plasma --fasting |
-| 899 | fp-b6-vit | nmol/l | nmol/l | 829 | 684 | 61% | name+unit+values | 0.72 | [28, 39, 50, 60, 77, 96, 130, 178, 347] | AF[20,120] AM[20,120] | N[223];A[135];L[13];H[117] |  | fP-B6-vitamiini |  | Fasting plasma | Vitamin | Pyridoxal phosphate [Moles/volume] in Serum or Plasma --fasting |
-| 900 | fp-b6-vit |  |  | 539 | 416 | 39% | name+values | 16.51 | [53, 73, 89, 100, 111, 128, 149, 195, 342] | AF[20,120] | N[281];A[91];L[27];H[64] | ABOVE 2%, BELOW 4% | fP-B6-vitamiini |  | Fasting plasma | Vitamin | Pyridoxal phosphate [Moles/volume] in Serum or Plasma --fasting |
-| 901 | fs-a-vit | umol/l | umol/l | 4959 | 2424 | 96% | name+unit+values | 0.06 | [1, 1.2, 1.4, 1.6, 1.76, 1.9, 2.17, 2.4, 2.9] | AF[0.7,4.2] AM[0.7,4.2] | N[2142];A[342];L[49];H[112] |  | fS-A-vitamiini |  | Fasting serum | Vitamin | Retinol [Moles/volume] in Serum or Plasma --fasting |
-| 902 | fs-e-vit | umol/l | umol/l | 4694 | 2299 | 98% | name+unit+values | 0.06 | [15, 19, 22, 24, 26, 28.79, 31, 34, 40] | AF[12,37] AM[12,37] | N[1561];A[884];L[39];H[367] |  | fS-E-Vitamiini |  | Fasting serum | Vitamin | Alpha tocopherol [Moles/volume] in Serum or Plasma --fasting |
-| 903 | p-b-12-vitamiini | pmol/l | pmol/l | 594 | 561 | 100% | name+unit+values | 0 | [230, 277, 339, 381, 445, 516, 587, 697, 968] | AF[145,570] AM[145,570] | N[389];L[10];H[195] |  |  |  | Plasma |  | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
-| 904 | p-b12-vit | pmol/l | pmol/l | 46783 | 30755 | 98% | name+unit+values | 0 | [205, 256, 296, 337, 379, 428, 490, 577, 744] | AF[145,570] AM[145,570] MF[145,570] MM[145,570] | N[7319];A[8604];L[179];H[2197];HH[450] |  | P -B-12-Vitamiini |  | Plasma | Vitamin | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
-| 905 | p-b12-vit |  |  | 1135 | 1012 | 2% | name | 100 |  | AF[145,570] AM[145,570] | N[23];A[619];L[8];H[12];HH[25] | ABOVE 53%, BELOW 5% | P -B-12-Vitamiini |  | Plasma | Vitamin | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
-| 906 | p-d-25 | nmol/l | nmol/l | 110291 | 59484 | 99% | name+unit+values | 0 | [48, 58, 65, 72, 79, 86, 94, 105, 122] | AF[50,] AM[50,] MF[50,] MM[50,] | N[18855];A[9963];L[1018];H[1889] |  | P -D-vitamiini-25-OH |  | Plasma |  | 25-hydroxyvitamin D3+25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
-| 907 | p-d-25 |  |  | 1219 | 1140 | 1% | name | 100 |  | AF[50,12] AM[50,12] | N[24];A[85];H[8] | BELOW 9% | P -D-vitamiini-25-OH |  | Plasma |  | 25-hydroxyvitamin D3+25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
-| 908 | p-d-vitamiini-25-oh | nmol/l | nmol/l | 1647 | 1524 | 100% | name+unit+values | 0.06 | [51, 59, 66, 71, 77, 84, 91, 100, 114] | AF[50,] AM[50,] | N[1177];A[150] |  |  |  | Plasma |  | 25-hydroxyvitamin D3+25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
-| 909 | s-b12-vit | pmol/l | pmol/l | 101930 | 59920 | 97% | name+unit+values | 0.07 | [231, 281, 322, 362, 406, 456, 520, 611, 782] | AF[145,570] AM[145,570] MF[140,652] MM[138,652] | N[19733];A[16489];AA[30];L[353];H[6530] |  | S -B12-vitamiini |  | Serum | Vitamin | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
-| 910 | s-b12-vit |  |  | 3375 | 2962 | 3% | name | 100 |  | AF[145,652] AM[145,652] | N[61];A[772];L[169];H[92] | ABOVE 23%, BELOW 8% | S -B12-vitamiini |  | Serum | Vitamin | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
-| 911 | s-b12-vitamiini | pmol/l | pmol/l | 1030 | 946 | 96% | name+unit+values | 0.39 | [231, 289, 329, 371, 424, 490, 565, 681, 862] | AF[180,700] AM[145,570] | N[115];A[291];H[20] |  |  |  | Serum |  | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma |
-| 912 | s-b6-vit | nmol/l | nmol/l | 623 | 550 | 95% | name+unit+values | 0 | [39, 61, 76, 88, 102, 119, 148, 202, 338] | AF[51,183] AM[51,183] | N[86];A[190];H[39] |  | S -B6-vitamiini |  | Serum | Vitamin | Pyridoxal phosphate [Moles/volume] in Serum or Plasma |
-| 913 | s-d-1,25 | pmol/l | pmol/l | 5788 | 4851 | 87% | name+unit+values | 0.03 | [55, 72, 86, 96, 107, 118, 130, 146, 170] | AF[48,190] AM[48,190] MF[48,190] MM[48,190] | N[1703];A[500];L[93];H[75] |  | S -D-vitamiini-1,25-OH |  | Serum |  | Calcitriol [Moles/volume] in Serum or Plasma |
-| 914 | s-d-1,25 |  |  | 846 | 751 | 13% | name+values | 14.3 | [54, 70, 82, 94, 103, 114, 125, 142, 168] | AF[48,190] AM[48,190] | N[46];A[106];L[15] | BELOW 3% | S -D-vitamiini-1,25-OH |  | Serum |  | Calcitriol [Moles/volume] in Serum or Plasma |
-| 915 | s-d-25 | nmol/l | nmol/l | 441144 | 183517 | 99% | name+unit+values | 0.01 | [47, 56, 63, 70, 76, 83, 90, 101, 117] | AF[50,] AM[50,] MF[50,] MM[50,] | N[156653];A[27932];L[32700];H[906] |  | S -D-vitamiini-25-OH |  | Serum |  | 25-hydroxyvitamin D3+25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
-| 916 | s-d-25 |  |  | 5601 | 4920 | 1% | name | 100 |  | AF[50,] AM[50,] MF[50,] MM[50,] | N[98];A[408];L[105] | ABOVE <1%, BELOW 4% | S -D-vitamiini-25-OH |  | Serum |  | 25-hydroxyvitamin D3+25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
-| 917 | s-d-vitamiini-25-oh | nmol/l | nmol/l | 10069 | 6741 | 99% | name+unit+values | 0.02 | [49, 59, 67, 73, 79, 85, 93, 103, 120] | AF[50,] AM[50,] MF[50,] MM[50,] | N[2204];A[897];L[159] |  |  |  | Serum |  | 25-hydroxyvitamin D3+25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
-| 918 | s-d3-25 | nmol/l | nmol/l | 2314 | 1510 | 93% | name+unit+values | 0 | [41, 52, 59, 66, 72, 78, 85, 93, 108] |  | N[494] |  | S -D3-vitamiini-25-OH |  | Serum |  | 25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma |
+| 1039 | -c19agvt |  |  | 298 | 214 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay |
+| 1040 | -cv19agj |  |  | 1370 | 1294 | 100% | name | 100 |  |  |  |  |  |  |  |  | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay |
+| 1041 | -cv19agl |  |  | 391 | 364 | 100% | name | 100 |  |  |  |  |  |  |  |  | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay |
+| 1042 | -cv19pika |  |  | 8361 | 5431 | 100% | name | 100 |  |  | A[816] | POS 8%, NEG 52% |  |  |  |  | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay |
+| 1043 | -cv19vt |  |  | 3458 | 2723 | 100% | name | 100 |  |  | A[166] | POS 5%, NEG 94% |  |  |  |  | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Rapid immunoassay |
+| 1044 | ab-ca++ | mmol/l | mmol/l | 1087 | 613 | 97% | name+unit+values | 0 | [1.08, 1.11, 1.13, 1.14, 1.16, 1.17, 1.19, 1.21, 1.24] |  |  |  |  |  | Arterial blood |  | Calcium.ionized [Moles/volume] in Arterial blood |
+| 1045 | b-sively |  |  | 356 | 292 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Microscopic observation [Identifier] in Blood by Light microscopy |
+| 1046 | ca++ | mmol/l | mmol/l | 16710 | 4218 | 99% | name+unit+values | 0 | [1.13, 1.16, 1.19, 1.2, 1.22, 1.23, 1.25, 1.27, 1.3] | AF[1.15,1.3] AM[1.15,1.3] MF[1.15,1.3] MM[1.15,1.3] | N[756];A[3796] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
+| 1047 | ca++ |  |  | 154 | 111 | 1% | name | 95.45 |  | AF[1.15,1.3] AM[1.15,1.3] | N[8];A[7] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
+| 1048 | cefalexin |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  | Cefalexin [Susceptibility] |
+| 1049 | cladhee | u/ml | u/ml | 177 | 166 | 57% | name+unit+values | 0 | [0, 0, 0, 0, 0.01, 0.01, 0.02, 0.1, 0.33] | AF[,0.35] | N[6];A[14] |  |  |  |  |  | Cladosporium herbarum IgE Ab [Units/volume] in Serum |
+| 1050 | cladhee |  |  | 136 | 128 | 43% | name | 89.71 |  |  |  | BELOW 90% |  |  |  |  | Cladosporium herbarum IgE Ab [Units/volume] in Serum |
+| 1051 | clue-celle |  |  | 286 | 139 | 100% | name | 100 |  |  | N[286] | POS 13%, NEG 85% |  |  |  |  | Clue cells [Presence] in Vaginal fluid |
+| 1052 | cv19nhopth |  |  | 159 | 148 | 100% | name | 100 |  |  |  |  |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory specimen by NAA with probe detection |
+| 1053 | cv19sekv |  |  | 120 | 120 | 100% | name | 100 |  |  | A[65] | POS 94% |  |  |  |  | SARS-CoV-2 (COVID-19) lineage [Identifier] in Specimen by Sequencing |
+| 1054 | f-cldiseul |  |  | 1079 | 831 | 100% | name | 100 |  |  |  | POS 10%, NEG 85% |  |  | Feces |  | Clostridioides difficile [Presence] in Stool by Immunoassay |
+| 1055 | f-cldivtx |  |  | 377 | 285 | 100% | name | 100 |  |  | N[31] |  |  |  | Feces |  | Clostridioides difficile toxin A+B [Presence] in Stool |
+| 1056 | fl-clue |  |  | 556 | 301 | 100% | name | 100 |  |  | A[26] | POS 25%, NEG 40% |  |  | Vaginal discharge |  | Clue cells [Presence] in Vaginal fluid |
+| 1057 | fl-clue-na |  |  | 104 | 88 | 100% | name | 100 |  |  |  | POS 35%, NEG 65% |  |  | Vaginal discharge | Native preparation | Clue cells [Presence] in Vaginal fluid by Wet preparation |
+| 1058 | p-ca++hoi |  |  | 157 | 122 | 93% | name+values | 1.27 | [1.1, 1.13, 1.15, 1.17, 1.19, 1.2, 1.22, 1.24, 1.26] |  | A[50] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
+| 1059 | p-cl: | mmol/l | mmol/l | 616 | 280 | 100% | name+unit+values | 0 | [99, 102, 104, 105, 106, 107, 108, 109, 111] |  | A[100] |  |  |  | Plasma |  | Chloride [Moles/volume] in Serum or Plasma |
+| 1060 | pipelle |  |  | 428 | 397 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microscopic observation [Identifier] in Endometrium |
+| 1061 | s-ca(akt) | mmol/l | mmol/l | 98737 | 23109 | 99% | name+unit+values | 0.52 | [1.11, 1.16, 1.18, 1.2, 1.22, 1.24, 1.25, 1.27, 1.31] | AF[1.2,1.35] AM[1.2,1.35] MF[1.2,1.35] MM[1.2,1.35] | N[621];A[37144] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
+| 1062 | s-ca(akt) |  |  | 1035 | 762 | 1% | name | 100 |  | AF[1.2,1.35] AM[1.2,1.35] | A[22] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
+| 1063 | s-ca-akt | mmol/l | mmol/l | 5289 | 2755 | 100% | name+unit+values | 0 | [1.17, 1.2, 1.21, 1.23, 1.24, 1.25, 1.26, 1.28, 1.32] | AF[1,1.5] AM[1,1.5] | A[54] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
+| 1064 | s-ca153ver | u/ml | u/ml | 231 | 222 | 97% | name+unit+values | 0 | [8, 11, 13, 15, 18, 23, 29, 55, 146] |  | A[66] |  |  |  | Serum |  | Cancer Ag 15-3 [Units/volume] in Serum or Plasma |
+| 1065 | s-ca199ver | u/ml | u/ml | 427 | 408 | 88% | name+unit+values | 0 | [3, 4, 5, 6, 9, 14, 21, 42, 194] | AF[,37] | N[15];A[86] |  |  |  | Serum |  | Cancer Ag 19-9 [Units/volume] in Serum or Plasma |
+| 1066 | s-ceakym | ug/l | ug/l | 141 | 118 | 93% | name+unit+values | 0 | [1.4, 1.8, 2.2, 2.6, 3, 3.9, 4.8, 6.7, 12.8] |  | A[39] |  |  |  | Serum |  | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma |
+| 1067 | s-ceaver | ug/l | ug/l | 790 | 743 | 98% | name+unit+values | 0 | [1.3, 1.5, 1.8, 2.2, 2.5, 3.1, 4.1, 6.2, 17.9] | AF[,5] AM[,5] | N[21];A[182];H[8] |  |  |  | Serum |  | Carcinoembryonic Ag [Mass/volume] in Serum or Plasma |
+| 1068 | s-cefacie | u/ml | u/ml | 177 | 174 | 94% | name+unit+values | 0 | [0.01, 0.01, 0.01, 0.02, 0.02, 0.02, 0.03, 0.04, 0.06] |  |  |  |  |  | Serum |  | Cefaclor IgE Ab [Units/volume] in Serum |
+| 1069 | s-ckmakr |  |  | 219 | 106 | 100% | name | 100 |  |  | N[73] | BELOW 94% |  |  | Serum |  | Creatine kinase.macro [Enzymatic activity/volume] in Serum or Plasma |
+| 1070 | s-cladcle | u/ml | u/ml | 109 | 108 | 73% | name+unit+values | 0 | [0, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.02, 0.02] |  | N[7] |  |  |  | Serum |  | Cladosporium cladosporioides IgE Ab [Units/volume] in Serum |
+| 1071 | s-cladhee | u/ml | u/ml | 2272 | 2170 | 54% | name+unit+values | 6.03 | [0, 0, 0.01, 0.01, 0.01, 0.02, 0.03, 0.07, 0.35] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[335];A[153];H[44] |  |  |  | Serum |  | Cladosporium herbarum IgE Ab [Units/volume] in Serum |
+| 1072 | s-cladhee |  |  | 1943 | 1822 | 46% | name+values | 91.04 | [0, 0.01, 0.01, 0.01, 0.02, 0.03, 0.06, 0.14, 0.55] | AF[0,0.35] AM[0,0.35] MF[0,0.35] | N[206];A[9];H[12] | BELOW 64% |  |  | Serum |  | Cladosporium herbarum IgE Ab [Units/volume] in Serum |
+| 1073 | s-cv19abp |  |  | 153 | 147 | 100% | name | 100 |  |  | N[34] |  |  |  | Serum |  | SARS-CoV-2 (COVID-19) Ab [Presence] in Serum or Plasma |
+| 1074 | s-elf |  |  | 120 | 112 | 100% | name+values | 5 | [8.93, 9.32, 9.57, 9.79, 10.1, 10.4, 10.7, 11.1, 11.5] |  | H[69] |  |  |  | Serum |  | Enhanced liver fibrosis (ELF) score in Serum |
 

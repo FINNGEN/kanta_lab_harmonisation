@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 9310,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Blood"
+    },
+    {
+      "row_id": 9311,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9312,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9313,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9314,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9315,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9316,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9317,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9318,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9319,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9320,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9321,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9322,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9323,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9324,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9325,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9326,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9327,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9328,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9329,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9330,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9331,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Red Blood Cells"
+    },
+    {
+      "row_id": 9332,
+      "loinc_name_guess": "Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma"
+    }
+  ],
+  "reflection": "Rows 9310-9331 represent many local spellings, truncations (`e-punasolujenkokojakaum`), and typos (`punasolojenkokojakauma`, `punasolujenkokojaukauma`, `punasolujenkokojakautuma`) for red cell distribution width (RDW-CV), where units (`%`), value deciles (12-17), and reference ranges (upper limits 14-15) consistently distinguish RDW-CV (`[Ratio]`) from RDW-SD (`[Entitic volume]`). Two minor ambiguities exist: `b-rdw` (9310) uses a Blood prefix whereas LOINC generally assigns `RBC` (`Red Blood Cells`) as the system for RDW, and `e-rdw-vt` (9320) denotes a point-of-care test (`vieritutkimus`) which LOINC typically does not encode as a separate method for RDW. Row 9332 (`s-papmom,korjattumom`) landed in this group due to string clustering on `...jakauma`/`...jattumom` or suffix proximity, but the `mom` unit and median-1.02 distribution identify it as corrected PAPP-A Multiples of the Median for prenatal screening; whether LOINC distinguishes corrected vs uncorrected MoM (e.g., via an adjusted qualifier) will need to be resolved when selecting from the retrieved LOINC candidates."
+}

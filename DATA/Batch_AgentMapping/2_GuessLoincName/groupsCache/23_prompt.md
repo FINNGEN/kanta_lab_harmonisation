@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,62 +158,40 @@ Here is group 23 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 919 | ab-happikyllästeisyys(hemoglobiini),eitilattava | % | % | 11655 | 2802 | 100% | name+unit+values | 0 | [94.1, 96.2, 97.1, 98, 98.7, 99, 99, 99.8, 100] | AF[94,98] AM[94,98] | N[1482];A[5159];L[325];H[1785] |  |  |  | Arterial blood |  |
-| 920 | ab-hb | g/l | g/l | 329964 | 31049 | 97% | name+unit+values | 0 | [87, 94, 99, 104, 109, 116, 122, 130, 140] | AF[117,155] AM[134,167] MF[116,154] MM[116,154] | N[64637];A[6488];L[200019];H[1805] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Arterial blood |  |
-| 921 | ab-hb |  |  | 9323 | 2128 | 3% | name | 99.84 |  | AF[117,155] AM[134,167] | N[75] | BELOW <1% |  | Hemoglobiini; Hemoglobiini, kokonais | Arterial blood |  |
-| 922 | ab-hb-met | % | % | 319219 | 29708 | 100% | name+unit+values | 0 | [0.1, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.1] | AF[0,2] AM[0,2] MF[0,2] MM[0,2] | N[261576];A[41];L[6542];H[1085] |  |  | Methemoglobiini | Arterial blood |  |
-| 923 | ab-hb-met |  |  | 561 | 431 | 0% | name+values | 82.71 | [-1, -0.6, -0.3, -0.1, 0.1, 0.2, 0.3, 0.4, 0.9] | AF[0,1.5] AM[0,2] | N[41];A[26] | BELOW 13% |  | Methemoglobiini | Arterial blood |  |
-| 924 | ab-hbo2 | % | % | 323634 | 30441 | 100% | name+unit+values | 0 | [90.7, 93, 94, 95, 95.5, 96, 97, 97, 98] | AF[94,98] AM[94,98] MF[94,98] MM[94,98] | N[163379];A[6366];L[78133];H[25017] |  | aB-Oksihemoglobiini |  | Arterial blood |  |
-| 925 | ab-hbo2sat | % | % | 126419 | 27477 | 92% | name+unit+values | 0 | [92, 94.7, 96, 97, 97.7, 98.2, 98.8, 99.2, 99.6] | AF[95,98.5] AM[95,98] MF[97,100] MM[94,98] | N[2188];A[60961];L[6117];H[81];HH[205] |  | aB-Happikyllästeisyys (hemoglobiini) |  | Arterial blood |  |
-| 926 | ab-hbo2sat |  |  | 10975 | 3238 | 8% | name+values | 98.03 | [79.8, 88, 91.4, 93.5, 94.4, 95.3, 96.6, 98, 99] | AF[91.9,98.5] AM[91.9,98.5] MM[91.9,98.5] | N[12];A[5507];L[66] | ABOVE 9% | aB-Happikyllästeisyys (hemoglobiini) |  | Arterial blood |  |
-| 927 | ab-hemoglobiini | g/l | g/l | 13076 | 3504 | 100% | name+unit+values | 0 | [88, 95, 102, 108, 114, 121, 127, 134, 144] | AF[117,155] AM[134,167] | N[1306];A[4113];L[2575];H[77] |  |  |  | Arterial blood |  |
-| 928 | ab-methemoglobiini | % | % | 5709 | 2666 | 97% | name+unit+values | 0 | [0.2, 0.4, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] | AF[0,1] AM[0,1] | N[2886];A[250];H[14] |  |  |  | Arterial blood |  |
-| 929 | b-hb | e9/l | e9/l | 1228 | 686 | 0% | name+unit+values | 0 | [106, 114, 121, 126, 132, 136, 141, 146, 152] |  | N[793] |  | B -Hemoglobiini |  | Blood |  |
-| 930 | b-hb | g/l | g/l | 11790216 | 477115 | 99% | name+unit+values | 0.02 | [99, 111, 119, 125, 131, 135, 140, 145, 152] | AF[117,155] AM[134,167] MF[116,154] MM[116,154] | N[2081934];A[2983161];AA[181];L[1425414];LL[25924];H[107624] |  | B -Hemoglobiini |  | Blood |  |
-| 931 | b-hb |  |  | 95871 | 43925 | 1% | name | 100 |  | AF[117,155] AM[134,167] MF[117,155] MM[130,161] | N[2584];A[24002];AA[16];L[302];H[20] |  | B -Hemoglobiini |  | Blood |  |
-| 932 | b-hb-met | % | % | 83981 | 17246 | 90% | name+unit+values | 0 | [0.4, 0.6, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5] | AF[,3] AM[,3] MF[,2] MM[,2] | N[3490];A[706];H[24] |  | B -Methemoglobiini |  | Blood |  |
-| 933 | b-hb-met |  |  | 9025 | 2256 | 10% | name+values | 98.98 | [-0.9, -0.4, -0.3, -0.2, -0.1, -0.1, -0.1, 0.5, 0.8] | AF[,3] AM[,3] MM[,3] | A[22] |  | B -Methemoglobiini |  | Blood |  |
-| 934 | b-hemoglobiini | g/l | g/l | 298093 | 74632 | 100% | name+unit+values | 0 | [103, 114, 122, 128, 132, 137, 141, 146, 153] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | N[89287];A[82782];L[18249];LL[31];H[2278] |  |  |  | Blood |  |
-| 935 | b-hemoglobiini |  |  | 829 | 693 | 0% | name | 100 |  | AF[117,155] AM[134,167] | N[100];A[16] |  |  |  | Blood |  |
-| 936 | cb-hb | g/l | g/l | 16463 | 6313 | 87% | name+unit+values | 0 | [97, 107, 115, 121, 128, 134, 140, 147, 157] | AF[125,160] MF[114,145] | N[128];A[141];L[16] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Capillary blood |  |
-| 937 | cb-hb |  |  | 2547 | 2040 | 13% | name | 100 |  |  | N[18] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Capillary blood |  |
-| 938 | cb-hbo2sat | % | % | 30431 | 9811 | 96% | name+unit+values | 0 | [81.5, 86, 88.7, 90.4, 92, 93, 94.2, 95.3, 96.6] | AF[95,100] AM[95,100] MF[95,98] MM[95,98] | N[1190];A[15044];L[7260] |  | cB-Happikyllästeisyys (hemoglobiini) |  | Capillary blood |  |
-| 939 | cb-hbo2sat |  |  | 1426 | 1072 | 4% | name+values | 80.08 | [81, 86, 88.6, 90.4, 91.9, 93, 94, 94.6, 95.7] | AF[95,100] AM[95,100] MF[95,100] MM[95,100] | N[20];A[155];L[102] |  | cB-Happikyllästeisyys (hemoglobiini) |  | Capillary blood |  |
-| 940 | cu-a1miglo | ug/min | ug/min | 1437 | 498 | 38% | name+unit+values | 0 | [9, 13, 17, 22, 28, 35, 45, 62, 90] | AF[0,7] AM[0,7] | N[12];A[1187];H[170] |  | cU-Alfa-1-mikroglobuliini |  | Collected urine |  |
-| 941 | cu-a1miglo |  |  | 2310 | 666 | 62% | name | 100 |  |  | N[12];A[231];H[28] | BELOW 11% | cU-Alfa-1-mikroglobuliini |  | Collected urine |  |
-| 942 | happikyllästeisyys(hemoglobiini),laskimoveri | % | % | 3123 | 1590 | 93% | name+unit+values | 0 | [25.7, 34.3, 41.9, 49, 56.5, 63.2, 70.9, 78.8, 88.3] | AF[65,80] AM[65,80] | A[2532] |  |  |  |  |  |
-| 943 | hb |  |  | 969 | 702 | 98% | name+values | 0.62 | [102, 112, 120, 125, 129, 134, 138, 143, 149] |  |  |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  |
-| 944 | hemoglobiini | g/l | g/l | 1399 | 1069 | 95% | name+unit+values | 0 | [122, 128, 133, 136, 139, 142, 145, 148, 154] | AF[117,155] AM[134,167] | N[1196];A[203] |  |  |  |  |  |
-| 945 | hoitajienhemoglobiini-a1c |  |  | 605 | 320 | 83% | name+values | 0 | [46, 50, 53, 56, 58, 61, 65, 70, 78] |  |  |  |  |  |  |  |
-| 946 | methemoglobiini,veri | % | % | 8243 | 4095 | 95% | name+unit+values | 0 | [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.2] | AF[,2] AM[,2] MF[,2] MM[,2] | N[298];A[89] |  |  |  |  |  |
-| 947 | p-haptog | g/l | g/l | 21792 | 13387 | 87% | name+unit+values | 0 | [0.43, 0.71, 0.93, 1.13, 1.34, 1.56, 1.81, 2.15, 2.67] | AF[0.29,2] AM[0.29,2] MF[0.29,2] MM[0.29,2] | N[7607];A[2586];L[940];H[3042] |  |  | Haptoglobiini | Plasma |  |
-| 948 | p-haptog |  |  | 3246 | 1323 | 13% | name | 100 |  | AF[0.29,2] AM[0.29,2] MM[0.29,2] | A[1271];L[1611];H[286] | ABOVE 10%, BELOW 88% |  | Haptoglobiini | Plasma |  |
-| 949 | p-haptoglobiini | g/l | g/l | 3202 | 2485 | 87% | name+unit+values | 0 | [0.5, 0.8, 1, 1.2, 1.4, 1.65, 1.9, 2.3, 2.9] | AF[0.3,2] AM[0.3,2] | N[1449];A[893];L[7];H[91] |  |  |  | Plasma |  |
-| 950 | p-hb | mg/l | mg/l | 8610 | 1572 | 91% | name+unit+values | 0.12 | [31, 39, 46, 53, 60, 69, 80, 96, 133] | AF[,50] AM[,50] MF[,50] MM[,50] | N[867];A[3808];H[1657] |  | P -Hemoglobiini |  | Plasma |  |
-| 951 | p-hb |  |  | 857 | 678 | 9% | name+values | 53.91 | [58, 89, 111, 124, 133, 140, 148, 153, 159] | AF[10,50] AM[10,50] | N[82];A[63];H[16];HH[10] | BELOW 4% | P -Hemoglobiini |  | Plasma |  |
-| 952 | p-myogl | ug/l | ug/l | 36693 | 16044 | 95% | name+unit+values | 0.22 | [35, 48, 66, 93, 135, 212, 362, 694, 1848] | AF[0,50] AM[0,70] MF[0,50] MM[0,70] | N[3255];A[18090];L[64];H[8232] |  | P -Myoglobiini |  | Plasma |  |
-| 953 | p-myogl |  |  | 1989 | 1432 | 5% | name+values | 63 | [34, 45, 58, 79, 106, 141, 214, 359, 929] | AF[25,58] AM[28,72] MF[,58] MM[,70] | N[55];A[725];L[71];H[163] | ABOVE 3%, BELOW 44% | P -Myoglobiini |  | Plasma |  |
-| 954 | p-myoglobiini | ug/l | ug/l | 760 | 468 | 97% | name+unit+values | 0 | [38, 52, 70, 105, 151, 264, 478, 989, 2086] |  | A[587] |  |  |  | Plasma |  |
-| 955 | s-b2miglo | mg/l | mg/l | 6171 | 3523 | 94% | name+unit+values | 0.02 | [1.6, 1.8, 2.1, 2.3, 2.6, 3, 3.5, 4.4, 6.5] | AF[0.8,2.2] AM[0.8,2.2] | N[528];A[2617];H[1005] |  | S -Beeta-2-mikroglobuliini |  | Serum |  |
-| 956 | s-haptog | g/l | g/l | 12218 | 7873 | 87% | name+unit+values | 0.67 | [0.48, 0.71, 0.93, 1.12, 1.32, 1.55, 1.8, 2.16, 2.7] | AF[0.3,2] AM[0.29,2] MF[0.3,2] | N[590];A[3282];L[46];H[188] |  | S -Haptoglobiini |  | Serum |  |
-| 957 | s-haptog |  |  | 1766 | 838 | 13% | name | 100 |  | AF[0.29,2] AM[0.29,2] | A[1446];L[114] | ABOVE 3%, BELOW 84% | S -Haptoglobiini |  | Serum |  |
-| 958 | s-kryog |  |  | 1797 | 1593 | 86% | name | 100 |  |  | N[438] | NEG 95% | S -Kryoglobuliini |  | Serum |  |
-| 959 | s-kryog-o |  |  | 1690 | 1550 | 100% | name | 100 |  | AF[0,0] | N[114];A[17] | POS 2%, NEG 93% | S -Kryoglobuliini (kval) |  | Serum | Qualitative test (also semi-quantitative) |
-| 960 | s-myogl | ug/l | ug/l | 583 | 318 | 94% | name+unit+values | 0 | [43, 57, 76, 108, 175, 318, 677, 1617, 5510] | AF[19,55] AM[23,65] | A[371];H[12];HH[69] |  | S -Myoglobiini |  | Serum |  |
-| 961 | s-tygl | ug/l | ug/l | 9453 | 1812 | 48% | name+unit+values | 2.59 | [0.3, 0.4, 0.7, 1.1, 1.9, 3.4, 7.2, 18, 75.7] | AF[0,55] AM[0,55] MF[,55] | N[2373];A[793];L[82];H[348] |  | S -Tyreoglobuliini |  | Serum |  |
-| 962 | s-tygl |  |  | 10238 | 1923 | 52% | name+values | 97.53 | [0.2, 0.3, 0.4, 0.6, 1.4, 2.3, 4.6, 13.4, 45.4] | AF[0,55] AM[0,55] | N[3069];A[140];L[19];H[13] | ABOVE <1%, BELOW 92% | S -Tyreoglobuliini |  | Serum |  |
-| 963 | u-a1miglo | mg/l | mg/l | 1822 | 688 | 76% | name+unit+values | 0.49 | [6.9, 9.1, 11.4, 14.7, 18.9, 25.2, 33.6, 45.5, 69.8] | AF[0,8] AM[0,8] | N[57];A[114];H[270] |  | U -Alfa-1-mikroglobuliini, kertavirtsa |  | Urine |  |
-| 964 | u-a1miglo |  |  | 587 | 314 | 24% | name | 100 |  |  | N[69] | BELOW 72% | U -Alfa-1-mikroglobuliini, kertavirtsa |  | Urine |  |
-| 965 | ulosteenhemoglobiini |  |  | 1281 | 950 | 93% | name | 100 |  |  | N[1252];H[14] | ABOVE 2%, BELOW 90% |  |  |  |  |
-| 966 | vb-happikyllästeisyys(hemoglobiini) | % | % | 1633 | 875 | 100% | name+unit+values | 0 | [23, 32, 40, 48.3, 57, 65, 72, 80, 87] | AF[65,80] AM[65,80] | N[18];L[87];H[29] |  |  |  | Venous blood |  |
-| 967 | vb-hb | g/l | g/l | 65623 | 18443 | 96% | name+unit+values | 0 | [89, 96, 103, 109, 116, 124, 133, 141, 152] | AF[117,155] AM[134,167] MF[116,154] MM[116,154] | N[11704];A[10466];L[22081];H[1472] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Venous blood |  |
-| 968 | vb-hb |  |  | 2888 | 1181 | 4% | name+values | 96.05 | [113, 121, 129, 132, 135, 139, 143, 146, 154] | AF[117,155] AM[134,167] | N[19];A[30] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Venous blood |  |
-| 969 | vb-hb-met | % | % | 66702 | 21355 | 99% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.1] | AF[0,2] AM[0,2] MF[0,2] MM[0,2] | N[35134];A[36];L[357];H[91] |  |  | Methemoglobiini | Venous blood |  |
-| 970 | vb-hbo2 | % | % | 36606 | 10881 | 100% | name+unit+values | 0 | [41, 54, 61, 66, 70, 74, 79, 86, 94] | AF[64,80] AM[64,80] MF[64,80] MM[64,80] | N[12702];A[429];L[12820];H[9891] |  | vB-Oksihemoglobiini |  | Venous blood |  |
-| 971 | vb-hbo2sat | % | % | 80099 | 23883 | 98% | name+unit+values | 0 | [27.2, 36.6, 45, 53, 60.5, 67.6, 74.6, 81.9, 89.6] | AF[65,80] AM[65,80] MF[65,80] MM[65,80] | N[2450];A[48423];L[7561];H[2773] |  | vB-Happikyllästeisyys (hemoglobiini) |  | Venous blood |  |
-| 972 | vb-hbo2sat |  |  | 1578 | 1267 | 2% | name+values | 89.67 | [32.9, 45, 52.3, 64.1, 70, 74.9, 80.8, 87.3, 92.5] | AF[65,80] AM[65,80] MF[65,80] MM[65,80] | N[26];A[80];L[16];H[13] |  | vB-Happikyllästeisyys (hemoglobiini) |  | Venous blood |  |
-| 973 | vb-hemoglobiini | g/l | g/l | 2782 | 988 | 98% | name+unit+values | 0 | [89, 97, 103, 109, 115, 121, 129, 139, 150] | AM[134,167] | N[407];A[611];L[717];H[46] |  |  |  | Venous blood |  |
-| 974 | vb-methemoglobiini | % | % | 17874 | 6409 | 99% | name+unit+values | 0.01 | [0.3, 0.4, 0.5, 0.6, 0.6, 0.7, 0.8, 0.9, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[9942];A[877] |  |  |  | Venous blood |  |
-| 975 | zb-hbo2sat | % | % | 4476 | 606 | 80% | name+unit+values | 0 | [58, 62.5, 65.8, 68.4, 71, 73.4, 76.1, 79.3, 84] | AF[70,80] AM[70,80] | A[2667] |  |  | Happikyllästeisyys (hemoglobiini) | Central blood |  |
-| 976 | zb-hbo2sat |  |  | 1107 | 148 | 20% | name | 100 |  |  | A[41] | ABOVE 4% |  | Happikyllästeisyys (hemoglobiini) | Central blood |  |
+| 1075 | b-brcamut |  |  | 130 | 129 | 100% | name | 100 |  |  | N[30] |  |  |  | Blood |  |
+| 1076 | b-brovmut |  |  | 975 | 973 | 100% | name | 100 |  |  | N[524] |  |  |  | Blood |  |
+| 1077 | b-ckmbmv |  |  | 265 | 155 | 100% | name+values | 34.34 | [1.1, 1.2, 1.3, 1.5, 1.7, 1.9, 2.1, 3, 4.5] |  | A[18] | BELOW 34% |  |  | Blood |  |
+| 1078 | b-crcmut |  |  | 159 | 158 | 100% | name | 100 |  |  | N[117] |  |  |  | Blood |  |
+| 1079 | b-cya-mit | ug/l | ug/l | 765 | 163 | 99% | name+unit+values | 0 | [88, 119, 146, 170, 202, 228, 259, 291, 337] |  |  |  |  |  | Blood |  |
+| 1080 | b-cya-ms | ug/l | ug/l | 34823 | 1175 | 97% | name+unit+values | 0.01 | [59, 73, 84, 96, 112, 137, 170, 212, 270] |  | N[10400] |  |  |  | Blood |  |
+| 1081 | b-cya-ms |  |  | 992 | 545 | 3% | name | 94.66 |  |  | N[336] | BELOW 85% |  |  | Blood |  |
+| 1082 | b-hla1mun |  |  | 863 | 810 | 100% | name | 100 |  |  | N[142] |  |  |  | Blood |  |
+| 1083 | b-myelmut |  |  | 510 | 424 | 100% | name | 100 |  |  | N[269] |  |  |  | Blood |  |
+| 1084 | bm-mrdmut |  |  | 227 | 41 | 100% | name | 100 |  |  | N[138] |  |  |  | Bone marrow |  |
+| 1085 | bm-myelmut |  |  | 603 | 517 | 100% | name | 100 |  |  | N[332] |  |  |  | Bone marrow |  |
+| 1086 | coombs,suora |  |  | 161 | 121 | 100% | name | 100 |  |  |  | POS 8%, NEG 75% |  |  |  |  |
+| 1087 | e-cmbc3c |  |  | 875 | 783 | 100% | name | 100 |  |  | N[247] | NEG 99% |  |  | Erythrocyte |  |
+| 1088 | e-cmbc3d |  |  | 891 | 797 | 100% | name | 100 |  |  | N[251] | POS 2%, NEG 96% |  |  | Erythrocyte |  |
+| 1089 | e-cmbiga |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254] | NEG 98% |  |  | Erythrocyte |  |
+| 1090 | e-cmbigg |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254];A[11] | POS 9%, NEG 88% |  |  | Erythrocyte |  |
+| 1091 | e-cmbigm |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254] | NEG 98% |  |  | Erythrocyte |  |
+| 1092 | e-coombs,suora(kval) |  |  | 155 | 106 | 100% | name | 100 |  |  |  | POS 19%, NEG 52% |  |  | Erythrocyte |  |
+| 1093 | e-coombs-c3d |  |  | 296 | 244 | 100% | name | 100 |  |  |  | POS 12% |  |  | Erythrocyte |  |
+| 1094 | e-coombs-igg |  |  | 296 | 244 | 100% | name | 100 |  |  |  | POS 20% |  |  | Erythrocyte |  |
+| 1095 | e-coombso |  |  | 150 | 119 | 100% | name | 100 |  |  |  | POS 14%, NEG 81% |  |  | Erythrocyte |  |
+| 1096 | e-coomc3d |  |  | 3676 | 2365 | 100% | name | 100 |  |  | N[1394];A[75] | POS 11%, NEG 15% |  |  | Erythrocyte |  |
+| 1097 | e-coomigg |  |  | 3678 | 2366 | 100% | name | 100 |  |  | N[1391];A[190] | POS 32%, NEG 6% |  |  | Erythrocyte |  |
+| 1098 | e-coomspr |  |  | 385 | 257 | 100% | name | 100 |  |  |  | NEG 59% |  |  | Erythrocyte |  |
+| 1099 | hcgbvkmom |  | ratio | 22241 | 14861 | 100% | name+unit+values | 5.3 | [0.48, 0.62, 0.74, 0.87, 1.01, 1.18, 1.39, 1.68, 2.19] |  | N[4345] |  |  |  |  |  |
+| 1100 | ntkmom |  | ratio | 22336 | 14900 | 100% | name+unit+values | 5.3 | [0.67, 0.75, 0.83, 0.89, 0.95, 1.02, 1.09, 1.19, 1.35] |  | N[4346] |  |  |  |  |  |
+| 1101 | p-ckmbm | ug/l | ug/l | 372 | 292 | 98% | name+unit+values | 0 | [1, 2, 2, 3, 3, 4, 5, 6, 9] |  | A[94] |  |  |  | Plasma |  |
+| 1102 | s-ck-bb |  |  | 266 | 148 | 78% | name | 94.36 |  |  | N[76] | BELOW 89% |  |  | Serum |  |
+| 1103 | s-ck-mm | % | % | 114 | 105 | 34% | name+unit+values | 0 | [91, 95, 96, 97, 98, 98, 99, 99, 100] |  | N[33] |  |  |  | Serum |  |
+| 1104 | s-ck-mm | u/l | u/l | 172 | 163 | 51% | name+unit+values | 0 | [56, 76, 108, 140, 201, 277, 361, 446, 641] |  | N[33];A[10] |  |  |  | Serum |  |
+| 1105 | s-hcgxmom | mom | mom | 478 | 453 | 100% | name+unit+values | 0 | [0.45, 0.59, 0.71, 0.83, 1, 1.18, 1.38, 1.73, 2.16] |  |  |  |  |  | Serum |  |
+| 1106 | s-ntmom | mom | mom | 987 | 857 | 100% | name+unit+values | 0 | [0.8, 0.89, 0.96, 1.02, 1.08, 1.16, 1.21, 1.3, 1.45] |  |  |  |  |  | Serum |  |
+| 1107 | ts-brcamut |  |  | 544 | 480 | 100% | name | 100 |  |  | N[362] |  |  |  | Tissue |  |
+| 1108 | ts-ca1mut |  |  | 944 | 839 | 100% | name | 100 |  |  | N[696] |  |  |  | Tissue |  |
+| 1109 | ts-hs1mut |  |  | 265 | 183 | 100% | name | 100 |  |  | N[92] |  |  |  | Tissue |  |
+| 1110 | vt-hcvkomb |  |  | 319 | 285 | 100% | name | 100 |  |  | N[94] |  |  |  | Point-of-care test |  |
 

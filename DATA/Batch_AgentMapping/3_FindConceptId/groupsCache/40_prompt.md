@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,121 +142,119 @@ Here is group 40.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3003694 | ABO and Rh group [Type] in Blood | LOINC | TRUE |  | 1.000 | 22,778,540 |
-| 3002529 | ABO group [Type] in Blood | LOINC | TRUE |  | 1.000 | 5,546,280 |
-| 3006140 | Bilirubin.total [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 4,943,730 |
-| 3007463 | Buprenorphine [Presence] in Urine | LOINC | TRUE |  | 1.000 | 3,135,670 |
-| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 39,235,080 |
-| 46235782 | Bilirubin.total [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.970 | 0 |
-| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.949 | 754,820 |
-| 3030746 | A IgM Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.940 | 15,400 |
-| 3052141 | Buprenorphine+Norbuprenorphine [Presence] in Urine | LOINC | TRUE |  | 0.937 | 132,200 |
-| 36303746 | Microscopic observation [Identifier] in Bone marrow by Giemsa stain | LOINC | TRUE |  | 0.936 | 0 |
-| 3029945 | B IgM Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.935 | 14,340 |
-| 3014837 | Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain | LOINC | TRUE |  | 0.923 | 46,710 |
-| 40757494 | Bilirubin.total [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.915 | 494,300 |
-| 1001926 | Buprenorphine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.911 | 30,570 |
-| 3024128 | Bilirubin.total [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 239,247,560 |
-| 3014603 | Buprenorphine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.903 | 745,350 |
-| 3036768 | Bilirubin.total [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.902 | 381,120 |
-| 21493421 | Microscopic observation [Identifier] in Bone marrow by Toluidine blue O stain | LOINC | TRUE |  | 0.901 | 0 |
-| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.899 | 11,072,790 |
-| 3023661 | A Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.897 | 5,010 |
-| 36304954 | Microscopic observation [Identifier] in Bone marrow by Gram stain | LOINC | TRUE |  | 0.896 | 0 |
-| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.894 | 83,500 |
-| 3051274 | Microscopic observation [Identifier] in Bone marrow by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.888 | 0 |
-| 647935 | Buprenorphine [Measurement] in Urine | LOINC | FALSE |  | 0.887 | 0 |
-| 3030837 | M Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.887 | 0 |
-| 3011668 | Microscopic observation [Identifier] in Bone marrow by Myeloperoxidase stain | LOINC | TRUE |  | 0.885 | 2,850 |
-| 3001499 | ABO and Rh group [Type] in Capillary blood | LOINC | TRUE |  | 0.885 | 0 |
-| 36303378 | Microscopic observation [Identifier] in Bone marrow by Acid fast stain | LOINC | TRUE |  | 0.884 | 0 |
-| 3030447 | B IgG Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.884 | 13,450 |
-| 3044640 | Blood type and Crossmatch panel - Blood | LOINC | TRUE |  | 0.882 | 318,400 |
-| 3029429 | A IgG Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 14,210 |
-| 21493422 | Microscopic observation [Identifier] in Bone marrow by Oil red O stain | LOINC | TRUE |  | 0.880 | 0 |
-| 3005772 | Bilirubin.conjugated [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.879 | 14,420 |
-| 3006806 | B Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.877 | 5,010 |
-| 3031458 | I Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.874 | 0 |
-| 1616780 | Bilirubin.total [Moles/volume] in Capillary blood | LOINC | TRUE | umol/L | 0.873 | 0 |
-| 3020768 | Bilirubin.delta [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.873 | 0 |
-| 40761460 | Buprenorphine+Norbuprenorphine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.872 | 19,000 |
-| 649466 | Bilirubin.total [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.872 | 0 |
-| 3044630 | ABO and Rh group panel - Blood | LOINC | TRUE |  | 0.871 | 519,720 |
-| 1092378 | Norbuprenorphine [Presence] in Urine | LOINC | TRUE |  | 0.869 | 0 |
-| 42529510 | Buprenorphine [Presence] in Specimen by Screen method | LOINC | TRUE |  | 0.869 | 39,530 |
-| 3028638 | Bilirubin.direct [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.868 | 334,670 |
-| 3045765 | ABO and Rh group [Type] in Cord blood | LOINC | TRUE |  | 0.868 | 1,708,890 |
-| 3013221 | ABO and Rh group [Type] in Blood from Newborn | LOINC | TRUE |  | 0.865 | 5,180 |
-| 1469855 | Buprenorphine [Presence] in Hair | LOINC | TRUE |  | 0.863 | 0 |
-| 3004607 | ABO and Rh group [Type] in Blood from Donor | LOINC | TRUE |  | 0.860 | 255,940 |
-| 3038735 | ABO group [Type] in Cord blood | LOINC | TRUE |  | 0.858 | 41,070 |
-| 21493420 | Microscopic observation [Identifier] in Bone marrow by Acetate esterase stain | LOINC | TRUE |  | 0.857 | 0 |
-| 3047194 | A1 Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.857 | 0 |
-| 3044338 | C Ab [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.855 | 0 |
-| 3000437 | ABO and Rh group [Type] in Blood from Blood product unit | LOINC | TRUE |  | 0.852 | 11,700 |
-| 3017994 | Microscopic observation [Identifier] in Bone marrow by Butyrate esterase stain | LOINC | TRUE |  | 0.852 | 0 |
-| 1175818 | Buprenorphine-3-glucuronide [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.851 | 3,480 |
-| 3010652 | ABO group [Type] in Blood from Newborn | LOINC | TRUE |  | 0.845 | 0 |
-| 3003238 | ABO group [Type] in Blood from Donor | LOINC | TRUE |  | 0.843 | 2,670 |
-| 3030267 | Hemoglobin [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.843 | 604,640 |
-| 3004333 | ABO group [Type] in Blood from Blood product unit | LOINC | TRUE |  | 0.840 | 2,520 |
-| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.839 | 45,060 |
-| 40757548 | ABO and Rh group [Type] in Blood from Fetus | LOINC | TRUE |  | 0.837 | 0 |
-| 37208988 | Haemoglobin presence in urine | SNOMED | TRUE |  | 0.825 | 0 |
-| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.813 | 73,560,830 |
-| 1002240 | ABO and Rh group [Type] in Blood--during infancy | LOINC | TRUE |  | 0.812 | 0 |
-| 46236098 | ABO and Rh group [Type] in Blood by Confirmatory method | LOINC | TRUE |  | 0.811 | 221,070 |
-| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.806 | 535,060 |
-| 1001534 | ABO group [Type] in Blood--during infancy | LOINC | TRUE |  | 0.805 | 0 |
-| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.799 | 19,218,720 |
-| 1001606 | ABO and Rh group post transfusion reaction panel - Blood | LOINC | TRUE |  | 0.795 | 0 |
-| 1002448 | ABO and Rh group panel - Blood from Blood product unit | LOINC | TRUE |  | 0.792 | 0 |
-| 1001763 | ABO and Rh group panel - Cord blood | LOINC | TRUE |  | 0.784 | 0 |
-| 44806757 | Blood grouping and crossmatch | SNOMED | TRUE |  | 0.774 | 0 |
-| 1002100 | ABO and Rh group post hematopoietic stem cell transplant panel - Blood | LOINC | TRUE |  | 0.761 | 0 |
-| 1002387 | ABO and Rh group during infancy panel - Blood | LOINC | TRUE |  | 0.756 | 0 |
-| 1001526 | Blood group antigens panel - Red Blood Cells | LOINC | TRUE |  | 0.732 | 0 |
-| 1001651 | Rh antigens and K Ag panel - Blood | LOINC | TRUE |  | 0.730 | 0 |
+| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
+| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 3,902,940 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,504,690 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3004410 | Hemoglobin A1c/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 107,300,520 |
+| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 1.000 | 11,820,360 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.963 | 0 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.948 | 11,465,700 |
+| 3005446 | Hemoglobin A1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.948 | 124,890 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
+| 3033319 | Streptococcus pyogenes Ag [Presence] in Throat | LOINC | TRUE |  | 0.932 | 993,040 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
+| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
+| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.918 | 562,590 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
+| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.915 | 16,700 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.913 | 38,655,570 |
+| 3005673 | Hemoglobin A1c/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.912 | 3,919,530 |
+| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 23,396,520 |
+| 3004501 | Glucose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 740,310,710 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
+| 3020428 | Hemoglobin A/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.904 | 765,260 |
+| 3007821 | Glucose [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.903 | 30,130 |
+| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.901 | 0 |
+| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
+| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.899 | 0 |
+| 3007263 | Hemoglobin A1c/Hemoglobin.total in Blood by calculation | LOINC | TRUE | % | 0.896 | 242,730 |
+| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
+| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.894 | 98,080 |
+| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.894 | 14,910 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.889 | 164,060 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
+| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.881 | 3,680,570 |
+| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 22,960 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 3043536 | Glucose [Moles/volume] in Serum or Plasma --12 AM specimen | LOINC | TRUE | mmol/L | 0.880 | 0 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.879 | 3,540,080 |
+| 40762876 | Glucose [Moles/volume] in Serum or Plasma --3 PM specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3045291 | Glucose [Moles/volume] in Serum or Plasma --12 PM specimen | LOINC | TRUE | mmol/L | 0.874 | 0 |
+| 3018251 | Fasting glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.874 | 622,780 |
+| 3000483 | Glucose [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.871 | 61,133,820 |
+| 46235168 | Fasting glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.870 | 0 |
+| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
+| 3035132 | Ketones [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.866 | 233,350 |
+| 42869630 | Hemoglobin A1c/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.861 | 0 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 647477 | Ketones [Measurement] in Urine | LOINC | FALSE |  | 0.858 | 0 |
+| 3020784 | Hemoglobin A2/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.857 | 751,980 |
+| 21491660 | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay | LOINC | TRUE |  | 0.853 | 174,950 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 3003556 | Acetoacetate [Presence] in Urine | LOINC | TRUE |  | 0.852 | 0 |
+| 3031973 | Hemoglobin A/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.851 | 37,940 |
+| 3002957 | Hemoglobin A3/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.848 | 0 |
+| 40762352 | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol | LOINC | TRUE | % | 0.847 | 2,545,970 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 3007339 | Hemoglobin H/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.844 | 0 |
+| 40765129 | Hemoglobin A1c/Hemoglobin.total in Blood by JDS/JSCC protocol | LOINC | TRUE | % | 0.841 | 0 |
+| 3006893 | Glucose [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.841 | 29,300 |
+| 3019518 | Acetone [Presence] in Urine | LOINC | TRUE |  | 0.833 | 39,870 |
+| 3032459 | Ketones [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.831 | 3,753,420 |
+| 3017364 | Streptococcus pyogenes Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.828 | 4,280 |
+| 647010 | Streptococcus pyogenes Ag [Measurement] in Throat | LOINC | FALSE |  | 0.824 | 0 |
+| 3023858 | Phenylketones [Presence] in Urine | LOINC | TRUE |  | 0.822 | 0 |
+| 3014536 | Streptococcus agalactiae Ag [Presence] in Throat | LOINC | TRUE |  | 0.822 | 4,300 |
+| 3008051 | Streptococcus pyogenes Ag [Presence] in Specimen | LOINC | TRUE |  | 0.822 | 33,370 |
+| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.822 | 3,361,380 |
+| 1092202 | Streptococcus pyogenes [Presence] in Specimen | LOINC | TRUE |  | 0.807 | 0 |
+| 3018121 | Streptococcus pyogenes Ag [Presence] in Serum | LOINC | TRUE |  | 0.787 | 0 |
+| 40763543 | Streptococcus pyogenes DNA [Presence] in Throat by NAA with probe detection | LOINC | TRUE |  | 0.783 | 1,129,550 |
+| 3003309 | Hemoglobin A1c/Hemoglobin.total in Blood by Electrophoresis | LOINC | TRUE | % | 0.777 | 22,940 |
+| 36032094 | Hemoglobin A1c/Hemoglobin.total in DBS | LOINC | TRUE | % | 0.765 | 23,240 |
+| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
+| 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
+| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
+| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
+| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
+| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
+| 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
+| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
+| 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1824 | ab-bio-0 |  |  | 688 | 632 | 100% | name | 100 |  |  | N[162] |  |  |  | Arterial blood |  |  |
-| 1825 | b-bio |  |  | 4573 | 3641 | 100% | name | 100 |  |  | N[1426] |  |  |  | Blood |  |  |
-| 1826 | b-bio-0 |  |  | 86377 | 81951 | 100% | name | 100 |  |  | N[15092] |  |  |  | Blood |  |  |
-| 1827 | b-biodna |  |  | 1564 | 1544 | 100% | name | 100 |  |  | N[662] |  |  |  | Blood |  |  |
-| 1828 | b-biomam |  |  | 1562 | 1489 | 100% | name | 100 |  |  | N[75] |  |  |  | Blood |  |  |
-| 1829 | b-biomamd |  |  | 1560 | 1486 | 100% | name | 100 |  |  | N[72] |  |  |  | Blood |  |  |
-| 1830 | bio-nla-b |  |  | 2708 | 2632 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1831 | bio-nla-p |  |  | 2699 | 2625 | 100% | name | 100 |  |  |  |  |  |  |  | Upright (standing) |  |
-| 1832 | bio-nla-s |  |  | 2694 | 2622 | 100% | name | 100 |  |  |  |  |  |  |  | Stimulation, stimulated |  |
-| 1833 | biopdna |  |  | 3205 | 3197 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1834 | bm-biopsia |  |  | 848 | 657 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Microscopic observation [Identifier] in Bone marrow |
-| 1835 | bup |  |  | 644 | 77 | 100% | name | 100 |  |  |  | NEG 33% |  |  |  |  | Buprenorphine [Presence] in Urine |
-| 1836 | bup10 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Buprenorphine [Presence] in Urine |
-| 1837 | e-abo-rh |  |  | 19039 | 17822 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Erythrocyte | Releasing hormone | ABO and Rh group [Type] in Blood |
-| 1838 | e-abo/xko |  |  | 2216 | 1222 | 100% | name | 100 |  |  | N[234] | NEG 1% |  |  | Erythrocyte |  | ABO and Rh group and Crossmatch panel - Blood |
-| 1839 | e-aborh-t |  |  | 803 | 415 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
-| 1840 | e-aborhsp |  |  | 12802 | 6254 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
-| 1841 | e-aborhvp |  |  | 2061 | 1465 | 100% | name | 100 |  |  | N[554] |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
-| 1842 | e-abotark |  |  | 1658 | 1021 | 100% | name | 100 |  |  | N[70] |  |  |  | Erythrocyte |  | ABO group [Type] in Blood |
-| 1843 | e-abovarm |  |  | 10069 | 4686 | 100% | name | 100 |  |  | N[613] |  |  |  | Erythrocyte |  | ABO group [Type] in Blood |
-| 1844 | fs-mbopak7 |  |  | 531 | 334 | 100% | name | 100 |  |  | N[391] |  |  |  | Fasting serum |  |  |
-| 1845 | fs-mbopak9 |  |  | 1196 | 917 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
-| 1846 | l:e-abo-rh |  |  | 670 | 634 | 100% | name | 100 |  |  | N[46] |  |  |  |  | Releasing hormone | ABO and Rh group [Type] in Blood |
-| 1847 | mbopak-7 |  |  | 1842 | 1494 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1848 | p-aboabam | titre | titre | 565 | 214 | 83% | name+unit+values | 0 | [0, 0, 0, 1, 2, 4, 4, 16, 32] |  | N[218] |  |  |  | Plasma |  | A Ab.IgM [Titer] in Serum or Plasma |
-| 1849 | p-bil-lap | umol/l | umol/l | 1420 | 378 | 36% | name+unit+values | 0 | [6, 13, 43, 67, 93, 127, 164, 200, 241] |  | N[857] |  |  |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
-| 1850 | p-bil-lap |  |  | 2488 | 159 | 64% | name | 100 |  |  | N[2446] | BELOW 99% |  |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
-| 1851 | p-laboratorio |  |  | 601 | 496 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |  |
-| 1852 | pt-biomam |  |  | 1496 | 1406 | 100% | name | 100 |  |  | N[211] |  |  |  | Patient |  |  |
-| 1853 | pt-biop |  |  | 10293 | 9942 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 1854 | s-bio |  |  | 11747 | 10248 | 100% | name | 100 |  |  | N[3355] |  |  |  | Serum |  |  |
-| 1855 | s-biofmc |  |  | 971 | 892 | 100% | name | 100 |  |  | N[91] |  |  |  | Serum |  |  |
-| 1856 | s-biol |  |  | 511 | 507 | 100% | name | 100 |  |  | N[190] |  |  |  | Serum |  |  |
-| 1857 | s-biomam |  |  | 1563 | 1486 | 100% | name | 100 |  |  | N[78] |  |  |  | Serum |  |  |
-| 1858 | u-bio |  |  | 2748 | 1792 | 100% | name | 100 |  |  | N[841] |  |  |  | Urine |  |  |
-| 1859 | u-blod-0 |  |  | 1793 | 437 | 100% | name+values | 91.41 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  | N[1793] | POS 10%, NEG 4% |  |  | Urine |  | Hemoglobin [Presence] in Urine by Test strip |
-| 1860 | u-bupre-0 |  |  | 642 | 391 | 100% | name | 100 |  |  |  | POS 1%, NEG 97% |  |  | Urine |  | Buprenorphine [Presence] in Urine |
+| 1856 | b-gluk(vo.hoitaja) |  |  | 292 | 161 | 90% | name | 78.77 |  |  |  |  |  |  | Blood |  | Glucose [Moles/volume] in Blood |
+| 1857 | crp(hoitaja) | mg/l | mg/l | 1228 | 568 | 69% | name+unit+values | 0.08 | [7, 9, 13, 21, 29, 40, 54, 78, 110] |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1858 | crp(hoitaja) |  |  | 540 | 387 | 31% | name | 100 |  |  |  | BELOW 96% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1859 | crp(päiv.hoitaja) | mg/l | mg/l | 3291 | 1179 | 58% | name+unit+values | 0 | [6, 8, 10, 14, 18, 26, 38, 55, 90] |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1860 | crp(päiv.hoitaja) |  |  | 2390 | 1023 | 42% | name | 100 |  |  |  | ABOVE 2%, BELOW 98% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1861 | crp(vo.hoitaja) | mg/l | mg/l | 134 | 91 | 50% | name+unit+values | 0 | [6, 8, 10, 14, 19, 24, 32, 48, 74] |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1862 | crp(vo.hoitaja) |  |  | 134 | 108 | 50% | name | 100 |  |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 1863 | ekg(hoitaja) |  |  | 156 | 128 | 100% | name | 100 |  |  |  |  |  |  |  |  | 12 lead EKG panel |
+| 1864 | ekg(päiv.hoitaja) |  |  | 2449 | 970 | 100% | name | 100 |  |  |  |  |  |  |  |  | 12 lead EKG panel |
+| 1865 | ghb-a1c(vo.hoitaja) | mmol/mol | mmol/mol | 471 | 229 | 67% | name+unit+values | 0 | [40, 43, 45, 47, 48, 50, 55, 59, 65] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1866 | ghb-a1c(vo.hoitaja) |  |  | 192 | 122 | 27% | name | 72.4 |  |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1867 | glukoosi(hoitaja) | mmol/l | mmol/l | 976 | 112 | 90% | name+unit+values | 0 | [5.5, 6, 6.4, 6.8, 7.3, 8.1, 9.1, 10.5, 13.5] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma |
+| 1868 | glukoosi(hoitaja) |  |  | 105 | 45 | 10% | name | 100 |  |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma |
+| 1869 | glukoosi(päiv.hoitaja) |  |  | 643 | 392 | 92% | name+values | 3.58 | [4.8, 5.3, 5.6, 6, 6.5, 7.2, 8.1, 9.3, 12.5] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma |
+| 1870 | hb(hoitaja) | g/l | g/l | 131 | 95 | 100% | name+unit+values | 0 | [82, 87, 93, 101, 106, 117, 125, 135, 149] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 1871 | hb(päiv.hoitaja) |  |  | 820 | 494 | 94% | name+values | 0 | [101, 112, 119, 125, 131, 135, 139, 146, 152] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 1872 | strepa(päiv.hoitaja) |  |  | 272 | 218 | 100% | name | 100 |  |  |  | NEG 75% |  |  |  |  | Streptococcus pyogenes antigen [Presence] in Throat |
+| 1873 | tnt(päiv.hoitaja) |  |  | 848 | 447 | 99% | name | 89.98 |  |  |  | BELOW 89% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
+| 1874 | u-ketoaineet(päiv.hoitaja) |  |  | 1521 | 736 | 100% | name+values | 85.54 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  |  | POS 16%, NEG 82% |  |  | Urine |  | Ketones [Presence] in Urine |
 

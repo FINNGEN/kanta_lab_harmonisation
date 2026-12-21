@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 10172,
+      "loinc_name_guess": "Immunoassay interference [Interpretation]"
+    },
+    {
+      "row_id": 10173,
+      "loinc_name_guess": "Large unstained cells [#/volume] in Blood"
+    },
+    {
+      "row_id": 10174,
+      "loinc_name_guess": "Carbon monoxide diffusing capacity single breath panel"
+    },
+    {
+      "row_id": 10175,
+      "loinc_name_guess": "Down syndrome age related risk [Likelihood]"
+    },
+    {
+      "row_id": 10176,
+      "loinc_name_guess": "Large unstained cells/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 10177,
+      "loinc_name_guess": "Respiratory impedance panel by Oscillometry --post challenge"
+    },
+    {
+      "row_id": 10178,
+      "loinc_name_guess": "Respiratory impedance panel by Oscillometry --pre and post bronchodilation"
+    },
+    {
+      "row_id": 10179,
+      "loinc_name_guess": "Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10180,
+      "loinc_name_guess": "Complement C1 esterase inhibitor.functional [Relative activity] in Serum or Plasma"
+    },
+    {
+      "row_id": 10181,
+      "loinc_name_guess": "Complement C1 esterase inhibitor.functional [Relative activity] in Serum or Plasma"
+    },
+    {
+      "row_id": 10182,
+      "loinc_name_guess": "Thyrotropin [Units/volume] in Serum or Plasma --post interference removal"
+    },
+    {
+      "row_id": 10183,
+      "loinc_name_guess": "Carbon monoxide diffusing capacity single breath panel"
+    },
+    {
+      "row_id": 10184,
+      "loinc_name_guess": "Spirometry panel"
+    },
+    {
+      "row_id": 10185,
+      "loinc_name_guess": "Thermal sensory threshold panel"
+    },
+    {
+      "row_id": 10186,
+      "loinc_name_guess": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10187,
+      "loinc_name_guess": "Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10188,
+      "loinc_name_guess": "Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10189,
+      "loinc_name_guess": "Complement C1 esterase inhibitor.functional [Relative activity] in Serum or Plasma"
+    },
+    {
+      "row_id": 10190,
+      "loinc_name_guess": "Metabolomics panel - Serum or Plasma by NMR"
+    },
+    {
+      "row_id": 10191,
+      "loinc_name_guess": "Tumor associated trypsin inhibitor [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10192,
+      "loinc_name_guess": "Tumor associated trypsin inhibitor [Mass/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 10193,
+      "loinc_name_guess": "Spirometry panel"
+    },
+    {
+      "row_id": 10194,
+      "loinc_name_guess": "Spirometry panel"
+    }
+  ],
+  "reflection": "Group 234 mixes standard clinical chemistry with physiological function tests (`dcos-b1`, `oskhi-r`, `oskhid`, `pt-spirom`, `pt-st-temp`, `spirom`) and a proprietary NMR metabolomics order (`s-nightingale-mittaus`), all lacking numeric values and units because they represent multi-parameter procedures or panels. Interference investigations posed the main ambiguity: `-imm-ong` lacks a specimen prefix and numeric results, while `p-tshmääritykseenvaikuttavienhäiriötekijöidenselvitys` reports `mu/l` values matching a post-interference (e.g., post-PEG or blocking) TSH measurement rather than a qualitative comment. `s-afos(isoentsyymeihinliittyvä)` is underspecified because the Finnish label mentions isoenzymes without naming a specific fraction, yet carries total-ALP-range `u/l` values. Finally, missing units in `p-c1inhbk` (row 10181) and `s-c1inh` (row 10188) were straightforward to resolve via `value_deciles` and `reference_ranges`, whereas `s-tati` cleanly splits into molar (`nmol/l`) and mass (`ug/l`) LOINC concepts."
+}

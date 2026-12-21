@@ -1,0 +1,322 @@
+{
+  "rows": [
+    {
+      "row_id": 8465,
+      "omop_concept_id": "3005785",
+      "omop_concept_name": "Creatine kinase.MB [Mass/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs kreatiinikinaasi,mb-alayksikkö ; [Mass/volume] bcs unit ug/l, deciles 1.4-6.6 and ref AF[0,7] AM[0,7] ; in Serum or Plasma bcs no specimen stated in the code, routine chemistry defaults to Serum or Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033236",
+          "reason": "Whole blood specimen if measured by a point-of-care assay, though the code does not state blood"
+        }
+      ]
+    },
+    {
+      "row_id": 8466,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini(4600p-krea) ; [Moles/volume] bcs unit umol/l, deciles 59-98 and ref AF[50,90] AM[60,100] ; in Serum or Plasma bcs p- prefix in 4600p-krea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8467,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini(krea) ; [Moles/volume] bcs unit umol/l, deciles 60-96 and ref AF[50,90] AM[60,100] ; in Serum or Plasma bcs no specimen stated in the code, ref AF[50,90] AM[60,100] fits plasma/serum creatinine",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8468,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini(p-krea) ; [Moles/volume] bcs unit umol/l, deciles 59-98 and ref AF[50,90] AM[60,100] ; in Serum or Plasma bcs p- prefix in p-krea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8469,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs unit mmol/l and deciles 1.6-17.1 ; in Urine bcs u- prefix in u-maniposat.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8470,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini,pika ; [Moles/volume] bcs unit umol/l, deciles 35-110 and ref AF[50,90] AM[60,100] ; in Serum or Plasma bcs no specimen stated in code and ref matches plasma/serum, though pika indicates a rapid test not captured in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "Serum, Plasma or Blood fits a rapid point-of-care test whose exact sample type is unspecified"
+        },
+        {
+          "omop_concept_id": "40762887",
+          "reason": "Whole blood specimen if the rapid test is run on capillary or venous whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 8471,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs no unit or values, Finnish labs report plasma creatinine in umol/l ; in Serum or Plasma bcs plasma in kreatiniini,plasma",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8472,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs unit umol/l, deciles 54-231 and ref AF[50,90] AM[60,100] ; in Serum or Plasma bcs plasmasta in kreatiniini,plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8473,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs unit mmol/l and deciles 3.8-13.6 ; in Urine bcs virtsasta in kreatiniini,virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8474,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs unit mmol/l, deciles 2.2-17.6 and ref AF[2.1,99999] AM[2.1,99999] ; in Urine bcs virtsasta in kreatiniini,virtsasta(huumeseulonnanyhteydessä)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8475,
+      "omop_concept_id": "3029790",
+      "omop_concept_name": "Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs ck-mb and LongName P -Kreatiinikinaasi, MB-alayksikkö ; [Enzymatic activity/volume] bcs unit u/l, deciles 8-28 and ref AF[0,25] AM[0,15] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8476,
+      "omop_concept_id": "3029790",
+      "omop_concept_name": "Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs ck-mb and LongName P -Kreatiinikinaasi, MB-alayksikkö ; [Enzymatic activity/volume] bcs deciles 10-20 and ref AF[0,25] AM[0,25] match U/L activity rather than ug/L mass ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8477,
+      "omop_concept_id": "3005785",
+      "omop_concept_name": "Creatine kinase.MB [Mass/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs ck-mbm and LongName P -Kreatiinikinaasi, MB-alayksikkö, massa ; [Mass/volume] bcs mbm/massa, unit ug/l, deciles 1.1-17 and ref [0,7] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8478,
+      "omop_concept_id": "3005785",
+      "omop_concept_name": "Creatine kinase.MB [Mass/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs ck-mbm and LongName P -Kreatiinikinaasi, MB-alayksikkö, massa ; [Mass/volume] bcs mbm/massa, ref [0,7] and pos_neg_p BELOW 83% confirming censored numeric ug/l mass results ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8479,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs component p-krea in p-krea+gfr,p-krea ; [Moles/volume] bcs unit umol/l, deciles 57-122 and ref AF[40,90] ; in Serum or Plasma bcs p- prefix in p-krea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8480,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs component pt-gfre ; [Volume Rate/Area] and 1.73 sq M bcs unit ml/min/173m2, deciles 44-101 and ref AF[70,] AM[60,] ; in Serum, Plasma or Blood bcs paired p-krea in p-krea+gfr,pt-gfre ; no specific formula named in pt-gfre",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "Finnish Pt-GFRe commonly uses the CKD-EPI creatinine formula, though the code itself does not state CKD-EPI"
+        }
+      ]
+    },
+    {
+      "row_id": 8481,
+      "omop_concept_id": "46236952",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs component pt-gfre-md ; [Volume Rate/Area] and 1.73 sq M bcs unit ml/min/173m2, deciles 40-103 and ref AF[60,] AM[60,] ; in Serum, Plasma or Blood bcs paired p-krea ; by Creatinine-based formula (MDRD) bcs -md suffix in pt-gfre-md",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8482,
+      "omop_concept_id": "46236952",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs component pt-gfre-md ; [Volume Rate/Area] and 1.73 sq M bcs ref AF[60,] and pos_neg_p ABOVE 94% indicating censored numeric ml/min/1.73m2 values ; in Serum, Plasma or Blood bcs paired p-krea ; by Creatinine-based formula (MDRD) bcs -md suffix in pt-gfre-md",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8483,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs component p-krea in p-krea+gfrviitasaar,p-krea ; [Moles/volume] bcs unit umol/l, deciles 61-127 and ref AF[40,90] AM[60,100] ; in Serum or Plasma bcs p- prefix in p-krea",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8484,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs component pt-gfre ; [Volume Rate/Area] and 1.73 sq M bcs unit ml/min/173m2, deciles 38-93 and ref AF[60,] AM[60,] ; in Serum, Plasma or Blood bcs paired p-krea in p-krea+gfrviitasaar,pt-gfre ; no specific formula named in pt-gfre",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "Finnish Pt-GFRe commonly uses the CKD-EPI creatinine formula, though the code itself does not state CKD-EPI"
+        }
+      ]
+    },
+    {
+      "row_id": 8485,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs unit umol/l, deciles 54-130 and ref AF[50,90] ; in Serum or Plasma bcs p- prefix and plasmasta in p-kreatiniini,plasmasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8486,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in p-kreatiniinitykslab ; [Moles/volume] bcs unit umol/l, deciles 55-86 and ref AF[50,90] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8487,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in p-kreatiniinitykslab(osat.) ; [Moles/volume] bcs unit umol/l and deciles 55-83 ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8488,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini in p-kreatiniinitykslab(sis.gfreepi) ; [Moles/volume] bcs unit umol/l, deciles 56-87 and ref AF[50,90] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8489,
+      "omop_concept_id": "3035532",
+      "omop_concept_name": "Creatinine renal clearance/1.73 sq M in Urine and Serum or Plasma collected for unspecified duration",
+      "reasoning": "Creatinine renal clearance/1.73 sq M bcs pt-krea-cl, LongName Pt-Kreatiniinin poistuma and unit ml/s/173 with deciles 0.27-1.9 ; in Urine and Serum or Plasma collected for unspecified duration bcs code does not specify collection duration",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027108",
+          "reason": "Clinically Pt-Krea-Cl is usually a 24 hour urine collection, and 3027108 has target_unit mL/min and higher record_count (114,030 vs 1,480)"
+        }
+      ]
+    },
+    {
+      "row_id": 8490,
+      "omop_concept_id": "3035532",
+      "omop_concept_name": "Creatinine renal clearance/1.73 sq M in Urine and Serum or Plasma collected for unspecified duration",
+      "reasoning": "Creatinine renal clearance/1.73 sq M bcs pt-krea-cl, LongName Pt-Kreatiniinin poistuma and unit ml/s/173m2 with deciles 0.13-2.42 ; in Urine and Serum or Plasma collected for unspecified duration bcs code does not specify collection duration",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027108",
+          "reason": "Clinically Pt-Krea-Cl is usually a 24 hour urine collection, and 3027108 has target_unit mL/min and higher record_count (114,030 vs 1,480)"
+        }
+      ]
+    },
+    {
+      "row_id": 8491,
+      "omop_concept_id": "3035532",
+      "omop_concept_name": "Creatinine renal clearance/1.73 sq M in Urine and Serum or Plasma collected for unspecified duration",
+      "reasoning": "Creatinine renal clearance/1.73 sq M bcs pt-krea-cl, LongName Pt-Kreatiniinin poistuma and ref AF[1.2,2.1] (ml/s/1.73m2 range) ; in Urine and Serum or Plasma collected for unspecified duration bcs code does not specify collection duration",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027108",
+          "reason": "Clinically Pt-Krea-Cl is usually a 24 hour urine collection, and 3027108 has target_unit mL/min and higher record_count (114,030 vs 1,480)"
+        }
+      ]
+    },
+    {
+      "row_id": 8492,
+      "omop_concept_id": "3016311",
+      "omop_concept_name": "Creatine kinase.MB/Creatine kinase.total in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB/Creatine kinase.total bcs s-ck-mb, unit % and deciles 1-6 ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048863",
+          "reason": "Explicit [Ratio] property in Serum or Plasma with target_unit %, though lower record_count (91,670 vs 829,190)"
+        },
+        {
+          "omop_concept_id": "3025909",
+          "reason": "By calculation has highest record_count (2,001,260), though the code does not state calculation"
+        }
+      ]
+    },
+    {
+      "row_id": 8493,
+      "omop_concept_id": "3029790",
+      "omop_concept_name": "Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs s-ck-mb and LongName S -Kreatiinikinaasi, MB-alayksikkö ; [Enzymatic activity/volume] bcs unit u/l, deciles 0-12 and ref AF[,13] ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8494,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs u-kreatiini(u-intp) is a misspelling of kreatiniini in a urine drug-screen integrity check (test_outcome L[38]) ; [Moles/volume] bcs unit mmol/l ; in Urine bcs u- prefix and virtsasta",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code literally writes u-kreatiini (creatine) rather than u-kreatiniini (creatinine), though u-intp drug-screen context, mmol/l and L flags indicate creatinine"
+        }
+      ]
+    },
+    {
+      "row_id": 8495,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs u-kreatiniini ; [Moles/volume] bcs deciles 3.2-15 and ref AF[1.7,19.4] AM[2.3,23.5] fit mmol/l ; in Urine bcs u- prefix and virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8496,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs u-kreatiniini ; [Moles/volume] bcs unit mmol/l, deciles 2.1-16.6 and ref AF[2.1,99999] ; in Urine bcs u- prefix and virtsasta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8497,
+      "omop_concept_id": "3009508",
+      "omop_concept_name": "Creatinine [Moles/volume] in Urine",
+      "reasoning": "Creatinine bcs u-kreatiniinimmol/l(u-albkre) ; [Moles/volume] bcs unit mmol/l and deciles 3.1-13.3 ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 33 rows in group 193 were mapped across four clinical test families: CK-MB (mass in ug/L, activity in U/L, and percentage ratio to total CK), plasma/serum and urine creatinine (umol/L and mmol/L), estimated GFR (general and MDRD), and creatinine renal clearance (`pt-krea-cl`).\n\nNotable nuances and candidate gaps:\n- **Point-of-care creatinine (`kreatiniini,pika`, row 8470):** No rapid/point-of-care creatinine concept was present in the candidate list, and the specimen (blood vs plasma) is unstated in the name, so it was mapped to `3020564` (`Serum or Plasma`) based on its reference range (`AF[50,90] AM[60,100]`) with `46235076` (`Serum, Plasma or Blood`) and `40762887` (`Blood`) noted as alternatives.\n- **Estimated GFR (`pt-gfre`, rows 8480 and 8484):** Unlike `pt-gfre-md` (rows 8481–8482), which explicitly specifies MDRD (`46236952`), `pt-gfre` does not name the formula in its code and was mapped to the formula-unqualified `40771922` (note the upstream OMOP string typo `by based on 1.73 sq M`), with CKD-EPI (`40764999`) as an alternative.\n- **Creatinine clearance (`pt-krea-cl`, rows 8489–8491):** Neither the code nor `LongName` states a 24-hour urine collection, so `3035532` (`collected for unspecified duration`) was chosen to avoid inventing a `24 hour` qualifier, though `3035532` lacks a `target_unit` in the candidate table whereas `3027108` (`24 hour Urine`) has `mL/min` and much higher network usage.\n- **Misspelled analyte (`u-kreatiini,virtsasta(u-intp)`, row 8494):** Although spelled `kreatiini` (creatine), the `u-intp` urine drug-screen integrity context, `mmol/l` unit, and `L[38]` low flags identify it as urine creatinine (`3009508`)."
+}

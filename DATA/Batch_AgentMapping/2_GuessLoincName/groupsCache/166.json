@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "row_id": 7349,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7350,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7351,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7352,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7353,
+      "loinc_name_guess": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7354,
+      "loinc_name_guess": "Influenza virus A 2009 H1N1 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7355,
+      "loinc_name_guess": "Influenza virus A H3 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7356,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7357,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7358,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7359,
+      "loinc_name_guess": "Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7360,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus panel - Specimen"
+    },
+    {
+      "row_id": 7361,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus panel - Specimen"
+    },
+    {
+      "row_id": 7362,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus panel - Specimen"
+    },
+    {
+      "row_id": 7363,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7364,
+      "loinc_name_guess": "Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7365,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus Ag panel - Specimen"
+    },
+    {
+      "row_id": 7366,
+      "loinc_name_guess": "Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection"
+    },
+    {
+      "row_id": 7367,
+      "loinc_name_guess": "Influenza virus A 2009 H1N1 [Presence] in Specimen"
+    },
+    {
+      "row_id": 7368,
+      "loinc_name_guess": "Influenza virus A H3 [Presence] in Specimen"
+    }
+  ],
+  "reflection": "All 20 rows in group 166 lack specimen prefixes (many start with a bare hyphen), `LongName`, `analyte_meaning`, units, and numeric values, because they are local long-text descriptive names concatenated from source systems rather than standard Finnish national codes. The main ambiguities are: (1) whether LOINC encodes the missing specimen as `Specimen` or `Respiratory` for these multiplex respiratory panels; (2) point-of-care (`poc-nukl` in 7356-7358 vs `hoitoyks.vieritesti` in 7361-7362 where it is unclear if the POC test is nucleic acid or antigen); and (3) rows 7367-7368 (`osatutk.`, sub-tests) which omit the method (`nho`) even though they likely represent NAA subtyping components of a respiratory panel. Preserving the original specimen code or sample type metadata from the HL7/Kanta message would resolve the `Specimen` vs `Respiratory` vs `Nasopharynx` ambiguity."
+}

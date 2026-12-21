@@ -1,77 +1,97 @@
 {
   "rows": [
     {
-      "row_id": 3484,
-      "loinc_name_guess": "Bacteria identified in Specimen by Culture"
+      "row_id": 3313,
+      "loinc_name_guess": "Electrolytes panel - Arterial blood"
     },
     {
-      "row_id": 3485,
-      "loinc_name_guess": "Bacteria identified in Wound.deep by Culture"
+      "row_id": 3314,
+      "loinc_name_guess": "Gas and electrolytes panel - Arterial blood"
     },
     {
-      "row_id": 3486,
-      "loinc_name_guess": "Bacteria identified in Specimen by Aerobe culture"
+      "row_id": 3315,
+      "loinc_name_guess": "Gas panel - Arterial blood"
     },
     {
-      "row_id": 3487,
-      "loinc_name_guess": "Bacteria identified in Wound.superficial by Aerobe culture"
+      "row_id": 3316,
+      "loinc_name_guess": "Gas and electrolytes panel - Arterial blood"
     },
     {
-      "row_id": 3488,
-      "loinc_name_guess": "Bacteria identified in Catheter tip by Culture"
+      "row_id": 3317,
+      "loinc_name_guess": "Gas and electrolytes panel - Arterial blood"
     },
     {
-      "row_id": 3489,
-      "loinc_name_guess": "Bacteria identified in Stool by Organism specific culture"
+      "row_id": 3318,
+      "loinc_name_guess": "Gas panel - Arterial blood"
     },
     {
-      "row_id": 3490,
-      "loinc_name_guess": "Bacteria and Fungi identified in Stool by Organism specific culture"
+      "row_id": 3319,
+      "loinc_name_guess": "Electrolytes panel - Capillary blood"
     },
     {
-      "row_id": 3491,
-      "loinc_name_guess": "Bacteria identified in Stool by Organism specific culture"
+      "row_id": 3320,
+      "loinc_name_guess": "Gas and electrolytes panel - Capillary blood"
     },
     {
-      "row_id": 3492,
-      "loinc_name_guess": "Bacteria identified in Peritoneal dialysis fluid by Culture"
+      "row_id": 3321,
+      "loinc_name_guess": "Gas and lactate panel - Capillary blood"
     },
     {
-      "row_id": 3493,
-      "loinc_name_guess": "Bacteria identified in Abscess by Culture"
+      "row_id": 3322,
+      "loinc_name_guess": "Gas panel - Capillary blood"
     },
     {
-      "row_id": 3494,
-      "loinc_name_guess": "Bacteria identified in Abscess by Culture"
+      "row_id": 3323,
+      "loinc_name_guess": "Gas panel - Capillary blood"
     },
     {
-      "row_id": 3495,
-      "loinc_name_guess": "Bacteria identified in Wound.deep by Culture"
+      "row_id": 3324,
+      "loinc_name_guess": "Gas panel - Capillary blood"
     },
     {
-      "row_id": 3496,
-      "loinc_name_guess": "Bacteria identified in Abscess by Aerobe culture"
+      "row_id": 3325,
+      "loinc_name_guess": "Gas and electrolytes panel - Mixed venous blood"
     },
     {
-      "row_id": 3497,
-      "loinc_name_guess": "Bacteria identified in Wound.superficial by Aerobe culture"
+      "row_id": 3326,
+      "loinc_name_guess": "Electrolytes panel - Venous blood"
     },
     {
-      "row_id": 3498,
-      "loinc_name_guess": "Bacteria identified in Wound.superficial by Aerobe culture"
+      "row_id": 3327,
+      "loinc_name_guess": "Electrolytes panel - Venous blood"
     },
     {
-      "row_id": 3499,
-      "loinc_name_guess": "Bacteria identified in Wound.deep by Culture"
+      "row_id": 3328,
+      "loinc_name_guess": "Gas and electrolytes panel - Venous blood"
     },
     {
-      "row_id": 3500,
-      "loinc_name_guess": "Bacteria identified in Wound.superficial by Aerobe culture"
+      "row_id": 3329,
+      "loinc_name_guess": "Gas panel - Venous blood"
     },
     {
-      "row_id": 3501,
-      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+      "row_id": 3330,
+      "loinc_name_guess": "Gas and lactate panel - Venous blood"
+    },
+    {
+      "row_id": 3331,
+      "loinc_name_guess": "Gas and electrolytes panel - Venous blood"
+    },
+    {
+      "row_id": 3332,
+      "loinc_name_guess": "Gas panel - Venous blood"
+    },
+    {
+      "row_id": 3333,
+      "loinc_name_guess": "Gas panel - Venous blood"
+    },
+    {
+      "row_id": 3334,
+      "loinc_name_guess": "Gas panel - Blood"
+    },
+    {
+      "row_id": 3335,
+      "loinc_name_guess": "Gas panel - Blood"
     }
   ],
-  "reflection": "Group 75 consists entirely of bacterial culture orders (`bakteeri, viljely` / `baktvi`), all at `evidence_level` `name` with 100% missing numeric values because results are free-text organism identifications rather than numeric measurements. Main ambiguities in this group: (1) Finnish `Pu-` (`Pus`) maps to multiple LOINC systems (`Abscess`, `Wound`, `Wound.deep`, `Wound.superficial`, `Tissue`, or `Specimen`), and local names mix deep pus (`syvämärkä`), superficial pus (`pintamärkä`), punctates, and skin, while `3484`–`3487` omit the `Pu-` prefix altogether; (2) `3484` and `3494` mention `sekä värjäys` (plus staining), making it ambiguous whether they represent a combined culture-and-Gram-stain panel or simply verbose local synonyms of `Pu-BaktVi1`; (3) `f-baktvi1`, `f-baktvi2`, and `f-baktvi3` (`3489`–`3491`) target distinct pathogen sets (including *Candida* in `f-baktvi2`), which LOINC typically collapses into `Organism specific culture` unless multi-target panel concepts exist. Providing sample text snippets of reported culture results (or knowing whether staining is reported as a separate child observation) would disambiguate panel vs. single-term mappings."
+  "reflection": "All 23 rows in this group are local order/panel codes for blood gas and electrolyte analyses (`veka` = *verikaasu*, `veion` = *veri-ionit*), all with `value_missing_p` = 100 and no units, LongNames, or analyte meanings. Key ambiguities include: (1) local panel suffixes such as `-asl` (*laaja*, extended), `-ast`, `-el3`, `-cg4` (i-STAT CG4+ cartridge, gases plus lactate), `-os`, `-pak`, `-pkt` (*pikatesti*, point-of-care), and `-lab` vary across hospital districts and their exact member analytes are invisible without child-result linkage; (2) `mb-vekaion` was not recognized by `prefix_meaning` even though `mB-` denotes mixed venous blood in Finnish lab coding; and (3) `vekapak1` and `vekapak4` lack a specimen prefix altogether, forcing a generic `Blood` system despite representing blood gas panels. Linking order codes to the sub-test codes reported under the same request or providing local panel descriptions would resolve whether `-ast`, `-os`, and `-veion` include blood gases alongside electrolytes."
 }

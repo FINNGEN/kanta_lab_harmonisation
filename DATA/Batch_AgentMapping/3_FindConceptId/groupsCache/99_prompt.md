@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,201 +142,248 @@ Here is group 99.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3027035 | Albumin [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 1.000 | 136,390 |
-| 3012516 | Albumin [Mass/volume] in Urine | LOINC | TRUE | g/L | 1.000 | 18,841,060 |
-| 3024474 | Albumin [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 1.000 | 109,580 |
-| 3026692 | Albumin [Mass/volume] in Peritoneal fluid | LOINC | TRUE | g/L | 1.000 | 117,040 |
-| 3024561 | Albumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 246,772,240 |
-| 3011958 | Ammonia [Moles/volume] in Plasma | LOINC | TRUE | umol/L | 1.000 | 2,536,340 |
-| 3005772 | Bilirubin.conjugated [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 14,420 |
-| 3006140 | Bilirubin.total [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 4,943,730 |
-| 3012310 | Bilirubin.total [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 1616780 | Bilirubin.total [Moles/volume] in Capillary blood | LOINC | TRUE | umol/L | 1.000 | 0 |
-| 3045781 | Inhibin B [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 14,490 |
-| 3016244 | Insulin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 993,040 |
-| 3009413 | Insulin [Units/volume] in Serum or Plasma --fasting | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 196,340 |
-| 3023091 | Interleukin 6 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 48,020 |
-| 3013742 | Prealbumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 2,829,810 |
-| 46235782 | Bilirubin.total [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.970 | 0 |
-| 3008960 | Albumin [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.963 | 25,290 |
-| 3009325 | Inhibin B [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.947 | 4,230 |
-| 40760059 | Inhibin B [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.944 | 1,380 |
-| 3022466 | Insulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.935 | 44,990 |
-| 3018595 | Inhibin A [Mass/volume] in Serum or Plasma | LOINC | TRUE | pg/L | 0.934 | 219,340 |
-| 1002121 | Insulin [Units/volume] mean in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.930 | 0 |
-| 3041198 | Albumin [Mass/volume] in Peritoneal dialysis fluid | LOINC | TRUE | g/L | 0.927 | 0 |
-| 3011258 | Bilirubin.total [Presence] in Urine | LOINC | TRUE |  | 0.927 | 12,079,710 |
-| 3012620 | Inhibin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.926 | 2,850 |
-| 3011873 | Insulin [Units/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | 10*-3.[iU]/L | 0.925 | 1,500 |
-| 3050449 | Albumin [Mass/time] in Urine collected for unspecified duration | LOINC | TRUE |  | 0.923 | 108,160 |
-| 3028193 | Bilirubin.total [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.923 | 2,205,050 |
-| 40762271 | Insulin [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | pmol/L | 0.922 | 0 |
-| 3009104 | Interleukin 6 [Units/volume] in Serum or Plasma | LOINC | TRUE |  | 0.920 | 57,430 |
-| 46234765 | Albumin [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.920 | 0 |
-| 3046055 | Albumin [Presence] in Body fluid | LOINC | TRUE |  | 0.918 | 0 |
-| 3017925 | Prealbumin [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.918 | 57,440 |
-| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.916 | 1,355,120 |
-| 3044974 | Prealbumin [Mass/volume] in Serum or Plasma by Nephelometry | LOINC | TRUE | mg/L | 0.916 | 6,780 |
-| 37172388 | Albumin mass concentration in 24 hr urine | SNOMED | TRUE |  | 0.916 | 0 |
-| 40757494 | Bilirubin.total [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.915 | 494,300 |
-| 648938 | Albumin [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.915 | 0 |
-| 3010279 | Albumin [Mass/volume] in Cerebral spinal fluid by Electrophoresis | LOINC | TRUE | mg/L | 0.914 | 17,700 |
-| 46237024 | Prealbumin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.910 | 0 |
-| 3019676 | Bilirubin.conjugated [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.909 | 2,341,830 |
-| 37173623 | Albumin mass concentration in urine | SNOMED | TRUE |  | 0.909 | 0 |
-| 3032467 | Bilirubin+Urobilinogen [Presence] in Urine | LOINC | TRUE |  | 0.909 | 6,010 |
-| 3043995 | Bilirubin.conjugated+indirect [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.909 | 0 |
-| 647122 | Inhibin B [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.908 | 0 |
-| 3005347 | Ammonia [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.908 | 483,680 |
-| 3043798 | Albumin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.905 | 15,160 |
-| 3024128 | Bilirubin.total [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 239,247,560 |
-| 3036768 | Bilirubin.total [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.902 | 381,120 |
-| 649467 | Insulin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.901 | 0 |
-| 646777 | Interleukin 6 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
-| 3036887 | Ammonia [Mass/volume] in Plasma | LOINC | TRUE | ug/L | 0.899 | 733,350 |
-| 3023183 | Ammonium ion [Moles/volume] in Plasma | LOINC | TRUE | umol/L | 0.899 | 0 |
-| 40757478 | Albumin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.898 | 613,550 |
-| 3010771 | Insulin Free [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.898 | 28,100 |
-| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.898 | 0 |
-| 3016523 | Insulin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.897 | 5,170 |
-| 40759603 | Insulin [Units/volume] in Serum or Plasma --baseline | LOINC | TRUE | 10*-3.[iU]/L | 0.897 | 8,570 |
-| 3018097 | Albumin [Mass/time] in 24 hour Urine by Electrophoresis | LOINC | TRUE | mg/(24.h) | 0.896 | 20,000 |
-| 647466 | Prealbumin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.896 | 0 |
-| 3033291 | Interleukin 6 [Mass/volume] in Body fluid | LOINC | TRUE | ng/L | 0.896 | 0 |
-| 1175183 | Bilirubin.total [Moles/volume] in Arterial blood | LOINC | TRUE | umol/L | 0.894 | 0 |
-| 37169128 | Albumin mass concentration in CSF | SNOMED | TRUE |  | 0.893 | 0 |
-| 3965752 | Albumin [Mass/volume] in Serum or Plasma by Nephelometry | LOINC | TRUE | g/L | 0.893 | 0 |
-| 3038245 | Bilirubin.conjugated [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.892 | 0 |
-| 3016915 | Albumin [Mass/volume] in Peritoneal fluid --2 hours post peritoneal dialysis | LOINC | TRUE | g/L | 0.892 | 0 |
-| 3025484 | Inhibin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.890 | 0 |
-| 3008335 | Albumin [Mass/volume] in Peritoneal fluid --4 hours post peritoneal dialysis | LOINC | TRUE | g/L | 0.890 | 0 |
-| 1175191 | Bilirubin.total [Moles/volume] in Venous blood | LOINC | TRUE | umol/L | 0.890 | 0 |
-| 3004195 | Bilirubin.direct [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.889 | 0 |
-| 3002000 | Albumin [Mass/volume] in Specimen | LOINC | TRUE | g/L | 0.889 | 20,960 |
-| 3011670 | Insulin [Mass/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | ug/L | 0.889 | 5,460 |
-| 649352 | Bilirubin.total [Measurement] in Body fluid | LOINC | FALSE |  | 0.888 | 0 |
-| 3042122 | Albumin [Mass/volume] in Pericardial fluid | LOINC | TRUE | g/L | 0.888 | 0 |
-| 646542 | Albumin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.888 | 0 |
-| 3045510 | Insulin.bound [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.888 | 0 |
-| 3044244 | Bilirubin.indirect [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.885 | 0 |
-| 37169618 | Inhibin B mass concentration in serum | SNOMED | TRUE |  | 0.885 | 0 |
-| 3033268 | Albumin [Mass/time] in Urine collected for unspecified duration --supine | LOINC | TRUE |  | 0.884 | 0 |
-| 1260115 | Albumin [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | g/L | 0.882 | 0 |
-| 3002590 | Prealbumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.880 | 8,740 |
-| 37173038 | Inhibin B mass concentration in plasma | SNOMED | TRUE |  | 0.879 | 0 |
-| 3002331 | Protein [Mass/volume] in Peritoneal fluid | LOINC | TRUE | g/L | 0.878 | 101,760 |
-| 3050108 | Insulin [Units/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | 10*-3.[iU]/L | 0.878 | 0 |
-| 3034621 | Interleukin 12 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.877 | 3,110 |
-| 3038854 | Inhibin B [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.877 | 0 |
-| 36305571 | Albumin goal [Mass/volume] Serum or Plasma | LOINC | TRUE |  | 0.877 | 0 |
-| 3002459 | Albumin/Globulin [Mass Ratio] in Peritoneal fluid | LOINC | TRUE | 1 | 0.876 | 0 |
-| 40763957 | Albumin [Mass/volume] in Urine from Fetus | LOINC | TRUE | mg/L | 0.876 | 0 |
-| 1002144 | Ammonia [Moles/volume] in Arterial blood | LOINC | TRUE | umol/L | 0.876 | 0 |
-| 3020768 | Bilirubin.delta [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.873 | 0 |
-| 3052927 | Bilirubin.total [Moles/volume] in Cord blood | LOINC | TRUE | umol/L | 0.873 | 0 |
-| 3044155 | Interleukin 6 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.873 | 0 |
-| 37151757 | Ammonia molar concentration in plasma | SNOMED | TRUE |  | 0.872 | 0 |
-| 3044296 | Interleukin 1 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.872 | 0 |
-| 649466 | Bilirubin.total [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.872 | 0 |
-| 3045699 | Interleukin 2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.871 | 4,550 |
-| 3052941 | Insulin [Units/volume] in Serum or Plasma --pre-meal | LOINC | TRUE | 10*-3.[iU]/L | 0.870 | 0 |
-| 1616361 | Interleukin 16 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.870 | 0 |
-| 3028286 | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.869 | 1,860,420 |
-| 3011544 | Albumin [Mass/volume] in Pleural fluid | LOINC | TRUE | g/L | 0.869 | 41,740 |
-| 3043217 | Albumin [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.869 | 0 |
-| 3028638 | Bilirubin.direct [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.868 | 334,670 |
-| 3000092 | Ammonia [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.866 | 0 |
-| 40761551 | Bilirubin [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.865 | 381,440 |
-| 1617536 | Interleukin 22 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.865 | 0 |
-| 3005577 | Microalbumin [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.864 | 448,440 |
-| 3008512 | Albumin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.864 | 111,620 |
-| 3030511 | Albumin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.863 | 0 |
-| 3043499 | Albumin/Creatinine [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.862 | 0 |
-| 3045256 | Bilirubin.total [Presence] in Body fluid | LOINC | TRUE |  | 0.861 | 0 |
-| 3025313 | Albumin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.861 | 529,700 |
-| 3040509 | Prealbumin [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.861 | 0 |
-| 3039522 | Prealbumin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.860 | 0 |
-| 40763956 | Albumin [Mass/volume] in Serum or Plasma from Fetus | LOINC | TRUE | g/L | 0.859 | 5,520 |
-| 3017396 | Urobilin [Presence] in Urine | LOINC | TRUE |  | 0.857 | 0 |
-| 3048519 | Insulin [Units/volume] in Serum or Plasma --post meal | LOINC | TRUE | 10*-3.[iU]/L | 0.857 | 0 |
-| 3029720 | Insulin [Units/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.856 | 3,840 |
-| 3002997 | Globulin [Mass/volume] in Peritoneal fluid | LOINC | TRUE | g/L | 0.855 | 0 |
-| 649292 | Ammonia [Measurement] in Plasma | LOINC | FALSE |  | 0.854 | 0 |
-| 3000911 | Albumin/Globulin [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.852 | 0 |
-| 3018834 | Bilirubin.total [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.844 | 59,610,140 |
-| 3007242 | Bilirubin.indirect [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.844 | 200,610 |
-| 3019473 | Protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.842 | 750,640 |
-| 3016238 | Ammonia [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.840 | 6,240 |
-| 3029791 | Prealbumin [Mass/volume] in Cord blood | LOINC | TRUE | mg/L | 0.838 | 0 |
-| 4077510 | Bilirubin in urine - finding | SNOMED | TRUE |  | 0.834 | 0 |
-| 3025380 | Albumin [Mass/volume] in Synovial fluid | LOINC | TRUE | g/L | 0.831 | 1,219,680 |
-| 3028833 | Bilirubin.total [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.829 | 5,693,580 |
-| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.828 | 535,060 |
-| 3030477 | Bilirubin.total [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.827 | 3,677,780 |
-| 3043744 | Bilirubin.conjugated+indirect [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.824 | 802,490 |
-| 3040315 | Ammonia [Moles/volume] in Water | LOINC | TRUE | umol/L | 0.823 | 0 |
-| 3046897 | Bilirubin.total [Presence] in Specimen | LOINC | TRUE |  | 0.820 | 7,550 |
-| 3044963 | Bilirubin.total [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.818 | 7,100 |
-| 37170413 | Prealbumin molar concentration in serum | SNOMED | TRUE |  | 0.810 | 0 |
-| 3016360 | Urobilinogen [Presence] in Urine | LOINC | TRUE |  | 0.810 | 7,868,940 |
-| 3036634 | Albumin [Presence] in 24 hour Urine by Electrophoresis | LOINC | TRUE |  | 0.786 | 29,280 |
-| 3030942 | Ammonia [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.778 | 43,940 |
-| 648011 | Albumin [Measurement] in Body fluid | LOINC | FALSE |  | 0.763 | 0 |
-| 4275213 | Albumin level - finding | SNOMED | TRUE |  | 0.758 | 0 |
+| 3006610 | Coxiella burnetii Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3004176 | fentaNYL [Presence] in Urine | LOINC | TRUE |  | 1.000 | 357,830 |
+| 3011708 | FEV1 measured/predicted | LOINC | TRUE |  | 1.000 | 466,750 |
+| 3005600 | FVC measured/predicted | LOINC | TRUE |  | 1.000 | 87,500 |
+| 42868459 | FEV1/FVC --post bronchodilation | LOINC | TRUE |  | 1.000 | 148,800 |
+| 3011505 | FEV1/FVC | LOINC | TRUE |  | 1.000 | 3,314,540 |
+| 3029569 | Fibrillarin Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 7,990 |
+| 1092112 | Fibrillarin Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 0 |
+| 36714577 | Fibrosis-4 index | SNOMED | TRUE |  | 1.000 | 0 |
+| 1176102 | Trichomonas vaginalis [Presence] in Vaginal fluid by Light microscopy | LOINC | TRUE |  | 1.000 | 0 |
+| 3029715 | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative | LOINC | TRUE |  | 0.958 | 9,850 |
+| 3004424 | FVC post bronchodilation measured/predicted | LOINC | TRUE |  | 0.957 | 163,730 |
+| 3027000 | Coxiella burnetii phase 2 Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.953 | 0 |
+| 3010393 | Coxiella burnetii phase 1 Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.951 | 0 |
+| 3041416 | Fibrillarin Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.948 | 0 |
+| 42529531 | Fibrillarin Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.946 | 0 |
+| 3023550 | FEV1 --post bronchodilation | LOINC | TRUE |  | 0.943 | 163,210 |
+| 3022830 | FEV1 Predicted --post bronchodilation | LOINC | TRUE |  | 0.940 | 8,650 |
+| 40763806 | fentaNYL [Presence] in Specimen | LOINC | TRUE |  | 0.938 | 27,440 |
+| 3002655 | Coxiella burnetii Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.937 | 0 |
+| 37020440 | Trichomonas vaginalis [Presence] in Genital specimen by Light microscopy | LOINC | TRUE |  | 0.936 | 0 |
+| 3015944 | Coxiella burnetii Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.935 | 0 |
+| 42529050 | Fibrillarin IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.929 | 1,570 |
+| 3006270 | Folate [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.927 | 0 |
+| 3020076 | FVC pre bronchodilation measured/predicted | LOINC | TRUE |  | 0.925 | 645,000 |
+| 40762735 | fentaNYL [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.922 | 405,930 |
+| 42529530 | Fibrillarin Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | 10*3.[arb'U]/L | 0.921 | 3,020 |
+| 40762143 | Chromosome analysis.interphase [Interpretation] in Specimen by FISH Narrative | LOINC | TRUE |  | 0.919 | 8,070 |
+| 647779 | Fibrillarin Ab [Measurement] in Serum | LOINC | FALSE |  | 0.918 | 0 |
+| 3002253 | Trichomonas vaginalis [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.916 | 3,991,070 |
+| 3008477 | fentaNYL [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.916 | 11,300 |
+| 1175326 | Trichomonas vaginalis [Presence] in Cervix by Light microscopy | LOINC | TRUE |  | 0.915 | 0 |
+| 3042448 | fentaNYL [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.912 | 716,980 |
+| 43055242 | Trichomonas vaginalis [Presence] in Prostatic fluid by Light microscopy | LOINC | TRUE |  | 0.910 | 0 |
+| 3030728 | Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative | LOINC | TRUE |  | 0.905 | 1,440 |
+| 3035363 | Trichomonas vaginalis [Presence] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 0.905 | 61,170 |
+| 3032768 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE |  | 0.902 | 0 |
+| 3004086 | Coxiella burnetii IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.896 | 0 |
+| 42870366 | Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.896 | 26,150 |
+| 645697 | fentaNYL [Measurement] in Urine | LOINC | FALSE |  | 0.896 | 0 |
+| 3035565 | Coxiella burnetii IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.895 | 0 |
+| 3019480 | FEV1 Predicted --pre bronchodilation | LOINC | TRUE |  | 0.894 | 0 |
+| 3009480 | Coxiella burnetii phase 2 Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.894 | 0 |
+| 40760911 | Chromosome analysis.interphase [Interpretation] in Blood or Marrow by FISH Narrative | LOINC | TRUE |  | 0.894 | 4,080 |
+| 3010384 | Coxiella burnetii phase 1 Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.893 | 0 |
+| 37170189 | Coxiella burnetii phase II antibody titre in serum by complement fixation | SNOMED | TRUE |  | 0.893 | 0 |
+| 3028897 | Trichomonas sp [Presence] in Urine by Light microscopy | LOINC | TRUE |  | 0.889 | 2,941,920 |
+| 3048530 | Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma | LOINC | TRUE | ug/L | 0.888 | 228,960 |
+| 37021210 | Fibrin D-dimer [Mass/volume] in Blood by Immunoassay.DDU | LOINC | TRUE | ug/L | 0.885 | 0 |
+| 3039126 | Fibrillarin Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.884 | 0 |
+| 3007785 | fentaNYL [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.881 | 1,089,430 |
+| 3022891 | FEV1 Predicted | LOINC | TRUE |  | 0.880 | 647,080 |
+| 21493694 | Trichomonas sp [Presence] in Semen by Light microscopy | LOINC | TRUE |  | 0.874 | 0 |
+| 3026640 | FEV 25%-75% post bronchodilation measured/predicted | LOINC | TRUE |  | 0.873 | 0 |
+| 37208754 | Fibrinogen mass concentration in plasma | SNOMED | TRUE |  | 0.868 | 0 |
+| 3024653 | FEV1 | LOINC | TRUE |  | 0.868 | 6,682,300 |
+| 40761480 | fentaNYL+Norfentanyl [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.866 | 82,920 |
+| 43533958 | fentaNYL [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.864 | 22,720 |
+| 3005025 | FEV1 --pre bronchodilation | LOINC | TRUE |  | 0.863 | 646,720 |
+| 3051714 | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma | LOINC | TRUE | ug/L | 0.861 | 1,760,430 |
+| 3024594 | FEV1/FVC Predicted | LOINC | TRUE |  | 0.861 | 647,240 |
+| 3010896 | FEV 25%-75% measured/predicted | LOINC | TRUE |  | 0.860 | 0 |
+| 40758321 | Chromosome analysis.interphase [Interpretation] in Amniotic fluid by FISH Narrative | LOINC | TRUE |  | 0.860 | 0 |
+| 40768812 | fentaNYL+Norfentanyl [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.859 | 44,810 |
+| 3032246 | Trichomonas vaginalis Ag [Presence] in Vaginal fluid | LOINC | TRUE |  | 0.858 | 11,020 |
+| 4294874 | FEV1 after bronchodilation | SNOMED | TRUE |  | 0.858 | 46,980 |
+| 3019250 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.858 | 358,790 |
+| 42868462 | FEF 25-75% --post bronchodilation | LOINC | TRUE |  | 0.857 | 37,150 |
+| 3047204 | Trichomonas vaginalis [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.856 | 81,010 |
+| 3027461 | FEV 25%-75% pre bronchodilation measured/predicted | LOINC | TRUE |  | 0.855 | 0 |
+| 3044947 | aPTT.lupus sensitive in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.854 | 11,420 |
+| 40758322 | Chromosome analysis.interphase [Interpretation] in Chorionic villus sample by FISH Narrative | LOINC | TRUE |  | 0.853 | 0 |
+| 3021960 | Folate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.852 | 172,080 |
+| 4196583 | FEV1/FVC percent | SNOMED | TRUE |  | 0.850 | 0 |
+| 3011832 | Coagulation factor VIII activity [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.845 | 2,190 |
+| 1616312 | Fibrinogen [Mass/volume] in Blood by calculation | LOINC | TRUE | mg/L | 0.843 | 3,430,800 |
+| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.842 | 41,598,930 |
+| 3002112 | Folate [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.842 | 9,457,600 |
+| 1469950 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Bovine factor X substrate + Chromogenic | LOINC | TRUE | % | 0.842 | 0 |
+| 37172928 | D-dimer mass concentration in plasma | SNOMED | TRUE |  | 0.842 | 0 |
+| 3052716 | Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.DDU | LOINC | TRUE | ug/L | 0.838 | 3,550 |
+| 36032410 | aPTT.lupus sensitive.factor substitution in Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE | s | 0.838 | 0 |
+| 36031617 | aPTT.lupus sensitive.factor substitution in Platelet poor plasma by Coagulation assay --1H post incubation with 1:1 normal plasma | LOINC | TRUE | s | 0.835 | 0 |
+| 3019309 | Folate [Moles/volume] in Red Blood Cells | LOINC | TRUE | nmol/L | 0.834 | 5,340 |
+| 3013720 | FEV1/FEV total | LOINC | TRUE |  | 0.834 | 10,750 |
+| 3027408 | Cryofibrinogen [Mass/volume] in Blood | LOINC | TRUE |  | 0.833 | 2,690 |
+| 3020066 | Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.832 | 5,040 |
+| 40765086 | Chromosome analysis.interphase panel - Blood by FISH | LOINC | TRUE |  | 0.832 | 0 |
+| 3041793 | FEV2/FEV total | LOINC | TRUE |  | 0.830 | 0 |
+| 46235718 | Delta aPTT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.830 | 0 |
+| 3004313 | Fibronectin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.830 | 0 |
+| 44811460 | Percentage of predicted forced vital capacity after bronchodilation | SNOMED | TRUE |  | 0.827 | 0 |
+| 3030959 | Coagulation factor X activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.825 | 4,170 |
+| 44811087 | FVC (forced vital capacity) post bronchodilator percentage change | SNOMED | TRUE |  | 0.822 | 0 |
+| 647499 | Fibrin D-dimer [Mass/volume] in Serum, Plasma or Blood by Immunoassay.FEU | LOINC | FALSE |  | 0.821 | 0 |
+| 4250005 | Forced expiratory volume 1 (FEV1)/ forced vital capacity (FVC) ratio after bronchodilator | SNOMED | TRUE |  | 0.820 | 0 |
+| 3016407 | Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | mg/L | 0.819 | 7,649,810 |
+| 3052648 | Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.FEU | LOINC | TRUE | mg/L | 0.819 | 176,770 |
+| 40759842 | Ribonucleoprotein extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.819 | 0 |
+| 36304905 | Coagulation factor IX activity actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.817 | 0 |
+| 3012335 | Coagulation factor VIII Activity.Xa activator [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.816 | 0 |
+| 3013178 | Coagulation factor XIII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.816 | 0 |
+| 40768347 | FEV6 Predicted | LOINC | TRUE |  | 0.813 | 0 |
+| 3038606 | aPTT.lupus insensitive in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.813 | 0 |
+| 3026136 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation.2 stage | LOINC | TRUE | % | 0.810 | 1,060 |
+| 3011547 | Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.809 | 8,740 |
+| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.808 | 48,490 |
+| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.807 | 30,113,660 |
+| 40766287 | aPTT actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.805 | 0 |
+| 3024402 | Coagulation factor VII+Acarboxy Ag activity actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.805 | 0 |
+| 40760543 | Extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.805 | 0 |
+| 40765087 | Chromosome analysis.interphase panel - Amniotic fluid by FISH | LOINC | TRUE |  | 0.805 | 0 |
+| 3026785 | Coagulation factor VII activity actual/normal [Molar ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.804 | 0 |
+| 3044009 | aPTT.lupus sensitive (LA screen) | LOINC | TRUE | s | 0.804 | 285,390 |
+| 1002269 | aPTT.lupus sensitive in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | s | 0.804 | 61,100 |
+| 3002846 | Reticulin Ab [Presence] in Serum | LOINC | TRUE |  | 0.804 | 0 |
+| 21493451 | Spirometry panel | LOINC | TRUE |  | 0.803 | 0 |
+| 37209010 | D-dimer FEU (fibrinogen equivalent units) mass concentration in whole blood | SNOMED | TRUE |  | 0.803 | 0 |
+| 46235692 | aPTT.lupus sensitive/aPTT.lupus sensitive W excess phospholipid (screen to confirm ratio) | LOINC | TRUE | 1 | 0.803 | 14,260 |
+| 3038102 | aPTT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.800 | 702,620 |
+| 46235122 | aPTT.lupus sensitive with 1:1 PNP actual/Normal (normalized LA mix) | LOINC | TRUE | % | 0.800 | 2,050 |
+| 645985 | Folate [Measurement] in Blood | LOINC | FALSE |  | 0.800 | 0 |
+| 3052074 | Coagulation factor VIII Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.799 | 2,770 |
+| 3005757 | Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.798 | 14,530 |
+| 3052964 | Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation.derived | LOINC | TRUE | g/L | 0.797 | 243,480 |
+| 3037202 | Fibrin+Fibrinogen fragments [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.796 | 66,690 |
+| 3010568 | Globulin [Mass/volume] in Plasma | LOINC | TRUE | g/L | 0.794 | 5,787,200 |
+| 1002376 | aPTT.lupus sensitive.excess phospholipid actual/normal in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | % | 0.792 | 0 |
+| 3016819 | Reticulin IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.792 | 2,490 |
+| 3048518 | aPTT.lupus sensitive actual/normal (normalized LA screen) | LOINC | TRUE |  | 0.791 | 9,210 |
+| 3002348 | Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.791 | 6,310 |
+| 37174157 | Coagulation factor VIII arbitrary concentration in plasma | SNOMED | TRUE |  | 0.790 | 0 |
+| 3042636 | FEV3/FEV total | LOINC | TRUE |  | 0.790 | 0 |
+| 37174166 | Coagulation factor XIII arbitrary concentration in plasma | SNOMED | TRUE |  | 0.788 | 0 |
+| 36660277 | F2 gene.c.20210G>A and c.1691G>A panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.788 | 0 |
+| 46235123 | aPTT.lupus sensitive with 1:1 PNP (LA mix) | LOINC | TRUE | s | 0.786 | 90,980 |
+| 1091380 | TIF1-gamma Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.784 | 0 |
+| 3036987 | Folate [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.784 | 15,426,500 |
+| 37172678 | Folate molar concentration in whole blood | SNOMED | TRUE |  | 0.783 | 0 |
+| 3035613 | Coagulation factor XIII activated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.782 | 1,190 |
+| 3009393 | Reticulin Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.782 | 1,060 |
+| 3001850 | Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.782 | 10,350 |
+| 3004409 | Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.781 | 7,810 |
+| 1002443 | aPTT.lupus sensitive.excess phospholipid in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | s | 0.779 | 0 |
+| 3048264 | Fibrosis score | LOINC | TRUE | 1 | 0.779 | 181,520 |
+| 3042436 | aPTT in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.779 | 0 |
+| 4150245 | Expected FEV1/FVC ratio | SNOMED | TRUE |  | 0.776 | 0 |
+| 3009299 | Lupus anticoagulant neutralization platelet [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.776 | 58,100 |
+| 1616617 | Liver fibrosis score panel by Calculated by FIB4 | LOINC | TRUE |  | 0.776 | 0 |
+| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.776 | 0 |
+| 3005794 | Folate [Presence] in Blood | LOINC | TRUE |  | 0.775 | 0 |
+| 37174108 | Fibrinogen mass concentration in plasma by Clauss technique | SNOMED | TRUE |  | 0.775 | 0 |
+| 3004923 | Protein C [Mass/volume] in Plasma | LOINC | TRUE |  | 0.774 | 58,160 |
+| 46235801 | aPTT.lupus sensitive W excess phospholipid actual/Normal (normalized LA confirm) | LOINC | TRUE | % | 0.774 | 14,200 |
+| 40765085 | Chromosome analysis.metaphase panel - Blood by FISH | LOINC | TRUE |  | 0.772 | 0 |
+| 4253179 | Forced vital capacity (FVC)/expected Forced vital capacity (FVC) percent | SNOMED | TRUE |  | 0.771 | 0 |
+| 3018955 | Inspiratory capacity measured/predicted | LOINC | TRUE |  | 0.771 | 0 |
+| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.770 | 795,060 |
+| 36676223 | NAFLD (Non-Alcoholic Fatty Liver Disease) fibrosis score | SNOMED | TRUE |  | 0.769 | 0 |
+| 40765108 | Chromosome analysis panel by FISH | LOINC | TRUE |  | 0.768 | 86,190 |
+| 21493621 | Subtelomere analysis in Bone marrow by FISH | LOINC | TRUE |  | 0.767 | 0 |
+| 3053279 | X and Y chromosome [Interpretation] in Blood or Marrow by FISH--post bone marrow transplant | LOINC | TRUE |  | 0.765 | 0 |
+| 3033826 | Folate [Interpretation] in Blood | LOINC | TRUE |  | 0.764 | 0 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.764 | 3,020 |
+| 1616554 | Liver fibrosis score in Serum Calculated by FIB4 | LOINC | TRUE | 1 | 0.762 | 10,600 |
+| 40757581 | CYP2C9 and VKORC1 panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.759 | 0 |
+| 40482503 | Percentage of predicted forced vital capacity | SNOMED | TRUE |  | 0.757 | 36,280 |
+| 3031349 | 5-Methyltetrahydrofolate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.756 | 0 |
+| 40765088 | Chromosome analysis.prenatal panel by FISH | LOINC | TRUE |  | 0.754 | 0 |
+| 42742303 | F5 (coagulation factor V) (eg, hereditary hypercoagulability) gene analysis, Leiden variant | CPT4 | TRUE |  | 0.750 | 1,603,720 |
+| 40485063 | Detection of factor V Leiden mutation and prothrombin G20210A mutation | SNOMED | TRUE |  | 0.745 | 0 |
+| 40758363 | Alpha thalassemia gene panel - Blood by Molecular genetics method | LOINC | TRUE |  | 0.742 | 0 |
+| 1092066 | VWF and GP1BA gene mutation analysis in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.736 | 0 |
+| 43534060 | CYP2D6 gene and CYP2C19 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.734 | 0 |
+| 1091071 | Hereditary bleeding disorders factor and von Willebrand multigene analysis in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.730 | 0 |
+| 3040040 | HTT gene mutation panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.728 | 0 |
+| 1092115 | Hereditary thrombosis disorders multigene analysis in Blood by Molecular genetics method | LOINC | TRUE |  | 0.727 | 0 |
+| 40760526 | Reticulin Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.721 | 9,820 |
+| 42528593 | TIF1-gamma Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.716 | 4,730 |
+| 738874 | Bronchodilatation test | OMOP Extension | TRUE |  | 0.702 | 0 |
+| 36674756 | Liver transient elastography fibrosis score | SNOMED | TRUE |  | 0.695 | 0 |
+| 3000492 | Spirometry study | LOINC | TRUE |  | 0.694 | 0 |
+| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 0.694 | 0 |
+| 36031657 | Pulmonary vasodilator test panel | LOINC | TRUE |  | 0.691 | 0 |
+| 646017 | Liver fibrosis progression [Interpretation] in Serum or Blood by Calculated by FIB4 Narrative | LOINC | FALSE |  | 0.677 | 0 |
+| 1761797 | Liver fibrosis score in Serum or Plasma by Calculated.Agile4 | LOINC | TRUE | 1 | 0.671 | 0 |
+| 1761552 | Liver fibrosis score in Serum or Plasma by Calculated.Agile3+ | LOINC | TRUE | 1 | 0.668 | 0 |
+| 46236279 | Liver fibrosis score in Serum or Plasma Calculated by FibroMeter | LOINC | TRUE | 1 | 0.666 | 5,250 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4454 | alb-o |  |  | 8369 | 2076 | 100% | name | 100 |  |  | A[1004] | POS 12%, NEG 88% |  |  |  | Qualitative test (also semi-quantitative) | Albumin [Presence] |
-| 4455 | albumiini | g/l | g/l | 9082 | 4675 | 86% | name+unit+values | 0 | [30, 33, 35, 36, 37, 38, 39.4, 41, 43] | AF[34,45] AM[34,45] | N[4335];A[1625];L[1817];H[20] |  |  |  |  |  | Albumin [Mass/volume] in Serum or Plasma |
-| 4456 | albumiini | mg/l | mg/l | 539 | 203 | 5% | name+unit+values | 0 | [3, 6, 9, 13, 23, 38, 58, 110, 413] | AF[0,] AM[0,] | N[40];A[7] |  |  |  |  |  | Albumin [Mass/volume] in Urine |
-| 4457 | albumiini |  |  | 757 | 374 | 7% | name | 100 |  | AF[39,46] AM[39,46] | N[27];A[139] | BELOW 2% |  |  |  |  | Albumin [Mass/volume] in Serum or Plasma |
-| 4458 | as-alb | g/l | g/l | 1254 | 910 | 74% | name+unit+values | 1.2 | [4, 5.8, 7.2, 9.5, 13, 16, 18, 21, 23.8] |  | N[105] |  | As-Albumiini |  | Ascitic fluid |  | Albumin [Mass/volume] in Peritoneal fluid |
-| 4459 | bilirubiini | umol/l | umol/l | 3763 | 2568 | 95% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 12, 16, 24] | AF[5,25] | N[3126];A[15];L[302];H[320] |  |  |  |  |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
-| 4460 | cb-bil |  |  | 4257 | 1921 | 93% | name | 100 |  |  | N[6] | BELOW 20% | cB-Bilirubiini |  | Capillary blood |  | Bilirubin.total [Moles/volume] in Capillary blood |
-| 4461 | cu-alb | ug/min | ug/min | 7306 | 3815 | 52% | name+unit+values | 0 | [4, 6, 10, 17, 28, 48, 83, 161, 425] | AF[0,20] AM[0,20] | N[181];A[2522];H[1743] |  | cU-Albumiini |  | Collected urine |  | Albumin [Mass/time] in Urine |
-| 4462 | cu-alb |  |  | 6833 | 3459 | 48% | name | 100 |  | AF[0,20] AM[0,20] | N[215];A[7] | BELOW 16% | cU-Albumiini |  | Collected urine |  | Albumin [Mass/time] in Urine |
-| 4463 | du-alb | mg | mg/24h | 1272 | 650 | 70% | name+unit+values | 0 | [7, 10, 17, 35, 59, 108, 185, 416, 1311] | AF[0,29] AM[0,29] | N[62];A[686];H[43];HH[18] |  | dU-Albumiini |  | 24-hour urine |  | Albumin [Mass/time] in 24 hour Urine |
-| 4464 | fp-insu | mu/l | mu/l | 1965 | 1261 | 93% | name+unit+values | 0.46 | [4, 5, 7, 9, 12, 14.4, 19, 24, 36] | AF[2.6,25] AM[3,25] | N[247];A[362];H[11] |  | fP-Insuliini |  | Fasting plasma |  | Insulin [Units/volume] in Serum or Plasma --fasting |
-| 4465 | fp-nh4-ion | umol/l | umol/l | 24289 | 8931 | 90% | name+unit+values | 0.13 | [17, 22, 27, 32, 38, 45, 55, 69, 93] | AF[0,50] AM[0,50] MF[,50] MM[,50] | N[4036];A[5943];H[2323] |  | fP-Ammonium-ioni |  | Fasting plasma | Ionized | Ammonia [Moles/volume] in Plasma --fasting |
-| 4466 | fp-nh4-ion |  |  | 2639 | 1871 | 10% | name+values | 69.65 | [18, 24, 30, 37, 46, 56, 65, 79, 103] | AF[0,50] AM[0,50] MF[,50] MM[,50] | N[761];A[285];H[134] | BELOW 46% | fP-Ammonium-ioni |  | Fasting plasma | Ionized | Ammonia [Moles/volume] in Plasma --fasting |
-| 4467 | fs-insu | mu/l | mu/l | 611 | 338 | 93% | name+unit+values | 0 | [4.8, 6.2, 7.7, 9.3, 10.9, 12.9, 15.5, 18.1, 22.9] | AF[2,20] AM[2,20] | N[56];A[147] |  | fS-Insuliini |  | Fasting serum |  | Insulin [Units/volume] in Serum or Plasma --fasting |
-| 4468 | li-alb | mg/l | mg/l | 3942 | 3628 | 88% | name+unit+values | 0 | [118, 145, 166, 188, 211, 241, 275, 330, 439] | AF[85,302] | N[636];A[693];L[16];H[109] |  | Li-Albumiini |  | Cerebrospinal fluid |  | Albumin [Mass/volume] in Cerebral spinal fluid |
-| 4469 | li-alb |  |  | 522 | 486 | 12% | name+values | 34.1 | [0.142, 0.171, 0.203, 0.23, 0.267, 0.328, 0.433, 125, 238] | AF[90,290] AM[90,390] | A[98] | ABOVE 1% | Li-Albumiini |  | Cerebrospinal fluid |  | Albumin [Mass/volume] in Cerebral spinal fluid |
-| 4470 | nu-alb | ug/min | ug/min | 1957 | 1277 | 52% | name+unit+values | 0 | [2, 3, 6, 10, 17, 28, 51, 96, 217] | AF[,20] AM[0,20] | N[41];A[735];H[168] |  |  | Albumiini | Night (morning) urine |  | Albumin [Mass/time] in Urine |
-| 4471 | nu-alb |  |  | 1810 | 1224 | 48% | name | 100 |  | AF[0,20] AM[0,20] | N[57] | BELOW 21% |  | Albumiini | Night (morning) urine |  | Albumin [Mass/time] in Urine |
-| 4472 | p-alb | g/l | g/l | 978643 | 190356 | 97% | name+unit+values | 0.01 | [25, 29, 32, 34, 36, 37, 38, 39.7, 41] | AF[36,45] AM[36,45] MF[37,51] MM[37,51] | N[155134];A[336626];L[114110];LL[17];H[3886] |  | P -Albumiini |  | Plasma |  | Albumin [Mass/volume] in Serum or Plasma |
-| 4473 | p-alb |  |  | 27050 | 11631 | 3% | name | 100 |  | AF[36,45] AM[36,45] MM[36,48] | N[87];A[11048];L[10] |  | P -Albumiini |  | Plasma |  | Albumin [Mass/volume] in Serum or Plasma |
-| 4474 | p-albumiini | g/l | g/l | 12207 | 5745 | 99% | name+unit+values | 0.01 | [27, 32, 34, 35, 37, 38, 39, 40, 41] | AF[36,45] AM[34,45] | N[781];A[4452];L[27] |  |  |  | Plasma |  | Albumin [Mass/volume] in Serum or Plasma |
-| 4475 | p-bil | umol/l | umol/l | 1529325 | 232829 | 97% | name+unit+values | 0.08 | [5, 6, 7, 8, 9, 11, 13, 17, 25] | AF[4,21] AM[4,21] MF[0,20] MM[0,20] | N[365773];A[158974];L[7781];H[69073];HH[556] |  | P -Bilirubiini |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
-| 4476 | p-bil |  |  | 52876 | 22435 | 3% | name | 100 |  | AF[5,21] AM[5,21] MF[4,20] MM[0,20] | N[10122];A[4713];L[328] | BELOW 69% | P -Bilirubiini |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
-| 4477 | p-bil-kj | umol/l | umol/l | 137438 | 48001 | 91% | name+unit+values | 0.13 | [3, 3, 4, 4, 5, 6, 8, 11, 25] | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[25541];A[38675];H[25057] |  | P -Bilirubiinikonjugaatit |  | Plasma | Conjugated | Bilirubin.conjugated [Moles/volume] in Serum or Plasma |
-| 4478 | p-bil-kj |  |  | 13749 | 7950 | 9% | name | 100 |  | AF[0,5] AM[0,5] MF[0,5] MM[0,5] | N[4772];A[468];H[65] | ABOVE <1%, BELOW 86% | P -Bilirubiinikonjugaatit |  | Plasma | Conjugated | Bilirubin.conjugated [Moles/volume] in Serum or Plasma |
-| 4479 | p-bilirubiini | umol/l | umol/l | 25741 | 7795 | 99% | name+unit+values | 0 | [5, 7, 8, 9, 10, 12, 14, 17, 26] | AF[0,20] AM[0,20] MF[,20] MM[,20] | N[344];A[3708];H[32] |  |  |  | Plasma |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
-| 4480 | p-bilirubiinikonjugaatit | umol/l | umol/l | 2738 | 1360 | 90% | name+unit+values | 0 | [3, 3, 4, 4, 5, 6, 8, 11, 28] | AF[0,5] AM[0,5] | N[45];A[1304];H[13] |  |  |  | Plasma |  | Bilirubin.conjugated [Moles/volume] in Serum or Plasma |
-| 4481 | p-il6 | ng/l | ng/l | 652 | 467 | 65% | name+unit+values | 0.31 | [3.1, 4.9, 7.9, 13, 19.8, 28.6, 48.6, 84.5, 197] |  | N[31];A[131];H[69] |  | P -Interleukiini 6 |  | Plasma |  | Interleukin 6 [Mass/volume] in Serum or Plasma |
-| 4482 | p-insu | mu/l | mu/l | 574 | 175 | 88% | name+unit+values | 1.39 | [4, 6, 8.7, 12, 17, 26, 41, 73, 153] |  | N[68];A[18] |  | P -Insuliini |  | Plasma |  | Insulin [Units/volume] in Serum or Plasma |
-| 4483 | p-nh4-ion | umol/l | umol/l | 1298 | 450 | 86% | name+unit+values | 0.62 | [24, 30, 35, 41, 47, 55, 66, 83, 111] | AF[0,50] AM[0,50] | A[581] |  |  | Ammonium-ioni | Plasma | Ionized | Ammonia [Moles/volume] in Plasma |
-| 4484 | p-prealb | g/l | g/l | 20603 | 11517 | 97% | name+unit+values | 0.22 | [0.09, 0.13, 0.16, 0.18, 0.2, 0.22, 0.24, 0.26, 0.3] | AF[0.23,0.37] AM[0.24,0.42] MF[0.18,0.39] | N[1057];A[8832];L[3182];LL[44];H[30] |  | P -Prealbumiini |  | Plasma |  | Prealbumin [Mass/volume] in Serum or Plasma |
-| 4485 | p-prealbumiini | g/l | g/l | 1856 | 1306 | 98% | name+unit+values | 0 | [0.1, 0.13, 0.16, 0.17, 0.19, 0.21, 0.22, 0.24, 0.26] | AF[0.23,0.37] | N[7];A[1343] |  |  |  | Plasma |  | Prealbumin [Mass/volume] in Serum or Plasma |
-| 4486 | prealb | g/l | g/l | 2003 | 1727 | 97% | name+unit+values | 0 | [0.11, 0.15, 0.18, 0.2, 0.22, 0.24, 0.26, 0.28, 0.31] | AF[0.1,0.4] AM[0.1,0.4] MF[0.1,0.4] MM[0.1,0.4] | N[1121];A[84];L[103];H[11] |  |  | Prealbumiini |  |  | Prealbumin [Mass/volume] in Serum or Plasma |
-| 4487 | s-alb | g/l | g/l | 27699 | 19421 | 99% | name+unit+values | 0 | [34, 37, 38, 39, 40, 41, 42, 43, 45] | AF[36,45] AM[36,45] MF[36,48] | N[9358];A[1899];L[1954];H[597] |  | S -Albumiini |  | Serum |  | Albumin [Mass/volume] in Serum or Plasma |
-| 4488 | s-albumiini | g/l | g/l | 817 | 749 | 99% | name+unit+values | 0 | [38, 40, 41, 41, 42, 43, 44, 45, 46] | AF[36,47.6] AM[36,48] | N[673];A[81];L[16] |  |  |  | Serum |  | Albumin [Mass/volume] in Serum or Plasma |
-| 4489 | s-bil | umol/l | umol/l | 17836 | 13504 | 99% | name+unit+values | 0 | [5.6, 7, 8, 9, 10, 11.5, 13.1, 16, 22.3] | AF[5,25] AM[5,25] MF[5,25] | N[6198];A[354];L[822];H[1077] |  | S -Bilirubiini |  | Serum |  | Bilirubin.total [Moles/volume] in Serum or Plasma |
-| 4490 | s-bil-kj | umol/l | umol/l | 4825 | 3815 | 93% | name+unit+values | 0 | [2.2, 3, 3, 3.7, 4, 4.8, 5.4, 6.8, 9] | AF[,5] AM[,5] MF[,5] | N[1074];A[139];H[1390] |  | S -Bilirubiinikonjugaatit |  | Serum | Conjugated | Bilirubin.conjugated [Moles/volume] in Serum or Plasma |
-| 4491 | s-inhibb | ng/l | ng/l | 1710 | 716 | 53% | name+unit+values | 4.74 | [18, 26.5, 39, 54, 72, 94, 123, 168, 237] |  | N[377];A[67];L[44];H[102] |  | S -Inhibiini B |  | Serum |  | Inhibin B [Mass/volume] in Serum or Plasma |
-| 4492 | s-inhibb |  |  | 1528 | 592 | 47% | name | 100 |  |  | N[441];A[31] | ABOVE 1%, BELOW 93% | S -Inhibiini B |  | Serum |  | Inhibin B [Mass/volume] in Serum or Plasma |
-| 4493 | s-insu | mu/l | mu/l | 8592 | 2370 | 97% | name+unit+values | 0 | [4, 7, 10.1, 14.2, 20.6, 31, 52, 79, 131] | AF[2,20] AM[2,20] MF[2,20] MM[2,20] | N[977];A[1418];L[112];H[471] |  | S -Insuliini |  | Serum |  | Insulin [Units/volume] in Serum or Plasma |
-| 4494 | s-prealb | g/l | g/l | 38178 | 14810 | 46% | name+unit+values | 0 | [0.09, 0.12, 0.16, 0.18, 0.2, 0.22, 0.24, 0.26, 0.29] | AF[0.2,0.4] AM[0.2,0.4] MF[0.23,0.37] MM[0.24,0.42] | N[3999];A[18369];L[356];H[6] |  | S -Prealbumiini |  | Serum |  | Prealbumin [Mass/volume] in Serum or Plasma |
-| 4495 | s-prealb | mg/l | mg/l | 41223 | 17176 | 50% | name+unit+values | 0 | [120, 155, 182, 203, 222, 239, 258, 279, 310] | AF[170,350] AM[200,390] MF[170,350] MM[200,390] | N[11483];A[6615];L[5698];H[448] |  | S -Prealbumiini |  | Serum |  | Prealbumin [Mass/volume] in Serum or Plasma |
-| 4496 | s-prealb |  |  | 3819 | 2209 | 5% | name | 100 |  | AF[170,350] AM[200,390] MF[0.23,0.37] | N[106];A[1196];L[2136] | BELOW 84% | S -Prealbumiini |  | Serum |  | Prealbumin [Mass/volume] in Serum or Plasma |
-| 4497 | s-prealbumiini | g/l | g/l | 597 | 463 | 48% | name+unit+values | 0 | [0.12, 0.15, 0.17, 0.19, 0.21, 0.23, 0.24, 0.26, 0.29] |  | N[67];A[258];L[23] |  |  |  | Serum |  | Prealbumin [Mass/volume] in Serum or Plasma |
-| 4498 | s-prealbumiini | mg/l | mg/l | 593 | 314 | 48% | name+unit+values | 0 | [116, 143, 162, 184, 200, 216, 234, 253, 295] |  | A[240] |  |  |  | Serum |  | Prealbumin [Mass/volume] in Serum or Plasma |
-| 4499 | se-bil | umol/l | umol/l | 526 | 266 | 84% | name+unit+values | 1.33 | [9, 13, 16, 20, 26, 36, 57, 118, 329] |  |  |  |  | Bilirubiini; -Bilirubiini | Secretion |  | Bilirubin.total [Moles/volume] in Body fluid |
-| 4500 | u-alb | mg/l | mg/l | 333366 | 104603 | 65% | name+unit+values | 0.23 | [3.4, 5, 6, 8, 12, 19.7, 36.6, 84, 276] | AF[0,25] AM[0,25] MF[0,25] MM[0,25] | N[46372];A[50064];H[38978] |  | U -Albumiini |  | Urine |  | Albumin [Mass/volume] in Urine |
-| 4501 | u-alb |  |  | 178361 | 80898 | 35% | name | 100 |  | AF[0,25] AM[0,25] MF[0,25] MM[0,25] | N[41951];A[572];AA[11];H[25] | NEG <1%, ABOVE <1%, BELOW 97% | U -Albumiini |  | Urine |  | Albumin [Mass/volume] in Urine |
-| 4502 | u-albumiini | mg/l | mg/l | 28827 | 17423 | 64% | name+unit+values | 0 | [4, 5, 6, 9, 12, 19, 32, 67, 199.5] | AF[0,25] AM[0,25] | N[8092];A[2713];H[1627] |  |  |  | Urine |  | Albumin [Mass/volume] in Urine |
-| 4503 | u-albumiini |  |  | 16275 | 12214 | 36% | name | 100 |  | AF[0,25] AM[0,25] | N[5091] | ABOVE <1%, BELOW 98% |  |  | Urine |  | Albumin [Mass/volume] in Urine |
-| 4504 | u-bil-o |  |  | 842 | 262 | 79% | name | 100 |  |  | N[126] | POS 2%, NEG 93% | U -Bilirubiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Bilirubin [Presence] in Urine |
+| 4480 | -fibrc |  |  | 132 | 132 | 100% | name | 100 |  |  |  |  |  |  |  |  | Fibrinogen [Mass/volume] in Plasma |
+| 4481 | -fibrillarin(ib) |  |  | 126 | 123 | 100% | name | 100 |  |  | N[30] |  |  |  |  |  | Fibrillarin Ab [Presence] in Serum by Immunoblot |
+| 4482 | -fishhyb |  |  | 174 | 164 | 78% | name | 100 |  |  |  |  |  |  |  |  | Chromosome analysis.interphase [Interpretation] by FISH |
+| 4483 | b-fidd-pt | mg/l | mg/l | 187 | 167 | 76% | name+unit+values | 0 | [0.19, 0.2, 0.3, 0.39, 0.5, 0.6, 0.82, 1.15, 2.16] | AF[0,0.49] AM[0,0.5] | N[33];A[87] |  |  |  | Blood |  | Fibrin D-dimer [Mass/volume] in Blood |
+| 4484 | b-fiddp | mg/l | mg/l | 777 | 704 | 86% | name+unit+values | 0 | [0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 1] |  | H[151] |  |  |  | Blood |  | Fibrin D-dimer [Mass/volume] in Blood |
+| 4485 | b-fiddp |  |  | 122 | 110 | 14% | name | 100 |  |  |  | NEG 18%, BELOW 70% |  |  | Blood |  | Fibrin D-dimer [Mass/volume] in Blood |
+| 4486 | b-fvfii-d |  |  | 765 | 704 | 94% | name | 100 |  |  | N[8] | POS 9%, NEG 71% |  |  | Blood | DNA test | Factor V Leiden and Factor II gene mutation panel - Blood by Molecular genetics method |
+| 4487 | bm-fish-mm |  |  | 127 | 110 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH |
+| 4488 | bm-fishmm |  |  | 147 | 130 | 84% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH |
+| 4489 | bm-fishvar |  |  | 149 | 141 | 100% | name | 100 |  |  | N[61] |  |  |  | Bone marrow |  | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH |
+| 4490 | fb-folat | nmol/l | nmol/l | 247 | 218 | 96% | name+unit+values | 0 | [116, 141, 164, 203, 256, 338, 384, 444, 579] | AF[150,] AM[150,] | N[247] |  |  |  | Fasting blood; Foreign body / implant |  | Folate [Moles/volume] in Blood --fasting |
+| 4491 | fev |  |  | 178 | 148 | 100% | name+values | 41.01 | [55, 62, 69, 72, 74, 75, 78, 80, 84] |  |  |  |  |  |  |  | FEV1/FVC |
+| 4492 | fev/brdil |  |  | 163 | 138 | 100% | name+values | 36.2 | [56, 64, 71, 75, 77, 79, 81, 83, 86] |  |  |  |  |  |  |  | FEV1/FVC --post bronchodilation |
+| 4493 | fev1 |  |  | 217 | 170 | 80% | name+values | 51.61 | [49, 59, 70, 74, 79, 84, 87, 93, 103] |  | N[37] |  |  |  |  |  | FEV1 measured/predicted |
+| 4494 | fev1/brdil |  |  | 163 | 138 | 100% | name+values | 36.2 | [54, 61, 73, 76, 82, 88, 91, 97, 106] |  |  |  |  |  |  |  | FEV1 measured/predicted --post bronchodilation |
+| 4495 | fibrillar |  |  | 466 | 436 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  | Fibrillarin Ab [Presence] in Serum |
+| 4496 | fish-dg |  |  | 519 | 421 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chromosome analysis.interphase [Interpretation] by FISH |
+| 4497 | fish-i-kll |  |  | 124 | 88 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chromosome analysis.interphase [Interpretation] by FISH |
+| 4498 | fish-i-mm |  |  | 220 | 192 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chromosome analysis.interphase [Interpretation] by FISH |
+| 4499 | fish-mrd |  |  | 229 | 54 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chromosome analysis.interphase [Interpretation] by FISH |
+| 4500 | fl-flag |  |  | 134 | 85 | 100% | name | 100 |  |  | A[24] | NEG 83% |  |  | Vaginal discharge |  | Trichomonas vaginalis [Presence] in Vaginal fluid by Light microscopy |
+| 4501 | fvc |  |  | 198 | 167 | 89% | name+values | 46.46 | [63, 73, 78, 82, 86, 91, 96, 101, 107] |  | N[20] |  |  |  |  |  | FVC measured/predicted |
+| 4502 | fvc/brdil |  |  | 163 | 138 | 100% | name+values | 36.2 | [68, 75, 81, 84, 87, 93, 96, 101, 106] |  |  |  |  |  |  |  | FVC measured/predicted --post bronchodilation |
+| 4503 | fyl |  |  | 297 | 74 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Fentanyl [Presence] in Urine |
+| 4504 | fyl10 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Fentanyl [Presence] in Urine |
+| 4505 | p-fibr. | g/l | g/l | 813 | 745 | 95% | name+unit+values | 0 | [2.1, 2.4, 2.7, 2.9, 3.2, 3.4, 3.7, 4.2, 5] | AF[2,4] | N[217];A[131];L[24];H[75] |  |  |  | Plasma |  | Fibrinogen [Mass/volume] in Plasma |
+| 4506 | p-fibrspr | g/l | g/l | 138 | 132 | 77% | name+unit+values | 0.72 | [2.7, 3.1, 3.4, 3.6, 3.8, 4, 4.2, 4.6, 5.3] | AF[1.8,4] | A[54] |  |  |  | Plasma |  | Fibrinogen [Mass/volume] in Plasma |
+| 4507 | p-fidd,tk |  |  | 296 | 261 | 100% | name+values | 5.07 | [0.15, 0.22, 0.27, 0.32, 0.4, 0.52, 0.68, 0.98, 1.56] |  |  | BELOW 4% |  |  | Plasma |  | Fibrin D-dimer [Mass/volume] in Plasma |
+| 4508 | p-fidd-hy | mg/l | mg/l | 119 | 114 | 66% | name+unit+values | 0 | [0.2, 0.22, 0.3, 0.36, 0.48, 0.6, 0.8, 1.1, 2.1] |  | A[33];H[12] |  |  |  | Plasma |  | Fibrin D-dimer [Mass/volume] in Plasma |
+| 4509 | p-fidd-lb | mg/l | mg/l | 808 | 613 | 93% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.7, 1, 1.7] |  | A[305] |  |  |  | Plasma |  | Fibrin D-dimer [Mass/volume] in Plasma |
+| 4510 | p-fiddpik | mg/l | mg/l | 310 | 275 | 70% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.33, 0.4, 0.49, 0.63, 0.84, 1.32] |  | N[6];A[92];H[29] |  |  |  | Plasma |  | Fibrin D-dimer [Mass/volume] in Plasma |
+| 4511 | p-fiddpik |  |  | 130 | 122 | 30% | name | 100 |  |  | N[14];A[7] | ABOVE 5%, BELOW 88% |  |  | Plasma |  | Fibrin D-dimer [Mass/volume] in Plasma |
+| 4512 | p-fs | s | s | 319 | 270 | 17% | name+unit+values | 0 | [28, 29, 31, 32, 33, 35, 37, 39, 46] |  |  |  |  |  | Plasma |  | aPTT [Time] in Plasma by Coagulation assay |
+| 4513 | p-fs |  |  | 1596 | 1324 | 83% | name | 100 |  |  | N[32] |  |  |  | Plasma |  | aPTT [Time] in Plasma by Coagulation assay |
+| 4514 | p-fsl | s | s | 1808 | 1477 | 95% | name+unit+values | 0 | [24, 25, 26, 26, 27, 28, 29, 31, 34] |  | N[9] |  |  |  | Plasma |  | aPTT.lupus sensitive [Time] in Plasma by Coagulation assay |
+| 4515 | p-fsl/fs |  |  | 1900 | 1514 | 100% | name+values | 83.42 | [0.93, 0.98, 1.01, 1.03, 1.06, 1.1, 1.14, 1.19, 1.27] |  | N[33] |  |  |  | Plasma |  | aPTT.lupus sensitive/aPTT [Ratio] in Plasma by Coagulation assay |
+| 4516 | p-fviii. | % | % | 28772 | 11058 | 93% | name+unit+values | 0 | [100, 128, 149, 171, 193, 217, 246, 283, 344] | AF[60,160] AM[60,160] MF[60,160] MM[60,160] | N[3856];A[9842];L[238];H[9486] |  |  |  | Plasma |  | Coagulation factor VIII activity actual/normal [Relative activity] in Plasma |
+| 4517 | p-fviii. |  |  | 2054 | 1133 | 7% | name+values | 76.24 | [102, 122, 137, 154, 170, 188, 206, 229, 275] | AF[60,160] AM[60,160] MF[60,160] | N[575];A[195];L[6];H[342] | ABOVE 10%, BELOW <1% |  |  | Plasma |  | Coagulation factor VIII activity actual/normal [Relative activity] in Plasma |
+| 4518 | p-fviiikr | % | % | 123 | 28 | 71% | name+unit | 0 |  |  | N[106] |  |  |  | Plasma |  | Coagulation factor VIII activity actual/normal [Relative activity] in Plasma by Chromogenic method |
+| 4519 | p-fviiit | % | % | 361 | 145 | 90% | name+unit+values | 0 | [17, 39, 57, 87, 109, 132, 147, 189, 227] |  | A[207] |  |  |  | Plasma |  | Coagulation factor VIII activity actual/normal [Relative activity] in Plasma |
+| 4520 | p-fxiii. | % | % | 814 | 746 | 97% | name+unit+values | 0 | [69, 81, 90, 100, 110, 120, 130, 139, 147] | AF[76,156] | N[250];A[88];L[44];H[17] |  |  |  | Plasma |  | Coagulation factor XIII activity actual/normal [Relative activity] in Plasma |
+| 4521 | pt-fib-4 |  |  | 12780 | 9829 | 100% | name+values | 2.62 | [0.55, 0.75, 0.91, 1.06, 1.21, 1.39, 1.6, 1.9, 2.38] | AF[,2.67] AM[,2.67] | N[5297];A[256];H[426] |  |  |  | Patient |  | Fibrosis-4 index |
+| 4522 | pt-fibrosis-4 |  |  | 198 | 158 | 100% | name+values | 1.01 | [0.6, 0.76, 0.86, 0.98, 1.2, 1.39, 1.71, 2.22, 3.27] |  | A[17];H[12] |  |  |  | Patient |  | Fibrosis-4 index |
+| 4523 | pt-fvsirod |  |  | 441 | 332 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
+| 4524 | pt-fvspdo6 |  |  | 226 | 150 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
+| 4525 | pt-fvspid |  |  | 451 | 244 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
+| 4526 | pt-fvspidl |  |  | 4655 | 3420 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
+| 4527 | s-fibrilla | u/ml | u/ml | 150 | 147 | 55% | name+unit+values | 0 | [1, 1, 1, 1, 1, 2, 2, 2, 3] | AF[,7] | A[6] |  |  |  | Serum |  | Fibrillarin Ab [Units/volume] in Serum |
+| 4528 | s-fibrilla |  |  | 124 | 122 | 45% | name | 100 |  |  |  |  |  |  | Serum |  | Fibrillarin Ab in Serum |
+| 4529 | s-qfevcf |  |  | 211 | 191 | 100% | name | 100 |  |  |  | BELOW 97% |  |  | Serum |  | Coxiella burnetii Ab [Titer] in Serum by Complement fixation |
+| 4530 | u-fyl |  |  | 145 | 12 | 100% | name | 100 |  |  |  | NEG 100% |  |  | Urine |  | Fentanyl [Presence] in Urine |
 

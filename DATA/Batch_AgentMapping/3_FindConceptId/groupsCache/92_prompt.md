@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,101 +142,168 @@ Here is group 92.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 3,902,940 |
-| 3016701 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 13,640 |
-| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 1.000 | 38,093,470 |
-| 21492888 | Glucose tolerance 2 hours gestational panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
-| 43054914 | Glucose tolerance 2 hours panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
-| 3019047 | Glucose [Moles/volume] in Serum or Plasma --2.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.971 | 0 |
-| 3034101 | Glucose [Moles/volume] in Serum or Plasma --2.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.970 | 0 |
-| 3030753 | Glucose tolerance 3 hours gestational panel - Serum or Plasma | LOINC | TRUE |  | 0.968 | 7,100 |
-| 3006520 | Glucose [Moles/volume] in Serum or Plasma --2.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.965 | 0 |
-| 3012413 | Glucose [Moles/volume] in Serum or Plasma --2 hours post meal | LOINC | TRUE | mmol/L | 0.955 | 0 |
-| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.955 | 0 |
-| 3015024 | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mmol/L | 0.949 | 14,270 |
-| 40757389 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose insulin IV | LOINC | TRUE | mmol/L | 0.948 | 0 |
-| 3030997 | Glucose tolerance 3 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.948 | 0 |
-| 3009154 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.947 | 0 |
-| 3026300 | Glucose [Mass/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mg/L | 0.947 | 435,380 |
-| 3017538 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.946 | 17,160 |
-| 1002388 | Glucose tolerance and insulin sensitivity 2 hour panel - Serum or Plasma | LOINC | TRUE |  | 0.946 | 0 |
-| 3003169 | Glucose tolerance 2 hours gestational panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.945 | 71,900 |
-| 3029335 | Glucose tolerance 4 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.944 | 0 |
-| 3030737 | Glucose tolerance 5 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.942 | 0 |
-| 3029596 | Glucose tolerance 6 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
-| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.920 | 1,504,690 |
-| 3030783 | Glucose tolerance gestational panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.913 | 0 |
-| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.912 | 0 |
-| 3018251 | Fasting glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.911 | 622,780 |
-| 3042469 | Glucose [Moles/volume] in Serum or Plasma --pre-meal | LOINC | TRUE | mmol/L | 0.902 | 0 |
-| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.901 | 0 |
-| 3007821 | Glucose [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.895 | 30,130 |
-| 3007308 | Glucose [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.895 | 0 |
-| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.894 | 98,080 |
-| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.894 | 14,910 |
-| 3048522 | Glucose [Moles/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | mmol/L | 0.889 | 0 |
-| 3043536 | Glucose [Moles/volume] in Serum or Plasma --12 AM specimen | LOINC | TRUE | mmol/L | 0.889 | 0 |
-| 46236950 | Fasting glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.885 | 0 |
-| 3019474 | Glucose [Mass/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mg/L | 0.885 | 0 |
-| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.882 | 19,218,720 |
-| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 22,960 |
-| 3025791 | Fasting glucose [Presence] in Urine | LOINC | TRUE |  | 0.876 | 3,060 |
-| 3000483 | Glucose [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.871 | 61,133,820 |
-| 46235168 | Fasting glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.870 | 0 |
-| 37020480 | Glucose post glucagon stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.866 | 0 |
-| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.852 | 3,683,640 |
-| 645854 | Glucose [Measurement] in Urine | LOINC | FALSE |  | 0.846 | 0 |
-| 3028016 | Galactose [Presence] in Urine | LOINC | TRUE |  | 0.841 | 0 |
-| 3006893 | Glucose [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.841 | 29,300 |
-| 3039379 | Sucrose [Presence] in Urine | LOINC | TRUE |  | 0.834 | 0 |
-| 3020399 | Glucose [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.830 | 12,905,940 |
-| 3040980 | Glucose [Presence] in Stool | LOINC | TRUE |  | 0.816 | 0 |
-| 3004684 | Galactose [Presence] in Blood | LOINC | TRUE |  | 0.783 | 0 |
-| 3050957 | Infectious diseases newborn screening panel | LOINC | TRUE |  | 0.779 | 0 |
-| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.770 | 3,340 |
-| 3044915 | Carbohydrates [Presence] in Specimen | LOINC | TRUE |  | 0.737 | 0 |
-| 3966606 | Prenatal hepatitis B and C panel - Serum or Plasma | LOINC | TRUE |  | 0.729 | 0 |
-| 1761394 | Routine prenatal assessment panel | LOINC | TRUE |  | 0.721 | 0 |
-| 646145 | Sexually transmitted blood borne infections panel - Serum by Immunoassay | LOINC | FALSE |  | 0.714 | 0 |
-| 3029318 | Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma | LOINC | TRUE |  | 0.712 | 44,370 |
-| 3050129 | First trimester maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.711 | 7,160 |
-| 40760813 | Infectious diseases newborn screen interpretation | LOINC | TRUE |  | 0.708 | 0 |
-| 3006773 | TORCH 1996 panel - Serum | LOINC | TRUE |  | 0.702 | 0 |
-| 3030572 | Parvovirus B19 IgG and IgM panel - Serum | LOINC | TRUE |  | 0.700 | 2,090 |
-| 3049518 | Second trimester penta maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.698 | 1,300 |
+| 3022756 | Ceruloplasmin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 426,670 |
+| 3014702 | Chromogranin A [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 26,030 |
+| 3014345 | clomiPRAMINE [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3000081 | cloZAPine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3008832 | Norclozapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3025911 | Cotinine [Mass/volume] in Urine | LOINC | TRUE | ug/L | 1.000 | 148,680 |
+| 3030366 | Cystatin C [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 680,530 |
+| 3017821 | Norclomipramine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3040370 | OLANZapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 40758705 | QUEtiapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3020765 | clomiPRAMINE+Norclomipramine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.944 | 0 |
+| 3004511 | QUEtiapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.939 | 2,220 |
+| 3021494 | OLANZapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.935 | 7,660 |
+| 3013751 | cloZAPine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.933 | 44,920 |
+| 3006407 | Chromogranin A [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.932 | 65,850 |
+| 3002960 | cloZAPine+Norclozapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.932 | 0 |
+| 3034523 | Norclomipramine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.927 | 2,090 |
+| 3017249 | clomiPRAMINE [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.926 | 2,700 |
+| 3028297 | Cotinine [Mass/volume] in Specimen | LOINC | TRUE | mg/L | 0.922 | 1,020 |
+| 3012984 | Norclozapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.921 | 35,440 |
+| 37175300 | Cotinine mass concentration in urine | SNOMED | TRUE |  | 0.912 | 0 |
+| 40763352 | clomiPRAMINE [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.912 | 0 |
+| 40763353 | cloZAPine [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.912 | 0 |
+| 3045730 | Cotinine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.912 | 84,800 |
+| 3052662 | Ceruloplasmin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.910 | 0 |
+| 40763387 | QUEtiapine [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.909 | 0 |
+| 40763377 | Norclomipramine [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.908 | 0 |
+| 3006028 | Cotinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.907 | 164,920 |
+| 3015504 | Ceruloplasmin [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.906 | 0 |
+| 3030802 | Norclozapine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.905 | 0 |
+| 3022165 | Nortrimipramine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.903 | 0 |
+| 40763000 | Norclomipramine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.901 | 0 |
+| 3020789 | clomiPRAMINE [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.900 | 0 |
+| 3026025 | Cotinine cutoff [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.897 | 1,170 |
+| 40763380 | OLANZapine [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.897 | 0 |
+| 40763023 | QUEtiapine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.895 | 0 |
+| 3020043 | Norcitalopram [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.894 | 0 |
+| 37155455 | Copeptin molar concentration in serum | SNOMED | TRUE |  | 0.892 | 0 |
+| 649561 | Cotinine [Measurement] in Urine | LOINC | FALSE |  | 0.888 | 0 |
+| 3029389 | cloZAPine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.888 | 0 |
+| 43055646 | Cotinine [Mass/volume] in Urine by Screen method | LOINC | TRUE | ug/L | 0.887 | 0 |
+| 3051083 | Cystatin C [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.886 | 1,190 |
+| 3045820 | Cotinine/Creatinine [Mass Ratio] in Urine | LOINC | TRUE | /10*9 | 0.885 | 0 |
+| 44816827 | QUEtiapine [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.885 | 0 |
+| 3014626 | cloZAPine [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.883 | 1,050 |
+| 46236482 | Norcotinine [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.882 | 3,680 |
+| 3009237 | Chromogranin A [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [arb'U]/L | 0.882 | 7,790 |
+| 37169095 | Copeptin molar concentration in plasma | SNOMED | TRUE |  | 0.881 | 0 |
+| 3000310 | cloZAPine+Norclozapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.881 | 9,400 |
+| 645619 | QUEtiapine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.880 | 0 |
+| 3026926 | Nortriptyline [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.880 | 0 |
+| 645421 | cloZAPine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.878 | 0 |
+| 37151702 | Chromogranin A molar concentration in serum | SNOMED | TRUE |  | 0.875 | 0 |
+| 3006872 | clomiPRAMINE+Norclomipramine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.874 | 10,180 |
+| 645478 | OLANZapine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.874 | 0 |
+| 44816849 | clomiPRAMINE [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.874 | 0 |
+| 3029321 | OLANZapine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.873 | 0 |
+| 40762949 | clomiPRAMINE [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.870 | 0 |
+| 645212 | Chromogranin A [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.870 | 0 |
+| 646836 | clomiPRAMINE [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.867 | 0 |
+| 44786740 | Norolanzapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.866 | 0 |
+| 3020208 | cloZAPine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.865 | 1,790 |
+| 3036995 | clomiPRAMINE [Mass/volume] in Serum or Plasma by Screen method | LOINC | TRUE | mg/L | 0.865 | 0 |
+| 37172763 | Chromogranin A molar concentration in plasma | SNOMED | TRUE |  | 0.862 | 0 |
+| 40763001 | Norclomipramine [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.861 | 0 |
+| 3033990 | Norclomipramine [Mass/volume] in Serum or Plasma by Screen method | LOINC | TRUE | ug/L | 0.861 | 0 |
+| 37208599 | Cystatin C mass concentration in plasma | SNOMED | TRUE |  | 0.857 | 0 |
+| 646159 | Norclozapine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.856 | 0 |
+| 40758658 | Clopenthixol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.855 | 0 |
+| 3040639 | Cocaine [Presence] in Specimen | LOINC | TRUE |  | 0.855 | 35,110 |
+| 3016879 | Cocaine [Presence] in Urine | LOINC | TRUE |  | 0.854 | 14,571,980 |
+| 3012965 | Cystine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.853 | 1,120 |
+| 3001122 | Ferritin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.851 | 17,170,840 |
+| 37208600 | Cystatin C mass concentration in serum | SNOMED | TRUE |  | 0.850 | 0 |
+| 3965241 | Ceruloplasmin [Mass/volume] in 24 hour Urine | LOINC | TRUE | g/L | 0.850 | 0 |
+| 37473900 | Chromogranin A mass concentration in serum | SNOMED | FALSE |  | 0.849 | 0 |
+| 3022890 | Cocaine [Presence] in Blood | LOINC | TRUE |  | 0.849 | 21,010 |
+| 3010687 | Cocaine [Presence] in Unknown substance | LOINC | TRUE |  | 0.848 | 0 |
+| 40763024 | QUEtiapine [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.843 | 0 |
+| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.843 | 409,586,930 |
+| 3004789 | Transferrin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.842 | 7,008,090 |
+| 3051957 | Ceruloplasmin [Mass/volume] in DBS | LOINC | TRUE | ng/L | 0.840 | 0 |
+| 40762332 | Chromogranin A [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.840 | 0 |
+| 40763164 | OLANZapine [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.840 | 0 |
+| 1092446 | QUEtiapine [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.839 | 0 |
+| 3027126 | Copper [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.838 | 302,810 |
+| 40757511 | Cystatin C [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.837 | 0 |
+| 40763006 | OLANZapine [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.836 | 0 |
+| 3041066 | Chromogranin A [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.835 | 0 |
+| 3040880 | Ceruloplasmin actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.835 | 0 |
+| 3002400 | Iron [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.831 | 16,730,830 |
+| 3026603 | Cystine+Cysteine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.830 | 0 |
+| 37163397 | Chromogranin B molar concentration in serum | SNOMED | TRUE |  | 0.826 | 0 |
+| 37173165 | 6-Thioguanine nucleotide mass concentration in plasma | SNOMED | TRUE |  | 0.820 | 0 |
+| 3027159 | OXcarbazepine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.818 | 0 |
+| 3052944 | ARIPiprazole [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 0.815 | 0 |
+| 37171532 | Quetiapine mass concentration in serum | SNOMED | TRUE |  | 0.812 | 0 |
+| 3005335 | Cystine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.812 | 30,050 |
+| 3043838 | 6-Thioguanine [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.810 | 1,970 |
+| 3020900 | Cysteine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.809 | 0 |
+| 37172964 | 6-TGN (thioguanine nucleotide) molar concentration in red blood cells | SNOMED | TRUE |  | 0.800 | 0 |
+| 3045483 | Thioguanine [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.797 | 0 |
+| 3013632 | Cocaine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.797 | 25,400 |
+| 44809312 | 6-thioguanine nucleotide level | SNOMED | TRUE |  | 0.791 | 0 |
+| 3044221 | Cocaine [Presence] in Hair | LOINC | TRUE |  | 0.790 | 0 |
+| 3027923 | C peptide [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.784 | 25,620 |
+| 3039801 | Cocaine [Presence] in Meconium | LOINC | TRUE |  | 0.782 | 7,480 |
+| 3030951 | 6-Thioguanine [Entitic substance] in Red Blood Cells | LOINC | TRUE |  | 0.781 | 39,640 |
+| 3051180 | Cocaine [Presence] in Gastric fluid | LOINC | TRUE |  | 0.770 | 0 |
+| 37170240 | Thioguanine mass concentration in plasma | SNOMED | TRUE |  | 0.768 | 0 |
+| 44804921 | Thioguanine measurement | SNOMED | TRUE |  | 0.766 | 0 |
+| 1988947 | Procalcitonin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.765 | 0 |
+| 3014076 | Cocaine [Presence] in Unknown substance by Confirmatory method | LOINC | TRUE |  | 0.763 | 0 |
+| 3020512 | Cocaine [Presence] in Unknown substance by Screen method | LOINC | TRUE |  | 0.752 | 0 |
+| 44812020 | Red blood cell 6-thioguanine nucleotides measurement | SNOMED | TRUE |  | 0.751 | 0 |
+| 3020080 | Proinsulin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.746 | 14,800 |
+| 3034858 | Corticotropin releasing hormone [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.745 | 0 |
+| 37173434 | 6-Methylmercaptopurine/6-thioguanine molar concentration ratio in red blood cells | SNOMED | TRUE |  | 0.741 | 0 |
+| 3016724 | Homocysteine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.737 | 1,050,440 |
+| 3036481 | Cortisol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.735 | 59,840 |
+| 3009340 | Metanephrine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.733 | 11,300 |
+| 3024303 | Vasopressin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.732 | 14,800 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4211 | fp-glukoosi,paastonäyte | mmol/l | mmol/l | 17656 | 11988 | 100% | name+unit+values | 0 | [5.1, 5.4, 5.5, 5.7, 5.9, 6.1, 6.4, 6.8, 7.6] | AF[4,6] | N[10133];L[15];H[7508] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --fasting |
-| 4212 | glukoosi(hoitaja) | mmol/l | mmol/l | 976 | 112 | 90% | name+unit+values | 0 | [5.5, 6, 6.4, 6.8, 7.3, 8.1, 9.1, 10.5, 13.5] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
-| 4213 | glukoosi(kval) | estimate | estimate | 2638 | 1690 | 83% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1411] |  |  |  |  |  | Glucose [Presence] |
-| 4214 | glukoosi(kval) |  |  | 531 | 383 | 17% | name+values | 51.6 | [1, 1, 3, 3, 3, 3, 3, 3, 3] |  | N[167] | POS 48%, NEG 32% |  |  |  |  | Glucose [Presence] |
-| 4215 | glukoosi(päiv.hoitaja) |  |  | 643 | 392 | 92% | name+values | 3.58 | [4.8, 5.3, 5.6, 6, 6.5, 7.2, 8.1, 9.3, 12.5] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
-| 4216 | glukoosi,koneveri | mmol/l | mmol/l | 504 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
-| 4217 | glukoosi,vieritutkimus |  |  | 509 | 378 | 100% | name+values | 0.39 | [5.2, 5.7, 6.1, 6.5, 7.3, 8.1, 8.9, 10.6, 13.3] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
-| 4218 | glukoosi-koe,oraalinen,raskaudenaikainen |  |  | 695 | 414 | 100% | name | 100 |  |  |  |  |  |  |  |  | Glucose tolerance 2 hours gestational panel - Serum or Plasma |
-| 4219 | glukoosi-koe,oraalinenlyhyt |  |  | 652 | 492 | 100% | name | 100 |  |  |  |  |  |  |  |  | Glucose tolerance 2 hours panel - Serum or Plasma |
-| 4220 | glukoosikoe,oraalinenraskaudenaikainen |  |  | 597 | 413 | 100% | name | 100 |  |  |  |  |  |  |  |  | Glucose tolerance 2 hours gestational panel - Serum or Plasma |
-| 4221 | glukoosinpikamittaus | 1 | 1 | 987 | 427 | 69% | name+unit+values | 0 | [5.4, 5.8, 6.2, 6.7, 7.3, 8.1, 8.9, 10.1, 11.4] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
-| 4222 | p-glukoosirasitus,120minnäyte | mmol/l | mmol/l | 610 | 556 | 95% | name+unit+values | 0 | [4.7, 5.2, 5.6, 6.1, 6.6, 7.2, 7.9, 8.7, 10.2] |  | N[40] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
-| 4223 | pt-gluk-r |  |  | 15093 | 8338 | 100% | name | 100 |  |  | N[357] |  |  | Glukoosi (rasitus) | Patient | Exercise / functional test | Glucose tolerance panel - Serum or Plasma |
-| 4224 | pt-gluk-r1 |  |  | 74325 | 44050 | 99% | name | 99.94 |  | AF[0,6.4] | N[5154];A[66] |  | Pt-Glukoosi-koe, oraalinen, lyhyt |  | Patient |  | Glucose tolerance 2 hours panel - Serum or Plasma |
-| 4225 | pt-gluk-r6 |  |  | 23944 | 12807 | 98% | name | 100 |  |  | N[871] |  | Pt-Glukoosi-koe, oraalinen, raskaudenaikainen |  | Patient |  | Glucose tolerance 2 hours gestational panel - Serum or Plasma |
-| 4226 | pt-glukoosi-koe,oraalinen,lyhyt |  |  | 1626 | 1310 | 100% | name | 100 |  |  | N[112] |  |  |  | Patient |  | Glucose tolerance 2 hours panel - Serum or Plasma |
-| 4227 | pt-glukoosi-koe,oraalinen,lyhyt,(0h,2h) |  |  | 857 | 682 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance 2 hours panel - Serum or Plasma |
-| 4228 | pt-glukoosi-koe,oraalinen,lyhyt,0ja2h-näyte |  |  | 545 | 422 | 100% | name | 100 |  |  | N[48] |  |  |  | Patient |  | Glucose tolerance 2 hours panel - Serum or Plasma |
-| 4229 | pt-glukoosi-koe,oraalinen,lyhyt,raskaudenaikainen |  |  | 656 | 360 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance 2 hours gestational panel - Serum or Plasma |
-| 4230 | pt-glukoosikoe |  |  | 664 | 404 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance panel - Serum or Plasma |
-| 4231 | pt-glukoosikoe,oraalinen,lyhyt(0,1,2h) |  |  | 1213 | 712 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance 2 hours panel - Serum or Plasma |
-| 4232 | pt-glukoosikoe,oraalinen,lyhyt(0,2h) |  |  | 1304 | 1007 | 100% | name | 100 |  |  | N[355] |  |  |  | Patient |  | Glucose tolerance 2 hours panel - Serum or Plasma |
-| 4233 | s-infektioseulonta,raskaudenaikainen |  |  | 663 | 590 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Prenatal infectious disease screening panel - Serum |
-| 4234 | u-gluk-o | estimate | estimate | 207251 | 58411 | 23% | name+unit+values | 1.09 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  | N[14378];A[9978] | POS 12% | U -Glukoosi (kval) |  | Urine | Qualitative test (also semi-quantitative) | Glucose [Presence] in Urine |
-| 4235 | u-gluk-o | form | form | 842 | 483 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AM[0,0] | N[783] |  | U -Glukoosi (kval) |  | Urine | Qualitative test (also semi-quantitative) | Glucose [Presence] in Urine |
-| 4236 | u-gluk-o |  |  | 694624 | 197427 | 77% | name | 100 |  | AF[0,0] AM[0,0] MM[0,0] | N[159570];A[21860] | POS 7%, NEG 90% | U -Glukoosi (kval) |  | Urine | Qualitative test (also semi-quantitative) | Glucose [Presence] in Urine |
-| 4237 | u-glukoosi(kval) | estimate | estimate | 23839 | 11828 | 24% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[200] |  |  |  | Urine |  | Glucose [Presence] in Urine |
-| 4238 | u-glukoosi(kval) |  |  | 74992 | 33383 | 76% | name+values | 92.18 | [1, 2, 3, 3, 3, 3, 3, 3, 3] |  | N[11099];A[3656] | POS 20%, NEG 79% |  |  | Urine |  | Glucose [Presence] in Urine |
-| 4239 | u-glukoosi,kval |  |  | 1712 | 932 | 100% | name | 100 |  |  | N[181];A[221] | POS 13%, NEG 86% |  |  | Urine |  | Glucose [Presence] in Urine |
-| 4240 | u-glukoosiosoitus |  |  | 626 | 338 | 100% | name | 100 |  |  | N[340] | NEG 79% |  |  | Urine |  | Glucose [Presence] in Urine |
+| 4185 | b-tioguaniini | pmol/02ml | pmol/02ml | 189 | 116 | 81% | name+unit+values | 0 | [92, 118, 133, 151, 194, 213, 245, 295, 358] |  |  |  |  |  | Blood |  | 6-Thioguanine [Moles/volume] in Blood |
+| 4186 | fp-cga | nmol/l | nmol/l | 10783 | 3352 | 95% | name+unit+values | 0.04 | [0.7, 1, 1.7, 2.2, 2.7, 3.4, 4.4, 7.5, 18.1] | AF[,3] AM[,3] MM[,3] | N[2820];A[4233];H[1292] |  | fP-Kromograniini A |  | Fasting plasma |  | Chromogranin A [Moles/volume] in Serum or Plasma --fasting |
+| 4187 | fp-cga |  |  | 621 | 405 | 5% | name+values | 76.97 | [1.9, 2.3, 2.5, 2.9, 3.1, 3.7, 4.5, 5.8, 8] | AF[,3] AM[,3] | N[82];A[133];H[19] | BELOW 39% | fP-Kromograniini A |  | Fasting plasma |  | Chromogranin A [Moles/volume] in Serum or Plasma --fasting |
+| 4188 | fp-kromograniinia | nmol/l | nmol/l | 142 | 65 | 100% | name+unit+values | 0.7 | [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.4, 2.8, 5.1] |  | A[36] |  |  |  | Fasting plasma |  | Chromogranin A [Moles/volume] in Serum or Plasma --fasting |
+| 4189 | fs-cga | nmol/l | nmol/l | 6435 | 1973 | 95% | name+unit+values | 0.22 | [0.7, 0.9, 1.2, 1.4, 1.9, 2.5, 3.4, 5.3, 12.9] | AF[,2.1] AM[,2.1] | N[169];A[2483];H[159] |  | fS-Kromograniini A |  | Fasting serum |  | Chromogranin A [Moles/volume] in Serum or Plasma --fasting |
+| 4190 | fs-cga |  |  | 333 | 235 | 5% | name+values | 32.13 | [1, 1, 1, 1.2, 2, 2.1, 3.2, 4.7, 10.5] | AF[,2.1] AM[,2.1] | A[89] | BELOW 4% | fS-Kromograniini A |  | Fasting serum |  | Chromogranin A [Moles/volume] in Serum or Plasma --fasting |
+| 4191 | fs-kromograniinia | nmol/l | nmol/l | 325 | 161 | 96% | name+unit+values | 0 | [0.9, 1.1, 1.3, 1.5, 1.8, 2.1, 3.1, 5, 9.1] |  | A[127] |  |  |  | Fasting serum |  | Chromogranin A [Moles/volume] in Serum or Plasma --fasting |
+| 4192 | klotsapiini | nmol/l | nmol/l | 899 | 190 | 92% | name+unit+values | 0 | [659, 877, 1078, 1293, 1446, 1615, 1817, 2072, 2466] | AF[1100,1800] | N[19];A[552] |  |  |  |  |  | Clozapine [Moles/volume] in Serum or Plasma |
+| 4193 | kokaiini |  |  | 205 | 118 | 100% | name | 100 |  |  | N[8] | NEG 94% |  |  |  |  | Cocaine [Presence] |
+| 4194 | kromograniinia | nmol/l | nmol/l | 302 | 132 | 96% | name+unit+values | 0 | [0.7, 0.9, 1.1, 1.4, 1.6, 2.1, 2.9, 5.3, 12.1] |  | A[120] |  |  |  |  |  | Chromogranin A [Moles/volume] in Serum or Plasma |
+| 4195 | p-kopept | pmol/l | pmol/l | 951 | 747 | 82% | name+unit+values | 0 | [1.99, 2.6, 3.2, 3.87, 4.9, 7.04, 10.5, 16, 33.2] | AF[0.8,28.2] AM[0.8,28.2] | N[148];A[32];H[29] |  | P -Kopeptiini |  | Plasma |  | Copeptin [Moles/volume] in Serum or Plasma |
+| 4196 | p-kopept |  |  | 211 | 192 | 18% | name+values | 36.97 | [1.86, 2.2, 2.6, 2.9, 3.4, 4.5, 6.19, 8.3, 14] |  | N[14];A[6] | BELOW 24% | P -Kopeptiini |  | Plasma |  | Copeptin [Moles/volume] in Serum or Plasma |
+| 4197 | p-kysc | mg/l | mg/l | 61163 | 13671 | 100% | name+unit+values | 0.03 | [0.85, 0.97, 1.09, 1.23, 1.41, 1.63, 1.92, 2.33, 3.11] | AF[0,1.2] AM[0,1.2] MF[0,1] MM[0,1] | N[6631];A[21864];H[20279] |  | P -Kystatiini C |  | Plasma |  | Cystatin C [Mass/volume] in Serum or Plasma |
+| 4198 | p-kysc |  |  | 233 | 201 | 0% | name | 100 |  | AF[0,1.2] AM[0,1.4] MF[,1.2] MM[,1.2] | N[8];A[10];L[6] | BELOW 3% | P -Kystatiini C |  | Plasma |  | Cystatin C [Mass/volume] in Serum or Plasma |
+| 4199 | p-kystatiinic | mg/l | mg/l | 1074 | 682 | 98% | name+unit+values | 0 | [0.9, 1.01, 1.13, 1.25, 1.44, 1.63, 1.9, 2.39, 3.13] | AF[0,1.2] AM[0,1.2] | N[23];A[720];H[26] |  |  |  | Plasma |  | Cystatin C [Mass/volume] in Serum or Plasma |
+| 4200 | s-kerulo | g/l | g/l | 1618 | 1533 | 37% | name+unit+values | 0.31 | [0.2, 0.23, 0.24, 0.26, 0.27, 0.29, 0.3, 0.32, 0.35] | AF[0.16,0.45] AM[0.22,0.48] | N[239];A[418] |  | S -Keruloplasmiini |  | Serum |  | Ceruloplasmin [Mass/volume] in Serum or Plasma |
+| 4201 | s-kerulo | mg/l | mg/l | 2336 | 2202 | 54% | name+unit+values | 0.17 | [205, 235, 253, 272, 292, 310, 329, 354, 392] | AF[200,600] AM[200,600] MF[200,600] MM[200,600] | N[862];A[100];L[38];H[9] |  | S -Keruloplasmiini |  | Serum |  | Ceruloplasmin [Mass/volume] in Serum or Plasma |
+| 4202 | s-kerulo |  |  | 383 | 350 | 9% | name+values | 15.4 | [0.21, 0.23, 0.24, 0.26, 0.28, 0.31, 0.37, 216, 267] | AF[0.27,0.61] AM[0.22,0.48] | A[132] |  | S -Keruloplasmiini |  | Serum |  | Ceruloplasmin [Mass/volume] in Serum or Plasma |
+| 4203 | s-ketiap | nmol/l | nmol/l | 721 | 439 | 74% | name+unit+values | 0 | [92, 168, 246, 330, 416, 519, 660, 889, 1343] | AF[260,1300] AM[260,1300] | N[95];A[167];L[73];H[27] |  | S -Ketiapiini |  | Serum |  | Quetiapine [Moles/volume] in Serum or Plasma |
+| 4204 | s-ketiap |  |  | 259 | 133 | 26% | name+values | 22.39 | [87, 139, 223, 303, 425, 491, 592, 820, 1315] | AF[260,1300] AM[260,1300] | A[64] | BELOW 9% | S -Ketiapiini |  | Serum |  | Quetiapine [Moles/volume] in Serum or Plasma |
+| 4205 | s-klopi | nmol/l | nmol/l | 168 | 66 | 68% | name+unit+values | 0 | [115, 172, 248, 308, 343, 374, 430, 553, 766] |  | N[44] |  | S -Klomipramiini |  | Serum |  | Clomipramine [Moles/volume] in Serum or Plasma |
+| 4206 | s-klotsa | nmol/l | nmol/l | 44279 | 2760 | 66% | name+unit+values | 0.07 | [582, 865, 1092, 1310, 1517, 1734, 1981, 2300, 2780] | AF[1100,1800] AM[1100,1800] | N[9759];A[5066];L[1480];H[1742] |  | S -Klotsapiini |  | Serum |  | Clozapine [Moles/volume] in Serum or Plasma |
+| 4207 | s-klotsa | umol/l | umol/l | 10936 | 1193 | 16% | name+unit+values | 0 | [0.5, 0.7, 0.9, 1.1, 1.3, 1.5, 1.8, 2, 2.5] | AF[1.1,1.8] AM[1.1,1.8] | N[587];A[5554];L[186];H[81];HH[6] |  | S -Klotsapiini |  | Serum |  | Clozapine [Moles/volume] in Serum or Plasma |
+| 4208 | s-klotsa |  |  | 11944 | 1582 | 18% | name | 100 |  | AF[1.1,1.8] AM[1.1,1.8] | N[140];A[292];L[28] | BELOW 5% | S -Klotsapiini |  | Serum |  | Clozapine [Moles/volume] in Serum or Plasma |
+| 4209 | s-klotsapiini | nmol/l | nmol/l | 2618 | 476 | 85% | name+unit+values | 0 | [643, 919, 1160, 1366, 1555, 1771, 2020, 2340, 2890] | AF[1100,1800] AM[1100,1800] | N[198];A[1093];L[109];H[166] |  |  |  | Serum |  | Clozapine [Moles/volume] in Serum or Plasma |
+| 4210 | s-klotsapiini | umol/l | umol/l | 267 | 120 | 9% | name+unit+values | 0 | [0.8, 1.1, 1.3, 1.4, 1.6, 1.7, 2, 2.3, 3] |  | A[149] |  |  |  | Serum |  | Clozapine [Moles/volume] in Serum or Plasma |
+| 4211 | s-klotsapiini |  |  | 189 | 122 | 6% | name | 100 |  | AF[1100,1800] AM[1100,1800] | A[25] | BELOW 15% |  |  | Serum |  | Clozapine [Moles/volume] in Serum or Plasma |
+| 4212 | s-kopept | pmol/l | pmol/l | 431 | 328 | 78% | name+unit+values | 0.46 | [1.9, 2.4, 3.1, 3.7, 4.8, 6.3, 9.2, 14.8, 34.8] |  | N[16] |  | S -Kopeptiini |  | Serum |  | Copeptin [Moles/volume] in Serum or Plasma |
+| 4213 | s-kopept |  |  | 125 | 99 | 22% | name | 76.8 |  |  | N[18] | BELOW 25% | S -Kopeptiini |  | Serum |  | Copeptin [Moles/volume] in Serum or Plasma |
+| 4214 | s-kysc | mg/l | mg/l | 6022 | 2783 | 87% | name+unit+values | 0 | [0.81, 0.89, 0.97, 1.06, 1.17, 1.31, 1.51, 1.8, 2.32] | AF[0.62,1.11] AM[0.61,1.2] | N[734];A[2059];H[477] |  | S -Kystatiini C |  | Serum |  | Cystatin C [Mass/volume] in Serum or Plasma |
+| 4215 | s-kysc |  |  | 869 | 489 | 13% | name+values | 16 | [0.94, 1.12, 1.25, 1.37, 1.55, 1.78, 1.97, 2.31, 3] | AF[0.7,1.53] AM[0.7,1.53] | A[583] |  | S -Kystatiini C |  | Serum |  | Cystatin C [Mass/volume] in Serum or Plasma |
+| 4216 | s-norklom | nmol/l | nmol/l | 147 | 56 | 86% | name+unit | 0 |  |  | N[44] |  | S -Norklomipramiini |  | Serum |  | Norclomipramine [Moles/volume] in Serum or Plasma |
+| 4217 | s-norklotsapiini | nmol/l | nmol/l | 351 | 59 | 100% | name+unit | 0 |  |  |  |  |  |  | Serum |  | Norclozapine [Moles/volume] in Serum or Plasma |
+| 4218 | s-olants | nmol/l | nmol/l | 4375 | 1714 | 87% | name+unit+values | 0.07 | [53, 75, 97, 119, 142, 166, 195, 235, 289] | AF[64,256] AM[64,256] | N[815];A[776];L[206];H[239] |  | S -Olantsapiini |  | Serum |  | Olanzapine [Moles/volume] in Serum or Plasma |
+| 4219 | s-olants |  |  | 647 | 391 | 13% | name+values | 34.47 | [61, 87, 114, 135, 159, 188, 219, 262, 324] | AF[65,260] AM[65,260] | N[27];A[184];L[21];H[40] | BELOW 15% | S -Olantsapiini |  | Serum |  | Olanzapine [Moles/volume] in Serum or Plasma |
+| 4220 | s-olantsapiini | nmol/l | nmol/l | 107 | 65 | 93% | name+unit+values | 0 | [62, 89, 106, 124, 143, 167, 181, 210, 242] | AF[65,260] AM[65,260] | N[19];A[14] |  |  |  | Serum |  | Olanzapine [Moles/volume] in Serum or Plasma |
+| 4221 | u-cot |  |  | 474 | 366 | 79% | name | 100 |  |  | N[178] | BELOW 96% | U -Kotiniini |  | Urine |  | Cotinine [Mass/volume] in Urine |
 

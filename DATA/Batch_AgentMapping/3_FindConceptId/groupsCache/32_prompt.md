@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,254 +142,237 @@ Here is group 32.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3003694 | ABO and Rh group [Type] in Blood | LOINC | TRUE |  | 1.000 | 22,778,540 |
-| 3023368 | Bacteria identified in Blood by Culture | LOINC | TRUE |  | 1.000 | 6,429,010 |
-| 3031203 | Blood pressure panel | LOINC | TRUE |  | 1.000 | 0 |
-| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
-| 3015579 | Color of Body fluid | LOINC | TRUE |  | 1.000 | 1,978,170 |
-| 3001729 | Color of Synovial fluid | LOINC | TRUE |  | 1.000 | 149,080 |
+| 3025817 | Bicarbonate [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 1.000 | 275,350 |
+| 1761323 | Chloride [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3021513 | Carbon dioxide [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 278,560 |
+| 3038071 | Oxygen [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 416,130 |
+| 3023081 | Carboxyhemoglobin/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 1,158,940 |
+| 3034030 | Carboxyhemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 1.000 | 11,410 |
+| 3031282 | Methemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 1.000 | 2,840 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 1.000 | 545,330 |
+| 3007302 | Hemoglobin [Mass/volume] in Mixed venous blood | LOINC | TRUE | g/L | 1.000 | 156,950 |
+| 3002719 | Hemoglobin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 1.000 | 2,338,500 |
 | 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 11,072,790 |
-| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
-| 3012565 | Volume of 24 hour Urine | LOINC | TRUE | mL | 1.000 | 1,170,300 |
-| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
-| 3021269 | Microscopic observation [Identifier] in Tissue by Other stain | LOINC | TRUE |  | 0.958 | 0 |
+| 3049862 | Hemoglobin pattern [Interpretation] in Blood by HPLC | LOINC | TRUE |  | 1.000 | 5,330 |
+| 3027974 | Hepatitis B virus e Ag [Presence] in Serum | LOINC | TRUE |  | 1.000 | 238,660 |
+| 3007930 | Methemoglobin/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 785,300 |
+| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 1.000 | 409,190 |
+| 3013945 | Hepatitis B virus e Ab [Presence] in Serum | LOINC | TRUE |  | 0.966 | 184,960 |
+| 3038575 | Hepatitis B virus e Ag [Presence] in Specimen | LOINC | TRUE |  | 0.950 | 11,740 |
+| 3022023 | Deoxyhemoglobin/Hemoglobin.total in Mixed venous blood | LOINC | TRUE | % | 0.949 | 0 |
+| 3023378 | Hepatitis B virus e Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.947 | 249,570 |
+| 3028653 | Carboxyhemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 0.946 | 4,826,990 |
+| 3012471 | Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.945 | 8,500,280 |
+| 3016251 | Hemoglobin.gastrointestinal [Presence] in Stool | LOINC | TRUE |  | 0.945 | 11,360,700 |
+| 3025412 | Methemoglobin/Hemoglobin.total in Red Blood Cells | LOINC | TRUE | % | 0.945 | 0 |
+| 3006538 | Bicarbonate [Moles/volume] standard in Mixed venous blood | LOINC | TRUE | mmol/L | 0.940 | 0 |
+| 3019108 | Free Hemoglobin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.940 | 0 |
 | 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.939 | 45,060 |
-| 3006864 | Microscopic observation [Identifier] in Tissue by Tetrachrome stain | LOINC | TRUE |  | 0.937 | 0 |
-| 3036910 | Microscopic observation [Identifier] in Tissue by Trichrome stain | LOINC | TRUE |  | 0.936 | 0 |
-| 3026439 | Microscopic observation [Identifier] in Tissue by Cyto stain | LOINC | TRUE |  | 0.932 | 0 |
-| 3016717 | Microscopic observation [Identifier] in Tissue by Steiner stain | LOINC | TRUE |  | 0.932 | 0 |
-| 3004240 | Microscopic observation [Identifier] in Tissue by Supravital stain | LOINC | TRUE |  | 0.929 | 0 |
-| 3046246 | Microscopic observation [Identifier] in Tissue by Rapid stain | LOINC | TRUE |  | 0.929 | 0 |
-| 3024198 | Microscopic observation [Identifier] in Tissue by Giemsa stain | LOINC | TRUE |  | 0.929 | 0 |
-| 3011173 | Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.924 | 49,040 |
-| 3021339 | Microscopic observation [Identifier] in Tissue by Wright Giemsa stain | LOINC | TRUE |  | 0.923 | 0 |
-| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.922 | 0 |
-| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 0.918 | 0 |
-| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
-| 3017768 | Volume [Flow] of 24 hour Urine | LOINC | TRUE | L/(24.h) | 0.914 | 200,510 |
-| 3002529 | ABO group [Type] in Blood | LOINC | TRUE |  | 0.910 | 5,546,280 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
-| 40758546 | Short blood pressure panel | LOINC | TRUE |  | 0.902 | 0 |
-| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
+| 3006217 | Methemoglobin/Hemoglobin.total in Arterial blood | LOINC | TRUE | % | 0.936 | 4,375,210 |
+| 3032260 | Hemoglobin pattern [Interpretation] in Blood by HPLC Narrative | LOINC | TRUE |  | 0.930 | 8,860 |
+| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.929 | 275,340 |
+| 3024317 | Carboxyhemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.929 | 4,530 |
+| 3024889 | Methemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.928 | 331,590 |
+| 21492860 | Hemoglobin.gastrointestinal [Presence] in Stool by Rapid immunoassay | LOINC | TRUE |  | 0.926 | 3,160 |
+| 46234929 | Hepatitis B virus e Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.924 | 0 |
+| 3021447 | Carbon dioxide [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.921 | 1,584,440 |
+| 3011724 | Hepatitis B virus e Ag [Presence] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE |  | 0.921 | 109,990 |
+| 3040941 | Hepatitis B virus e IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.919 | 0 |
+| 1092194 | Hemoglobin [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.919 | 0 |
+| 3010517 | Carboxyhemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.918 | 328,480 |
+| 46235391 | Hemoglobin [Mass/volume] in Mixed venous blood by Oximetry | LOINC | TRUE | g/L | 0.917 | 0 |
+| 3025543 | Methemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.916 | 4,740 |
+| 646410 | Hepatitis B virus e Ag [Measurement] in Serum | LOINC | FALSE |  | 0.913 | 0 |
+| 1092073 | Hemoglobin.gastrointestinal.lower [Presence] in Stool | LOINC | TRUE |  | 0.911 | 0 |
+| 3041682 | Base deficit in Mixed venous blood | LOINC | TRUE | mmol/L | 0.911 | 0 |
+| 42869635 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Mixed venous blood | LOINC | TRUE | % | 0.910 | 0 |
+| 1616989 | Carbon dioxide [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 0.910 | 0 |
+| 1091111 | Hemoglobin [Mass/volume] in Mixed venous blood by calculation | LOINC | TRUE | g/L | 0.910 | 0 |
+| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.908 | 4,788,950 |
+| 3010329 | Base excess standard in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.908 | 0 |
+| 3036806 | Hepatitis B virus e Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.907 | 201,370 |
+| 42869640 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Mixed venous blood | LOINC | TRUE |  | 0.905 | 0 |
+| 3015697 | Hemoglobin pattern [Interpretation] in Blood | LOINC | TRUE |  | 0.905 | 385,130 |
+| 3028755 | Hepatitis B virus e Ag [Titer] in Serum | LOINC | TRUE | 1 | 0.903 | 2,810 |
+| 1616317 | Hemoglobin [Mass/volume] in Capillary blood by Oximetry | LOINC | TRUE | g/L | 0.903 | 0 |
+| 1616670 | Carboxyhemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.902 | 0 |
+| 649018 | Hemoglobin [Measurement] in Mixed venous blood | LOINC | FALSE |  | 0.901 | 0 |
 | 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.899 | 39,235,080 |
 | 37208988 | Haemoglobin presence in urine | SNOMED | TRUE |  | 0.898 | 0 |
-| 3053320 | Bacteria # 2 identified in Blood by Culture | LOINC | TRUE |  | 0.891 | 0 |
-| 1175553 | Vedolizumab and Vedolizumab Ab panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.890 | 0 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.889 | 164,060 |
-| 3044630 | ABO and Rh group panel - Blood | LOINC | TRUE |  | 0.888 | 519,720 |
-| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
-| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.886 | 0 |
-| 3001499 | ABO and Rh group [Type] in Capillary blood | LOINC | TRUE |  | 0.885 | 0 |
-| 3044640 | Blood type and Crossmatch panel - Blood | LOINC | TRUE |  | 0.882 | 318,400 |
-| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.879 | 3,540,080 |
+| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.898 | 3,880,820 |
+| 1616557 | Methemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.897 | 0 |
+| 1616654 | Oxygen [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 0.896 | 0 |
+| 42869592 | Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Mixed venous blood | LOINC | TRUE |  | 0.896 | 0 |
+| 3027273 | Bicarbonate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.892 | 1,240,060 |
+| 3053000 | Hemoglobin pattern [Interpretation] in Blood by Electrophoresis | LOINC | TRUE |  | 0.892 | 11,110 |
+| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.890 | 83,500 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 40761014 | Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --1st specimen | LOINC | TRUE |  | 0.885 | 1,413,640 |
+| 36305056 | Carboxyhemoglobin/Hemoglobin.total in Arterial blood by Pulse oximetry | LOINC | TRUE |  | 0.885 | 0 |
+| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.883 | 1,537,530 |
+| 3016846 | Oxygen content in Mixed venous blood | LOINC | TRUE | mol/L | 0.882 | 55,160 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.881 | 622,250 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 42869645 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.879 | 0 |
 | 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.879 | 754,820 |
-| 3005745 | Bacteria identified in Blood by Aerobe culture | LOINC | TRUE |  | 0.876 | 69,300 |
-| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.873 | 0 |
-| 3049876 | Bacteria # 3 identified in Blood by Culture | LOINC | TRUE |  | 0.872 | 0 |
-| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
-| 3045765 | ABO and Rh group [Type] in Cord blood | LOINC | TRUE |  | 0.868 | 1,708,890 |
-| 3035870 | Volume of 24 hour Specimen | LOINC | TRUE | mL | 0.868 | 18,700 |
+| 40761554 | Hemoglobin.gastrointestinal.lower [Mass/volume] in Stool by Immunoassay | LOINC | TRUE | ug/L | 0.878 | 389,550 |
+| 1616794 | Bicarbonate [Moles/volume] in Central venous blood | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3024098 | Hemoglobin.gastrointestinal [Presence] in Stool --1st specimen | LOINC | TRUE |  | 0.877 | 7,808,600 |
+| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.875 | 0 |
+| 42869638 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE | % | 0.874 | 0 |
+| 3030267 | Hemoglobin [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.871 | 604,640 |
+| 40759063 | Methemoglobin/Hemoglobin.total in Cord blood | LOINC | TRUE | % | 0.871 | 0 |
+| 646927 | Hemoglobin [Measurement] in Stool from gastrointestinal | LOINC | FALSE |  | 0.870 | 0 |
+| 21491353 | Hemoglobin pattern [Interpretation] in Blood by Capillary electrophoresis (CE) | LOINC | TRUE |  | 0.869 | 13,530 |
+| 40766250 | Carboxyhemoglobin/Hemoglobin.total in Arterial cord blood | LOINC | TRUE | % | 0.869 | 0 |
 | 3005872 | Hemoglobin [Presence] in Blood | LOINC | TRUE |  | 0.867 | 143,870 |
-| 3017835 | Volume of 4 hour Urine | LOINC | TRUE | mL | 0.866 | 0 |
-| 3013221 | ABO and Rh group [Type] in Blood from Newborn | LOINC | TRUE |  | 0.865 | 5,180 |
+| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.867 | 0 |
 | 3033173 | Hemoglobin [Presence] in Specimen | LOINC | TRUE |  | 0.862 | 153,620 |
-| 4094913 | Color of fluid | SNOMED | TRUE |  | 0.860 | 0 |
-| 3004607 | ABO and Rh group [Type] in Blood from Donor | LOINC | TRUE |  | 0.860 | 255,940 |
-| 3020979 | Major crossmatch.re-crossmatch [Interpretation] | LOINC | TRUE |  | 0.860 | 0 |
-| 3026434 | Volume of 12 hour Urine | LOINC | TRUE | mL | 0.859 | 0 |
-| 3002619 | Bacteria identified in Specimen by Culture | LOINC | TRUE |  | 0.859 | 12,736,890 |
-| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.853 | 220,360 |
-| 3000437 | ABO and Rh group [Type] in Blood from Blood product unit | LOINC | TRUE |  | 0.852 | 11,700 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 40759611 | Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --2nd specimen | LOINC | TRUE |  | 0.861 | 135,490 |
+| 3023024 | Carbon dioxide [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.859 | 1,363,370 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3007696 | Carbon dioxide [Partial pressure] in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.858 | 149,390 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 42869643 | Carboxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood | LOINC | TRUE |  | 0.858 | 0 |
+| 3028134 | Hemoglobin.gastrointestinal [Presence] in Stool --5th specimen | LOINC | TRUE |  | 0.857 | 0 |
+| 42869636 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Capillary blood | LOINC | TRUE | % | 0.855 | 0 |
+| 3039402 | Gas panel - Mixed venous blood | LOINC | TRUE |  | 0.855 | 0 |
+| 3005720 | Hemoglobin.gastrointestinal [Presence] in Stool --6th specimen | LOINC | TRUE |  | 0.854 | 0 |
+| 3029306 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.854 | 85,140 |
+| 43055556 | Base excess.100% oxygenated [Moles/volume] standard in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.854 | 0 |
+| 40759612 | Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay --3rd specimen | LOINC | TRUE |  | 0.852 | 135,560 |
+| 1617100 | Bicarbonate [Moles/volume] standard in Central venous blood | LOINC | TRUE | mmol/L | 0.852 | 0 |
 | 3028874 | Hemoglobin [Presence] in Body fluid | LOINC | TRUE |  | 0.852 | 0 |
-| 3016727 | Bacteria identified in Body fluid by Culture | LOINC | TRUE |  | 0.851 | 598,290 |
-| 40770955 | Bacteria identified in Blood product unit by Culture | LOINC | TRUE |  | 0.850 | 3,860 |
-| 3002719 | Hemoglobin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.849 | 2,338,500 |
-| 3042353 | Volume of 72 hour Urine | LOINC | TRUE | mL | 0.842 | 0 |
-| 3006673 | Bacteria identified in Blood by Anaerobe culture | LOINC | TRUE |  | 0.842 | 8,950 |
-| 3004592 | Major crossmatch [Interpretation] | LOINC | TRUE |  | 0.840 | 824,550 |
-| 3043614 | Bacteria identified in Aspirate by Culture | LOINC | TRUE |  | 0.840 | 55,840 |
-| 1469525 | Bacteria identified in Pus by Culture | LOINC | TRUE |  | 0.838 | 0 |
-| 40757548 | ABO and Rh group [Type] in Blood from Fetus | LOINC | TRUE |  | 0.837 | 0 |
-| 3022345 | Volume of 8 hour Urine | LOINC | TRUE | mL | 0.837 | 0 |
-| 4098484 | Autoantibody serology | SNOMED | TRUE |  | 0.832 | 0 |
-| 3024263 | Appearance of Synovial fluid | LOINC | TRUE |  | 0.831 | 114,780 |
-| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.831 | 0 |
-| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.830 | 0 |
-| 3039501 | Color of Spun Body fluid | LOINC | TRUE |  | 0.827 | 26,470 |
-| 3028846 | Blood pressure device panel | LOINC | TRUE |  | 0.826 | 0 |
-| 3044016 | Orthostatic blood pressure panel | LOINC | TRUE |  | 0.825 | 0 |
-| 3036932 | Minor crossmatch [Interpretation] | LOINC | TRUE |  | 0.825 | 0 |
-| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.824 | 207,270 |
-| 3020381 | Volume of 2 hour Urine | LOINC | TRUE | mL | 0.824 | 0 |
-| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.822 | 0 |
-| 3014553 | Volume of 10 hour Urine | LOINC | TRUE | mL | 0.821 | 0 |
-| 3035140 | Volume of 24 hour Stool | LOINC | TRUE | mL | 0.821 | 0 |
-| 3044649 | Blood type and Indirect antibody screen panel - Blood | LOINC | TRUE |  | 0.819 | 591,100 |
-| 4030799 | Blood gases, capillary measurement | SNOMED | TRUE |  | 0.817 | 7,160 |
-| 40758528 | Diabetes tracking panel | LOINC | TRUE |  | 0.816 | 6,700 |
-| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.815 | 1,655,540 |
-| 1002240 | ABO and Rh group [Type] in Blood--during infancy | LOINC | TRUE |  | 0.812 | 0 |
-| 46236098 | ABO and Rh group [Type] in Blood by Confirmatory method | LOINC | TRUE |  | 0.811 | 221,070 |
-| 3011392 | Toxoplasma gondii Ab [Presence] in Serum | LOINC | TRUE |  | 0.808 | 4,840 |
-| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 1,518,890 |
+| 40766251 | Carboxyhemoglobin/Hemoglobin.total in Venous cord blood | LOINC | TRUE | % | 0.851 | 0 |
+| 3011473 | Hemoglobin.gastrointestinal [Presence] in Stool --3rd specimen | LOINC | TRUE |  | 0.851 | 5,801,040 |
+| 3013290 | Carbon dioxide [Partial pressure] in Blood | LOINC | TRUE | mm[Hg] | 0.851 | 14,704,950 |
+| 3018465 | Oxygen saturation in Mixed venous blood | LOINC | TRUE |  | 0.850 | 2,218,670 |
+| 3024622 | Hemoglobin.gastrointestinal [Presence] in Stool --2nd specimen | LOINC | TRUE |  | 0.849 | 5,044,910 |
+| 3007628 | Bicarbonate [Moles/volume] standard in Venous blood | LOINC | TRUE | mmol/L | 0.847 | 1,034,110 |
+| 3041392 | Hydrogen ion [Moles/volume] in Mixed venous blood | LOINC | TRUE | nmol/L | 0.846 | 0 |
+| 3017333 | Oxygen [Partial pressure] saturation adjusted to 0.5 in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.846 | 0 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.844 | 1,178,870 |
+| 3032663 | Fractional oxyhemoglobin in Mixed venous blood | LOINC | TRUE | % | 0.843 | 97,900 |
+| 3027946 | Carbon dioxide [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.843 | 30,284,470 |
+| 3053287 | Hemoglobin pattern [Interpretation] in Blood Narrative | LOINC | TRUE |  | 0.842 | 0 |
+| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.841 | 24,690 |
+| 3034037 | Hematocrit [Volume Fraction] of Mixed venous blood by calculation | LOINC | TRUE | % | 0.837 | 2,510 |
+| 42869634 | Methemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.837 | 0 |
+| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.835 | 0 |
+| 1092148 | Glucose [Mass/volume] in Mixed venous blood | LOINC | TRUE | mg/L | 0.834 | 0 |
+| 1617410 | Deoxyhemoglobin/Hemoglobin.total in Central venous blood | LOINC | TRUE | % | 0.834 | 0 |
+| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.833 | 534,400 |
+| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.832 | 0 |
+| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.831 | 6,720,790 |
+| 3018650 | Bicarbonate [Moles/volume] in Venous cord blood | LOINC | TRUE | mmol/L | 0.831 | 105,290 |
+| 4133773 | Serum C1 esterase inhibitor antigen level | SNOMED | TRUE |  | 0.830 | 4,670 |
+| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.829 | 78,560 |
+| 21490848 | Carbon dioxide [Partial pressure] in Pulmonary artery | LOINC | TRUE |  | 0.828 | 0 |
+| 3026677 | Oxygen [Partial pressure] in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.827 | 117,690 |
+| 3014482 | Hemoglobin pattern [Interpretation] in Blood by Electrophoresis Narrative | LOINC | TRUE |  | 0.826 | 122,430 |
+| 3006278 | Deoxyhemoglobin/Hemoglobin.total in Venous blood | LOINC | TRUE | % | 0.826 | 81,480 |
+| 42869601 | Oxygen saturation [Pure mass fraction] in Mixed venous blood | LOINC | TRUE | % | 0.817 | 0 |
+| 3049192 | Hemoglobin pattern [Interpretation] in Blood by Electrophesis citrate agar | LOINC | TRUE |  | 0.816 | 1,750 |
+| 3028626 | Oxygen [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.816 | 682,270 |
+| 3024004 | Hemopexin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.814 | 0 |
+| 3011066 | Myoglobin [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.813 | 42,840 |
+| 40492414 | Measurement of blood gases in mixed venous blood specimen | SNOMED | TRUE |  | 0.810 | 225,280 |
+| 3030512 | Hemoglobin pattern [Interpretation] in Blood by Electrophoresis acid (pH 6.0) | LOINC | TRUE |  | 0.810 | 0 |
+| 3031579 | Sodium [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.808 | 229,070 |
+| 3027901 | Hemoglobin [Mass/volume] in Arterial cord blood | LOINC | TRUE | g/L | 0.807 | 0 |
 | 3011470 | Myoglobin [Presence] in Urine | LOINC | TRUE |  | 0.806 | 6,480 |
-| 3022313 | Gas panel - Capillary blood | LOINC | TRUE |  | 0.805 | 554,540 |
-| 3013923 | Trypanosoma sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.804 | 0 |
-| 3024210 | Echinococcus sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.802 | 0 |
-| 3009070 | Entamoeba sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.801 | 0 |
-| 1616739 | Blood pressure panel 24 hour mean | LOINC | TRUE |  | 0.799 | 0 |
-| 3004818 | Ascaris sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.798 | 0 |
-| 4064918 | Diabetes mellitus screening | SNOMED | TRUE |  | 0.798 | 5,901,020 |
-| 3044982 | Babesia sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.797 | 0 |
-| 3008623 | Trichinella sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.797 | 0 |
-| 3000809 | Color of Pleural fluid | LOINC | TRUE |  | 0.796 | 120,830 |
-| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.795 | 0 |
-| 3039402 | Gas panel - Mixed venous blood | LOINC | TRUE |  | 0.795 | 0 |
-| 1001606 | ABO and Rh group post transfusion reaction panel - Blood | LOINC | TRUE |  | 0.795 | 0 |
-| 3015350 | Toxocara sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.793 | 0 |
-| 3005256 | PM-1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.792 | 1,610 |
-| 1002448 | ABO and Rh group panel - Blood from Blood product unit | LOINC | TRUE |  | 0.792 | 0 |
-| 3017897 | Schistosoma sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.791 | 0 |
-| 36203185 | Blood pressure panel with all children optional | LOINC | TRUE |  | 0.787 | 0 |
-| 3003488 | Major crossmatch [Interpretation] by Immediate spin | LOINC | TRUE |  | 0.787 | 18,646,360 |
-| 36305882 | Vedolizumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.787 | 2,510 |
-| 1002387 | ABO and Rh group during infancy panel - Blood | LOINC | TRUE |  | 0.787 | 0 |
-| 3022200 | Gas and Carbon monoxide panel - Capillary blood | LOINC | TRUE |  | 0.787 | 0 |
-| 3023757 | Gas and Carbon monoxide panel - Venous blood | LOINC | TRUE |  | 0.786 | 0 |
-| 1001763 | ABO and Rh group panel - Cord blood | LOINC | TRUE |  | 0.784 | 0 |
-| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.782 | 0 |
-| 21494738 | Vitamin intake panel | LOINC | TRUE |  | 0.779 | 0 |
-| 3044023 | Electrolytes 1998 and Venous pH panel - Serum or Plasma + Blood venous | LOINC | TRUE |  | 0.779 | 0 |
-| 3003160 | Major crossmatch [Interpretation] --post immediate spin | LOINC | TRUE |  | 0.778 | 0 |
-| 4267144 | Blood gases, venous measurement | SNOMED | TRUE |  | 0.776 | 2,080,280 |
-| 40492414 | Measurement of blood gases in mixed venous blood specimen | SNOMED | TRUE |  | 0.775 | 225,280 |
-| 3005332 | Color of Pericardial fluid | LOINC | TRUE |  | 0.775 | 3,100 |
-| 36031928 | Blood pressure panel mean systolic and mean diastolic | LOINC | TRUE |  | 0.775 | 0 |
-| 44806757 | Blood grouping and crossmatch | SNOMED | TRUE |  | 0.774 | 0 |
-| 4081838 | Blood gas analysis | SNOMED | TRUE |  | 0.774 | 2,300,850 |
-| 3021660 | Color of Peritoneal fluid | LOINC | TRUE |  | 0.773 | 170,480 |
-| 4056982 | Synovial fluid appearance | SNOMED | TRUE |  | 0.771 | 0 |
-| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.771 | 72,776,170 |
-| 1001526 | Blood group antigens panel - Red Blood Cells | LOINC | TRUE |  | 0.770 | 0 |
-| 3005833 | Gas panel - Blood | LOINC | TRUE |  | 0.768 | 404,120 |
-| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
-| 3049997 | Major crossmatch [Interpretation] --after transfusion reaction | LOINC | TRUE |  | 0.766 | 0 |
-| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.766 | 48,240 |
-| 36305075 | Vedolizumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.764 | 2,500 |
-| 40484161 | Measurement of blood gases in venous cord blood | SNOMED | TRUE |  | 0.763 | 37,530 |
-| 3001997 | Major crossmatch [Interpretation] by Prewarmed | LOINC | TRUE |  | 0.763 | 0 |
-| 3014429 | Appearance of Body fluid | LOINC | TRUE |  | 0.762 | 2,701,720 |
-| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.762 | 0 |
-| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.762 | 5,934,010 |
-| 1002100 | ABO and Rh group post hematopoietic stem cell transplant panel - Blood | LOINC | TRUE |  | 0.761 | 0 |
-| 37393419 | Blood group antibody screening test | SNOMED | TRUE |  | 0.759 | 0 |
-| 4098070 | Blood group antibody screening | SNOMED | TRUE |  | 0.758 | 0 |
-| 606318 | Blood gas finding | SNOMED | TRUE |  | 0.755 | 0 |
-| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
-| 3051807 | B cell crossmatch [Interpretation] | LOINC | TRUE |  | 0.753 | 49,260 |
-| 4042746 | Blood gas measurement | SNOMED | TRUE |  | 0.752 | 1,095,870 |
-| 3042095 | Gas panel - Arterial cord blood | LOINC | TRUE |  | 0.750 | 3,770 |
-| 36306151 | Blood pressure with exercise and post exercise panel | LOINC | TRUE |  | 0.749 | 0 |
-| 3047126 | Platelet crossmatch [Interpretation] | LOINC | TRUE |  | 0.749 | 0 |
-| 3038350 | Major crossmatch [Interpretation] by Electronic | LOINC | TRUE |  | 0.747 | 13,187,150 |
-| 4328657 | Color of urine | SNOMED | TRUE |  | 0.743 | 89,200 |
-| 3038077 | Color of Cerebral spinal fluid | LOINC | TRUE |  | 0.743 | 162,900 |
-| 1259679 | Color of Spun Pericardial fluid | LOINC | TRUE |  | 0.740 | 0 |
-| 4192936 | Autoantibody measurement | SNOMED | TRUE |  | 0.737 | 10,510 |
-| 1175847 | Vedolizumab [Mass/volume] in Serum or Plasma by LC/MS/MS --trough | LOINC | TRUE | mg/L | 0.737 | 0 |
-| 4013367 | Autoantibody titer detected | SNOMED | TRUE |  | 0.734 | 0 |
-| 1091638 | Risankizumab Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.733 | 0 |
-| 37163729 | Vedolizamab mass concentration in serum | SNOMED | TRUE |  | 0.731 | 0 |
-| 4269585 | Autoantibody level - finding | SNOMED | TRUE |  | 0.731 | 1,030 |
-| 1001651 | Rh antigens and K Ag panel - Blood | LOINC | TRUE |  | 0.730 | 0 |
-| 40757279 | Autoantibodies [Interpretation] in Serum by Immunofluorescence (IF) Hep2 substrate Narrative | LOINC | TRUE |  | 0.728 | 0 |
-| 1259853 | Infliximab and Infliximab Ab Panel - Serum or Plasma | LOINC | TRUE |  | 0.727 | 0 |
-| 3023585 | Reticulin IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.727 | 17,160 |
-| 3965476 | Ustekinumab and Ustekinumab Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.725 | 0 |
-| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
-| 764135 | Diabetic nephropathy screening | SNOMED | TRUE |  | 0.719 | 0 |
-| 3016819 | Reticulin IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.717 | 2,490 |
-| 3043889 | HLA Ab in Serum | LOINC | TRUE | % | 0.716 | 35,540 |
-| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
-| 37397814 | Adrenal autoantibodies | SNOMED | TRUE |  | 0.710 | 0 |
-| 1761322 | Febrile antibody profile in Serum | LOINC | TRUE |  | 0.709 | 0 |
-| 4326744 | Blood pressure | SNOMED | TRUE |  | 0.705 | 108,936,140 |
-| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.697 | 0 |
-| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.695 | 192,170 |
-| 1469476 | Anti-hypertensive drug panel - Urine | LOINC | TRUE |  | 0.694 | 0 |
-| 4064920 | Vitamin B12 deficiency screening | SNOMED | TRUE |  | 0.692 | 2,030 |
-| 4269030 | Serum vitamin measurement | SNOMED | TRUE |  | 0.692 | 0 |
-| 4047556 | Diabetic retinopathy screening | SNOMED | TRUE |  | 0.687 | 630,780 |
-| 4101715 | General health panel | SNOMED | TRUE |  | 0.681 | 61,285,320 |
-| 4191851 | Urine screening test for diabetes | SNOMED | TRUE |  | 0.676 | 0 |
-| 1989156 | Adalimumab and Adalimumab Ab panel - Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.675 | 0 |
-| 4064381 | Nephropathy screening | SNOMED | TRUE |  | 0.666 | 1,419,450 |
-| 44792455 | Measurement of vitamin B profile | SNOMED | TRUE |  | 0.666 | 0 |
-| 37167634 | Gestational diabetes mellitus screening | SNOMED | TRUE |  | 0.664 | 0 |
-| 36304405 | Cytolethal distending toxin B and Vinculin Ab panel - Serum by Immunoassay | LOINC | TRUE |  | 0.660 | 0 |
-| 3964942 | Vitamin B3 and metabolites panel - Serum or Plasma by LC/MS/MS | LOINC | TRUE |  | 0.652 | 0 |
-| 4149382 | Endocrine/metabolic screening | SNOMED | TRUE |  | 0.650 | 2,214,620 |
-| 4152047 | Hyperlipidemia screening | SNOMED | TRUE |  | 0.641 | 8,339,040 |
-| 44806419 | Blood screening test | SNOMED | TRUE |  | 0.637 | 45,880 |
-| 1761394 | Routine prenatal assessment panel | LOINC | TRUE |  | 0.632 | 0 |
-| 4182854 | Kidney panel | SNOMED | TRUE |  | 0.631 | 0 |
+| 3030238 | pH of Mixed venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.806 | 84,960 |
+| 3041041 | Hemoglobin [Mass/volume] in Cord blood | LOINC | TRUE | g/L | 0.802 | 2,080 |
+| 4289993 | C-1q esterase inhibitor assay | SNOMED | TRUE |  | 0.801 | 0 |
+| 3031219 | Potassium [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.801 | 228,640 |
+| 3022670 | pH of Venous cord blood | LOINC | TRUE | [pH] | 0.799 | 114,270 |
+| 1617420 | DNA mismatch repair in Cancer specimen by Immune stain Narrative | LOINC | TRUE |  | 0.784 | 0 |
+| 3004979 | Hemoglobin pattern [Interpretation] in Blood by Electrophesis citrate agar Narrative | LOINC | TRUE |  | 0.784 | 9,980 |
+| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.783 | 207,270 |
+| 44806428 | pH of umbilical cord venous blood | SNOMED | TRUE |  | 0.781 | 0 |
+| 4018600 | Complement C1 esterase inhibitor, total measurement | SNOMED | TRUE |  | 0.778 | 0 |
+| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.777 | 0 |
+| 36031181 | DNA mismatch repair protein Msh3 [Presence] in Cancer specimen by Immune stain | LOINC | TRUE |  | 0.763 | 0 |
+| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.761 | 682,320 |
+| 36031552 | DNA mismatch repair protein Mlh3 [Presence] in Cancer specimen by Immune stain | LOINC | TRUE |  | 0.760 | 0 |
+| 4041972 | Complement C1 esterase inhibitor antibody measurement | SNOMED | TRUE |  | 0.759 | 0 |
+| 4133683 | Serum C1-esterase activity | SNOMED | TRUE |  | 0.756 | 0 |
+| 3049801 | Complement C1 esterase inhibitor actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.753 | 6,300 |
+| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.743 | 0 |
+| 3023757 | Gas and Carbon monoxide panel - Venous blood | LOINC | TRUE |  | 0.741 | 0 |
+| 40484161 | Measurement of blood gases in venous cord blood | SNOMED | TRUE |  | 0.741 | 37,530 |
+| 3003245 | Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.738 | 28,390 |
+| 646654 | Melanoma-associated antigen 4 panel - Tissue by Immune stain | LOINC | FALSE |  | 0.734 | 0 |
+| 3023659 | Complement C1 esterase inhibitor.functional/Complement C1 esterase inhibitor.total in Serum or Plasma | LOINC | TRUE | % | 0.732 | 19,650 |
+| 37174072 | Complement C1 esterase inhibitor mass concentration in plasma | SNOMED | TRUE |  | 0.722 | 0 |
+| 3039655 | Complement C1 esterase inhibitor bound Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.721 | 0 |
+| 4094586 | Measurement of mixed venous partial pressure of carbon dioxide | SNOMED | TRUE |  | 0.720 | 0 |
+| 4267144 | Blood gases, venous measurement | SNOMED | TRUE |  | 0.719 | 2,080,280 |
+| 3000391 | Complement C1 esterase inhibitor.functional [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.716 | 1,780 |
+| 3031903 | MSH-2 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.700 | 3,600 |
+| 42870571 | ERCC1 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.689 | 0 |
+| 3029042 | MSH-6 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.688 | 3,600 |
+| 21493988 | Microsatellite instability marker panel - Cancer specimen | LOINC | TRUE |  | 0.686 | 0 |
+| 40765594 | Microsatellite instability [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.682 | 0 |
+| 3031597 | MLH-1 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.672 | 3,650 |
+| 3034027 | BRCA2 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.667 | 0 |
+| 3049172 | Sequence variation panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.659 | 0 |
+| 3040247 | DNA marker assessed panel | LOINC | TRUE |  | 0.656 | 0 |
+| 45773613 | Mismatch repair microsatellite instability genetic test | SNOMED | TRUE |  | 0.649 | 0 |
+| 3966100 | ESR1 gene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.642 | 0 |
+| 3039428 | DNA marker analysis test coverage panel | LOINC | TRUE |  | 0.637 | 0 |
+| 3041393 | DNA marker identified panel | LOINC | TRUE |  | 0.632 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1441 | -väri |  |  | 1757 | 1266 | 100% | name | 100 |  |  | N[801] |  |  |  |  |  | Color of Body fluid |
-| 1442 | ab-veion |  |  | 1783 | 564 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas and electrolytes panel - Arterial blood |
-| 1443 | ab-vekaasl |  |  | 48521 | 10011 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas panel - Arterial blood |
-| 1444 | ab-vekaion |  |  | 2435 | 1071 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas and electrolytes panel - Arterial blood |
-| 1445 | ab-vekapkt |  |  | 1226 | 582 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas panel - Arterial blood |
-| 1446 | b-edta |  |  | 1443 | 1380 | 100% | name | 100 |  |  | N[1102] |  |  |  | Blood |  |  |
-| 1447 | b-vervi1 |  |  | 514 | 328 | 100% | name | 100 |  |  | A[14] | NEG 93% |  |  | Blood |  | Bacteria identified in Blood by Culture |
-| 1448 | b-vervi2 |  |  | 575 | 363 | 100% | name | 100 |  |  | A[9] | NEG 95% |  |  | Blood |  | Bacteria identified in Blood by Culture |
-| 1449 | b-vr+vrab |  |  | 11938 | 11015 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | ABO and Rh group and Blood group antibody screen panel - Blood |
-| 1450 | b-xveri |  |  | 896 | 442 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Crossmatch [Interpretation] in Blood |
-| 1451 | cb-veion |  |  | 8955 | 4963 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Blood gas and electrolytes panel - Capillary blood |
-| 1452 | cb-vekapak |  |  | 3149 | 1982 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Blood gas panel - Capillary blood |
-| 1453 | e-aborh |  |  | 186551 | 137978 | 100% | name | 100 |  |  | N[31392] | NEG <1% | E -Veriryhmä, ABO ja Rh |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
-| 1454 | e-veriryhmä,abojarh |  |  | 1170 | 1138 | 100% | name | 100 |  |  | N[24] |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
-| 1455 | e-veriryhmä,abojarh(neuvola) |  |  | 1326 | 972 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
-| 1456 | e-veriryhmä,tarkistus |  |  | 19537 | 11735 | 100% | name | 100 |  |  | N[4813] |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
-| 1457 | e-veriryhmäjarh |  |  | 4787 | 3589 | 100% | name | 100 |  |  | N[258] | NEG <1% |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
-| 1458 | e-vrtark |  |  | 285513 | 116230 | 100% | name | 100 |  |  | N[75863] |  |  |  | Erythrocyte |  | ABO and Rh group [Type] in Blood |
-| 1459 | li-vara |  |  | 2916 | 2349 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |  |
-| 1460 | mb-vekaion |  |  | 2607 | 51 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas and electrolytes panel - Mixed venous blood |
-| 1461 | pt-diascr |  |  | 527 | 460 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Diabetes screening panel |
-| 1462 | pt-vitascr |  |  | 522 | 422 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Vitamin screening panel |
-| 1463 | pt-vscr |  |  | 832 | 623 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Vitamin screening panel |
-| 1464 | rr |  |  | 7446 | 4591 | 100% | name | 100 |  |  | N[8] |  | Verenpaine |  |  |  | Blood pressure panel |
-| 1465 | s-aitma |  |  | 2064 | 1741 | 100% | name | 100 |  |  | N[861] |  |  |  | Serum |  | Autoantibodies in Serum |
-| 1466 | s-aitpara |  |  | 897 | 789 | 100% | name | 100 |  |  | N[304];A[23] | POS 6%, NEG 71% |  |  | Serum |  | Parasite Ab [Presence] in Serum |
-| 1467 | s-extra |  |  | 1550 | 1484 | 100% | name | 100 |  |  | N[1129] |  |  |  | Serum |  |  |
-| 1468 | s-vedolpa |  |  | 1670 | 541 | 100% | name | 100 |  |  | N[677] |  |  |  | Serum |  | Vedolizumab and Vedolizumab Ab panel - Serum |
-| 1469 | s-verikoh |  |  | 793 | 452 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
-| 1470 | s-veriläh |  |  | 936 | 824 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
-| 1471 | s-vet-koh |  |  | 875 | 475 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
-| 1472 | sy-väri |  |  | 507 | 309 | 100% | name | 100 |  |  | N[9] |  |  |  | Synovial fluid |  | Color of Synovial fluid |
-| 1473 | ts-värj |  |  | 4902 | 3986 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Microscopic observation [Identifier] in Tissue by Stain |
-| 1474 | u-veri-ou |  |  | 1081 | 562 | 100% | name | 100 |  |  | A[295] | NEG 72% |  |  | Urine |  | Hemoglobin [Presence] in Urine |
-| 1475 | vb-veionos |  |  | 959 | 712 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Blood gas and electrolytes panel - Venous blood |
-| 1476 | vb-vekaasl |  |  | 20214 | 6708 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Blood gas panel - Venous blood |
-| 1477 | vb-vekaast |  |  | 10980 | 4562 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Blood gas panel - Venous blood |
-| 1478 | vb-vekacg4 |  |  | 929 | 723 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Blood gas panel - Venous blood |
-| 1479 | vb-vekaion |  |  | 16754 | 5393 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Blood gas and electrolytes panel - Venous blood |
-| 1480 | vb-vekapkt |  |  | 1489 | 752 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Blood gas panel - Venous blood |
-| 1481 | vekapak1 |  |  | 306782 | 25977 | 100% | name | 100 |  |  | N[216700] |  |  |  |  |  | Blood gas panel - Blood |
-| 1482 | vekapak4 |  |  | 1936 | 51 | 100% | name | 100 |  |  | N[946] |  |  |  |  |  | Blood gas panel - Blood |
-| 1483 | veriryh+va |  |  | 512 | 499 | 100% | name | 100 |  |  |  |  |  |  |  |  | ABO and Rh group and Blood group antibody screen panel - Blood |
-| 1484 | veriryhmä,abojarh,punasoluista |  |  | 1590 | 1363 | 100% | name | 100 |  |  |  |  |  |  |  |  | ABO and Rh group [Type] in Blood |
-| 1485 | veriryhmäjarh |  |  | 8261 | 6480 | 100% | name | 100 |  |  | N[37] | NEG 1% |  |  |  |  | ABO and Rh group [Type] in Blood |
-| 1486 | veriryhmäjarh,spr |  |  | 2043 | 1404 | 100% | name | 100 |  |  | N[82] |  |  |  |  |  | ABO and Rh group [Type] in Blood |
-| 1487 | veriryhmätarkistus/sopivuuskoe |  |  | 985 | 641 | 100% | name | 100 |  |  |  | NEG <1% |  |  |  |  | ABO and Rh group and Crossmatch panel - Blood |
-| 1488 | vieri-crp |  |  | 624 | 228 | 100% | name+values | 11.86 | [2, 3.1, 5.2, 7.8, 11, 16, 27, 45, 77] |  |  | BELOW 11% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 1489 | vieri-inr | inr | inr | 564 | 534 | 93% | name+unit+values | 1.6 | [0.9, 1, 1, 1, 1, 1.1, 1.1, 1.1, 1.4] |  | A[65] |  |  |  |  |  | INR in Blood by Coagulation assay |
-| 1490 | virtsam. | ml | ml | 1044 | 503 | 75% | name+unit+values | 0.48 | [460, 650, 900, 1100, 1500, 1700, 2000, 2400, 2900] |  | N[11] |  |  |  |  |  | Volume of 24 hour Urine |
-| 1491 | virtsamärä? | ml | ml | 710 | 375 | 100% | name+unit+values | 0 | [1050, 1400, 1600, 1800, 2000, 2200, 2450, 2660, 3000] |  |  |  |  |  |  |  | Volume of 24 hour Urine |
-| 1492 | virtsamäärä | ml | ml | 5138 | 3021 | 100% | name+unit+values | 0 | [1100, 1400, 1600, 1800, 2000, 2200, 2410, 2700, 3160] |  |  |  |  |  |  |  | Volume of 24 hour Urine |
-| 1493 | vitascreen |  |  | 850 | 620 | 100% | name | 100 |  |  | N[514];A[6] |  |  |  |  |  | Vitamin screening panel |
+| 1484 | b-hb-co. | % | % | 1009 | 238 | 99% | name+unit+values | 0 | [1, 1.4, 1.6, 1.8, 1.9, 2.1, 2.3, 2.5, 2.9] |  | A[74] |  |  |  | Blood |  | Carboxyhemoglobin/Hemoglobin.total in Blood |
+| 1485 | b-hb-hoi |  |  | 230 | 94 | 100% | name+values | 3.91 | [104, 112, 118, 123, 127, 132, 136, 143, 149] |  |  |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1486 | b-hb-met. | % | % | 1016 | 242 | 99% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1.1, 1.1, 1.2, 1.3, 1.4, 1.6] |  | A[111] |  |  |  | Blood |  | Methemoglobin/Hemoglobin.total in Blood |
+| 1487 | b-hb-poc |  |  | 106 | 68 | 80% | name+values | 0.94 | [109, 115, 121, 126, 128, 131, 135, 137, 145] |  |  |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1488 | b-hb-pt | g/l | g/l | 651 | 540 | 80% | name+unit+values | 0 | [100, 115, 122, 129, 134, 139, 144, 149, 155] | AF[117,155] AM[134,167] | N[274];A[228] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1489 | b-hb-pt |  |  | 166 | 136 | 20% | name+values | 5.42 | [102, 109, 120, 127, 134, 138, 144, 152, 161] | AF[117,155] AM[134,167] | N[86];A[60] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1490 | b-hb: | g/l | g/l | 625 | 280 | 100% | name+unit+values | 0 | [92, 100, 109, 115, 120, 125, 132, 139, 148] |  | A[385] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1491 | b-hbhoi | g/l | g/l | 496 | 377 | 88% | name+unit+values | 0 | [98, 111, 120, 125, 130, 136, 144, 151, 159] |  | A[205] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1492 | b-hbhplc |  |  | 323 | 314 | 100% | name | 100 |  |  | N[75] |  |  |  | Blood |  | Hemoglobin pattern [Interpretation] in Blood by HPLC |
+| 1493 | b-hbp | g/l | g/l | 6698 | 4247 | 100% | name+unit+values | 0 | [122, 129, 133, 136, 140, 143, 147, 151, 158] | AF[117,155] AM[134,167] MF[117,155] | N[928];L[703];H[277] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1494 | b-hbpoc | g/l | g/l | 639 | 342 | 100% | name+unit+values | 0 | [98, 107, 113, 118, 123, 127, 132, 139, 147] |  |  |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1495 | cb-hb-hy | g/l | g/l | 1578 | 939 | 100% | name+unit+values | 0.19 | [99, 112, 119, 124, 129, 133, 138, 144, 153] |  | A[649] |  |  |  | Capillary blood |  | Hemoglobin [Mass/volume] in Capillary blood |
+| 1496 | cb-hb-v |  |  | 312 | 233 | 100% | name+values | 0 | [96, 108, 116, 122, 130, 135, 139, 146, 153] |  | A[127] |  |  |  | Capillary blood | Free or unconjugated | Hemoglobin [Mass/volume] in Capillary blood |
+| 1497 | f-hb-hum |  |  | 457 | 157 | 100% | name | 100 |  |  | A[202] | NEG 55% |  |  | Feces |  | Hemoglobin.gastrointestinal [Presence] in Stool by Immunoassay |
+| 1498 | f-hb-o2 |  |  | 146 | 130 | 100% | name | 100 |  |  | A[26] | POS 18%, NEG 82% |  |  | Feces |  | Hemoglobin.gastrointestinal [Presence] in Stool |
+| 1499 | f-hb-o3 |  |  | 125 | 113 | 100% | name | 100 |  |  | A[31] | NEG 73% |  |  | Feces |  | Hemoglobin.gastrointestinal [Presence] in Stool |
+| 1500 | f-hhb-1 |  |  | 400 | 320 | 100% | name | 100 |  |  | N[400] | POS 11%, NEG 62% |  |  | Feces |  | Hemoglobin.gastrointestinal [Presence] in Stool by Immunoassay |
+| 1501 | f-hhb-2 |  |  | 400 | 320 | 100% | name | 100 |  |  | N[400] | POS 12%, NEG 58% |  |  | Feces |  | Hemoglobin.gastrointestinal [Presence] in Stool by Immunoassay |
+| 1502 | f-hhb-ox3 |  |  | 141 | 127 | 100% | name | 100 |  |  |  |  |  |  | Feces |  | Hemoglobin.gastrointestinal [Presence] in Stool by Immunoassay |
+| 1503 | mb-ahco3 | mmol/l | mmol/l | 2772 | 161 | 96% | name+unit+values | 0 | [20.5, 22.1, 23, 23.7, 24.5, 25.1, 25.8, 26.5, 27.7] | AF[22,27] AM[22,27] | A[388] |  |  |  |  |  | Bicarbonate [Moles/volume] in Mixed venous blood |
+| 1504 | mb-ahco3 |  |  | 122 | 45 | 4% | name | 100 |  | AF[22,27] AM[22,27] |  |  |  |  |  |  | Bicarbonate [Moles/volume] in Mixed venous blood |
+| 1505 | mb-be | mmol/l | mmol/l | 2349 | 150 | 75% | name+unit+values | 0 | [-4.6, -3.1, -1.9, -0.8, 0.2, 0.7, 1.3, 2.2, 3.6] |  | N[153] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä |  |  | Base excess in Mixed venous blood |
+| 1506 | mb-be |  |  | 794 | 78 | 25% | name+values | 12.97 | [-5.1, -3.5, -2.7, -2.2, -1.7, -1.3, -1, -0.7, -0.4] |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä |  |  | Base excess in Mixed venous blood |
+| 1507 | mb-cl | mmol/l | mmol/l | 2506 | 51 | 96% | name+unit | 0 |  |  |  |  |  | Kloridi |  | Clearance | Chloride [Moles/volume] in Mixed venous blood |
+| 1508 | mb-cl |  |  | 105 | 29 | 4% | name | 100 |  |  |  |  |  | Kloridi |  | Clearance | Chloride [Moles/volume] in Mixed venous blood |
+| 1509 | mb-hb | g/l | g/l | 3102 | 268 | 97% | name+unit+values | 0 | [90, 95, 100, 104, 107, 110, 114, 119, 127] |  | N[82];L[510] |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  | Hemoglobin [Mass/volume] in Mixed venous blood |
+| 1510 | mb-hb |  |  | 105 | 31 | 3% | name | 100 |  |  |  |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  | Hemoglobin [Mass/volume] in Mixed venous blood |
+| 1511 | mb-hb-co | % | % | 594 | 218 | 100% | name+unit+values | 0 | [0.8, 0.9, 1.1, 1.1, 1.2, 1.3, 1.4, 1.6, 1.8] |  | N[551] |  |  | Hemoglobiini, hiilimonoksidi |  |  | Carboxyhemoglobin/Hemoglobin.total in Mixed venous blood |
+| 1512 | mb-hb-met | % | % | 594 | 218 | 100% | name+unit+values | 0 | [0.5, 0.6, 0.7, 0.7, 0.8, 0.9, 1, 1.1, 1.3] |  | N[576] |  |  | Methemoglobiini |  |  | Methemoglobin/Hemoglobin.total in Mixed venous blood |
+| 1513 | mb-hbo2 | % | % | 594 | 218 | 100% | name+unit+values | 0 | [52.5, 58.1, 61.5, 63.4, 65.6, 68, 69.6, 72.2, 75.6] |  | N[472] |  |  | Oksihemoglobiini |  |  | Oxyhemoglobin/Hemoglobin.total in Mixed venous blood |
+| 1514 | mb-pco2 | kpa | kpa | 3447 | 316 | 96% | name+unit+values | 0 | [4.7, 5, 5.2, 5.4, 5.6, 5.88, 6.2, 6.5, 6.74] |  | N[268];A[63];L[12];H[310] |  |  | Hiilidioksidiosapaine |  |  | Carbon dioxide [Partial pressure] in Mixed venous blood |
+| 1515 | mb-pco2 |  |  | 141 | 48 | 4% | name | 74.47 |  |  |  |  |  | Hiilidioksidiosapaine |  |  | Carbon dioxide [Partial pressure] in Mixed venous blood |
+| 1516 | mb-ph | ph | ph | 3745 | 426 | 97% | name+unit+values | 0 | [7.29, 7.32, 7.34, 7.36, 7.375, 7.39, 7.402, 7.419, 7.437] |  | N[474] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  | pH of Mixed venous blood |
+| 1517 | mb-ph |  |  | 124 | 46 | 3% | name | 100 |  |  |  |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  | pH of Mixed venous blood |
+| 1518 | mb-phhco3 |  |  | 1010 | 240 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood gas panel - Mixed venous blood |
+| 1519 | mb-po2 | kpa | kpa | 3444 | 314 | 96% | name+unit+values | 0 | [4.4, 4.8, 5.3, 6, 9.1, 10.5, 11.5, 12.5, 13.8] |  | A[237];L[591] |  |  | Happiosapaine |  |  | Oxygen [Partial pressure] in Mixed venous blood |
+| 1520 | mb-po2 |  |  | 142 | 49 | 4% | name | 74.65 |  |  | A[27] |  |  | Happiosapaine |  |  | Oxygen [Partial pressure] in Mixed venous blood |
+| 1521 | p-hae |  |  | 465 | 326 | 100% | name | 100 |  |  | N[24] |  |  |  | Plasma |  | C1 esterase inhibitor panel - Plasma |
+| 1522 | s-hae |  |  | 779 | 657 | 100% | name | 100 |  |  | N[220] |  |  |  | Serum |  | C1 esterase inhibitor panel - Serum |
+| 1523 | s-hbe |  |  | 371 | 197 | 100% | name | 100 |  |  | N[80] |  |  |  | Serum |  | Hepatitis B virus e Ag [Presence] in Serum |
+| 1524 | ts-hnpcc |  |  | 112 | 102 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | DNA mismatch repair panel - Tissue |
+| 1525 | ts-hnpccih |  |  | 1515 | 1419 | 100% | name | 100 |  |  | N[84];A[25];AA[641] |  |  |  | Tissue |  | DNA mismatch repair proteins panel - Tissue by Immune stain |
+| 1526 | u-hb-dec |  |  | 152 | 150 | 100% | name+values | 0 | [1035, 1048, 1065, 1082, 1117, 1183, 1369, 1697, 1914] |  |  |  |  |  | Urine |  | Hemoglobin [Mass/volume] in Urine |
+| 1527 | u-hb-o. |  |  | 24394 | 10983 | 100% | name | 99.96 |  |  | N[6982] | POS 32%, NEG 67% |  |  | Urine |  | Hemoglobin [Presence] in Urine |
 

@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "row_id": 10208,
+      "loinc_name_guess": "Amphetamines and Benzodiazepines and Cannabinoids and Cocaine and Opiates panel"
+    },
+    {
+      "row_id": 10209,
+      "loinc_name_guess": "Amphetamines and Benzodiazepines and Buprenorphine and Cannabinoids and Cocaine and Opiates panel"
+    },
+    {
+      "row_id": 10210,
+      "loinc_name_guess": "Amphetamines and Benzodiazepines and Buprenorphine and Cannabinoids and Cocaine and Opiates panel"
+    },
+    {
+      "row_id": 10211,
+      "loinc_name_guess": "Drugs of abuse [Presence] in Urine by Screen method"
+    },
+    {
+      "row_id": 10212,
+      "loinc_name_guess": "Amphetamines and Benzodiazepines and Buprenorphine and Cannabinoids and Cocaine and Opiates panel - Urine"
+    }
+  ],
+  "reflection": "In group 236, all five rows are multi-analyte drug screens (5-drug in 10208 and 6-drug with buprenorphine in 10209-10212), creating two main ambiguities. First, rows 10208-10210 omit the `U-` specimen prefix even though Finnish workplace and clinical drug screens (`huumeseula`/`huumeseulonta`) are almost always performed on urine, so omitting `- Urine` avoids inventing an unstated system while risking weaker alignment with `- Urine` LOINC panels. Second, row 10211 (`u-huum6a:...`) has `NEG 92%` in `pos_neg_p` while listing six specific drugs, creating tension between a single qualitative `[Presence]` screen term and a 6-drug panel; empty `pos_neg_p` on the other four rows may simply reflect Finnish text strings (e.g. `negat`) not captured as `NEG`. Also, row 10210 is truncated mid-word at `opi` (90 characters), though `6a` makes `opiaatit` unambiguous. Normalizing `pos_neg_p` for Finnish negative/positive words and indicating whether child sub-results exist under a code would make panel vs. single-result decisions much clearer."
+}

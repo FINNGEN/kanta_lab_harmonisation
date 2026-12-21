@@ -1,0 +1,454 @@
+{
+  "rows": [
+    {
+      "row_id": 11878,
+      "omop_concept_id": "3001490",
+      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
+      "reasoning": "Nucleated erythrocytes bcs 'erybla' (erythroblasts) in TEST_NAME ; [#/volume] bcs UNIT 'e9/l' and deciles [0..0] ; in Blood bcs 'b-' prefix and prefix_meaning 'Blood'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11879,
+      "omop_concept_id": "3024471",
+      "omop_concept_name": "HLA-A [Type]",
+      "reasoning": "HLA-A bcs 'hlaad' and LongName 'B -HLA-A, DNA-tutkimus' ; [Type] bcs HLA allele typing ; no Blood specimen or resolution stated in chosen LOINC concept bcs 'DNA-tutkimus' does not specify high or low resolution and candidate list lacks a generic Blood molecular genetics concept",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053072",
+          "reason": "HLA-A locus [Type] is an alternative generic HLA-A typing concept with fewer records (5,130 vs 34,740)"
+        }
+      ]
+    },
+    {
+      "row_id": 11880,
+      "omop_concept_id": "3025311",
+      "omop_concept_name": "HLA-B [Type]",
+      "reasoning": "HLA-B bcs 'hlabd' and LongName 'B -HLA-B, DNA-tutkimus' ; [Type] bcs HLA allele typing ; no Blood specimen or resolution stated in chosen concept bcs 'DNA-tutkimus' does not specify high or low resolution",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11881,
+      "omop_concept_id": "3028765",
+      "omop_concept_name": "HLA-DR [Type]",
+      "reasoning": "HLA-DR bcs 'hladrbd' and LongName 'B -HLA-DRB, DNA-tutkimus' as candidate list lacks an HLA-DRB group concept ; [Type] bcs HLA typing ; no Blood specimen or resolution stated in chosen concept",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760417",
+          "reason": "HLA-DRB1 [Type] if the test reports only the DRB1 locus rather than DRB1/3/4/5 together"
+        }
+      ]
+    },
+    {
+      "row_id": 11882,
+      "omop_concept_id": "42869527",
+      "omop_concept_name": "Mitogen stimulated gamma interferon [Units/volume] in Blood",
+      "reasoning": "Mitogen stimulated gamma interferon bcs 'mito' (IGRA mitogen control subtest) ; [Units/volume] bcs Finnish IGRA subtests are reported quantitatively in IU/ml (no UNIT present in row) ; in Blood bcs 'b-' prefix and prefix_meaning 'Blood'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869529",
+          "reason": "Mitogen stimulated gamma interferon [Units/volume] corrected for background in Blood if the lab reports Mitogen minus Nil rather than raw Mitogen"
+        }
+      ]
+    },
+    {
+      "row_id": 11883,
+      "omop_concept_id": "1092385",
+      "omop_concept_name": "Gamma interferon background [Units/volume] in Blood",
+      "reasoning": "Gamma interferon background bcs 'nil' (IGRA unstimulated negative control subtest) ; [Units/volume] bcs Finnish IGRA subtests are reported quantitatively in IU/ml (no UNIT present in row) ; in Blood bcs 'b-' prefix and prefix_meaning 'Blood' ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869531",
+          "reason": "Gamma interferon background [Units/volume] in Blood by Immunoassay has high record count (698,980) if immunoassay method is assumed"
+        },
+        {
+          "omop_concept_id": "42528654",
+          "reason": "Gamma interferon.negative control [Units/volume] in Blood is a synonym for the unstimulated Nil tube"
+        }
+      ]
+    },
+    {
+      "row_id": 11884,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs 'pvk+t' (Perusverenkuva ja trombosyytit, basic blood count without differential) with empty UNIT and 100% missing values indicating panel order ; in Blood bcs 'b-' prefix and prefix_meaning 'Blood' ; by Automated count bcs only Blood CBC-without-differential panel candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood if B-PVK+T is mapped to a reduced panel rather than standard CBC"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The ',osatutkimus' suffix could indicate an unspecified individual subtest of PVK+T rather than the panel header"
+        }
+      ]
+    },
+    {
+      "row_id": 11885,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs 'pvk+t' (code 2474 Perusverenkuva ja trombosyytit, basic blood count without differential) with empty UNIT and 100% missing values ; in Blood bcs 'b-' prefix and prefix_meaning 'Blood' ; by Automated count bcs only Blood CBC-without-differential panel candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood if B-PVK+T is mapped to a reduced panel rather than standard CBC"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "The ',osatutkimus' suffix could indicate an unspecified individual subtest of PVK+T rather than the panel header"
+        }
+      ]
+    },
+    {
+      "row_id": 11886,
+      "omop_concept_id": "3050388",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood",
+      "reasoning": "M. tuberculosis stimulated gamma interferon release by CD4+ T-cells bcs 'tb1' (QuantiFERON TB1 antigen stimulating CD4+ T-cells) ; [Units/volume] bcs pos_neg_p 'BELOW 48%' showing results cut at a numeric lower limit (no UNIT present) ; in Blood bcs 'b-' prefix and prefix_meaning 'Blood'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "Corrected for background variant if the laboratory reports TB1 minus Nil without stating it in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11887,
+      "omop_concept_id": "36304997",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood",
+      "reasoning": "M. tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells bcs 'tb2' (QuantiFERON TB2 antigen stimulating CD4+ and CD8+ T-cells) ; [Units/volume] bcs pos_neg_p 'BELOW 48%' showing results cut at a numeric lower limit (no UNIT present) ; in Blood bcs 'b-' prefix and prefix_meaning 'Blood'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305335",
+          "reason": "Corrected for background variant if the laboratory reports TB2 minus Nil without stating it in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11888,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs 'rdw' in TEST_NAME, UNIT '%', deciles [12..15], and ref ranges AF[0,15] AM[0,14] ; in Red Blood Cells bcs 'e-' prefix and prefix_meaning 'Erythrocyte'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11889,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs 'ena,seulontatutkimus' (ENA screening test) ; [Presence] bcs pos_neg_p 'POS 21%, NEG 65%' (>=80% POS+NEG) ; in Serum bcs standard ENA specimen (no specimen prefix in code) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11890,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs 'glukoosi' in TEST_NAME ; [Moles/volume] bcs UNIT 'mmol/l' and deciles [4.7..9.4] ; in Serum or Plasma bcs 'plasmasta' (from plasma) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11891,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs 'kolesteroli' in TEST_NAME ; [Moles/volume] bcs UNIT 'mmol/l' and deciles [3.6..6.2] ; in Serum or Plasma bcs routine chemistry specimen (no specimen stated in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11892,
+      "omop_concept_id": "3010479",
+      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
+      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs 'koti-holtertutkimus' (home Holter study)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11893,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs 'kreatiniini' in TEST_NAME ; [Moles/volume] bcs UNIT 'umol/l', deciles [56..103], and ref ranges AF[50,90] AM[60,100] ; in Serum or Plasma bcs 'plasmasta' (from plasma) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11894,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked: 'ohutneulabiopsiatutkimus' is a generic fine needle aspiration biopsy without an anatomical site, whereas all fine needle aspirate concepts in the candidate list specify a particular site (Soft tissue, Breast, Thyroid, etc.) and generic Specimen/Smear concepts lack fine needle aspiration.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11895,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked: 'osatutkimus' merely means 'subtest' and carries no identifiable analyte, property, or specimen.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11896,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs 'krea' (code 4600 P-Krea) in TEST_NAME ; [Moles/volume] bcs UNIT 'umol/l', deciles [54..157], and ref ranges AF[50,90] AM[60,100] ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11897,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs 'krea' in TEST_NAME ; [Moles/volume] bcs UNIT 'umol/l', deciles [58..135], and ref ranges AF[50,90] AM[60,100] ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11898,
+      "omop_concept_id": "40764999",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
+      "reasoning": "Glomerular filtration rate/1.73 sq M bcs 'gfre' and deciles [67..109] (no UNIT in row) ; in Serum, Plasma or Blood bcs creatinine-based eGFR ('pt-' prefix is Patient) ; by Creatinine-based formula (CKD-EPI) bcs 'epi' in TEST_NAME without Cystatin C or 2021 stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36303797",
+          "reason": "Among non black population variant if the Finnish CKD-EPI calculation omits the race coefficient"
+        },
+        {
+          "omop_concept_id": "1619025",
+          "reason": "CKD-EPI 2021 variant if the laboratory updated to the 2021 race-free formula"
+        }
+      ]
+    },
+    {
+      "row_id": 11899,
+      "omop_concept_id": "3029075",
+      "omop_concept_name": "Extractable nuclear Ab panel - Serum",
+      "reasoning": "Extractable nuclear Ab panel bcs 'enaabjatkotutkimus' (ENA antibody follow-up study) ; in Serum bcs 's-' prefix and prefix_meaning 'Serum'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1176189",
+          "reason": "Extractable nuclear antigen Ab.IgG panel - Serum if the follow-up panel specifically measures IgG class antibodies"
+        },
+        {
+          "omop_concept_id": "3005135",
+          "reason": "Extractable nuclear Ab identified in Serum if the follow-up reports identified ENA specificities as a single result"
+        }
+      ]
+    },
+    {
+      "row_id": 11900,
+      "omop_concept_id": "3019900",
+      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
+      "reasoning": "Cholesterol bcs 'kolesteroli' in TEST_NAME ; [Moles/volume] bcs UNIT 'mmol/l', deciles [3.7..6.6], and ref ranges AF[0,5] AM[0,5] ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11901,
+      "omop_concept_id": "3025839",
+      "omop_concept_name": "Triglyceride [Moles/volume] in Serum or Plasma",
+      "reasoning": "Triglyceride bcs 'triglyseridit' in TEST_NAME (no fasting stated) ; [Moles/volume] bcs UNIT 'mmol/l' and deciles [0.8..3.3] ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11902,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked: 'sk-padnerv' (LongName 'Sk-Ihohermotutkimus') is a skin nerve pathology/biopsy study (intraepidermal nerve fiber density), whereas the candidate list only contains infectious/microbiological skin stains (Gram, Acid fast, KOH, Tzanck) and generic tissue mounts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11903,
+      "omop_concept_id": "3046425",
+      "omop_concept_name": "Mycobacterium tuberculosis tuberculin stimulated gamma interferon [Presence] in Blood",
+      "reasoning": "M. tuberculosis stimulated gamma interferon bcs 'tb1(b-tbifngosatutkimus)' ; [Presence] bcs pos_neg_p 'NEG 96%' (>=80% POS+NEG) ; in Blood bcs 'b-' inside TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869528",
+          "reason": "Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative is also a qualitative IGRA result (754k records)"
+        }
+      ]
+    },
+    {
+      "row_id": 11904,
+      "omop_concept_id": "36304997",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood",
+      "reasoning": "M. tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells bcs 'tb2(b-tbifngosatutkimus)' ; [Units/volume] bcs Finnish IGRA subtests are reported quantitatively in IU/ml and pos_neg_p is empty (no UNIT in row) ; in Blood bcs 'b-' inside TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36305335",
+          "reason": "Corrected for background variant if the laboratory reports TB2 minus Nil"
+        },
+        {
+          "omop_concept_id": "3046425",
+          "reason": "Presence concept if tb2 in this subtest naming convention is reported qualitatively like tb1 (row 11903)"
+        }
+      ]
+    },
+    {
+      "row_id": 11905,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked: 'ts-fnab' (LongName 'Ts-Ohutneulabiopsiatutkimus') is a generic tissue fine needle aspiration biopsy without an anatomical site; candidate list lacks a site-unspecified fine needle aspirate cytology concept and only offers organ-specific FNA concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11906,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked: 'ts-ohutneulabiopsiatutkimus' is a generic tissue fine needle aspiration biopsy without an anatomical site; candidate list lacks a site-unspecified fine needle aspirate cytology concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11907,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked: 'ts-ohutneulatutkimus' is a generic tissue fine needle study without an anatomical site; candidate list lacks a site-unspecified fine needle aspirate cytology concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11908,
+      "omop_concept_id": "3000481",
+      "omop_concept_name": "Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",
+      "reasoning": "Estrogen+Progesterone receptor Ag bcs 'ts-res' (LongName 'Ts-Reseptoritutkimus', tissue hormone receptor study) ; [Presence] and by Immune stain bcs only LOINC concept combining both receptors (no ER+PR panel concept in candidates) ; in Tissue bcs 'ts-' prefix and prefix_meaning 'Tissue'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4173097",
+          "reason": "SNOMED Estrogen-progesterone receptor assay measurement does not restrict to qualitative [Presence] if results are quantitative (%)"
+        }
+      ]
+    },
+    {
+      "row_id": 11909,
+      "omop_concept_id": "3000481",
+      "omop_concept_name": "Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",
+      "reasoning": "Estrogen+Progesterone receptor Ag bcs 'ts-reseptoritutkimus' (tissue hormone receptor study) ; [Presence] and by Immune stain bcs only LOINC concept combining both receptors (no ER+PR panel concept in candidates) ; in Tissue bcs 'ts-' prefix and prefix_meaning 'Tissue'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4173097",
+          "reason": "SNOMED Estrogen-progesterone receptor assay measurement does not restrict to qualitative [Presence] if results are quantitative (%)"
+        }
+      ]
+    },
+    {
+      "row_id": 11910,
+      "omop_concept_id": "3000850",
+      "omop_concept_name": "Epithelial cells [#/volume] in Urine",
+      "reasoning": "Epithelial cells bcs 'epiteelisolut' in TEST_NAME ; [#/volume] bcs UNIT 'e6/l' and deciles [0.2..11.5] ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine' ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11911,
+      "omop_concept_id": "40759049",
+      "omop_concept_name": "Iodine/Creatinine [Mass Ratio] in Urine",
+      "reasoning": "Iodine/Creatinine bcs 'u-i/u-krea' in TEST_NAME ; [Mass Ratio] bcs UNIT 'ug/g' and deciles [50..635] ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11912,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs 'proteiini' in TEST_NAME ; [Presence] bcs '(kval)' and pos_neg_p 'POS 13%, NEG 87%' (100% POS+NEG) ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine' ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11913,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked: 'u-solu,osatutkimus' refers to cells in Urine, whereas the candidate list has no 'Cells [#/volume] in Urine' concept (only 'Cells [#/volume] in Body fluid', which is the wrong specimen, and subtype-specific counts like Epithelial cells or Erythrocytes).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11914,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs 'u-tutk-1' (LongName 'U -Virtsatutkimus 1', basic urine screening panel) with empty UNIT and 93.26% missing values ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036941",
+          "reason": "Urinalysis complete panel - Urine if U-Tutk-1 includes automated particle count/microscopy as well as dipstick"
+        },
+        {
+          "omop_concept_id": "40760139",
+          "reason": "Urinalysis dipstick W Reflex Microscopic panel - Urine if microscopy is reflexed automatically on positive dipstick"
+        }
+      ]
+    },
+    {
+      "row_id": 11915,
+      "omop_concept_id": "3036941",
+      "omop_concept_name": "Urinalysis complete panel - Urine",
+      "reasoning": "Urinalysis complete panel bcs 'u-tutk-2' (LongName 'U -Virtsatutkimus 2', urinalysis including chemical screening and microscopic examination) with empty UNIT and 100% missing values ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760139",
+          "reason": "Urinalysis dipstick W Reflex Microscopic panel - Urine if microscopy in U-Tutk-2 is only reflexed when dipstick is positive"
+        },
+        {
+          "omop_concept_id": "3022113",
+          "reason": "Urinalysis microscopic panel - Urine sediment if U-Tutk-2 represents the sediment component alone"
+        }
+      ]
+    },
+    {
+      "row_id": 11916,
+      "omop_concept_id": "40761178",
+      "omop_concept_name": "Urinalysis complete W Reflex Culture panel - Urine",
+      "reasoning": "Urinalysis complete W Reflex Culture panel bcs 'u-tutk-3' (LongName 'U -Virtsatutkimus 3', extended urinalysis tier adding culture) with empty UNIT and 100% missing values ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036941",
+          "reason": "Urinalysis complete panel - Urine if U-Tutk-3 does not include urine culture in the issuing laboratory"
+        },
+        {
+          "omop_concept_id": "40760138",
+          "reason": "Urinalysis dipstick W Reflex Culture panel - Urine if U-Tutk-3 goes directly from dipstick to reflex culture without microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 11917,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs 'virtsanliuskatutkimukset' (urine dipstick tests, plural) ; in Urine bcs 'virtsan' (of urine) in TEST_NAME ; no automated method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11918,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked: 'ylävatsalaajatutkimus' (extensive upper abdomen examination) is an imaging/radiology study (likely ultrasound) rather than a laboratory test, and no upper abdomen imaging concept is present in the candidate list.",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "**Mapped vs. unmapped:** Out of 41 rows in group 275, 33 were mapped and 8 were left unmapped (`11894`, `11895`, `11902`, `11905`, `11906`, `11907`, `11913`, `11918`). Routine chemistry, blood cell counts, Holter study, ENA screening/panel, IGRA subtests, HLA-A/B, and urinalysis panels mapped cleanly. **Candidate list gaps:** (1) Generic fine needle aspiration biopsy (`ohutneulabiopsiatutkimus`, `ts-fnab`, `ts-ohutneulabiopsiatutkimus`, `ts-ohutneulatutkimus`, covering over 15,000 records) had no site-unspecified FNA cytology candidate, only organ-specific ones (`Soft tissue`, `Breast`, `Thyroid`, etc.). (2) `u-solu,osatutkimus` (`11913`) lacked a `Cells [#/volume] in Urine` concept (only `Body fluid` was returned). (3) `b-hladrbd` (`11881`) lacked an `HLA-DRB [Type]` concept, forcing fallback to `HLA-DR [Type]` with `HLA-DRB1 [Type]` as an alternative. (4) `ts-res` / `ts-reseptoritutkimus` (`11908`, `11909`) lacked an ER+PR LOINC panel concept. (5) `sk-padnerv` (`11902`, skin nerve pathology) and `ylävatsalaajatutkimus` (`11918`, upper abdomen imaging) had no matching pathology or imaging concepts in the candidate pool. **Process observations:** Many rows carry the `,osatutkimus` ('subtest') string without units or numeric values (`b-pvk+t,osatutkimus`, `b-mito,osatutkimus`, `b-nil,osatutkimus`, `b-tb1`, `b-tb2`), and `11895` is literally just the word `osatutkimus`. For `11886`/`11887`, `pos_neg_p` (`BELOW 48%`) was crucial in confirming quantitative IU/ml reporting despite `value_missing_p` = 100%, whereas `11903` (`tb1`, `NEG 96%`) vs `11904` (`tb2`, empty `pos_neg_p`) illustrates how the same IGRA subtest family can be stored either qualitatively or quantitatively across source systems."
+}

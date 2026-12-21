@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,44 +158,36 @@ Here is group 60 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2789 | -pl-12 |  |  | 867 | 759 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 2790 | -pl-7 |  |  | 867 | 759 | 100% | name | 100 |  |  | A[20] | POS 3%, NEG 97% |  |  |  |  |
-| 2791 | -solut |  |  | 843 | 722 | 100% | name | 100 |  |  | N[371] |  |  |  |  |  |
-| 2792 | as-solut | e6/l | e6/l | 797 | 340 | 23% | name+unit+values | 0.5 | [64, 94, 127, 160, 204, 283, 410, 596, 1350] |  |  |  | As-Solut |  | Ascitic fluid |  |
-| 2793 | as-solut |  |  | 2711 | 1406 | 77% | name | 99.19 |  |  | N[649] | ABOVE <1% | As-Solut |  | Ascitic fluid |  |
-| 2794 | b-nk | e6/l | e6/l | 6324 | 2178 | 67% | name+unit+values | 0 | [59, 99, 134, 167, 202, 243, 293, 363, 504] | AF[90,590] AM[90,590] MM[84,724] | N[737];A[1475];L[26] |  | B -NK-solut |  | Blood |  |
-| 2795 | b-nk | e9/l | e9/l | 2764 | 1217 | 29% | name+unit+values | 0 | [0.05, 0.08, 0.11, 0.14, 0.18, 0.22, 0.27, 0.34, 0.46] |  | N[806];A[216];L[99];H[12] |  | B -NK-solut |  | Blood |  |
-| 2796 | b-solujenosuus | % | % | 1037 | 471 | 100% | name+unit+values | 0 | [0, 0, 0, 2, 5, 9, 12, 16, 25] |  | N[339];A[668] |  |  |  | Blood |  |
-| 2797 | bl-solut | e6/l | e6/l | 820 | 716 | 89% | name+unit+values | 0.49 | [92, 142, 193, 250, 303, 374, 480, 621, 917] |  |  |  |  | Solut | Bronchoalveolar lavage |  |
-| 2798 | c-solubl |  |  | 1121 | 867 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2799 | di-solut |  |  | 540 | 48 | 100% | name | 100 |  |  | A[375] |  | Di-Solut |  | Dialysis fluid |  |
-| 2800 | fl-clue-o |  |  | 816 | 640 | 100% | name | 100 |  |  | N[202];A[114] | POS 22%, NEG 74% | Fl-Clue-solut (kval) |  | Vaginal discharge | Qualitative test (also semi-quantitative) |
-| 2801 | li-solut |  |  | 15348 | 10662 | 100% | name | 100 |  |  | N[2442] |  | Li-Solut |  | Cerebrospinal fluid |  |
-| 2802 | ly-nk | % | % | 4021 | 1860 | 94% | name+unit+values | 0 | [4, 6, 8, 9, 11, 14, 17, 21, 29] | AF[5,26] AM[5,26] MM[5,26] | N[779];A[603];L[88];H[52] |  |  | NK-solut | Lymphocyte |  |
-| 2803 | p-se | umol/l | umol/l | 1210 | 608 | 95% | name+unit+values | 0.08 | [0.92, 1.06, 1.16, 1.24, 1.31, 1.38, 1.46, 1.55, 1.7] | AF[0.64,1.52] AM[0.64,1.52] | N[293];A[198];H[219] |  | P -Seleeni |  | Plasma |  |
-| 2804 | pd-solut | e6/l | e6/l | 987 | 99 | 66% | name+unit+values | 2.03 | [14, 27, 51, 80, 132, 216, 439, 950, 2905] |  |  |  | Pd-Solut |  | Peritoneal dialysis fluid |  |
-| 2805 | pd-solut |  |  | 514 | 105 | 34% | name | 100 |  |  | N[14] | ABOVE 7%, BELOW 2% | Pd-Solut |  | Peritoneal dialysis fluid |  |
-| 2806 | pf-solut | e6/l | e6/l | 1222 | 825 | 16% | name+unit+values | 1.72 | [125, 240, 362, 505, 679, 941, 1304, 2015, 3701] |  |  |  | Pf-Solut |  | Pleural fluid |  |
-| 2807 | pf-solut |  |  | 6567 | 4482 | 84% | name | 99.86 |  |  | N[1736] | ABOVE <1% | Pf-Solut |  | Pleural fluid |  |
-| 2808 | pt-pol-as |  |  | 1168 | 1120 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2809 | pt-pol-eil |  |  | 1312 | 1235 | 100% | name | 100 |  |  | N[258] |  |  |  | Patient |  |
-| 2810 | pulssi | form | form | 1324 | 1181 | 86% | name+unit+values | 0 | [56, 60, 63, 66, 69, 73, 76, 81, 88] |  |  |  |  |  |  |  |
-| 2811 | pvlisäm |  |  | 1267 | 500 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2812 | s-pl12-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 2813 | s-scl-t |  |  | 836 | 716 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2814 | s-scl70bl |  |  | 4586 | 3903 | 100% | name | 100 |  |  | N[2000];A[8] | POS <1%, NEG 99% |  |  | Serum |  |
-| 2815 | sa-korsol | nmol/l | nmol/l | 3322 | 2075 | 80% | name+unit+values | 0.72 | [0.5, 0.7, 0.9, 1.1, 1.5, 2, 2.8, 4.4, 8.6] | AF[,3] AM[,3] MF[,3] MM[,3] | N[464];A[690];H[211] |  | Sa-Syljen kortisoli |  | Saliva |  |
-| 2816 | sa-korsol |  |  | 778 | 614 | 19% | name+values | 82.65 | [0.5, 0.7, 0.8, 1, 1.2, 1.5, 2, 2.9, 5.6] | AF[,3] AM[,3] MM[,3] | N[150];A[63] | BELOW 44% | Sa-Syljen kortisoli |  | Saliva |  |
-| 2817 | scl-70-ib |  |  | 538 | 498 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 2818 | sensori | mmol/l | mmol/l | 1257 | 501 | 28% | name+unit+values | 0.08 | [5.6, 6.7, 7.4, 8.3, 8.9, 9.8, 10.7, 11.9, 13.9] |  |  |  |  |  |  |  |
-| 2819 | sensori |  |  | 3215 | 2140 | 72% | name | 99.07 |  |  |  |  |  |  |  |  |
-| 2820 | sul-trim |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2821 | suolis-is | u/l | u/l | 630 | 570 | 56% | name+unit+values | 0 | [2, 3, 4, 6, 8, 10, 13, 19, 29] | AF[,12] AM[,12] | A[217] |  |  |  |  | Isoenzymes |
-| 2822 | sy-solut | e6/l | e6/l | 4444 | 2579 | 26% | name+unit+values | 1.01 | [100, 200, 373, 804, 2288, 4620, 8371, 15420, 31020] | AF[0,200] AM[0,200] | N[154];A[1419];H[253] |  | Sy-Solut |  | Synovial fluid |  |
-| 2823 | sy-solut |  |  | 12462 | 8582 | 74% | name+values | 96.31 | [90, 155, 276, 459, 1280, 2920, 5260, 9184, 18340] | AF[0,200] AM[0,200] | N[3039];A[114];H[45] |  | Sy-Solut |  | Synovial fluid |  |
-| 2824 | t-solujenosuus | % | % | 1037 | 471 | 100% | name+unit+values | 0 | [47, 56, 65, 70, 75, 80, 83, 87, 92] |  | N[439];A[546] |  |  |  | Thrombocyte |  |
-| 2825 | u-solu |  |  | 2077 | 1198 | 100% | name | 100 |  |  | N[753] |  |  |  | Urine |  |
-| 2826 | u-solu. |  |  | 88090 | 24030 | 100% | name | 99.97 |  |  | N[127] |  |  |  | Urine |  |
-| 2827 | u-solut |  |  | 603516 | 167215 | 100% | name | 99.98 |  | AM[0,15.1] | N[119353];A[355] | POS <1%, NEG <1%, BELOW <1% | U -Solut |  | Urine |  |
-| 2828 | u-solutla |  |  | 7471 | 2878 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Urine |  |
+| 2813 | -candidaalbicansnho |  |  | 706 | 628 | 100% | name | 100 |  |  | N[70] | NEG 97% |  |  |  |  |
+| 2814 | -candidaparapsilosisnho |  |  | 504 | 459 | 100% | name | 100 |  |  | N[32] |  |  |  |  |  |
+| 2815 | -dialyysinjälkeen,p-urea | mmol/l | mmol/l | 236 | 74 | 100% | name+unit+values | 0 | [3.1, 3.7, 4.2, 4.5, 5.1, 5.6, 6.3, 7.3, 8.9] |  | N[51] |  |  |  |  |  |
+| 2816 | -ennendialyysiä,p-urea | mmol/l | mmol/l | 271 | 74 | 100% | name+unit+values | 0 | [12, 14.4, 16, 17.4, 18.1, 19.3, 20.7, 22.7, 25.5] |  | N[60] |  |  |  |  |  |
+| 2817 | b-candidaalbicans |  |  | 375 | 313 | 100% | name | 100 |  |  | N[9] |  |  |  | Blood |  |
+| 2818 | b-candidaauris |  |  | 374 | 313 | 100% | name | 100 |  |  | N[8] |  |  |  | Blood |  |
+| 2819 | b-candidaglabrata |  |  | 373 | 312 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2820 | b-candidakrusei |  |  | 374 | 313 | 100% | name | 100 |  |  | N[8] |  |  |  | Blood |  |
+| 2821 | b-candidaparapsilosis |  |  | 374 | 313 | 100% | name | 100 |  |  | N[8] |  |  |  | Blood |  |
+| 2822 | b-candidatropicalis |  |  | 374 | 313 | 100% | name | 100 |  |  | N[8] |  |  |  | Blood |  |
+| 2823 | b-laktoosimalabsorptioonliityvägeenimuutos,dna |  |  | 279 | 224 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2824 | cand-odl. |  |  | 542 | 236 | 100% | name+values | 78.04 | [0, 0, 0, 0, 1, 1, 2, 2, 3] |  | N[542] | POS 22%, NEG 43% |  |  |  |  |
+| 2825 | cand.nativ |  |  | 286 | 139 | 100% | name | 100 |  |  | N[286] | POS 9%, NEG 86% |  |  |  |  |
+| 2826 | dialysointiteho |  |  | 1069 | 82 | 100% | name+values | 7.48 | [1.2, 1.3, 1.4, 1.4, 1.4, 1.4, 1.5, 1.5, 1.5] |  | A[382] |  |  |  |  |  |
+| 2827 | dialyysiaedeltäväp-urea | mmol/l | mmol/l | 798 | 43 | 97% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 2828 | dialyysinjälkeinenp-urea | mmol/l | mmol/l | 768 | 43 | 92% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 2829 | dialyysinriittävyydensuhdeluku |  |  | 117 | 22 | 100% | name | 0 |  |  |  |  |  |  |  |  |
+| 2830 | fl-candidanatiivi(kval) |  |  | 256 | 224 | 100% | name | 100 |  |  | N[208];A[48] | POS 16%, NEG 80% |  |  | Vaginal discharge |  |
+| 2831 | p-urea,10mindialyysinjälkeen | mmol/l | mmol/l | 214 | 35 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 2832 | p-urea,dialyysinjälkeen | mmol/l | mmol/l | 104 | 13 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 2833 | p-urea,ennendialyysiä | mmol/l | mmol/l | 224 | 35 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 2834 | pt-radjodh |  |  | 272 | 261 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 2835 | s-adalimu | mg/l | mg/l | 2062 | 983 | 88% | name+unit+values | 0 | [3.5, 5.36, 6.88, 8.1, 9.3, 10.64, 12.08, 14, 16.96] |  | N[474];A[316] |  |  |  | Serum |  |
+| 2836 | s-adalimu |  |  | 272 | 214 | 12% | name+values | 52.21 | [2.1, 3.5, 4.8, 6, 6.8, 7.7, 8.4, 9, 10] | AF[5,8] AM[5,8] | N[30];A[126] | ABOVE 8%, BELOW 28% |  |  | Serum |  |
+| 2837 | s-adalip |  |  | 311 | 190 | 100% | name | 100 |  |  | N[191] |  |  |  | Serum |  |
+| 2838 | s-adalipa |  |  | 1304 | 760 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2839 | s-vedolpa |  |  | 1670 | 541 | 100% | name | 100 |  |  | N[677] |  |  |  | Serum |  |
+| 2840 | u-eddp-o |  |  | 265 | 52 | 100% | name | 100 |  |  | N[127] |  |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 2841 | urea,dialyysinjälkee | mmol/l | mmol/l | 234 | 37 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 2842 | urea,dialyysinjälkeen,plasmasta | mmol/l | mmol/l | 128 | 22 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 2843 | urea,ennendialyysia,plasmasta | mmol/l | mmol/l | 163 | 25 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 2844 | urea,ennendialyysiä | mmol/l | mmol/l | 247 | 37 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
 

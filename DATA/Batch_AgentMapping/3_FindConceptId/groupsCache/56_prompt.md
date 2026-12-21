@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,196 +142,346 @@ Here is group 56.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 1.000 | 3,403,090 |
-| 3018418 | pH of Serum or Plasma | LOINC | TRUE | [pH] | 1.000 | 2,714,570 |
 | 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
-| 3022096 | Basophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 262,177,290 |
-| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
-| 3045156 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 1.000 | 3,062,850 |
-| 3022803 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 1.000 | 3,062,860 |
-| 3006504 | Eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 267,035,210 |
-| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
-| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 1.000 | 11,820,360 |
-| 3019069 | Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 276,690,310 |
-| 3029187 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 2,860,760 |
-| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
-| 3033203 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Blood | LOINC | TRUE | mm[Hg] | 0.968 | 2,067,450 |
-| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
-| 3013702 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Blood | LOINC | TRUE | mm[Hg] | 0.964 | 3,226,740 |
-| 3029435 | Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.961 | 1,930 |
-| 648637 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Immunoassay | LOINC | FALSE |  | 0.957 | 0 |
-| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
-| 42529224 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.955 | 5,650 |
-| 3042462 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Capillary blood | LOINC | TRUE | mm[Hg] | 0.954 | 0 |
-| 3019240 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Capillary blood | LOINC | TRUE | mm[Hg] | 0.951 | 63,360 |
-| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.948 | 11,465,700 |
-| 42870364 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ng/L | 0.944 | 4,964,660 |
-| 3041290 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.942 | 404,140 |
-| 1469712 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ng/L | 0.941 | 0 |
-| 649308 | Natriuretic peptide.B prohormone N-Terminal [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.935 | 0 |
-| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
-| 3029473 | pH of Arterial blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.932 | 3,062,840 |
-| 42529225 | Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | pmol/L | 0.932 | 0 |
-| 3004529 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.931 | 194,680 |
-| 3032759 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial cord blood | LOINC | TRUE | mm[Hg] | 0.926 | 19,920 |
-| 3021453 | Eosinophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.926 | 1,803,510 |
-| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
-| 3021302 | Basophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.924 | 1,744,760 |
-| 3033254 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial cord blood | LOINC | TRUE | mm[Hg] | 0.923 | 13,990 |
-| 3029306 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.923 | 85,140 |
-| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.923 | 4,637,190 |
-| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
-| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.920 | 169,163,810 |
-| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.918 | 562,590 |
-| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
-| 3019464 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.917 | 87,190 |
-| 42868678 | Cholesterol non HDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.917 | 483,670 |
-| 3038104 | Monocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.917 | 2,797,130 |
-| 1469767 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Body fluid by Immunoassay | LOINC | TRUE | ng/L | 0.916 | 0 |
-| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.915 | 16,700 |
-| 3039367 | Monocytes+Macrophages/Leukocytes in Blood | LOINC | TRUE | % | 0.914 | 0 |
-| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.913 | 38,655,570 |
-| 3011948 | Monocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.913 | 162,710,420 |
-| 3022407 | Monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.913 | 9,813,340 |
-| 3002272 | Eosinophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.912 | 1,650 |
-| 1616289 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Central venous blood | LOINC | TRUE | mm[Hg] | 0.911 | 0 |
-| 1617238 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Central venous blood | LOINC | TRUE | mm[Hg] | 0.911 | 0 |
-| 3009797 | Basophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.911 | 16,728,500 |
-| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 23,396,520 |
-| 3013869 | Basophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.910 | 164,852,120 |
-| 3022055 | Basophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.908 | 9,500 |
-| 3966585 | Oxygen/Gas total [Partial pressure] adjusted to patient's actual temperature in Arterial blood and Inhaled gas | LOINC | TRUE | mm[Hg] | 0.907 | 0 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
-| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
-| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
-| 3053227 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Cord blood | LOINC | TRUE | mm[Hg] | 0.898 | 0 |
-| 3039348 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum | LOINC | TRUE |  | 0.897 | 1,380 |
-| 3052598 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Cord blood | LOINC | TRUE | mm[Hg] | 0.897 | 0 |
-| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
-| 3029246 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.893 | 0 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.889 | 164,060 |
-| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
-| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
-| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
-| 3011960 | Natriuretic peptide B [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.885 | 6,007,880 |
-| 3030091 | pH of Blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.884 | 2,047,740 |
-| 3030109 | pH of Arterial cord blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.883 | 0 |
-| 3021940 | Eosinophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.882 | 36,630 |
-| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
-| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.881 | 3,680,570 |
-| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
-| 3030441 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.879 | 22,460 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.879 | 3,540,080 |
-| 3000121 | Eosinophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.876 | 9,610 |
-| 3021056 | Basophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.876 | 0 |
-| 3027359 | Monocytes/Leukocytes in Urine | LOINC | TRUE | % | 0.875 | 0 |
-| 3040135 | pH of Capillary blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.874 | 0 |
-| 3013084 | Monocytes Abnormal/Leukocytes in Blood | LOINC | TRUE | % | 0.872 | 0 |
-| 3009361 | Monocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.871 | 11,070 |
-| 3008839 | Basophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.871 | 17,330 |
-| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
-| 3031793 | Immature monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.868 | 0 |
-| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.868 | 80,500 |
-| 3035132 | Ketones [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.866 | 233,350 |
-| 3024574 | Basophils/Leukocytes in Specimen by Manual count | LOINC | TRUE | % | 0.866 | 1,900 |
-| 3001893 | Eosinophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.865 | 64,780 |
-| 40766175 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.862 | 0 |
-| 40766074 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.862 | 0 |
-| 3032929 | Immature eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 0.862 | 0 |
-| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
-| 3038999 | pH of Venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.861 | 404,160 |
-| 44787043 | Monocytes/Leukocytes in Cord blood | LOINC | TRUE | % | 0.860 | 0 |
-| 3040499 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum | LOINC | TRUE |  | 0.859 | 9,190 |
-| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
-| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
-| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
-| 647477 | Ketones [Measurement] in Urine | LOINC | FALSE |  | 0.858 | 0 |
-| 3014390 | Basophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.857 | 9,610 |
-| 3030571 | Basophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.853 | 57,750 |
-| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
-| 3003556 | Acetoacetate [Presence] in Urine | LOINC | TRUE |  | 0.852 | 0 |
-| 42529064 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.849 | 0 |
-| 40757504 | Cholesterol.non-esterified [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.849 | 0 |
-| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
-| 1617447 | pH of Central venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.846 | 0 |
-| 3044491 | Cholesterol non HDL [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.843 | 60,248,620 |
-| 3019900 | Cholesterol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.838 | 3,139,390 |
-| 40766269 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.838 | 0 |
-| 3021871 | Sjogrens syndrome-A extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.838 | 20,970 |
-| 3019518 | Acetone [Presence] in Urine | LOINC | TRUE |  | 0.833 | 39,870 |
-| 3030238 | pH of Mixed venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.832 | 84,960 |
-| 3032459 | Ketones [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.831 | 3,753,420 |
-| 648758 | Sjogrens syndrome-A extractable nuclear 52kD IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.830 | 0 |
-| 40766142 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.830 | 9,600 |
-| 648261 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Measurement] in Serum | LOINC | FALSE |  | 0.829 | 0 |
-| 3023858 | Phenylketones [Presence] in Urine | LOINC | TRUE |  | 0.822 | 0 |
-| 3049451 | pH of Cord blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.822 | 0 |
-| 3032186 | pH of Venous cord blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.821 | 0 |
-| 3023602 | Cholesterol in HDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.815 | 3,073,020 |
-| 3022487 | Cholesterol in VLDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.815 | 28,650 |
-| 3001308 | Cholesterol in LDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.810 | 3,110,520 |
-| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.806 | 1,537,530 |
-| 3038908 | pH of Blood product unit | LOINC | TRUE | [pH] | 0.801 | 0 |
-| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
-| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.799 | 682,320 |
-| 3034260 | Hydrogen ion [Moles/volume] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | nmol/L | 0.799 | 0 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
-| 3005561 | Cholesterol in HDL 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.788 | 0 |
-| 3018672 | pH of Body fluid | LOINC | TRUE | [pH] | 0.788 | 3,876,790 |
-| 40758961 | Cholesterol esters [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.785 | 0 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
-| 3020189 | Cholesterol in HDL 2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.780 | 9,530 |
-| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.779 | 28,990,570 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
-| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.759 | 0 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
-| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.754 | 409,190 |
-| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
-| 40491344 | Measurement of pH of serum or plasma of fetal blood specimen | SNOMED | TRUE |  | 0.732 | 0 |
-| 40485069 | Measurement of pH of plasma of arterial blood specimen at 37 degrees Celsius | SNOMED | TRUE |  | 0.728 | 0 |
-| 3019225 | pH of Specimen | LOINC | TRUE | [pH] | 0.713 | 881,140 |
-| 3030171 | Hydrogen ion [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.712 | 0 |
+| 3004562 | Bacteria [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 1.000 | 16,579,350 |
+| 3005658 | Casts [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 1.000 | 36,778,250 |
+| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,797,280 |
+| 3010189 | Epithelial cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 1.000 | 71,435,870 |
+| 3035124 | Erythrocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 1.000 | 72,649,860 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,504,690 |
+| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 19,218,720 |
+| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 39,235,080 |
+| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 73,560,830 |
+| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 23,396,520 |
+| 3018405 | Lactate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 4,651,140 |
+| 3020410 | Lactate [Moles/volume] in Arterial plasma | LOINC | TRUE | mmol/L | 1.000 | 197,850 |
+| 3047181 | Lactate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 2,402,890 |
+| 3028271 | Lactate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 102,780 |
+| 3008037 | Lactate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 836,870 |
+| 3014111 | Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 28,332,170 |
+| 3035999 | Lactate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | mmol/L | 1.000 | 16,790 |
+| 3009015 | Lactate [Moles/volume] in Synovial fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3023383 | Lactate [Moles/volume] in Pleural fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 121,712,060 |
+| 3035583 | Leukocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 1.000 | 76,162,200 |
+| 43055190 | Macrophages [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 1.000 | 0 |
+| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 124,044,480 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 7,525,580 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
+| 3008486 | Thyroxine (T4) free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 1,747,240 |
+| 3005491 | Lactate [Moles/volume] in Plasma venous | LOINC | TRUE | mmol/L | 0.971 | 144,830 |
+| 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.970 | 754,820 |
+| 1092182 | Bacteria [Presence] in Urine sediment by Microscopy | LOINC | TRUE |  | 0.969 | 0 |
+| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.967 | 40,030 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.963 | 0 |
+| 3038224 | Microscopic observation [Identifier] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.955 | 15,257,480 |
+| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.952 | 3,676,940 |
+| 3001008 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.950 | 11,910,750 |
+| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.949 | 754,820 |
+| 3008598 | Thyroxine (T4) free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.949 | 29,415,200 |
+| 3014620 | Thyroxine (T4) [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.948 | 16,320 |
+| 1091414 | Leukocyte esterase [Presence] in Urine | LOINC | TRUE |  | 0.947 | 0 |
+| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.945 | 3,680,570 |
+| 3001494 | Erythrocytes [#/volume] in Urine sediment by Microscopy high power field | LOINC | TRUE | 10*3/L | 0.944 | 12,195,060 |
+| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.943 | 1,410 |
+| 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.942 | 3,683,640 |
+| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.935 | 3,715,660 |
+| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.935 | 3,119,440 |
+| 42529232 | Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | pmol/L | 0.934 | 0 |
+| 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.931 | 167,470 |
+| 3043366 | Epithelial cells [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.928 | 463,900 |
+| 3015023 | Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.925 | 3,211,370 |
+| 46236251 | Leukocyte esterase [Presence] in Body fluid by Automated test strip | LOINC | TRUE |  | 0.925 | 999,210 |
+| 3042062 | Epithelial cells.non-squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.924 | 4,094,730 |
+| 3043507 | Leukocytes [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.923 | 29,270 |
+| 3002106 | Lactate [Mass/volume] in Venous blood | LOINC | TRUE | mg/L | 0.918 | 2,740 |
+| 3025022 | Lactate [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.917 | 4,620 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.914 | 2,453,870 |
+| 3005949 | Lactate [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.913 | 27,320 |
+| 3020138 | Lactate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.913 | 1,082,580 |
+| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.912 | 3,340 |
+| 3040968 | Lactate [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.912 | 2,370 |
+| 3035561 | Lactate [Mass/volume] in Arterial blood | LOINC | TRUE | mg/L | 0.911 | 277,570 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
+| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 0.910 | 11,820,360 |
+| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 0.910 | 8,603,460 |
+| 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 596,910 |
+| 3017179 | Broad casts [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.910 | 2,258,340 |
+| 44816931 | D-Lactate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.909 | 0 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 4,817,960 |
+| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.908 | 409,586,930 |
+| 21491077 | Lactyl lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.907 | 0 |
+| 3011760 | Epithelial cells.extrarenal [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.906 | 50,240 |
+| 1260102 | Creatinine [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | umol/L | 0.906 | 0 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.906 | 4,832,210 |
+| 3004501 | Glucose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 740,310,710 |
+| 3050658 | Leukocyte clumps [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.905 | 2,169,020 |
+| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.904 | 6,760,160 |
+| 3009292 | Casts [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.904 | 1,335,990 |
+| 3007821 | Glucose [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.903 | 30,130 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.901 | 130,388,900 |
+| 3026989 | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.900 | 153,240 |
+| 40762097 | Lactate [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.900 | 0 |
+| 3020156 | D-Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.899 | 0 |
+| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.899 | 11,072,790 |
+| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.899 | 0 |
+| 43055189 | Lymphocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.899 | 0 |
+| 40761550 | Erythrocyte clumps [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.898 | 84,430 |
+| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.897 | 0 |
+| 44786992 | Lactose [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | mmol/L | 0.896 | 0 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
+| 646156 | Thyroxine (T4) free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.895 | 0 |
+| 1092217 | Leukocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.895 | 0 |
+| 3004825 | Lactate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.894 | 7,220 |
+| 3041735 | Creatinine [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.894 | 0 |
+| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.894 | 83,500 |
+| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.894 | 192,550 |
+| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
+| 40762125 | Lactate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.893 | 489,350 |
+| 3004472 | Leukocytes [#/area] in Sputum by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.893 | 0 |
+| 3020322 | Bladder cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.891 | 0 |
+| 42868691 | Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Dialysis | LOINC | TRUE | pmol/L | 0.887 | 0 |
+| 3005897 | Protein [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.886 | 129,934,090 |
+| 1092445 | Erythrocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.884 | 0 |
+| 3006442 | Creatine [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.884 | 3,020 |
+| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.884 | 17,660 |
+| 3023539 | Ketones [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.884 | 123,481,110 |
+| 3048267 | Leukocytes [#/area] in Semen by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.884 | 38,800 |
+| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 0.883 | 38,093,470 |
+| 40761932 | Thyroxine (T4) free [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.882 | 0 |
+| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 0.882 | 38,093,470 |
+| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.882 | 1,444,360 |
+| 3000745 | Histiocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.882 | 0 |
+| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 9,793,470 |
+| 42529233 | Thyroxine (T4) free [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.881 | 502,830 |
+| 3043536 | Glucose [Moles/volume] in Serum or Plasma --12 AM specimen | LOINC | TRUE | mmol/L | 0.880 | 0 |
+| 42529231 | Thyroxine (T4) [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.880 | 0 |
+| 3039057 | Leukocytes [#/area] in Stool by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.879 | 21,750 |
+| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.878 | 225,450 |
+| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.877 | 544,310 |
+| 40762876 | Glucose [Moles/volume] in Serum or Plasma --3 PM specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.876 | 880,220 |
+| 3043863 | Epithelial casts [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.876 | 0 |
+| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
+| 40759053 | Lactate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.874 | 0 |
+| 3045291 | Glucose [Moles/volume] in Serum or Plasma --12 PM specimen | LOINC | TRUE | mmol/L | 0.874 | 0 |
+| 3018251 | Fasting glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.874 | 622,780 |
+| 3029482 | Bacterial casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.873 | 116,160 |
+| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.873 | 3,902,940 |
+| 3003453 | Glucose [Presence] in Urine by Test strip --30 minutes post dose glucose | LOINC | TRUE |  | 0.873 | 414,910 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.873 | 4,910 |
+| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.873 | 0 |
+| 3009179 | Lactate [Moles/volume] in Peritoneal fluid | LOINC | TRUE | mmol/L | 0.872 | 0 |
+| 3042588 | Mixed cellular casts [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.871 | 2,008,470 |
+| 3019493 | Glucose [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.871 | 8,430 |
+| 40766281 | Leukocytes [#/volume] by Microscopy high power field in Urine sediment collected for unspecified duration | LOINC | TRUE | 10*9/L | 0.870 | 0 |
+| 40762353 | Leukocyte esterase [Presence] in Cerebral spinal fluid by Test strip | LOINC | TRUE |  | 0.870 | 0 |
+| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
+| 3046731 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.869 | 154,750 |
+| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
+| 3029741 | Coarse Granular Casts [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.868 | 194,760 |
+| 40766103 | Ketones [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.868 | 0 |
+| 40762910 | Lactate [Moles/volume] in Serum or Plasma --post exercise | LOINC | TRUE | mmol/L | 0.868 | 0 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
+| 3044844 | Fine Granular Casts [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.866 | 762,580 |
+| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.866 | 0 |
+| 3051014 | Leukocytes [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.865 | 1,429,420 |
+| 3005589 | Glucose [Presence] in Urine by Test strip --1.5 hours post dose glucose | LOINC | TRUE |  | 0.865 | 0 |
+| 3030605 | Pseudocasts [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.865 | 0 |
+| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
+| 40761861 | Erythrocytes [#/area] in Semen by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.861 | 4,230 |
+| 648594 | Leukocyte esterase [Measurement] in Urine | LOINC | FALSE |  | 0.861 | 0 |
+| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
+| 21490733 | Potassium [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.860 | 365,070 |
+| 3035004 | Microscopic observation [Identifier] in Urine by Cyto stain | LOINC | TRUE |  | 0.860 | 12,620 |
+| 3009693 | Lactate [Mass/volume] in Blood --fasting | LOINC | TRUE | mg/L | 0.858 | 0 |
+| 3011483 | Granular casts [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.858 | 8,578,880 |
+| 40771492 | Microscopic observation [Identifier] in Urine by KOH preparation | LOINC | TRUE |  | 0.857 | 0 |
+| 3020851 | Waxy casts [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.856 | 3,055,720 |
+| 3040034 | Microscopic observation [Identifier] in Urine by Wright stain | LOINC | TRUE |  | 0.854 | 0 |
+| 3002052 | WBC casts [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.854 | 5,594,120 |
+| 40766104 | Ketones [Presence] in Urine by Test strip --3 hours post dose glucose | LOINC | TRUE |  | 0.853 | 0 |
+| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
+| 37169118 | Lactate molar concentration in CSF | SNOMED | TRUE |  | 0.853 | 0 |
+| 36304419 | Bacteria [Presence] in Urine | LOINC | TRUE |  | 0.852 | 560,830 |
+| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
+| 44817126 | Erythrocytes [#/area] in Synovial fluid by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.852 | 0 |
+| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.851 | 2,477,530 |
+| 40766105 | Ketones [Presence] in Urine by Test strip --4 hours post dose glucose | LOINC | TRUE |  | 0.849 | 6,950 |
+| 3048402 | Erythrocytes [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.849 | 1,298,800 |
+| 3021344 | Bacteria [Presence] in Semen by Light microscopy | LOINC | TRUE |  | 0.849 | 1,110 |
+| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.848 | 535,060 |
+| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.847 | 16,700 |
+| 3013823 | Potassium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.845 | 2,130 |
+| 3016038 | Potassium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 589,080 |
+| 3030267 | Hemoglobin [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.843 | 604,640 |
+| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.842 | 102,610 |
+| 3013171 | Leukocyte esterase [Units/volume] in Urine | LOINC | TRUE |  | 0.840 | 7,897,610 |
+| 3028855 | Bacteria [Presence] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.840 | 54,870 |
+| 1092248 | Bacteria [#/area] in Urine sediment by Microscopy | LOINC | TRUE | /[HPF] | 0.840 | 0 |
+| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.839 | 45,060 |
+| 3042421 | RBC casts [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.839 | 2,001,330 |
+| 37169616 | Lactate molar concentration in plasma | SNOMED | TRUE |  | 0.838 | 0 |
+| 36031764 | Microscopic observation [Identifier] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.838 | 0 |
+| 43054974 | Bacteria [Presence] in Prostatic fluid by Light microscopy | LOINC | TRUE |  | 0.836 | 0 |
+| 3024850 | Microscopic observation [Identifier] in Urine by Acid fast stain | LOINC | TRUE |  | 0.835 | 6,820 |
+| 3003745 | Microscopic observation [Identifier] in Urine by Gram stain | LOINC | TRUE |  | 0.834 | 545,280 |
+| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 0.833 | 282,360 |
+| 3004261 | Microscopic observation [Identifier] in Urine by Dark field examination | LOINC | TRUE |  | 0.833 | 0 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.829 | 1,136,100 |
+| 3041765 | Neutrophils [Presence] in Urine by Light microscopy | LOINC | TRUE |  | 0.829 | 2,250 |
+| 40762098 | Lactate [Moles/volume] in Serum or Plasma --1 minute post XXX challenge | LOINC | TRUE | mmol/L | 0.829 | 0 |
+| 3029288 | Lactate [Moles/volume] in Serum or Plasma --pre or post XXX challenge | LOINC | TRUE | mmol/L | 0.829 | 0 |
+| 3028053 | Eosinophils [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.829 | 28,720 |
+| 3029872 | Protein [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.828 | 1,383,240 |
+| 3051303 | Mucus [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.828 | 1,335,990 |
+| 40761538 | Microorganisms seen [Type] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.828 | 0 |
+| 37208988 | Haemoglobin presence in urine | SNOMED | TRUE |  | 0.825 | 0 |
+| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.824 | 267,200 |
+| 1616736 | Protein/Creatinine Qualitative in Urine by Test strip | LOINC | TRUE |  | 0.824 | 0 |
+| 40761511 | CBC panel - Blood by Automated count | LOINC | TRUE |  | 0.821 | 5,911,060 |
+| 1091136 | Microscopic observation [Identifier] in Specimen | LOINC | TRUE |  | 0.820 | 0 |
+| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.819 | 0 |
+| 3025255 | Bacteria [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.818 | 17,025,660 |
+| 40757440 | Lactate/Pyruvate [Molar ratio] in Cerebral spinal fluid | LOINC | TRUE |  | 0.818 | 3,820 |
+| 36660607 | Microalbumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.817 | 0 |
+| 3025472 | Microscopic observation [Identifier] in Body fluid by Wet preparation | LOINC | TRUE |  | 0.817 | 0 |
+| 4212065 | Erythrocyte sedimentation rate measurement | SNOMED | TRUE |  | 0.816 | 9,435,020 |
+| 434481 | Erythrocyte sedimentation rate - finding | SNOMED | TRUE |  | 0.808 | 0 |
+| 43055060 | 4-Hydroxyphenyllactate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.808 | 0 |
+| 4098200 | Urine dipstick for leukocyte esterase | SNOMED | TRUE |  | 0.808 | 16,970 |
+| 3010169 | Leukocyte esterase [Enzymatic activity/volume] in Leukocytes | LOINC | TRUE |  | 0.807 | 3,140 |
+| 3015183 | Erythrocyte sedimentation rate [Velocity] in Red Blood Cells | LOINC | TRUE | mm/h | 0.804 | 20,843,310 |
+| 3029287 | Urinalysis microscopic panel [#/volume] - Urine by Automated count | LOINC | TRUE |  | 0.803 | 131,020 |
+| 3041668 | Urinalysis microscopic panel [#/area] - Urine sediment by Automated count | LOINC | TRUE |  | 0.802 | 69,690 |
+| 3012113 | Leucine [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.802 | 0 |
+| 3044014 | Lactate [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.801 | 0 |
+| 37208932 | Kt/V (clearance multiplied by time divided by volume) for haemodialysis | SNOMED | TRUE |  | 0.795 | 0 |
+| 40759052 | Lactate [Moles/volume] in Dialysis fluid | LOINC | TRUE | mmol/L | 0.795 | 0 |
+| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.794 | 989,750 |
+| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.791 | 613,875,770 |
+| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.789 | 15,320 |
+| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.786 | 2,313,390 |
+| 40761558 | Sulfites [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.784 | 0 |
+| 40761535 | Cells panel - Urine sediment | LOINC | TRUE |  | 0.777 | 0 |
+| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.773 | 1,890 |
+| 37208931 | Kt/V (clearance multiplied by time divided by volume) by combined peritoneal dialysate and urine method | SNOMED | TRUE |  | 0.772 | 0 |
+| 4016246 | Erythrocyte sedimentation rate, automated | SNOMED | TRUE |  | 0.771 | 24,936,950 |
+| 42870592 | CBC W Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.758 | 15,180,960 |
+| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.756 | 2,670 |
+| 4015181 | Erythrocyte sedimentation rate, non-automated | SNOMED | TRUE |  | 0.751 | 15,837,600 |
+| 3013707 | Erythrocyte sedimentation rate [Velocity] in Red Blood Cells by Westergren method | LOINC | TRUE | mm/h | 0.746 | 9,827,300 |
+| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.745 | 237,200 |
+| 4013851 | Erythrocyte sedimentation rate within reference range | SNOMED | TRUE |  | 0.744 | 0 |
+| 4089853 | kt/V | SNOMED | TRUE |  | 0.733 | 0 |
+| 4013526 | Erythrocyte sedimentation rate above reference range | SNOMED | TRUE |  | 0.722 | 2,573,400 |
+| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.719 | 0 |
+| 3019251 | Erythrocyte sedimentation rate [Relative Velocity] in Red Blood Cells by Zetafuge | LOINC | TRUE |  | 0.717 | 1,150 |
 | 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
-| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
+| 36660656 | CBC W Differential panel - Stem cell product | LOINC | TRUE |  | 0.694 | 0 |
+| 4092506 | kt/V - log ratio | SNOMED | TRUE |  | 0.689 | 0 |
 | 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
 | 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
 | 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
+| 40758558 | Short blood count panel - Blood | LOINC | TRUE |  | 0.645 | 0 |
 | 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
 | 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
 | 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
 | 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
 | 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
+| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.624 | 0 |
+| 4090318 | kt/V - iteration | SNOMED | TRUE |  | 0.617 | 0 |
+| 4271754 | Measure of dialysis | SNOMED | TRUE |  | 0.600 | 0 |
+| 4166597 | Renal index | SNOMED | TRUE |  | 0.591 | 0 |
+| 36304044 | Isotopic Tubular extraction rate/1.73 sq M [Volume Rate/Area] in Serum or Blood | LOINC | TRUE | mL/min | 0.591 | 0 |
+| 40757510 | Cystatin C/Creatinine [Ratio] in Urine | LOINC | TRUE | g/mol | 0.584 | 0 |
+| 3022673 | Creatinine [Mass/volume] in Dialysis fluid | LOINC | TRUE | mg/L | 0.584 | 20,650 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2611 | ab-pco2(t) | kpa | kpa | 5147 | 1547 | 98% | name+unit+values | 0 | [3.8, 4.2, 4.53, 4.8, 5, 5.3, 5.6, 6.1, 7.1] | AF[4.5,6] AM[4.5,6] | A[2480] |  |  |  | Arterial blood |  | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood |
-| 2612 | ab-ph(t) |  |  | 5275 | 1584 | 100% | name+values | 1.73 | [7.31, 7.37, 7.4, 7.42, 7.43, 7.45, 7.46, 7.48, 7.5] | AF[7.35,7.45] AM[7.35,7.45] | A[2407] |  |  |  | Arterial blood |  | pH adjusted to patient's actual temperature in Arterial blood |
-| 2613 | ab-po2(t) | kpa | kpa | 5149 | 1547 | 98% | name+unit+values | 0 | [7.6, 8.6, 9.3, 9.9, 10.5, 11.2, 12, 13.1, 15.1] | AF[11,14.4] AM[11,14.4] | A[3499] |  |  |  | Arterial blood |  | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood |
-| 2614 | crp(hoitaja) | mg/l | mg/l | 1228 | 568 | 69% | name+unit+values | 0.08 | [7, 9, 13, 21, 29, 40, 54, 78, 110] |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 2615 | crp(hoitaja) |  |  | 540 | 387 | 31% | name | 100 |  |  |  | BELOW 96% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 2616 | crp(päiv.hoitaja) | mg/l | mg/l | 3291 | 1179 | 58% | name+unit+values | 0 | [6, 8, 10, 14, 18, 26, 38, 55, 90] |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 2617 | crp(päiv.hoitaja) |  |  | 2390 | 1023 | 42% | name | 100 |  |  |  | ABOVE 2%, BELOW 98% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 2618 | ekg(päiv.hoitaja) |  |  | 2449 | 970 | 100% | name | 100 |  |  |  |  |  |  |  |  | 12 lead EKG panel |
-| 2619 | hb(nla) | g/l | g/l | 1062 | 149 | 100% | name+unit+values | 0 | [110, 115, 118, 121, 124, 127, 130, 135, 140] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 2620 | hb(päiv.hoitaja) |  |  | 820 | 494 | 94% | name+values | 0 | [101, 112, 119, 125, 131, 135, 139, 146, 152] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 2621 | l-baso(a) | % | % | 142479 | 38369 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[8727];A[5710];H[4751] |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood |
-| 2622 | l-eos(a) | % | % | 142543 | 38375 | 100% | name+unit+values | 0 | [0, 1, 2, 2, 2, 3, 4, 4, 6] | AF[1,6] AM[1,6] MF[0,6] MM[0,6] | N[7867];A[14038];L[9616];H[6780] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
-| 2623 | l-mono(a) | % | % | 680666 | 85641 | 99% | name+unit+values | 0 | [6, 7, 8, 8, 9, 10, 11, 12, 13] | AF[1,11] AM[1,11] MF[4,9] MM[4,9] | N[243017];A[68175];L[1401];H[94283] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
-| 2624 | l-mono(a) |  |  | 3490 | 1314 | 1% | name | 100 |  | AF[1,11] AM[1,11] MM[4,9] | N[1062];A[19];H[11] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
-| 2625 | non-hdl(paasto) |  |  | 9008 | 7024 | 100% | name+values | 0.1 | [2.1, 2.5, 2.8, 3.1, 3.4, 3.6, 3.9, 4.3, 4.8] |  | N[3220];H[1510] |  |  |  |  |  | Cholesterol.non HDL [Moles/volume] in Serum or Plasma --fasting |
-| 2626 | p-probnp(ksks) | ng/l | ng/l | 594 | 298 | 89% | name+unit+values | 0 | [97, 155, 233, 362, 540, 832, 1340, 2280, 3430] | AF[0,285] AM[0,486] | A[349] |  |  |  | Plasma |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
-| 2627 | ph(akt) | ph | ph | 16095 | 6589 | 98% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.42, 7.44] |  | N[776] |  |  |  |  |  | pH of Blood |
-| 2628 | ro52(ssa) |  |  | 2384 | 2060 | 100% | name | 100 |  |  | A[64] | POS 8%, NEG 86% |  |  |  |  | Sjogrens syndrome-A 52kD (Ro52) Ab [Presence] in Serum |
-| 2629 | s-ph(akt) | ph | ph | 116414 | 29619 | 99% | name+unit+values | 0.44 | [7.34, 7.36, 7.38, 7.39, 7.4, 7.41, 7.42, 7.43, 7.45] |  | N[1883] |  |  |  | Serum |  | pH of Serum or Plasma |
-| 2630 | s-ph(akt) |  |  | 1357 | 1036 | 1% | name | 100 |  |  | N[10] |  |  |  | Serum |  | pH of Serum or Plasma |
-| 2631 | tark1(eipaasto) |  |  | 842 | 665 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2632 | tark2(paasto) |  |  | 1510 | 1417 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2633 | tark2b(eipaasto) |  |  | 12862 | 11903 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2634 | tnt(päiv.hoitaja) |  |  | 848 | 447 | 99% | name | 89.98 |  |  |  | BELOW 89% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
-| 2635 | u-ketoaineet(päiv.hoitaja) |  |  | 1521 | 736 | 100% | name+values | 85.54 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  |  | POS 16%, NEG 82% |  |  | Urine |  | Ketones [Presence] in Urine |
-| 2636 | uristix(nla) |  |  | 1053 | 137 | 100% | name | 100 |  |  |  | NEG 86% |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
+| 2579 | ab-laktaat | mmol/l | mmol/l | 5664 | 2554 | 94% | name+unit+values | 0.9 | [0.6, 0.7, 0.9, 1, 1.1, 1.3, 1.6, 1.9, 2.7] | AM[0.5,1.6] | A[1688] |  |  | Laktaatti; -Laktaatti | Arterial blood |  | Lactate [Moles/volume] in Arterial blood |
+| 2580 | ab-laktaat |  |  | 386 | 340 | 6% | name | 90.67 |  | AF[0.5,1.6] AM[0.5,1.6] | A[24] |  |  | Laktaatti; -Laktaatti | Arterial blood |  | Lactate [Moles/volume] in Arterial blood |
+| 2581 | ab-laktaatti | mmol/l | mmol/l | 653 | 403 | 98% | name+unit+values | 0 | [0.6, 0.7, 0.8, 1, 1.1, 1.3, 1.6, 2, 3] |  | L[90];H[154] |  |  |  | Arterial blood |  | Lactate [Moles/volume] in Arterial blood |
+| 2582 | ap-lakt | mmol/l | mmol/l | 1456 | 704 | 99% | name+unit+values | 0 | [0.7, 0.8, 0.97, 1.1, 1.3, 1.5, 1.8, 2.3, 3.2] | AF[0.5,1.6] AM[0.5,1.6] | A[539] |  |  |  |  |  | Lactate [Moles/volume] in Arterial plasma |
+| 2583 | ap-laktaat | mmol/l | mmol/l | 49219 | 10416 | 99% | name+unit+values | 0.02 | [0.7, 0.8, 0.9, 1, 1.2, 1.3, 1.6, 1.9, 2.6] | AF[0.5,1.6] AM[0.5,1.6] MF[0.5,1.6] MM[0.5,1.6] | A[10523];L[126];H[2759] |  |  | Laktaatti; -Laktaatti |  |  | Lactate [Moles/volume] in Arterial plasma |
+| 2584 | ap-laktaat |  |  | 255 | 214 | 1% | name | 94.51 |  | AF[0.5,1.6] AM[0.5,1.6] | A[35];H[10] | ABOVE 14% |  | Laktaatti; -Laktaatti |  |  | Lactate [Moles/volume] in Arterial plasma |
+| 2585 | ap-laktaatti | mmol/l | mmol/l | 5262 | 2303 | 99% | name+unit+values | 0 | [0.6, 0.7, 0.8, 1, 1.1, 1.3, 1.5, 1.9, 2.9] | AF[0.5,1.6] AM[0.5,1.6] | N[2519];A[954];L[31];H[561] |  |  |  |  |  | Lactate [Moles/volume] in Arterial plasma |
+| 2586 | b-lakt-vt | mmol/l | mmol/l | 25937 | 3575 | 100% | name+unit+values | 0 | [0.5, 0.6, 0.8, 0.9, 1, 1.2, 1.4, 1.7, 2.4] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | N[21660];L[1308];H[2969] |  |  |  | Blood |  | Lactate [Moles/volume] in Blood |
+| 2587 | b-lakt-vt |  |  | 102 | 77 | 0% | name | 100 |  |  |  |  |  |  | Blood |  | Lactate [Moles/volume] in Blood |
+| 2588 | b-laktaat | mmol/l | mmol/l | 348 | 266 | 49% | name+unit+values | 21.55 | [0.61, 0.71, 0.82, 0.93, 1.08, 1.22, 1.47, 1.89, 2.79] |  | N[11];A[58] |  | B -Laktaatti |  | Blood |  | Lactate [Moles/volume] in Blood |
+| 2589 | b-laktaat |  |  | 360 | 324 | 51% | name | 100 |  |  | A[9] |  | B -Laktaatti |  | Blood |  | Lactate [Moles/volume] in Blood |
+| 2590 | b-laktevt | mmol/l | mmol/l | 409 | 268 | 42% | name+unit+values | 0 | [0.74, 0.85, 1, 1.17, 1.35, 1.53, 1.77, 2.2, 2.88] |  | N[32];A[137] |  |  |  | Blood |  | Lactate [Moles/volume] in Blood |
+| 2591 | b-laktevt |  |  | 572 | 370 | 58% | name+values | 1.57 | [0.72, 0.87, 1, 1.15, 1.33, 1.54, 1.74, 2.12, 2.85] |  | A[172] |  |  |  | Blood |  | Lactate [Moles/volume] in Blood |
+| 2592 | b-pvkt-vt |  |  | 264 | 239 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | CBC panel - Blood |
+| 2593 | cb-laktaat | mmol/l | mmol/l | 12061 | 6482 | 98% | name+unit+values | 1.64 | [0.9, 1.1, 1.2, 1.4, 1.5, 1.7, 2, 2.3, 2.9] | AF[0.5,1.6] AM[0.5,1.6] MF[0.5,1.6] MM[0.5,1.6] | A[4919];H[252] |  |  | Laktaatti; -Laktaatti | Capillary blood |  | Lactate [Moles/volume] in Capillary blood |
+| 2594 | cb-laktaat |  |  | 290 | 272 | 2% | name | 97.93 |  | AF[0.5,1.6] AM[0.5,1.6] | A[6] |  |  | Laktaatti; -Laktaatti | Capillary blood |  | Lactate [Moles/volume] in Capillary blood |
+| 2595 | cp-laktaat | mmol/l | mmol/l | 301 | 140 | 96% | name+unit+values | 0 | [0.9, 1, 1.2, 1.3, 1.5, 1.7, 1.9, 2.3, 3.1] |  | A[11] |  |  | Laktaatti; -Laktaatti |  |  | Lactate [Moles/volume] in Capillary plasma |
+| 2596 | fp-laktaat | mmol/l | mmol/l | 308301 | 33918 | 99% | name+unit+values | 0.01 | [0.5, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.7, 2.3] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | N[241598];A[4579];L[13925];H[30092];HH[11] |  | fP-Laktaatti |  | Fasting plasma |  | Lactate [Moles/volume] in Serum or Plasma --fasting |
+| 2597 | fp-laktaat |  |  | 1661 | 854 | 1% | name | 100 |  | AF[0.5,2.2] AM[0.5,2.2] | N[1248];A[20] | BELOW <1% | fP-Laktaatti |  | Fasting plasma |  | Lactate [Moles/volume] in Serum or Plasma --fasting |
+| 2598 | fp-laktaatti | mmol/l | mmol/l | 2461 | 1401 | 100% | name+unit+values | 0 | [0.8, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2.1, 2.7] | AF[0.5,2.2] AM[0.5,2.2] MM[0.5,2.2] | A[449] |  |  |  | Fasting plasma |  | Lactate [Moles/volume] in Serum or Plasma --fasting |
+| 2599 | kt/v |  |  | 1964 | 191 | 100% | name+values | 0.36 | [1.15, 1.26, 1.32, 1.37, 1.42, 1.46, 1.51, 1.57, 1.64] |  |  |  |  |  |  |  | Kt/V [Ratio] |
+| 2600 | li-laktaat | mmol/l | mmol/l | 4275 | 3525 | 92% | name+unit+values | 0.26 | [1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.2, 2.5, 3.3] | AF[0.6,2.7] AM[0.6,2.7] | N[295];A[503];H[16] |  | Li-Laktaatti |  | Cerebrospinal fluid |  | Lactate [Moles/volume] in Cerebral spinal fluid |
+| 2601 | li-laktaat |  |  | 385 | 356 | 8% | name+values | 44.68 | [1.49, 1.6, 1.7, 1.9, 2, 2, 2, 2.2, 3] | AF[0.6,2.7] AM[0.6,2.7] | N[41];A[37] |  | Li-Laktaatti |  | Cerebrospinal fluid |  | Lactate [Moles/volume] in Cerebral spinal fluid |
+| 2602 | mb-k-veka | mmol/l | mmol/l | 2503 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  | Potassium [Moles/volume] in Blood |
+| 2603 | mb-k-veka |  |  | 109 | 31 | 4% | name | 100 |  |  |  |  |  |  |  |  | Potassium [Moles/volume] in Blood |
+| 2604 | mb-laktaat | mmol/l | mmol/l | 2454 | 51 | 94% | name+unit | 0 |  |  |  |  |  | Laktaatti; -Laktaatti |  |  | Lactate [Moles/volume] in Blood |
+| 2605 | mb-laktaat |  |  | 157 | 35 | 6% | name | 100 |  |  |  |  |  | Laktaatti; -Laktaatti |  |  | Lactate [Moles/volume] in Blood |
+| 2606 | mb-na-veka | mmol/l | mmol/l | 2502 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  | Sodium [Moles/volume] in Blood |
+| 2607 | mb-na-veka |  |  | 108 | 30 | 4% | name | 100 |  |  |  |  |  |  |  |  | Sodium [Moles/volume] in Blood |
+| 2608 | p-gluveka | mmol/l | mmol/l | 1581 | 551 | 98% | name+unit+values | 0 | [4.7, 5.1, 5.4, 5.8, 6.2, 6.9, 7.8, 9.2, 12.1] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 2609 | p-k-veka | mmol/l | mmol/l | 22018 | 7621 | 96% | name+unit+values | 0 | [3.5, 3.7, 3.8, 4, 4.1, 4.2, 4.3, 4.5, 4.8] | AF[3.3,4.8] AM[3.3,4.8] MF[3.3,4.8] MM[3.3,4.8] | A[3153] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
+| 2610 | p-k-veka |  |  | 968 | 809 | 4% | name+values | 88.12 | [3.5, 3.8, 3.8, 3.9, 4, 4.1, 4.3, 4.5, 4.7] | AF[3.3,4.8] AM[3.3,4.8] | A[10] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
+| 2611 | p-laktaat | mmol/l | mmol/l | 21538 | 7392 | 99% | name+unit+values | 0 | [0.7, 0.9, 1, 1.1, 1.3, 1.5, 1.7, 2.1, 2.7] | AF[0.6,2.4] AM[0.6,2.4] MF[0.6,2.4] MM[0.6,2.4] | A[2165];L[120];H[1017] |  |  | Laktaatti; -Laktaatti | Plasma |  | Lactate [Moles/volume] in Serum or Plasma |
+| 2612 | p-laktaat |  |  | 119 | 102 | 1% | name | 58.82 |  | AF[0.6,2.4] AM[0.6,2.4] |  |  |  | Laktaatti; -Laktaatti | Plasma |  | Lactate [Moles/volume] in Serum or Plasma |
+| 2613 | p-laktaatti | mmol/l | mmol/l | 18054 | 6560 | 100% | name+unit+values | 0 | [0.7, 0.9, 1, 1.1, 1.3, 1.5, 1.7, 2.1, 2.7] | AF[0.6,2.4] AM[0.6,2.4] MF[0.6,2.4] MM[0.6,2.4] | N[9440];A[1906];L[154];H[849] |  |  |  | Plasma |  | Lactate [Moles/volume] in Serum or Plasma |
+| 2614 | p-lakveka | mmol/l | mmol/l | 1581 | 550 | 98% | name+unit+values | 0 | [0.9, 1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.1, 2.8] |  | A[290] |  |  |  | Plasma |  | Lactate [Moles/volume] in Serum or Plasma |
+| 2615 | p-na-veka | mmol/l | mmol/l | 22020 | 7618 | 96% | name+unit+values | 0 | [133, 136, 137, 138, 139, 140, 141, 142, 144] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | A[7174] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
+| 2616 | p-na-veka |  |  | 964 | 808 | 4% | name+values | 87.97 | [132, 136, 138, 139, 140, 141, 142, 142, 144] | AF[137,144] AM[137,144] MM[137,144] | A[35] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
+| 2617 | p-neste-pika,p-k |  |  | 242 | 120 | 100% | name+values | 0.41 | [3.3, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.5] | AM[3.5,4.8] | N[198];L[35];H[9] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
+| 2618 | p-neste-pika,p-krea |  |  | 238 | 118 | 100% | name+values | 0.42 | [58, 66, 72, 78, 86, 96, 110, 124, 180] | AM[60,100] | N[124];L[18];H[96] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 2619 | p-neste-pika,p-na |  |  | 243 | 120 | 100% | name+values | 0.41 | [130, 134, 137, 139, 140, 141, 142, 143, 144] | AM[137,144] | N[155];L[70];H[18] |  |  |  | Plasma | Native preparation | Sodium [Moles/volume] in Serum or Plasma |
+| 2620 | p-t4v | pmol/l | pmol/l | 110932 | 30444 | 95% | name+unit+values | 0 | [12.6, 13.7, 14.5, 15.2, 15.9, 16.6, 17.4, 18.4, 20] | AF[11,22] AM[11,22] MF[11.4,21] MM[11.4,21] | N[630];A[1939];L[1526];LL[14];H[2842] |  |  |  | Plasma |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
+| 2621 | p-t4v |  |  | 5757 | 4154 | 5% | name | 100 |  | AF[11,22] AM[11,22] | A[19] | ABOVE <1%, BELOW <1% |  |  | Plasma |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
+| 2622 | pf-laktaat | mmol/l | mmol/l | 996 | 774 | 92% | name+unit+values | 0.8 | [1.22, 1.5, 1.8, 2.2, 2.7, 3.3, 4.16, 5.5, 8.14] |  | N[25];A[332];H[33] |  |  | Laktaatti; -Laktaatti | Pleural fluid |  | Lactate [Moles/volume] in Pleural fluid |
+| 2623 | pf-laktaatti | mmol/l | mmol/l | 199 | 164 | 100% | name+unit+values | 0 | [1.2, 1.5, 1.7, 2.1, 2.6, 3.1, 3.9, 5.3, 7.3] |  | A[102] |  |  |  | Pleural fluid |  | Lactate [Moles/volume] in Pleural fluid |
+| 2624 | pt-kt/v |  |  | 2375 | 150 | 100% | name+values | 4.17 | [1.18, 1.28, 1.32, 1.36, 1.39, 1.41, 1.45, 1.49, 1.53] |  | N[6];A[48] |  |  |  | Patient |  | Kt/V [Ratio] |
+| 2625 | pt-kt/v1 |  |  | 6200 | 635 | 100% | name+values | 5.34 | [1.107, 1.28, 1.398, 1.487, 1.568, 1.655, 1.744, 1.853, 2.025] |  | N[1925] |  |  |  | Patient |  | Kt/V [Ratio] |
+| 2626 | pt-tk-ekg |  |  | 522 | 354 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | 12 lead EKG panel |
+| 2627 | pt-tko-ekg |  |  | 1342 | 726 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | 12 lead EKG panel |
+| 2628 | s-laktaatti | mmol/l | mmol/l | 264 | 242 | 100% | name+unit+values | 0 | [1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.1, 2.4] | AF[0.5,2.2] AM[0.5,2.2] | N[224];H[40] |  |  |  | Serum |  | Lactate [Moles/volume] in Serum or Plasma |
+| 2629 | s-sänka |  |  | 102 | 76 | 100% | name+values | 0 | [2, 2, 4, 5, 7, 8, 12, 15, 36] | AF[0,30] AM[0,25] | N[91];A[11] |  |  |  | Serum |  | Erythrocyte sedimentation rate |
+| 2630 | s-t4v | pmol/l | pmol/l | 1087 | 647 | 100% | name+unit+values | 0 | [13, 13, 14, 14, 15, 16, 16, 17, 18] | AF[10.2,21] AM[10.2,21] MF[10.2,21] | A[37] |  |  |  | Serum |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
+| 2631 | s-tk-äpkl |  |  | 523 | 404 | 100% | name | 100 |  |  | N[100] |  |  |  | Serum |  |  |
+| 2632 | satks,haj |  |  | 1150 | 341 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2633 | sjukhus |  |  | 698 | 230 | 100% | name | 100 |  |  | N[698] |  |  |  |  |  |  |
+| 2634 | sy-laktaat | mmol/l | mmol/l | 253 | 217 | 46% | name+unit+values | 1.58 | [2.8, 3.3, 3.8, 4.2, 4.6, 5.4, 6.3, 8.2, 11.6] |  | A[205] |  | Sy-Laktaatti |  | Synovial fluid |  | Lactate [Moles/volume] in Synovial fluid |
+| 2635 | sy-laktaat |  |  | 300 | 256 | 54% | name | 92.33 |  |  | N[47];A[18] |  | Sy-Laktaatti |  | Synovial fluid |  | Lactate [Moles/volume] in Synovial fluid |
+| 2636 | u-sakka |  |  | 2747 | 1892 | 100% | name | 100 |  |  | N[875] |  |  | Sakka | Urine |  | Urinalysis microscopic panel - Urine |
+| 2637 | u-sakka,bakt |  |  | 330 | 195 | 100% | name | 80.91 |  |  |  | POS 69%, NEG 15% |  |  | Urine |  | Bacteria [Presence] in Urine sediment by Light microscopy |
+| 2638 | u-sakka,epit |  |  | 1253 | 611 | 100% | name+values | 71.35 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  |  | NEG 1% |  |  | Urine |  | Epithelial cells [#/area] in Urine sediment by Microscopy high power field |
+| 2639 | u-sakka,eryt | u/field | u/field | 1249 | 652 | 91% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 3, 7] | AF[0,2] AM[0,2] | N[59];H[27] |  |  |  | Urine |  | Erythrocytes [#/area] in Urine sediment by Microscopy high power field |
+| 2640 | u-sakka,eryt |  |  | 121 | 84 | 9% | name | 100 |  | AF[0,2] AM[0,2] |  | ABOVE 47% |  |  | Urine |  | Erythrocytes [#/area] in Urine sediment by Microscopy high power field |
+| 2641 | u-sakka,leuk | u/field | u/field | 1089 | 623 | 81% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 5, 10] | AF[0,4] AM[0,4] | N[75];H[10] |  |  |  | Urine |  | Leukocytes [#/area] in Urine sediment by Microscopy high power field |
+| 2642 | u-sakka,leuk |  |  | 261 | 141 | 19% | name | 100 |  | AF[0,4] AM[0,4] |  | ABOVE 55% |  |  | Urine |  | Leukocytes [#/area] in Urine sediment by Microscopy high power field |
+| 2643 | u-sakka,lier |  |  | 367 | 231 | 100% | name+values | 5.72 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Urine |  | Casts [#/area] in Urine sediment by Microscopy low power field |
+| 2644 | u-sakka,makrof |  |  | 367 | 231 | 100% | name+values | 4.63 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Urine |  | Macrophages [#/area] in Urine sediment by Microscopy high power field |
+| 2645 | u-sakka,muuta |  |  | 456 | 299 | 100% | name+values | 25.88 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Urine |  | Microscopic observation [Identifier] in Urine sediment |
+| 2646 | u-seul-pika,gluk |  |  | 286 | 175 | 100% | name | 95.45 |  |  |  | POS 10%, NEG 48% |  |  | Urine |  | Glucose [Presence] in Urine by Test strip |
+| 2647 | u-seul-pika,ket |  |  | 285 | 175 | 100% | name | 95.09 |  |  |  | POS 10%, NEG 47% |  |  | Urine |  | Ketones [Presence] in Urine by Test strip |
+| 2648 | u-seul-pika,leuk |  |  | 289 | 176 | 100% | name | 81.31 |  |  |  | POS 40%, NEG 29% |  |  | Urine |  | Leukocyte esterase [Presence] in Urine by Test strip |
+| 2649 | u-seul-pika,nitr |  |  | 288 | 176 | 100% | name | 100 |  |  |  | POS 10%, NEG 49% |  |  | Urine |  | Nitrite [Presence] in Urine by Test strip |
+| 2650 | u-seul-pika,prot |  |  | 286 | 175 | 100% | name | 86.01 |  |  |  | POS 33%, NEG 31% |  |  | Urine |  | Protein [Presence] in Urine by Test strip |
+| 2651 | u-seul-pika,veri |  |  | 285 | 175 | 100% | name | 84.56 |  |  |  | POS 41%, NEG 26% |  |  | Urine |  | Hemoglobin [Presence] in Urine by Test strip |
+| 2652 | vb-laktaat | mmol/l | mmol/l | 17600 | 6205 | 96% | name+unit+values | 0.07 | [0.8, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2.1, 2.8] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | A[3058] |  |  | Laktaatti; -Laktaatti | Venous blood |  | Lactate [Moles/volume] in Venous blood |
+| 2653 | vb-laktaat |  |  | 703 | 598 | 4% | name+values | 83.21 | [0.8, 1, 1.1, 1.2, 1.4, 1.6, 1.8, 2, 2.4] | AF[0.5,2.2] AM[0.5,2.2] | A[17] |  |  | Laktaatti; -Laktaatti | Venous blood |  | Lactate [Moles/volume] in Venous blood |
+| 2654 | vp-laktaat | mmol/l | mmol/l | 10893 | 4607 | 98% | name+unit+values | 0 | [0.9, 1.1, 1.2, 1.3, 1.5, 1.7, 1.9, 2.3, 2.9] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | A[2203] |  |  | Laktaatti; -Laktaatti |  |  | Lactate [Moles/volume] in Venous plasma |
+| 2655 | vp-laktaat |  |  | 179 | 174 | 2% | name | 100 |  | AM[0.5,2.2] |  |  |  | Laktaatti; -Laktaatti |  |  | Lactate [Moles/volume] in Venous plasma |
 

@@ -1,0 +1,535 @@
+{
+  "rows": [
+    {
+      "row_id": 7109,
+      "omop_concept_id": "3030558",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs cmvnh and LongName Cytomegalovirus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and UNIT iu/ml with numeric values ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard viral load method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7110,
+      "omop_concept_id": "3030558",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs cmvnh and LongName Cytomegalovirus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and UNIT u/ml with numeric values ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard viral load method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7111,
+      "omop_concept_id": "3030558",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs cmvnh and LongName Cytomegalovirus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and BELOW 59% indicating numeric reporting cut at limit, using standard IU/ml property ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard viral load method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033230",
+          "reason": "No unit is recorded, so copies/volume [#/volume] is possible though IU/ml is standard for CMV"
+        }
+      ]
+    },
+    {
+      "row_id": 7112,
+      "omop_concept_id": "3020229",
+      "omop_concept_name": "Cytomegalovirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs cmvnho and LongName Cytomegalovirus, nukleiinihappo ; [Presence] bcs -o suffix and (kval) with 99.59% missing values and POS 10%, NEG 58% ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7113,
+      "omop_concept_id": "648911",
+      "omop_concept_name": "Epstein Barr virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs ebvnh and LongName Epstein-Barrin virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and UNIT u/ml with numeric values ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method ; note in_target is FALSE as no in_target EBV [Units/volume] in Specimen concept exists",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000453",
+          "reason": "in_target TRUE in Specimen with high record_count, but wrong property [#/volume] against UNIT u/ml"
+        }
+      ]
+    },
+    {
+      "row_id": 7114,
+      "omop_concept_id": "3000453",
+      "omop_concept_name": "Epstein Barr virus DNA [#/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs ebvnh and LongName Epstein-Barrin virus, nukleiinihappo ; [#/volume] (viral load) bcs (kvant) and BELOW 57% with no unit provided, taking in_target concept with high usage ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "648911",
+          "reason": "in_target FALSE, but if reported in U/ml or IU/ml rather than copies/ml this [Units/volume] concept would fit"
+        }
+      ]
+    },
+    {
+      "row_id": 7115,
+      "omop_concept_id": "3033240",
+      "omop_concept_name": "Hepatitis B virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "Hepatitis B virus DNA bcs hbvnh and LongName Hepatiitti B -virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and BELOW 74% with standard HBV IU/ml reporting ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030394",
+          "reason": "No unit is recorded, so [#/volume] is a less common alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 7116,
+      "omop_concept_id": "3015451",
+      "omop_concept_name": "Hepatitis C virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs hcvnho and LongName Hepatiitti C -virus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and POS 15%, NEG 82% ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7117,
+      "omop_concept_id": "3047596",
+      "omop_concept_name": "Herpes virus 6 DNA [#/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "Herpes virus 6 DNA bcs hhv6nh and LongName Human herpesvirus-6 (HHV-6), nukleiinihappo ; [#/volume] (viral load) bcs (kvant) and POS+NEG 75% (<80%), only quantitative Specimen concept offered ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035401",
+          "reason": "POS 16% and NEG 59% with 100% missing values could mean qualitative reporting despite (kvant) in LongName"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "If reported in U/ml rather than copies/ml, no Herpes virus 6 DNA [Units/volume] in Specimen candidate is present"
+        }
+      ]
+    },
+    {
+      "row_id": 7118,
+      "omop_concept_id": "3035401",
+      "omop_concept_name": "Herpes virus 6 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Herpes virus 6 DNA bcs hhv6nho and LongName Human herpesvirus-6, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and NEG 85% ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7119,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs hmpvnho and LongName Humaani metapneumovirus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and POS 1%, NEG 89% ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7120,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs humaanimetapneumovirus,nukleiinihappo ; [Presence] bcs (kval) and NEG 98% ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7121,
+      "omop_concept_id": "3042596",
+      "omop_concept_name": "Human coronavirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human coronavirus RNA bcs koronho and LongName Humaani koronavirus (muu kuin SARS-koronavirus-2), nukleiinihappo ; [Presence] bcs -o suffix, (kval), and POS 2%, NEG 82% ; in Specimen bcs leading dash with no specimen prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7122,
+      "omop_concept_id": "3965815",
+      "omop_concept_name": "Herpes virus 6 DNA [Units/volume] (viral load) in Blood by NAA with probe detection",
+      "reasoning": "Herpes virus 6 DNA bcs b-hhv6nh and LongName Human herpesvirus-6 (HHV-6), nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and UNIT u/ml with numeric values ; in Blood bcs b- prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7123,
+      "omop_concept_id": "3965815",
+      "omop_concept_name": "Herpes virus 6 DNA [Units/volume] (viral load) in Blood by NAA with probe detection",
+      "reasoning": "Herpes virus 6 DNA bcs b-hhv6nh and LongName Human herpesvirus-6 (HHV-6), nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and BELOW 94% indicating quantitative reporting ; in Blood bcs b- prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031625",
+          "reason": "No unit is recorded, so copies/ml [#/volume] is equally plausible for Blood HHV-6 viral load"
+        }
+      ]
+    },
+    {
+      "row_id": 7124,
+      "omop_concept_id": "3020229",
+      "omop_concept_name": "Cytomegalovirus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs cytomegalovirus,nukleiinihappo ; [Presence] bcs no kvant qualifier, 100% missing values, and only N/A flags ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030558",
+          "reason": "Code lacks (kval) as well as (kvant), so quantitative viral load cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 7125,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs cytomegalovirus,nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and UNIT iu/ml ; in Serum or Plasma bcs plasmasta (from plasma) ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7126,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs cytomegalovirus,nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and standard CMV IU/ml viral load reporting ; in Serum or Plasma bcs plasmasta (from plasma) ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012381",
+          "reason": "No unit is recorded, so [#/volume] is a possible alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 7127,
+      "omop_concept_id": "3000453",
+      "omop_concept_name": "Epstein Barr virus DNA [#/volume] (viral load) in Specimen by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs epstein-barrvirus,nukleiinihappo ; [#/volume] (viral load) bcs (kvant) with no unit provided, taking in_target concept with high usage ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "648911",
+          "reason": "in_target FALSE, but would fit if reported in IU/ml or U/ml [Units/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 7128,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs hmpvnho and analyte_meaning Humaani metapneumovirus, nukleiinihappo ; [Presence] bcs nho suffix, (kval), and POS 1%, NEG 98% ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7129,
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs humaanimetapneumovirus,nukleiinihappo ; [Presence] bcs (kval) and POS 2%, NEG 79% ; in Specimen bcs no specimen stated in the code ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7130,
+      "omop_concept_id": "3011927",
+      "omop_concept_name": "Cytomegalovirus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs li-cmvnho and LongName Cytomegalovirus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and NEG 98% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7131,
+      "omop_concept_id": "3046896",
+      "omop_concept_name": "Herpes virus 6 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes virus 6 DNA bcs li-hhv6nh and LongName Human herpesvirus-6 (HHV-6), nukleiinihappo ; [Presence] bcs NEG 99% (>=80%) with 100% missing values, overriding (kvant) in LongName ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032233",
+          "reason": "LongName states (kvant), so quantitative [#/volume] could apply if negative results were textually recorded"
+        }
+      ]
+    },
+    {
+      "row_id": 7132,
+      "omop_concept_id": "3046896",
+      "omop_concept_name": "Herpes virus 6 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes virus 6 DNA bcs li-hhv6nho and LongName Human herpesvirus-6, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and NEG 98% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7133,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs p-cmvnh and LongName Cytomegalovirus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant), UNIT iu/ml, numeric deciles, and reference range [,20] ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7134,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs p-cmvnh and LongName Cytomegalovirus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant), UNIT u/ml, and numeric deciles ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7135,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs p-cmvnh and LongName Cytomegalovirus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant), BELOW 83%, and reference range [,20] matching IU/ml detection limit ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012381",
+          "reason": "No unit is recorded, so [#/volume] is a less common alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 7136,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs p-cytomegalovirus,nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and standard CMV IU/ml reporting ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012381",
+          "reason": "No unit is recorded, so [#/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 7137,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs p-cytomegalovirus,nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and UNIT iu/ml ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7138,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs p-cytomegalovirus,nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and standard CMV IU/ml reporting ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012381",
+          "reason": "No unit is recorded, so [#/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 7139,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs p-cytomegalovirus,nukleiinihappo ; [Units/volume] (viral load) bcs kvantitatiivi and UNIT iu/ml ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7140,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs p-cytomegalovirus,nukleiinihappo ; [Units/volume] (viral load) bcs kvantitatiivi and standard CMV IU/ml reporting ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012381",
+          "reason": "No unit is recorded, so [#/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 7141,
+      "omop_concept_id": "3050079",
+      "omop_concept_name": "Epstein Barr virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs p-ebvnh and LongName Epstein-Barrin virus, nukleiinihappo ; [#/volume] (viral load) bcs (kvant) and UNIT gekv/ml (genome equivalents/ml) with numeric deciles ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7142,
+      "omop_concept_id": "3043849",
+      "omop_concept_name": "Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs p-ebvnh and LongName Epstein-Barrin virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and UNIT iu/ml with numeric deciles ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7143,
+      "omop_concept_id": "3043849",
+      "omop_concept_name": "Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs p-ebvnh and LongName Epstein-Barrin virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and UNIT u/ml with numeric deciles ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7144,
+      "omop_concept_id": "3050079",
+      "omop_concept_name": "Epstein Barr virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs p-ebvnh and LongName Epstein-Barrin virus, nukleiinihappo ; [#/volume] (viral load) bcs (kvant) and BELOW 94% with no unit, choosing higher record_count candidate ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043849",
+          "reason": "No unit is recorded, so IU/ml or U/ml [Units/volume] is equally plausible for Finnish P-EBVNh"
+        }
+      ]
+    },
+    {
+      "row_id": 7145,
+      "omop_concept_id": "3050079",
+      "omop_concept_name": "Epstein Barr virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Epstein Barr virus DNA bcs p-epstein-barrinvirus,nukleiinihappo ; [#/volume] (viral load) bcs (kvant) with no unit, choosing higher record_count candidate ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043849",
+          "reason": "No unit is recorded, so [Units/volume] is equally plausible"
+        }
+      ]
+    },
+    {
+      "row_id": 7146,
+      "omop_concept_id": "3032567",
+      "omop_concept_name": "Hepatitis B virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis B virus DNA bcs p-hbvnh and LongName Hepatiitti B -virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant), BELOW 92%, and standard HBV IU/ml reporting ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027346",
+          "reason": "No unit is recorded, so [#/volume] is a less common alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 7147,
+      "omop_concept_id": "3018447",
+      "omop_concept_name": "Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs p-hcvnh and LongName Hepatiitti C -virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant), UNIT iu/ml, and numeric deciles ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7148,
+      "omop_concept_id": "3018447",
+      "omop_concept_name": "Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs p-hcvnh and LongName Hepatiitti C -virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant), BELOW 89%, and reference range [,12] matching IU/ml ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7149,
+      "omop_concept_id": "3021125",
+      "omop_concept_name": "Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs p-hcvnho and LongName Hepatiitti C-virus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and POS 13%, NEG 85% ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7150,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant) orders a combined panel of both HCV IgG antibodies and HCV RNA (quant), and no candidate panel covers both analytes (candidates offer only HCV Ab panel 36659896 or HCV RNA panel 3030141)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7151,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant),osa denotes an unspecified component (osa) of the combined HCV IgG Ab and RNA panel, with no unit or values to indicate which analyte is reported, and no combined panel candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7152,
+      "omop_concept_id": "43055120",
+      "omop_concept_name": "Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Cytomegalovirus DNA bcs p-sytomegalovirus,nukleiinihappo ; [Units/volume] (viral load) bcs (kvant), BELOW 75%, and standard CMV IU/ml reporting ; in Serum or Plasma bcs p- prefix (Plasma) ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3012381",
+          "reason": "No unit is recorded, so [#/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 7153,
+      "omop_concept_id": "3032567",
+      "omop_concept_name": "Hepatitis B virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis B virus DNA bcs s-hbvnh and LongName Hepatiitti B -virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and UNIT iu/ml ; in Serum or Plasma bcs s- prefix (Serum) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7154,
+      "omop_concept_id": "3032567",
+      "omop_concept_name": "Hepatitis B virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis B virus DNA bcs s-hbvnh and LongName Hepatiitti B -virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant), BELOW 77%, and standard HBV IU/ml reporting ; in Serum or Plasma bcs s- prefix (Serum) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027346",
+          "reason": "No unit is recorded, so [#/volume] is a less common alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 7155,
+      "omop_concept_id": "3022058",
+      "omop_concept_name": "Hepatitis B virus DNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis B virus DNA bcs s-hbvnho and LongName Hepatiitti B -virus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and POS 2%, NEG 95% ; in Serum or Plasma bcs s- prefix (Serum) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7156,
+      "omop_concept_id": "3018447",
+      "omop_concept_name": "Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs s-hcvnh and LongName Hepatiitti C -virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant) and UNIT iu/ml ; in Serum or Plasma bcs s- prefix (Serum) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7157,
+      "omop_concept_id": "3018447",
+      "omop_concept_name": "Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs s-hcvnh and LongName Hepatiitti C -virus, nukleiinihappo ; [Units/volume] (viral load) bcs (kvant), POS+NEG 45% (<80%), BELOW 30%, and standard HCV IU/ml reporting ; in Serum or Plasma bcs s- prefix (Serum) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021125",
+          "reason": "45% of records are reported as POS/NEG with no unit or numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 7158,
+      "omop_concept_id": "3021125",
+      "omop_concept_name": "Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs s-hcvnho and LongName Hepatiitti C -virus, nukleiinihappo ; [Presence] bcs -o suffix, (kval), and POS 15%, NEG 71% ; in Serum or Plasma bcs s- prefix (Serum) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7159,
+      "omop_concept_id": "3018447",
+      "omop_concept_name": "Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis C virus RNA bcs s-hepatitiscvirus,nukleiinihappo ; [Units/volume] (viral load) bcs kvantitatiiv, NEG only 21% (<80%), and standard HCV IU/ml reporting ; in Serum or Plasma bcs s- prefix (Serum) ; by NAA with probe detection bcs nukleiinihappo standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016770",
+          "reason": "No unit is recorded, so [#/volume] cannot be excluded"
+        }
+      ]
+    },
+    {
+      "row_id": 7160,
+      "omop_concept_id": "1175245",
+      "omop_concept_name": "Hepatitis E virus RNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis E virus RNA bcs s-hevnh and LongName Hepatiitti E-virus, nukleiinihappo ; [Presence] bcs NEG 90% (>=80%) with 100% missing values, overriding (kvant) in LongName ; in Serum or Plasma bcs s- prefix (Serum) ; by NAA with probe detection bcs nh (nucleic acid) standard method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868450",
+          "reason": "LongName states (kvant), so quantitative [Units/volume] could apply if negative results were textually recorded"
+        }
+      ]
+    }
+  ],
+  "reflection": "50 of 52 rows in group 160 were mapped, covering viral nucleic acid tests (CMV, EBV, HBV, HCV, HEV, HHV-6, HMPV, and human coronavirus) across Specimen, Plasma/Serum, Blood, and CSF. Two rows (7150 and 7151) were left unmapped: 7150 (`p-hepatiittic,iggvasta-aineetjanukleiinihappo,(kvant)`) is a combined HCV IgG Ab + quantitative RNA panel with no matching dual-analyte panel in the candidates, and 7151 (`...,osa`) is an unspecified sub-component of that panel with no unit or values to disambiguate between Ab and RNA. Key target/candidate gaps observed: `Epstein Barr virus DNA [Units/volume] (viral load) in Specimen by NAA with probe detection` (648911, used for row 7113) is marked `in_target = FALSE`, and no `[Units/volume]` in `Specimen` concept was returned for HHV-6 (affecting row 7117). Finally, `pos_neg_p` proved essential on rows 7131 (`li-hhv6nh`) and 7160 (`s-hevnh`), where 99% and 90% `NEG` text results showed qualitative reporting despite `(kvant)` in `LongName`, whereas quantitative codes without units (especially EBV) remain ambiguous between `[#/volume]` (`gekv/ml`) and `[Units/volume]` (`iu/ml`)."
+}

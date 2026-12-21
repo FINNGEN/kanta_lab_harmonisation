@@ -1,0 +1,799 @@
+{
+  "rows": [
+    {
+      "row_id": 8498,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs -trfesat and LongName -Transferriinin rautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [9..42] with ref [15,50] ; in Serum or Plasma bcs no specimen stated in code (standard routine chemistry specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin, so [Molar fraction] could also fit"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in -trfesat"
+        }
+      ]
+    },
+    {
+      "row_id": 8499,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs -trfesat and LongName -Transferriinin rautakyllästeisyys ; [Mass Fraction] bcs ref range [15,50] consistent with % ; in Serum or Plasma bcs no specimen stated in code (standard routine chemistry specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix in -trfesat and no UNIT or numeric values"
+        }
+      ]
+    },
+    {
+      "row_id": 8500,
+      "omop_concept_id": "21494890",
+      "omop_concept_name": "Protein electrophoresis panel - 24 hour Urine",
+      "reasoning": "Protein electrophoresis panel bcs du-prot-fr and LongName dU-Proteiini, fraktiot with suffix Fractions and 100% missing values (order row) ; 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8501,
+      "omop_concept_id": "21494890",
+      "omop_concept_name": "Protein electrophoresis panel - 24 hour Urine",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot with 100% missing values (order row) ; 24 hour Urine bcs du- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8502,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [9..41] with ref [17,52] ; in Serum or Plasma bcs fp- prefix (fasting plasma, no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fp- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 8503,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [8..39] ; in Serum or Plasma bcs fp- prefix and plasmasta (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fp- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 8504,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautasaturaatio ; [Mass Fraction] bcs UNIT % and values [7..38] ; in Serum or Plasma bcs fp- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fp- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 8505,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs -trfesat and analyte_meaning -Transferriinin rautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [9..40] with ref [17,52] ; in Serum or Plasma bcs fp- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fp- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 8506,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs -trfesat and analyte_meaning -Transferriinin rautakyllästeisyys ; [Mass Fraction] bcs ref [17,52] consistent with % ; in Serum or Plasma bcs fp- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fp- prefix and row has no UNIT or values"
+        }
+      ]
+    },
+    {
+      "row_id": 8507,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferiininrautakyllästeisyys ; [Mass Fraction] bcs values [0.08..0.4] and ref [0.15,0.45] representing dimensionless fraction ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fs- prefix and row lacks UNIT (0-1 proportion scale)"
+        }
+      ]
+    },
+    {
+      "row_id": 8508,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferiininrautakyllästeisyys ; [Mass Fraction] bcs values [0.09..0.36] and ref [0.15,0.45] representing dimensionless fraction ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fs- prefix and row lacks UNIT"
+        }
+      ]
+    },
+    {
+      "row_id": 8509,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferiininrautakyllästeisyys ; [Mass Fraction] bcs values [0.09..0.43] and ref [0.15,0.45] representing dimensionless fraction ; in Serum or Plasma bcs fs- prefix and paastotilassa (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fs- and paastotilassa"
+        }
+      ]
+    },
+    {
+      "row_id": 8510,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [5..43] ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fs- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 8511,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs values [7..41] indicating % scale ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fs- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 8512,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs -trfesat and analyte_meaning -Transferriinin rautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [7..39] with ref [17,52] ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fs- prefix"
+        }
+      ]
+    },
+    {
+      "row_id": 8513,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs -trfesat and analyte_meaning -Transferriinin rautakyllästeisyys ; [Mass Fraction] bcs MEASUREMENT_UNIT osuus, UNIT ratio, values [0.09..0.42] and ref [0.15,0.45] representing dimensionless fraction ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fs- prefix and values are on 0-1 proportion scale vs % target_unit"
+        }
+      ]
+    },
+    {
+      "row_id": 8514,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs -trfesat and analyte_meaning -Transferriinin rautakyllästeisyys ; [Mass Fraction] bcs ref [0.15,0.45] consistent with dimensionless fraction ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by fs- prefix and row has no UNIT or values"
+        }
+      ]
+    },
+    {
+      "row_id": 8515,
+      "omop_concept_id": "3007847",
+      "omop_concept_name": "Interleukin 2 Receptor Soluble [Units/volume] in Serum or Plasma",
+      "reasoning": "Interleukin 2 Receptor Soluble bcs interleukiini-2:nreseptori,liukoinen ; [Units/volume] bcs UNIT u/ml and values [23.2..777] ; in Serum or Plasma bcs no specimen stated in code (standard specimen for soluble IL-2R)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043509",
+          "reason": "Soluble IL-2 receptor alpha chain is biologically equivalent to soluble IL-2 receptor"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 8516,
+      "omop_concept_id": "3007847",
+      "omop_concept_name": "Interleukin 2 Receptor Soluble [Units/volume] in Serum or Plasma",
+      "reasoning": "Interleukin 2 Receptor Soluble bcs p-il2r and LongName P -Interleukiini-2:n reseptori, liukoinen ; [Units/volume] bcs UNIT u/ml and values [233..1808] with ref [160,620] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8517,
+      "omop_concept_id": "3026591",
+      "omop_concept_name": "Protein S Free Ag [Units/volume] in Platelet poor plasma by Immunoassay",
+      "reasoning": "Protein S Free Ag bcs proteiinis,antigeeni,vapaa ; [Units/volume] bcs UNIT % and values [82..136] with ref [56,130] (% of normal = arb'U/dL) ; in Platelet poor plasma bcs p- prefix ; by Immunoassay bcs only LOINC candidate for free Protein S antigen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states Plasma and % without explicitly stating Platelet poor plasma or Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 8518,
+      "omop_concept_id": "3026591",
+      "omop_concept_name": "Protein S Free Ag [Units/volume] in Platelet poor plasma by Immunoassay",
+      "reasoning": "Protein S Free Ag bcs p-ps-agv and LongName P -Proteiini S, antigeeni, vapaa ; [Units/volume] bcs UNIT % and values [65..131] with ref [56,130] (% of normal = arb'U/dL) ; in Platelet poor plasma bcs p- prefix ; by Immunoassay bcs only LOINC candidate for free Protein S antigen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states Plasma and % without explicitly stating Platelet poor plasma or Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 8519,
+      "omop_concept_id": "3026591",
+      "omop_concept_name": "Protein S Free Ag [Units/volume] in Platelet poor plasma by Immunoassay",
+      "reasoning": "Protein S Free Ag bcs p-ps-agv and LongName P -Proteiini S, antigeeni, vapaa ; [Units/volume] bcs values [56..125] and ref [56,130] matching % of normal ; in Platelet poor plasma bcs p- prefix ; by Immunoassay bcs only LOINC candidate for free Protein S antigen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and code does not explicitly state Platelet poor plasma or Immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 8520,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs p-tfr and LongName P -Transferriinireseptori, liukoinen ; [Mass/volume] bcs UNIT mg/l and values [0.9..6.4] with ref [1.8,4.4] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8521,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs p-tfr and LongName P -Transferriinireseptori, liukoinen ; [Mass/volume] bcs ref [0,1.2] and [0,1.4] matching mg/L scale and BELOW 88% showing quantitative cut-off ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8522,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [8..42] with ref [12,61] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8523,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [9..38] ; in Serum or Plasma bcs p- prefix (fp- in trailing alias string)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Trailing fp-fe/tr aliases suggest possible fasting collection not reflected in candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 8524,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs p-transferriinireseptori (plasma TfR is soluble) ; [Mass/volume] bcs UNIT mg/l and values [0.6..2] with ref [0,1.2] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8525,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs p-transferriinireseptori (plasma TfR is soluble) ; [Mass/volume] bcs values [2.2..6.3] and ref [1.7,4.1] matching mg/L ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8526,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs transferriinireseptori,liukoinen ; [Mass/volume] bcs UNIT mg/l and values [0.9..6.2] with ref [1.8,4.6] ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8527,
+      "omop_concept_id": "3004588",
+      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot with 100% missing values (order row) ; Serum or Plasma bcs seerumi in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8528,
+      "omop_concept_id": "3004588",
+      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot with 100% missing values (order row) ; Serum or Plasma bcs seerumista in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8529,
+      "omop_concept_id": "3015322",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 1 globulin bcs alfa-1-fraktio ; [Mass/volume] bcs UNIT g/l and values [1.4..3.3] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio denotes serum protein electrophoresis fraction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091762",
+          "reason": "Methodless LOINC concept (0 records in OHDSI) if method Electrophoresis is not inferred from fraktio"
+        }
+      ]
+    },
+    {
+      "row_id": 8530,
+      "omop_concept_id": "3005229",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 2 globulin bcs alfa-2-fraktio ; [Mass/volume] bcs UNIT g/l and values [5.5..8.9] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio denotes serum protein electrophoresis fraction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092292",
+          "reason": "Methodless LOINC concept (0 records in OHDSI) if method Electrophoresis is not inferred from fraktio"
+        }
+      ]
+    },
+    {
+      "row_id": 8531,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs beta-1-fraktio ; [Mass/volume] bcs UNIT g/l and values [3.5..5.2] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio denotes serum protein electrophoresis fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8532,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs beta-2-fraktio ; [Mass/volume] bcs UNIT g/l and values [1.9..4.9] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio denotes serum protein electrophoresis fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8533,
+      "omop_concept_id": "3023465",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Gamma globulin bcs gamma-fraktio ; [Mass/volume] bcs UNIT g/l and values [3.7..15.7] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio denotes serum protein electrophoresis fraction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091526",
+          "reason": "Methodless LOINC concept (0 records in OHDSI) if method Electrophoresis is not inferred from fraktio"
+        }
+      ]
+    },
+    {
+      "row_id": 8534,
+      "omop_concept_id": "3023465",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Gamma globulin bcs gammafraktio ; [Mass/volume] bcs UNIT g/l and values [3.2..17.4] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio denotes serum protein electrophoresis fraction",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091526",
+          "reason": "Methodless LOINC concept (0 records in OHDSI) if method Electrophoresis is not inferred from fraktio"
+        }
+      ]
+    },
+    {
+      "row_id": 8535,
+      "omop_concept_id": "3007847",
+      "omop_concept_name": "Interleukin 2 Receptor Soluble [Units/volume] in Serum or Plasma",
+      "reasoning": "Interleukin 2 Receptor Soluble bcs s-il2r and LongName S -Interleukin 2-reseptori (serum IL-2R assay measures soluble IL-2R) ; [Units/volume] bcs UNIT u/ml and values [47..1681] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044138",
+          "reason": "TEST_NAME and LongName do not explicitly state soluble (0 records in OHDSI)"
+        }
+      ]
+    },
+    {
+      "row_id": 8536,
+      "omop_concept_id": "3004588",
+      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
+      "reasoning": "Protein electrophoresis panel bcs s-prot-fr and LongName S -Proteiini, fraktiot with suffix Fractions and 99.99% missing values (order row) ; Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8537,
+      "omop_concept_id": "3004588",
+      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot with 100% missing values (order row) ; Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8538,
+      "omop_concept_id": "3004588",
+      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot with 100% missing values (order row) ; Serum or Plasma bcs s- prefix and seerumi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8539,
+      "omop_concept_id": "3028286",
+      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Albumin bcs albumiinifraktio ; [Mass/volume] bcs UNIT g/l and values [31.5..44] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs proteiinifraktioiden albumiinifraktio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8540,
+      "omop_concept_id": "3015322",
+      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 1 globulin bcs alfa-1-fraktio ; [Mass/volume] bcs UNIT g/l and values [1.6..3.5] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs proteiinifraktioiden alfa-1-fraktio",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091762",
+          "reason": "Methodless LOINC concept (0 records in OHDSI) if method Electrophoresis is not inferred from proteiinifraktioiden"
+        }
+      ]
+    },
+    {
+      "row_id": 8541,
+      "omop_concept_id": "3005229",
+      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Alpha 2 globulin bcs alfa-2-fraktio ; [Mass/volume] bcs UNIT g/l and values [4.8..8.1] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs proteiinifraktioiden alfa-2-fraktio",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092292",
+          "reason": "Methodless LOINC concept (0 records in OHDSI) if method Electrophoresis is not inferred from proteiinifraktioiden"
+        }
+      ]
+    },
+    {
+      "row_id": 8542,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs beeta-1-fraktio ; [Mass/volume] bcs UNIT g/l and values [3.2..4.9] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs proteiinifraktioiden beeta-1-fraktio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8543,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs beeta-2-fraktio ; [Mass/volume] bcs UNIT g/l and values [1.8..4.2] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs proteiinifraktioiden beeta-2-fraktio",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8544,
+      "omop_concept_id": "3023465",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Gamma globulin bcs gammafraktio ; [Mass/volume] bcs UNIT g/l and values [5.9..25] ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs proteiinifraktioiden gammafraktio",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091526",
+          "reason": "Methodless LOINC concept (0 records in OHDSI) if method Electrophoresis is not inferred from proteiinifraktioiden"
+        }
+      ]
+    },
+    {
+      "row_id": 8545,
+      "omop_concept_id": "3046299",
+      "omop_concept_name": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Protein.monoclonal bcs m-komponentti1 ; [Mass/volume] bcs UNIT g/l ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs proteiinifraktioiden m-komponentti1",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies band 1 (m-komponentti1) whereas candidate is unnumbered monoclonal protein"
+        }
+      ]
+    },
+    {
+      "row_id": 8546,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs s-tfr and LongName S -Transferriinireseptori, liukoinen ; [Mass/volume] bcs UNIT mg/l and values [1..5.6] with ref [0.8,1.8] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8547,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs s-tfr and LongName S -Transferriinireseptori, liukoinen ; [Mass/volume] bcs ref [0.8,1.8] matching mg/L scale and ABOVE 12% showing quantitative cut-off ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8548,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs s-transferriinireseptori (serum TfR is soluble) ; [Mass/volume] bcs UNIT mg/l and values [2.3..7] with ref [1.7,4.1] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8549,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs transferriinireseptori,liukoinen ; [Mass/volume] bcs UNIT mg/l and values [0.9..3.2] with ref [0.8,1.8] ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8550,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferiininrautakyllästeisyys ; [Mass Fraction] bcs UNIT osuus and values [0.09..0.43] representing dimensionless fraction ; in Serum or Plasma bcs seerumista (paastotilassa omitted in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by paastotilassa and values are 0-1 proportion vs % target_unit"
+        }
+      ]
+    },
+    {
+      "row_id": 8551,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferiininrautakyllästeisyys ; [Mass Fraction] bcs values [0.1..0.42] representing dimensionless fraction ; in Serum or Plasma bcs seerumista (paastotilassa omitted in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by paastotilassa and row lacks UNIT"
+        }
+      ]
+    },
+    {
+      "row_id": 8552,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [8..39] with ref [15,50] ; in Serum or Plasma bcs no specimen stated in code (standard routine chemistry specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 8553,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs values [8.1..36.6] indicating % scale ; in Serum or Plasma bcs no specimen stated in code (standard routine chemistry specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen or UNIT stated in row"
+        }
+      ]
+    },
+    {
+      "row_id": 8554,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriininrautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [11..43] with ref [17,52] ; in Serum or Plasma bcs (fp-) in TEST_NAME (no --fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate lacks --fasting qualifier carried by (fp-)"
+        }
+      ]
+    },
+    {
+      "row_id": 8555,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriinirautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [8..42] ; in Serum or Plasma bcs no specimen stated in code (standard routine chemistry specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 8556,
+      "omop_concept_id": "3015399",
+      "omop_concept_name": "Transferrin receptor.soluble [Mass/volume] in Serum or Plasma",
+      "reasoning": "Transferrin receptor.soluble bcs transferriinireseptori,liukoinen ; [Mass/volume] bcs UNIT mg/l and values [1.6..4.2] with ref [1.8,4.4] ; in Serum or Plasma bcs no specimen stated in code (standard specimen for sTfR)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 8557,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs transferriinisaturaatio ; [Mass Fraction] bcs UNIT % and values [7..39.2] ; in Serum or Plasma bcs no specimen stated in code (standard routine chemistry specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 8558,
+      "omop_concept_id": "3000185",
+      "omop_concept_name": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "reasoning": "Iron saturation bcs trfesat and analyte_meaning -Transferriinin rautakyllästeisyys ; [Mass Fraction] bcs UNIT % and values [6.6..44.2] ; in Serum or Plasma bcs no specimen stated in code (standard routine chemistry specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009814",
+          "reason": "Finnish transferrin saturation is often calculated from molar Fe and transferrin"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 8559,
+      "omop_concept_id": "3044927",
+      "omop_concept_name": "Protein electrophoresis panel - Urine",
+      "reasoning": "Protein electrophoresis panel bcs u-prot-fr and LongName U -Proteiini, fraktiot with suffix Fractions and 100% missing values (order row) ; Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8560,
+      "omop_concept_id": "3044927",
+      "omop_concept_name": "Protein electrophoresis panel - Urine",
+      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot with 100% missing values (order row) ; Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 63 rows in group 194 were mapped across five test families: transferrin iron saturation, soluble transferrin receptor, soluble interleukin-2 receptor, free protein S antigen, and serum/urine protein electrophoresis panels and fractions. Key candidate gaps and guesser issues: (1) No fasting `--fasting` concept was present for `Iron saturation` even though 14 rows (`8502`-`8514`, `8550`, `8551`, `8554`) carry `fP-`, `fS-`, or `paastotilassa`; moreover, rows `8507`-`8509`, `8513`, `8514`, `8550`, `8551` report `osuus`/`ratio` (0.08-0.43), which sent the earlier guess to `Iron saturation [Ratio]` (an invalid LOINC name that retrieved `Iron/Transferrin [Ratio]` with target_unit `mmol/kg`), whereas both `%` and `osuus` represent the same saturation fraction (`3000185` / `3009814`, noting Finnish labs often compute molar saturation). (2) For the serum protein electrophoresis fractions (`8529`-`8534`, `8539`-`8545`), the earlier pass guessed methodless concepts (`1091762`, `1092292`, `1091526` with 0 OHDSI records) for alpha-1, alpha-2, and gamma fractions while guessing `by Electrophoresis` for albumin and M-protein; all of these `*-fraktio` rows are sub-results of `S-Prot-Fr` (`3004588`) and should map consistently to the `by Electrophoresis` concepts (`3015322`, `3005229`, `3043723`, `3043747`, `3023465`, `3028286`, `3046299`), though `Protein.monoclonal band 1` is absent from candidates so `3046299` is used for `8545`. (3) For `p-ps-agv` (`8517`-`8519`), `%` results map to `3026591` (`[Units/volume]` with target_unit `10*3.[arb'U]/L`, as 100% = 100 arb'U/dL = 1 kU/L), which requires unit conversion during ETL."
+}

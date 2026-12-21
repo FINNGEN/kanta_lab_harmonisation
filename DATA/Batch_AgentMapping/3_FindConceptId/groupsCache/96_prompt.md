@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,169 +142,122 @@ Here is group 96.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3965492 | Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3965727 | Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3965648 | Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 1616645 | Escherichia coli enteroaggregative DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 1616308 | Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 1617228 | Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3028334 | Neisseria gonorrhoeae [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 1.000 | 10,740 |
-| 3011371 | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 565,760 |
-| 3003510 | Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,186,050 |
-| 3965812 | Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3966760 | Trichophyton verrucosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3964786 | Trichophyton violaceum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3964938 | Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.976 | 0 |
-| 3050361 | Neisseria gonorrhoeae DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 50,650 |
-| 3966285 | Trichophyton benhamiae (Afr.) DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
-| 3964624 | Trichophyton schoenleinii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.970 | 0 |
-| 3008871 | Neisseria gonorrhoeae [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.959 | 14,240 |
-| 3000866 | Neisseria gonorrhoeae DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.959 | 42,370 |
-| 3965321 | Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
-| 3966743 | Escherichia coli enteroinvasive DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
-| 3966334 | Trichophyton quinckeanum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 0 |
-| 42868429 | Trichophyton rubrum DNA [Presence] in Nail by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 1617150 | Escherichia coli O157 DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.941 | 0 |
-| 40764159 | Escherichia coli DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 231,800 |
-| 40763311 | Neisseria gonorrhoeae rRNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.936 | 418,720 |
-| 3040868 | Escherichia coli O157:H7 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 87,480 |
-| 21492842 | Escherichia coli enteropathogenic eae gene [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.932 | 72,300 |
-| 3965975 | Dermatophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
-| 1469822 | Escherichia coli shiga-like toxin DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
-| 40760299 | Neisseria gonorrhoeae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
-| 1469633 | Shigella species+EIEC DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.928 | 0 |
-| 3027809 | Neisseria gonorrhoeae [Presence] in Urethra by Organism specific culture | LOINC | TRUE |  | 0.927 | 2,200 |
-| 3966223 | Trichophyton eriotrephon DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.926 | 0 |
-| 21493558 | Escherichia coli enterotoxigenic eltA+estB genes [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.925 | 22,580 |
-| 3966163 | Shigella sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
-| 3033270 | Neisseria gonorrhoeae DNA [Presence] in Specimen from Donor by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
-| 3036119 | Neisseria gonorrhoeae DNA [Presence] in Conjunctival specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
-| 36032175 | Neisseria gonorrhoeae DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.924 | 165,820 |
-| 3042761 | Neisseria gonorrhoeae DNA [Presence] in Specimen by Probe with signal amplification | LOINC | TRUE |  | 0.923 | 44,690 |
-| 3045028 | Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 3,986,310 |
-| 3965357 | Trichophyton bullosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
-| 3966496 | Trichophyton concentricum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.915 | 0 |
-| 3965977 | Trichophyton equinum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
-| 36303825 | Escherichia coli eaeA gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.913 | 0 |
-| 21493472 | Escherichia coli O157 DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.912 | 39,620 |
-| 3023276 | Neisseria gonorrhoeae [Presence] in Semen by Organism specific culture | LOINC | TRUE |  | 0.909 | 0 |
-| 1469653 | Neisseria gonorrhoeae DNA [Presence] in Anal by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
-| 3006425 | Neisseria gonorrhoeae [Presence] in Vaginal fluid by Organism specific culture | LOINC | TRUE |  | 0.902 | 0 |
-| 3046574 | Neisseria gonorrhoeae DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.902 | 166,990 |
-| 37020456 | Neisseria gonorrhoeae [Presence] in Aspirate by Organism specific culture | LOINC | TRUE |  | 0.901 | 0 |
-| 21492843 | Escherichia coli enteroaggregative pAA plasmid aggR+aatA genes [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.900 | 69,620 |
-| 36303809 | Escherichia coli enterotoxigenic heat-labile toxin DNA [Presence] in Isolate by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
-| 3022389 | Neisseria gonorrhoeae [Presence] in Cervix by Organism specific culture | LOINC | TRUE |  | 0.898 | 0 |
-| 1091777 | Neisseria gonorrhoeae DNA [Presence] in Semen by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
-| 3009000 | Neisseria gonorrhoeae [Presence] in Conjunctival specimen by Organism specific culture | LOINC | TRUE |  | 0.897 | 0 |
-| 21492845 | Escherichia coli enterotoxigenic ltA+st1a+st1b genes [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.892 | 69,620 |
-| 1259851 | Entamoeba coli DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
-| 3003110 | Neisseria gonorrhoeae [Presence] in Anal by Organism specific culture | LOINC | TRUE |  | 0.885 | 2,750 |
-| 3026966 | Neisseria gonorrhoeae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.884 | 4,500 |
-| 42868767 | Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.881 | 80,210 |
-| 3966221 | Escherichia coli enterotoxigenic DNA [Presence] in Wound by NAA with probe detection | LOINC | TRUE |  | 0.880 | 0 |
-| 40766154 | Escherichia coli eaeA gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.879 | 0 |
-| 3043572 | Escherichia coli O157:H7 DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.878 | 3,220 |
-| 3048762 | Shigella sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.878 | 87,540 |
-| 42868716 | Shigella species+EIEC invasion plasmid antigen H ipaH gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.874 | 53,660 |
-| 36305146 | Escherichia coli enterotoxigenic gene panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.870 | 0 |
-| 3047320 | Escherichia coli O157 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.858 | 0 |
-| 3012394 | Escherichia coli verotoxin [Presence] in Specimen | LOINC | TRUE |  | 0.846 | 0 |
-| 3038330 | Escherichia coli enteroinvasive [Presence] in Isolate | LOINC | TRUE |  | 0.829 | 6,570 |
-| 3000679 | Escherichia coli labile toxin [Presence] in Specimen | LOINC | TRUE |  | 0.827 | 0 |
-| 3046567 | Escherichia coli O157:H7 Ag [Presence] in Stool | LOINC | TRUE |  | 0.823 | 0 |
-| 3002054 | Staphylococcus aureus enterotoxin B [Presence] in Specimen | LOINC | TRUE |  | 0.820 | 0 |
-| 1091029 | Shigella species+EIEC invasion plasmid antigen H ipaH gene [Presence] in Specimen | LOINC | TRUE |  | 0.800 | 0 |
-| 1091127 | Escherichia coli enterotoxigenic ltA+st1a+st1b genes [Presence] in Stool | LOINC | TRUE |  | 0.795 | 0 |
-| 3013512 | EKG study | LOINC | TRUE |  | 0.785 | 19,566,170 |
-| 3051608 | Shigella sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.785 | 0 |
-| 42529409 | Escherichia coli O157 [Presence] in Stool by Culture | LOINC | TRUE |  | 0.777 | 0 |
-| 1091634 | Fungus [Presence] in Specimen | LOINC | TRUE |  | 0.776 | 0 |
-| 3023207 | Escherichia coli O157:H7 [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.771 | 29,610 |
-| 3006574 | Escherichia coli verotoxin 1 [Presence] in Stool | LOINC | TRUE |  | 0.764 | 0 |
-| 3025564 | Escherichia coli verotoxin 2 [Presence] in Stool | LOINC | TRUE |  | 0.764 | 0 |
-| 3007577 | Escherichia coli [Presence] in Specimen by Culture FDA method | LOINC | TRUE |  | 0.763 | 0 |
-| 1989259 | Nerve conduction study panel Nerve | LOINC | TRUE |  | 0.760 | 0 |
-| 42529406 | Shigella sp [Presence] in Stool by Culture | LOINC | TRUE |  | 0.759 | 0 |
-| 645178 | Escherichia coli O157:H7 Ag [Presence] in Stool by Rapid immunoassay | LOINC | FALSE |  | 0.757 | 0 |
-| 3038617 | Escherichia coli shiga-like toxin identified in Specimen | LOINC | TRUE |  | 0.757 | 3,420 |
-| 40758434 | Fungus [Presence] in Specimen by KOH preparation | LOINC | TRUE |  | 0.751 | 48,660 |
-| 1091690 | Plesiomonas shigelloides DNA [Presence] in Specimen | LOINC | TRUE |  | 0.750 | 0 |
-| 4304960 | Escherichia coli enteroinvasive culture | SNOMED | TRUE |  | 0.747 | 0 |
-| 40758432 | Fungus [Presence] in Skin by KOH preparation | LOINC | TRUE |  | 0.746 | 0 |
-| 1091817 | Yersinia enterocolitica DNA [Presence] in Specimen | LOINC | TRUE |  | 0.738 | 0 |
-| 3032857 | Shigella dysenteriae Ag [Presence] in Isolate | LOINC | TRUE |  | 0.738 | 0 |
-| 46235082 | Evoked potential study | LOINC | TRUE |  | 0.730 | 0 |
-| 40758435 | Fungus [Presence] in Nail by KOH preparation | LOINC | TRUE |  | 0.722 | 0 |
-| 3015588 | Electromyogram study | LOINC | TRUE |  | 0.720 | 0 |
-| 4047616 | Electroencephalogram awake and asleep with stimulation | SNOMED | TRUE |  | 0.718 | 0 |
-| 1989483 | Motor nerve conduction panel Nerve | LOINC | TRUE |  | 0.690 | 0 |
-| 1989499 | Sensory nerve conduction panel Nerve | LOINC | TRUE |  | 0.684 | 0 |
-| 3009544 | EKG Study overall | LOINC | TRUE |  | 0.681 | 0 |
-| 4211253 | Portable electroencephalogram awake and asleep with stimulation | SNOMED | TRUE |  | 0.657 | 0 |
-| 4099366 | Electrodiagnostic test | SNOMED | TRUE |  | 0.652 | 0 |
-| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.638 | 0 |
-| 1988596 | Sensory nerve conduction velocity Nerve | LOINC | TRUE |  | 0.636 | 0 |
-| 1988393 | Motor nerve conduction panel Right tibial nerve | LOINC | TRUE |  | 0.632 | 0 |
-| 1988279 | Repetitive motor nerve stimulation panel Nerve | LOINC | TRUE |  | 0.632 | 0 |
-| 1988219 | F-wave motor nerve conduction panel Nerve | LOINC | TRUE |  | 0.632 | 0 |
-| 1989309 | Motor nerve conduction panel Left tibial nerve | LOINC | TRUE |  | 0.629 | 0 |
-| 1989481 | Motor nerve conduction panel Right median nerve | LOINC | TRUE |  | 0.627 | 0 |
-| 1989011 | Motor nerve conduction panel Right ulnar nerve | LOINC | TRUE |  | 0.626 | 0 |
-| 3006054 | Nystagmogram study | LOINC | TRUE |  | 0.624 | 0 |
-| 4162669 | Electro-oculogram examination | SNOMED | TRUE |  | 0.623 | 0 |
-| 46235180 | Neurology study | LOINC | TRUE |  | 0.619 | 0 |
-| 4142216 | Electrocorticogram with photic stimulation | SNOMED | TRUE |  | 0.616 | 0 |
-| 1989174 | Motor nerve conduction panel Left ulnar nerve | LOINC | TRUE |  | 0.603 | 0 |
-| 1259717 | Patient state index Cerebral cortex Electroencephalogram (EEG) | LOINC | TRUE |  | 0.587 | 0 |
-| 4175460 | Evoked response audiometry with EEG | SNOMED | TRUE |  | 0.575 | 0 |
-| 21490714 | Electrical potential Cerebral cortex Electroencephalogram (EEG) | LOINC | TRUE |  | 0.573 | 0 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 72,776,170 |
+| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
+| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 1.000 | 220,360 |
+| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
+| 3020426 | Respiratory syncytial virus Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.973 | 59,180 |
+| 3011688 | Influenza virus B Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.970 | 34,030 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.970 | 1,518,890 |
+| 3028459 | Influenza virus A Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.965 | 19,620 |
+| 3048530 | Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma | LOINC | TRUE | ug/L | 0.962 | 228,960 |
+| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
+| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.948 | 11,465,700 |
+| 21492989 | Influenza virus B Ag [Presence] in Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.946 | 84,980 |
+| 21492988 | Influenza virus A Ag [Presence] in Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.938 | 42,890 |
+| 3003740 | Influenza virus B Ag [Presence] in Specimen | LOINC | TRUE |  | 0.937 | 165,960 |
+| 43534059 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Rapid immunoassay | LOINC | TRUE |  | 0.935 | 1,340 |
+| 3001684 | Respiratory syncytial virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.933 | 15,420 |
+| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
+| 3012646 | Influenza virus A+B Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.933 | 3,750 |
+| 3024400 | Influenza virus A Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.932 | 749,210 |
+| 3013704 | Influenza virus B Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.931 | 591,390 |
+| 648025 | Respiratory syncytial virus Ag [Presence] in Nose by Rapid immunoassay | LOINC | FALSE |  | 0.930 | 0 |
+| 3002523 | Influenza virus A Ag [Presence] in Specimen | LOINC | TRUE |  | 0.929 | 48,790 |
+| 3051714 | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma | LOINC | TRUE | ug/L | 0.927 | 1,760,430 |
+| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
+| 3005444 | Respiratory syncytial virus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.923 | 459,470 |
+| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
+| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.918 | 562,590 |
+| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.913 | 38,655,570 |
+| 40771500 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Immunoassay | LOINC | TRUE |  | 0.911 | 1,320 |
+| 3038383 | Fibrin D-dimer [Titer] in Platelet poor plasma | LOINC | TRUE | 1 | 0.911 | 26,440 |
+| 3010064 | Influenza virus A+B Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.906 | 18,110 |
+| 3023609 | Respiratory syncytial virus Ag [Presence] in Throat by Immunoassay | LOINC | TRUE |  | 0.904 | 0 |
+| 3052716 | Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.DDU | LOINC | TRUE | ug/L | 0.902 | 3,550 |
+| 648018 | Fibrin D-dimer [Measurement] in Platelet poor plasma | LOINC | FALSE |  | 0.901 | 0 |
+| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
+| 3043362 | Influenza virus B Ag [Presence] in Nasopharynx by Immunoassay | LOINC | TRUE |  | 0.899 | 41,290 |
+| 43054990 | Influenza virus A and B Ag [Identifier] in Specimen by Rapid immunoassay | LOINC | TRUE |  | 0.898 | 11,360 |
+| 3046524 | Influenza virus A Ag [Presence] in Nasopharynx by Immunoassay | LOINC | TRUE |  | 0.897 | 59,320 |
+| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
+| 3012817 | Influenza virus A+B+C Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.893 | 0 |
+| 40757371 | Influenza virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.893 | 0 |
+| 3024940 | Influenza virus B Ag [Presence] in Throat by Immunoassay | LOINC | TRUE |  | 0.892 | 12,680 |
+| 3042756 | Influenza virus B Ag [Presence] in Bronchial specimen by Immunofluorescence | LOINC | TRUE |  | 0.890 | 0 |
+| 3043038 | Influenza virus B Ag [Presence] in Bronchial specimen | LOINC | TRUE |  | 0.888 | 0 |
+| 3015823 | Fibrin D-dimer [Presence] in Platelet poor plasma | LOINC | TRUE |  | 0.885 | 524,360 |
+| 36304759 | Respiratory syncytial virus Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.885 | 0 |
+| 3046253 | Influenza virus B Ag [Presence] in Nose by Immunoassay | LOINC | TRUE |  | 0.883 | 10,920 |
+| 3000401 | Fibrin+Fibrinogen fragments [Mass/volume] in Platelet poor plasma | LOINC | TRUE | mg/L | 0.880 | 54,090 |
+| 3052648 | Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.FEU | LOINC | TRUE | mg/L | 0.876 | 176,770 |
+| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.874 | 0 |
+| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.865 | 30,113,660 |
+| 42868451 | Respiratory syncytial virus IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.863 | 0 |
+| 46236091 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.863 | 0 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.835 | 3,020 |
+| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.826 | 0 |
+| 3039326 | INR in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | 1 | 0.823 | 0 |
+| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.822 | 192,170 |
+| 3038102 | aPTT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.818 | 702,620 |
+| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.804 | 795,060 |
+| 3016407 | Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | mg/L | 0.798 | 7,649,810 |
+| 40758530 | Warfarin tracking panel - Platelet poor plasma | LOINC | TRUE |  | 0.796 | 0 |
+| 1616701 | Thrombin generation test panel - Platelet poor plasma | LOINC | TRUE |  | 0.784 | 0 |
+| 3031305 | aPTT panel - Platelet poor plasma | LOINC | TRUE |  | 0.783 | 497,440 |
+| 3045509 | PT and aPTT panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.770 | 160,480 |
+| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
+| 1001553 | PT mixing study panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.767 | 0 |
+| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
+| 1617375 | aPTT mixing study panel - Platelet poor plasma | LOINC | TRUE |  | 0.744 | 0 |
+| 3045501 | PT panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.740 | 1,195,980 |
+| 3048268 | PT and aPTT and Fibrinogen panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.736 | 0 |
+| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
+| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
+| 3041830 | Prothrombin time (PT) PIVKA sensitive actual/normal in Capillary blood by Coagulation assay | LOINC | TRUE | % | 0.699 | 0 |
+| 3042392 | Prothrombin time (PT) PIVKA insensitive actual/normal in Capillary blood by Coagulation assay | LOINC | TRUE | % | 0.698 | 0 |
+| 21493275 | Clotting time of Capillary blood by Sukharev method | LOINC | TRUE | min | 0.683 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4333 | -epidermophytonfloccosumnho |  |  | 702 | 628 | 100% | name | 100 |  |  | N[70] | NEG 99% |  |  |  |  | Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection |
-| 4334 | -gcnho |  |  | 83346 | 37032 | 100% | name | 100 |  |  | N[23749];A[619] | POS <1%, NEG 93% | -Neisseria gonorrhoeae, nukleiinihappo (kval) |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
-| 4335 | -gcvi |  |  | 2237 | 1087 | 100% | name | 100 |  |  | N[293];A[151];AA[149] | NEG 3% | -Neisseria gonorrhoeae, viljely |  |  |  | Neisseria gonorrhoeae [Presence] in Specimen by Organism specific culture |
-| 4336 | -neisseriagonnorrhoeae,nukleiinihappo(kval) |  |  | 1520 | 1005 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
-| 4337 | -neisseriagonorrhoeae(gonokokki),nukleiiihapp |  |  | 841 | 467 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
-| 4338 | -neisseriagonorrhoeae,nukleiinihaponosoittaminen |  |  | 898 | 517 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
-| 4339 | -neisseriagonorrhoeae,nukleiinihappo(kval) |  |  | 3583 | 2308 | 100% | name | 100 |  |  | N[42] | NEG 53% |  |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
-| 4340 | -neisseriagonorrhoeae,nukleiinihappo/kauklahti |  |  | 1878 | 964 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
-| 4341 | -neisseriagonorrhoeae,nukleiinihappokotona(kval) |  |  | 4817 | 2703 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
-| 4342 | -trichophytonbenhamiaenho |  |  | 703 | 629 | 100% | name | 100 |  |  | N[71] |  |  |  |  |  | Trichophyton benhamiae DNA [Presence] in Specimen by NAA with probe detection |
-| 4343 | -trichophytoninterdigitale/mentagrophytesnho |  |  | 504 | 458 | 100% | name | 100 |  |  | N[30] | POS 3%, NEG 95% |  |  |  |  | Trichophyton interdigitale and Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection |
-| 4344 | -trichophytonrubrumnho |  |  | 724 | 628 | 100% | name | 100 |  |  | N[67];A[42] | POS 40%, NEG 57% |  |  |  |  | Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection |
-| 4345 | -trichophytonschoenleinii/quinckeanumnho |  |  | 503 | 458 | 100% | name | 100 |  |  | N[34] |  |  |  |  |  | Trichophyton schoenleinii and Trichophyton quinckeanum DNA [Presence] in Specimen by NAA with probe detection |
-| 4346 | -trichophytontonsuransnho |  |  | 696 | 622 | 100% | name | 100 |  |  | N[64] |  |  |  |  |  | Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection |
-| 4347 | -trichophytonverrucosumnho |  |  | 666 | 593 | 100% | name | 100 |  |  | N[34] |  |  |  |  |  | Trichophyton verrucosum DNA [Presence] in Specimen by NAA with probe detection |
-| 4348 | -trichophytonviolaceumnho |  |  | 703 | 629 | 100% | name | 100 |  |  | N[71] |  |  |  |  |  | Trichophyton violaceum DNA [Presence] in Specimen by NAA with probe detection |
-| 4349 | ehec(enterohemorraaginene.coli) |  |  | 1334 | 1077 | 100% | name | 100 |  |  | N[428] | NEG 99% |  |  |  |  | Escherichia coli enterohemorrhagic [Presence] in Specimen |
-| 4350 | enterohemorraginene.colinho |  |  | 579 | 557 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Escherichia coli enterohemorrhagic DNA [Presence] in Specimen by NAA with probe detection |
-| 4351 | enterotoksigeeninene.colinho |  |  | 579 | 557 | 100% | name | 100 |  |  | A[6] | NEG 97% |  |  |  |  | Escherichia coli enterotoxigenic DNA [Presence] in Specimen by NAA with probe detection |
-| 4352 | epidermophytonfloccosum |  |  | 761 | 719 | 100% | name | 100 |  |  | N[489] | NEG 99% |  |  |  |  | Epidermophyton floccosum [Presence] in Specimen |
-| 4353 | etec(enterotoksigeeninene.coli) |  |  | 1334 | 1077 | 100% | name | 100 |  |  | N[429] | NEG 99% |  |  |  |  | Escherichia coli enterotoxigenic [Presence] in Specimen |
-| 4354 | f-eaec(enteroaggregatiivinene.coli),nukleiinihappo(kval) |  |  | 1207 | 862 | 100% | name | 100 |  |  | N[69];A[10] | POS <1%, NEG 98% |  |  | Feces |  | Escherichia coli enteroaggregative DNA [Presence] in Stool by NAA with probe detection |
-| 4355 | f-ehec(enterohemorraaginene.coli)nukl.haponos |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 97% |  |  | Feces |  | Escherichia coli enterohemorrhagic DNA [Presence] in Stool by NAA with probe detection |
-| 4356 | f-epec(enteropatogeeninene.coli),nukleiinihappo(kval) |  |  | 1161 | 822 | 100% | name | 100 |  |  | N[18];A[47] | POS 4%, NEG 93% |  |  | Feces |  | Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection |
-| 4357 | f-etec(enterotoksigeeninene.coli)nukl.haponos |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 97% |  |  | Feces |  | Escherichia coli enterotoxigenic DNA [Presence] in Stool by NAA with probe detection |
-| 4358 | f-shigellaspp./eiec(enteroinvasiivinene.coli)nukl.haponos |  |  | 617 | 482 | 100% | name | 100 |  |  | N[13] | NEG 97% |  |  | Feces |  | Shigella sp and Escherichia coli enteroinvasive DNA [Presence] in Stool by NAA with probe detection |
-| 4359 | gcnho |  |  | 3619 | 2545 | 100% | name | 100 |  |  | A[10] | POS <1%, NEG 96% |  | -Neisseria gonorrhoeae, nukleiinihappo (kval); Neisseria gonorrhoeae, nukleiinihappo (kval) |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
-| 4360 | neisseriagonorrhoeae,nho |  |  | 681 | 489 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
-| 4361 | neisseriagonorrhoeae,nukleiinihappo(kval) |  |  | 1551 | 1192 | 100% | name | 100 |  |  | N[88] | NEG 97% |  |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection |
-| 4362 | pt-eeg-3 |  |  | 1957 | 1434 | 100% | name | 100 |  |  | N[126] |  | Pt-Elektroenkefalografia (EEG), erittäin vaativa |  | Patient |  | EEG study |
-| 4363 | pt-eeg-tav |  |  | 2823 | 2517 | 100% | name | 100 |  |  | N[13] |  | Pt-Elektroenkefalografia (EEG), valveilla |  | Patient |  | EEG study --awake |
-| 4364 | pt-eeg-ud |  |  | 546 | 487 | 100% | name | 100 |  |  |  |  | Pt-Elektroenkefalografia (EEG), unideprivaatio tai luonnollinen uni |  | Patient |  | EEG study --sleep deprivation |
-| 4365 | pt-eeg-ud2 |  |  | 911 | 493 | 100% | name | 100 |  |  |  |  | Pt-Elektroenkefalografia (EEG), unideprivaatio, vaativa |  | Patient |  | EEG study --sleep deprivation |
-| 4366 | pt-eneg-1 |  |  | 4539 | 3509 | 100% | name | 100 |  |  | N[411] |  | Pt-Elektroneurografia (ENG), yhden ongelman tutkimus |  | Patient |  | Nerve conduction study |
-| 4367 | pt-enmg-1 |  |  | 987 | 943 | 100% | name | 100 |  |  | N[152] |  | Pt -Elektroneuromyografia (ENMG), 1-4 lihaksen tai hermosegmentin tutkimus |  | Patient |  | Electromyography and nerve conduction study |
-| 4368 | pt-enmg-2 |  |  | 13080 | 10748 | 100% | name | 99.95 |  |  | N[495] |  | Pt -Elektroneuromyografia (ENMG), yhden raajan tai ongelman tutkimus |  | Patient |  | Electromyography and nerve conduction study |
-| 4369 | pt-enmg-3 |  |  | 5225 | 4371 | 100% | name | 100 |  |  | N[128] |  | Pt-Elektroneuromyografia (ENMG), usean raajan tai ongelman tutkimus |  | Patient |  | Electromyography and nerve conduction study |
-| 4370 | shigella/eiec(enteroinvasiivinene.coli) |  |  | 2046 | 1606 | 100% | name | 100 |  |  | N[430] | NEG 100% |  |  |  |  | Shigella sp and Escherichia coli enteroinvasive [Presence] in Specimen |
-| 4371 | trichophytontonsurans |  |  | 578 | 549 | 100% | name | 100 |  |  | N[501] |  |  |  |  |  | Trichophyton tonsurans [Presence] in Specimen |
-| 4372 | u-gcnho |  |  | 140608 | 62758 | 100% | name | 100 |  |  | N[21398];A[182] | POS <1%, NEG 98% | U -Neisseria gonorrhoeae, nukleiinihappo (kval) |  | Urine |  | Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection |
-| 4373 | u-neisseriagonorrhoeae,nho(kval) |  |  | 1103 | 721 | 100% | name | 100 |  |  |  | NEG 99% |  |  | Urine |  | Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection |
-| 4374 | u-neisseriagonorrhoeae,nukleiinihappo(kval) |  |  | 6885 | 5024 | 100% | name | 100 |  |  | N[1025] | POS <1%, NEG 93% |  |  | Urine |  | Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection |
-| 4375 | u-neisseriagonorrhoeae,nukleiinihappokotona(kval) |  |  | 1890 | 1167 | 100% | name | 100 |  |  |  | NEG 100% |  |  | Urine |  | Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection |
+| 4361 | -inaagvt |  |  | 297 | 213 | 100% | name | 100 |  |  |  | NEG 95% |  |  |  |  | Influenza virus A Ag [Presence] in Specimen by Rapid immunoassay |
+| 4362 | -inbagvt |  |  | 297 | 213 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Influenza virus B Ag [Presence] in Specimen by Rapid immunoassay |
+| 4363 | -inrc-vt |  |  | 8047 | 5734 | 100% | name | 100 |  |  |  |  |  |  |  |  | INR in Capillary blood by Coagulation assay |
+| 4364 | -inrs-vt |  |  | 661 | 611 | 100% | name | 100 |  |  |  |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 4365 | -ircagvt |  |  | 300 | 214 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory syncytial virus Ag [Presence] in Specimen by Rapid immunoassay |
+| 4366 | b-inr-oma |  |  | 312 | 13 | 100% | name | 2.24 |  |  |  |  |  |  | Blood |  | INR in Blood by Coagulation assay |
+| 4367 | b-inr-pik |  |  | 5531 | 2405 | 100% | name+values | 1.9 | [1, 1, 1.1, 1.4, 1.9, 2.2, 2.4, 2.7, 3.1] |  | N[753];A[11];L[230] | BELOW <1% |  |  | Blood |  | INR in Blood by Coagulation assay |
+| 4368 | b-inr-pika |  |  | 853 | 44 | 100% | name | 0.7 |  |  |  |  |  |  | Blood |  | INR in Blood by Coagulation assay |
+| 4369 | b-inr-pt | inr | inr | 390 | 375 | 89% | name+unit+values | 0 | [1, 1, 1, 1, 1.1, 1.1, 1.1, 1.2, 1.3] |  | A[26] |  |  |  | Blood |  | INR in Blood by Coagulation assay |
+| 4370 | b-inrpika | inr | inr | 3045 | 56 | 100% | name+unit | 0.03 |  |  |  |  |  |  | Blood |  | INR in Blood by Coagulation assay |
+| 4371 | cb-inr-hoi | inr | inr | 799 | 96 | 73% | name+unit+values | 0 | [1.9, 2.1, 2.2, 2.3, 2.5, 2.6, 2.8, 3, 3.4] |  |  |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
+| 4372 | cb-inr-hoi |  |  | 292 | 94 | 27% | name+values | 1.37 | [1.9, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.1, 3.5] |  |  |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
+| 4373 | cb-inr-oma |  |  | 954 | 132 | 100% | name+values | 0.1 | [1.9, 2.1, 2.3, 2.5, 2.7, 2.8, 3, 3.2, 3.6] | AM[2,3] | N[197];A[225] |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
+| 4374 | cb-inrati |  |  | 310 | 19 | 100% | name | 4.52 |  | AM[2,3] | N[204];H[56] |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
+| 4375 | cb-inratio |  |  | 111 | 9 | 100% | name | 0 |  |  | H[22] |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
+| 4376 | cb-inrc-c |  |  | 4289 | 125 | 100% | name+values | 0.54 | [1.8, 2, 2.1, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2] | AF[2,3] AM[2,3] | N[2979];A[1310] |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
+| 4377 | cb-inrpika |  |  | 1321 | 1186 | 100% | name+values | 0.15 | [1, 1, 1, 1, 1, 1.1, 1.1, 1.2, 1.8] | AF[0.8,1.2] AM[0.8,1.2] | A[217] |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
+| 4378 | inr-liuska |  |  | 212 | 15 | 100% | name | 0.47 |  |  | N[110];L[72];H[30] |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 4379 | inr-pika |  |  | 4365 | 126 | 100% | name+values | 0.21 | [1.8, 2, 2.1, 2.3, 2.4, 2.6, 2.8, 3, 3.4] |  | N[249] |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 4380 | inr/hoito |  |  | 1132 | 25 | 100% | name | 0.44 |  |  | A[207] |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 4381 | inrpika | inr | inr | 227 | 215 | 29% | name+unit+values | 0 | [1, 1, 1, 1, 1.1, 1.1, 1.1, 1.2, 1.8] |  | A[38] |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 4382 | inrpika |  |  | 563 | 49 | 71% | name | 1.24 |  |  |  |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 4383 | p-fiddosoitus | mg/l | mg/l | 147 | 143 | 82% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.4, 0.4, 0.5, 0.7, 1.1, 1.8] | AF[0,0.5] AM[0,0.5] | N[87];H[54] |  |  |  | Plasma |  | Fibrin D-dimer [Mass/volume] in Platelet poor plasma |
+| 4384 | p-inr+ttr |  |  | 913 | 413 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | INR and Time in therapeutic range panel - Platelet poor plasma |
+| 4385 | p-inr-avh |  |  | 257 | 156 | 100% | name+values | 5.06 | [1, 1, 1, 1, 1.1, 2, 2.4, 2.8, 3.2] |  |  |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4386 | p-inr-hy |  |  | 20586 | 570 | 100% | name+values | 1.7 | [1.9, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.1, 3.4] |  |  | ABOVE <1% |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4387 | p-inr-oma |  |  | 354 | 53 | 100% | name | 2.26 |  |  |  |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4388 | p-inr-pi |  |  | 2844 | 114 | 100% | name+values | 0.21 | [1.8, 2, 2.2, 2.3, 2.5, 2.6, 2.8, 3, 3.4] |  |  |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4389 | p-inr-pik |  |  | 1730 | 78 | 100% | name+values | 0.58 | [1.9, 2, 2.2, 2.3, 2.4, 2.6, 2.7, 3, 3.3] |  |  |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4390 | p-inr-pika | % | % | 3828 | 181 | 100% | name+unit+values | 0 | [1.9, 2.1, 2.3, 2.4, 2.6, 2.7, 2.9, 3.2, 3.5] |  |  |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4391 | p-inr-poc |  |  | 401 | 53 | 97% | name | 29.93 |  |  | A[31] |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4392 | p-inr-pt | inr | inr | 333 | 61 | 76% | name+unit+values | 0 | [1.3, 1.8, 2, 2.2, 2.4, 2.5, 2.7, 2.9, 3.4] |  | A[129] |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4393 | p-inr-pt |  |  | 108 | 28 | 24% | name | 25 |  |  | A[45] |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4394 | p-inr-ttr |  |  | 279 | 146 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | INR and Time in therapeutic range panel - Platelet poor plasma |
+| 4395 | p-inrhoit |  |  | 383 | 30 | 100% | name | 0 |  |  | A[100] |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4396 | p-inrosoitus |  |  | 141 | 107 | 100% | name+values | 2.84 | [1, 1, 1.1, 1.2, 1.3, 1.5, 1.7, 2.1, 2.6] |  |  |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4397 | p-inrpika |  |  | 2644 | 2038 | 100% | name+values | 5.67 | [0.9, 1, 1, 1.1, 1.1, 1.3, 1.6, 2.1, 2.6] | AF[2,3.5] AM[2,3.5] | A[1900] | BELOW 5% |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
+| 4398 | p-tnt-poc |  |  | 152 | 86 | 100% | name | 100 |  |  |  | BELOW 92% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
 

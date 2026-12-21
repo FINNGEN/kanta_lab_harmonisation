@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,18 +158,27 @@ Here is group 107 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4824 | b-probnp | ng/l | ng/l | 1344 | 597 | 88% | name+unit+values | 0 | [130, 215, 345, 567, 843, 1186, 1658, 2403, 4000] | AF[0,300] AM[0,300] | N[297];A[842] |  |  | Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi | Blood |  |
-| 4825 | p-bnp | ng/l | ng/l | 94632 | 31491 | 94% | name+unit+values | 0 | [20, 37, 59, 89.3, 133, 197, 292, 461, 888] | AF[,100] AM[,100] MF[,35] MM[,35] | N[1782];A[56636];AA[8];H[6037] |  | P -Natriureettinen peptidi, B-tyypin (32-) |  | Plasma |  |
-| 4826 | p-bnp |  |  | 5670 | 3716 | 6% | name | 100 |  | AF[,100] AM[,100] MF[,35] MM[,35] | N[54];A[1802];AA[8] | ABOVE 4%, BELOW 38% | P -Natriureettinen peptidi, B-tyypin (32-) |  | Plasma |  |
-| 4827 | p-natriureettinenpeptidi,b-tyypinn-terminaalin | ng/l | ng/l | 6824 | 3006 | 88% | name+unit+values | 0 | [83, 148, 233, 373, 626, 1036, 1739, 3047, 6029] | AF[,352] AM[,229] | A[4621] |  |  |  | Plasma |  |
-| 4828 | p-natriureettinenpeptidi,b-tyypinn-terminaalin |  |  | 971 | 747 | 12% | name | 100 |  | AF[,352] AM[,229] |  | BELOW 26% |  |  | Plasma |  |
-| 4829 | p-natriureettinenpeptidi,b-tyypn-term.propeptidi | ng/l | ng/l | 3583 | 2093 | 91% | name+unit+values | 0 | [101, 180, 296, 491, 842, 1401, 2248, 3775, 7210] | AF[0,738] AM[0,486] | A[2268] |  |  |  | Plasma |  |
-| 4830 | p-probnp | ng/l | ng/l | 395377 | 120049 | 95% | name+unit+values | 0.14 | [81, 143, 238, 396, 664, 1090, 1750, 2904, 5863] | AF[0,352] AM[0,241] MF[0,155] MM[0,84] | N[40788];A[161167];H[77081];HH[10] |  | P -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi |  | Plasma |  |
-| 4831 | p-probnp |  |  | 22277 | 16094 | 5% | name | 100 |  | AF[0,247] AM[0,194] MF[0,155] MM[0,84] | N[6263];A[654];H[56] | ABOVE 3%, BELOW 82% | P -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi |  | Plasma |  |
-| 4832 | s-ictp | ug/l | ug/l | 858 | 612 | 92% | name+unit+values | 0 | [2.7, 3.3, 3.8, 4.4, 4.9, 5.8, 6.6, 8.1, 11.3] |  | N[23];A[374];H[18] |  | S -Kollageeni I:n karboksiterminaalinen telopeptidi |  | Serum |  |
-| 4833 | s-piiinp | ug/l | ug/l | 2148 | 1312 | 89% | name+unit+values | 0.14 | [5.2, 6.2, 7.05, 8, 8.9, 9.7, 11, 12.45, 15.3] | AF[4.95,8.1] AM[,8.1] | N[63];A[677];H[79] |  | S -Prokollageeni III:n aminoterminaalinen propeptidi |  | Serum |  |
-| 4834 | s-pinp | ug/l | ug/l | 3765 | 1753 | 97% | name+unit+values | 0 | [17.5, 23, 30, 36, 45, 57, 72, 99, 175] | AF[15,59] AM[15,59] | N[541];A[839];L[37];H[316] |  | S -Prokollageeni I:n aminoterminaalinen propeptidi |  | Serum |  |
-| 4835 | s-probnp | ng/l | ng/l | 2563 | 2138 | 92% | name+unit+values | 0 | [28.2, 42.7, 58.6, 79.8, 109.3, 151, 219, 430, 1290] | AF[0,125] AM[,125] | N[849];A[81];H[861] |  | S -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi |  | Serum |  |
-| 4836 | u-intp | nmol/mmol | nmol/mmol | 2140 | 1034 | 65% | name+unit+values | 0 | [16, 23, 29, 36, 43, 54, 69, 93, 150] | AF[,65] AM[,63] | N[7];A[468];H[65] |  | U -Kollageeni I:n aminoterminaalinen telopeptidi |  | Urine |  |
-| 4837 | u-intp |  |  | 1086 | 611 | 33% | name | 95.03 |  |  | N[670];A[17];L[54];H[218] | ABOVE 2%, BELOW 1% | U -Kollageeni I:n aminoterminaalinen telopeptidi |  | Urine |  |
+| 4828 | b-fv-d | form | form | 139 | 136 | 2% | name+unit | 100 |  |  |  |  | B -Hyytymistekijä V geeni, DNA-tutkimus |  | Blood | DNA test |
+| 4829 | b-fv-d |  |  | 8543 | 7685 | 98% | name | 100 |  |  | N[1925];A[13] | NEG <1% | B -Hyytymistekijä V geeni, DNA-tutkimus |  | Blood | DNA test |
+| 4830 | b-hyytymistekijävgeeni,dna-tutkimus |  |  | 227 | 199 | 100% | name | 100 |  |  | N[12] |  |  |  | Blood |  |
+| 4831 | hyytymistekijävgeeni,dna-tutkimus |  |  | 183 | 146 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4832 | p-fix | % | % | 1519 | 1158 | 95% | name+unit+values | 0 | [46, 71, 83, 93, 101, 110, 118, 128, 143] | AF[70,140] AM[70,140] | N[439];A[260];L[101];H[74] |  | P -Hyytymistekijä IX |  | Plasma |  |
+| 4833 | p-fv | % | % | 7244 | 3039 | 96% | name+unit+values | 0.04 | [44, 59, 70, 80, 90, 100, 111, 123, 140] | AF[65,140] AM[65,140] MF[65,140] MM[65,140] | N[1716];A[1556];L[886];H[275] |  | P -Hyytymistekijä V |  | Plasma |  |
+| 4834 | p-fv |  |  | 266 | 235 | 4% | name+values | 40.98 | [69, 81, 89, 96, 101, 105, 112, 120, 134] | AF[79,139] AM[70,140] | N[14];A[46];L[7] | BELOW 5% | P -Hyytymistekijä V |  | Plasma |  |
+| 4835 | p-fvii | % | % | 1891 | 1605 | 90% | name+unit+values | 0.16 | [48, 69, 86, 96, 104, 113, 123, 135, 151] | AF[76,170] AM[76,170] | N[379];A[300];L[157];H[29] |  | P -Hyytymistekijä VII |  | Plasma |  |
+| 4836 | p-fvii |  |  | 200 | 182 | 10% | name+values | 26.5 | [67, 82, 91, 98, 107, 114, 125, 138, 162] | AF[78,155] | N[8];A[21] |  | P -Hyytymistekijä VII |  | Plasma |  |
+| 4837 | p-fviii | % | % | 6596 | 4380 | 89% | name+unit+values | 0.05 | [82, 107, 127, 150, 171, 195, 224, 263, 325] | AF[70,160] AM[70,160] MF[70,160] MM[70,160] | N[1318];A[1066];L[214];H[2771] |  | P -Hyytymistekijä VIII |  | Plasma |  |
+| 4838 | p-fviii |  |  | 821 | 600 | 11% | name+values | 54.93 | [86, 101, 113, 125, 140, 162, 180, 202, 234] | AF[60,160] AM[70,160] | N[37];A[134];L[12];H[119] | ABOVE 8%, BELOW <1% | P -Hyytymistekijä VIII |  | Plasma |  |
+| 4839 | p-fviiire | % | % | 267 | 41 | 75% | name+unit | 0.75 |  |  |  |  | P-Hyytymistekijä VIII, rekombinantti |  | Plasma |  |
+| 4840 | p-fx | % | % | 932 | 789 | 48% | name+unit+values | 0.32 | [46, 65, 76, 83, 91, 98, 105, 112, 123] | AF[73,128] AM[73,128] | N[89];A[223];L[81] |  | P -Hyytymistekijä X |  | Plasma |  |
+| 4841 | p-fx |  |  | 997 | 924 | 52% | name+values | 88.06 | [66, 79, 83, 90, 95, 99, 106, 113, 121] | AF[73,128] AM[73,128] | N[228];A[20] |  | P -Hyytymistekijä X |  | Plasma |  |
+| 4842 | p-fxi | % | % | 403 | 298 | 30% | name+unit+values | 0 | [49, 64, 75, 82, 90, 97, 105, 116, 141] | AF[60,120] | N[84];A[84];L[23];H[32] |  | P -Hyytymistekijä XI |  | Plasma |  |
+| 4843 | p-fxi |  |  | 923 | 855 | 70% | name | 98.92 |  |  | N[255];H[11] | ABOVE 1% | P -Hyytymistekijä XI |  | Plasma |  |
+| 4844 | p-fxii | % | % | 374 | 286 | 29% | name+unit+values | 0.27 | [39, 49, 59, 67, 76, 86, 95, 104, 120] | AF[52,142] | N[82];A[78];L[24];H[12] |  | P -Hyytymistekijä XII |  | Plasma |  |
+| 4845 | p-fxii |  |  | 930 | 862 | 71% | name | 98.82 |  | AF[60,150] | N[257];A[10] | BELOW 1% | P -Hyytymistekijä XII |  | Plasma |  |
+| 4846 | p-fxiii | % | % | 2289 | 1288 | 93% | name+unit+values | 0.13 | [47, 57, 68, 78, 90, 100, 114, 127, 142] | AF[76,156] AM[76,156] | N[516];A[418];L[449];H[24] |  | P -Hyytymistekijä XIII |  | Plasma |  |
+| 4847 | p-fxiii |  |  | 178 | 163 | 7% | name+values | 24.16 | [92, 100, 108, 115, 122, 128, 133, 137, 152] | AF[64,154] | N[15];A[15] |  | P -Hyytymistekijä XIII |  | Plasma |  |
+| 4848 | p-hyytymistekijäviii | % | % | 280 | 232 | 96% | name+unit+values | 0 | [101, 124, 141, 161, 183, 205, 234, 274, 328] | AF[70,160] | N[28];A[160];H[17] |  |  |  | Plasma |  |
+| 4849 | p-hyytymistekijäviii(t) | % | % | 125 | 46 | 93% | name+unit | 0 |  |  | N[47];A[78] |  |  |  | Plasma |  |
+| 4850 | p-hyytymistekijäviii. | % | % | 131 | 93 | 100% | name+unit+values | 0 | [107, 123, 148, 163, 186, 204, 217, 269, 367] |  | N[9];A[82] |  |  |  | Plasma |  |
 

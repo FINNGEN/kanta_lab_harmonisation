@@ -1,532 +1,600 @@
 {
   "rows": [
     {
-      "row_id": 2174,
-      "omop_concept_id": "3021162",
-      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Specimen",
-      "reasoning": "Amylase bcs amyl in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 41-7634 ; in Specimen bcs no specimen stated in the code",
+      "row_id": 2177,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs value_deciles 13-88 (mg/L) and ABOVE/BELOW 52% ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pika in TEST_NAME",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3012133",
-          "reason": "High value deciles 41-7634 u/l point to a non-serum body or drainage fluid rather than serum or urine"
+          "omop_concept_id": "3020460",
+          "reason": "C reactive protein [Mass/volume] in Serum or Plasma if the rapid method qualifier is omitted and routine Serum or Plasma is assumed"
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood if the rapid method qualifier is omitted"
         }
       ]
-    },
-    {
-      "row_id": 2175,
-      "omop_concept_id": "3019060",
-      "omop_concept_name": "Gas panel - Arterial blood",
-      "reasoning": "Gas panel bcs artkaas (valtimoverikaasut) in TEST_NAME and 100% missing values ; in Arterial blood bcs ab prefix and art in TEST_NAME",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 2176,
-      "omop_concept_id": "3035062",
-      "omop_concept_name": "Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Alkaline phosphatase.liver 1 bcs afosmaksa1 in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref AF[0,68] ; in Serum or Plasma bcs no specimen stated in the code but standard for ALP isoenzymes",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2177,
-      "omop_concept_id": "3036185",
-      "omop_concept_name": "Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Alkaline phosphatase.liver 2 bcs afosmaksa2 in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref AF[0,12] ; in Serum or Plasma bcs no specimen stated in the code but standard for ALP isoenzymes",
-      "certainty": "high",
-      "alternatives": []
     },
     {
       "row_id": 2178,
-      "omop_concept_id": "1091762",
-      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Alpha 1 globulin bcs alfa-1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 1.5-3.8 ; in Serum or Plasma bcs no specimen stated in the code but values fit serum protein fraction ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3015322",
-          "reason": "Alpha-1 globulin is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
-        }
-      ]
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs value_deciles 99-148 indicate g/L ; in Blood bcs hemoglobin is measured in blood ; no method bcs rapid Hb concept not offered",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2179,
-      "omop_concept_id": "1092292",
-      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Alpha 2 globulin bcs alfa-2 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 5.2-8.8 ; in Serum or Plasma bcs no specimen stated in the code but values fit serum protein fraction ; no method stated in code",
-      "certainty": "medium",
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 6-94, ref [0,8] ; in Serum, Plasma or Blood bcs b- prefix indicates Blood ; by Rapid immunoassay bcs pika in TEST_NAME",
+      "certainty": "high",
       "alternatives": [
         {
-          "omop_concept_id": "3005229",
-          "reason": "Alpha-2 globulin is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
+          "omop_concept_id": "1091617",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood if the rapid immunoassay method qualifier is not desired"
         }
       ]
     },
     {
       "row_id": 2180,
-      "omop_concept_id": "3016771",
-      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Amylase bcs amylaasi in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 30-97 ; in Serum or Plasma bcs no specimen stated in the code but ref AF[25,120] AM[25,120] matches serum/plasma",
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs BELOW 97% censored results and ref [0,8] (mg/L) ; in Serum, Plasma or Blood bcs b- prefix indicates Blood ; by Rapid immunoassay bcs pika in TEST_NAME",
       "certainty": "high",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "C reactive protein [Mass/volume] in Serum, Plasma or Blood if the rapid immunoassay method qualifier is omitted"
+        }
+      ]
     },
     {
       "row_id": 2181,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Candidate list is missing Galactose [Moles/volume] in Blood required by b-gal (B -Galaktoosi) with UNIT mmol/l; candidate 3007783 is Mass/volume, 3010316 is Serum or Plasma, and 3050954 is DBS",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 6-95, ref [0,10] ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pika in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "C reactive protein [Mass/volume] in Serum or Plasma if routine Serum or Plasma without rapid method is preferred"
+        }
+      ]
     },
     {
       "row_id": 2182,
-      "omop_concept_id": "3016750",
-      "omop_concept_name": "Collection duration of Urine",
-      "reasoning": "Collection duration bcs aika(s) in TEST_NAME and deciles 25080-36000 s (7-10 h) ; of Urine bcs cu (Collected urine) prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs ABOVE 2%, BELOW 95% censored quantitative results and ref [0,10] (mg/L) ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pika in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "C reactive protein [Mass/volume] in Serum or Plasma if routine Serum or Plasma without rapid method is preferred"
+        }
+      ]
     },
     {
       "row_id": 2183,
-      "omop_concept_id": "3000570",
-      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
-      "reasoning": "Elastase.pancreatic bcs elast1 and LongName F -Elastaasi 1 ; [Mass/mass] bcs UNIT ug/g and ref >=200 ; in Stool bcs f prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 6-107, value_missing_p 0 overrides -o suffix ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pika in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "C reactive protein [Mass/volume] in Serum or Plasma if routine Serum or Plasma without rapid method is preferred"
+        }
+      ]
     },
     {
       "row_id": 2184,
-      "omop_concept_id": "3000570",
-      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
-      "reasoning": "Elastase.pancreatic bcs elast1 and LongName F -Elastaasi 1 ; [Mass/mass] bcs ref >=200 and pos_neg_p ABOVE 69% BELOW 22% (censored quantitative numbers) ; in Stool bcs f prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs ABOVE 2%, BELOW 84% (>=50%) and deciles 5-103 and ref [,8] override -o suffix ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pika in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "C reactive protein [Mass/volume] in Serum or Plasma if routine Serum or Plasma without rapid method is preferred"
+        }
+      ]
     },
     {
       "row_id": 2185,
-      "omop_concept_id": "1260014",
-      "omop_concept_name": "Dementia evaluation panel - Cerebral spinal fluid",
-      "reasoning": "Dementia evaluation panel bcs alzheim in TEST_NAME and 100% missing values ; in Cerebral spinal fluid bcs li prefix",
-      "certainty": "low",
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in TEST_NAME ; no 12-lead qualifier bcs TEST_NAME pika-ekg does not state number of leads",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Exact Alzheimer CSF biomarker panel (Abeta42, Tau, p-Tau) is not in the candidate list; 1260014 is a broader dementia evaluation panel"
-        },
-        {
-          "omop_concept_id": "1616462",
-          "reason": "Names Alzheimer's risk panel in CSF, though it specifies Apolipoprotein E rather than Tau"
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel if routine rapid ECG orders in primary care are standard 12-lead ECGs"
         }
       ]
     },
     {
       "row_id": 2186,
-      "omop_concept_id": "3020682",
-      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
-      "reasoning": "Albumin/Creatinine bcs albkrea in TEST_NAME ; [Ratio] bcs UNIT mg/mmol matching target_unit g/mol and ref <3.5/<2.5 ; in Urine bcs nu (night urine) prefix",
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in TEST_NAME ; fraction (%) bcs UNIT % and deciles 5.7-9.8 and ref [4,6] ; in Blood bcs HbA1c is measured in blood",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2187,
-      "omop_concept_id": "3020682",
-      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
-      "reasoning": "Albumin/Creatinine bcs albkrea in TEST_NAME ; [Ratio] bcs ref AF[,3.5] AM[,2.5] (mg/mmol = g/mol) and BELOW 50% ; in Urine bcs nu (night urine) prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME ; IFCC ratio bcs UNIT mmol/mol, deciles 39-84, ref [20,42] ; in Blood bcs HbA1c is measured in blood ; by IFCC protocol bcs mmol/mol and ref [20,42] are specifically IFCC HbA1c",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004410",
+          "reason": "Hemoglobin A1c/Hemoglobin.total in Blood if the unmethoded concept is preferred because target_unit on 40762352 is % rather than mmol/mol"
+        }
+      ]
     },
     {
       "row_id": 2188,
-      "omop_concept_id": "3016771",
-      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Amylase bcs amyl and LongName P -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 26-104 ; in Serum or Plasma bcs p prefix",
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in TEST_NAME ; fraction (%) bcs UNIT % and deciles 5.9-9.3 and ref [4,6] ; in Blood bcs HbA1c is measured in blood",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2189,
-      "omop_concept_id": "3016771",
-      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Amylase bcs amyl and LongName P -Amylaasi ; [Enzymatic activity/volume] bcs ref [25,120] and BELOW 17% ; in Serum or Plasma bcs p prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME ; IFCC ratio bcs UNIT mmol/mol, deciles 41-78, ref [20,42] ; in Blood bcs HbA1c is measured in blood ; by IFCC protocol bcs mmol/mol and ref [20,42] are specifically IFCC HbA1c",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004410",
+          "reason": "Hemoglobin A1c/Hemoglobin.total in Blood if the unmethoded concept is preferred because target_unit on 40762352 is % rather than mmol/mol"
+        }
+      ]
     },
     {
       "row_id": 2190,
-      "omop_concept_id": "3016771",
-      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Amylase bcs amylaasi in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref [25,120] ; in Serum or Plasma bcs p prefix",
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 5.3-13.8 ; in Serum or Plasma bcs no specimen stated in TEST_NAME so routine chemistry defaults to Serum or Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Glucose [Moles/volume] in Blood if this POC glucose is measured and reported as whole blood"
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Glucose [Moles/volume] in Serum, Plasma or Blood to cover unstated POC specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 2191,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 99-152 ; in Blood bcs hemoglobin is measured in blood",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2191,
-      "omop_concept_id": "3038606",
-      "omop_concept_name": "aPTT.lupus insensitive in Platelet poor plasma by Coagulation assay",
-      "reasoning": "aPTT.lupus insensitive bcs fs (Actin FS lupus-insensitive APTT paired with fsl in LA testing) in TEST_NAME ; in Platelet poor plasma bcs p prefix ; by Coagulation assay bcs standard method for aPTT",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3018677",
-          "reason": "Plain aPTT without lupus-insensitive qualifier if P-FS is used as routine aPTT"
-        }
-      ]
-    },
-    {
       "row_id": 2192,
-      "omop_concept_id": "3023878",
-      "omop_concept_name": "aPTT.inhibitor sensitive in Platelet poor plasma by Coagulation assay",
-      "reasoning": "aPTT.inhibitor sensitive bcs fsl (Actin FSL lupus/inhibitor-sensitive APTT) in TEST_NAME ; [Time] bcs UNIT s and deciles 24-34 ; in Platelet poor plasma bcs p prefix ; by Coagulation assay bcs standard method for aPTT",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3018677",
-          "reason": "Plain aPTT in Platelet poor plasma if inhibitor-sensitive qualifier is not preserved"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Exact aPTT.lupus sensitive in Platelet poor plasma without Control or post-heparin-neutralization qualifiers is absent from candidates"
-        }
-      ]
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs deciles 91-147 indicate g/L ; in Blood bcs hemoglobin is measured in blood",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2193,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Candidate list lacks aPTT.lupus sensitive/aPTT.lupus insensitive [Ratio] for p-fsl/fs; 46235692 specifies excess phospholipid (different confirm method) and 3048518/40766287 are patient/normal control ratios",
-      "certainty": "",
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME ; fraction (%) bcs UNIT % and deciles 5.9-9.3 ; in Blood bcs HbA1c is measured in blood",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2194,
-      "omop_concept_id": "3045209",
-      "omop_concept_name": "Lutropin/Follitropin [Ratio] in Serum or Plasma",
-      "reasoning": "Lutropin/Follitropin bcs lh/fsh in TEST_NAME ; [Ratio] bcs deciles 0.5-2.8 ; in Serum or Plasma bcs p prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in TEST_NAME ; IFCC ratio bcs deciles 38-77 clearly indicate mmol/mol ; in Blood bcs HbA1c is measured in blood ; by IFCC protocol bcs values 38-77 correspond to IFCC mmol/mol scale",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004410",
+          "reason": "Hemoglobin A1c/Hemoglobin.total in Blood if the unmethoded concept is preferred"
+        }
+      ]
     },
     {
       "row_id": 2195,
-      "omop_concept_id": "3015401",
-      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Pleural fluid",
-      "reasoning": "Amylase bcs amyl and LongName Pf-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 12-64 ; in Pleural fluid bcs pf prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME ; ratio bcs deciles 1.8-3.3 and ref [2,3] ; in Blood bcs no specimen stated in TEST_NAME and POC INR typically uses whole blood ; by Coagulation assay bcs INR is a coagulation assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "INR in Platelet poor plasma or blood by Coagulation assay if specimen ambiguity between plasma and blood is preferred"
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "INR in Capillary blood by Coagulation assay if POC INR is specifically capillary blood"
+        }
+      ]
     },
     {
       "row_id": 2196,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Candidate list is missing Alkaline phosphatase.macromolecular for s-afmakro; 3036185 (liver 2) and 3007970 (bile) are related electrophoresis fractions but do not state macromolecular",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in TEST_NAME ; [Moles/volume] bcs UNIT mmol/l and deciles 3.4-4.8 ; in Serum or Plasma bcs no specimen stated in TEST_NAME so routine chemistry defaults to Serum or Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005456",
+          "reason": "Potassium [Moles/volume] in Blood if POC potassium is measured in whole blood"
+        },
+        {
+          "omop_concept_id": "46235078",
+          "reason": "Potassium [Moles/volume] in Serum, Plasma or Blood to cover unstated POC specimen"
+        }
+      ]
     },
     {
       "row_id": 2197,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Candidate list is missing Alkaline phosphatase.macromolecular for s-afmakro; 3036185 (liver 2) and 3007970 (bile) are related electrophoresis fractions but do not state macromolecular",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs krea in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and deciles 49-183 ; in Serum or Plasma bcs no specimen stated in TEST_NAME so routine chemistry defaults to Serum or Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235076",
+          "reason": "Creatinine [Moles/volume] in Serum, Plasma or Blood if POC creatinine may use whole blood"
+        },
+        {
+          "omop_concept_id": "40762887",
+          "reason": "Creatinine [Moles/volume] in Blood if POC creatinine is measured in whole blood"
+        }
+      ]
     },
     {
       "row_id": 2198,
-      "omop_concept_id": "3035400",
-      "omop_concept_name": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Alkaline phosphatase.liver bcs afmaksa in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref <=71 ; in Serum or Plasma bcs s prefix ; no heat stability or numbered subfraction stated",
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in TEST_NAME ; [#/volume] bcs deciles 4.2-14.8 match 10^9/L blood leukocyte count ; in Blood bcs values 4.2-14.8 are characteristic of blood WBC ; no method stated in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2199,
-      "omop_concept_id": "3035400",
-      "omop_concept_name": "Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Alkaline phosphatase.liver bcs afmaksa in TEST_NAME ; [Enzymatic activity/volume] bcs deciles 33-240 and ref <=71 matching U/L ; in Serum or Plasma bcs s prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2200,
-      "omop_concept_id": "3020013",
-      "omop_concept_name": "Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Alkaline phosphatase.intestinal bcs afsuol1 (suoli = intestine) in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref <=13 ; in Serum or Plasma bcs s prefix",
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in TEST_NAME (false suffix decode ignored) ; [Moles/volume] bcs UNIT mmol/l and deciles 131-144 ; in Serum or Plasma bcs no specimen stated in TEST_NAME so routine chemistry defaults to Serum or Plasma",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies intestinal isoform 1 (afsuol1), which is absent from the candidate list; 3020013 is total intestinal ALP"
+          "omop_concept_id": "3000285",
+          "reason": "Sodium [Moles/volume] in Blood if POC sodium is measured in whole blood"
+        },
+        {
+          "omop_concept_id": "46235784",
+          "reason": "Sodium [Moles/volume] in Serum, Plasma or Blood to cover unstated POC specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 2200,
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in TEST_NAME ; [Mass/volume] bcs BELOW 78% (>=50%) censored quantitative results and ref [0,0.03] (ug/L) ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pika in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Troponin T.cardiac [Mass/volume] in Serum or Plasma if rapid immunoassay method is omitted and Serum or Plasma assumed"
+        },
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Troponin T.cardiac [Mass/volume] in Blood if rapid immunoassay method is omitted and Blood assumed"
         }
       ]
     },
     {
       "row_id": 2201,
-      "omop_concept_id": "42870305",
-      "omop_concept_name": "Alkaline phosphatase.intestinal 2 [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Alkaline phosphatase.intestinal 2 bcs afsuol2 in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref <=13 ; in Serum or Plasma bcs s prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tropt in TEST_NAME ; [Mass/volume] bcs BELOW 88% (>=50%) censored quantitative results ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pika in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Troponin T.cardiac [Mass/volume] in Serum or Plasma if rapid immunoassay method is omitted"
+        },
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Troponin T.cardiac [Mass/volume] in Blood if rapid immunoassay method is omitted and Blood assumed"
+        }
+      ]
     },
     {
       "row_id": 2202,
-      "omop_concept_id": "42870306",
-      "omop_concept_name": "Alkaline phosphatase.intestinal 3 [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Alkaline phosphatase.intestinal 3 bcs afsuol3 in TEST_NAME ; [Enzymatic activity/volume] bcs UNIT u/l and ref <=13 ; in Serum or Plasma bcs s prefix",
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Presence] bcs -o suffix and value_missing_p 100 and POS/NEG 55% ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2203,
-      "omop_concept_id": "3024561",
-      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Albumin bcs albu in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 35-46.8 ; in Serum or Plasma bcs s prefix ; no method stated",
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Presence] bcs -o suffix, no unit, no deciles, POS/NEG 61% ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2204,
-      "omop_concept_id": "3024561",
-      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Albumin bcs album in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 31.1-44 ; in Serum or Plasma bcs s prefix ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3028286",
-          "reason": "S-Album in Finland is frequently the albumin fraction of serum protein electrophoresis"
-        }
-      ]
-    },
-    {
-      "row_id": 2205,
-      "omop_concept_id": "3027953",
-      "omop_concept_name": "Aldolase [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Aldolase bcs aldol and LongName S -Aldolaasi ; [Enzymatic activity/volume] bcs UNIT u/l and ref 1.5-7.6 ; in Serum or Plasma bcs s prefix",
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in TEST_NAME ; [Presence] bcs -o suffix and value_missing_p 91.12 and POS/NEG 59% ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
+      "row_id": 2205,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuk-o on virtsaliuska (urine dipsticks detect leukocyte esterase) ; [Presence] bcs -o suffix, no unit, no deciles, POS/NEG 74% ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045414",
+          "reason": "Leukocytes [Presence] in Urine if literal component Leukocytes without Test strip method is preferred"
+        }
+      ]
+    },
+    {
       "row_id": 2206,
-      "omop_concept_id": "3027953",
-      "omop_concept_name": "Aldolase [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Aldolase bcs aldol and LongName S -Aldolaasi ; [Enzymatic activity/volume] bcs deciles 2.9-9.7 and ref <=6/<=8 matching U/L ; in Serum or Plasma bcs s prefix",
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr in TEST_NAME ; [Presence] bcs -o suffix and value_missing_p 100 and POS/NEG 58% ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2207,
-      "omop_concept_id": "1091762",
-      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Alpha 1 globulin bcs alfa-1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 2.1-4.1 ; in Serum or Plasma bcs s prefix ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3015322",
-          "reason": "S-Alfa-1 is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
-        }
-      ]
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph in TEST_NAME and deciles 5-7.5 ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2208,
-      "omop_concept_id": "1092292",
-      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Alpha 2 globulin bcs alfa-2 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 5.5-9.3 ; in Serum or Plasma bcs s prefix ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3005229",
-          "reason": "S-Alfa-2 is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
-        }
-      ]
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot in TEST_NAME ; [Presence] bcs -o suffix, no unit, no deciles, POS/NEG 56% ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2209,
-      "omop_concept_id": "1091762",
-      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Alpha 1 globulin bcs alfa1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 1.5-3.1 ; in Serum or Plasma bcs s prefix ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3015322",
-          "reason": "S-Alfa1 is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
-        }
-      ]
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs suhti (suhteellinen tiheys) in TEST_NAME and deciles 1.005-1.025 ; in Urine bcs u- prefix and virtsa in TEST_NAME ; by Test strip bcs virtsaliuska in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2210,
-      "omop_concept_id": "1092292",
-      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Alpha 2 globulin bcs alfa2 in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 5.7-9.4 ; in Serum or Plasma bcs s prefix ; no method stated in code",
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l, deciles 8-28, ref [0,9] ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pika in TEST_NAME",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3005229",
-          "reason": "S-Alfa2 is routinely measured by serum protein electrophoresis and this concept has 2.2M records"
+          "omop_concept_id": "3020460",
+          "reason": "C reactive protein [Mass/volume] in Serum or Plasma if routine Serum or Plasma without rapid method is preferred"
         }
       ]
     },
     {
       "row_id": 2211,
-      "omop_concept_id": "43533860",
-      "omop_concept_name": "Galactose-alpha-1,3-galactose (Alpha-Gal) IgE Ab [Units/volume] in Serum",
-      "reasoning": "Galactose-alpha-1,3-galactose (Alpha-Gal) IgE Ab bcs alfgale in TEST_NAME ; [Units/volume] bcs UNIT u/ml (= kU/L) and deciles 0-0.07 ; in Serum bcs s prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Moles/volume] bcs deciles 5.1-10.7 clearly indicate mmol/L ; in Serum or Plasma bcs no specimen stated in TEST_NAME so routine chemistry defaults to Serum or Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Glucose [Moles/volume] in Blood if POC glucose is measured in whole blood"
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Glucose [Moles/volume] in Serum, Plasma or Blood to cover unstated POC specimen"
+        }
+      ]
     },
     {
       "row_id": 2212,
-      "omop_concept_id": "3016771",
-      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
-      "reasoning": "Amylase bcs amyl and LongName S -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 33-91 ; in Serum or Plasma bcs s prefix",
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in TEST_NAME ; [Mass/volume] bcs deciles 111-154 clearly indicate g/L ; in Blood bcs hemoglobin is measured in blood",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2213,
-      "omop_concept_id": "3011912",
-      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
-      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/a1 in TEST_NAME ; [Mass Ratio] bcs UNIT ratio and deciles 0.39-0.92 with ref <=0.6 ; in Serum or Plasma bcs s prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3032080",
+      "omop_concept_name": "INR in Blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME ; ratio bcs deciles 1.5-3.4 ; in Blood bcs no specimen stated in TEST_NAME and POC INR typically uses whole blood ; by Coagulation assay bcs INR is a coagulation assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "INR in Platelet poor plasma or blood by Coagulation assay if specimen ambiguity between plasma and blood is preferred"
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "INR in Capillary blood by Coagulation assay if POC INR is specifically capillary blood"
+        }
+      ]
     },
     {
       "row_id": 2214,
-      "omop_concept_id": "3011912",
-      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
-      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/a1 in TEST_NAME ; [Mass Ratio] bcs suhde (ratio) and deciles 0.38-0.89 ; in Serum or Plasma bcs s prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1469858",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Troponin T.cardiac bcs tnt in TEST_NAME ; [Mass/volume] bcs BELOW 91% (>=50%) censored quantitative results ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pika in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019800",
+          "reason": "Troponin T.cardiac [Mass/volume] in Serum or Plasma if rapid immunoassay method is omitted"
+        },
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Troponin T.cardiac [Mass/volume] in Blood if rapid immunoassay method is omitted and Blood assumed"
+        }
+      ]
     },
     {
       "row_id": 2215,
-      "omop_concept_id": "3011912",
-      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
-      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/apoa1 in TEST_NAME ; [Mass Ratio] bcs suhde, UNIT ratio, and deciles 0.38-0.84 ; in Serum or Plasma bcs s prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in TEST_NAME ; [Presence] bcs -o suffix, no unit, and integer deciles 0-3 represent ordinal dipstick grades ; in Urine bcs u- prefix in TEST_NAME ; no Test strip concept for Erythrocytes [Presence] in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip since urine dipsticks detect erythrocytes via hemoglobin peroxidase activity"
+        }
+      ]
     },
     {
       "row_id": 2216,
-      "omop_concept_id": "3012133",
-      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
-      "reasoning": "Amylase bcs amyl and LongName Se-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 8-8901 ; in Body fluid bcs se (Secretion) prefix",
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Presence] bcs -o suffix, no unit, and deciles 0 represent ordinal dipstick grade ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs sti in pikau-sti",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2217,
-      "omop_concept_id": "3025987",
-      "omop_concept_name": "Albumin [Presence] in Urine",
-      "reasoning": "Albumin bcs alb in TEST_NAME ; [Presence] bcs -0 (qualitative suffix -O) and pos_neg_p POS 10% NEG 90% ; in Urine bcs u prefix ; no test strip method stated",
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in TEST_NAME ; [Presence] bcs -o suffix, no unit, and deciles 0 represent ordinal dipstick grade ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs sti in pikau-sti",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2218,
-      "omop_concept_id": "3020682",
-      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
-      "reasoning": "Albumin/Creatinine bcs alb/kre in TEST_NAME ; [Ratio] bcs UNIT mg/mmol (= g/mol) and ref <=3 ; in Urine bcs u prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuk-o on pikau-sti (urine dipsticks detect leukocyte esterase) ; [Presence] bcs -o suffix, no unit, and integer deciles 0-2 represent ordinal dipstick grades ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs sti in pikau-sti",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045414",
+          "reason": "Leukocytes [Presence] in Urine if literal component Leukocytes without Test strip method is preferred"
+        }
+      ]
     },
     {
       "row_id": 2219,
-      "omop_concept_id": "3020682",
-      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
-      "reasoning": "Albumin/Creatinine bcs alb/kre in TEST_NAME ; [Ratio] bcs ref AF[,3] AM[,3] (mg/mmol = g/mol) and BELOW 78% ; in Urine bcs u prefix",
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr in TEST_NAME ; [Presence] bcs -o suffix, no unit, and deciles 0 represent ordinal dipstick grade ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs sti in pikau-sti",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2220,
-      "omop_concept_id": "3020682",
-      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
-      "reasoning": "Albumin/Creatinine bcs alb/krea in TEST_NAME ; [Ratio] bcs UNIT mg/mmol (= g/mol) and ref AM[0,2.5] ; in Urine bcs u prefix",
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph in TEST_NAME and deciles 5.5-7 ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs sti in pikau-sti",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2221,
-      "omop_concept_id": "3020682",
-      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
-      "reasoning": "Albumin/Creatinine bcs alb/krea in TEST_NAME ; [Ratio] bcs ref AF[0,3.5] AM[0,2.5] (mg/mmol = g/mol) and BELOW 27% ; in Urine bcs u prefix",
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot in TEST_NAME ; [Presence] bcs -o suffix, no unit, and integer deciles 0-2 represent ordinal dipstick grades ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs sti in pikau-sti",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2222,
-      "omop_concept_id": "3020682",
-      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
-      "reasoning": "Albumin/Creatinine bcs albkrea in TEST_NAME ; [Ratio] bcs UNIT mg/mmol (= g/mol) and ref <=3.5/<=2.5 ; in Urine bcs u prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt in TEST_NAME ; [Presence] bcs -o suffix, no unit, and integer deciles 0-3 represent ordinal dipstick grades ; in Urine bcs u- prefix in TEST_NAME ; no Test strip concept for Erythrocytes [Presence] in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip since urine dipsticks detect erythrocytes via hemoglobin peroxidase activity"
+        }
+      ]
     },
     {
       "row_id": 2223,
-      "omop_concept_id": "3020682",
-      "omop_concept_name": "Albumin/Creatinine [Ratio] in Urine",
-      "reasoning": "Albumin/Creatinine bcs albkrea in TEST_NAME ; [Ratio] bcs deciles 0.4-37.6, ref <=3.5/<=2.5 (mg/mmol = g/mol), and BELOW 55% ; in Urine bcs u prefix",
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk in TEST_NAME ; [Presence] bcs -o suffix, no unit, and deciles 0 represent ordinal dipstick grade ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs stix in pikau-stix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2224,
-      "omop_concept_id": "42870589",
-      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
-      "reasoning": "Drugs of abuse panel bcs alvhu4a (alustava huumeseulonta, 4 drugs) in TEST_NAME ; in Urine bcs u prefix ; by Screen method bcs alv (alustava)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "4192939",
-          "reason": "SNOMED qualitative screening test fits NEG 74% reported directly on this code"
-        },
-        {
-          "omop_concept_id": "3011288",
-          "reason": "Nominal screen result if identified drugs are reported"
-        }
-      ]
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in TEST_NAME ; [Presence] bcs -o suffix, no unit, and integer deciles 0-1 represent ordinal dipstick grades ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs stix in pikau-stix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2225,
-      "omop_concept_id": "40768439",
-      "omop_concept_name": "Drugs of abuse 5 panel - Urine by Screen method",
-      "reasoning": "Drugs of abuse 5 panel bcs alvhu5b (alustava huumeseulonta, 5 drugs) in TEST_NAME ; in Urine bcs u prefix ; by Screen method bcs alv (alustava)",
-      "certainty": "low",
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuk-o on pikau-stix (urine dipsticks detect leukocyte esterase) ; [Presence] bcs -o suffix, no unit, and integer deciles 0-2 represent ordinal dipstick grades ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs stix in pikau-stix",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "42870589",
-          "reason": "Generic urine drugs of abuse screen panel"
-        },
-        {
-          "omop_concept_id": "4192939",
-          "reason": "SNOMED qualitative screening test fits NEG 58% reported directly on this code"
+          "omop_concept_id": "3045414",
+          "reason": "Leukocytes [Presence] in Urine if literal component Leukocytes without Test strip method is preferred"
         }
       ]
     },
     {
       "row_id": 2226,
-      "omop_concept_id": "42870589",
-      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
-      "reasoning": "Drugs of abuse panel bcs alvhu6a (alustava huumeseulonta, 6 drugs) in TEST_NAME ; in Urine bcs u prefix ; by Screen method bcs alv (alustava)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "4192939",
-          "reason": "SNOMED qualitative screening test fits POS <1% NEG 45% reported directly on this code"
-        },
-        {
-          "omop_concept_id": "3011288",
-          "reason": "Nominal screen result if identified drugs are reported"
-        }
-      ]
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr in TEST_NAME ; [Presence] bcs -o suffix, no unit, and integer deciles 0-1 represent ordinal dipstick grades ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs stix in pikau-stix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2227,
-      "omop_concept_id": "3017315",
-      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Urine",
-      "reasoning": "Amylase bcs amyl and LongName U -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 40-543 ; in Urine bcs u prefix",
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph in TEST_NAME and deciles 5.5-7 ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs stix in pikau-stix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2228,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot in TEST_NAME ; [Presence] bcs -o suffix, no unit, and integer deciles 0-2 represent ordinal dipstick grades ; in Urine bcs u- prefix in TEST_NAME ; by Test strip bcs stix in pikau-stix",
       "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "In group 48, 49 of 54 rows could be mapped, with most routine chemistry tests (amylases, albumin/creatinine ratios in mg/mmol matching `3020682` with `target_unit` `g/mol`, aldolase, ApoB/ApoA1 ratios, fecal elastase, alpha-gal IgE, ALP liver/intestinal isoenzymes, and LH/FSH ratio) mapping cleanly. Five rows were left unmapped due to candidate gaps: `b-gal` (2181) lacked `Galactose [Moles/volume] in Blood` (only Mass/volume in Blood and Moles/volume in Serum/DBS/Urine were retrieved); `p-fsl/fs` (2193) lacked an `aPTT.lupus sensitive / aPTT.lupus insensitive` ratio without excess phospholipid or control-plasma qualifiers; and `s-afmakro` (2196, 2197) lacked a macromolecular ALP concept. For `p-fs` (2191) and `p-fsl` (2192), the earlier pass guessed plain `aPTT` for `p-fs` and `aPTT.lupus sensitive` (which only returned Control/post-heparin-neutralization variants), whereas `aPTT.lupus insensitive` (`3038606`) and `aPTT.inhibitor sensitive` (`3023878`) fit the Finnish Actin FS/FSL lupus anticoagulant pair. Similarly, `u-alvhu4a`/`5b`/`6a` (2224-2226) had `NEG` text results reported directly on preliminary multi-drug screen panel codes, leaving ambiguity between LOINC screen panels and a single qualitative screening test."
+  "reflection": "All 52 rows in group 48 (point-of-care / `pika` tests) could be mapped to `in_target` LOINC concepts. Several notable nuances arose: (1) For `pika-crp`, `b-pikacrp`, `pika-crp-o`, `pika-tnt`, `pika-tropt`, and `pikatnt`, the earlier guesses ignored `pika` and guessed `in Serum or Plasma` without a method, whereas the pooled candidate list contained `by Rapid immunoassay` (`1469985` and `1469858`, `in Serum, Plasma or Blood`), which directly capture both the rapid POC method and unstated/blood specimen (though both have `record_count = 0`). (2) For `pika-ekg` (row 2185), the guess `12 lead EKG panel` added an unsupported 12-lead qualifier; `EKG study` (`3013512`) was chosen instead. (3) For `pikau-sti` and `pikau-stix` `-o` dipstick rows (2215-2219, 2221-2226, 2228), numeric deciles of `0..3` with no unit represent ordinal dipstick grades (`0, +, ++, +++`) rather than quantitative concentrations, so `[Presence]` was chosen despite low `value_missing_p`. (4) In `pikau-sti`/`pikau-stix`/`pika-virtsaliuska`, `u-leuk-o` maps to `Leukocyte esterase [Presence] in Urine by Test strip` (`3000348`) rather than a missing `Leukocytes [Presence] in Urine by Test strip`, and `u-eryt-o` lacks a `by Test strip` concept for `Erythrocytes [Presence]` (`3045424` vs `Hemoglobin [Presence] in Urine by Test strip` `3011397`). (5) `pika-na` (row 2199) had a spurious `suffix_meaning` of `Native preparation` from `-na`, and IFCC HbA1c rows in `mmol/mol` (2187, 2189, 2194) map to `40762352` (`by IFCC protocol`), whose `target_unit` is `%` rather than `mmol/mol`."
 }

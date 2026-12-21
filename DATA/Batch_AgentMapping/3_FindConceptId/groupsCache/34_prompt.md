@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,282 +142,318 @@ Here is group 34.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 44786774 | Adalimumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 10,020 |
-| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 252,239,060 |
-| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 255,264,390 |
-| 3046519 | Ej Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 39,120 |
-| 3046209 | OJ Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 13,910 |
-| 21492993 | HIV 1+2 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 1.000 | 22,120 |
-| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 267,765,170 |
-| 3001604 | Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 263,055,230 |
-| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 278,180,760 |
-| 3030635 | PL-7 Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 14,560 |
-| 1002224 | Polysomnography panel | LOINC | TRUE |  | 1.000 | 0 |
-| 3052912 | Proteinase 3 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 13,420 |
-| 3040944 | Yersinia pseudotuberculosis 3 Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 0 |
-| 3040926 | Yersinia pseudotuberculosis 1 Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 0 |
-| 3024614 | Yersinia enterocolitica O:3 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.973 | 0 |
-| 3009445 | Proteinase 3 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.969 | 103,140 |
-| 43533927 | HIV 1+2 IgG Ab [Presence] in Serum or Plasma by Rapid immunoassay | LOINC | TRUE |  | 0.968 | 0 |
-| 40771495 | HIV 1 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.967 | 31,490 |
-| 3028504 | Yersinia enterocolitica O:9 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.966 | 0 |
-| 44786773 | Adalimumab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.962 | 7,420 |
-| 3011736 | Yersinia pseudotuberculosis Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.961 | 0 |
-| 3023849 | Yersinia enterocolitica Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.959 | 0 |
-| 36304617 | Golimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.956 | 0 |
-| 3008230 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.955 | 5,430 |
-| 3016888 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 0.952 | 5,430 |
-| 3040617 | Yersinia pseudotuberculosis 2 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.952 | 0 |
-| 36305075 | Vedolizumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.951 | 2,500 |
-| 44786763 | Proteinase 3 IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.950 | 23,720 |
-| 3038981 | Yersinia enterocolitica O:3 Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.945 | 0 |
-| 36303365 | Adalimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.944 | 0 |
-| 3051669 | Proteinase 3 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.943 | 243,660 |
-| 3035962 | HIV 1+2 Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.942 | 1,444,800 |
-| 3052636 | Yersinia enterocolitica O:9 Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.940 | 0 |
-| 36306063 | Golimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.938 | 0 |
-| 3044883 | Borrelia burgdorferi IgG+IgM Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 0.938 | 362,220 |
-| 43533928 | HIV 1+2 IgG Ab [Presence] in Blood by Rapid immunoassay | LOINC | TRUE |  | 0.936 | 0 |
-| 3016901 | Lambda lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.936 | 0 |
-| 36305882 | Vedolizumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.934 | 2,510 |
-| 40759863 | PL-7 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.931 | 8,540 |
-| 3035630 | Yersinia enterocolitica O:3 Ab [Titer] in Specimen | LOINC | TRUE | 1 | 0.930 | 75,470 |
-| 3039234 | HIV 1+2 IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.928 | 0 |
-| 3041972 | Borrelia burgdorferi 49736 IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 0 |
-| 3038714 | Yersinia pseudotuberculosis Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.925 | 0 |
-| 21493867 | HIV 2 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.925 | 31,440 |
-| 3032965 | HIV 1+2 Ab [Presence] in Specimen by Rapid immunoassay | LOINC | TRUE |  | 0.925 | 44,780 |
-| 3025090 | Borrelia burgdorferi Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 2,360 |
-| 36304805 | Adalimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
-| 3039868 | Borrelia burgdorferi 49736 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.923 | 0 |
-| 3012866 | Yersinia enterocolitica O:9 Ab [Titer] in Specimen | LOINC | TRUE | 1 | 0.922 | 0 |
-| 3035695 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.922 | 250,920 |
-| 3013429 | Basophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.921 | 140,363,950 |
-| 3005709 | Yersinia enterocolitica O:5 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.920 | 0 |
-| 3028615 | Eosinophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.917 | 153,493,630 |
-| 1469717 | HIV1+2 Ab and Treponema pallidum Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.917 | 0 |
-| 1761598 | Borrelia burgdorferi.VlsE1+pepC10 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.916 | 1,500 |
-| 3041998 | Yersinia enterocolitica Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.916 | 0 |
-| 36304052 | Adalimumab Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.915 | 0 |
-| 3045020 | Borrelia burgdorferi IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.915 | 0 |
-| 3001463 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.915 | 6,430 |
-| 3033575 | Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.915 | 137,788,160 |
-| 3009932 | Eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.914 | 1,283,810 |
-| 42870556 | OJ Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.912 | 8,530 |
-| 1175553 | Vedolizumab and Vedolizumab Ab panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.912 | 0 |
-| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.911 | 71,900 |
-| 40760007 | HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.910 | 6,811,540 |
-| 3027651 | Basophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.909 | 5,629,740 |
-| 42529529 | Ej Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.908 | 0 |
-| 3024474 | Albumin [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.908 | 109,580 |
-| 3030939 | PL-12 Ab [Presence] in Serum | LOINC | TRUE |  | 0.907 | 14,500 |
-| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.906 | 143,776,910 |
-| 3040606 | Yersinia sp Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.906 | 0 |
-| 3027124 | Yersinia enterocolitica O:8 Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.905 | 0 |
-| 3030548 | Basophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.903 | 1,330,220 |
-| 1617227 | Adalimumab [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.903 | 0 |
-| 3004327 | Lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.903 | 158,057,640 |
-| 1175847 | Vedolizumab [Mass/volume] in Serum or Plasma by LC/MS/MS --trough | LOINC | TRUE | mg/L | 0.902 | 0 |
-| 3034107 | Monocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.901 | 2,504,440 |
-| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.899 | 83,690 |
-| 3010493 | Viscosity of Serum | LOINC | TRUE | cP | 0.898 | 27,540 |
-| 42868446 | Proteinase 3 IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.898 | 0 |
-| 3032360 | Lymphocytes+Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.897 | 0 |
-| 3041488 | Yersinia enterocolitica O:9 Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.896 | 0 |
-| 40766265 | Proteinase 3 Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.896 | 0 |
-| 647180 | Proteinase 3 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.895 | 0 |
-| 3032084 | Eosinophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 1,335,220 |
-| 3003467 | Lymphocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 2,008,570 |
-| 3003215 | Lymphocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.890 | 1,990,990 |
-| 37161076 | Golimumab mass concentration in serum | SNOMED | TRUE |  | 0.889 | 0 |
-| 3032917 | Immature eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.887 | 0 |
-| 3031141 | Monocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.887 | 1,329,820 |
-| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 3,885,950 |
-| 645442 | OJ Ab [Measurement] in Serum | LOINC | FALSE |  | 0.885 | 0 |
-| 3000060 | B lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.885 | 412,020 |
-| 1091665 | Lymphocytes [#/volume] in Specimen | LOINC | TRUE | 10*9/L | 0.885 | 0 |
-| 3031781 | Immature monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 0 |
-| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 18,074,310 |
-| 3000911 | Albumin/Globulin [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.883 | 0 |
-| 3043499 | Albumin/Creatinine [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.883 | 0 |
-| 44787042 | Monocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
-| 3032946 | Lymphoblasts [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
-| 3031729 | Lymphocytes Immunoblastic [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
-| 44787049 | Basophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
-| 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.878 | 1,329,480 |
-| 42529058 | PL-7 IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.877 | 0 |
-| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.876 | 2,932,900 |
-| 647596 | PL-7 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.875 | 0 |
-| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.875 | 13,290 |
-| 1092234 | Monocytes [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*9/L | 0.874 | 0 |
-| 40766042 | Proteinase 3 Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.873 | 9,080 |
-| 44787047 | Eosinophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.871 | 0 |
-| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.871 | 474,580 |
-| 37166968 | Adalimumab mass concentration in serum | SNOMED | TRUE |  | 0.869 | 0 |
-| 3007798 | IgG/Albumin [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.868 | 28,440 |
-| 3026260 | Monocytes Abnormal [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.865 | 7,850 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.861 | 375,926,800 |
-| 3032890 | Immature basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.860 | 0 |
-| 649313 | Ej Ab [Measurement] in Serum | LOINC | FALSE |  | 0.860 | 0 |
-| 648938 | Albumin [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.859 | 0 |
-| 40759864 | PL-12 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.859 | 8,540 |
-| 3031805 | Promonocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.858 | 66,730 |
-| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.857 | 0 |
-| 1175673 | Myeloperoxidase Ab.IgG and Proteinase 3 Ab.IgG Panel - Serum | LOINC | TRUE |  | 0.857 | 0 |
-| 3048888 | OJ Ab [Presence] in Serum by Radioimmunoprecipitation assay (RIPA) | LOINC | TRUE |  | 0.856 | 1,690 |
-| 1091206 | PL-7 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.U/L | 0.855 | 0 |
-| 3003810 | PM-SCL extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.854 | 2,040 |
-| 645787 | Guselkumab [Mass/volume] in Serum or Plasma | LOINC | FALSE |  | 0.853 | 0 |
-| 1091390 | OJ Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.853 | 0 |
-| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.853 | 295,160 |
-| 3001981 | E Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.849 | 6,100 |
-| 3010279 | Albumin [Mass/volume] in Cerebral spinal fluid by Electrophoresis | LOINC | TRUE | mg/L | 0.849 | 17,700 |
-| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 5,898,250 |
-| 3038720 | Eosinophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.847 | 25,700 |
-| 3042299 | inFLIXimab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.847 | 14,130 |
-| 46234765 | Albumin [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.847 | 0 |
-| 3041717 | Basophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.846 | 211,920 |
-| 3030902 | Basophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.846 | 0 |
-| 40768825 | Basophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.845 | 0 |
-| 649422 | Adalimumab Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.845 | 0 |
-| 3007164 | IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.844 | 4,188,400 |
-| 37169128 | Albumin mass concentration in CSF | SNOMED | TRUE |  | 0.843 | 0 |
-| 43055558 | PM-SCL-75 IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.842 | 0 |
-| 37163729 | Vedolizamab mass concentration in serum | SNOMED | TRUE |  | 0.839 | 0 |
-| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.838 | 0 |
-| 44805228 | Proteinase 3 IgG antibody measurement | SNOMED | TRUE |  | 0.838 | 0 |
-| 40768021 | He Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.837 | 0 |
-| 3052971 | Ej Ab [Presence] in Serum by Radioimmunoprecipitation assay (RIPA) | LOINC | TRUE |  | 0.837 | 2,160 |
-| 1175645 | Adalimumab Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.836 | 2,360 |
-| 3032072 | Eosinophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.836 | 1,110 |
-| 3043107 | Immature eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.836 | 0 |
-| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.835 | 0 |
-| 36031836 | Tocilizumab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.835 | 0 |
-| 3013247 | Albumin in CSF/Albumin in Serum or Plasma | LOINC | TRUE | 1 | 0.834 | 13,310 |
-| 37208685 | Proteinase 3 antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.833 | 0 |
-| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.833 | 0 |
-| 3025123 | LW Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.832 | 0 |
-| 40759840 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.830 | 0 |
-| 40760887 | Myeloperoxidase Ab and Proteinase 3 panel - Serum | LOINC | TRUE |  | 0.830 | 8,110 |
-| 40757291 | Ki Ab [Presence] in Serum | LOINC | TRUE |  | 0.829 | 0 |
-| 40771471 | Albumin/Globulin [Mass Ratio] in Cerebral spinal fluid by Electrophoresis | LOINC | TRUE | % | 0.828 | 0 |
-| 3017651 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.827 | 8,090 |
-| 3041679 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.826 | 0 |
-| 36303722 | Certolizumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.825 | 0 |
-| 40758548 | Home drug screening panel - Urine | LOINC | TRUE |  | 0.824 | 0 |
-| 3014568 | SCL-70 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.823 | 109,190 |
-| 1091897 | Risankizumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.823 | 0 |
-| 4232336 | Drug of abuse screen | SNOMED | TRUE |  | 0.822 | 0 |
-| 3016608 | B Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.819 | 0 |
-| 1091391 | Ej Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.819 | 0 |
-| 4030799 | Blood gases, capillary measurement | SNOMED | TRUE |  | 0.817 | 7,160 |
-| 3041907 | Viscosity of Serum Qualitative | LOINC | TRUE |  | 0.817 | 0 |
-| 3024316 | Viscosity of Plasma | LOINC | TRUE | cP | 0.816 | 12,140 |
-| 1175629 | Drugs of abuse panel - Hair | LOINC | TRUE |  | 0.815 | 0 |
-| 44816761 | IgA.kappa/IgA.lambda [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.815 | 2,270 |
-| 3021492 | IgG/Albumin [Mass Ratio] in Serum | LOINC | TRUE | 1 | 0.813 | 7,700 |
-| 3016597 | I Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.812 | 0 |
-| 3966040 | Es^a Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.812 | 0 |
-| 3025726 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.809 | 0 |
-| 1175178 | Eculizumab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.809 | 0 |
-| 21494115 | PM-SCL-75 Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.806 | 0 |
-| 3022313 | Gas panel - Capillary blood | LOINC | TRUE |  | 0.805 | 554,540 |
-| 42529588 | OJ Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | 10*3.[arb'U]/L | 0.805 | 1,560 |
-| 3000049 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.800 | 27,120 |
-| 3017626 | IgA.secretory [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.800 | 0 |
-| 646665 | PM-SCL extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.798 | 0 |
-| 649579 | Glomerular basement membrane IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.797 | 0 |
-| 3022200 | Gas and Carbon monoxide panel - Capillary blood | LOINC | TRUE |  | 0.787 | 0 |
-| 40770974 | Glomerular basement membrane IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.784 | 0 |
-| 44816756 | IgA.kappa [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.780 | 2,270 |
-| 3003455 | Glomerular basement membrane IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.779 | 11,560 |
-| 647396 | Glomerular basement membrane Ab [Measurement] in Serum | LOINC | FALSE |  | 0.778 | 0 |
-| 46234772 | IgA [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.778 | 0 |
-| 3013742 | Prealbumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.778 | 2,829,810 |
-| 40761890 | Glomerular basement membrane IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.774 | 0 |
-| 40761889 | Glomerular basement membrane IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.774 | 0 |
-| 40770973 | Glomerular basement membrane Ab [Presence] in Serum | LOINC | TRUE |  | 0.772 | 2,950 |
-| 44816757 | IgA.lambda [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.771 | 2,270 |
-| 4137445 | Glomerular basement membrane antibody-IgG measurement | SNOMED | TRUE |  | 0.770 | 0 |
-| 3966679 | Jo sup(a) Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.764 | 0 |
-| 3045741 | Immune complex IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.762 | 0 |
-| 42529265 | OJ IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.758 | 0 |
-| 3020509 | Albumin/Globulin [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.758 | 91,473,850 |
-| 4058480 | Blood/plasma viscosimetry | SNOMED | TRUE |  | 0.757 | 0 |
-| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.752 | 1,655,540 |
-| 4042746 | Blood gas measurement | SNOMED | TRUE |  | 0.748 | 1,095,870 |
-| 4081838 | Blood gas analysis | SNOMED | TRUE |  | 0.747 | 2,300,850 |
-| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.741 | 0 |
-| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.737 | 207,270 |
-| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.735 | 0 |
-| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.733 | 0 |
-| 3010190 | Viscosity of Body fluid | LOINC | TRUE | cP | 0.719 | 8,520 |
-| 3005991 | Glycerol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.711 | 0 |
-| 4153143 | Plasma viscosity measurement | SNOMED | TRUE |  | 0.710 | 0 |
-| 4267527 | Plasma viscosity - finding | SNOMED | TRUE |  | 0.707 | 0 |
-| 3028652 | Viscosity of Blood | LOINC | TRUE | cP | 0.704 | 0 |
-| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.704 | 0 |
-| 40769532 | Skin Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.699 | 0 |
-| 3009931 | Hyaluronate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.688 | 4,670 |
-| 40769531 | Skin Ab pattern [Interpretation] in Serum | LOINC | TRUE |  | 0.682 | 0 |
-| 21493451 | Spirometry panel | LOINC | TRUE |  | 0.666 | 0 |
-| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 0.660 | 0 |
-| 42868488 | Positive airway pressure panel | LOINC | TRUE |  | 0.657 | 0 |
-| 3007098 | Appearance of Serum | LOINC | TRUE |  | 0.654 | 1,236,550 |
-| 40758294 | Paroxysmal nocturnal panel - Blood | LOINC | TRUE |  | 0.650 | 2,160 |
-| 37171348 | Skin antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.649 | 0 |
-| 21494996 | Respiratory assessment panel | LOINC | TRUE |  | 0.648 | 0 |
-| 21494982 | Neurological assessment panel | LOINC | TRUE |  | 0.642 | 0 |
-| 21491758 | Electroretinography (ERG) panel | LOINC | TRUE |  | 0.641 | 0 |
-| 36031935 | Sedation panel NPASS | LOINC | TRUE |  | 0.638 | 0 |
-| 1091719 | Skin IgG Ab [Presence] in Serum by Human split skin substrate | LOINC | TRUE |  | 0.605 | 0 |
-| 3006568 | Epidermis Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.596 | 0 |
-| 648000 | Epidermis Ab [Measurement] in Serum | LOINC | FALSE |  | 0.596 | 0 |
-| 36770176 | Skin | Cancer Modifier | TRUE |  | 0.592 | 0 |
-| 3046961 | Epidermis Ab [Presence] in Serum | LOINC | TRUE |  | 0.591 | 0 |
-| 4195504 | Serum appearance | SNOMED | TRUE |  | 0.590 | 0 |
+| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
+| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 1.000 | 30,113,660 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 1.000 | 3,020 |
+| 3009542 | Hematocrit [Volume Fraction] of Blood by calculation | LOINC | TRUE | % | 1.000 | 394,980,000 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3004410 | Hemoglobin A1c/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 107,300,520 |
+| 3047181 | Lactate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 2,402,890 |
+| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 375,926,800 |
+| 3036588 | Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum | LOINC | TRUE |  | 1.000 | 15,340 |
+| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 1.000 | 682,320 |
+| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 1.000 | 1,537,530 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 1.000 | 125,016,930 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
+| 3046279 | Procalcitonin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 3,378,780 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
+| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
+| 3009628 | Neutrophil cytoplasmic Ab [Presence] in Serum | LOINC | TRUE |  | 0.977 | 121,560 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
+| 3000423 | Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.962 | 63,960 |
+| 1091466 | Neutrophil cytoplasmic Ab.perinuclear.atypical [Presence] in Serum | LOINC | TRUE |  | 0.949 | 0 |
+| 3005446 | Hemoglobin A1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.948 | 124,890 |
+| 647872 | Neutrophil cytoplasmic Ab.perinuclear.IgG [Presence] in Serum by Immunofluorescence | LOINC | FALSE |  | 0.942 | 0 |
+| 3005080 | Thrombin time in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.941 | 1,570 |
+| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.937 | 0 |
+| 3038102 | aPTT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.933 | 702,620 |
+| 3041690 | Neutrophil cytoplasmic Ab.perinuclear.atypical [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.931 | 14,460 |
+| 44817130 | Procalcitonin [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.929 | 412,750 |
+| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.927 | 795,060 |
+| 1988947 | Procalcitonin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.927 | 0 |
+| 646007 | Neutrophil cytoplasmic Ab.perinuclear.IgA [Presence] in Serum by Immunofluorescence | LOINC | FALSE |  | 0.925 | 0 |
+| 648404 | Procalcitonin [Mass/volume] in Serum, Plasma or Blood by Immunoassay | LOINC | FALSE |  | 0.922 | 0 |
+| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.920 | 83,690 |
+| 3032077 | Neutrophil cytoplasmic Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.918 | 21,080 |
+| 646231 | Neutrophil cytoplasmic Ab.perinuclear [Measurement] in Serum | LOINC | FALSE |  | 0.917 | 0 |
+| 3043453 | Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum | LOINC | TRUE | 1 | 0.916 | 18,110 |
+| 3022600 | Neutrophil cytoplasmic IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.916 | 186,780 |
+| 3036073 | Neutrophil cytoplasmic Ab.classic [Presence] in Serum | LOINC | TRUE |  | 0.915 | 20,170 |
+| 3008108 | Hematocrit [Volume Fraction] of Body fluid by calculation | LOINC | TRUE | % | 0.915 | 9,094,230 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.914 | 2,453,870 |
+| 3019631 | Plasmodium sp identified in Blood by Thick film | LOINC | TRUE |  | 0.913 | 3,400 |
+| 3005673 | Hemoglobin A1c/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.912 | 3,919,530 |
+| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.912 | 71,900 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
+| 3038458 | Plasmodium sp [Presence] in Blood by Light microscopy | LOINC | TRUE |  | 0.908 | 0 |
+| 3028271 | Lactate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.907 | 102,780 |
+| 3008511 | Leukocytes other [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.905 | 21,580 |
+| 42868409 | Thrombin time.high dose in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.905 | 0 |
+| 649327 | Procalcitonin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.905 | 0 |
+| 3020428 | Hemoglobin A/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.904 | 765,260 |
+| 3008037 | Lactate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.903 | 836,870 |
+| 3018405 | Lactate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.902 | 4,651,140 |
+| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.901 | 4,841,100 |
+| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.898 | 2,700 |
+| 46235718 | Delta aPTT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.898 | 0 |
+| 3041133 | Prothrombin time (PT) in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.897 | 0 |
+| 3018030 | Neutrophil cytoplasmic Ab.perinuclear [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.897 | 5,380 |
+| 3007263 | Hemoglobin A1c/Hemoglobin.total in Blood by calculation | LOINC | TRUE | % | 0.896 | 242,730 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
+| 3005878 | Neutrophil cytoplasmic IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.895 | 0 |
+| 3004825 | Lactate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.894 | 7,220 |
+| 3042436 | aPTT in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.894 | 0 |
+| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
+| 40762125 | Lactate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.893 | 489,350 |
+| 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 0.892 | 3,170,000 |
+| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.891 | 0 |
+| 3022174 | Leukocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.890 | 11,507,800 |
+| 3014111 | Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.890 | 28,332,170 |
+| 40766287 | aPTT actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.889 | 0 |
+| 3021592 | Neutrophil cytoplasmic IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.889 | 0 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.888 | 0 |
+| 3021269 | Microscopic observation [Identifier] in Tissue by Other stain | LOINC | TRUE |  | 0.887 | 0 |
+| 40763951 | Prothrombin time (PT) in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | s | 0.887 | 0 |
+| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.887 | 213,920,280 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 3026893 | Collection duration of Specimen | LOINC | TRUE | h | 0.886 | 47,710 |
+| 3014749 | Leukocytes [#/volume] in Urine by Test strip | LOINC | TRUE | 10*6/L | 0.886 | 4,275,810 |
+| 3003282 | Leukocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.885 | 5,093,210 |
+| 3045414 | Leukocytes [Presence] in Urine | LOINC | TRUE |  | 0.885 | 1,498,510 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
+| 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.884 | 121,712,060 |
+| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.883 | 409,190 |
+| 3024198 | Microscopic observation [Identifier] in Tissue by Giemsa stain | LOINC | TRUE |  | 0.883 | 0 |
+| 3045509 | PT and aPTT panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.882 | 160,480 |
+| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.882 | 1,178,870 |
+| 3021339 | Microscopic observation [Identifier] in Tissue by Wright Giemsa stain | LOINC | TRUE |  | 0.881 | 0 |
+| 3003129 | Base excess in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.880 | 420,320 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 3010463 | Neutrophil cytoplasmic Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.879 | 0 |
+| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.878 | 267,765,170 |
+| 3016193 | Neutrophil cytoplasmic Ab.classic [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.878 | 54,260 |
+| 3026439 | Microscopic observation [Identifier] in Tissue by Cyto stain | LOINC | TRUE |  | 0.878 | 0 |
+| 3020410 | Lactate [Moles/volume] in Arterial plasma | LOINC | TRUE | mmol/L | 0.877 | 197,850 |
+| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
+| 1092245 | Leukocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.875 | 0 |
+| 40759053 | Lactate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.874 | 0 |
+| 37161966 | Procalcitonin mass concentration in serum | SNOMED | TRUE |  | 0.874 | 0 |
+| 3002978 | Plasmodium sp identified in Blood by Thin film | LOINC | TRUE |  | 0.874 | 0 |
+| 3006864 | Microscopic observation [Identifier] in Tissue by Tetrachrome stain | LOINC | TRUE |  | 0.874 | 0 |
+| 3001657 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Blood | LOINC | TRUE | 10*9/L | 0.873 | 1,860,570 |
+| 3028813 | Hematocrit [Volume Fraction] of Capillary blood by calculation | LOINC | TRUE | % | 0.872 | 544,310 |
+| 3030988 | Plasmodium sp Ag [Presence] in Blood | LOINC | TRUE |  | 0.872 | 0 |
+| 3052968 | aPTT in Platelet poor plasma by Coagulation assay --after addition of APC | LOINC | TRUE | s | 0.870 | 10,610 |
+| 3019634 | Microscopic observation [Identifier] in Tissue by Wright stain | LOINC | TRUE |  | 0.870 | 0 |
+| 3004240 | Microscopic observation [Identifier] in Tissue by Supravital stain | LOINC | TRUE |  | 0.870 | 0 |
+| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
+| 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 0.869 | 232,970 |
+| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
+| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.869 | 24,690 |
+| 3018095 | Leukocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.868 | 1,687,850 |
+| 3005491 | Lactate [Moles/volume] in Plasma venous | LOINC | TRUE | mmol/L | 0.868 | 144,830 |
+| 3036910 | Microscopic observation [Identifier] in Tissue by Trichrome stain | LOINC | TRUE |  | 0.868 | 0 |
+| 1175629 | Drugs of abuse panel - Hair | LOINC | TRUE |  | 0.868 | 0 |
+| 3019909 | Hematocrit [Volume Fraction] of Blood by Centrifugation | LOINC | TRUE | % | 0.867 | 64,470 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
+| 37209030 | Haematocrit volume fraction of blood | SNOMED | TRUE |  | 0.867 | 0 |
+| 37168951 | Procalcitonin mass concentration in plasma | SNOMED | TRUE |  | 0.866 | 0 |
+| 43055554 | Base excess.100% oxygenated [Moles/volume] standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.866 | 0 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.865 | 72,776,170 |
+| 43055557 | Base excess.100% oxygenated [Moles/volume] standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.864 | 0 |
+| 3016717 | Microscopic observation [Identifier] in Tissue by Steiner stain | LOINC | TRUE |  | 0.864 | 0 |
+| 42869583 | Hematocrit [Pure volume fraction] of Body fluid by calculation | LOINC | TRUE |  | 0.864 | 0 |
+| 3011173 | Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.864 | 49,040 |
+| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
+| 3032393 | Leukocytes [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.862 | 5,921,990 |
+| 3050746 | Hematocrit [Volume Fraction] of Blood by Estimated | LOINC | TRUE | % | 0.862 | 487,640 |
+| 42869630 | Hemoglobin A1c/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.861 | 0 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
+| 3040340 | Leukocytes [Presence] in Urine by Visual | LOINC | TRUE |  | 0.859 | 3,590 |
+| 3026613 | Base excess standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.859 | 34,070 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.858 | 13,290 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.858 | 295,160 |
+| 3048415 | Thrombin time in Platelet poor plasma by Coagulation assay --after addition of heparinase | LOINC | TRUE | s | 0.857 | 1,250 |
+| 42868544 | Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.857 | 0 |
+| 3047146 | Leukocytes [#/volume] in Blood from Blood product unit | LOINC | TRUE | 10*9/L | 0.857 | 2,900 |
+| 3023542 | Prothrombin index in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.857 | 2,580 |
+| 3020784 | Hemoglobin A2/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.857 | 751,980 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
+| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
+| 3004559 | Base deficit in Venous blood | LOINC | TRUE | mmol/L | 0.853 | 232,970 |
+| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.852 | 167,470 |
+| 645971 | Hantavirus puumala IgM Ab [Measurement] in Serum | LOINC | FALSE |  | 0.852 | 0 |
+| 3031973 | Hemoglobin A/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.851 | 37,940 |
+| 3030830 | pH of Body fluid by Test strip | LOINC | TRUE | [pH] | 0.851 | 0 |
+| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.851 | 2,477,530 |
+| 42868545 | Hantavirus puumala IgG Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.851 | 0 |
+| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.849 | 407,940 |
+| 3010153 | Plasmodium sp identified in Tissue by Thick film | LOINC | TRUE |  | 0.849 | 0 |
+| 3040517 | Leukocytes [Presence] in Urine by Automated | LOINC | TRUE |  | 0.849 | 379,610 |
+| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 3002957 | Hemoglobin A3/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.848 | 0 |
+| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 40762352 | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol | LOINC | TRUE | % | 0.847 | 2,545,970 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 3030327 | pH of Capillary blood from Fetus | LOINC | TRUE | [pH] | 0.845 | 0 |
+| 3007339 | Hemoglobin H/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.844 | 0 |
+| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.844 | 0 |
+| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.843 | 7,019,740 |
+| 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.842 | 754,820 |
+| 40765129 | Hemoglobin A1c/Hemoglobin.total in Blood by JDS/JSCC protocol | LOINC | TRUE | % | 0.841 | 0 |
+| 3022670 | pH of Venous cord blood | LOINC | TRUE | [pH] | 0.841 | 114,270 |
+| 37173653 | Puumala virus IgG antibody in serum immunoassay qualitative result | SNOMED | TRUE |  | 0.838 | 0 |
+| 3052990 | Drugs of abuse panel - Meconium | LOINC | TRUE |  | 0.838 | 0 |
+| 40761899 | Leukocytes [#/volume] in Urine by Automated test strip | LOINC | TRUE | 10*6/L | 0.837 | 94,940 |
+| 43055234 | pH of Vaginal fluid by Test strip | LOINC | TRUE | [pH] | 0.836 | 0 |
+| 1175815 | Drugs of abuse panel - Tissue | LOINC | TRUE |  | 0.835 | 0 |
+| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.834 | 0 |
+| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 0.833 | 15,315,560 |
+| 649469 | Hantavirus puumala IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.833 | 0 |
+| 3047319 | Plasmodium sp Ag [Presence] in Blood by Immunoassay | LOINC | TRUE |  | 0.831 | 0 |
+| 3016750 | Collection duration of Urine | LOINC | TRUE | h | 0.831 | 1,005,460 |
+| 3010989 | Calcitonin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.830 | 111,180 |
+| 3019199 | Base deficit in Capillary blood | LOINC | TRUE | mmol/L | 0.830 | 216,190 |
+| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.825 | 0 |
+| 3006454 | Hantavirus puumala IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.824 | 0 |
+| 3964760 | Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Line blot | LOINC | TRUE |  | 0.820 | 0 |
+| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.819 | 0 |
+| 3021990 | Hantavirus puumala IgG+IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.816 | 0 |
+| 3004446 | Plasmodium sp identified in Blood by Light microscopy | LOINC | TRUE |  | 0.814 | 6,780 |
+| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.814 | 275,340 |
+| 43055555 | Base excess.100% oxygenated [Moles/volume] standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.812 | 0 |
+| 44806428 | pH of umbilical cord venous blood | SNOMED | TRUE |  | 0.811 | 0 |
+| 3007435 | Base excess in Venous cord blood by calculation | LOINC | TRUE | mmol/L | 0.811 | 114,250 |
+| 3049710 | Thrombin time.factor substitution in Platelet poor plasma by Coagulation assay --immediately after addition of bovine thrombin | LOINC | TRUE | s | 0.811 | 2,030 |
+| 3966530 | Hantavirus puumala IgG Ab [Presence] in Serum or Plasma by Line blot | LOINC | TRUE |  | 0.810 | 0 |
+| 3016012 | Hantavirus puumala IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.809 | 0 |
+| 3030537 | Base excess in Capillary blood from Fetus by calculation | LOINC | TRUE | mmol/L | 0.806 | 0 |
+| 3012501 | Base excess in Blood by calculation | LOINC | TRUE | mmol/L | 0.806 | 2,510,070 |
+| 3017294 | Collection duration of Stool | LOINC | TRUE | h | 0.806 | 6,960 |
+| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 0.806 | 3,403,090 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 0.805 | 125,271,600 |
+| 3040135 | pH of Capillary blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.804 | 0 |
+| 40771046 | pH of Peritoneal fluid by Test strip | LOINC | TRUE | [pH] | 0.800 | 0 |
+| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
+| 3041622 | Parasite identified in Blood by Thick film | LOINC | TRUE |  | 0.798 | 1,200 |
+| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.798 | 0 |
+| 3965143 | Calprotectin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.795 | 0 |
+| 3050655 | Plasmodium sp DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.794 | 0 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
+| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.791 | 28,990,570 |
+| 40760087 | Plasmodium sp Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.787 | 0 |
+| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
+| 3003309 | Hemoglobin A1c/Hemoglobin.total in Blood by Electrophoresis | LOINC | TRUE | % | 0.777 | 22,940 |
+| 3018840 | Calcitonin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.774 | 0 |
+| 40770969 | pH of Synovial fluid by Test strip | LOINC | TRUE | [pH] | 0.772 | 0 |
+| 3052350 | Collection duration of Dialysis fluid | LOINC | TRUE | h | 0.771 | 0 |
+| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
+| 36032094 | Hemoglobin A1c/Hemoglobin.total in DBS | LOINC | TRUE | % | 0.765 | 23,240 |
+| 3014910 | Collection duration of Gastric fluid | LOINC | TRUE | min | 0.765 | 0 |
+| 3043544 | IgE [Presence] in Serum | LOINC | TRUE |  | 0.764 | 40,510 |
+| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
+| 606776 | Finding of venous blood pH | SNOMED | TRUE |  | 0.756 | 0 |
+| 3006598 | pH of Arterial cord blood | LOINC | TRUE | [pH] | 0.755 | 1,096,240 |
+| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
+| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.748 | 0 |
+| 44786996 | Sodium and Potassium panel [Moles/volume] - Blood | LOINC | TRUE |  | 0.747 | 0 |
+| 3038999 | pH of Venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.743 | 404,160 |
+| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
+| 3045783 | Sodium and Potassium panel [Moles/volume] - Serum or Plasma | LOINC | TRUE |  | 0.723 | 0 |
+| 3039686 | IgE Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.718 | 5,030 |
+| 3037889 | Nuclear Ab.histone reactive [Presence] in Serum | LOINC | TRUE |  | 0.715 | 0 |
+| 36660087 | Specimen Collection procedure comment | LOINC | TRUE |  | 0.704 | 0 |
+| 3001307 | Neutrophil Ab [Presence] in Serum | LOINC | TRUE |  | 0.703 | 7,470 |
+| 3015759 | IgM [Presence] in Serum | LOINC | TRUE |  | 0.703 | 0 |
+| 3000636 | Histone Ab [Presence] in Serum | LOINC | TRUE |  | 0.701 | 20,000 |
+| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.700 | 0 |
+| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
+| 3035293 | Fc epsilon RI Ab [Presence] in Serum | LOINC | TRUE |  | 0.692 | 0 |
+| 3018291 | Platelet Ab [Presence] in Serum | LOINC | TRUE |  | 0.689 | 12,370 |
+| 3030590 | Histone IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.687 | 0 |
+| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
+| 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
+| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.682 | 0 |
+| 40769406 | Specimen type | LOINC | TRUE |  | 0.678 | 2,876,440 |
+| 1176375 | Specimen collection setting type | LOINC | TRUE |  | 0.676 | 87,350 |
+| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 0.674 | 0 |
+| 1176344 | Sample collection timing related to drug dose | LOINC | TRUE |  | 0.673 | 0 |
+| 3031585 | Age of Blood specimen | LOINC | TRUE | h | 0.673 | 0 |
+| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
+| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
+| 36659643 | Aldosterone and sodium panel - 24 hour Urine | LOINC | TRUE |  | 0.647 | 0 |
+| 4208938 | Sodium measurement, blood | SNOMED | TRUE |  | 0.643 | 49,241,260 |
+| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
+| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
+| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.638 | 0 |
+| 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
+| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.632 | 0 |
+| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
+| 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1557 | -ej-ab |  |  | 819 | 714 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  | Antibodies | EJ Ab [Presence] in Serum |
-| 1558 | -oj-ab |  |  | 819 | 714 | 100% | name | 100 |  |  |  |  |  |  |  | Antibodies | OJ Ab in Serum |
-| 1559 | -pocabrc |  |  | 35243 | 19842 | 100% | name | 100 |  |  | N[23517] |  |  |  |  |  | Blood gas panel - Capillary blood |
-| 1560 | -viskos. |  |  | 1736 | 1256 | 100% | name | 100 |  |  | N[792] |  |  |  |  |  | Viscosity in Serum or Plasma |
-| 1561 | b-ba/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [0.02, 0.02, 0.03, 0.03, 0.03, 0.04, 0.05, 0.05, 0.07] |  |  |  |  |  | Blood |  | Basophils [#/volume] in Blood |
-| 1562 | b-eosabs | e9/l | e9/l | 1670 | 403 | 95% | name+unit+values | 0 | [0, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4] | AF[0,0.5] | A[71] |  |  |  | Blood |  | Eosinophils [#/volume] in Blood |
-| 1563 | b-ly/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [1.01, 1.24, 1.47, 1.65, 1.83, 2.01, 2.2, 2.5, 2.99] |  |  |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood |
-| 1564 | b-mo/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [0.37, 0.43, 0.49, 0.53, 0.58, 0.64, 0.69, 0.77, 0.91] |  |  |  |  |  | Blood |  | Monocytes [#/volume] in Blood |
-| 1565 | b-neu/abs | e9/l | e9/l | 2097 | 641 | 100% | name+unit+values | 0 | [1.9, 2.3, 2.7, 3, 3.3, 3.8, 4.3, 5, 6.2] |  |  |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 1566 | b-neutabs | e9/l | e9/l | 5579 | 1190 | 100% | name+unit+values | 0 | [1.9, 2.5, 2.9, 3.3, 3.7, 4.1, 4.6, 5.35, 6.7] | AF[1.7,7] AM[1.7,7] | N[78];A[561] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 1567 | ej-ab |  |  | 1434 | 1287 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  | Antibodies | EJ Ab [Presence] in Serum |
-| 1568 | iga/prealb |  |  | 2064 | 1776 | 100% | name+values | 0.78 | [5, 6, 8, 9, 11, 13, 16, 22, 39] | AF[,50] AM[,50] MF[,50] MM[,50] | N[1174];A[59];H[89] |  |  |  |  |  | IgA/Prealbumin [Mass Ratio] in Serum or Plasma |
-| 1569 | li-/s-alb | mg/g | mg/g | 1163 | 1082 | 95% | name+unit+values | 0 | [2.91, 3.56, 4.04, 4.49, 4.99, 5.66, 6.58, 8.29, 11.29] |  | N[435];A[136];H[76] |  |  |  | Cerebrospinal fluid |  | Albumin/Albumin.serum [Mass Ratio] in Cerebral spinal fluid |
-| 1570 | oj-ab |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  | Antibodies | OJ Ab [Presence] in Serum |
-| 1571 | pt-polambs |  |  | 698 | 695 | 100% | name | 100 |  |  | N[43] |  |  |  | Patient |  | Polysomnography panel |
-| 1572 | s-adali | mg/l | mg/l | 1299 | 800 | 68% | name+unit+values | 0.31 | [4.32, 6.32, 8, 9.28, 10.6, 12, 13.4, 15, 17.9] |  | N[40];A[108];H[10] |  | S -Adalimumabi |  | Serum |  | Adalimumab [Mass/volume] in Serum or Plasma |
-| 1573 | s-adali |  |  | 615 | 360 | 32% | name+values | 18.54 | [3.3, 5.12, 6.9, 8.24, 9.36, 11.04, 13.2, 15.04, 17.84] |  |  | ABOVE 7%, BELOW 7% | S -Adalimumabi |  | Serum |  | Adalimumab [Mass/volume] in Serum or Plasma |
-| 1574 | s-ejab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) | EJ Ab [Presence] in Serum |
-| 1575 | s-golim | mg/l | mg/l | 821 | 466 | 84% | name+unit+values | 0.12 | [0.5, 0.9, 1.1, 1.4, 1.7, 2, 2.4, 3, 4.2] |  | N[121];A[54] |  | S -Golimumabi |  | Serum |  | Golimumab [Mass/volume] in Serum or Plasma |
-| 1576 | s-ihoab |  |  | 2634 | 2087 | 100% | name | 100 |  |  | N[461] |  |  |  | Serum |  | Skin Ab in Serum |
-| 1577 | s-ojab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) | OJ Ab [Presence] in Serum |
-| 1578 | s-pl7ab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 3%, NEG 96% |  |  | Serum | Qualitative test (also semi-quantitative) | PL-7 Ab [Presence] in Serum |
-| 1579 | s-pm75abo |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 2%, NEG 97% |  |  | Serum |  | PM-Scl 75 Ab [Presence] in Serum |
-| 1580 | s-pr3abg |  |  | 788 | 744 | 94% | name | 98.6 |  | AF[,2] AM[,2] | N[6];H[9] | BELOW 98% |  |  | Serum |  | Proteinase 3 IgG Ab [Units/volume] in Serum |
-| 1581 | s-vaskuab |  |  | 1068 | 993 | 100% | name | 100 |  |  | N[515] |  |  |  | Serum |  | Glomerular basement membrane and Myeloperoxidase and Proteinase 3 IgG Ab panel - Serum |
-| 1582 | s-vedol | mg/l | mg/l | 1630 | 571 | 88% | name+unit+values | 0 | [11, 14, 18, 21, 24, 28, 32, 37, 44] |  | N[552] |  | S -Vedolitsumabi |  | Serum |  | Vedolizumab [Mass/volume] in Serum or Plasma |
-| 1583 | s-viseabg |  |  | 817 | 646 | 95% | name+values | 73.19 | [13, 18, 25, 35, 43, 57, 83, 124, 175] | AF[,10] AM[,10] | N[80];A[147];H[92] | ABOVE 4%, BELOW 24% |  |  | Serum |  | Borrelia burgdorferi VlsE IgG Ab [Units/volume] in Serum |
-| 1584 | s-viseabm |  |  | 765 | 601 | 86% | name+values | 63.66 | [8, 13, 17, 22, 25, 30, 34, 45, 73] | AF[,18] AM[,18] | N[88];A[154];H[76] | ABOVE 5%, BELOW 10% |  |  | Serum |  | Borrelia burgdorferi VlsE IgM Ab [Units/volume] in Serum |
-| 1585 | s-vlseabg | au/ml | au/ml | 1332 | 980 | 23% | name+unit+values | 0 | [8, 12, 17, 25, 36, 55, 80, 117, 173] | AF[,10] AM[,10] MF[,10] MM[,10] | N[66];A[549];H[559] |  |  |  | Serum |  | Borrelia burgdorferi VlsE IgG Ab [Units/volume] in Serum |
-| 1586 | s-vlseabg |  |  | 4486 | 3833 | 77% | name+values | 95.32 | [8, 12, 16, 22, 34, 47, 64, 79, 156] | AF[,10] AM[,10] MF[,10] MM[,10] | N[2410];A[141];H[260] | ABOVE 5%, BELOW 36% |  |  | Serum |  | Borrelia burgdorferi VlsE IgG Ab [Units/volume] in Serum |
-| 1587 | s-vlseabm | au/ml | au/ml | 2311 | 1766 | 40% | name+unit+values | 0 | [7, 9, 12, 15, 18, 22, 29, 41, 66] | AF[,18] AM[,18] MF[,18] MM[,18] | N[410];A[634];H[502] |  |  |  | Serum |  | Borrelia burgdorferi VlsE IgM Ab [Units/volume] in Serum |
-| 1588 | s-vlseabm |  |  | 3502 | 3068 | 60% | name+values | 89.41 | [7, 9, 12, 16, 19, 24, 32, 38, 76] | AF[,18] AM[,18] MF[,18] MM[,18] | N[2116];A[103];H[259] | ABOVE 5%, BELOW 15% |  |  | Serum |  | Borrelia burgdorferi VlsE IgM Ab [Units/volume] in Serum |
-| 1589 | s-yer3ab |  |  | 1224 | 1173 | 76% | name | 98.45 |  | AF[,320] AM[,320] | N[355] | BELOW 98% |  |  | Serum |  | Yersinia enterocolitica 3 Ab [Titer] in Serum |
-| 1590 | s-yer9ab |  |  | 1451 | 1381 | 90% | name | 98.97 |  | AF[,160] AM[,160] | N[435] | BELOW 99% |  |  | Serum |  | Yersinia enterocolitica 9 Ab [Titer] in Serum |
-| 1591 | s-yerp1ab |  |  | 1435 | 1359 | 89% | name | 99.23 |  | AF[,160] AM[,160] | N[454] | BELOW 99% |  |  | Serum |  | Yersinia pseudotuberculosis 1 Ab [Titer] in Serum |
-| 1592 | s-yerp3ab |  |  | 1524 | 1440 | 95% | name | 99.54 |  | AF[,160] AM[,160] | N[441] | BELOW 99% |  |  | Serum |  | Yersinia pseudotuberculosis 3 Ab [Titer] in Serum |
-| 1593 | u-ds5b |  |  | 1156 | 1103 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Urine |  | Drugs of abuse screen panel - Urine |
-| 1594 | u-ds6a |  |  | 1325 | 1235 | 100% | name | 100 |  |  |  | NEG 3% |  |  | Urine |  | Drugs of abuse screen panel - Urine |
-| 1595 | vt-phivab |  |  | 516 | 499 | 100% | name | 100 |  |  |  |  |  |  | Point-of-care test |  | HIV 1+2 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay |
+| 1558 | -eiaikaa |  |  | 215 | 204 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1559 | b-ghbpika |  |  | 141 | 51 | 100% | name | 0 |  |  | A[118] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1560 | b-hb-pika |  |  | 376 | 254 | 100% | name+values | 0.53 | [96, 106, 115, 122, 129, 133, 138, 143, 150] |  |  |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1561 | b-hb/pika | g/l | g/l | 2581 | 1425 | 99% | name+unit+values | 0 | [102, 113, 119, 124, 129, 134, 139, 144, 152] | AF[117,155] AM[134,167] MF[117,155] MM[124,161] | N[1596];L[886];H[99] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1562 | b-hbpika | g/l | g/l | 178 | 158 | 73% | name+unit+values | 0 | [104, 116, 124, 129, 134, 137, 142, 147, 154] |  | A[58] |  |  |  | Blood |  | Hemoglobin [Mass/volume] in Blood |
+| 1563 | b-leuk-pika | e9/l | e9/l | 480 | 247 | 100% | name+unit+values | 0 | [4.9, 6, 6.8, 7.6, 8.3, 9.4, 10.6, 11.9, 13.7] |  |  |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 1564 | b-leupika | e9/l | e9/l | 122 | 113 | 90% | name+unit+values | 0 | [5.3, 6.2, 6.8, 7.4, 8, 8.9, 9.5, 10.2, 12.8] |  | A[55] |  |  |  | Blood |  | Leukocytes [#/volume] in Blood |
+| 1565 | b-napika | mmol/l | mmol/l | 126 | 102 | 100% | name+unit+values | 0 | [130, 134, 137, 139, 139, 140, 141, 141, 143] |  | L[34] |  |  |  | Blood |  | Sodium [Moles/volume] in Blood |
+| 1566 | c-ancapika |  |  | 101 | 99 | 100% | name | 100 |  |  | A[7] | NEG 85% |  |  |  |  | Neutrophil cytoplasmic Ab.cytoplasmic [Presence] in Serum |
+| 1567 | cb-bepika |  |  | 3207 | 1197 | 100% | name+values | 7.3 | [-4, -2, 0, 1, 2, 4, 5, 8, 12] | AF[-2.5,2.5] AM[-2.5,2.5] | A[1953] |  |  |  | Capillary blood |  | Base excess [Moles/volume] in Capillary blood |
+| 1568 | cb-phpika |  |  | 1702 | 713 | 100% | name+values | 0.29 | [7.36, 7.39, 7.4, 7.41, 7.42, 7.43, 7.45, 7.46, 7.48] | AF[7.35,7.45] AM[7.35,7.45] | A[542] |  |  |  | Capillary blood |  | pH of Capillary blood |
+| 1569 | ghbpika | mmol/mol | mmol/mol | 158 | 43 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1570 | hb-pika | g/l | g/l | 1804 | 1117 | 73% | name+unit+values | 0 | [98, 110, 116, 122, 128, 132, 138, 144, 153] | AF[117,155] AM[134,167] | A[369] |  |  |  | Hemoglobin |  | Hemoglobin [Mass/volume] in Blood |
+| 1571 | hb-pika |  |  | 651 | 463 | 27% | name+values | 4.92 | [95, 111, 120, 126, 130, 135, 140, 146, 155] |  | A[114] |  |  |  | Hemoglobin |  | Hemoglobin [Mass/volume] in Blood |
+| 1572 | hbpika | g/l | g/l | 1142 | 860 | 78% | name+unit+values | 0 | [105, 119, 126, 131, 136, 140, 145, 150, 157] | AF[121,160] AM[139,173] | A[399] |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 1573 | hbpika |  |  | 327 | 240 | 22% | name+values | 1.53 | [91, 104, 113, 120, 125, 130, 135, 143, 152] | AF[121,160] AM[139,173] MF[121,160] | N[95];L[108] |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 1574 | hema-pika |  |  | 1349 | 986 | 100% | name | 100 |  |  |  |  |  |  |  |  | Hematocrit [Volume Fraction] of Blood |
+| 1575 | k-pika | mmol/l | mmol/l | 1408 | 726 | 98% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.5] | AM[3.3,4.8] | A[107] |  |  |  |  |  | Potassium [Moles/volume] in Serum or Plasma |
+| 1576 | kpika | mmol/l | mmol/l | 2342 | 1467 | 99% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.5] | AF[3.3,4.8] | A[162] |  |  |  |  |  | Potassium [Moles/volume] in Serum or Plasma |
+| 1577 | laktpika | mmol/l | mmol/l | 1191 | 889 | 99% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1.1, 1.3, 1.5, 1.8, 2.2, 3] | AM[0.6,2.4] | A[280] |  |  |  |  |  | Lactate [Moles/volume] in Blood |
+| 1578 | leuk-pika | e9/l | e9/l | 978 | 751 | 65% | name+unit+values | 0 | [4.5, 5.3, 6, 6.6, 7.3, 8, 8.7, 9.7, 11.1] | AF[3.4,8.2] AM[3.4,8.2] | A[368] |  |  |  |  |  | Leukocytes [#/volume] in Blood |
+| 1579 | leuk-pika |  |  | 526 | 375 | 35% | name+values | 5.51 | [4.8, 5.6, 6.3, 6.9, 7.6, 8.1, 9, 10.2, 12.2] |  | A[202] |  |  |  |  |  | Leukocytes [#/volume] in Blood |
+| 1580 | leukpika | e9/l | e9/l | 793 | 476 | 77% | name+unit+values | 0 | [4.9, 5.8, 6.5, 7, 7.7, 8.2, 9, 10, 12] | AF[3.4,8.2] AM[3.4,8.2] | A[320] |  |  |  |  |  | Leukocytes [#/volume] in Blood |
+| 1581 | leukpika |  |  | 236 | 132 | 23% | name+values | 1.27 | [4.6, 5.6, 6.5, 7.3, 8, 8.9, 9.7, 11, 13.4] |  |  |  |  |  |  |  | Leukocytes [#/volume] in Blood |
+| 1582 | na-pika | mmol/l | mmol/l | 1412 | 725 | 98% | name+unit+values | 0 | [134, 137, 139, 140, 141, 142, 142, 143, 144] | AF[137,144] | A[371] |  |  |  | Nail |  | Sodium [Moles/volume] in Serum or Plasma |
+| 1583 | nakglupika |  |  | 252 | 158 | 100% | name | 100 |  |  |  |  |  |  |  |  | Sodium and Potassium and Glucose panel - Blood |
+| 1584 | napika | mmol/l | mmol/l | 2339 | 1464 | 99% | name+unit+values | 0 | [133, 136, 138, 139, 140, 140, 141, 142, 143] | AF[137,144] | A[543] |  |  |  |  |  | Sodium [Moles/volume] in Serum or Plasma |
+| 1585 | p-ancapika |  |  | 101 | 100 | 100% | name | 100 |  |  |  | NEG 88% |  |  | Plasma |  | Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum |
+| 1586 | p-aptaika | s | s | 136 | 121 | 92% | name+unit+values | 0 | [32, 33, 34, 35, 36, 37, 39, 41, 47] |  | A[46] |  |  |  | Plasma |  | aPTT in Platelet poor plasma by Coagulation assay |
+| 1587 | p-kpika | mmol/l | mmol/l | 302 | 229 | 98% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.9, 4, 4.1, 4.2, 4.3, 4.6] |  | A[20] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
+| 1588 | p-napika | mmol/l | mmol/l | 305 | 229 | 100% | name+unit+values | 0 | [134, 136, 138, 139, 140, 141, 142, 143, 144] |  | A[95] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
+| 1589 | p-pctpika | ug/l | ug/l | 141 | 108 | 79% | name+unit+values | 0 | [0.06, 0.08, 0.1, 0.12, 0.17, 0.24, 0.36, 0.71, 2.1] |  |  |  |  |  | Plasma |  | Procalcitonin [Mass/volume] in Serum or Plasma |
+| 1590 | p-proaika | s | s | 395 | 52 | 100% | name+unit | 0 |  |  | N[286];L[42] |  |  |  | Plasma |  | Prothrombin time (PT) in Platelet poor plasma by Coagulation assay |
+| 1591 | p-traika | s | s | 153 | 147 | 43% | name+unit+values | 0 | [19, 19, 20, 20, 20, 21, 22, 23, 26] |  | A[17] |  |  |  | Plasma |  | Thrombin time in Platelet poor plasma by Coagulation assay |
+| 1592 | p-traika |  |  | 206 | 199 | 57% | name | 80.1 |  |  |  |  |  |  | Plasma |  | Thrombin time in Platelet poor plasma by Coagulation assay |
+| 1593 | paksupisar |  |  | 156 | 60 | 100% | name | 100 |  |  |  | NEG 75% |  |  |  |  | Plasmodium sp [Presence] in Blood by Thick film |
+| 1594 | pt-ekg-pika |  |  | 240 | 185 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | 12 lead EKG panel |
+| 1595 | ras.aika |  |  | 28318 | 7898 | 100% | name | 100 |  |  |  |  |  |  |  |  | Specimen collection time |
+| 1596 | s-puumpik |  |  | 2003 | 1738 | 100% | name | 100 |  |  | A[239] | POS 12%, NEG 84% |  |  | Serum |  | Puumala virus IgM Ab [Presence] in Serum |
+| 1597 | s-urtikar |  |  | 182 | 176 | 100% | name | 100 |  |  | N[53] | POS 18%, NEG 78% |  |  | Serum |  | Basophil histamine release [Presence] in Serum |
+| 1598 | ts-ihpika |  |  | 168 | 168 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Microscopic observation [Identifier] in Tissue by Immune stain |
+| 1599 | u-huumpika |  |  | 805 | 276 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Drugs of abuse panel - Urine |
+| 1600 | u-huupika |  |  | 169 | 112 | 100% | name | 100 |  |  | N[7] |  |  |  | Urine |  | Drugs of abuse panel - Urine |
+| 1601 | u-leuk-pik |  |  | 419 | 271 | 100% | name+values | 63.25 | [1, 1, 2, 2, 2, 2, 3, 3, 4] |  |  | NEG 57% |  |  | Urine |  | Leukocytes [Presence] in Urine by Test strip |
+| 1602 | u-leuk-pika |  |  | 245 | 184 | 100% | name+values | 62.86 | [1, 1, 2, 2, 2, 3, 3, 3, 4] |  |  | NEG 55% |  |  | Urine |  | Leukocytes [Presence] in Urine by Test strip |
+| 1603 | u-liuska-pika |  |  | 133 | 105 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
+| 1604 | u-ph-pika |  |  | 666 | 388 | 100% | name+values | 1.5 | [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  | pH of Urine by Test strip |
+| 1605 | vb-bepika | mmol/l | mmol/l | 574 | 484 | 62% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 5, 6] |  | A[285] |  |  |  | Venous blood |  | Base excess [Moles/volume] in Venous blood |
+| 1606 | vb-bepika |  |  | 355 | 291 | 38% | name+values | 8.73 | [-9, -6, -5, -4, -3, -2, -2, -1, -1] |  | A[183] |  |  |  | Venous blood |  | Base excess [Moles/volume] in Venous blood |
+| 1607 | vb-phpika |  |  | 933 | 716 | 100% | name+values | 0.32 | [7.31, 7.35, 7.36, 7.38, 7.39, 7.4, 7.42, 7.43, 7.45] |  | A[348] |  |  |  | Venous blood |  | pH of Venous blood |
 

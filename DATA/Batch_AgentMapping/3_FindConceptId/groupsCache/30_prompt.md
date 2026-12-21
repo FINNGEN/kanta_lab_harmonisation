@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,287 +142,272 @@ Here is group 30.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,355,120 |
-| 1091049 | Amphetamine [Presence] in Urine | LOINC | TRUE |  | 1.000 | 0 |
-| 3014814 | Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 1.000 | 252,300 |
-| 3002020 | Barbiturates [Presence] in Urine | LOINC | TRUE |  | 1.000 | 4,373,540 |
-| 3000764 | Benzodiazepines [Presence] in Urine | LOINC | TRUE |  | 1.000 | 3,467,410 |
-| 3035732 | Benzodiazepines [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 1.000 | 645,360 |
-| 1092452 | Blood [Presence] in Urine | LOINC | TRUE |  | 1.000 | 0 |
-| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 1.000 | 38,093,470 |
-| 3007463 | Buprenorphine [Presence] in Urine | LOINC | TRUE |  | 1.000 | 3,135,670 |
-| 3014603 | Buprenorphine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 1.000 | 745,350 |
-| 3016879 | Cocaine [Presence] in Urine | LOINC | TRUE |  | 1.000 | 14,571,980 |
-| 3035132 | Ketones [Presence] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 233,350 |
-| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 1.000 | 11,820,360 |
-| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 23,396,520 |
-| 3036180 | Methadone [Presence] in Urine | LOINC | TRUE |  | 1.000 | 9,729,720 |
-| 3021082 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 20,860 |
-| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 1.000 | 8,603,460 |
-| 3027008 | Opiates [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,972,810 |
-| 3000068 | oxyCODONE [Presence] in Urine | LOINC | TRUE |  | 1.000 | 4,962,540 |
-| 3045284 | traMADol [Presence] in Urine | LOINC | TRUE |  | 1.000 | 23,580 |
-| 3046684 | Mycoplasma pneumoniae IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.968 | 6,540 |
-| 3027944 | Amphetamines [Presence] in Urine | LOINC | TRUE |  | 0.963 | 9,018,420 |
-| 3010521 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.951 | 102,470 |
-| 3035420 | Mycoplasma pneumoniae Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 5,340 |
-| 3016357 | Mycoplasma pneumoniae IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 0 |
-| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.945 | 3,680,570 |
-| 21491928 | Buprenorphine [Presence] in Blood by Confirmatory method | LOINC | TRUE |  | 0.942 | 0 |
-| 40761802 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.939 | 0 |
-| 3050238 | Crystals [Presence] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.938 | 29,520 |
-| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.938 | 0 |
-| 3052141 | Buprenorphine+Norbuprenorphine [Presence] in Urine | LOINC | TRUE |  | 0.937 | 132,200 |
-| 3030988 | Plasmodium sp Ag [Presence] in Blood | LOINC | TRUE |  | 0.935 | 0 |
-| 1988963 | Designer benzodiazepines [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.931 | 0 |
-| 3008236 | Barbiturates [Presence] in Specimen | LOINC | TRUE |  | 0.930 | 29,850 |
-| 3013542 | traMADol [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.930 | 223,770 |
-| 3007534 | oxyCODONE [Presence] in Specimen | LOINC | TRUE |  | 0.927 | 34,800 |
-| 3009272 | traMADol [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.925 | 728,920 |
-| 3045068 | Mycoplasma pneumoniae IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.923 | 4,630 |
-| 3015116 | Methadone [Presence] in Specimen | LOINC | TRUE |  | 0.922 | 253,490 |
-| 3039550 | Methamphetamine [Presence] in Specimen | LOINC | TRUE |  | 0.921 | 26,740 |
-| 1260020 | traMADol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.920 | 0 |
-| 3038458 | Plasmodium sp [Presence] in Blood by Light microscopy | LOINC | TRUE |  | 0.918 | 0 |
-| 3021016 | oxyCODONE [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.918 | 3,753,820 |
-| 3045942 | Benzodiazepines [Presence] in Specimen | LOINC | TRUE |  | 0.918 | 55,450 |
-| 3044552 | Amphetamine+Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.917 | 634,720 |
-| 3044286 | Opiates [Presence] in Specimen | LOINC | TRUE |  | 0.916 | 59,780 |
-| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.915 | 16,700 |
-| 4076931 | Amphetamine in urine | SNOMED | TRUE |  | 0.915 | 0 |
-| 3017558 | Chlamydophila pneumoniae IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.913 | 1,100 |
-| 1001926 | Buprenorphine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.911 | 30,570 |
-| 3021477 | Benzodiazepines [Mass/volume] in Urine by Confirmatory method | LOINC | TRUE | ug/L | 0.911 | 109,910 |
-| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.911 | 102,610 |
-| 3013437 | Mycoplasma pneumoniae IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.910 | 0 |
-| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 124,044,480 |
-| 3023022 | Amphetaminil [Presence] in Urine | LOINC | TRUE |  | 0.909 | 0 |
-| 647106 | Designer benzodiazepines [Presence] in Urine | LOINC | FALSE |  | 0.908 | 0 |
-| 46235087 | Buprenorphine [Presence] in Saliva (oral fluid) by Confirmatory method | LOINC | TRUE |  | 0.907 | 10,370 |
-| 3032729 | Buprenorphine [Mass/volume] in Urine by Confirmatory method | LOINC | TRUE | ug/L | 0.907 | 247,260 |
-| 647732 | Ketones [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.906 | 0 |
-| 3000144 | Amphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.904 | 3,980,010 |
-| 3011402 | Methamphetamine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.904 | 246,110 |
-| 3014028 | Methamphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.903 | 155,360 |
-| 3051227 | Blood [Presence] in Urine by Visual | LOINC | TRUE |  | 0.903 | 772,800 |
-| 3005058 | Barbiturates [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.903 | 17,278,110 |
-| 3050201 | Ketones [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.902 | 0 |
-| 3049958 | Benzodiazepines [Presence] in Meconium by Confirmatory method | LOINC | TRUE |  | 0.901 | 0 |
-| 3007682 | Benzodiazepines [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.901 | 22,087,550 |
-| 40761463 | Norbuprenorphine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.899 | 121,850 |
-| 1247077 | Benzodiazepine in urine by confirmatory technique | SNOMED | TRUE |  | 0.898 | 0 |
-| 3027545 | Mycoplasma pneumoniae Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.898 | 0 |
-| 3003017 | Amphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.897 | 159,220 |
-| 3016856 | Barbiturates [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.897 | 565,450 |
-| 3005639 | oxyCODONE [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.896 | 817,620 |
-| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.896 | 535,060 |
-| 3003132 | Barbiturates [Presence] in Serum, Plasma or Blood | LOINC | TRUE |  | 0.895 | 67,080 |
-| 3007771 | Amphetamines [Presence] in Specimen | LOINC | TRUE |  | 0.895 | 51,190 |
-| 3034789 | Benzodiazepines positive [Identifier] in Urine by Confirmatory method | LOINC | TRUE |  | 0.894 | 0 |
-| 43055087 | Benzodiazepines [Presence] in Saliva (oral fluid) by Confirmatory method | LOINC | TRUE |  | 0.893 | 15,500 |
-| 3013830 | Methadone [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.892 | 770,660 |
-| 3040639 | Cocaine [Presence] in Specimen | LOINC | TRUE |  | 0.892 | 35,110 |
-| 3015208 | Opiates [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.892 | 25,430,930 |
-| 3012868 | oxyCODONE [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.891 | 6,670 |
-| 645740 | traMADol [Measurement] in Urine | LOINC | FALSE |  | 0.890 | 0 |
-| 40761460 | Buprenorphine+Norbuprenorphine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.890 | 19,000 |
-| 3031951 | Benzodiazepines [Presence] in Blood | LOINC | TRUE |  | 0.889 | 35,930 |
-| 3018060 | Cocaine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.889 | 5,203,540 |
-| 648306 | Methamphetamine [Measurement] in Urine | LOINC | FALSE |  | 0.888 | 0 |
-| 3028707 | Methadone [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.887 | 6,580,830 |
-| 647935 | Buprenorphine [Measurement] in Urine | LOINC | FALSE |  | 0.887 | 0 |
-| 648501 | Amphetamine [Measurement] in Urine | LOINC | FALSE |  | 0.886 | 0 |
-| 3012728 | Benzodiazepines [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.886 | 192,410 |
-| 3011341 | Barbiturates [Presence] in Stool | LOINC | TRUE |  | 0.886 | 0 |
-| 3019121 | Opiates [Presence] in Urine by SAMHSA screen method | LOINC | TRUE |  | 0.885 | 0 |
-| 46235084 | Buprenorphine+Norbuprenorphine [Presence] in Saliva (oral fluid) by Confirmatory method | LOINC | TRUE |  | 0.885 | 0 |
-| 3035722 | Cocaine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.884 | 617,240 |
-| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.884 | 3,676,940 |
-| 3023539 | Ketones [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.884 | 123,481,110 |
-| 3046055 | Albumin [Presence] in Body fluid | LOINC | TRUE |  | 0.884 | 0 |
-| 3008524 | Methamphetamine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.884 | 5,360 |
-| 3023562 | Opiates [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.883 | 1,023,680 |
-| 1175388 | Benzodiazepines panel - Urine by Confirmatory method | LOINC | TRUE |  | 0.883 | 0 |
-| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.883 | 73,560,830 |
-| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.882 | 1,444,360 |
-| 3025767 | Methamphetamine [Presence] in Urine by SAMHSA confirm method | LOINC | TRUE |  | 0.882 | 0 |
-| 3012479 | Opiates [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.881 | 62,320 |
-| 3026895 | Opiates [Presence] in Stool | LOINC | TRUE |  | 0.879 | 0 |
-| 21492215 | traMADol [Presence] in Blood by Confirmatory method | LOINC | TRUE |  | 0.879 | 2,480 |
-| 3046325 | Ketones [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.879 | 8,670 |
-| 3027641 | Methadone [Presence] in Stool | LOINC | TRUE |  | 0.876 | 0 |
-| 3034832 | Methadone [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.876 | 114,070 |
-| 647235 | Benzodiazepines [Measurement] in Urine | LOINC | FALSE |  | 0.875 | 0 |
-| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.874 | 0 |
-| 3020144 | Enterobius vermicularis [Presence] in Anal by Pinworm exam | LOINC | TRUE |  | 0.872 | 0 |
-| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.871 | 0 |
-| 3008437 | Enterobius vermicularis [Presence] in Specimen by Pinworm exam | LOINC | TRUE |  | 0.870 | 22,360 |
-| 1092378 | Norbuprenorphine [Presence] in Urine | LOINC | TRUE |  | 0.869 | 0 |
-| 3043798 | Albumin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.869 | 15,160 |
-| 647067 | Opiates [Measurement] in Urine | LOINC | FALSE |  | 0.869 | 0 |
-| 42529510 | Buprenorphine [Presence] in Specimen by Screen method | LOINC | TRUE |  | 0.869 | 39,530 |
-| 3034223 | HYDROcodone [Presence] in Urine | LOINC | TRUE |  | 0.868 | 178,920 |
-| 21492216 | traMADol [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.868 | 21,860 |
-| 40766103 | Ketones [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.868 | 0 |
-| 648045 | Methadone [Measurement] in Urine | LOINC | FALSE |  | 0.867 | 0 |
-| 647898 | Barbiturates [Measurement] in Urine | LOINC | FALSE |  | 0.866 | 0 |
-| 3001791 | Acetoacetate [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.865 | 1,740 |
-| 3044250 | Barbiturates [Presence] in Meconium | LOINC | TRUE |  | 0.865 | 1,970 |
-| 648307 | Cocaine [Measurement] in Urine | LOINC | FALSE |  | 0.865 | 0 |
-| 3046816 | Methadone [Presence] in Meconium | LOINC | TRUE |  | 0.865 | 8,470 |
-| 3026879 | Butabarbital [Presence] in Urine | LOINC | TRUE |  | 0.864 | 5,140 |
-| 648044 | oxyCODONE [Measurement] in Urine | LOINC | FALSE |  | 0.864 | 0 |
-| 3041499 | Barbiturates [Presence] in Hair | LOINC | TRUE |  | 0.864 | 0 |
-| 1469855 | Buprenorphine [Presence] in Hair | LOINC | TRUE |  | 0.863 | 0 |
-| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.863 | 2,313,390 |
-| 1001641 | Benzodiazepines panel [Presence] - Urine by Screen method | LOINC | TRUE |  | 0.863 | 0 |
-| 40761531 | oxyCODONE+oxyMORphone [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.862 | 354,240 |
-| 3034662 | Methadone+Metabolite [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.860 | 7,670 |
-| 3001858 | Opiates [Presence] in Meconium | LOINC | TRUE |  | 0.859 | 5,960 |
-| 647477 | Ketones [Measurement] in Urine | LOINC | FALSE |  | 0.858 | 0 |
-| 3015271 | Benzodiazepines [Presence] in Stool | LOINC | TRUE |  | 0.857 | 0 |
-| 3030814 | Protein [Interpretation] in Urine | LOINC | TRUE |  | 0.856 | 7,230 |
-| 3022859 | Acetone [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.854 | 169,680 |
-| 3013632 | Cocaine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.854 | 25,400 |
-| 1001608 | traMADol [Presence] in Meconium by Screen method | LOINC | TRUE |  | 0.853 | 2,330 |
-| 40766104 | Ketones [Presence] in Urine by Test strip --3 hours post dose glucose | LOINC | TRUE |  | 0.853 | 0 |
-| 40763958 | oxyCODONE+oxyMORphone [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.852 | 0 |
-| 3001272 | Opiates [Presence] in Urine by SAMHSA confirm method | LOINC | TRUE |  | 0.852 | 0 |
-| 3003556 | Acetoacetate [Presence] in Urine | LOINC | TRUE |  | 0.852 | 0 |
-| 3022890 | Cocaine [Presence] in Blood | LOINC | TRUE |  | 0.852 | 21,010 |
-| 1175818 | Buprenorphine-3-glucuronide [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.851 | 3,480 |
-| 3012516 | Albumin [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.851 | 18,841,060 |
-| 647761 | Protein [Measurement] in Urine | LOINC | FALSE |  | 0.851 | 0 |
-| 3039364 | Plasmodium sp lactate dehydrogenase [Presence] in Blood | LOINC | TRUE |  | 0.849 | 0 |
-| 40766105 | Ketones [Presence] in Urine by Test strip --4 hours post dose glucose | LOINC | TRUE |  | 0.849 | 6,950 |
-| 3009803 | traMADol [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.849 | 630,690 |
-| 3025644 | oxyMORphone [Presence] in Urine | LOINC | TRUE |  | 0.849 | 26,370 |
-| 44786767 | traMADol [Presence] in Saliva (oral fluid) by Screen method | LOINC | TRUE |  | 0.849 | 44,600 |
-| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.847 | 3,715,660 |
-| 3022683 | Crystals [type] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.846 | 158,900 |
-| 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.843 | 19,218,720 |
-| 3047319 | Plasmodium sp Ag [Presence] in Blood by Immunoassay | LOINC | TRUE |  | 0.841 | 0 |
-| 3043006 | Beta hydroxybutyrate [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.840 | 5,420 |
-| 37168531 | Presence of blood in urine | SNOMED | TRUE |  | 0.834 | 0 |
-| 3036634 | Albumin [Presence] in 24 hour Urine by Electrophoresis | LOINC | TRUE |  | 0.833 | 29,280 |
-| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.833 | 1,410 |
-| 3019518 | Acetone [Presence] in Urine | LOINC | TRUE |  | 0.833 | 39,870 |
-| 3039153 | Plasmodium sp Ag [Identifier] in Blood | LOINC | TRUE |  | 0.833 | 1,200 |
-| 3032459 | Ketones [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.831 | 3,753,420 |
-| 3018019 | Cocaine [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.830 | 798,810 |
-| 3017756 | Protein [Units/volume] in Urine | LOINC | TRUE | 10*3.[arb'U]/L | 0.830 | 999,130 |
-| 3039801 | Cocaine [Presence] in Meconium | LOINC | TRUE |  | 0.827 | 7,480 |
-| 3037121 | Protein [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.826 | 18,259,490 |
-| 3023858 | Phenylketones [Presence] in Urine | LOINC | TRUE |  | 0.822 | 0 |
-| 3044221 | Cocaine [Presence] in Hair | LOINC | TRUE |  | 0.820 | 0 |
-| 3038906 | Protein [Presence] in Urine by SSA method | LOINC | TRUE |  | 0.815 | 899,490 |
-| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 0.811 | 10,082,680 |
-| 36303858 | Crystals [Presence] in Urine | LOINC | TRUE |  | 0.809 | 1,940 |
-| 3019631 | Plasmodium sp identified in Blood by Thick film | LOINC | TRUE |  | 0.806 | 3,400 |
-| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.804 | 15,320 |
-| 3007268 | Ketones [Moles/volume] in Serum or Plasma by Test strip | LOINC | TRUE | mmol/L | 0.804 | 17,930 |
-| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.803 | 6,760,160 |
-| 3050655 | Plasmodium sp DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.803 | 0 |
-| 3005020 | Calcium carbonate crystals [Presence] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.800 | 0 |
-| 46236051 | Enterobius vermicularis [Presence] in Anal by Pinworm exam --3rd specimen | LOINC | TRUE |  | 0.800 | 0 |
-| 3008960 | Albumin [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.798 | 25,290 |
-| 3004446 | Plasmodium sp identified in Blood by Light microscopy | LOINC | TRUE |  | 0.798 | 6,780 |
-| 4198267 | Nitrite not detected in urine | SNOMED | TRUE |  | 0.796 | 0 |
-| 3024291 | Alpha 1 globulin [Presence] in Urine | LOINC | TRUE |  | 0.796 | 24,700 |
-| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.795 | 11,072,790 |
-| 3036363 | Urate crystals [Presence] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.792 | 24,490 |
-| 46236050 | Enterobius vermicularis [Presence] in Anal by Pinworm exam --2nd specimen | LOINC | TRUE |  | 0.791 | 0 |
-| 3966798 | Plasmodium sp DNA [Presence] in Blood by NAA with non-probe detection | LOINC | TRUE |  | 0.791 | 0 |
-| 3002978 | Plasmodium sp identified in Blood by Thin film | LOINC | TRUE |  | 0.790 | 0 |
-| 3000430 | Pyrophosphate crystals [Presence] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.788 | 11,990 |
-| 4326400 | Crystal identification of synovial fluid | SNOMED | TRUE |  | 0.787 | 10,540 |
-| 37173623 | Albumin mass concentration in urine | SNOMED | TRUE |  | 0.784 | 0 |
-| 3020389 | Ova and parasites identified in Stool by Concentration | LOINC | TRUE |  | 0.775 | 1,962,380 |
-| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.774 | 45,060 |
-| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.773 | 0 |
-| 3031587 | Crystals [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.772 | 76,000 |
-| 3005518 | Ova and parasites identified in Stool by Immune stain | LOINC | TRUE |  | 0.772 | 0 |
-| 3001298 | Ova and parasites identified in Stool by McMaster concentration | LOINC | TRUE |  | 0.771 | 0 |
-| 3002388 | Ova and parasites identified in Stool by Parasite sedimentation | LOINC | TRUE |  | 0.770 | 1,320 |
-| 3003327 | Ova and parasites identified in Stool by Light microscopy | LOINC | TRUE |  | 0.769 | 197,340 |
-| 3019733 | Toxoplasma gondii [Presence] in Stool | LOINC | TRUE |  | 0.769 | 0 |
-| 3005448 | Ova and parasites identified in Stool by Iron hematoxylin stain | LOINC | TRUE |  | 0.764 | 0 |
-| 3004361 | Ova and parasites identified in Stool by Kinyoun iron hematoxylin stain | LOINC | TRUE |  | 0.759 | 0 |
-| 646197 | Enterobius vermicularis DNA [Presence] in Specimen by NAA with probe detection | LOINC | FALSE |  | 0.757 | 0 |
-| 3019383 | Ova and parasites identified in Stool by Baermann concentration | LOINC | TRUE |  | 0.757 | 0 |
-| 1091149 | Ova and parasites identified in Specimen | LOINC | TRUE |  | 0.756 | 0 |
-| 3019347 | Crystals [type] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.749 | 58,630 |
-| 3023894 | Epithelial cells [Presence] in Stool by Light microscopy | LOINC | TRUE |  | 0.744 | 0 |
-| 3051445 | Crystals [type] in Peritoneal fluid by Light microscopy | LOINC | TRUE |  | 0.738 | 0 |
-| 3014875 | Echinococcus sp Ag [Presence] in Stool | LOINC | TRUE |  | 0.738 | 0 |
-| 1077392 | Presence of erythrocytes in urine | SNOMED | TRUE |  | 0.734 | 0 |
-| 3042694 | Eosinophils [Presence] in Stool by Light microscopy | LOINC | TRUE |  | 0.733 | 80,410 |
-| 3050138 | Taenia solium Ag [Presence] in Stool | LOINC | TRUE |  | 0.727 | 0 |
-| 3025088 | Taenia sp eggs [Presence] in Stool by Probe | LOINC | TRUE |  | 0.723 | 0 |
+| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
+| 3006504 | Eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 267,035,210 |
+| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3023671 | Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 12,870 |
+| 3008733 | Herpes simplex virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 8,210 |
+| 3033564 | Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 12,340 |
+| 3010726 | Horse dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 38,510 |
+| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
+| 44816559 | Phosphatidylethanol [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 15,780 |
+| 3017446 | Testosterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 67,010 |
+| 46236100 | Human papilloma virus 16 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.992 | 1,887,370 |
+| 46236101 | Human papilloma virus 18 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.991 | 1,887,060 |
+| 3002781 | Herpes simplex virus 1+2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.981 | 4,340 |
+| 21493357 | Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.978 | 8,850 |
+| 21493356 | Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.972 | 8,850 |
+| 36031212 | Human papilloma virus 31 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
+| 3035633 | Horse hair+Horse dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.955 | 8,200 |
+| 40769146 | Heparin unfractionated [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.954 | 168,540 |
+| 1469726 | Herpes virus 7 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
+| 40764134 | Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 331,840 |
+| 40764133 | Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 332,100 |
+| 3005872 | Hemoglobin [Presence] in Blood | LOINC | TRUE |  | 0.949 | 143,870 |
+| 3046896 | Herpes virus 6 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.949 | 1,200 |
+| 40765218 | Herpes virus 6A DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
+| 3033735 | Hepatitis A and B and C 7a panel - Serum | LOINC | TRUE |  | 0.943 | 0 |
+| 36032213 | Human papilloma virus 51 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
+| 3045452 | LMW Heparin [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.943 | 75,490 |
+| 40765219 | Herpes virus 6B DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
+| 36031312 | Human papilloma virus 45 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
+| 36032296 | Human papilloma virus 52 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.939 | 0 |
+| 37020511 | Human papilloma virus 18 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.938 | 0 |
+| 37019482 | Human papilloma virus genotype [Identifier] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.938 | 0 |
+| 40759577 | Horse dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.938 | 0 |
+| 37020661 | Human papilloma virus 16 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 36204250 | Human papilloma virus 16 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 3049514 | Human papilloma virus genotype [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 26,170 |
+| 36204252 | Human papilloma virus 18 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.933 | 0 |
+| 3029511 | Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.932 | 170,440 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.931 | 0 |
+| 3040612 | Horse dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.931 | 0 |
+| 42528601 | Human papilloma virus 16 E6+E7 mRNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.930 | 131,370 |
+| 3022101 | Horse epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.930 | 8,380 |
+| 36032027 | Human papilloma virus 56+59+66 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
+| 3021453 | Eosinophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.926 | 1,803,510 |
+| 42868547 | Human papilloma virus 16 and 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.926 | 5,960 |
+| 40762355 | Human papilloma virus 18 DNA [Presence] in Cervix by Probe with signal amplification | LOINC | TRUE |  | 0.925 | 48,200 |
+| 3045887 | Human papilloma virus DNA [Presence] in Cervix by Probe | LOINC | TRUE |  | 0.924 | 24,390 |
+| 36031448 | Human papilloma virus 33+58 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.923 | 0 |
+| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.923 | 4,637,190 |
+| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.920 | 169,163,810 |
+| 1175335 | Human papilloma virus genotype [Identifier] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
+| 3035562 | Horse serum proteins IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.915 | 0 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.914 | 19,578,100 |
+| 3018301 | Testosterone Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.913 | 32,580 |
+| 3002272 | Eosinophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.912 | 1,650 |
+| 3001501 | Glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.910 | 15,729,290 |
+| 42529563 | Testosterone [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.910 | 0 |
+| 3966568 | Human papilloma virus 18 DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.910 | 0 |
+| 40758648 | Testosterone [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | nmol/L | 0.909 | 0 |
+| 46236096 | Human papilloma virus 18 DNA [Presence] in Anorectal by NAA with probe detection | LOINC | TRUE |  | 0.909 | 0 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.906 | 164,060 |
+| 1469515 | Human papilloma virus genotype [Identifier] in Semen by NAA with probe detection | LOINC | TRUE |  | 0.905 | 0 |
+| 3004077 | Glucose [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.904 | 14,238,870 |
+| 3008893 | Testosterone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.901 | 6,572,560 |
+| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.901 | 3,902,940 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
+| 1988587 | Horse hair+Horse dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.899 | 0 |
+| 649456 | Horse IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.898 | 0 |
+| 3020897 | Mushroom IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.898 | 20,770 |
+| 3011777 | Horse meat IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.897 | 0 |
+| 3014947 | Horse Fly IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.894 | 0 |
+| 1259531 | Human papilloma virus 31+33+52+58 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.894 | 0 |
+| 3033173 | Hemoglobin [Presence] in Specimen | LOINC | TRUE |  | 0.894 | 153,620 |
+| 36031556 | Human papilloma virus 35+39+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
+| 3052285 | Heparin cofactor II Ag [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.891 | 0 |
+| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.890 | 2,422,920 |
+| 36031337 | Human papilloma virus high-risk genotypes panel - Cervix by NAA with probe detection | LOINC | TRUE |  | 0.889 | 0 |
+| 3020833 | Penicillium frequentans IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.888 | 0 |
+| 3964626 | Phosphatidylethanol panel - Blood | LOINC | TRUE |  | 0.887 | 0 |
+| 3024856 | Heparin unfractionated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.887 | 149,080 |
+| 3007104 | Heparinoid [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.887 | 8,520 |
+| 3036505 | Phosphoethanolamine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.886 | 0 |
+| 40758296 | Hepatitis G virus E2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.884 | 0 |
+| 3028874 | Hemoglobin [Presence] in Body fluid | LOINC | TRUE |  | 0.884 | 0 |
+| 3026868 | Penicillium brevicompactum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.883 | 0 |
+| 3003728 | Hepatitis G virus RNA [Presence] in Serum by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
+| 3021940 | Eosinophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.882 | 36,630 |
+| 3011951 | Aspergillus fumigatus IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.882 | 510,120 |
+| 3017514 | Mycogone sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.882 | 0 |
+| 3025684 | Heparin unfractionated [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.881 | 759,030 |
+| 3007957 | LMW Heparin [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.877 | 39,720 |
+| 3000121 | Eosinophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.876 | 9,610 |
+| 3003145 | Aspergillus sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.875 | 2,990 |
+| 3013101 | Penicillium notatum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.875 | 463,240 |
+| 42528835 | Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.873 | 49,900 |
+| 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.873 | 98,080 |
+| 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.873 | 14,910 |
+| 46235199 | Phosphatidylethanol [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.873 | 1,050 |
+| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.868 | 80,500 |
+| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.866 | 11,072,790 |
+| 3023169 | Fusarium oxysporum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.865 | 2,040 |
+| 3002073 | Dry-rot Fungus IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.865 | 0 |
+| 3001893 | Eosinophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.865 | 64,780 |
+| 42529439 | Human papilloma virus 16 and 18+45 E6+E7 mRNA [Identifier] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.862 | 5,600 |
+| 1617600 | Aspergillus repens IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.862 | 0 |
+| 3032929 | Immature eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 0.862 | 0 |
+| 645666 | LMW Heparin [Measurement] in Platelet poor plasma | LOINC | FALSE |  | 0.861 | 0 |
+| 3001877 | Ulocladium chartarum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.860 | 0 |
+| 3000495 | Fusarium solani IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.860 | 0 |
+| 3018975 | Free Hemoglobin [Presence] in Plasma | LOINC | TRUE |  | 0.858 | 0 |
+| 645536 | Testosterone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.858 | 0 |
+| 1091437 | Human papilloma virus 35+39+51+56+59+66+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.855 | 0 |
+| 3035161 | Testosterone [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.855 | 0 |
+| 40762331 | Testosterone [Moles/volume] in Body fluid | LOINC | TRUE | nmol/L | 0.855 | 0 |
+| 3050932 | Hepatitis A virus Ab panel - Serum | LOINC | TRUE |  | 0.855 | 6,280 |
+| 46237023 | Hepatitis B virus core and surface Ab and surface Ag panel - Serum | LOINC | TRUE |  | 0.854 | 0 |
+| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.853 | 220,360 |
+| 3006792 | LMW Heparin [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.853 | 397,150 |
+| 3017986 | Aspergillus versicolor IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.852 | 0 |
+| 36032033 | HIV 1 and 2 RNA [Identifier] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.851 | 0 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.851 | 0 |
+| 36031294 | Aspergillus glaucus IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.851 | 0 |
+| 40759848 | Cladosporium cladosporioides IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.850 | 0 |
+| 36659717 | Hepatitis A virus IgM panel - Serum | LOINC | TRUE |  | 0.850 | 0 |
+| 42870370 | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.850 | 412,320 |
+| 3041888 | Hemoglobin H [Presence] in Blood | LOINC | TRUE |  | 0.849 | 0 |
+| 3013004 | Penicillium sp IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.848 | 0 |
+| 40761929 | Testosterone [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ug/L | 0.846 | 0 |
+| 3002653 | Hepatitis C virus genotype [Identifier] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.840 | 656,620 |
+| 1092223 | Testosterone [Mass/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | ng/L | 0.839 | 0 |
+| 647347 | Glucose [Measurement] in Capillary blood | LOINC | FALSE |  | 0.835 | 0 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.833 | 1,504,690 |
+| 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.832 | 22,960 |
+| 3011562 | Phosphoethanolamine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.830 | 6,980 |
+| 3053003 | Hepatitis C virus genotype [Identifier] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.829 | 3,600 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.829 | 0 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.827 | 0 |
+| 46235425 | Hepatitis B virus little e Ag and Ab panel - Serum | LOINC | TRUE |  | 0.825 | 0 |
+| 42528657 | Hepatitis C virus genotype 1 [Type] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.824 | 0 |
+| 36660125 | Hepatitis B virus surface Ag and Hepatitis B virus e Ab and Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.823 | 0 |
+| 37019903 | Hepatitis A and B and C virus immunity AndOr previous exposure panel - Serum or Plasma | LOINC | TRUE |  | 0.823 | 0 |
+| 3024782 | Heparin cofactor II Ag [Mass/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE | mg/L | 0.822 | 0 |
+| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.822 | 6,953,000 |
+| 3021077 | Phosphoethanolamine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.821 | 1,540 |
+| 4041961 | Hepatitis G virus RNA assay | SNOMED | TRUE |  | 0.820 | 0 |
+| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.820 | 45,060 |
+| 3000685 | HIV 1 RNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.819 | 72,400 |
+| 36660717 | Hepatitis B virus surface Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.818 | 0 |
+| 3966281 | HIV 1 group M RNA genotype [Identifier] by Genotype method | LOINC | TRUE |  | 0.818 | 0 |
+| 21492657 | HIV 1 RNA+proviral DNA [Presence] in Plasma by NAA with probe detection | LOINC | TRUE |  | 0.815 | 0 |
+| 3035970 | Hemoglobin Denver [Presence] in Blood | LOINC | TRUE |  | 0.815 | 0 |
+| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
+| 36660011 | Hepatitis B virus surface Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.812 | 0 |
+| 36660589 | Hepatitis B virus core Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.812 | 0 |
+| 3966606 | Prenatal hepatitis B and C panel - Serum or Plasma | LOINC | TRUE |  | 0.812 | 0 |
+| 36660732 | Hepatitis B virus DNA panel - Serum or Plasma | LOINC | TRUE |  | 0.812 | 0 |
+| 3038141 | Acute hepatitis 2000 panel - Serum | LOINC | TRUE |  | 0.811 | 0 |
+| 36203199 | HIV 1+2 RNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.810 | 0 |
+| 3025907 | HIV 1 RNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.809 | 8,930 |
+| 3040522 | Hemoglobin M [Presence] in Blood | LOINC | TRUE |  | 0.808 | 0 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 1,518,890 |
+| 37020905 | Hepatitis B virus core Ab and surface and little e Ab and Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.807 | 0 |
+| 3020978 | Hepatitis B virus genotype [Identifier] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.807 | 6,930 |
+| 3017979 | Hepatitis C virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.801 | 254,950 |
+| 3017572 | Hemoglobin A2 [Presence] in Blood | LOINC | TRUE |  | 0.799 | 60,970 |
+| 3027241 | Phosphoethanolamine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.795 | 0 |
+| 3032703 | Hepatitis G virus Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.794 | 0 |
+| 3027677 | Phosphoethanolamine [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.789 | 0 |
+| 3034856 | Hepatitis E virus Ab panel - Serum | LOINC | TRUE |  | 0.787 | 0 |
+| 3041870 | Hepatitis C virus IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.787 | 332,110 |
+| 1091570 | Hepatitis C virus RNA [Presence] in Serum or Plasma by Molecular genetics method | LOINC | TRUE |  | 0.783 | 0 |
+| 40757457 | Phosphoethanolamine [Moles/volume] in DBS | LOINC | TRUE | umol/L | 0.781 | 0 |
+| 3021125 | Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.774 | 723,080 |
+| 3001574 | Phosphoethanolamine [Moles/volume] in Amniotic fluid | LOINC | TRUE | umol/L | 0.774 | 0 |
+| 3017143 | Hepatitis C virus Ab [Presence] in Serum | LOINC | TRUE |  | 0.773 | 11,539,260 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.771 | 72,776,170 |
+| 3044584 | Phosphoethanolamine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.770 | 0 |
+| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
+| 1616374 | PLPEth [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.767 | 4,000 |
+| 3000443 | Phosphoethanolamine [Mass/volume] in Amniotic fluid | LOINC | TRUE | mg/L | 0.767 | 0 |
+| 3018883 | Hepatitis C virus 100-3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.767 | 0 |
+| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
+| 3014104 | Phosphoethanolamine [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.750 | 0 |
+| 4260903 | Plasma phosphoethanolamine measurement | SNOMED | TRUE |  | 0.744 | 0 |
+| 4021133 | Phosphoethanolamine measurement | SNOMED | TRUE |  | 0.742 | 0 |
+| 3017142 | Phosphoethanolamine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.735 | 0 |
+| 21495039 | Heparin dose response panel - Blood | LOINC | TRUE |  | 0.722 | 0 |
+| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
+| 645943 | Phosphatidylethanolamine Ab [Measurement] in Serum | LOINC | FALSE |  | 0.719 | 0 |
+| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
+| 3011944 | Phosphoethanolamine [Presence] in Urine | LOINC | TRUE |  | 0.708 | 0 |
+| 3029504 | Phosphatidylethanolamine Ab [Presence] in Serum | LOINC | TRUE |  | 0.703 | 0 |
+| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.697 | 0 |
+| 40769419 | Heparin neutralization [Presence] in Blood by Thromboelastography | LOINC | TRUE |  | 0.696 | 0 |
+| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
+| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.695 | 192,170 |
+| 4196180 | Heparin assay | SNOMED | TRUE |  | 0.690 | 1,552,960 |
+| 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
+| 37172745 | Heparin, unfractionated arbitrary concentration in plasma | SNOMED | TRUE |  | 0.675 | 0 |
+| 4094895 | Heparin control test | SNOMED | TRUE |  | 0.673 | 0 |
+| 40768804 | Tissue Pathology biopsy report | LOINC | TRUE |  | 0.669 | 17,650 |
+| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
+| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
+| 4098214 | Histopathology test | SNOMED | TRUE |  | 0.643 | 2,719,960 |
+| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
+| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
+| 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
+| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
+| 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
+| 3964745 | Pathology report microscopic observation in Specimen | LOINC | TRUE |  | 0.611 | 0 |
+| 4154953 | Histopathology interpretation | SNOMED | TRUE |  | 0.606 | 0 |
+| 42869893 | Pathology report.section heading | LOINC | TRUE |  | 0.601 | 0 |
+| 3028879 | Pathologic findings | LOINC | TRUE |  | 0.585 | 0 |
+| 3002256 | Pathology report gross observation | LOINC | TRUE |  | 0.580 | 57,870 |
+| 37398966 | Histology laboratory test | SNOMED | TRUE |  | 0.575 | 65,290 |
+| 4107184 | Cytopathology interpretation | SNOMED | TRUE |  | 0.574 | 0 |
+| 3014845 | Stager.pathology Cancer | LOINC | TRUE |  | 0.571 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1329 | albumiini(kval) | estimate | estimate | 1812 | 1151 | 89% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[551] |  |  |  |  |  | Albumin [Presence] in Urine |
-| 1330 | amfetamiini(kval) |  |  | 965 | 442 | 100% | name | 100 |  |  |  | POS 7%, NEG 87% |  |  |  |  | Amphetamine [Presence] in Urine |
-| 1331 | asetoniaineet(kval) | estimate | estimate | 1990 | 1215 | 88% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[594] |  |  |  |  |  | Ketones [Presence] in Urine |
-| 1332 | b-plas-o |  |  | 1417 | 588 | 95% | name | 100 |  |  | N[132] | NEG 6% | B -Plasmodium (kval) |  | Blood | Qualitative test (also semi-quantitative) | Plasmodium sp [Presence] in Blood |
-| 1333 | bentsodiatsepiinit(kval) |  |  | 975 | 442 | 100% | name | 100 |  |  |  | POS 22%, NEG 71% |  |  |  |  | Benzodiazepines [Presence] in Urine |
-| 1334 | buprenorfiini(kval) |  |  | 1063 | 510 | 100% | name | 100 |  |  | N[45] | POS 14%, NEG 78% |  |  |  |  | Buprenorphine [Presence] in Urine |
-| 1335 | e-plas-o |  |  | 815 | 413 | 100% | name | 100 |  |  | N[37] | NEG 78% | E -Plasmodium (kval) |  | Erythrocyte | Qualitative test (also semi-quantitative) | Plasmodium sp [Presence] in Blood |
-| 1336 | f-enve-o |  |  | 1227 | 792 | 100% | name | 100 |  |  | N[188];A[14] | NEG 24% | F -Enterobius vermicularis (kval) |  | Feces | Qualitative test (also semi-quantitative) | Enterobius vermicularis [Presence] in Stool |
-| 1337 | f-para-o |  |  | 17041 | 9382 | 100% | name | 100 |  |  | N[2300];A[415] | POS <1%, NEG 5% | F -Parasiitit (kval) |  | Feces | Qualitative test (also semi-quantitative) | Ova and parasites [Presence] in Stool |
-| 1338 | kokaiini(kval) |  |  | 993 | 478 | 100% | name | 100 |  |  | N[45] | POS <1%, NEG 94% |  |  |  |  | Cocaine [Presence] in Urine |
-| 1339 | metadoni(kval) |  |  | 998 | 480 | 100% | name | 100 |  |  | N[47] | POS 4%, NEG 91% |  |  |  |  | Methadone [Presence] in Urine |
-| 1340 | nitriitti(kval) | estimate | estimate | 2489 | 1697 | 78% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1325] |  |  |  |  |  | Nitrite [Presence] in Urine |
-| 1341 | nitriitti(kval) |  |  | 692 | 444 | 22% | name | 96.1 |  |  | N[262] | POS 58%, NEG 27% |  |  |  |  | Nitrite [Presence] in Urine |
-| 1342 | opiaatit(kval) |  |  | 1373 | 544 | 100% | name | 100 |  |  | N[35] | POS 3%, NEG 92% |  |  |  |  | Opiates [Presence] in Urine |
-| 1343 | s-keto-o |  |  | 840 | 557 | 100% | name | 97.86 |  |  | N[27];A[37] | POS 6%, NEG 66% | S -Asetoniaineet (kval) |  | Serum | Qualitative test (also semi-quantitative) | Ketones [Presence] in Serum or Plasma |
-| 1344 | s-mycoplasmapnigm,kval |  |  | 1615 | 1507 | 100% | name | 100 |  |  |  | POS 4%, NEG 96% |  |  | Serum |  | Mycoplasma pneumoniae IgM Ab [Presence] in Serum |
-| 1345 | sy-kide-o | estimate | estimate | 549 | 407 | 3% | name+unit | 100 |  |  |  |  | Sy-Kiteet (kval) |  | Synovial fluid | Qualitative test (also semi-quantitative) | Crystals [Presence] in Synovial fluid |
-| 1346 | sy-kide-o |  |  | 18233 | 12428 | 97% | name | 100 |  |  | N[2193];A[521] | POS 8%, NEG 57% | Sy-Kiteet (kval) |  | Synovial fluid | Qualitative test (also semi-quantitative) | Crystals [Presence] in Synovial fluid |
-| 1347 | sy-kiteet(kval) |  |  | 1158 | 842 | 100% | name | 100 |  |  | N[61];A[24] | POS 12%, NEG 55% |  |  | Synovial fluid |  | Crystals [Presence] in Synovial fluid |
-| 1348 | u-alb-o | estimate | estimate | 185667 | 53392 | 38% | name+unit+values | 2.57 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[8181];A[204] | POS 9% | U -Albumiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Albumin [Presence] in Urine |
-| 1349 | u-alb-o |  |  | 304328 | 75586 | 62% | name | 100 |  | AF[0,0] AM[0,0] MM[0,0] | N[24247];A[39393] | POS 17%, NEG 80%, BELOW <1% | U -Albumiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Albumin [Presence] in Urine |
-| 1350 | u-albumiini(kval) | estimate | estimate | 18984 | 9709 | 23% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[188] |  |  |  | Urine |  | Albumin [Presence] in Urine |
-| 1351 | u-albumiini(kval) |  |  | 62383 | 25980 | 77% | name+values | 93.83 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  | N[10272];A[2473] | POS 23%, NEG 75% |  |  | Urine |  | Albumin [Presence] in Urine |
-| 1352 | u-albumiini,kval |  |  | 1481 | 771 | 100% | name | 100 |  |  | A[185] | POS 13%, NEG 86% |  |  | Urine |  | Albumin [Presence] in Urine |
-| 1353 | u-amfet-o |  |  | 52734 | 25828 | 100% | name | 100 |  |  | N[7901];A[616] | POS 4%, NEG 93% | U -Amfetamiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Amphetamine [Presence] in Urine |
-| 1354 | u-amfetamiini(kval) |  |  | 2193 | 1730 | 100% | name | 100 |  |  | N[1359];A[11] | POS 2%, NEG 92% |  |  | Urine |  | Amphetamine [Presence] in Urine |
-| 1355 | u-asetoniaineet(kval) | estimate | estimate | 27972 | 13250 | 28% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[132] |  |  |  | Urine |  | Ketones [Presence] in Urine |
-| 1356 | u-asetoniaineet(kval) |  |  | 70937 | 31449 | 72% | name+values | 98.94 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  | N[11519];A[1318] | POS 10%, NEG 89% |  |  | Urine |  | Ketones [Presence] in Urine |
-| 1357 | u-asetoniaineet,kval |  |  | 1479 | 771 | 100% | name | 100 |  |  | A[41] | POS 3%, NEG 96% |  |  | Urine |  | Ketones [Presence] in Urine |
-| 1358 | u-barb-o |  |  | 1817 | 1012 | 100% | name | 100 |  |  | N[78] | NEG 91% | U -Barbituraatit (kval) |  | Urine | Qualitative test (also semi-quantitative) | Barbiturates [Presence] in Urine |
-| 1359 | u-bendi-o |  |  | 55702 | 26034 | 100% | name | 100 |  |  | N[7986];A[2747] | POS 16%, NEG 80% | U -Bentsodiatsepiinit (kval) |  | Urine | Qualitative test (also semi-quantitative) | Benzodiazepines [Presence] in Urine |
-| 1360 | u-bendict |  |  | 2141 | 740 | 99% | name | 100 |  |  | N[78];A[129] | POS 16%, NEG 9% | U -Bentsodiatsepiinit, varmistus |  | Urine |  | Benzodiazepines [Presence] in Urine by Confirmatory method |
-| 1361 | u-bentsodiatsepiinit(kval) |  |  | 2209 | 1716 | 100% | name | 100 |  |  | N[1299];A[59] | POS 7%, NEG 85% |  |  | Urine |  | Benzodiazepines [Presence] in Urine |
-| 1362 | u-bupre-o |  |  | 46676 | 20725 | 100% | name | 100 |  |  | N[6922];A[2949] | POS 16%, NEG 80% | U -Buprenorfiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Buprenorphine [Presence] in Urine |
-| 1363 | u-buprect |  |  | 1905 | 250 | 100% | name | 100 |  |  | N[100];A[82] | POS 15%, NEG 2% | U -Buprenorfiini, varmistus |  | Urine |  | Buprenorphine [Presence] in Urine by Confirmatory method |
-| 1364 | u-buprenorfiini(kval) |  |  | 1940 | 1574 | 100% | name | 100 |  |  | N[1401];A[51] | POS 3%, NEG 92% |  |  | Urine |  | Buprenorphine [Presence] in Urine |
-| 1365 | u-keto-o | estimate | estimate | 201062 | 57975 | 22% | name+unit+values | 0.67 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[12047];A[3617] | POS 4% | U -Asetoniaineet (kval) |  | Urine | Qualitative test (also semi-quantitative) | Ketones [Presence] in Urine |
-| 1366 | u-keto-o | l | estimate | 6642 | 1502 | 1% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[6642] |  | U -Asetoniaineet (kval) |  | Urine | Qualitative test (also semi-quantitative) | Ketones [Presence] in Urine |
-| 1367 | u-keto-o | form | form | 971 | 613 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AM[0,0] | N[915] |  | U -Asetoniaineet (kval) |  | Urine | Qualitative test (also semi-quantitative) | Ketones [Presence] in Urine |
-| 1368 | u-keto-o |  |  | 700383 | 196386 | 77% | name | 100 |  |  | N[154077];A[16556] | POS 4%, NEG 93% | U -Asetoniaineet (kval) |  | Urine | Qualitative test (also semi-quantitative) | Ketones [Presence] in Urine |
-| 1369 | u-ketoniaineetstix |  |  | 1521 | 1016 | 100% | name | 97.63 |  |  | N[1060] | POS 11%, NEG 54% |  |  | Urine |  | Ketones [Presence] in Urine by Test strip |
-| 1370 | u-koka-o |  |  | 52986 | 24404 | 100% | name | 100 |  |  | N[7867];A[21] | POS <1%, NEG 97% | U -Kokaiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Cocaine [Presence] in Urine |
-| 1371 | u-kokaiini(kval) |  |  | 2232 | 1771 | 100% | name | 100 |  |  | N[1360] | NEG 94% |  |  | Urine |  | Cocaine [Presence] in Urine |
-| 1372 | u-metadoni(kval) |  |  | 746 | 560 | 100% | name | 100 |  |  | N[45] | POS 1%, NEG 94% |  |  | Urine |  | Methadone [Presence] in Urine |
-| 1373 | u-metam-o |  |  | 6558 | 2640 | 100% | name | 100 |  |  | N[1682];A[46] | POS 2%, NEG 94% | U -Metamfetamiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Methamphetamine [Presence] in Urine |
-| 1374 | u-nitr-o | estimate | estimate | 187610 | 53396 | 21% | name+unit+values | 0.99 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[14855];A[588] | POS 3% | U -Nitriitti (kval) |  | Urine | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine |
-| 1375 | u-nitr-o | form | form | 835 | 576 | 0% | name+unit+values | 0.12 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AM[0,0] | N[790] |  | U -Nitriitti (kval) |  | Urine | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine |
-| 1376 | u-nitr-o |  |  | 711532 | 200465 | 79% | name | 100 |  | AF[0,0] AM[0,0] MM[0,0] | N[162606];A[40642] | POS 12%, NEG 86% | U -Nitriitti (kval) |  | Urine | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine |
-| 1377 | u-nitriitti(kval) | estimate | estimate | 24624 | 12556 | 27% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[229] |  |  |  | Urine |  | Nitrite [Presence] in Urine |
-| 1378 | u-nitriitti(kval) |  |  | 66827 | 28646 | 73% | name+values | 99.72 | [0, 0, 1, 1, 1, 1, 1, 1, 1] |  | N[11305];A[2783] | POS 16%, NEG 83% |  |  | Urine |  | Nitrite [Presence] in Urine |
-| 1379 | u-nitriitti,kval |  |  | 1478 | 771 | 100% | name | 100 |  |  | A[208] | POS 14%, NEG 85% |  |  | Urine |  | Nitrite [Presence] in Urine |
-| 1380 | u-oksik-o |  |  | 4127 | 1817 | 100% | name | 100 |  |  | N[1407];A[19] | POS 2%, NEG 95% | U -Oksikodoni (kval) |  | Urine | Qualitative test (also semi-quantitative) | Oxycodone [Presence] in Urine |
-| 1381 | u-opiaatit(kval) |  |  | 2225 | 1756 | 100% | name | 100 |  |  | N[1354];A[13] | POS <1%, NEG 93% |  |  | Urine |  | Opiates [Presence] in Urine |
-| 1382 | u-prot-o | form | form | 936 | 575 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AM[0,0] | N[878] |  | U -Proteiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Protein [Presence] in Urine |
-| 1383 | u-prot-o |  |  | 409494 | 139744 | 100% | name+values | 91.69 | [0, 0, 1, 1, 1, 1, 1, 2, 2] |  | N[147130];A[21776] | POS 18%, NEG 77% | U -Proteiini (kval) |  | Urine | Qualitative test (also semi-quantitative) | Protein [Presence] in Urine |
-| 1384 | u-proteiini(kval) |  |  | 11145 | 6595 | 100% | name+values | 90.47 | [1, 1, 1, 1, 1, 2, 2, 2, 2] |  | N[976];A[1103] | POS 10%, NEG 89% |  |  | Urine |  | Protein [Presence] in Urine |
-| 1385 | u-trama-o |  |  | 5275 | 2257 | 100% | name | 100 |  |  | N[1475];A[113] | POS 6%, NEG 91% | U -Tramadoli (kval) |  | Urine | Qualitative test (also semi-quantitative) | Tramadol [Presence] in Urine |
-| 1386 | u-veri(kval) | estimate | estimate | 6926 | 3741 | 63% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Urine |  | Blood [Presence] in Urine |
-| 1387 | u-veri(kval) |  |  | 4051 | 2153 | 37% | name+values | 7.28 | [1, 1, 1, 1, 2, 2, 3, 3, 3] |  | N[119];A[58] | POS 94%, NEG 3% |  |  | Urine |  | Blood [Presence] in Urine |
-| 1388 | u-veri-o | form | estimate | 4609 | 1397 | 11% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 2, 3] |  | N[3856];A[495] | POS 45% | U -Veri (kval) |  | Urine | Qualitative test (also semi-quantitative) | Blood [Presence] in Urine |
-| 1389 | u-veri-o |  |  | 36612 | 10993 | 89% | name | 100 |  |  | N[8429];A[7586] | POS 23%, NEG 67% | U -Veri (kval) |  | Urine | Qualitative test (also semi-quantitative) | Blood [Presence] in Urine |
+| 1399 | -hhpvgt |  |  | 2797 | 1716 | 100% | name | 100 |  |  | N[424] |  |  |  |  |  | Human papillomavirus high risk genotype [Identifier] in Cervix by NAA with probe detection |
+| 1400 | -hhpvty |  |  | 2794 | 1716 | 100% | name | 100 |  |  | N[423] |  |  |  |  |  | Human papillomavirus genotype [Identifier] in Cervix by NAA with probe detection |
+| 1401 | -hpv16 |  |  | 1010 | 990 | 100% | name | 100 |  |  |  | POS 2%, NEG 98% |  |  |  |  | Human papillomavirus 16 DNA [Presence] in Cervix by NAA with probe detection |
+| 1402 | -hpv18 |  |  | 1010 | 990 | 100% | name | 100 |  |  |  | POS <1%, NEG 99% |  |  |  |  | Human papillomavirus 18 DNA [Presence] in Cervix by NAA with probe detection |
+| 1403 | -hpvnh |  |  | 345 | 202 | 100% | name | 100 |  |  |  |  |  |  |  |  | Human papillomavirus DNA [Presence] in Cervix by NAA with probe detection |
+| 1404 | -hpvohr |  |  | 1008 | 988 | 100% | name | 100 |  |  |  | POS 12%, NEG 88% |  |  |  |  | Human papillomavirus high risk other than 16 and 18 DNA [Presence] in Cervix by NAA with probe detection |
+| 1405 | -hpvrf |  |  | 313 | 307 | 100% | name | 100 |  |  |  | POS 13%, NEG 79% |  |  |  |  | Human papillomavirus high risk DNA [Presence] in Cervix by NAA with probe detection |
+| 1406 | b-heparin |  |  | 110 | 30 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Heparin in Blood |
+| 1407 | b-hspeth |  |  | 392 | 387 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Phosphatidylethanol in Blood |
+| 1408 | b-peth | umol/l | mg/l | 22834 | 12098 | 53% | name+unit+values | 1.37 | [0.06, 0.1, 0.14, 0.21, 0.29, 0.41, 0.59, 0.88, 1.4] | AF[0,0.3] AM[0,0.3] | N[5013];A[4964];H[5655] |  |  |  | Blood |  | Phosphatidylethanol [Mass/volume] in Blood |
+| 1409 | b-peth |  |  | 20184 | 14029 | 47% | name | 100 |  | AF[0,0.3] AM[0,0.3] MF[,0.3] MM[,0.3] | N[9912];A[90];H[111] | ABOVE 1%, BELOW 93% |  |  | Blood |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 1410 | eo |  |  | 117 | 63 | 100% | name+values | 0 | [1.1, 1.4, 1.9, 2.3, 2.8, 3.4, 3.9, 5.3, 7.3] |  |  |  |  |  |  |  | Eosinophils/100 leukocytes in Blood |
+| 1411 | hb-o |  |  | 3796 | 1377 | 100% | name | 100 |  |  | A[1475] | NEG 61% |  |  | Hemoglobin | Qualitative test (also semi-quantitative) | Hemoglobin [Presence] |
+| 1412 | hevonee | u/ml | u/ml | 192 | 177 | 61% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.04, 0.12, 0.21, 0.33, 1.39] | AF[,0.35] | N[6];A[37] |  |  |  |  |  | Horse dander IgE Ab [Units/volume] in Serum |
+| 1413 | hevonee |  |  | 121 | 113 | 39% | name | 85.95 |  |  | A[9] | BELOW 84% |  |  |  |  | Horse dander IgE Ab [Units/volume] in Serum |
+| 1414 | hevonen |  |  | 645 | 613 | 84% | name+values | 86.98 | [0, 0.35, 0.48, 0.72, 1, 1.9, 3.1, 5.6, 7.7] | AF[,0.35] AM[,0.35] | N[11];A[66] | BELOW 87% |  |  |  |  | Horse dander IgE Ab [Units/volume] in Serum |
+| 1415 | hoi-crp-pi |  |  | 3689 | 1511 | 100% | name+values | 39.12 | [7, 9, 13, 17, 24, 33, 46, 63, 99] |  |  | ABOVE <1%, BELOW 38% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
+| 1416 | hoicrp | mg/l | mg/l | 235 | 215 | 6% | name+unit+values | 0 | [7, 10, 13, 18, 24, 32, 40, 49, 84] |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Blood |
+| 1417 | hoicrp |  |  | 3458 | 2394 | 94% | name+values | 45.26 | [7, 9, 12, 17, 23, 32, 43, 61, 95] |  |  | ABOVE <1%, BELOW 41% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
+| 1418 | hoiekg |  |  | 747 | 626 | 100% | name | 100 |  |  |  | POS 3% |  |  |  |  | 12 lead EKG panel |
+| 1419 | hoiinr |  |  | 436 | 55 | 100% | name | 0 |  |  |  |  |  |  |  |  | INR in Blood by Coagulation assay |
+| 1420 | igehevonen | u/ml | u/ml | 129 | 122 | 20% | name+unit+values | 0 | [0.14, 0.18, 0.3, 0.42, 0.57, 0.95, 1.8, 2.7, 6.7] |  | H[72] |  |  |  |  |  | Horse dander IgE Ab [Units/volume] in Serum |
+| 1421 | igehevonen |  |  | 514 | 511 | 80% | name | 100 |  |  |  |  |  |  |  |  | Horse dander IgE Ab [Units/volume] in Serum |
+| 1422 | ihopisto | mmol/l | mmol/l | 4295 | 2058 | 49% | name+unit+values | 0 | [5.7, 6.2, 6.7, 7, 7.4, 7.8, 8.3, 9.1, 10.4] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Capillary blood |
+| 1423 | ihopisto |  |  | 4472 | 3002 | 51% | name+values | 94.92 | [5.4, 6, 6.4, 6.8, 7.1, 7.8, 8.5, 9.5, 11.5] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Capillary blood |
+| 1424 | li-hhvnh1 |  |  | 492 | 457 | 100% | name | 100 |  |  | N[116] |  |  |  | Cerebrospinal fluid |  | Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
+| 1425 | li-hhvnh2 |  |  | 845 | 798 | 100% | name | 100 |  |  | N[161] |  |  |  | Cerebrospinal fluid |  | Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
+| 1426 | li-hhvnho |  |  | 181 | 163 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Herpes simplex virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
+| 1427 | p-hepar10 |  |  | 200 | 93 | 100% | name | 100 |  |  | N[24] |  |  |  | Plasma |  | Heparin [Units/volume] in Platelet poor plasma |
+| 1428 | p-hepar5 |  |  | 151 | 98 | 100% | name | 100 |  |  | N[63] |  |  |  | Plasma |  | Heparin [Units/volume] in Platelet poor plasma |
+| 1429 | p-heparm |  |  | 342 | 169 | 100% | name | 100 |  |  | N[82] |  |  |  | Plasma |  | Heparin.low molecular weight [Units/volume] in Platelet poor plasma |
+| 1430 | p-hepg |  |  | 107 | 43 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Hepatitis G virus RNA [Presence] in Serum or Plasma |
+| 1431 | p-hivnhre |  |  | 215 | 132 | 100% | name | 100 |  |  | N[62] |  |  |  | Plasma |  | HIV 1 genotype [Identifier] in Plasma by NAA with probe detection |
+| 1432 | p-hok |  |  | 409 | 171 | 100% | name | 100 |  |  | N[152] |  |  |  | Plasma |  |  |
+| 1433 | s-hepabc |  |  | 361 | 327 | 100% | name | 100 |  |  | N[83] |  |  |  | Serum |  | Hepatitis A and B and C panel - Serum |
+| 1434 | s-hepbc |  |  | 329 | 298 | 100% | name | 100 |  |  | N[40] |  |  |  | Serum |  | Hepatitis B and C panel - Serum |
+| 1435 | s-hephiv |  |  | 965 | 635 | 100% | name | 100 |  |  | N[181];A[26] |  |  |  | Serum |  | Hepatitis B and C and HIV panel - Serum |
+| 1436 | s-hevonee | u/ml | u/ml | 1779 | 1701 | 60% | name+unit+values | 0 | [0, 0.01, 0.01, 0.02, 0.04, 0.1, 0.3, 1.03, 4.09] | AF[0,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[224];A[332];H[180] |  |  |  | Serum |  | Horse dander IgE Ab [Units/volume] in Serum |
+| 1437 | s-hevonee |  |  | 1169 | 1083 | 40% | name+values | 86.4 | [0.01, 0.01, 0.02, 0.04, 0.12, 0.38, 0.76, 2.02, 6.42] | AF[0,0.35] AM[0,0.35] MF[0,0.35] MM[,0.35] | N[77];A[32];H[50] | ABOVE 1%, BELOW 51% |  |  | Serum |  | Horse dander IgE Ab [Units/volume] in Serum |
+| 1438 | s-hevonhie | u/ml | u/ml | 128 | 127 | 57% | name+unit+values | 0 | [0, 0, 0.01, 0.02, 0.03, 0.07, 0.16, 0.33, 1.07] |  | A[25] |  |  |  | Serum |  | Horse dander IgE Ab [Units/volume] in Serum |
+| 1439 | s-homeer | u/ml | u/ml | 283 | 281 | 70% | name+unit+values | 0 | [0.03, 0.04, 0.04, 0.04, 0.05, 0.06, 0.06, 0.07, 0.13] | AF[,0.35] AM[,0.35] | N[95];A[6] |  |  |  | Serum |  | Fungi IgE Ab [Units/volume] in Serum |
+| 1440 | s-homeer |  |  | 122 | 105 | 30% | name | 54.1 |  | AF[0,0.35] AM[,0.35] | N[50] | BELOW 32% |  |  | Serum |  | Fungi IgE Ab [Units/volume] in Serum |
+| 1441 | s-homeryh | u/ml | u/ml | 103 | 100 | 78% | name+unit+values | 0 | [0.03, 0.04, 0.05, 0.05, 0.05, 0.06, 0.07, 0.08, 0.12] | AF[,0.35] AM[,0.35] |  |  |  |  | Serum |  | Penicillium chrysogenum+Cladosporium herbarum+Aspergillus fumigatus+Alternaria alternata IgE Ab [Units/volume] in Serum |
+| 1442 | s-hstesto | nmol/l | nmol/l | 613 | 418 | 96% | name+unit+values | 0 | [0.4, 1.5, 6.1, 8.2, 10.6, 12.2, 14.6, 16.8, 22.7] |  | A[96];L[115];H[13] |  |  |  | Serum |  | Testosterone [Moles/volume] in Serum or Plasma |
+| 1443 | ts-host |  |  | 251 | 246 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Pathology study in Tissue |
 

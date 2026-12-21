@@ -1,321 +1,412 @@
 {
   "rows": [
     {
-      "row_id": 5823,
-      "omop_concept_id": "3045142",
-      "omop_concept_name": "Bone marrow Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Bone marrow bcs prefix bm- and LongName 'Luuytimen'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5824,
-      "omop_concept_id": "40768791",
-      "omop_concept_name": "Bone Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Bone bcs prefix bo- and LongName 'Luun tai kovakudoksen'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5825,
-      "omop_concept_id": "40768797",
-      "omop_concept_name": "Stomach Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs 'näytteidenhistologinentutkimus' ; in Stomach bcs 'gastroskopia' (gastric endoscopy samples) and preferred in_target concept",
+      "row_id": 6125,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseul (kemiallinen seulonta = chemical dipstick screening) ; in Urine bcs kemseul is standardly a urine dipstick panel, though no u- prefix is stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "648335",
-          "reason": "Histopathological diagnosis Stomach Endoscopy matches gastroscopy samples more specifically, but is out of target (in_target=FALSE)"
+          "omop_concept_id": "",
+          "reason": "The code hoikemseul lacks an explicit u- urine prefix, though kemseul in Finnish lab naming always refers to urine chemical screening"
         }
       ]
     },
     {
-      "row_id": 5826,
-      "omop_concept_id": "40768804",
-      "omop_concept_name": "Tissue Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Tissue bcs no Heart/endomyocardium pathology candidate exists in the candidate list (LongName states 'Endomyocardiumin')",
+      "row_id": 6126,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in hoitajiencrp ; [Mass/volume] bcs UNIT mg/l and deciles 5-103 ; in Serum or Plasma bcs no specimen stated in code and routine CRP maps here (floor at 5 excludes high-sensitivity)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "No specimen is stated in hoitajiencrp and nurse-performed CRP is often whole blood or plasma"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Nurse-performed CRP (hoitajien) is frequently a rapid point-of-care immunoassay, though rapid is not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6127,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in hoitajiencrp ; [Mass/volume] bcs deciles 1.3-92 with ABOVE+BELOW 66% indicating quantitative mg/l results ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "No specimen is stated in hoitajiencrp and nurse-performed CRP is often whole blood or plasma"
+        },
+        {
+          "omop_concept_id": "1469985",
+          "reason": "Nurse-performed CRP (hoitajien) is frequently a rapid point-of-care immunoassay, though rapid is not explicitly stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6128,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glukoosi in hoitajienglukoosi ; [Moles/volume] bcs deciles 5.3-12.8 matching mmol/l ; in Blood bcs no specimen stated and nurse-performed glucose is typically point-of-care blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013826",
+          "reason": "No specimen is stated and many POC meters report plasma-equivalent glucose"
+        },
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Nurse-performed glucose is often capillary blood, though capillary is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6129,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs eryt on dipstick detects hemoglobin peroxidase ; [Presence] bcs -o suffix and POS 45% NEG 55% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (dipstick chemical screen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045424",
+          "reason": "The code literally names eryt (Erythrocytes) rather than Hemoglobin"
+        }
+      ]
+    },
+    {
+      "row_id": 6130,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk in u-gluk-o ; [Presence] bcs -o suffix and POS 9% NEG 91% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (dipstick chemical screen)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020650",
+          "reason": "Plain Glucose [Presence] in Urine if kemseul is not treated as specifying test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 6131,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseul (kemiallinen seulonta = chemical dipstick screening) ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6132,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto in u-keto-o ; [Presence] bcs -o suffix and POS 11% NEG 89% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (dipstick chemical screen)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Plain Ketones [Presence] in Urine if kemseul is not treated as specifying test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 6133,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leuk on dipstick detects leukocyte esterase ; [Presence] bcs -o suffix and POS 41% NEG 59% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (dipstick chemical screen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045414",
+          "reason": "The code literally names leuk (Leukocytes) rather than Leukocyte esterase"
+        }
+      ]
+    },
+    {
+      "row_id": 6134,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr in u-nitr-o ; [Presence] bcs -o suffix and POS 10% NEG 90% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (dipstick chemical screen)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042812",
+          "reason": "Plain Nitrite [Presence] in Urine if kemseul is not treated as specifying test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 6135,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph in u-ph and deciles 5.5-7 in 0.5 steps ; in Urine bcs u- prefix ; by Test strip bcs kemseul (dipstick chemical screen)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015736",
+          "reason": "Plain pH of Urine if kemseul is not treated as specifying test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 6136,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs prot in u-prot(kval) ; [Presence] bcs (kval) and POS 39% NEG 61% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014051",
+          "reason": "Nurse-performed qualitative urine protein is commonly done by test strip, though not stated in this code"
+        }
+      ]
+    },
+    {
+      "row_id": 6137,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs suhti (suhteellinen tiheys) and deciles 1.01-1.025 in 0.005 steps ; in Urine bcs u- prefix ; by Test strip bcs kemseul (dipstick chemical screen)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033543",
+          "reason": "Plain Specific gravity of Urine if kemseul is not treated as specifying test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 6138,
+      "omop_concept_id": "46271821",
+      "omop_concept_name": "Screening for hearing loss",
+      "reasoning": "Screening for hearing loss bcs hörsel (Swedish for hearing) with N[112] normal flags consistent with hearing screening, though screening is not explicitly stated",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "4098214",
-          "reason": "SNOMED Histopathology test avoids assigning a generic Tissue system, though it is not LOINC and still lacks Heart specificity"
+          "omop_concept_id": "4091136",
+          "reason": "hörsel simply means hearing without specifying screening versus a general hearing test"
+        }
+      ]
+    },
+    {
+      "row_id": 6139,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "luov.seul. (luovuttajan seulonta = donor screening panel) cannot be mapped because the candidate list lacks a donor infectious disease screening panel (only single-pathogen donor tests or newborn/generic infection concepts were retrieved)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6140,
+      "omop_concept_id": "4239582",
+      "omop_concept_name": "Visual acuity",
+      "reasoning": "Visual acuity bcs näköseula (vision screening) and deciles all 1 (standard decimal visual acuity 1.0)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6141,
+      "omop_concept_id": "3010483",
+      "omop_concept_name": "D Ag [Presence] in Blood",
+      "reasoning": "D Ag bcs rhd in rhdnegseul ; [Presence] bcs screening for RhD-negative status ; in Blood bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015654",
+          "reason": "rhdnegseul may refer to anti-D antibody screening in RhD-negative pregnant women rather than D antigen typing"
         },
         {
           "omop_concept_id": "",
-          "reason": "Code specifies Endomyocardium (Heart), which is missing from the pathology biopsy report candidates"
+          "reason": "rhdnegseul could also refer to non-invasive fetal RHD genotyping in RhD-negative mothers, which is not in the candidates"
         }
       ]
     },
     {
-      "row_id": 5827,
-      "omop_concept_id": "40768443",
-      "omop_concept_name": "Skin Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs 'näytteenhistologinentutkimus' ; in Skin bcs 'ihottuma' (rash/skin eruption)",
+      "row_id": 6142,
+      "omop_concept_id": "3048480",
+      "omop_concept_name": "O-desmethylvenlafaxine [Moles/volume] in Serum or Plasma",
+      "reasoning": "O-desmethylvenlafaxine bcs desvenl (desvenlafaxine = O-desmethylvenlafaxine) ; [Moles/volume] bcs UNIT nmol/l and deciles 391-1759 ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5828,
-      "omop_concept_id": "40768446",
-      "omop_concept_name": "Kidney Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Kidney bcs prefix ki- and LongName 'Munuaisen'",
+      "row_id": 6143,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs ena in s-enaseul ; [Presence] bcs seul (screening) and POS 10% NEG 89% ; in Serum bcs s- prefix (Serum) ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5829,
-      "omop_concept_id": "646837",
-      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
-      "reasoning": "Histopathological diagnosis bcs 'histologinentutkimus' ; in Colon Endoscopy bcs 'kolonoskopianäytteen' ; chosen despite in_target=FALSE because no in_target candidate covers Colon histopathology",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "40768804",
-          "reason": "in_target generic Tissue Pathology biopsy report if out-of-target concepts cannot be used, though it loses Colon specificity"
-        }
-      ]
-    },
-    {
-      "row_id": 5830,
-      "omop_concept_id": "646837",
-      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
-      "reasoning": "Histopathological diagnosis bcs 'histologinentutkimus' ; in Colon Endoscopy bcs 'kolonoskopianäytteiden' ; chosen despite in_target=FALSE because no in_target candidate covers Colon histopathology",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "40768804",
-          "reason": "in_target generic Tissue Pathology biopsy report if out-of-target concepts cannot be used, though it loses Colon specificity"
-        }
-      ]
-    },
-    {
-      "row_id": 5831,
-      "omop_concept_id": "40768442",
-      "omop_concept_name": "Cervix Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs 'näytteidenhistologinentutkimus' ; in Cervix bcs 'kolposkopia' (colposcopy samples are primarily cervical biopsies)",
-      "certainty": "high",
+      "row_id": 6144,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-ivfseul (IVF infectious disease screening panel in serum) cannot be mapped because no candidate represents an IVF infectious disease screening panel (HIV, HBV, HCV)",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5832,
-      "omop_concept_id": "40768795",
-      "omop_concept_name": "Lymph node Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Lymph node bcs prefix ln- and LongName 'Imusolmukkeen'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5833,
-      "omop_concept_id": "40768441",
-      "omop_concept_name": "Liver Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Liver bcs prefix lr- and LongName 'Maksan'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5834,
-      "omop_concept_id": "40768440",
-      "omop_concept_name": "Muscle Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Muscle bcs prefix m- and LongName 'Lihaksen'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5835,
-      "omop_concept_id": "36304070",
-      "omop_concept_name": "Diagnosis of Placenta",
-      "reasoning": "Diagnosis bcs -pad (pathologic-anatomic diagnosis) and LongName 'histologinen tutkimus' ; of Placenta bcs prefix pl- and LongName 'Istukan' (no Placenta Pathology biopsy report candidate exists)",
+      "row_id": 6145,
+      "omop_concept_id": "3029318",
+      "omop_concept_name": "Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma",
+      "reasoning": "Maternal screen for fetal abnormalities bcs trseul (trisomy/trimester screening) without specifying 1st or 2nd trimester ; in Serum or Plasma bcs s- prefix (Serum)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "36305536",
-          "reason": "Placenta examination findings Document is an alternative placenta pathology document concept"
+          "omop_concept_id": "3050129",
+          "reason": "trseul in Finnish prenatal care is commonly 1st trimester screening (S-Tr1Seul), though the digit 1 is absent here"
         },
         {
-          "omop_concept_id": "40768804",
-          "reason": "Tissue Pathology biopsy report captures histological biopsy reporting, though it loses Placenta specificity"
+          "omop_concept_id": "3032628",
+          "reason": "Could represent 2nd trimester maternal screening if not 1st trimester"
         }
       ]
     },
     {
-      "row_id": 5836,
-      "omop_concept_id": "40768793",
-      "omop_concept_name": "Breast Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs 'paksuneulabiopsianhistologinentutkimus' (core-needle biopsy histological exam) ; in Breast bcs 'rinnan'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5837,
-      "omop_concept_id": "40768443",
-      "omop_concept_name": "Skin Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs 'näytteenhistologinentutkimus' ; in Skin bcs prefix sk- and 'ihottuma' (rash)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5838,
-      "omop_concept_id": "40768443",
-      "omop_concept_name": "Skin Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Skin bcs prefix sk- and LongName 'Ihottumanäytteen'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5839,
-      "omop_concept_id": "646837",
-      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
-      "reasoning": "Histopathological diagnosis bcs 'histologinentutkimus' ; in Colon Endoscopy bcs 'colonoskopianäytteiden' ; chosen despite in_target=FALSE because no in_target candidate covers Colon histopathology",
+      "row_id": 6146,
+      "omop_concept_id": "3040926",
+      "omop_concept_name": "Yersinia pseudotuberculosis 1 Ab [Titer] in Serum",
+      "reasoning": "Yersinia pseudotuberculosis 1 Ab bcs ypstu1a ; [Titer] bcs BELOW 77% (censored titer results) ; in Serum bcs s- prefix (Serum)",
       "certainty": "high",
       "alternatives": [
         {
-          "omop_concept_id": "40768804",
-          "reason": "in_target generic Tissue Pathology biopsy report if out-of-target concepts cannot be used, though it loses Colon specificity"
+          "omop_concept_id": "3011736",
+          "reason": "Serotype 1a is slightly narrower than serotype 1, though LOINC groups 1a under serotype 1"
         }
       ]
     },
     {
-      "row_id": 5840,
-      "omop_concept_id": "40768797",
-      "omop_concept_name": "Stomach Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs 'näytteidenhistologinentutkimus' ; in Stomach bcs 'gastroskopia' and preferred in_target concept",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "648335",
-          "reason": "Histopathological diagnosis Stomach Endoscopy matches gastroscopy samples more specifically, but is out of target (in_target=FALSE)"
-        }
-      ]
-    },
-    {
-      "row_id": 5841,
-      "omop_concept_id": "646837",
-      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
-      "reasoning": "Histopathological diagnosis bcs 'histologinentutkimus' ; in Colon Endoscopy bcs 'kolonoskopianäytteiden' ; chosen despite in_target=FALSE because no in_target candidate covers Colon histopathology",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "40768804",
-          "reason": "in_target generic Tissue Pathology biopsy report if out-of-target concepts cannot be used, though it loses Colon specificity"
-        }
-      ]
-    },
-    {
-      "row_id": 5842,
-      "omop_concept_id": "40768442",
-      "omop_concept_name": "Cervix Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs 'näytteidenhistologinentutkimus' ; in Cervix bcs 'kolposkopia' (colposcopy samples are primarily cervical biopsies)",
-      "certainty": "high",
+      "row_id": 6147,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-äit-seul (maternal prenatal infectious disease screening panel for HIV, HBV, syphilis) cannot be mapped because no candidate represents a prenatal infectious disease screening panel",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5843,
-      "omop_concept_id": "40768804",
-      "omop_concept_name": "Tissue Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and analyte_meaning 'histologinen tutkimus' ; in Tissue bcs prefix ts- (generic tissue histology)",
-      "certainty": "high",
+      "row_id": 6148,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-äit-seula (maternal prenatal infectious disease screening panel for HIV, HBV, syphilis) cannot be mapped because no candidate represents a prenatal infectious disease screening panel",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5844,
-      "omop_concept_id": "40768804",
-      "omop_concept_name": "Tissue Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad-pnb and LongName 'Paksuneulabiopsian histologinen tutkimus' ; in Tissue bcs prefix ts- (organ unspecified)",
-      "certainty": "high",
+      "row_id": 6149,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-äitseul (maternal prenatal infectious disease screening panel for HIV, HBV, syphilis) cannot be mapped because no candidate represents a prenatal infectious disease screening panel",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5845,
-      "omop_concept_id": "40768793",
-      "omop_concept_name": "Breast Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'paksuneulabiopsian histologinen tutkimus' ; in Breast bcs 'brea' and LongName 'Rinnan'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5846,
-      "omop_concept_id": "646837",
-      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
-      "reasoning": "Histopathological diagnosis bcs -pad and LongName 'histologinen tutkimus' ; in Colon Endoscopy bcs 'colo' and LongName 'Kolonoskopianäytteiden' ; chosen despite in_target=FALSE because no in_target candidate covers Colon histopathology",
+      "row_id": 6150,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs hu in huseula (huumeseula) ; in Urine bcs u- prefix (Urine) ; by Screen method bcs seula (screen)",
       "certainty": "high",
       "alternatives": [
         {
-          "omop_concept_id": "40768804",
-          "reason": "in_target generic Tissue Pathology biopsy report if out-of-target concepts cannot be used, though it loses Colon specificity"
-        }
-      ]
-    },
-    {
-      "row_id": 5847,
-      "omop_concept_id": "40768796",
-      "omop_concept_name": "Uterus Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologisen materiaalin tutkimus' (UNIT 'form' indicates report format) ; in Uterus bcs 'endo' and LongName 'Kohdun limakalvon' (endometrium, no non-cancer Endometrium biopsy report candidate exists)",
-      "certainty": "medium",
-      "alternatives": [
+          "omop_concept_id": "3021257",
+          "reason": "Plain panel without method, though it adds an unstated 5-drug count"
+        },
         {
-          "omop_concept_id": "40768804",
-          "reason": "Tissue Pathology biopsy report if Uterus is considered broader than endometrium, though Uterus is anatomically closer"
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED Drugs of abuse urine screening test if a non-panel SNOMED concept is preferred"
         }
       ]
     },
     {
-      "row_id": 5848,
-      "omop_concept_id": "40768796",
-      "omop_concept_name": "Uterus Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologisen materiaalin tutkimus' ; in Uterus bcs 'endo' and LongName 'Kohdun limakalvon' (endometrium, no non-cancer Endometrium biopsy report candidate exists)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40768804",
-          "reason": "Tissue Pathology biopsy report if Uterus is considered broader than endometrium, though Uterus is anatomically closer"
-        }
-      ]
-    },
-    {
-      "row_id": 5849,
-      "omop_concept_id": "40768797",
-      "omop_concept_name": "Stomach Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Stomach bcs 'gast' and LongName 'Gastroskopianäytteiden' and preferred in_target concept",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "648335",
-          "reason": "Histopathological diagnosis Stomach Endoscopy matches gastroscopy samples more specifically, but is out of target (in_target=FALSE)"
-        }
-      ]
-    },
-    {
-      "row_id": 5850,
-      "omop_concept_id": "40768442",
-      "omop_concept_name": "Cervix Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' (UNIT 'form' indicates report format) ; in Cervix bcs 'kolp' and LongName 'Kolposkopianäytteiden'",
+      "row_id": 6151,
+      "omop_concept_id": "3036941",
+      "omop_concept_name": "Urinalysis complete panel - Urine",
+      "reasoning": "Urinalysis complete panel bcs solutsiskem.seul (cells plus chemical dipstick screen) ; in Urine bcs u- prefix (Urine)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5851,
-      "omop_concept_id": "40768442",
-      "omop_concept_name": "Cervix Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Cervix bcs 'kolp' and LongName 'Kolposkopianäytteiden'",
+      "row_id": 6152,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be.b (blood base excess) and deciles -4 to 6 (mmol/l) ; in Venous blood bcs vb- prefix (Venous blood) ; by calculation bcs base excess is calculated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5852,
-      "omop_concept_id": "40768800",
-      "omop_concept_name": "Prostate Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs -pad and LongName 'histologinen tutkimus' ; in Prostate bcs 'pros' and LongName 'Prostatabiopsian'",
+      "row_id": 6153,
+      "omop_concept_id": "21490592",
+      "omop_concept_name": "Base excess in Extracellular fluid by calculation",
+      "reasoning": "Base excess in Extracellular fluid bcs beecf in vb-beecf, UNIT mmol/l, deciles -3 to 6, ref [-2.5,2.5] ; by calculation bcs base excess is calculated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027215",
+          "reason": "Standard base excess in Venous blood is chemically equivalent to BE(ecf) and preserves the vb- Venous blood specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 6154,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs hb in vb-hb ; [Mass/volume] bcs deciles 116-160 matching g/l ; in Venous blood bcs vb- prefix (Venous blood) ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5853,
-      "omop_concept_id": "40768804",
-      "omop_concept_name": "Tissue Pathology biopsy report",
-      "reasoning": "Pathology biopsy report bcs 'paksuneulabiopsianhistologinentutkimus' ; in Tissue bcs prefix ts- (organ unspecified)",
+      "row_id": 6155,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs hco3 in vb-hco3 ; [Moles/volume] bcs UNIT mmol/l, deciles 21.7-30.2, ref [24,28] ; in Venous blood bcs vb- prefix (Venous blood)",
       "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007628",
+          "reason": "Some blood gas analyzers report standard bicarbonate under HCO3, though standard is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 6156,
+      "omop_concept_id": "3041354",
+      "omop_concept_name": "Potassium [Moles/volume] in Venous blood",
+      "reasoning": "Potassium bcs k in vb-k ; [Moles/volume] bcs UNIT mmol/l, deciles 3.4-4.5, ref [3.5,4.8] ; in Venous blood bcs vb- prefix (Venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6157,
+      "omop_concept_id": "3041473",
+      "omop_concept_name": "Sodium [Moles/volume] in Venous blood",
+      "reasoning": "Sodium bcs na in vb-na ; [Moles/volume] bcs UNIT mmol/l, deciles 129-142, ref [137,144] ; in Venous blood bcs vb- prefix (Venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6158,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide [Partial pressure] bcs pco2 in vb-pco2 and deciles 4.2-6.9 matching kPa ; in Venous blood bcs vb- prefix (Venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6159,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs ph in vb-ph, deciles 7.34-7.48, ref [7.32,7.42] ; in Venous blood bcs vb- prefix (Venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6160,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "äit-seula (maternal prenatal infectious disease screening panel for HIV, HBV, syphilis) cannot be mapped because no candidate represents a prenatal infectious disease screening panel",
+      "certainty": "",
       "alternatives": []
     }
   ],
-  "reflection": "All 31 rows in group 134 are histological/pathology examination codes (`-pad` or `histologinentutkimus`), and all could be mapped, though with notable gaps in the LOINC target list:\n\n- **Clean mappings**: Most organ-specific codes mapped cleanly to LOINC `in_target` `<Organ> Pathology biopsy report` concepts (`Bone marrow`, `Bone`, `Skin`, `Kidney`, `Cervix`, `Lymph node`, `Liver`, `Muscle`, `Breast`, `Prostate`, and generic `Tissue`).\n- **Target list gap for Colon endoscopy histopathology**: For the four colonoscopy histology rows (`5829`, `5830`, `5839`, `5841`, `5846` — five rows total), no `in_target` Colon pathology/histology concept exists in the candidate list; the exact match `646837` (`Histopathological diagnosis Colon Endoscopy`) has `in_target = FALSE` and was selected as a target gap. Similarly, `648335` (`Histopathological diagnosis Stomach Endoscopy`) is `in_target = FALSE`, though `40768797` (`Stomach Pathology biopsy report`) is `in_target = TRUE` and was preferred for the three gastroscopy histology rows (`5825`, `5840`, `5849`).\n- **Missing organ-specific pathology concepts**: `5826` (`he-pad`, Endomyocardium/Heart) had no Heart pathology/histology candidate and was mapped to generic `40768804` (`Tissue Pathology biopsy report`) with `low` certainty. `5835` (`pl-pad`, Placenta) lacked a `Placenta Pathology biopsy report` candidate and was mapped to `36304070` (`Diagnosis of Placenta`) with `medium` certainty. `5847`/`5848` (`ts-padendo`, Endometrium) lacked a non-cancer Endometrium pathology report and were mapped to `40768796` (`Uterus Pathology biopsy report`).\n- **Unit quirk**: Rows `5847` and `5850` carry `UNIT = form`, reflecting a Kanta structured-report marker rather than a measurement unit."
+  "reflection": "Most rows in group 134 mapped cleanly: the venous blood gas components (`vb-he-tase,*`), nurse-performed urine dipstick panel and sub-tests (`hoitajienu-*`), `s-desvenl`, `s-enaseul`, `s-ypstu1a`, `u-huseula`, `u-solutsiskem.seul`, and `näköseula` all had clear candidate matches. Two nurse urine dipstick codes (`hoitajienu-eryt-o,kemseul` and `hoitajienu-leuk-o,kemseul`) illustrate a subtle gap between Finnish naming (which names Erythrocytes/Leukocytes) and LOINC dipstick chemistry (`Hemoglobin` and `Leukocyte esterase` by Test strip), because the guessed names (`Erythrocytes/Leukocytes [Presence] in Urine by Test strip`) do not exist in LOINC. Six screening panel rows (`luov.seul.`, `s-ivfseul`, and the four `äit-seul*` variants, representing over 33,000 records) could not be mapped because the candidate list lacks matching donor, IVF, and maternal prenatal infectious disease (HIV/HBV/syphilis) screening panels—returning only newborn screening, Hep B+C panels, generic `Routine prenatal assessment panel`, or out-of-target `Sexually transmitted blood borne infections panel`. Finally, `suffix_meaning` misdecoded `-na` in `vb-he-tase,vb-na` as `Native preparation`."
 }

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,300 +142,210 @@ Here is group 44.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 252,239,060 |
-| 3022096 | Basophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 262,177,290 |
-| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 278,180,760 |
-| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 282,512,310 |
-| 3018418 | pH of Serum or Plasma | LOINC | TRUE | [pH] | 1.000 | 2,714,570 |
-| 3003898 | Round cells [#/volume] in Semen | LOINC | TRUE | 10*9/L | 1.000 | 5,980 |
-| 3011363 | Streptococcus pneumoniae Ag [Presence] in Urine | LOINC | TRUE |  | 1.000 | 153,240 |
-| 3033319 | Streptococcus pyogenes Ag [Presence] in Throat | LOINC | TRUE |  | 1.000 | 993,040 |
-| 21492677 | Synovial fluid analysis panel - Synovial fluid | LOINC | TRUE |  | 1.000 | 0 |
-| 3042602 | Urea [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3039815 | Urea [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3031309 | Prolactin monomeric/Prolactin.total in Serum or Plasma | LOINC | TRUE | % | 0.984 | 3,590 |
-| 3009220 | Epithelial cells.squamous [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.974 | 4,177,890 |
-| 3020297 | Epithelial cells.renal [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.973 | 71,820 |
-| 1092204 | Epithelial cells.squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.969 | 0 |
-| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 0.962 | 361,155,380 |
-| 3040905 | Dermatophagoides sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.956 | 6,820 |
-| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.948 | 613,875,770 |
-| 3014584 | Bordetella pertussis Ag [Presence] in Specimen | LOINC | TRUE |  | 0.948 | 0 |
-| 3012002 | Dermatophagoides microceras IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.941 | 0 |
-| 3029162 | Epithelial cells.squamous [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.932 | 6,848,910 |
-| 3019249 | Bordetella pertussis Ab [Presence] in Specimen | LOINC | TRUE |  | 0.930 | 2,360 |
-| 3021302 | Basophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.924 | 1,744,760 |
-| 3034104 | Urea nitrogen [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.923 | 133,530 |
-| 3046731 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.922 | 154,750 |
-| 1091469 | Bordetella pertussis DNA [Presence] in Specimen | LOINC | TRUE |  | 0.922 | 0 |
-| 36304353 | Dermatophagoides pteronyssinus recombinant (rDer p) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.922 | 0 |
-| 3030306 | Epithelial cells.non-squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.921 | 33,740 |
-| 3013429 | Basophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.921 | 140,363,950 |
-| 1092420 | Epithelial cells.non-squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.921 | 0 |
-| 36031188 | Dermatophagoides pteronyssinus recombinant (rDer p) 23 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.920 | 0 |
-| 3022164 | Urea nitrogen [Mass/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mg/L | 0.918 | 35,780 |
-| 3029879 | Epithelial cells.squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.915 | 208,750 |
-| 21494265 | Dermatophagoides pteronyssinus native (nDer p) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.913 | 0 |
-| 3001008 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.913 | 11,910,750 |
-| 46236341 | Streptococcus pneumoniae Ag [Presence] in Urine by Rapid immunoassay | LOINC | TRUE |  | 0.913 | 4,040 |
-| 46236724 | Urea [Molar ratio] in Serum or Plasma --post dialysis/pre dialysis | LOINC | TRUE | 1 | 0.912 | 0 |
-| 3009797 | Basophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.911 | 16,728,500 |
-| 3013869 | Basophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.910 | 164,852,120 |
-| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.909 | 0 |
-| 3027651 | Basophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.909 | 5,629,740 |
-| 3022055 | Basophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.908 | 9,500 |
-| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.908 | 1,963,280 |
-| 3004484 | Streptococcus pneumoniae Ag [Presence] in Sputum | LOINC | TRUE |  | 0.908 | 0 |
-| 21491980 | Prolactin monomeric/Prolactin in Serum or Plasma | LOINC | TRUE | % | 0.908 | 0 |
-| 3007625 | Streptococcus pneumoniae Ag [Presence] in Specimen | LOINC | TRUE |  | 0.907 | 7,690 |
-| 3014502 | Neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.906 | 2,658,390 |
-| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.906 | 143,776,910 |
-| 21491660 | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay | LOINC | TRUE |  | 0.904 | 174,950 |
-| 3000850 | Epithelial cells [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.904 | 667,050 |
-| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.903 | 1,890 |
-| 3030548 | Basophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.903 | 1,330,220 |
-| 1092035 | Epithelial cells.squamous [#/area] in Urine by Computer assisted method | LOINC | TRUE | /[HPF] | 0.903 | 0 |
-| 1091888 | Epithelial cells.renal [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.903 | 0 |
-| 3027368 | Neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.902 | 1,878,280 |
-| 3008342 | Neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.901 | 142,440,150 |
-| 42870592 | CBC W Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.901 | 15,180,960 |
-| 3039904 | Epithelial cells.renal [#/volume] in Urine by Computer assisted method | LOINC | TRUE | 10*6/L | 0.896 | 19,440 |
-| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.893 | 0 |
-| 3008051 | Streptococcus pyogenes Ag [Presence] in Specimen | LOINC | TRUE |  | 0.890 | 33,370 |
-| 3014536 | Streptococcus agalactiae Ag [Presence] in Throat | LOINC | TRUE |  | 0.890 | 4,300 |
-| 3023351 | European house dust mite IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.889 | 529,850 |
-| 3008325 | Epithelial cells.squamous [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.888 | 3,252,920 |
-| 3036030 | Mite dust IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.887 | 0 |
-| 3008509 | Bordetella parapertussis Ag [Presence] in Specimen | LOINC | TRUE |  | 0.887 | 0 |
-| 3007023 | Streptococcus pneumoniae Ag [Presence] in Serum | LOINC | TRUE |  | 0.886 | 17,890 |
-| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 3,885,950 |
-| 3017364 | Streptococcus pyogenes Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.886 | 4,280 |
-| 3041957 | Epithelial cells.non-squamous [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.885 | 259,220 |
-| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 18,074,310 |
-| 1091810 | Bordetella parapertussis DNA [Presence] in Specimen | LOINC | TRUE |  | 0.884 | 0 |
-| 3011175 | Bordetella pertussis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.884 | 0 |
-| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.881 | 2,670 |
-| 44787049 | Basophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
-| 647010 | Streptococcus pyogenes Ag [Measurement] in Throat | LOINC | FALSE |  | 0.878 | 0 |
-| 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.878 | 1,329,480 |
-| 3021147 | House dust IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.878 | 143,900 |
-| 1617651 | Dermatophagoides pteronyssinus recombinant (rDer p) 1 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.878 | 0 |
-| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.876 | 2,932,900 |
-| 3021056 | Basophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.876 | 0 |
-| 1092089 | Epithelial cells.squamous [Presence] in Urine | LOINC | TRUE |  | 0.873 | 0 |
-| 3008839 | Basophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.871 | 17,330 |
-| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.871 | 474,580 |
-| 3036780 | American house dust mite IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.870 | 554,860 |
-| 3043203 | Urea [Moles/volume] in Dialysis fluid | LOINC | TRUE | mmol/L | 0.869 | 0 |
-| 1616911 | Urea [Moles/volume] in Dialysis fluid --1 hour specimen | LOINC | TRUE | mmol/L | 0.868 | 0 |
-| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.868 | 237,200 |
-| 1092007 | Epithelial cells.non-squamous [Presence] in Urine | LOINC | TRUE |  | 0.867 | 0 |
-| 3024574 | Basophils/Leukocytes in Specimen by Manual count | LOINC | TRUE | % | 0.866 | 1,900 |
-| 3035933 | Granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.866 | 1,185,480 |
-| 21491865 | Prolactin.dimeric/Prolactin in Serum or Plasma | LOINC | TRUE | % | 0.865 | 0 |
-| 3018094 | Bordetella bronchiseptica Ag [Presence] in Specimen | LOINC | TRUE |  | 0.863 | 0 |
-| 3044105 | Urea [Moles/volume] in Dialysis fluid --2 hour specimen | LOINC | TRUE | mmol/L | 0.863 | 0 |
-| 37171525 | Round cell number concentration in semen | SNOMED | TRUE |  | 0.862 | 0 |
-| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.862 | 18,125,380 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.861 | 375,926,800 |
-| 3032035 | Polymorphonuclear cells/100 leukocytes in Blood | LOINC | FALSE |  | 0.861 | 13,205,110 |
-| 3024641 | Urea nitrogen [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.861 | 1,499,880 |
-| 3032890 | Immature basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.860 | 0 |
-| 3026514 | Neutrophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.860 | 36,630 |
-| 1091537 | Epithelial cells.squamous [Presence] in Urine sediment | LOINC | TRUE |  | 0.859 | 0 |
-| 3053158 | Urea [Moles/volume] in Dialysis fluid --overnight | LOINC | TRUE | mmol/L | 0.859 | 0 |
-| 46235781 | Urea [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.859 | 0 |
-| 3018121 | Streptococcus pyogenes Ag [Presence] in Serum | LOINC | TRUE |  | 0.858 | 0 |
-| 3014390 | Basophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.857 | 9,610 |
-| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.857 | 0 |
-| 3045628 | Bordetella pertussis Ag [Presence] in Nasopharynx | LOINC | TRUE |  | 0.857 | 0 |
-| 3041412 | Epithelial cells.non-squamous [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.856 | 186,910 |
-| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.856 | 0 |
-| 3004053 | ERBB2 gene duplication [Presence] in Tissue by FISH | LOINC | TRUE |  | 0.855 | 7,920 |
-| 3028021 | Bordetella pertussis Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.855 | 1,120 |
-| 3017354 | Segmented neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.854 | 18,073,290 |
-| 3030571 | Basophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.853 | 57,750 |
-| 1091041 | Epithelial cells.non-squamous [Presence] in Urine sediment | LOINC | TRUE |  | 0.853 | 0 |
-| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.852 | 20,710 |
-| 3009873 | Streptococcus pneumoniae Ag [Presence] in Specimen by Latex agglutination | LOINC | TRUE |  | 0.852 | 4,590 |
-| 3023593 | Bordetella pertussis Ab [Presence] in Serum | LOINC | TRUE |  | 0.852 | 0 |
-| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.850 | 0 |
-| 1176420 | Epithelial cells.renal [Presence] in Urine sediment | LOINC | TRUE |  | 0.850 | 54,990 |
-| 21491979 | Prolactin monomeric [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.849 | 0 |
-| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.849 | 0 |
-| 3019947 | Neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.848 | 108,200 |
-| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.848 | 0 |
-| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 5,898,250 |
-| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 255,264,390 |
-| 3041717 | Basophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.846 | 211,920 |
-| 3030902 | Basophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.846 | 0 |
-| 40768825 | Basophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.845 | 0 |
-| 3034933 | Prolactin monomeric [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.845 | 9,380 |
-| 3042062 | Epithelial cells.non-squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.843 | 4,094,730 |
-| 3008561 | Activated protein C resistance [Time Ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.842 | 29,200 |
-| 3014286 | Streptococcus pneumoniae Ag [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.842 | 5,680 |
-| 3015023 | Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.841 | 3,211,370 |
-| 3046825 | Epithelial cells.renal [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.840 | 0 |
-| 3038899 | Granulocytes [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.840 | 0 |
-| 4310943 | Synovial fluid analysis | SNOMED | TRUE |  | 0.838 | 1,750 |
-| 4216481 | Activated protein C ratio (factor V Leiden deficient plasma) | SNOMED | TRUE |  | 0.837 | 0 |
-| 37171541 | Monomeric prolactin/total prolactin ratio in serum | SNOMED | TRUE |  | 0.836 | 0 |
-| 36303442 | Epithelial cells [#/volume] in Urine by Automated | LOINC | TRUE | 10*6/L | 0.835 | 211,150 |
-| 3043138 | Epithelial cells.renal [#/area] in Urine by Computer assisted method | LOINC | TRUE | /[HPF] | 0.833 | 66,010 |
-| 3000606 | Spermatozoa [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.833 | 52,490 |
-| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.831 | 0 |
-| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.830 | 0 |
-| 3036684 | Cells other than spermatozoa [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.830 | 0 |
-| 3012734 | Streptococcus pneumoniae Ag [Presence] in Sputum by Immunofluorescence | LOINC | TRUE |  | 0.829 | 0 |
-| 3002949 | Streptococcus pyogenes Ag [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.829 | 0 |
-| 21491864 | Prolactin.dimeric [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.829 | 0 |
-| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.828 | 3,361,380 |
-| 43533710 | Streptococcus pneumoniae Ag [Presence] in Isolate by Latex agglutination | LOINC | TRUE |  | 0.827 | 0 |
-| 1246792 | Detection of Streptococcus pneumoniae antigen in urine | SNOMED | TRUE |  | 0.826 | 0 |
-| 3015679 | Neutrophils [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.824 | 0 |
-| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.824 | 207,270 |
-| 3004879 | Leukocytes [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.824 | 12,120 |
-| 3038101 | Streptococcus agalactiae Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.823 | 1,560 |
-| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.822 | 0 |
-| 3008919 | Primary Spermatocytes [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.822 | 0 |
-| 40761511 | CBC panel - Blood by Automated count | LOINC | TRUE |  | 0.821 | 5,911,060 |
-| 36304129 | Round cells [Presence] in Semen by Light microscopy | LOINC | TRUE |  | 0.821 | 0 |
-| 43054980 | Round cells [#/volume] in Prostatic fluid by Manual count | LOINC | TRUE | 10*6/L | 0.819 | 0 |
-| 4133682 | Monomeric/total prolactin ratio measurement | SNOMED | TRUE |  | 0.818 | 0 |
-| 4030799 | Blood gases, capillary measurement | SNOMED | TRUE |  | 0.817 | 7,160 |
-| 1091356 | Transitional cells [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.817 | 0 |
-| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.815 | 1,655,540 |
-| 3041994 | Transitional cells [#/volume] in Urine by Computer assisted method | LOINC | TRUE | 10*6/L | 0.814 | 2,080 |
-| 21491863 | Macroprolactin/Prolactin in Serum or Plasma | LOINC | TRUE | % | 0.810 | 0 |
-| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 0.809 | 0 |
-| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.806 | 11,134,140 |
-| 44816752 | ERBB2 gene copy number/nucleus in Tissue by FISH | LOINC | TRUE | 1 | 0.805 | 2,080 |
-| 3022313 | Gas panel - Capillary blood | LOINC | TRUE |  | 0.805 | 554,540 |
-| 3021788 | Differential panel - Synovial fluid | LOINC | TRUE |  | 0.805 | 7,630 |
-| 4260899 | Monomeric prolactin measurement | SNOMED | TRUE |  | 0.797 | 0 |
-| 3040976 | Activated protein C resistance [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.795 | 3,070 |
-| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.795 | 0 |
-| 36660656 | CBC W Differential panel - Stem cell product | LOINC | TRUE |  | 0.788 | 0 |
-| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.787 | 39,847,170 |
-| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.787 | 5,390,340 |
-| 3022200 | Gas and Carbon monoxide panel - Capillary blood | LOINC | TRUE |  | 0.787 | 0 |
-| 3023757 | Gas and Carbon monoxide panel - Venous blood | LOINC | TRUE |  | 0.786 | 0 |
-| 37173171 | APCR (activated protein C resistance) presence in plasma | SNOMED | TRUE |  | 0.786 | 0 |
-| 3004391 | Epithelial cells [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.783 | 139,050 |
-| 1988547 | Superficial transitional cells [#/volume] in Urine sediment by Computer assisted method | LOINC | TRUE | 10*6/L | 0.782 | 0 |
-| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.782 | 0 |
-| 4306426 | Plasma activated protein C resistance | SNOMED | TRUE |  | 0.781 | 0 |
-| 3044941 | Cell count panel - Synovial fluid | LOINC | TRUE |  | 0.778 | 2,680 |
-| 4267144 | Blood gases, venous measurement | SNOMED | TRUE |  | 0.776 | 2,080,280 |
-| 3004268 | Protein electrophoresis panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.775 | 1,280 |
-| 3045777 | Cell count and Differential panel - Synovial fluid | LOINC | TRUE |  | 0.774 | 0 |
-| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.774 | 0 |
-| 3048887 | Activated protein C resistance [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.773 | 0 |
-| 3035851 | Transitional cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.770 | 2,001,330 |
-| 4222561 | Activated protein C resistance assay | SNOMED | TRUE |  | 0.770 | 350,370 |
-| 3039402 | Gas panel - Mixed venous blood | LOINC | TRUE |  | 0.769 | 0 |
-| 40758523 | Protein and Glucose panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.767 | 15,900 |
-| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.766 | 48,240 |
-| 40484161 | Measurement of blood gases in venous cord blood | SNOMED | TRUE |  | 0.763 | 37,530 |
-| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.762 | 5,934,010 |
-| 3044298 | Cell count and Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.761 | 30,610 |
-| 3032627 | TORCH panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.759 | 0 |
-| 3050032 | Hemoglobin distribution width [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.758 | 2,795,540 |
-| 4081838 | Blood gas analysis | SNOMED | TRUE |  | 0.757 | 2,300,850 |
-| 3028788 | Bacterial Ag panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.757 | 0 |
-| 3032386 | ERBB2 gene copy number/Chromosome 17 copy number in Tissue by FISH | LOINC | TRUE |  | 0.756 | 5,900 |
-| 3044290 | Cell count panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.756 | 15,300 |
-| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 0.754 | 3,403,090 |
-| 3016018 | Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.754 | 15,140 |
-| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.752 | 0 |
-| 44816777 | ERBB2 gene (HER2) duplication associated observations panel - Tissue by FISH | LOINC | TRUE |  | 0.752 | 0 |
-| 3042095 | Gas panel - Arterial cord blood | LOINC | TRUE |  | 0.750 | 3,770 |
-| 1617486 | ERBB2 gene duplication in Tumor by FISH | LOINC | TRUE |  | 0.749 | 0 |
-| 4042746 | Blood gas measurement | SNOMED | TRUE |  | 0.748 | 1,095,870 |
-| 4281085 | Red cell distribution width determination | SNOMED | TRUE |  | 0.747 | 59,584,140 |
-| 4057464 | Synovial fluid examination | SNOMED | TRUE |  | 0.746 | 0 |
-| 3032093 | Cytomegalovirus IgG and IgM panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.746 | 0 |
-| 36660602 | Encephalopathy autoimmune Ab panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.745 | 0 |
-| 43055014 | HER2 [Presence] in Tissue by Immunoassay | LOINC | TRUE |  | 0.743 | 0 |
-| 1260014 | Dementia evaluation panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.742 | 0 |
-| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.741 | 684,850 |
-| 3019066 | HER2 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.736 | 9,180 |
-| 40492414 | Measurement of blood gases in mixed venous blood specimen | SNOMED | TRUE |  | 0.732 | 225,280 |
-| 40491344 | Measurement of pH of serum or plasma of fetal blood specimen | SNOMED | TRUE |  | 0.732 | 0 |
-| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.732 | 0 |
-| 3038908 | pH of Blood product unit | LOINC | TRUE | [pH] | 0.730 | 0 |
-| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.730 | 682,320 |
-| 40765802 | TOP2A gene 17q21-22 deletion and duplication mutation analysis [Presence] in Tissue by FISH | LOINC | TRUE |  | 0.729 | 0 |
-| 3029242 | Protein C/Coagulation factor X [Mass Ratio] in Platelet poor plasma | LOINC | TRUE |  | 0.729 | 0 |
-| 40485069 | Measurement of pH of plasma of arterial blood specimen at 37 degrees Celsius | SNOMED | TRUE |  | 0.728 | 0 |
-| 3019474 | Glucose [Mass/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mg/L | 0.727 | 0 |
-| 3041849 | Gas panel - Venous cord blood | LOINC | TRUE |  | 0.727 | 4,140 |
-| 3048571 | Activated protein C resistance panel - Platelet poor plasma | LOINC | TRUE |  | 0.724 | 0 |
-| 3018672 | pH of Body fluid | LOINC | TRUE | [pH] | 0.720 | 3,876,790 |
-| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.720 | 1,537,530 |
-| 3007211 | Activated protein C resistance [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.720 | 9,720 |
-| 3024762 | Glucose [Mass/volume] in Serum or Plasma --8 hours fasting | LOINC | TRUE | mg/L | 0.720 | 437,840 |
-| 3025211 | Glucose [Mass/volume] in Serum or Plasma --10 hours fasting | LOINC | TRUE | mg/L | 0.715 | 82,150 |
-| 1002133 | Osmolality of Serum or Plasma--5 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.714 | 0 |
-| 3002009 | Glucose [Mass/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mg/L | 0.713 | 161,860 |
-| 3019225 | pH of Specimen | LOINC | TRUE | [pH] | 0.713 | 881,140 |
-| 3030171 | Hydrogen ion [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.712 | 0 |
-| 3009482 | Gastrin [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | ng/L | 0.711 | 0 |
-| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.710 | 0 |
-| 1002379 | Osmolality of Serum or Plasma--7 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.709 | 0 |
-| 1002040 | Osmolality of Serum or Plasma--6 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.709 | 0 |
-| 3033146 | HER4 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.707 | 0 |
-| 3034027 | BRCA2 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.705 | 0 |
-| 36304424 | Microbiology CNAMTS panel - Synovial fluid | LOINC | TRUE |  | 0.700 | 0 |
-| 4269727 | Synovial fluid cell count - finding | SNOMED | TRUE |  | 0.679 | 0 |
-| 4018047 | Protein electrophoresis, synovial fluid | SNOMED | TRUE |  | 0.676 | 0 |
-| 3049772 | Pathologist interpretation of Synovial fluid tests | LOINC | TRUE |  | 0.673 | 0 |
-| 40758558 | Short blood count panel - Blood | LOINC | TRUE |  | 0.645 | 0 |
+| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
+| 3027018 | Heart rate | LOINC | TRUE |  | 1.000 | 821,913,490 |
+| 3016502 | Oxygen saturation in Arterial blood | LOINC | TRUE | % | 1.000 | 52,179,580 |
+| 3024928 | Oxygen saturation in Venous blood | LOINC | TRUE |  | 1.000 | 3,100,570 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
+| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
+| 3001894 | Volume of Semen | LOINC | TRUE | mL | 1.000 | 73,370 |
+| 3047671 | Spermatozoa [#/volume] in Semen --post washing | LOINC | TRUE | 10*9/L | 0.986 | 0 |
+| 3001784 | Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma | LOINC | TRUE | % | 0.970 | 2,174,130 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
+| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
+| 3048015 | Spermatozoa [#/volume] in Semen --pre washing | LOINC | TRUE | 10*9/L | 0.959 | 0 |
+| 3042721 | Spermatozoa Motile [#/volume] in Semen --post washing | LOINC | TRUE | 10*9/L | 0.932 | 0 |
+| 3026029 | Penicillin V IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.924 | 74,360 |
+| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
+| 3037297 | Penicillin G IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.918 | 99,370 |
+| 3013101 | Penicillium notatum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.908 | 463,240 |
+| 40762499 | Oxygen saturation in Arterial blood by Pulse oximetry | LOINC | TRUE |  | 0.907 | 430,503,000 |
+| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.905 | 6,953,000 |
+| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
+| 646531 | Influenza virus A and Influenza virus B and SARS coronavirus 2 and Respiratory syncytial virus Ag panel - Nose by Rapid immunoassay | LOINC | FALSE |  | 0.897 | 0 |
+| 3046856 | Respiratory syncytial virus Ag [Presence] in Nose | LOINC | TRUE |  | 0.897 | 13,490 |
+| 43055410 | Prostate Specific Ag Free/Prostate specific Ag.total [Pure mass fraction] in Serum or Plasma | LOINC | TRUE |  | 0.896 | 0 |
+| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.889 | 164,060 |
+| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
+| 40771500 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Immunoassay | LOINC | TRUE |  | 0.887 | 1,320 |
+| 3026868 | Penicillium brevicompactum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 0 |
+| 46236091 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.885 | 0 |
+| 3013004 | Penicillium sp IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.885 | 0 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
+| 43534059 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Rapid immunoassay | LOINC | TRUE |  | 0.884 | 1,340 |
+| 3040432 | Spermatozoa [#/volume] in Semen --post concentration | LOINC | TRUE | 10*9/L | 0.884 | 0 |
+| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.883 | 13,580 |
+| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.883 | 3,940 |
+| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
+| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.881 | 0 |
+| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.879 | 3,540,080 |
+| 3011648 | Oxygen content in Venous blood | LOINC | TRUE | mol/L | 0.878 | 1,080,290 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.878 | 15,852,820 |
+| 37020181 | Influenza virus types A and B panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.877 | 0 |
+| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
+| 3021508 | Respiratory syncytial virus Ag [Presence] in Throat | LOINC | TRUE |  | 0.875 | 0 |
+| 3015666 | Penicillium notatum IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.872 | 1,920 |
+| 3020833 | Penicillium frequentans IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.870 | 0 |
+| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
+| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.870 | 1,380 |
+| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
+| 36031949 | Influenza virus A and B and SARS-CoV+SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.869 | 0 |
+| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
+| 21492987 | Influenza virus A and B Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.867 | 1,550 |
+| 37171537 | Penicilloyl V IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.866 | 0 |
+| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.865 | 2,069,150 |
+| 36033643 | Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.864 | 0 |
+| 46235794 | Respiratory syncytial virus RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.864 | 314,410 |
+| 46234982 | Respiratory syncytial virus A RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.863 | 57,090 |
+| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
+| 37173119 | Penicilloyl G IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.863 | 0 |
+| 40762329 | Prostate Specific Ag Free/Prostate specific Ag.total in Body fluid | LOINC | TRUE | % | 0.861 | 3,770 |
+| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.858 | 118,510 |
+| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.857 | 2,160 |
+| 3001684 | Respiratory syncytial virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.856 | 15,420 |
+| 1175657 | Influenza virus types A and B panel - Tissue by NAA with probe detection | LOINC | TRUE |  | 0.854 | 0 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
+| 1616615 | Piperacillin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.853 | 0 |
+| 37170581 | Penicilloyl V specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.853 | 0 |
+| 37155644 | Penicilloyl G specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.853 | 0 |
+| 646314 | Respiratory syncytial virus Ag [Measurement] in Nasopharynx | LOINC | FALSE |  | 0.853 | 0 |
+| 3005013 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.852 | 1,397,470 |
+| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
+| 649172 | Prostate Specific Ag Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.852 | 0 |
+| 46234983 | Respiratory syncytial virus B RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.850 | 24,090 |
+| 3000606 | Spermatozoa [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.850 | 52,490 |
+| 36304096 | Influenza virus types A and B panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.849 | 0 |
+| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 1616373 | Oxygen saturation in Central venous blood | LOINC | TRUE | % | 0.847 | 0 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.847 | 544,340 |
+| 1616450 | Penicillamine IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.845 | 0 |
+| 3029458 | Influenza virus A+B Ag [Presence] in Nasopharynx | LOINC | TRUE |  | 0.845 | 76,800 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.844 | 2,453,870 |
+| 3038990 | Spermatozoa Motile [#/volume] in Semen --post concentration | LOINC | TRUE | 10*9/L | 0.844 | 0 |
+| 3019448 | Volume of Seminal plasma | LOINC | TRUE | mL | 0.843 | 0 |
+| 36304167 | Respiratory pathogens panel - Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.843 | 0 |
+| 3001138 | Prostate Specific Ag Free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.842 | 109,040 |
+| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.842 | 0 |
+| 3014204 | Oxygen saturation in Venous cord blood | LOINC | TRUE | % | 0.839 | 104,540 |
+| 3018465 | Oxygen saturation in Mixed venous blood | LOINC | TRUE |  | 0.839 | 2,218,670 |
+| 3013502 | Oxygen saturation in Blood | LOINC | TRUE |  | 0.836 | 2,836,020,740 |
+| 40483108 | Venous oxygen saturation | SNOMED | TRUE |  | 0.836 | 0 |
+| 40483579 | Arterial oxygen saturation | SNOMED | TRUE |  | 0.835 | 140,470 |
+| 1469891 | Influenza virus A+B RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.834 | 0 |
+| 40762328 | Prostate Specific Ag Free/Prostate specific Ag.total in Pleural fluid | LOINC | TRUE | % | 0.834 | 0 |
+| 42869600 | Oxygen saturation [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.833 | 32,190 |
+| 3049318 | Spermatozoa Motile/Spermatozoa in Semen --post washing | LOINC | TRUE | % | 0.831 | 0 |
+| 4301868 | Pulse rate | SNOMED | TRUE |  | 0.830 | 402,059,520 |
+| 3966513 | Influenza virus A and Influenza virus B and SARS coronavirus 2 RNA panel - Nose by NAA with non-probe detection | LOINC | TRUE |  | 0.827 | 0 |
+| 646862 | Prostate specific Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.825 | 0 |
+| 3039557 | Volume of Semen--post washing | LOINC | TRUE | mL | 0.823 | 0 |
+| 4268541 | Semen volume - finding | SNOMED | TRUE |  | 0.822 | 0 |
+| 3046524 | Influenza virus A Ag [Presence] in Nasopharynx by Immunoassay | LOINC | TRUE |  | 0.822 | 59,320 |
+| 3044141 | Influenza virus A Ag [Presence] in Nasopharynx | LOINC | TRUE |  | 0.821 | 403,980 |
+| 3041553 | Spermatozoa [#/volume] in Semen --post vasectomy | LOINC | TRUE | 10*6/L | 0.821 | 4,410 |
+| 3036349 | Prostate Specific Ag Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.821 | 7,430 |
+| 3002131 | Prostate specific Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.820 | 73,930 |
+| 3013055 | A Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.820 | 0 |
+| 3017718 | Erythrocyte Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.818 | 57,950 |
+| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.815 | 3,880,820 |
+| 42869607 | Oxygen saturation [Pure mass fraction] in Arterial blood | LOINC | TRUE | % | 0.813 | 417,580 |
+| 3016608 | B Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.812 | 0 |
+| 46236055 | Erythropoietin (EPO) Ab [Presence] in Serum | LOINC | TRUE |  | 0.809 | 0 |
+| 4055560 | Semen volume measurement | SNOMED | TRUE |  | 0.809 | 0 |
+| 3014295 | Oxygen saturation in Arterial cord blood | LOINC | TRUE | % | 0.807 | 248,660 |
+| 21491816 | Respiratory pathogens DNA and RNA panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.806 | 1,550 |
+| 3964669 | Hr^s Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.806 | 0 |
+| 3018291 | Platelet Ab [Presence] in Serum | LOINC | TRUE |  | 0.804 | 12,370 |
+| 3965130 | Hr^B Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.803 | 0 |
+| 3016598 | A1 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.802 | 0 |
+| 46236739 | Respiratory pathogens DNA and RNA 14 panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.802 | 1,260 |
+| 46235796 | Respiratory pathogens DNA and RNA 4 panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.801 | 0 |
+| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
+| 3003351 | S Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.797 | 2,280 |
+| 21493328 | Respiratory pathogens DNA and RNA panel - Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.797 | 0 |
+| 3026986 | P1 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.796 | 2,420 |
+| 40481601 | Resting heart rate | SNOMED | TRUE |  | 0.792 | 0 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
+| 36032352 | SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.790 | 0 |
+| 3016846 | Oxygen content in Mixed venous blood | LOINC | TRUE | mol/L | 0.788 | 55,160 |
+| 3966282 | SARS coronavirus 2 and Respiratory syncytial virus Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.786 | 0 |
+| 36303977 | Respiratory pathogens panel - Throat by Immunofluorescence | LOINC | TRUE |  | 0.786 | 0 |
+| 3019230 | Fractional oxyhemoglobin in Venous blood | LOINC | TRUE | % | 0.783 | 855,820 |
+| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
+| 40760554 | Volume of Semen--post concentration | LOINC | TRUE | mL | 0.778 | 0 |
+| 40762508 | Oxygen saturation in Arterial blood by Pulse oximetry --resting | LOINC | TRUE |  | 0.774 | 0 |
+| 3041348 | Volume of Semen--pre washing | LOINC | TRUE | mL | 0.774 | 0 |
+| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.773 | 30,240,600 |
+| 4178181 | Heart rate response | SNOMED | TRUE |  | 0.769 | 0 |
+| 40762501 | Oxygen saturation in Arterial blood by Pulse oximetry --on room air | LOINC | TRUE |  | 0.769 | 0 |
+| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
+| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
+| 21493693 | Estimated Non-liquefied volume [Volume Fraction] in Semen | LOINC | TRUE | % | 0.757 | 0 |
+| 43055243 | Volume of Prostatic fluid | LOINC | TRUE | mL | 0.755 | 0 |
+| 3013901 | Heart rate 1 hour | LOINC | TRUE |  | 0.755 | 0 |
+| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
+| 3040891 | Heart rate --resting | LOINC | TRUE |  | 0.754 | 0 |
+| 3000996 | Heart rate method | LOINC | TRUE |  | 0.746 | 0 |
+| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
+| 3022318 | Heart rate rhythm | LOINC | TRUE |  | 0.734 | 2,673,820 |
+| 3015006 | Heart rate 10 hour | LOINC | TRUE |  | 0.732 | 0 |
+| 3015149 | Testosterone [Mass/volume] in Semen | LOINC | TRUE | ng/L | 0.732 | 0 |
+| 645983 | Clonal frequency in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.730 | 0 |
+| 3966397 | Mean heart rate | LOINC | TRUE |  | 0.726 | 0 |
+| 3051038 | Chromosome [Identifier] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.700 | 20,870 |
+| 3017312 | HC gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.694 | 2,600 |
+| 648776 | Combined humoral and cell-mediated immunodeficiency multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.693 | 0 |
+| 3964788 | Bone marrow transplant chimerism panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.686 | 0 |
+| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
+| 645338 | Gene mutations present/reference genome sequence in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.680 | 0 |
+| 3050645 | TCRB and HC gene rearrangements in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.680 | 0 |
+| 1091656 | Hereditary multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.679 | 0 |
+| 3029298 | HC gene rearrangements in Blood or Tissue by Molecular genetics method Narrative | LOINC | TRUE |  | 0.678 | 47,490 |
+| 3037009 | MLL gene rearrangements in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.670 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1989 | -pyör.s. | e6/ml | e6/ml | 1651 | 1201 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.3, 1.9, 3.3] |  | N[764] |  |  |  |  |  | Round cells [#/volume] in Semen |
-| 1990 | ab-vkperus |  |  | 2759 | 1392 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas panel - Arterial blood |
-| 1991 | b-neu | % | % | 2479 | 1037 | 40% | name+unit+values | 0 | [40, 46, 50, 54, 57, 60, 63, 67, 72] | AF[41,81] AM[41,81] MF[41,81] | A[360] |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood |
-| 1992 | b-neu | e9/l | e9/l | 3653 | 1173 | 60% | name+unit+values | 0 | [1.97, 2.44, 2.8, 3.17, 3.58, 4.02, 4.61, 5.53, 6.91] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] | A[531] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 1993 | b-perusverenkuva |  |  | 95461 | 17266 | 100% | name | 100 |  |  | N[1163] |  |  |  | Blood |  | CBC panel - Blood |
-| 1994 | b-pvk | % | % | 1067 | 687 | 0% | name+unit+values | 0 | [13, 13, 13, 13, 14, 14, 14, 15, 42] | AF[,15] AM[,14] | N[90];H[51] |  | B -Perusverenkuva |  | Blood |  | Erythrocyte distribution width [Ratio] in Blood |
-| 1995 | b-pvk |  |  | 1119310 | 97290 | 100% | name | 100 |  |  | N[27831];A[22] | POS <1% | B -Perusverenkuva |  | Blood |  | CBC panel - Blood |
-| 1996 | b-tvk | % | % | 787 | 538 | 0% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 1, 3, 40] | AF[0,1] AM[0,1] | N[579];A[23];H[13] |  | B -Täydellinen verenkuva |  | Blood |  | Basophils/100 leukocytes in Blood |
-| 1997 | b-tvk | e9/l | e9/l | 637 | 491 | 0% | name+unit+values | 0 | [0.02, 0.03, 0.03, 0.04, 0.04, 0.05, 0.06, 0.07, 0.12] | AF[0.01,0.09] AM[0.01,0.09] | N[535];A[28] |  | B -Täydellinen verenkuva |  | Blood |  | Basophils [#/volume] in Blood |
-| 1998 | b-tvk |  |  | 495921 | 104983 | 100% | name | 100 |  |  | N[26764];A[23] |  | B -Täydellinen verenkuva |  | Blood |  | CBC W Differential panel - Blood |
-| 1999 | b-täydellinenverenkuva |  |  | 39891 | 12432 | 100% | name | 100 |  |  | N[149] |  |  |  | Blood |  | CBC W Differential panel - Blood |
-| 2000 | b.pertus |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Bordetella pertussis [Presence] in Specimen |
-| 2001 | cb-vkperus |  |  | 1032 | 412 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Blood gas panel - Capillary blood |
-| 2002 | d.pteronys |  |  | 603 | 574 | 82% | name+values | 80.43 | [0.35, 0.48, 0.54, 0.82, 1.2, 1.79, 2.77, 4.21, 11.1] | AF[,0.35] AM[,0.35] | N[10];A[104] | BELOW 80% |  |  |  |  | Dermatophagoides pteronyssinus IgE Ab [Units/volume] in Serum |
-| 2003 | li-perust |  |  | 2389 | 1710 | 100% | name | 100 |  |  | N[7] |  |  |  | Cerebrospinal fluid |  | Cerebral spinal fluid analysis panel - Cerebral spinal fluid |
-| 2004 | p-apcres. | form | form | 3154 | 2854 | 99% | name+unit+values | 0 | [2.5, 2.7, 2.8, 2.9, 2.9, 3, 3, 3.1, 3.2] | AF[2.2,] AM[2.2,] MF[2.2,] MM[2.2,] | N[322];A[163];L[31];H[35] |  |  |  | Plasma |  | Activated protein C resistance [Ratio] in Plasma |
-| 2005 | p-posturea | mmol/l | mmol/l | 1584 | 157 | 92% | name+unit+values | 0.06 | [2.6, 3.2, 3.7, 4.3, 4.8, 5.4, 6.1, 6.8, 8.1] |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
-| 2006 | p-preurea | mmol/l | mmol/l | 2928 | 178 | 90% | name+unit+values | 0 | [11.6, 13.4, 14.9, 16.4, 17.7, 19, 20.4, 22.2, 24.9] |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
-| 2007 | paastoseeruminph |  |  | 2310 | 998 | 100% | name+values | 0.22 | [7.35, 7.37, 7.39, 7.4, 7.41, 7.42, 7.43, 7.44, 7.45] |  | N[8] |  |  |  |  |  | pH of Serum or Plasma --fasting |
-| 2008 | perus-s |  |  | 1124 | 514 | 100% | name | 100 |  |  |  |  |  |  |  | Stimulation, stimulated |  |
-| 2009 | ps-nieluag |  |  | 2330 | 2108 | 100% | name | 100 |  |  |  | NEG 4% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat |
-| 2010 | pt-erist |  |  | 1541 | 953 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 2011 | s-prlrec | % | % | 2667 | 1878 | 96% | name+unit+values | 0.04 | [63, 69, 71, 74, 76, 77, 79, 82, 86] | AF[60,] | N[613] |  |  |  | Serum |  | Prolactin.monomeric/Prolactin.total in Serum or Plasma |
-| 2012 | s-seer.tip |  |  | 702 | 40 | 100% | name | 100 |  |  | N[139] |  |  |  | Serum |  |  |
-| 2013 | s-seerumi |  |  | 867 | 597 | 100% | name | 100 |  |  | N[166] |  |  |  | Serum |  |  |
-| 2014 | s-seerumn |  |  | 947 | 564 | 100% | name | 100 |  |  | N[200] |  |  |  | Serum |  |  |
-| 2015 | seeruminph | 1 | 1 | 1027 | 687 | 82% | name+unit+values | 0 | [7.34, 7.36, 7.37, 7.38, 7.39, 7.4, 7.41, 7.43, 7.45] |  |  |  |  |  |  |  | pH of Serum or Plasma |
-| 2016 | sp-pesu |  |  | 1185 | 622 | 100% | name | 100 |  |  |  |  |  |  | Sperm / semen |  |  |
-| 2017 | sy-perust |  |  | 1367 | 1076 | 100% | name | 100 |  |  | N[25] |  |  |  | Synovial fluid |  | Synovial fluid analysis panel - Synovial fluid |
-| 2018 | ts-hercish |  |  | 1828 | 1638 | 100% | name | 100 |  |  | N[12] |  |  |  | Tissue |  | ERBB2 gene [Presence] in Tissue by CISH |
-| 2019 | täydellinenverenkuva |  |  | 21183 | 4480 | 100% | name | 100 |  |  | N[1040] |  |  |  |  |  | CBC W Differential panel - Blood |
-| 2020 | u-levyep | e6/l | e6/l | 235415 | 74712 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0.6, 1, 2, 4, 10] | AF[,10] AM[,10] MF[,10] MM[,10] | N[139283];A[6803];H[16371] |  |  |  | Urine |  | Epithelial cells.squamous [#/volume] in Urine |
-| 2021 | u-levyep |  |  | 11335 | 8478 | 5% | name | 100 |  | AF[,10] AM[,10] MF[,10] | N[2793];A[155];H[797] | ABOVE 8%, BELOW <1% |  |  | Urine |  | Epithelial cells.squamous [#/volume] in Urine |
-| 2022 | u-levyepi | u/field | u/field | 1272 | 519 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 1, 2] |  |  |  |  |  | Urine |  | Epithelial cells.squamous [#/area] in Urine sediment by Light microscopy |
-| 2023 | u-pien.ep | e6/l | e6/l | 1002 | 851 | 95% | name+unit+values | 0 | [0, 0.1, 0.2, 0.4, 0.5, 0.8, 1.1, 1.7, 3.1] |  | H[7] |  |  |  | Urine |  | Epithelial cells.non-squamous [#/volume] in Urine |
-| 2024 | u-pienep | e6/l | e6/l | 218798 | 69568 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 2, 4] | AF[,10] AM[,10] MF[,10] MM[,10] | N[149885];A[5046];H[4060] |  |  |  | Urine |  | Epithelial cells.non-squamous [#/volume] in Urine |
-| 2025 | u-pienep |  |  | 10036 | 7523 | 4% | name | 100 |  | AF[,10] AM[,1] | N[2804];A[6];H[38] | ABOVE <1%, BELOW <1% |  |  | Urine |  | Epithelial cells.non-squamous [#/volume] in Urine |
-| 2026 | u-pneuag |  |  | 2059 | 1665 | 100% | name | 100 |  |  | A[118] | POS 6%, NEG 94% |  |  | Urine |  | Streptococcus pneumoniae Ag [Presence] in Urine |
-| 2027 | u-tub.ep |  |  | 2024 | 585 | 94% | name | 100 |  |  | N[2024] |  |  |  | Urine |  | Epithelial cells.renal [#/volume] in Urine |
-| 2028 | u-överg.ep |  |  | 2027 | 587 | 94% | name | 100 |  |  | N[2027] |  |  |  | Urine |  | Epithelial cells.transitional [#/volume] in Urine |
-| 2029 | vb-vkperus |  |  | 5512 | 1334 | 100% | name | 100 |  |  | A[3497] |  |  |  | Venous blood |  | Blood gas panel - Venous blood |
-| 2030 | zb-vkperus |  |  | 3759 | 607 | 100% | name | 100 |  |  |  |  |  |  | Central blood |  | Blood gas panel - Central venous blood |
+| 2010 | -pes.jäl | e6/ml | e6/ml | 1487 | 716 | 91% | name+unit+values | 0 | [0.9, 1.8, 2.5, 3.1, 3.9, 4.6, 6.5, 14, 26] |  | N[754] |  |  |  |  |  | Spermatozoa [#/volume] in Semen --post wash |
+| 2011 | -pes.jäl |  |  | 141 | 106 | 9% | name | 100 |  |  | N[70] | BELOW 50% |  |  |  |  | Spermatozoa [#/volume] in Semen --post wash |
+| 2012 | -pes.til | ml | ml | 1411 | 688 | 100% | name+unit+values | 0 | [1, 1.5, 2, 2, 2.5, 3, 3, 3.5, 4.5] |  | N[796] |  |  |  |  |  | Volume of Semen |
+| 2013 | -psvs |  |  | 161 | 84 | 100% | name | 100 |  |  |  |  |  |  |  |  | Erythrocyte Ab [Presence] in Serum or Plasma |
+| 2014 | -punavs2 |  |  | 348 | 149 | 100% | name | 100 |  |  |  |  |  |  |  |  | Erythrocyte Ab [Presence] in Serum or Plasma |
+| 2015 | ab-vka-o2s |  |  | 153 | 97 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Oxygen saturation in Arterial blood |
+| 2016 | b-pcr-kim |  |  | 378 | 102 | 100% | name | 100 |  |  | N[233] |  |  |  | Blood |  | Chimerism in Blood by Molecular genetics method |
+| 2017 | bpdna-os |  |  | 292 | 281 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2018 | bpplasm-os |  |  | 288 | 279 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2019 | bpserum-os |  |  | 289 | 280 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2020 | crppäiv.aikana | mg/l | mg/l | 169 | 99 | 74% | name+unit+values | 0 | [4, 7, 8, 14, 20, 26, 43, 64, 126] |  |  |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
+| 2021 | np-pinfrsv |  |  | 4505 | 3272 | 100% | name | 100 |  |  | A[515] |  |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus panel - Nasopharynx |
+| 2022 | np-pkorsi |  |  | 11509 | 7315 | 100% | name | 100 |  |  | A[1483] |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus panel - Nasopharynx |
+| 2023 | np-päivinf |  |  | 1290 | 1025 | 100% | name | 100 |  |  | A[207] |  |  |  |  |  | Influenza virus A and B panel - Nasopharynx |
+| 2024 | np-päivrsv |  |  | 131 | 119 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory syncytial virus [Presence] in Nasopharynx |
+| 2025 | np-respiag |  |  | 123 | 117 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory virus Ag panel - Nasopharynx |
+| 2026 | np-resplaajasiscv19ag |  |  | 125 | 122 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory virus and SARS-CoV-2 Ag panel - Nasopharynx |
+| 2027 | p-k-ses | mmol/l | mmol/l | 571 | 149 | 97% | name+unit+values | 0 | [3.5, 3.7, 3.9, 4, 4.2, 4.3, 4.5, 4.7, 5.26] |  | A[136] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
+| 2028 | p-na-ses | mmol/l | mmol/l | 454 | 141 | 97% | name+unit+values | 0 | [134, 135.3, 137, 138, 139, 140, 141, 143, 144] |  | A[155] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
+| 2029 | penicilg |  |  | 184 | 181 | 100% | name | 100 |  |  |  | BELOW 100% |  |  |  |  | Penicilloyl G IgE Ab [Units/volume] in Serum |
+| 2030 | penicilv |  |  | 182 | 179 | 100% | name | 100 |  |  |  | BELOW 100% |  |  |  |  | Penicilloyl V IgE Ab [Units/volume] in Serum |
+| 2031 | psa-v/psa | % | % | 39227 | 10627 | 81% | name+unit+values | 0 | [8.8, 11.5, 13.9, 16.2, 18.4, 20.8, 23.6, 27.1, 32.7] | AM[15,] | N[245];L[829] |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 2032 | psa-v/psa |  |  | 9357 | 6400 | 19% | name | 100 |  | AM[15,] | N[6];A[95];L[9192] |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 2033 | psa-v/psa-suhde | % | % | 4077 | 2481 | 45% | name+unit+values | 0 | [10, 13, 15.1, 18, 20, 23, 25.2, 29, 35] | AM[15,] | N[1461];L[324] |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 2034 | psa-v/psa-suhde |  |  | 5032 | 3949 | 55% | name | 100 |  |  |  |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
+| 2035 | pt-pha-avs |  |  | 122 | 111 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 2036 | pt-pol-as |  |  | 1168 | 1120 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 2037 | pt-pol-eil |  |  | 1312 | 1235 | 100% | name | 100 |  |  | N[258] |  |  |  | Patient |  |  |
+| 2038 | pt-pulssi | times/min | times/min | 114 | 104 | 80% | name+unit+values | 0 | [56, 62, 65, 69, 70, 73, 75, 78, 88] |  |  |  |  |  | Patient |  | Heart rate |
+| 2039 | pulssi | form | form | 1324 | 1181 | 86% | name+unit+values | 0 | [56, 60, 63, 66, 69, 73, 76, 81, 88] |  |  |  |  |  |  |  | Heart rate |
+| 2040 | pulssi |  |  | 212 | 210 | 14% | name | 73.58 |  |  |  |  |  |  |  |  | Heart rate |
+| 2041 | pvlisäm |  |  | 1267 | 500 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2042 | s-prkäsit |  |  | 767 | 217 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 2043 | u-seul-os |  |  | 186 | 120 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
+| 2044 | vb-vka-o2s |  |  | 718 | 85 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Oxygen saturation in Venous blood |
 

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,29 +158,48 @@ Here is group 113 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5069 | -esblvi |  |  | 2661 | 1256 | 100% | name | 100 |  |  | N[713];A[57] | NEG 2% | -Bakteeri, laajakirjoista beta-laktamaasia tuottava, viljely |  |  |  |
-| 5070 | -lisämaksukiireellisenäpyydetyllenäytteelle |  |  | 801 | 721 | 100% | name | 100 |  |  | N[177] |  |  |  |  |  |
-| 5071 | -lisävastaus2laskutuskuitatullenäytteelle |  |  | 641 | 604 | 100% | name | 100 |  |  | N[135] |  |  |  |  |  |
-| 5072 | -lisävastauslaskutuskuitatullenäytteelle |  |  | 4384 | 3523 | 100% | name | 100 |  |  | N[880] |  |  |  |  |  |
-| 5073 | -mdrsvi |  |  | 5345 | 2555 | 100% | name | 100 |  |  | N[1105];A[81] | NEG 23% | -Moniresistentit gramnegatiiviset sauvat, viljely |  |  |  |
-| 5074 | -vrevi |  |  | 11412 | 4120 | 100% | name | 100 |  |  | N[370];A[35] | NEG 12% | -Enterokokki, vankomysiiniresistentti, viljely |  |  |  |
-| 5075 | b-morfo |  |  | 5181 | 4507 | 97% | name | 100 |  |  | N[677];A[30] |  | B -Solujen morfologinen tarkastelu |  | Blood |  |
-| 5076 | b-trombot |  |  | 1568 | 1458 | 100% | name | 100 |  |  | N[19] |  | B -Tromboositaipumuksen selvittely |  | Blood |  |
-| 5077 | lisävastauslaskutuskuitatullenäytteelle |  |  | 544 | 524 | 100% | name | 100 |  |  | N[100] |  |  |  |  |  |
-| 5078 | p-trombot |  |  | 8368 | 7029 | 100% | name | 100 |  |  | N[1820];A[12] |  | P -Tromboositaipumuksen selvittely |  | Plasma |  |
-| 5079 | p-vuotot |  |  | 2132 | 1716 | 100% | name | 100 |  |  | N[329] |  | P -Vuototaipumuksen selvittely |  | Plasma |  |
-| 5080 | pt-meeting |  |  | 13276 | 10531 | 100% | name | 100 |  |  | N[1017];A[36];AA[2761] |  | Pt-Potilastapauksen kliinispatologinen käsittely |  | Patient |  |
-| 5081 | pt-näytteensaapuminenjakäsittely |  |  | 1323 | 731 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 5082 | u-bakteeri,virtsanäytteenjatkoviljely |  |  | 6177 | 2860 | 100% | name | 100 |  |  |  | NEG 5% |  |  | Urine |  |
-| 5083 | u-bakteeriviljely,seulottunäyte,jatkoviljely |  |  | 759 | 272 | 100% | name | 100 |  |  | A[440] |  |  |  | Urine |  |
-| 5084 | u-partikkelienperuslaskenta,koneellinen |  |  | 16093 | 6866 | 100% | name | 100 |  |  | N[389] |  |  |  | Urine |  |
-| 5085 | virtsanalb/kreasuhde | mg/mmol | mg/mmol | 6300 | 4828 | 65% | name+unit+values | 0 | [0.4, 0.5, 0.7, 0.9, 1.2, 1.7, 2.7, 4.7, 10.9] | AF[0,3] AM[0,3] | N[4571];H[1729] |  |  |  |  |  |
-| 5086 | virtsanalb/kreasuhde |  |  | 3329 | 2825 | 35% | name | 100 |  |  |  |  |  |  |  |  |
-| 5087 | virtsanbakteeriviljely |  |  | 13498 | 6448 | 100% | name | 100 |  |  | N[10];A[318] | NEG 37% |  |  |  |  |
-| 5088 | virtsanbakteeriviljely,erikoisviljely |  |  | 540 | 335 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  |
-| 5089 | virtsanpartikkelienlaskenta(solut) |  |  | 3892 | 1779 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5090 | virtsanpartikkelienperuslaskenta |  |  | 10265 | 3293 | 100% | name | 100 |  |  | N[34] |  |  |  |  |  |
-| 5091 | virtsansolujenhl7-siirtoon | e6/l | e6/l | 5530 | 3080 | 94% | name+unit+values | 0 | [0.1, 0.3, 0.6, 0.9, 1.3, 2.1, 3.3, 5.9, 12.6] | AF[0,10] AM[0,10] MM[0,10] | N[1911];A[618];H[472] |  |  |  |  |  |
-| 5092 | vrevi |  |  | 5662 | 1930 | 100% | name | 100 |  |  |  | NEG 2% |  | -Enterokokki, vankomysiiniresistentti, viljely |  |  |
-| 5093 | ysköksenkolonisaatioviljely |  |  | 863 | 502 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5078 | -fidd-vt |  |  | 110 | 85 | 100% | name+values | 6.36 | [0.14, 0.2, 0.23, 0.28, 0.33, 0.43, 0.54, 0.82, 1.5] |  | A[23] |  |  |  |  |  |
+| 5079 | b-fidd | mg/l | mg/l | 1820 | 1414 | 82% | name+unit+values | 0.16 | [0.16, 0.2, 0.25, 0.3, 0.37, 0.47, 0.59, 0.8, 1.4] | AF[0,0.5] AM[0,0.49] | N[898];A[525];H[133] |  | B -Fibriinin D-dimeerit |  | Blood |  |
+| 5080 | b-fidd |  |  | 391 | 330 | 18% | name+values | 39.64 | [0.17, 0.24, 0.31, 0.38, 0.47, 0.6, 0.85, 1.1, 1.98] | AF[0,0.5] AM[0,0.5] | N[73];A[100] | NEG 3%, ABOVE 9%, BELOW 25% | B -Fibriinin D-dimeerit |  | Blood |  |
+| 5081 | b-fidd-o | mg/l | mg/l | 814 | 627 | 67% | name+unit+values | 0 | [0.16, 0.21, 0.27, 0.32, 0.4, 0.5, 0.62, 0.9, 1.51] | AF[0.1,0.5] AM[0.1,0.5] | N[342];A[64];H[208] |  |  | Fibriinin D-dimeerit (kval) | Blood | Qualitative test (also semi-quantitative) |
+| 5082 | b-fidd-o |  |  | 392 | 343 | 33% | name+values | 32.91 | [0.1, 0.2, 0.3, 0.35, 0.45, 0.56, 0.7, 0.9, 1.77] | AF[0,0.4] AM[0,0.4] | N[124];H[73] | ABOVE 4%, BELOW 20% |  | Fibriinin D-dimeerit (kval) | Blood | Qualitative test (also semi-quantitative) |
+| 5083 | b-fidd-vt | mg/l | mg/l | 2438 | 2239 | 73% | name+unit+values | 0.12 | [0.13, 0.16, 0.2, 0.23, 0.28, 0.33, 0.4, 0.53, 0.89] | AF[,0.5] AM[,0.5] | N[1862];A[16];H[539] |  | B -Fibriinin D-dimeerit, vieritutkimus |  | Blood |  |
+| 5084 | b-fidd-vt |  |  | 922 | 852 | 27% | name+values | 63.99 | [0.18, 0.25, 0.31, 0.37, 0.45, 0.58, 0.77, 1.08, 1.82] | AF[,0.5] AM[,0.5] | N[407];A[66];H[34] | ABOVE 5%, BELOW 57% | B -Fibriinin D-dimeerit, vieritutkimus |  | Blood |  |
+| 5085 | b-inrvieri |  |  | 978 | 41 | 100% | name | 0.31 |  |  |  |  |  |  | Blood |  |
+| 5086 | crp-vieri |  |  | 1762 | 505 | 100% | name+values | 35.58 | [6, 8, 10, 15, 21, 30, 42, 64, 103] | AF[0,10] | N[955];H[807] | ABOVE <1%, BELOW 35% |  |  |  |  |
+| 5087 | crpvieri | mg/l | mg/l | 4902 | 2452 | 61% | name+unit+values | 0 | [4, 6, 10, 14, 20, 28, 42, 62, 94] |  |  |  |  |  |  |  |
+| 5088 | crpvieri |  |  | 3096 | 1956 | 39% | name+values | 82.27 | [1.3, 1.7, 2.3, 3.1, 4.1, 5.4, 7.2, 9, 24] |  |  | ABOVE 3%, BELOW 79% |  |  |  |  |
+| 5089 | cv19vieri |  |  | 1789 | 1281 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
+| 5090 | ekgvieri |  |  | 429 | 346 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5091 | fibriinind-dimeerit,pikatesti,veri | mg/l | mg/l | 281 | 258 | 83% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 0.8, 1.2] |  | A[92] |  |  |  |  |  |
+| 5092 | hba1c-vieri | mmol/mol | mmol/mol | 111 | 65 | 100% | name+unit+values | 0 | [38, 41, 43, 48, 51, 54, 59, 64, 77] | AF[20,42] AM[20,42] | N[31];H[80] |  |  |  |  |  |
+| 5093 | hba1cvieri | % | % | 243 | 126 | 19% | name+unit+values | 0 | [5.6, 5.8, 6.1, 6.3, 6.6, 6.9, 7.4, 7.8, 8.3] |  |  |  |  |  |  |  |
+| 5094 | hba1cvieri | mmol/mol | mmol/mol | 593 | 293 | 46% | name+unit+values | 0 | [38, 42, 44, 47, 50, 54, 59, 64, 72] |  |  |  |  |  |  |  |
+| 5095 | hba1cvieri |  |  | 467 | 213 | 36% | name | 96.79 |  |  |  |  |  |  |  |  |
+| 5096 | hbvieri | g/l | g/l | 1634 | 1035 | 98% | name+unit+values | 0.06 | [96, 106, 114, 120, 125, 130, 135, 141, 149] |  |  |  |  |  |  |  |
+| 5097 | inr-vieri |  |  | 8661 | 209 | 100% | name+values | 0.31 | [1.8, 2, 2.2, 2.3, 2.4, 2.6, 2.8, 3, 3.4] | AF[0.8,3.5] AM[0.8,3.5] | N[7305];L[21];H[513] |  |  |  |  |  |
+| 5098 | inrvieri | inr | inr | 1325 | 69 | 96% | name+unit+values | 0.08 | [1.8, 2, 2.2, 2.3, 2.4, 2.5, 2.7, 2.9, 3.3] |  |  |  |  |  |  |  |
+| 5099 | multistix-vieri,alb |  |  | 136 | 98 | 100% | name | 100 |  |  |  | POS 37%, NEG 63% |  |  |  |  |
+| 5100 | multistix-vieri,eryt |  |  | 137 | 98 | 100% | name | 100 |  |  |  | POS 48%, NEG 52% |  |  |  |  |
+| 5101 | multistix-vieri,gluk |  |  | 136 | 98 | 100% | name | 100 |  |  |  | POS 15%, NEG 85% |  |  |  |  |
+| 5102 | multistix-vieri,keto |  |  | 136 | 98 | 100% | name | 100 |  |  |  | POS 10%, NEG 90% |  |  |  |  |
+| 5103 | multistix-vieri,leuk |  |  | 137 | 98 | 100% | name | 100 |  |  |  | POS 39%, NEG 61% |  |  |  |  |
+| 5104 | multistix-vieri,nitr |  |  | 137 | 98 | 100% | name | 100 |  |  |  | POS 13%, NEG 87% |  |  |  |  |
+| 5105 | multistix-vieri,ph |  |  | 134 | 97 | 100% | name+values | 1.49 | [5, 5, 5, 6, 6, 6, 6, 6.5, 7] |  |  |  |  |  |  |  |
+| 5106 | na-hepveri |  |  | 102 | 83 | 100% | name | 100 |  |  |  |  |  |  | Nail |  |
+| 5107 | p-fibriinidimeerit | mg/l | mg/l | 591 | 536 | 91% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.4, 0.5, 0.7, 0.9, 1.4, 2.3] | AF[0,0.5] AM[0,0.5] | N[317];H[274] |  |  |  | Plasma |  |
+| 5108 | p-fibriinind-dimeerit | mg/l | mg/l | 1586 | 1358 | 86% | name+unit+values | 0.19 | [0.3, 0.3, 0.4, 0.6, 0.7, 0.9, 1.3, 1.9, 3.8] | AF[,0.5] AM[,0.5] | N[22];A[1021];H[16] |  |  |  | Plasma |  |
+| 5109 | p-fibriinind-dimeerit |  |  | 250 | 234 | 14% | name | 100 |  | AF[0,0.5] AM[,0.5] | N[14] | BELOW 91% |  |  | Plasma |  |
+| 5110 | p-fibriinind-dimeerit,laskimon.vierit.lab:ssa | mg/l | mg/l | 127 | 105 | 93% | name+unit+values | 0 | [0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 0.8, 1.1, 1.9] |  | H[61] |  |  |  | Plasma |  |
+| 5111 | p-fibriinind-dimeeritpika,hoitoyksiköt | mg/l | mg/l | 120 | 118 | 58% | name+unit+values | 0 | [0.16, 0.22, 0.3, 0.34, 0.38, 0.45, 0.66, 0.87, 1.22] |  | H[45] |  |  |  | Plasma |  |
+| 5112 | p-fidd | mg/l | mg/l | 135920 | 75985 | 81% | name+unit+values | 0.52 | [0.22, 0.3, 0.4, 0.53, 0.7, 1, 1.4, 2.1, 4.3] | AF[0,0.5] AM[0,0.5] MF[,0.5] MM[,0.5] | N[14555];A[48914];AA[14];H[35105];HH[242] |  | P -Fibriinin D-dimeerit |  | Plasma |  |
+| 5113 | p-fidd |  |  | 30907 | 23342 | 19% | name | 100 |  | AF[0,0.5] AM[0,0.5] MF[,0.5] MM[,0.5] | N[7782];A[903];AA[18];L[8];H[118];HH[9] | POS <1%, NEG 2%, ABOVE 2%, BELOW 90% | P -Fibriinin D-dimeerit |  | Plasma |  |
+| 5114 | p-fidd-o | mg/l | mg/l | 13715 | 11102 | 82% | name+unit+values | 0 | [0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.4, 0.6, 1] | AF[0,0.5] AM[0,0.5] | N[1006];A[291];H[2580] |  | P -Fibriinin D-dimeerit (kval) |  | Plasma | Qualitative test (also semi-quantitative) |
+| 5115 | p-fidd-o |  |  | 2981 | 2625 | 18% | name+values | 77.52 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.7, 0.9, 1.6] | AF[,0.5] AM[,0.5] | N[59];A[48];H[265] | POS 1%, NEG 4%, ABOVE 4%, BELOW 61% | P -Fibriinin D-dimeerit (kval) |  | Plasma | Qualitative test (also semi-quantitative) |
+| 5116 | p-fidd-vt | mg/l | mg/l | 624 | 504 | 71% | name+unit+values | 0.8 | [0.16, 0.2, 0.3, 0.35, 0.4, 0.5, 0.7, 1.1, 2] |  | N[57];A[246] |  |  | Fibriinin D-dimeerit, vieritutkimus | Plasma |  |
+| 5117 | p-fidd-vt |  |  | 256 | 228 | 29% | name+values | 25 | [0.14, 0.19, 0.26, 0.38, 0.44, 0.52, 0.72, 1.1, 1.83] | AF[,0.5] AM[,0.5] | N[14];A[70] | ABOVE 7%, BELOW 14% |  | Fibriinin D-dimeerit, vieritutkimus | Plasma |  |
+| 5118 | p-fimo-o |  |  | 129 | 118 | 100% | name | 100 |  |  | A[9] | NEG 87% | P -Fibriinimonomeerit (kval) |  | Plasma | Qualitative test (also semi-quantitative) |
+| 5119 | s-aspvere | u/ml | u/ml | 106 | 106 | 52% | name+unit+values | 0 | [0, 0, 0, 0, 0.01, 0.01, 0.01, 0.01, 0.03] |  | N[9] |  |  |  | Serum |  |
+| 5120 | strbvieri |  |  | 511 | 404 | 100% | name | 100 |  |  | A[28] | NEG 82% |  |  |  |  |
+| 5121 | tntvieri |  |  | 185 | 146 | 89% | name | 100 |  |  |  | BELOW 86% |  |  |  |  |
 

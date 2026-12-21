@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,149 +142,66 @@ Here is group 31.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 278,180,760 |
-| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 282,512,310 |
-| 3027368 | Neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 1,878,280 |
-| 3008342 | Neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 142,440,150 |
-| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 1.000 | 8,603,460 |
-| 3004202 | Nitrofurantoin [Susceptibility] | LOINC | TRUE |  | 1.000 | 1,500,250 |
-| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 1.000 | 102,610 |
-| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,120 |
-| 40761895 | Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid | LOINC | FALSE |  | 1.000 | 23,920 |
-| 3035848 | Granulocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.948 | 53,320 |
-| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.940 | 25,690 |
-| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.938 | 0 |
-| 3019947 | Neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.937 | 108,200 |
-| 42868526 | Granulocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.932 | 0 |
-| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.919 | 88,370 |
-| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.911 | 102,610 |
-| 3018562 | Neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.911 | 68,730 |
-| 40761896 | Mononuclear cells/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.910 | 20,300 |
-| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 124,044,480 |
-| 44807138 | Nuchal translucency multiple of median | SNOMED | TRUE |  | 0.906 | 0 |
-| 3014502 | Neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.906 | 2,658,390 |
-| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.906 | 143,776,910 |
-| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.897 | 20,710 |
-| 44786798 | Granulocytes/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.895 | 0 |
-| 3040949 | Neutrophils/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.894 | 30,900 |
-| 36031714 | Neutrophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.891 | 0 |
-| 3022340 | Neutrophils/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.890 | 19,950 |
-| 3025450 | Polymorphonuclear cells/100 leukocytes in Body fluid | LOINC | FALSE |  | 0.890 | 67,960 |
-| 3028108 | Segmented neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.889 | 10,781,090 |
-| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.887 | 48,290 |
-| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 3,885,950 |
-| 3012608 | Segmented neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.885 | 7,427,620 |
-| 3033306 | Mononuclear cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.885 | 85,270 |
-| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 18,074,310 |
-| 3023099 | Granulocytes/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.884 | 28,640 |
-| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.884 | 3,676,940 |
-| 3023570 | Neutrophils/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.884 | 2,970 |
-| 3032035 | Polymorphonuclear cells/100 leukocytes in Blood | LOINC | FALSE |  | 0.882 | 13,205,110 |
-| 3030945 | Neutrophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.882 | 38,530 |
-| 3002218 | Nitrofurazone [Susceptibility] | LOINC | TRUE | mm | 0.881 | 0 |
-| 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.878 | 1,329,480 |
-| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.876 | 2,932,900 |
-| 3037501 | Nitrofurantoin [Susceptibility] by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.875 | 173,500 |
-| 42868525 | Granulocytes/Leukocytes in Peritoneal fluid by Automated count | LOINC | TRUE | % | 0.875 | 0 |
-| 3041780 | Neutrophils/Leukocytes in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | % | 0.875 | 6,270 |
-| 3019580 | Neutrophils/Leukocytes in Cerebral spinal fluid by Microscopy | LOINC | TRUE | % | 0.874 | 0 |
-| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.874 | 0 |
-| 3011185 | Granulocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.874 | 19,828,660 |
-| 3028941 | Granulocytes/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.874 | 3,280 |
-| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.871 | 474,580 |
-| 3042847 | Granulocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.869 | 4,810 |
-| 3035933 | Granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.866 | 1,185,480 |
-| 3017900 | Segmented neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.864 | 6,520 |
-| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.863 | 2,313,390 |
-| 3021481 | Nitrofurantoin [Susceptibility] by Serum bactericidal titer | LOINC | TRUE | 1 | 0.862 | 0 |
-| 3030884 | Polymorphonuclear cells [#/volume] in Cerebral spinal fluid | LOINC | FALSE |  | 0.862 | 53,660 |
-| 3048559 | Fetal Nuchal fold [Multiple of the median] Thickness US | LOINC | TRUE |  | 0.861 | 145,370 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.861 | 375,926,800 |
-| 3026514 | Neutrophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.860 | 36,630 |
-| 3020959 | Nitrofurantoin [Susceptibility] by Gradient strip | LOINC | TRUE |  | 0.859 | 0 |
-| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.857 | 0 |
-| 3017354 | Segmented neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.854 | 18,073,290 |
-| 3030960 | Fetal nuchal translucency measured by US | LOINC | TRUE |  | 0.854 | 0 |
-| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 5,898,250 |
-| 1761382 | Granulocytes [#/volume] in Peritoneal dialysis fluid by Automated count | LOINC | TRUE | 10*9/L | 0.846 | 0 |
-| 43055369 | Neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.840 | 5,500 |
-| 3035839 | Band form neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.835 | 325,230 |
-| 3036913 | Nitrofurantoin [Susceptibility] by Minimum lethal concentration (MLC) | LOINC | TRUE |  | 0.832 | 0 |
-| 40763531 | Fetal Nuchal fold [Multiple of the median] Thickness adjusted for maternal weight | LOINC | TRUE |  | 0.830 | 0 |
-| 3038047 | Nitrofurantoin [Susceptibility] by Disk diffusion (KB) | LOINC | TRUE |  | 0.821 | 24,960 |
-| 3019055 | Sulfamethoxazole [Susceptibility] | LOINC | TRUE |  | 0.810 | 0 |
-| 3005033 | Fetal Nuchal fold Thickness US | LOINC | TRUE |  | 0.809 | 160,580 |
-| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.804 | 15,320 |
-| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.803 | 6,760,160 |
-| 3034476 | Nitroxoline [Susceptibility] | LOINC | TRUE |  | 0.803 | 0 |
-| 37172658 | Organism susceptibility to nitrofurantoin | SNOMED | TRUE |  | 0.801 | 0 |
-| 4198267 | Nitrite not detected in urine | SNOMED | TRUE |  | 0.796 | 0 |
-| 3015370 | Fetal Nuchal fold Study observation US | LOINC | TRUE |  | 0.749 | 0 |
-| 3001951 | Fetal Crown Rump length US | LOINC | TRUE |  | 0.725 | 160,500 |
-| 3004943 | Alpha-1-Fetoprotein [Multiple of the median] in Amniotic fluid | LOINC | TRUE | 1 | 0.722 | 4,620 |
-| 3008803 | Fetal Nuchal fold Narrative Study observation US | LOINC | TRUE |  | 0.716 | 0 |
-| 3046005 | Fetal Spine Length from T6 to L3 US | LOINC | TRUE |  | 0.716 | 0 |
-| 44807243 | Alpha fetoprotein multiple of median measurement | SNOMED | TRUE |  | 0.711 | 0 |
-| 3032989 | Alpha-1-Fetoprotein multiple of the median cutoff [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.707 | 20,430 |
-| 3002155 | Fetal Femur diaphysis [Length] US | LOINC | TRUE |  | 0.706 | 0 |
-| 3010441 | Fetal Femur length/Abdominal circumference derived by US | LOINC | TRUE |  | 0.703 | 0 |
-| 3040332 | Fetal Nasal bone diaphysis [Length] US | LOINC | TRUE |  | 0.702 | 5,940 |
-| 44807240 | Human chorionic gonadotrophin multiple of median measurement | SNOMED | TRUE |  | 0.697 | 0 |
-| 3022269 | Alpha-1-Fetoprotein [Multiple of the median] adjusted in Amniotic fluid | LOINC | TRUE | 1 | 0.695 | 9,080 |
+| 3004410 | Hemoglobin A1c/Hemoglobin.total in Blood | LOINC | TRUE | % | 1.000 | 107,300,520 |
+| 3005446 | Hemoglobin A1/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.948 | 124,890 |
+| 3005673 | Hemoglobin A1c/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.912 | 3,919,530 |
+| 3020428 | Hemoglobin A/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.904 | 765,260 |
+| 3007263 | Hemoglobin A1c/Hemoglobin.total in Blood by calculation | LOINC | TRUE | % | 0.896 | 242,730 |
+| 42869630 | Hemoglobin A1c/Hemoglobin.total [Pure mass fraction] in Blood | LOINC | TRUE |  | 0.861 | 0 |
+| 3020784 | Hemoglobin A2/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.857 | 751,980 |
+| 3031973 | Hemoglobin A/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.851 | 37,940 |
+| 3002957 | Hemoglobin A3/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.848 | 0 |
+| 40762352 | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol | LOINC | TRUE | % | 0.847 | 2,545,970 |
+| 3007339 | Hemoglobin H/Hemoglobin.total in Blood | LOINC | TRUE | % | 0.844 | 0 |
+| 40765129 | Hemoglobin A1c/Hemoglobin.total in Blood by JDS/JSCC protocol | LOINC | TRUE | % | 0.841 | 0 |
+| 36032094 | Hemoglobin A1c/Hemoglobin.total in DBS | LOINC | TRUE | % | 0.827 | 23,240 |
+| 3003309 | Hemoglobin A1c/Hemoglobin.total in Blood by Electrophoresis | LOINC | TRUE | % | 0.796 | 22,940 |
+| 3024317 | Carboxyhemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.794 | 4,530 |
+| 3007998 | Deoxyhemoglobin/Hemoglobin.total in Capillary blood | LOINC | TRUE | % | 0.794 | 0 |
+| 3045566 | Hemoglobin C/Hemoglobin.total in Blood by HPLC | LOINC | TRUE | % | 0.734 | 1,860 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1390 | -niskaturvotus | mm | mm | 824 | 801 | 89% | name+unit+values | 0 | [0.9, 1.04, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.9] |  | N[9] |  |  |  |  |  | Nuchal translucency [Length] in Fetus by US |
-| 1391 | b-neutr | % | % | 2372 | 414 | 8% | name+unit+values | 0 | [43.1, 47.6, 51.8, 55, 57.9, 61, 64.4, 68.4, 74.4] | AF[40,75] AM[40,75] | N[59];A[308] |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood |
-| 1392 | b-neutr | e9/l | e9/l | 28857 | 11196 | 92% | name+unit+values | 0 | [2.01, 2.51, 2.94, 3.35, 3.76, 4.23, 4.81, 5.62, 7.11] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] | N[107];A[4654] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 1393 | b-neutrof | e9/l | e9/l | 11558 | 6969 | 100% | name+unit+values | 0 | [2.2, 2.7, 3.1, 3.5, 3.9, 4.4, 4.97, 5.8, 7.3] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] MM[1.5,6.7] | A[440];L[92];H[1101] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 1394 | l-neut(a) | % | % | 681298 | 85656 | 99% | name+unit+values | 0 | [41, 48, 52, 55, 59, 62, 66, 70, 77] | AF[41,81] AM[41,81] MF[36,76] MM[36,76] | N[274824];A[42948];L[35780];H[22861] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood by Automated count |
-| 1395 | l-neut(a) |  |  | 3467 | 1313 | 1% | name | 100 |  | AF[41,81] AM[41,81] MM[36,77] | N[1054];A[19] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood by Automated count |
-| 1396 | l-neut-m | % | % | 7328 | 2222 | 91% | name+unit+values | 0 | [20, 31, 39, 46, 52, 58, 65, 73, 82] | AF[35,72] AM[35,72] | N[17];A[3217] |  |  |  | Leukocyte | Supine (lying down) | Neutrophils/100 leukocytes in Blood by Manual count |
-| 1397 | l-neut-m |  |  | 764 | 339 | 9% | name+values | 48.17 | [10, 17, 21.5, 26, 35, 43, 52, 62, 78] | AF[35,72] AM[35,72] | N[31];A[413] |  |  |  | Leukocyte | Supine (lying down) | Neutrophils/100 leukocytes in Blood by Manual count |
-| 1398 | l-neutr | % | % | 109397 | 23559 | 99% | name+unit+values | 0 | [44, 49, 53, 56, 59, 62, 66, 70, 76] | AF[41,81] AM[41,81] MF[41,81] MM[41,81] | N[5230];A[12601] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
-| 1399 | l-neutrof | % | % | 1733 | 461 | 100% | name+unit+values | 0 | [41, 47, 51, 53, 56, 59, 62, 66, 71] | AF[40,76] AM[40,76] | A[246] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
-| 1400 | li-neut+eo | % | % | 622 | 479 | 37% | name+unit+values | 64.15 | [0, 1, 3, 9, 26, 38, 58, 65, 80] | AF[0,6] AM[0,6] | A[137] |  |  |  | Cerebrospinal fluid |  | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid |
-| 1401 | li-neut+eo |  |  | 975 | 841 | 58% | name | 100 |  | AF[0,6] AM[0,6] |  |  |  |  | Cerebrospinal fluid |  | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid |
-| 1402 | neutro | % | % | 7687 | 5978 | 100% | name+unit+values | 0 | [49, 54, 58, 60.2, 64, 66, 69, 73, 78] | AF[40,75] AM[40,75] MF[40,75] MM[40,75] | L[181];H[1135] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood |
-| 1403 | neutros | % | % | 18074 | 13208 | 100% | name+unit+values | 0 | [42.9, 47.4, 50.4, 53.1, 55.5, 57.9, 60.6, 63.7, 68.1] | AF[40,75] AM[40,75] MF[40,75] | L[1072];H[493] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood |
-| 1404 | nitr-o |  |  | 8367 | 2075 | 100% | name | 100 |  |  | A[758] | POS 9%, NEG 91% |  | Nitriitti (kval) |  | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine |
-| 1405 | nitrofur |  |  | 710 | 357 | 100% | name | 100 |  |  |  |  |  |  |  |  | Nitrofurantoin [Susceptibility] |
-| 1406 | nitrofuran |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  | Nitrofurantoin [Susceptibility] |
-| 1407 | notto |  |  | 4008 | 1107 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1408 | notto,neuv |  |  | 634 | 353 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1409 | nottopkl |  |  | 3516 | 1203 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1410 | nottoverikoe |  |  | 2399 | 919 | 100% | name | 100 |  |  | N[2106] |  |  |  |  |  |  |
-| 1411 | ntkmom |  | ratio | 22336 | 14900 | 100% | name+unit+values | 5.3 | [0.67, 0.75, 0.83, 0.89, 0.95, 1.02, 1.09, 1.19, 1.35] |  | N[4346] |  |  |  |  |  | Nuchal translucency [Multiple of the median] in Fetus |
-| 1412 | näyt.ot. |  |  | 10009 | 1303 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1413 | näyt.otto |  |  | 5063 | 1490 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1414 | näytt.otto |  |  | 7190 | 2560 | 100% | name | 100 |  |  | N[6543] |  |  |  |  |  |  |
-| 1415 | näytteenot |  |  | 601 | 273 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1416 | näytteenotto |  |  | 1478 | 401 | 100% | name | 100 |  |  | N[204] |  |  |  |  |  |  |
-| 1417 | näytteenotto(nordlab) |  |  | 604 | 477 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1418 | näytteenottoislab |  |  | 549 | 400 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 1419 | pd-neut+eo | % | % | 588 | 67 | 61% | name+unit+values | 16.67 | [14, 23, 32, 44, 53, 65, 75, 84, 89] |  |  |  |  |  | Peritoneal dialysis fluid |  | Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid |
-| 1420 | pt-notto |  |  | 2853 | 832 | 100% | name | 100 |  |  | N[34] |  |  |  | Patient |  |  |
-| 1421 | pt-notto1 |  |  | 126737 | 12262 | 100% | name | 100 |  |  | N[128] |  |  |  | Patient |  |  |
-| 1422 | pt-notto3 |  |  | 8766 | 4039 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 1423 | pt-notto4 |  |  | 5585 | 2779 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 1424 | pt-nottono |  |  | 15734 | 1797 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 1425 | pt-nottopä |  |  | 1201 | 663 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 1426 | pt-näytott |  |  | 669 | 101 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 1427 | pt-näytteenotto,normaali |  |  | 4951 | 1344 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 1428 | pt-näytteenottomaksu(oletus) |  |  | 40311 | 8480 | 100% | name | 100 |  |  | N[38546] |  |  |  | Patient |  |  |
-| 1429 | s-ntmom | mom | mom | 987 | 857 | 100% | name+unit+values | 0 | [0.8, 0.89, 0.96, 1.02, 1.08, 1.16, 1.21, 1.3, 1.45] |  |  |  |  |  | Serum |  | Nuchal translucency [Multiple of the median] in Fetus |
-| 1430 | s-näytteenotto,veriviljely |  |  | 1279 | 759 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
-| 1431 | sy-neut+eo | % | % | 2019 | 1307 | 62% | name+unit+values | 15.8 | [10, 27, 46, 60, 71, 79, 86, 90, 94] | AF[0,25] AM[0,25] | N[13];A[625] |  |  |  | Synovial fluid |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
-| 1432 | sy-neut+eo |  |  | 1246 | 980 | 38% | name+values | 90.85 | [18, 39, 50, 62, 73, 77, 84, 89, 92] | AF[0,25] AM[0,25] | N[6];A[64];H[24] |  |  |  | Synovial fluid |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
-| 1433 | u-nitr |  |  | 3972 | 1796 | 100% | name+values | 94.81 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] |  | POS 12%, NEG 80% |  |  | Urine |  | Nitrite [Presence] in Urine |
-| 1434 | u-nitr-0 |  |  | 2005 | 580 | 100% | name+values | 92.17 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1963] | POS 7%, NEG 7% |  |  | Urine |  | Nitrite [Presence] in Urine |
-| 1435 | u-nitr-hy |  |  | 2684 | 1390 | 100% | name | 100 |  |  | A[361] | NEG 86% |  |  | Urine |  | Nitrite [Presence] in Urine |
-| 1436 | u-nitr-o. |  |  | 25293 | 11288 | 100% | name | 99.96 |  |  | N[6513] | POS 12%, NEG 87% |  |  | Urine |  | Nitrite [Presence] in Urine |
-| 1437 | u-nitr-ov |  |  | 814 | 551 | 100% | name | 100 |  |  |  | POS 19%, NEG 81% |  |  | Urine |  | Nitrite [Presence] in Urine |
-| 1438 | u-nitri-o |  |  | 3787 | 1286 | 100% | name | 100 |  |  | A[292] | NEG 91% |  |  | Urine | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine |
-| 1439 | u-nitro-0 |  |  | 992 | 423 | 100% | name | 100 |  |  | A[72] | POS 7%, NEG 93% |  |  | Urine |  | Nitrite [Presence] in Urine |
-| 1440 | u-nitur |  |  | 3781 | 2081 | 100% | name | 100 |  |  |  | POS 12%, NEG 61% |  |  | Urine |  | Nitrite [Presence] in Urine |
+| 1444 | b-ghb-a1c | % | % | 87835 | 51513 | 86% | name+unit+values | 0 | [5.2, 5.4, 5.6, 5.7, 5.9, 6.1, 6.5, 7.1, 8.1] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[4553];A[25252];H[7752] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1445 | b-ghb-a1c | mmol/mol | mmol/mol | 2333 | 1030 | 2% | name+unit+values | 0 | [37, 40, 42, 44, 46, 49, 52, 59, 68] | AF[20,42] AM[20,42] | A[1406] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1446 | b-ghb-a1c |  |  | 11369 | 4261 | 11% | name | 100 |  | AF[4,6] AM[4,6] MF[4,6] | N[9] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1447 | b-ghb-a1c,tk |  | % | 5305 | 2244 | 100% | name+unit+values | 0.17 | [5.4, 5.8, 6.2, 6.6, 7, 7.5, 7.9, 8.4, 9.3] |  |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1448 | b-ghb-a1cv | mmol/mol | mmol/mol | 344 | 138 | 98% | name+unit+values | 0 | [41, 44, 47, 50, 53, 56, 59, 65, 73] |  | A[288] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1449 | b-ghba1c | % | % | 3604 | 2424 | 99% | name+unit+values | 0 | [5.4, 5.6, 5.7, 5.9, 6.1, 6.4, 6.8, 7.4, 8.3] | AF[4,6] AM[4,6] | N[82];A[1926] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1450 | b-ghba1c- | % | % | 123 | 47 | 100% | name+unit | 0 |  | AF[4,6] AM[4,6] | N[38];H[85] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1451 | b-ghba1c-oma | % | % | 360 | 85 | 97% | name+unit+values | 0 | [5.7, 5.9, 6, 6.2, 6.4, 6.7, 6.9, 7.4, 8.2] | AF[4,6] AM[4,6] | N[122];H[238] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1452 | b-ghba1c/ | % | % | 566 | 179 | 98% | name+unit+values | 0.35 | [5.6, 5.8, 6, 6.2, 6.4, 6.6, 6.8, 7.2, 7.7] | AF[4,6] AM[4,6] | N[192];H[374] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1453 | b-ghba1c/p | % | % | 506 | 221 | 70% | name+unit+values | 0 | [5.9, 6.3, 6.6, 6.9, 7.1, 7.4, 7.9, 8.3, 9.4] | AF[4,6] AM[4,6] | N[69];H[437] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1454 | b-ghba1c/p |  |  | 214 | 139 | 30% | name+values | 12.62 | [6, 6.3, 6.5, 6.7, 7, 7.3, 7.7, 8.3, 9] | AF[4,6] AM[4,6] |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1455 | b-ghba1c/pika | % | % | 719 | 356 | 84% | name+unit+values | 0.14 | [5.7, 6, 6.3, 6.5, 6.8, 7.2, 7.5, 8, 8.8] | AF[4,6] AM[4,6] | N[151];H[568] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1456 | b-ghba1c/pika |  |  | 133 | 74 | 16% | name | 100 |  | AF[4,6] |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1457 | b-ghba1cp | % | % | 4865 | 1186 | 100% | name+unit+values | 0 | [6, 6.3, 6.6, 6.9, 7.2, 7.4, 7.8, 8.2, 8.9] | AF[4,6] AM[4,6] | N[92];A[401] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1458 | b-ghba1cv |  |  | 423 | 178 | 100% | name | 98.58 |  |  |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1459 | b-ghba1cvt |  |  | 135 | 81 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1460 | b-hba1c,t |  |  | 10329 | 2049 | 100% | name+values | 49.2 | [33, 40, 43, 47, 52, 57, 62, 68, 78] |  |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1461 | b-hba1c,tk |  | mmol/mol | 7907 | 2703 | 100% | name+unit+values | 17.88 | [36, 39, 43, 48, 52, 57, 61, 67, 76] |  |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1462 | b-hba1c-om |  |  | 127 | 50 | 100% | name | 0.79 |  | AF[20,42] AM[20,42] |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1463 | b-hba1c-oma |  |  | 440 | 109 | 100% | name+values | 11.14 | [39, 41, 42, 44, 46, 49, 52, 57, 65] | AF[20,42] AM[20,42] |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1464 | b-hba1c-p | % | % | 153 | 103 | 14% | name+unit+values | 3.27 | [6.4, 6.7, 7.1, 7.7, 7.9, 8.2, 8.6, 9, 9.9] | AF[4,6] AM[4,6] | A[62];H[68] |  |  |  | Blood | Upright (standing) | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1465 | b-hba1c-p | mmol/mol | mmol/mol | 867 | 332 | 81% | name+unit+values | 0.35 | [44, 50, 54, 58, 62, 66, 70, 75, 84] | AF[20,39] AM[20,39] | N[8];A[640];H[156] |  |  |  | Blood | Upright (standing) | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1466 | b-hba1c/p | mmol/mol | mmol/mol | 568 | 179 | 35% | name+unit+values | 0.18 | [38, 40, 42, 44, 46, 49, 51, 55, 61] | AF[20,42] AM[20,42] | H[373] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1467 | b-hba1c/p |  |  | 1078 | 392 | 65% | name | 99.07 |  | AM[20,42] | H[10] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1468 | b-hba1c/pi |  |  | 1181 | 425 | 100% | name+values | 16.6 | [40, 44, 47, 51, 53, 57, 61, 66, 76] | AF[20,42] AM[20,42] |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1469 | b-hba1c/pika | mmol/mol | mmol/mol | 480 | 200 | 27% | name+unit+values | 0 | [39, 42, 44, 46, 50, 52, 55, 60, 67] | AF[20,42] AM[20,42] | N[102];H[341] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1470 | b-hba1c/pika |  |  | 1323 | 624 | 73% | name+values | 26.68 | [39, 42, 46, 49, 52, 56, 60, 65, 74] | AF[20,42] AM[20,42] |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1471 | b-hba1chy | mmol/mol | mmol/mol | 261 | 73 | 100% | name+unit+values | 0 | [41, 47, 51, 54, 57, 61, 65, 72, 82] |  |  |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1472 | b-hba1cp | % | % | 1574 | 701 | 10% | name+unit+values | 0.19 | [5.8, 6, 6.2, 6.5, 6.7, 7, 7.3, 7.8, 8.4] | AM[4,6] | N[344];A[1223] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1473 | b-hba1cp | mmol/mol | mmol/mol | 13765 | 2170 | 89% | name+unit+values | 0.02 | [41, 44, 47, 50, 53, 56, 60, 64, 72] | AF[20,42] AM[20,42] | N[996];A[7413];H[27] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1474 | b-hba1cpi | mmol/mol | mmol/mol | 1300 | 307 | 100% | name+unit+values | 0 | [38, 41, 43, 45, 48, 51, 55, 61, 70] |  | H[6] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1475 | b-vthba1c | mmol/mol | mmol/mol | 1184 | 346 | 99% | name+unit+values | 0.08 | [46, 51, 54, 56, 58, 61, 64, 69, 77] | AM[20,42] | A[1107] |  |  |  | Blood |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1476 | cb-hba1cnla | mmol/mol | mmol/mol | 212 | 51 | 68% | name+unit | 0 |  |  | A[153] |  |  |  | Capillary blood |  | Hemoglobin A1c/Hemoglobin.total in Capillary blood by IFCC protocol |
+| 1477 | cb-hba1cnla |  |  | 102 | 26 | 32% | name | 100 |  |  | A[86] |  |  |  | Capillary blood |  | Hemoglobin A1c/Hemoglobin.total in Capillary blood |
+| 1478 | hba1c-pika |  | mmol/mol | 1446 | 214 | 100% | name+unit+values | 0.55 | [41, 44, 46, 49, 51, 55, 58, 65, 72] |  | N[106] |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1479 | hba1cpika | % | % | 278 | 207 | 20% | name+unit+values | 0 | [5.7, 5.9, 6.1, 6.3, 6.6, 6.9, 7.3, 7.7, 8.3] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood |
+| 1480 | hba1cpika | mmol/mol | mmol/mol | 261 | 185 | 19% | name+unit+values | 0 | [41, 43, 46, 49, 53, 56, 61, 65, 70] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1481 | hba1cpika |  |  | 743 | 424 | 54% | name+values | 9.29 | [33, 42, 45, 49, 52, 56, 61, 65, 74] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1482 | hoighb-a1c |  |  | 387 | 163 | 100% | name+values | 0.26 | [40, 44, 49, 54, 58, 64, 69, 76, 84] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
+| 1483 | hoihba1c |  |  | 652 | 309 | 100% | name+values | 0.15 | [45, 50, 53, 56, 59, 63, 68, 73, 80] |  |  |  |  |  |  |  | Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol |
 

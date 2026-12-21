@@ -1,0 +1,157 @@
+{
+  "rows": [
+    {
+      "row_id": 9019,
+      "loinc_name_guess": "Blood group antibodies identified in Blood"
+    },
+    {
+      "row_id": 9020,
+      "loinc_name_guess": "ABO and Rh group and Blood group antibody screen panel - Blood"
+    },
+    {
+      "row_id": 9021,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 9022,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 9023,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 9024,
+      "loinc_name_guess": "Blood group antibodies identified in Blood"
+    },
+    {
+      "row_id": 9025,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 9026,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 9027,
+      "loinc_name_guess": "Blood group antibodies identified in Blood"
+    },
+    {
+      "row_id": 9028,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9029,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9030,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9031,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9032,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9033,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9034,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9035,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9036,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 9037,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 9038,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 9039,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 9040,
+      "loinc_name_guess": "Blood group antibodies identified in Serum or Plasma"
+    },
+    {
+      "row_id": 9041,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 9042,
+      "loinc_name_guess": "ABO and Rh group and Blood group antibody screen panel - Blood"
+    },
+    {
+      "row_id": 9043,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9044,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9045,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9046,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9047,
+      "loinc_name_guess": "ABO and Rh group [Type] in Blood"
+    },
+    {
+      "row_id": 9048,
+      "loinc_name_guess": "ABO and Rh group and Crossmatch panel - Blood"
+    },
+    {
+      "row_id": 9049,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 9050,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 9051,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 9052,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Blood"
+    },
+    {
+      "row_id": 9053,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 9054,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 9055,
+      "loinc_name_guess": "Blood group antibody screen [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 9056,
+      "loinc_name_guess": "Blood group antibodies identified in Serum or Plasma"
+    }
+  ],
+  "reflection": "Group 204 consists exclusively of blood bank / immunohematology tests (`evidence_level` = `name` for all rows, with 100% missing numeric values as expected for categorical blood group and antibody results). Key ambiguities: (1) Finnish codes use `E-` (`Erythrocyte`, e.g. `e-aborh`, `e-veriryhmä,tarkistus`) and `B-` (`Blood`, e.g. `b-vrab-gr`, `b-vrabtu1`) for tests whose standard LOINC system is typically `Blood` or `Serum or Plasma`; mapping `E-` to `in Blood` aligns with LOINC's `ABO and Rh group [Type] in Blood`, though `B-` vs `P-`/`S-` on antibody screens/identifications could differ slightly in LOINC. (2) Prenatal blood group antibody codes (`b-vrab-gr`, `b-vrabgrs`, and variants) lack `POS` shares in `pos_neg_p` compared with `s-vrab-o` / `p-veriryhmävasta-aineet,seulonta` (which show ~3-11% POS, ~79-96% NEG), likely because `B-VRAB-Gr` is often used as an orderable prenatal blood group + antibody screen bundle or reported via narrative text; seeing sample result strings or whether child components are reported separately would help distinguish single antibody screens from prenatal panels. (3) Local suffixes/qualifiers like `spr` (Finnish Red Cross Blood Service), `neuvola`, `tarkistus` (confirmation), and `äidinnäyte` reflect workflow context rather than distinct LOINC concepts, unless a confirmatory method is implied."
+}

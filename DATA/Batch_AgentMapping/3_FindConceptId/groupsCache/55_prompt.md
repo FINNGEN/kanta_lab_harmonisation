@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,273 +142,142 @@ Here is group 55.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3004809 | Band form neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 19,107,730 |
-| 3012215 | Mononuclear cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,420 |
-| 3033306 | Mononuclear cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 1.000 | 85,270 |
-| 3007461 | Platelets [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 67,064,170 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 7,525,580 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
-| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 1.000 | 3,020 |
-| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 18,074,310 |
-| 3017354 | Segmented neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 18,073,290 |
-| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
-| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
-| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 11,465,700 |
-| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
-| 3019420 | Tryptase [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 267,340 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
-| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
-| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
-| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.951 | 38,655,570 |
-| 3035839 | Band form neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.951 | 325,230 |
-| 40763593 | Tryptase.beta [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.945 | 0 |
-| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.942 | 562,590 |
-| 3009490 | Mononuclear cells/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.941 | 33,060 |
-| 3008509 | Bordetella parapertussis Ag [Presence] in Specimen | LOINC | TRUE |  | 0.940 | 0 |
-| 1091810 | Bordetella parapertussis DNA [Presence] in Specimen | LOINC | TRUE |  | 0.935 | 0 |
-| 3017161 | Band form neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.935 | 614,200 |
-| 3012608 | Segmented neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.934 | 7,427,620 |
-| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
-| 3042084 | Tryptase [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.933 | 0 |
-| 3022005 | Segmented neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.933 | 680,130 |
-| 3007591 | Band form neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.930 | 6,906,650 |
-| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.927 | 795,060 |
-| 3006297 | Platelets [#/volume] in Plasma | LOINC | TRUE | 10*9/L | 0.925 | 55,200 |
-| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
-| 3019355 | Segmented neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.923 | 330,410 |
-| 3027502 | Tryptase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.922 | 0 |
-| 3028108 | Segmented neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.922 | 10,781,090 |
-| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
-| 42868528 | Mononuclear cells/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.920 | 0 |
-| 3027270 | Segmented neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.918 | 482,080 |
-| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.914 | 2,453,870 |
-| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 4,817,960 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.906 | 4,832,210 |
-| 3037577 | Monocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.904 | 68,730 |
-| 3044114 | Bordetella parapertussis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.901 | 0 |
-| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
-| 3042655 | Tryptase [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.900 | 0 |
-| 3041133 | Prothrombin time (PT) in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.897 | 0 |
-| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
-| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
-| 3027995 | Electrolytes 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.894 | 23,910 |
-| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
-| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.893 | 30,113,660 |
-| 3014584 | Bordetella pertussis Ag [Presence] in Specimen | LOINC | TRUE |  | 0.892 | 0 |
-| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.888 | 5,898,250 |
-| 3034459 | Mononuclear cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.888 | 36,910 |
-| 40763951 | Prothrombin time (PT) in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | s | 0.887 | 0 |
-| 3024929 | Platelets [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.886 | 220,887,590 |
-| 3037285 | Segmented neutrophils/cells in Bone marrow | LOINC | TRUE | % | 0.886 | 22,720 |
-| 3030913 | Segmented neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.885 | 14,850 |
-| 3009361 | Monocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.885 | 11,070 |
-| 3019249 | Bordetella pertussis Ab [Presence] in Specimen | LOINC | TRUE |  | 0.884 | 2,360 |
-| 3034152 | Mononuclear cells/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.884 | 16,830 |
-| 646602 | Tryptase [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.883 | 0 |
-| 3033861 | Mononuclear cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.882 | 28,650 |
-| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 9,793,470 |
-| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.880 | 278,180,760 |
-| 1091469 | Bordetella pertussis DNA [Presence] in Specimen | LOINC | TRUE |  | 0.879 | 0 |
-| 3031086 | Tryptase.mature [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.878 | 0 |
-| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.877 | 544,310 |
-| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 3042845 | Band form neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.876 | 0 |
-| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
-| 3010834 | Platelets [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.874 | 296,530 |
-| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.873 | 8,120 |
-| 3023500 | Segmented neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.872 | 71,460 |
-| 3030924 | Segmented neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.870 | 0 |
-| 3005353 | Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.870 | 359,320 |
-| 3020951 | Lymphocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.870 | 68,730 |
-| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
-| 3030345 | Segmented neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.869 | 0 |
-| 3032608 | Segmented neutrophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.869 | 0 |
-| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
-| 3033043 | Mononuclear cells/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.868 | 2,680 |
-| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
-| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.867 | 0 |
-| 3014725 | Band form neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.867 | 141,640 |
-| 3031201 | Segmented neutrophils [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.865 | 0 |
-| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.865 | 0 |
-| 3031586 | Platelets [#/volume] in Blood by Estimate | LOINC | TRUE | 10*9/L | 0.863 | 9,187,420 |
-| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
-| 3012014 | Bordetella parapertussis Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.863 | 0 |
-| 3010686 | Segmented neutrophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.862 | 265,780 |
-| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
-| 21490733 | Potassium [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.860 | 365,070 |
-| 3018553 | Bordetella parapertussis Ab [Presence] in Serum | LOINC | TRUE |  | 0.860 | 0 |
-| 3020979 | Major crossmatch.re-crossmatch [Interpretation] | LOINC | TRUE |  | 0.860 | 0 |
-| 3026397 | Monocytes+Macrophages/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.859 | 40,970 |
-| 3023542 | Prothrombin index in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.857 | 2,580 |
-| 3037875 | Bordetella parapertussis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.855 | 49,960 |
-| 46235718 | Delta aPTT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.855 | 0 |
-| 3046126 | Bordetella parapertussis Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.854 | 0 |
-| 3030960 | Fetal nuchal translucency measured by US | LOINC | TRUE |  | 0.854 | 0 |
-| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
-| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
-| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.852 | 2,660 |
-| 3021855 | Mononuclear cells [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.851 | 4,680 |
-| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.851 | 2,477,530 |
-| 1091122 | Band form neutrophils [Presence] in Blood | LOINC | TRUE |  | 0.850 | 0 |
-| 1989444 | Band form neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.849 | 0 |
-| 4015164 | Segmented neutrophil count, blood | SNOMED | TRUE |  | 0.848 | 66,330 |
-| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 3045509 | PT and aPTT panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.847 | 160,480 |
-| 3042424 | Monocytoid cells/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.846 | 17,060 |
-| 40759045 | IgM.monoclonal [Presence] in Serum by Immunoelectrophoresis | LOINC | TRUE |  | 0.846 | 0 |
-| 3028502 | Macrophages/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.845 | 8,950 |
-| 3013823 | Potassium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.845 | 2,130 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.844 | 0 |
-| 3016038 | Potassium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 589,080 |
-| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.843 | 7,019,740 |
-| 36660625 | Protein.monoclonal [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.843 | 316,850 |
-| 3016682 | Platelets [#/volume] in Plasma by Automated count | LOINC | TRUE | 10*9/L | 0.840 | 368,958,620 |
-| 1616298 | Platelets [#/volume] in Blood by Automated count.optical | LOINC | TRUE | 10*9/L | 0.840 | 0 |
-| 3004592 | Major crossmatch [Interpretation] | LOINC | TRUE |  | 0.840 | 824,550 |
-| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.836 | 72,776,170 |
-| 40759042 | IgG.monoclonal [Presence] in Serum by Immunoelectrophoresis | LOINC | TRUE |  | 0.834 | 0 |
-| 46237003 | Prothrombin activity [Units/volume] in Platelet poor plasma by Coagulation assay --immediately after addition of factor II depleted plasma | LOINC | TRUE | 10*3.[iU]/L | 0.832 | 0 |
-| 646144 | Platelets [Measurement] in Blood | LOINC | FALSE |  | 0.826 | 0 |
-| 3039827 | Platelets [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.826 | 11,552,610 |
-| 3036932 | Minor crossmatch [Interpretation] | LOINC | TRUE |  | 0.825 | 0 |
-| 1091858 | Prothrombin time (PT) factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE |  | 0.824 | 0 |
-| 3051319 | Platelets [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.823 | 0 |
-| 3030073 | Trypsin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.821 | 3,520 |
-| 3030728 | Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative | LOINC | TRUE |  | 0.820 | 1,440 |
-| 40758853 | Apolipoprotein A-I and A-II and B and C panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.819 | 1,360 |
-| 4088671 | Time since previous micturition | SNOMED | TRUE |  | 0.813 | 0 |
-| 3004409 | Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.811 | 7,810 |
-| 3008257 | IgM.monoclonal [Presence] in Serum | LOINC | TRUE |  | 0.811 | 0 |
-| 3005033 | Fetal Nuchal fold Thickness US | LOINC | TRUE |  | 0.809 | 160,580 |
-| 3004588 | Protein electrophoresis panel - Serum or Plasma | LOINC | TRUE |  | 0.808 | 76,920 |
-| 37019495 | Oxysterols panel - Serum or Plasma | LOINC | TRUE |  | 0.806 | 0 |
-| 3046299 | Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.802 | 952,780 |
-| 3013094 | Hepatic function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.802 | 275,740 |
-| 3026658 | IgG.monoclonal [Presence] in Serum | LOINC | TRUE |  | 0.801 | 0 |
-| 21490587 | Arterial blood temperature | LOINC | TRUE |  | 0.800 | 0 |
-| 37172644 | Tryptase enzyme activity in serum | SNOMED | TRUE |  | 0.799 | 0 |
-| 3023763 | Trypsinogen [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.796 | 0 |
-| 36660394 | Lipid and glucose panel - Serum or Plasma | LOINC | TRUE |  | 0.795 | 0 |
-| 3045398 | Protein.monoclonal [Units/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.795 | 1,530 |
-| 40758283 | Biotinidase panel - Serum or Plasma | LOINC | TRUE |  | 0.794 | 0 |
-| 40760911 | Chromosome analysis.interphase [Interpretation] in Blood or Marrow by FISH Narrative | LOINC | TRUE |  | 0.792 | 4,080 |
-| 40760809 | Lipid panel with direct LDL - Serum or Plasma | LOINC | TRUE |  | 0.788 | 919,580 |
-| 40759022 | IgA.monoclonal [Presence] in Serum by Immunoelectrophoresis | LOINC | TRUE |  | 0.788 | 0 |
-| 3033000 | Neonatal bilirubin panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.787 | 43,060 |
-| 3003488 | Major crossmatch [Interpretation] by Immediate spin | LOINC | TRUE |  | 0.787 | 18,646,360 |
-| 3046859 | Protein.monoclonal/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.785 | 83,190 |
-| 3048559 | Fetal Nuchal fold [Multiple of the median] Thickness US | LOINC | TRUE |  | 0.785 | 145,370 |
-| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.783 | 655,680 |
-| 3026863 | Hepatic function 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.783 | 131,830 |
-| 3044023 | Electrolytes 1998 and Venous pH panel - Serum or Plasma + Blood venous | LOINC | TRUE |  | 0.782 | 0 |
-| 3010946 | Lipid 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.782 | 483,130 |
-| 3965527 | Cardiovascular risk panel - Serum or Plasma | LOINC | TRUE |  | 0.782 | 0 |
-| 40759024 | IgD.monoclonal [Presence] in Serum by Immunoelectrophoresis | LOINC | TRUE |  | 0.782 | 0 |
-| 3003160 | Major crossmatch [Interpretation] --post immediate spin | LOINC | TRUE |  | 0.778 | 0 |
-| 40765089 | Chromosome analysis panel - Blood by G-banded | LOINC | TRUE |  | 0.777 | 9,650 |
-| 3032166 | Volatiles panel - Serum or Plasma | LOINC | TRUE |  | 0.777 | 0 |
-| 1469682 | Chromosome analysis in Blood by Microarray | LOINC | TRUE |  | 0.774 | 0 |
-| 46235471 | Iron panel - Serum or Plasma | LOINC | TRUE |  | 0.773 | 0 |
-| 40765098 | Chromosome analysis overall interpretation Qualitative | LOINC | TRUE |  | 0.772 | 5,030 |
-| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.770 | 0 |
-| 3015620 | Creatine kinase panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 136,230 |
-| 3039047 | Heavy metals panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 0 |
-| 3034022 | Lactate dehydrogenase panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 871,840 |
-| 36304850 | Basic metabolic and albumin panel - Serum or Plasma | LOINC | TRUE |  | 0.768 | 0 |
-| 3049997 | Major crossmatch [Interpretation] --after transfusion reaction | LOINC | TRUE |  | 0.766 | 0 |
-| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.765 | 0 |
-| 3001997 | Major crossmatch [Interpretation] by Prewarmed | LOINC | TRUE |  | 0.763 | 0 |
-| 46236024 | Chromosome analysis basic associated observations panel - Blood or Tissue by Cytogenetics | LOINC | TRUE |  | 0.758 | 0 |
-| 3029715 | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative | LOINC | TRUE |  | 0.757 | 9,850 |
-| 3051807 | B cell crossmatch [Interpretation] | LOINC | TRUE |  | 0.753 | 49,260 |
-| 40765086 | Chromosome analysis.interphase panel - Blood by FISH | LOINC | TRUE |  | 0.750 | 0 |
-| 3015370 | Fetal Nuchal fold Study observation US | LOINC | TRUE |  | 0.749 | 0 |
-| 3047126 | Platelet crossmatch [Interpretation] | LOINC | TRUE |  | 0.749 | 0 |
-| 3038350 | Major crossmatch [Interpretation] by Electronic | LOINC | TRUE |  | 0.747 | 13,187,150 |
-| 40765085 | Chromosome analysis.metaphase panel - Blood by FISH | LOINC | TRUE |  | 0.739 | 0 |
-| 40766806 | Chromosome analysis overall interpretation in Specimen Qualitative by Molecular genetics method | LOINC | TRUE |  | 0.738 | 3,700 |
-| 3001951 | Fetal Crown Rump length US | LOINC | TRUE |  | 0.725 | 160,500 |
-| 3022803 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 0.722 | 3,062,860 |
-| 645703 | Hemoglobin [Measurement] in Arterial blood | LOINC | FALSE |  | 0.717 | 0 |
-| 3008803 | Fetal Nuchal fold Narrative Study observation US | LOINC | TRUE |  | 0.716 | 0 |
-| 3046005 | Fetal Spine Length from T6 to L3 US | LOINC | TRUE |  | 0.716 | 0 |
-| 3002155 | Fetal Femur diaphysis [Length] US | LOINC | TRUE |  | 0.706 | 0 |
-| 3010441 | Fetal Femur length/Abdominal circumference derived by US | LOINC | TRUE |  | 0.703 | 0 |
-| 3040332 | Fetal Nasal bone diaphysis [Length] US | LOINC | TRUE |  | 0.702 | 5,940 |
-| 3029473 | pH of Arterial blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.688 | 3,062,840 |
-| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.687 | 30,240,600 |
-| 648264 | Glucose [Measurement] in Arterial blood | LOINC | FALSE |  | 0.687 | 0 |
-| 3033254 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial cord blood | LOINC | TRUE | mm[Hg] | 0.681 | 13,990 |
-| 3034260 | Hydrogen ion [Moles/volume] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | nmol/L | 0.678 | 0 |
-| 3045156 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 0.678 | 3,062,850 |
-| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.672 | 10,283,980 |
-| 4201551 | Time of last oral fluid intake | SNOMED | TRUE |  | 0.611 | 0 |
-| 3016750 | Collection duration of Urine | LOINC | TRUE | h | 0.600 | 1,005,460 |
-| 44806219 | Urinary flow time | SNOMED | TRUE |  | 0.596 | 0 |
-| 44809742 | Time since last hyperglycaemic episode | SNOMED | TRUE |  | 0.585 | 0 |
-| 4090812 | Duration of micturition | SNOMED | TRUE |  | 0.582 | 0 |
-| 4090343 | Urinary times | SNOMED | TRUE |  | 0.579 | 0 |
-| 4264261 | Measure of urination | SNOMED | TRUE |  | 0.571 | 0 |
-| 4227850 | Timed urine volume | SNOMED | TRUE |  | 0.567 | 0 |
-| 21493222 | Voiding time by Uroflowmetry | LOINC | TRUE |  | 0.566 | 0 |
+| 3035062 | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 2,690 |
+| 3036185 | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 44,200 |
+| 3035400 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.946 | 16,160 |
+| 43055190 | Macrophages [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.932 | 0 |
+| 3013094 | Hepatic function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.909 | 275,740 |
+| 42870305 | Alkaline phosphatase.intestinal 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.896 | 0 |
+| 42870307 | Alkaline phosphatase.placental 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.890 | 0 |
+| 3035995 | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.890 | 233,686,740 |
+| 3024461 | Microorganism identified in Specimen by Culture | LOINC | TRUE |  | 0.887 | 3,642,490 |
+| 3033740 | Microorganism or agent identified in Specimen | LOINC | TRUE |  | 0.875 | 132,650 |
+| 3038812 | Alkaline phosphatase.liver 1 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.872 | 0 |
+| 3026863 | Hepatic function 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.868 | 131,830 |
+| 3007970 | Alkaline phosphatase.bile [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.868 | 0 |
+| 3028622 | Alkaline phosphatase.lung [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.868 | 0 |
+| 3042572 | Alkaline phosphatase.liver 2 [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.867 | 0 |
+| 3026942 | Alkaline phosphatase.liver 2/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.865 | 2,620 |
+| 3021434 | Alkaline phosphatase.liver 1/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.864 | 2,710 |
+| 46235077 | Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.859 | 64,100 |
+| 3004595 | Liver cytosol Ab [Presence] in Serum | LOINC | TRUE |  | 0.854 | 0 |
+| 3027247 | Bacteria identified in Specimen | LOINC | TRUE |  | 0.848 | 85,160 |
+| 3016914 | Bacteria identified in Cerebral spinal fluid by Culture | LOINC | TRUE |  | 0.845 | 87,480 |
+| 3020013 | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.842 | 11,270 |
+| 36031377 | Macrophages [#/area] in Prostatic fluid by Light microscopy | LOINC | TRUE | 1 | 0.839 | 0 |
+| 3016298 | Mycobacterium sp identified in Cerebral spinal fluid by Organism specific culture | LOINC | TRUE |  | 0.820 | 7,880 |
+| 3003279 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma by Heat stability | LOINC | TRUE | U/L | 0.819 | 0 |
+| 3020458 | Soluble liver Ab [Presence] in Serum | LOINC | TRUE |  | 0.819 | 0 |
+| 4057441 | Identification of microorganisms in CSF | SNOMED | TRUE |  | 0.819 | 0 |
+| 40760858 | Liver cytosol Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.816 | 0 |
+| 3000088 | Virus identified in Cerebral spinal fluid by Culture | LOINC | TRUE |  | 0.815 | 2,970 |
+| 36305419 | Bacteria identified in Cerebral spinal fluid by Aerobe culture | LOINC | TRUE |  | 0.811 | 0 |
+| 3002996 | Fungus identified in Cerebral spinal fluid by Culture | LOINC | TRUE |  | 0.810 | 6,910 |
+| 3012013 | Amoeba identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.806 | 0 |
+| 40484956 | Organism isolated in cerebrospinal fluid specimen by microbial culture | SNOMED | TRUE |  | 0.803 | 0 |
+| 36031200 | Hepatocellular carcinoma risk panel - Serum or Plasma | LOINC | TRUE |  | 0.802 | 0 |
+| 46235131 | Bacteria identified in Cerebral spinal fluid by Latex agglutination | LOINC | TRUE |  | 0.801 | 0 |
+| 37020961 | Microorganism identified in Isolate or Specimen by Molecular genetics method | LOINC | TRUE |  | 0.800 | 2,870 |
+| 3002708 | Liver kidney microsomal 1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.798 | 7,800 |
+| 40759838 | Liver cytosol Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.797 | 0 |
+| 3009731 | Liver kidney microsomal Ab [Presence] in Serum | LOINC | TRUE |  | 0.797 | 190,160 |
+| 3005354 | Leptospira sp identified in Cerebral spinal fluid by Organism specific culture | LOINC | TRUE |  | 0.796 | 0 |
+| 36303545 | Bacteria identified in Cerebral spinal fluid by Anaerobe culture | LOINC | TRUE |  | 0.793 | 0 |
+| 3000745 | Histiocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.788 | 0 |
+| 3025722 | Staphylococcus sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.788 | 5,200 |
+| 3017611 | Mycoplasma sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.786 | 4,240 |
+| 1092217 | Leukocytes [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.785 | 0 |
+| 3002619 | Bacteria identified in Specimen by Culture | LOINC | TRUE |  | 0.782 | 12,736,890 |
+| 3044715 | Alkaline phosphatase.liver [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.781 | 0 |
+| 3035583 | Leukocytes [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.779 | 76,162,200 |
+| 3033427 | Fungus identified in Specimen | LOINC | TRUE |  | 0.779 | 3,560 |
+| 4098135 | Hepatic function panel | SNOMED | TRUE |  | 0.777 | 7,504,200 |
+| 3032249 | Soluble liver Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.777 | 0 |
+| 645820 | Liver cytosol Ab [Measurement] in Serum | LOINC | FALSE |  | 0.777 | 0 |
+| 1091745 | Staphylococcus sp identified in Specimen | LOINC | TRUE |  | 0.776 | 0 |
+| 1092248 | Bacteria [#/area] in Urine sediment by Microscopy | LOINC | TRUE | /[HPF] | 0.773 | 0 |
+| 36659896 | Hepatitis C virus Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.773 | 0 |
+| 3040478 | Histiocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.770 | 0 |
+| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.769 | 0 |
+| 3031757 | Liver cytosol Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.768 | 0 |
+| 3966606 | Prenatal hepatitis B and C panel - Serum or Plasma | LOINC | TRUE |  | 0.768 | 0 |
+| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.765 | 655,680 |
+| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.763 | 0 |
+| 3048564 | Hepatitis C virus FibroSURE panel - Serum or Plasma | LOINC | TRUE |  | 0.761 | 7,290 |
+| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.760 | 0 |
+| 1091765 | Leukocyte clumps [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.750 | 0 |
+| 3050658 | Leukocyte clumps [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.750 | 2,169,020 |
+| 3051014 | Leukocytes [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.749 | 1,429,420 |
+| 3035711 | Parasite identified in Serum by Light microscopy | LOINC | TRUE |  | 0.742 | 0 |
+| 3042247 | Macrocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.740 | 0 |
+| 36305032 | Tobacco use panel | LOINC | TRUE |  | 0.738 | 0 |
+| 1091433 | Microorganism identified by MS.MALDI-TOF in Positive blood culture | LOINC | TRUE |  | 0.737 | 0 |
+| 3012782 | Monocytes+Macrophages [Presence] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.732 | 0 |
+| 3027359 | Monocytes/Leukocytes in Urine | LOINC | TRUE | % | 0.727 | 0 |
+| 3010714 | Monocytes+Macrophages [Presence] in Peritoneal fluid by Light microscopy | LOINC | TRUE |  | 0.713 | 0 |
+| 40770446 | Leukocyte clumps [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.713 | 493,940 |
+| 46235829 | Microorganism identified in Isolate by MS.MALDI-TOF | LOINC | TRUE |  | 0.710 | 0 |
+| 3002521 | Monocytes/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.709 | 0 |
+| 40766280 | Leukocytes in 24 hour Urine sediment by Microscopy | LOINC | TRUE | /(24.h) | 0.708 | 0 |
+| 4059213 | Serology: bacteria identified | SNOMED | TRUE |  | 0.707 | 0 |
+| 3022547 | Leukocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.704 | 407,940 |
+| 46273413 | Organism isolated in blood by culture | SNOMED | TRUE |  | 0.702 | 0 |
+| 36304235 | Microorganism identified event index case | LOINC | TRUE |  | 0.700 | 0 |
+| 3016287 | Viral sequencing [Identifier] in Serum by Sequencing | LOINC | TRUE |  | 0.694 | 0 |
+| 40770955 | Bacteria identified in Blood product unit by Culture | LOINC | TRUE |  | 0.693 | 3,860 |
+| 903650 | Cigarettes pack-years smoked during life | OMOP Extension | TRUE |  | 0.689 | 0 |
+| 40765290 | PhenX - tobacco - smoking status - adult protocol 030602 | LOINC | TRUE |  | 0.686 | 0 |
+| 40765289 | PhenX - tobacco - smoking status - adolescent protocol 030601 | LOINC | TRUE |  | 0.658 | 0 |
+| 37208712 | Adapted ASSIST-Lite (Alcohol, Smoking and Substance Involvement Screening Test Lite) - Tobacco total score | SNOMED | TRUE |  | 0.614 | 0 |
+| 40765239 | PhenX - tobacco - nicotine dependence protocol 031001 | LOINC | TRUE |  | 0.593 | 0 |
+| 4165427 | Reasons for smoking scale | SNOMED | TRUE |  | 0.592 | 0 |
+| 40765912 | Tobacco IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.590 | 0 |
+| 4165132 | Occasions for smoking scale | SNOMED | TRUE |  | 0.586 | 0 |
+| 4203316 | Nicotine measurement | SNOMED | TRUE |  | 0.532 | 295,320 |
+| 40765234 | PhenX - tobacco - 30D quantity and frequency - adult protocol 030802 | LOINC | TRUE |  | 0.529 | 0 |
+| 40484023 | Number of alcohol units consumed on heaviest drinking day | SNOMED | TRUE |  | 0.527 | 0 |
+| 649379 | Nicotine [Measurement] in Urine | LOINC | FALSE |  | 0.514 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2557 | -kskäynt |  |  | 14378 | 1410 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2558 | -nt | mm | mm | 16998 | 11640 | 95% | name+unit+values | 0 | [0.8, 1, 1.03, 1.1, 1.2, 1.3, 1.4, 1.6, 1.8] |  | N[4071] |  |  |  |  |  | Nuchal translucency [Length] in Fetus by US |
-| 2559 | -nt |  |  | 988 | 945 | 5% | name | 100 |  |  | N[180] |  |  |  |  |  | Nuchal translucency [Length] in Fetus by US |
-| 2560 | -xkoenäy |  |  | 852 | 540 | 100% | name | 100 |  |  |  |  |  |  |  |  | Crossmatch [Interpretation] in Blood |
-| 2561 | ab-t | °c | °c | 4064 | 938 | 98% | name+unit+values | 0 | [36.2, 36.5, 36.7, 37, 37, 37, 37.2, 37.5, 37.9] |  |  |  |  |  | Arterial blood |  | Temperature [Temperature] in Arterial blood |
-| 2562 | aika/ed.virt | h | h | 4668 | 3309 | 96% | name+unit+values | 0.04 | [2, 3, 3, 4, 4, 5, 5, 6.5, 8] |  | N[1621] |  |  |  |  |  | Time since last urination [Time] |
-| 2563 | b-k-pt | mmol/l | mmol/l | 525 | 425 | 82% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.6] | AF[3.5,4.8] AM[3.5,4.8] | N[419];A[60] |  |  |  | Blood |  | Potassium [Moles/volume] in Blood |
-| 2564 | b-karyot |  |  | 686 | 612 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Chromosome analysis [Interpretation] in Blood |
-| 2565 | b-lt | e9/l | e9/l | 1314 | 534 | 100% | name+unit+values | 0 | [1.93, 2.34, 2.74, 3.1, 3.51, 3.92, 4.42, 5.25, 6.61] |  | N[672];A[65];L[26];H[70] |  |  |  | Blood |  | Segmented neutrophils [#/volume] in Blood |
-| 2566 | b-na-pt | mmol/l | mmol/l | 514 | 415 | 82% | name+unit+values | 0 | [133, 135, 137, 138, 139, 140, 140, 141, 142] | AF[137,144] AM[137,144] | N[354];A[128] |  |  |  | Blood |  | Sodium [Moles/volume] in Blood |
-| 2567 | b-sopivuuskoenäyte |  |  | 833 | 453 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Crossmatch [Interpretation] in Blood |
-| 2568 | b-sopnäyt |  |  | 2063 | 804 | 100% | name | 100 |  |  | N[293] |  |  |  | Blood |  | Crossmatch [Interpretation] in Blood |
-| 2569 | b-tnt-pt |  |  | 1523 | 1196 | 93% | name | 95.4 |  | AF[0,50] AM[0,50] | N[465];A[33];H[8] | BELOW 92% |  |  | Blood |  | Troponin T.cardiac [Mass/volume] in Blood |
-| 2570 | b-verensopivuuskoe |  |  | 2230 | 1294 | 100% | name | 100 |  |  | N[301] |  |  |  | Blood |  | Crossmatch [Interpretation] in Blood |
-| 2571 | b-verensopivuuskoenäyte |  |  | 590 | 310 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Crossmatch [Interpretation] in Blood |
-| 2572 | b-xkoe | form | form | 2985 | 2561 | 1% | name+unit | 100 |  |  |  |  | B -Veren sopivuuskoe |  | Blood |  | Crossmatch [Interpretation] in Blood |
-| 2573 | b-xkoe |  |  | 379116 | 150588 | 99% | name | 100 |  |  | N[81898] |  | B -Veren sopivuuskoe |  | Blood |  | Crossmatch [Interpretation] in Blood |
-| 2574 | b.parapert |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  | Bordetella parapertussis [Presence] in Specimen |
-| 2575 | gyn.notto |  |  | 1754 | 1400 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2576 | huumn.otto |  |  | 1041 | 1008 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2577 | l-nlt | % | % | 9646 | 3084 | 100% | name+unit+values | 0 | [22, 35, 44, 51, 57, 63, 69, 76, 83] | AF[41,81] AM[41,81] | N[128];A[3592] |  |  |  | Leukocyte |  | Segmented neutrophils/100 leukocytes in Blood |
-| 2578 | l-nst | % | % | 9164 | 2985 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 2, 5] | AF[0,5] AM[0,5] | N[125];A[761] |  |  |  | Leukocyte |  | Band form neutrophils/100 leukocytes in Blood |
-| 2579 | li-l/yksit |  |  | 1176 | 935 | 89% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Mononuclear cells/Leukocytes in Cerebral spinal fluid |
-| 2580 | nlt | % | % | 5883 | 2213 | 100% | name+unit+values | 0 | [21, 36, 45, 50.7, 55.9, 60.7, 66, 72, 80] | AF[41,81] AM[41,81] | N[7];A[1946] |  |  |  |  |  | Segmented neutrophils/100 leukocytes in Blood |
-| 2581 | nst | % | % | 4683 | 1713 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 2, 5] | AF[0,5] AM[0,5] | N[8];A[437] |  |  |  |  |  | Band form neutrophils/100 leukocytes in Blood |
-| 2582 | näyt.käsit |  |  | 520 | 271 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2583 | näyte |  |  | 2563 | 468 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2584 | p-bilit |  |  | 2754 | 2034 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Bilirubin panel - Serum or Plasma |
-| 2585 | p-k-pt | mmol/l | mmol/l | 530 | 309 | 100% | name+unit+values | 0 | [3.5, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.4] |  | A[60] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 2586 | p-na-pt | mmol/l | mmol/l | 530 | 309 | 100% | name+unit+values | 0 | [135, 137, 138, 139, 139, 140, 141, 141, 142] |  | A[99] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
-| 2587 | p-nest-pt |  |  | 530 | 308 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Electrolytes panel - Serum or Plasma |
-| 2588 | p-nest-vt |  |  | 2207 | 936 | 100% | name | 99.09 |  |  | N[453] |  |  |  | Plasma |  | Electrolytes panel - Serum or Plasma |
-| 2589 | p-tnt-pt |  |  | 1476 | 1102 | 89% | name | 100 |  | AF[,50] AM[,50] |  | BELOW 97% |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
-| 2590 | p-varmtr | s | s | 1488 | 1152 | 93% | name+unit+values | 0 | [17, 18, 19, 19, 20, 20, 21, 22, 23] |  | N[948] |  |  |  | Plasma |  | Prothrombin time (PT) in Platelet poor plasma by Coagulation assay |
-| 2591 | p-varmtt | % | % | 1494 | 1154 | 93% | name+unit+values | 0 | [41, 74, 84, 92, 99, 104, 111, 119, 131] |  | N[955] |  |  |  | Plasma |  | Prothrombin time (PT) [Relative activity] in Platelet poor plasma by Coagulation assay |
-| 2592 | patonäyte |  |  | 1431 | 1003 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2593 | plt | e9/l | e9/l | 3108 | 564 | 100% | name+unit+values | 0 | [172, 196, 213, 227, 243, 260, 280, 305, 350] | AF[150,360] AM[150,360] | A[412] |  |  |  |  |  | Platelets [#/volume] in Blood |
-| 2594 | pt-biopankkinäyte |  |  | 609 | 604 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 2595 | pt-fdg-pet |  |  | 2425 | 1831 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | PET Whole body FDG |
-| 2596 | pt-fdgvpet |  |  | 735 | 432 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | PET Body FDG |
-| 2597 | pt-psmapet |  |  | 509 | 411 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | PET Whole body PSMA |
-| 2598 | pt-selvit |  |  | 589 | 548 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
-| 2599 | pt-syn |  |  | 947 | 594 | 100% | name | 100 |  |  | N[947] |  |  |  | Patient |  |  |
-| 2600 | s-apot |  |  | 755 | 557 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Apolipoprotein panel - Serum or Plasma |
-| 2601 | s-nt | mm | mm | 987 | 857 | 100% | name+unit+values | 0 | [1, 1.2, 1.3, 1.39, 1.42, 1.5, 1.6, 1.79, 1.9] |  |  |  |  |  | Serum |  | Nuchal translucency [Length] in Fetus by US |
-| 2602 | s-parprot |  |  | 1578 | 288 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Monoclonal protein [Presence] in Serum or Plasma by Electrophoresis |
-| 2603 | s-prkäsit |  |  | 767 | 217 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
-| 2604 | s-trypt | ug/l | ug/l | 3752 | 2416 | 91% | name+unit+values | 0.08 | [2.7, 3.5, 4.2, 4.9, 5.9, 7.6, 12, 18.5, 44.4] | AF[,13.5] AM[,13.5] MF[,13.5] MM[,13.5] | N[675];A[718];H[328] |  |  |  | Serum |  | Tryptase [Mass/volume] in Serum or Plasma |
-| 2605 | sopivuuskoe,verestä |  |  | 7482 | 3351 | 100% | name | 100 |  |  |  |  |  |  |  |  | Crossmatch [Interpretation] in Blood |
-| 2606 | sy-l/yksit | % | % | 683 | 518 | 65% | name+unit+values | 0 | [5, 9, 13, 19, 26, 38, 55, 77, 90] |  | A[59] |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
-| 2607 | työt |  |  | 534 | 326 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2608 | u-valvott |  |  | 1377 | 1004 | 100% | name | 100 |  |  | N[680] |  |  |  | Urine |  |  |
-| 2609 | valv.notto |  |  | 535 | 271 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2610 | verensopivuuskoe,verestä |  |  | 577 | 392 | 100% | name | 100 |  |  |  |  |  |  |  |  | Crossmatch [Interpretation] in Blood |
+| 2541 | -mikrx |  |  | 1664 | 908 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microorganism identified in Specimen |
+| 2542 | -mirc |  |  | 148 | 148 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microorganism identified in Specimen |
+| 2543 | b-pakk-e |  |  | 249 | 10 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 2544 | f-pakkasl |  |  | 108 | 63 | 100% | name | 100 |  |  | N[19] |  |  |  | Feces |  |  |
+| 2545 | fs-pak-1 |  |  | 1304 | 1064 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
+| 2546 | fs-pak-3 |  |  | 754 | 568 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
+| 2547 | fs-pak-4 |  |  | 1224 | 1084 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
+| 2548 | fs-pak-8 |  |  | 263 | 224 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
+| 2549 | fs-pak7 |  |  | 252 | 213 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
+| 2550 | fs-ttpak11 |  |  | 153 | 121 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
+| 2551 | fs-ttpaka |  |  | 5425 | 4680 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
+| 2552 | fs-ttpakmu |  |  | 138 | 124 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
+| 2553 | li-mikrobx |  |  | 247 | 211 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Microorganism identified in Cerebral spinal fluid |
+| 2554 | maksa-1-is | u/l | u/l | 1048 | 923 | 94% | name+unit+values | 0 | [35, 46, 53, 61, 70, 78, 89, 109, 158] | AF[,68] AM[,67] | A[547] |  |  |  |  | Isoenzymes | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis |
+| 2555 | maksa-2-is | u/l | u/l | 1051 | 927 | 94% | name+unit+values | 0 | [4, 5, 6, 7, 9, 12, 18, 28, 56] | AF[,12] AM[,12] | A[432] |  |  |  |  | Isoenzymes | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis |
+| 2556 | p-pakk-si |  |  | 268 | 52 | 100% | name | 100 |  |  | N[29] |  |  |  | Plasma |  |  |
+| 2557 | s-maksa |  |  | 108 | 91 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Hepatic function panel - Serum or Plasma |
+| 2558 | s-maksa-1 | u/l | u/l | 116 | 105 | 95% | name+unit+values | 0 | [30.2, 43, 51.1, 61.1, 65.3, 70.4, 79.4, 87.5, 100.3] |  | H[43] |  |  |  | Serum |  | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma |
+| 2559 | s-maksa-2 | u/l | u/l | 111 | 100 | 90% | name+unit+values | 0 | [4, 5, 6, 6.9, 7.3, 8.1, 9.5, 13, 18.2] |  | H[21] |  |  |  | Serum |  | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma |
+| 2560 | s-maksa1 | u/l | u/l | 172 | 162 | 95% | name+unit+values | 0 | [35, 43, 52, 58, 67, 81, 90, 101, 154] |  | A[86] |  |  |  | Serum |  | Alkaline phosphatase.liver 1 [Enzymatic activity/volume] in Serum or Plasma |
+| 2561 | s-maksa2 | u/l | u/l | 170 | 159 | 94% | name+unit+values | 0 | [4, 5, 6, 8, 9, 11, 15, 22, 46] |  | A[64] |  |  |  | Serum |  | Alkaline phosphatase.liver 2 [Enzymatic activity/volume] in Serum or Plasma |
+| 2562 | s-maksaab |  |  | 1129 | 712 | 100% | name | 100 |  |  | N[171] | NEG <1% |  |  | Serum |  | Liver Ab [Presence] in Serum |
+| 2563 | s-maksap |  |  | 149 | 124 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Hepatic function panel - Serum or Plasma |
+| 2564 | s-makspak |  |  | 778 | 587 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Hepatic function panel - Serum or Plasma |
+| 2565 | s-mikrobx |  |  | 358 | 307 | 100% | name | 100 |  |  | N[103] |  |  |  | Serum |  | Microorganism identified in Serum |
+| 2566 | s-pakkas |  |  | 1479 | 749 | 100% | name | 100 |  |  | N[386] |  |  |  | Serum |  |  |
+| 2567 | s-pakkase |  |  | 264 | 103 | 100% | name | 100 |  |  | N[82] |  |  |  | Serum |  |  |
+| 2568 | s-pakkask |  |  | 1070 | 147 | 100% | name | 100 |  |  | N[113] |  |  |  | Serum |  |  |
+| 2569 | s-pakkasl |  |  | 927 | 241 | 100% | name | 100 |  |  | N[124] |  |  |  | Serum |  |  |
+| 2570 | s-pakkasn |  |  | 563 | 204 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 2571 | s-pakkasv |  |  | 366 | 130 | 100% | name | 100 |  |  | N[35] |  |  |  | Serum |  |  |
+| 2572 | s-ttpaka |  |  | 407 | 403 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 2573 | sp-pakd |  |  | 140 | 21 | 100% | name | 100 |  |  | N[71] |  |  |  | Sperm / semen |  |  |
+| 2574 | tupakka | u/24h | u/24h | 599 | 593 | 85% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 10] |  |  |  |  |  |  |  | Cigarettes smoked per day |
+| 2575 | tupakka |  |  | 104 | 103 | 15% | name | 100 |  |  |  |  |  |  |  |  | Tobacco smoking status |
+| 2576 | u-makrof | u/field | u/field | 130 | 113 | 58% | name+unit+values | 6.92 | [0, 1, 1, 1, 1, 1, 1, 1, 2] |  |  |  |  |  | Urine |  | Macrophages [#/area] in Urine sediment by Microscopy |
+| 2577 | u-makrof. | u/field | u/field | 194 | 143 | 9% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 1] |  | N[194] |  |  |  | Urine |  | Macrophages [#/area] in Urine sediment by Microscopy |
+| 2578 | u-makrof. |  |  | 1958 | 577 | 91% | name | 100 |  |  | N[1958] |  |  |  | Urine |  | Macrophages in Urine sediment by Microscopy |
 

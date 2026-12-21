@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,39 +158,55 @@ Here is group 18 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 713 | -cv19agj |  |  | 1370 | 1294 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 714 | -cv19pika |  |  | 8361 | 5431 | 100% | name | 100 |  |  | A[816] | POS 8%, NEG 52% |  |  |  |  |
-| 715 | -cv19vt |  |  | 3458 | 2723 | 100% | name | 100 |  |  | A[166] | POS 5%, NEG 94% |  |  |  |  |
-| 716 | b-b-cd19 | e6/l | e6/l | 931 | 587 | 20% | name+unit+values | 0 | [11, 31, 55, 88, 120, 154, 201, 263, 394] | AF[80,616] AM[80,616] MM[80,616] | A[398] |  |  |  | Blood |  |
-| 717 | b-b-cd19 | e9/l | e9/l | 3236 | 1402 | 68% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.06, 0.12, 0.2, 0.3, 0.47] |  | N[722];A[743];L[539];H[23] |  |  |  | Blood |  |
-| 718 | b-b-cd19 |  |  | 572 | 312 | 12% | name | 89.51 |  | AF[80,616] AM[80,616] | N[8];A[377] | BELOW 52% |  |  | Blood |  |
-| 719 | b-cd16/56 | e9/l | e9/l | 2606 | 1297 | 96% | name+unit+values | 0.65 | [0.06, 0.09, 0.12, 0.15, 0.18, 0.22, 0.26, 0.33, 0.44] | AF[0.07,0.56] AM[0.07,0.56] MM[0.07,0.56] | A[455] |  |  |  | Blood |  |
-| 720 | b-cd19 | e6/l | e6/l | 3907 | 1263 | 55% | name+unit+values | 0 | [0, 2, 17, 43, 73, 112, 164, 233, 363] | AF[90,660] AM[90,660] | A[2228] |  |  |  | Blood |  |
-| 721 | b-cd19 | e9/l | e9/l | 3034 | 1466 | 43% | name+unit+values | 0.56 | [0, 0, 0.01, 0.03, 0.06, 0.09, 0.14, 0.2, 0.31] | AF[0.09,0.51] AM[0.09,0.51] MF[0.09,0.51] MM[0.09,0.51] | N[87];A[1733];L[52] |  |  |  | Blood |  |
-| 722 | b-cd3 | e6/l | e6/l | 3908 | 1264 | 55% | name+unit+values | 0.03 | [325, 521, 700, 895, 1104, 1348, 1599, 1885, 2337] | AF[690,2540] AM[690,2540] | A[1500] |  |  |  | Blood |  |
-| 723 | b-cd3 | e9/l | e9/l | 3032 | 1465 | 42% | name+unit+values | 0.56 | [0.33, 0.46, 0.58, 0.7, 0.85, 1.04, 1.29, 1.56, 1.96] | AF[0.86,2.25] AM[0.86,2.25] MF[0.86,2.25] MM[0.86,2.25] | N[65];A[1617];L[47] |  |  |  | Blood |  |
-| 724 | b-cd4 | e6/l | e6/l | 3909 | 1264 | 55% | name+unit+values | 0 | [134, 214, 283, 383, 505, 648, 821, 1042, 1332] | AF[410,1590] AM[410,1590] | A[1909] |  |  |  | Blood |  |
-| 725 | b-cd4 | e9/l | e9/l | 3034 | 1466 | 43% | name+unit+values | 0.56 | [0.15, 0.2, 0.26, 0.33, 0.41, 0.51, 0.63, 0.81, 1.08] | AF[0.52,1.47] AM[0.52,1.47] MF[0.52,1.47] MM[0.52,1.47] | N[57];A[1806];L[52] |  |  |  | Blood |  |
-| 726 | b-cd8 | e6/l | e6/l | 3908 | 1264 | 55% | name+unit+values | 0 | [118, 200, 277, 352, 433, 544, 672, 850, 1213] | AF[190,1140] AM[190,1140] | A[1139] |  |  |  | Blood |  |
-| 727 | b-cd8 | e9/l | e9/l | 3034 | 1466 | 43% | name+unit+values | 0.56 | [0.11, 0.16, 0.23, 0.29, 0.36, 0.46, 0.57, 0.73, 1.01] | AF[0.21,0.92] AM[0.21,0.92] MF[0.21,0.92] MM[0.21,0.92] | N[126];A[1050];L[16];H[7] |  |  |  | Blood |  |
-| 728 | b-t-cd3 | e6/l | e6/l | 1195 | 616 | 28% | name+unit+values | 0 | [368, 548, 733, 932, 1096, 1271, 1486, 1753, 2255] | AF[742,2750] AM[742,2750] MM[742,2750] | A[422] |  |  |  | Blood |  |
-| 729 | b-t-cd3 | e9/l | e9/l | 2800 | 1226 | 65% | name+unit+values | 0.07 | [0.43, 0.68, 0.87, 1.06, 1.26, 1.47, 1.71, 2.04, 2.61] | AF[0.7,2.1] | N[750];A[377];L[122];H[63] |  |  |  | Blood |  |
-| 730 | cd4 | % | % | 1036 | 473 | 34% | name+unit+values | 0 | [17, 21, 25, 31, 38, 44, 49, 54, 61] |  |  |  |  |  |  |  |
-| 731 | cd4 | %/lymf | %/lymf | 1920 | 761 | 62% | name+unit+values | 0 | [14, 19, 25, 30, 35, 41, 46, 51, 58] |  | A[136] |  |  |  |  |  |
-| 732 | gt-cdt-ind |  |  | 8713 | 4738 | 100% | name+values | 5.35 | [2.7, 3, 3.3, 3.5, 3.8, 4, 4.3, 4.7, 5.3] | AF[,3.5] AM[,4] | N[63];A[3195];H[682] |  |  |  |  | Index |
-| 733 | ly-b-cd19 | % | % | 1523 | 756 | 60% | name+unit+values | 0 | [0, 0, 1, 3, 6, 8, 10, 13, 19] | AF[5,22] AM[5,22] MM[5,22] | A[799];L[23] |  |  |  | Lymphocyte |  |
-| 734 | ly-b-cd19 |  |  | 1000 | 508 | 40% | name | 99.3 |  | AF[5,22] AM[5,22] | N[190];A[399] | BELOW 34% |  |  | Lymphocyte |  |
-| 735 | ly-cd16/56 | % | % | 3462 | 1700 | 97% | name+unit+values | 0.49 | [5, 8, 10, 12, 15, 18, 22, 26, 33] | AF[4,27] AM[4,27] MM[4,27] | A[788] |  |  |  | Lymphocyte |  |
-| 736 | ly-cd19 | % | % | 3462 | 1701 | 97% | name+unit+values | 0.49 | [0, 0, 1, 3, 6, 8, 11, 14, 20] | AF[6,25] AM[6,25] MM[6,25] | A[1929] |  |  |  | Lymphocyte |  |
-| 737 | ly-cd19-b | % | % | 2656 | 1269 | 99% | name+unit+values | 0 | [0, 0, 1, 4, 7, 10, 13, 17, 25] |  | N[714];A[220];L[504];H[36] |  |  |  | Lymphocyte |  |
-| 738 | ly-cd3 | % | % | 3890 | 1869 | 97% | name+unit+values | 0.44 | [52, 61, 67, 71, 75, 79, 82, 85, 90] | AF[58,84] AM[58,84] MF[58,84] MM[58,84] | N[102];A[1441];L[16];H[26] |  |  |  | Lymphocyte |  |
-| 739 | ly-cd4 | % | % | 3890 | 1869 | 97% | name+unit+values | 0.44 | [16, 23, 28, 33, 37, 42, 47, 52, 59] | AF[34,65] AM[34,65] MF[34,65] MM[34,65] | N[101];A[1700];L[29] |  |  |  | Lymphocyte |  |
-| 740 | ly-cd4-t | % | % | 4823 | 2126 | 97% | name+unit+values | 0.06 | [15.2, 21.9, 27.3, 31.5, 35.6, 39.3, 43.4, 48.4, 54.8] | AF[33,58] AM[33,58] | N[1251];A[1106];L[742];H[150] |  |  |  | Lymphocyte |  |
-| 741 | ly-cd8 | % | % | 3889 | 1869 | 97% | name+unit+values | 0.44 | [14, 19, 23, 26, 30, 35, 40, 47, 56] | AF[13,38] AM[13,38] MF[13,38] MM[13,38] | N[117];A[1436];H[30] |  |  |  | Lymphocyte |  |
-| 742 | ly-t-cd3 | % | % | 4056 | 1868 | 94% | name+unit+values | 0 | [56, 65, 70, 74, 78, 81, 84, 88, 92] | AF[56,86] AM[56,86] MM[56,86] | N[746];A[804];L[36];H[149] |  |  |  | Lymphocyte |  |
-| 743 | ly-t-cd4. | % | % | 1461 | 513 | 98% | name+unit+values | 0 | [19, 26, 33, 37, 41, 46, 51, 56, 63] | AF[28,57] AM[28,57] | A[537];L[42];H[8] |  |  |  | Lymphocyte |  |
-| 744 | ly-t-cd4/8 | ratio | ratio | 1838 | 797 | 89% | name+unit+values | 0 | [0.5, 0.8, 1.1, 1.3, 1.5, 1.8, 2.1, 2.6, 3.6] | AF[0.6,2.8] AM[0.6,2.8] MM[0.6,2.8] | A[518];L[13] |  |  |  | Lymphocyte |  |
-| 745 | ly-tcd4/8. |  |  | 2287 | 1113 | 100% | name+values | 0.79 | [0.5, 0.7, 0.9, 1.2, 1.4, 1.6, 1.9, 2.4, 3.2] |  | N[751];A[328];L[123];H[58] |  |  |  | Lymphocyte |  |
-| 746 | ly-tt-cd8 | % | % | 1219 | 630 | 100% | name+unit+values | 0 | [13, 18, 21, 24, 28, 31, 36, 43, 53] |  | A[218] |  |  |  | Lymphocyte |  |
-| 747 | s-gt-cdt |  |  | 2806 | 1288 | 100% | name+values | 3.31 | [2.6, 2.9, 3, 3.2, 3.4, 3.7, 4, 4.3, 4.8] |  | A[649] |  |  |  | Serum |  |
+| 813 | -inrscov |  |  | 3062 | 2109 | 100% | name | 100 |  |  | N[46];A[6] | POS <1%, NEG 3% |  |  |  |  |
+| 814 | -merscov |  |  | 329 | 257 | 100% | name | 100 |  |  | N[11] | NEG 70% |  |  |  |  |
+| 815 | -rescov |  |  | 227 | 163 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 816 | ab-ahco3 | mmol/l | mmol/l | 102790 | 19657 | 91% | name+unit+values | 0 | [20, 22, 23.2, 24.2, 25, 26, 27.2, 29, 31.9] | AF[21,28] AM[21,28] MF[21,28] MM[21,28] | A[26374] |  |  |  | Arterial blood |  |
+| 817 | ab-ahco3 |  |  | 9743 | 2320 | 9% | name | 99.83 |  | AF[22,26] AM[22,26] | A[5438] |  |  |  | Arterial blood |  |
+| 818 | ab-ahco3vt |  |  | 160 | 109 | 64% | name+values | 1.25 | [18.8, 20.9, 21.9, 23.1, 23.8, 24.6, 25.4, 26.8, 29.2] |  | A[49] |  |  |  | Arterial blood |  |
+| 819 | ab-hco3-st | mmol/l | mmol/l | 287123 | 25032 | 100% | name+unit+values | 0 | [20.6, 22, 23, 24, 25, 25, 26, 27, 29] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | N[132881];A[9404];L[49790];H[86779] |  |  |  | Arterial blood | Stability |
+| 820 | ab-hco3-st |  |  | 295 | 255 | 0% | name | 100 |  |  | N[100] |  |  |  | Arterial blood | Stability |
+| 821 | ab-shco3 | mmol/l | mmol/l | 51290 | 11084 | 99% | name+unit+values | 0 | [21.5, 23, 24, 24.8, 25.4, 26.1, 26.9, 27.9, 29.6] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | A[20974];L[1513];H[4798] |  |  |  | Arterial blood |  |
+| 822 | ab-shco3 |  |  | 260 | 197 | 1% | name+values | 69.23 | [19.4, 22.2, 23.5, 24.6, 25.3, 26, 27, 28.8, 31.6] | AF[22,26] AM[22,26] | A[9];L[13];H[31] |  |  |  | Arterial blood |  |
+| 823 | ap-hco3st | mmol/l | mmol/l | 750 | 327 | 100% | name+unit+values | 0 | [20, 22, 23, 24, 25, 25, 26, 27, 28] |  | A[333] |  |  |  |  |  |
+| 824 | ap-shco3 | mmol/l | mmol/l | 192 | 141 | 83% | name+unit+values | 0 | [21, 23, 24, 24, 25, 26, 26, 27, 29] |  | A[81] |  |  |  |  |  |
+| 825 | b-crco |  |  | 3713 | 1767 | 100% | name | 100 |  |  | N[764] |  |  |  | Blood |  |
+| 826 | b-crcoti |  |  | 1360 | 604 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 827 | cb-ahco3 | mmol/l | mmol/l | 17652 | 6079 | 94% | name+unit+values | 0 | [19.1, 21.1, 22.7, 24, 25, 26.2, 27.5, 29.2, 32.2] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | A[7706];L[981];H[1249] |  |  |  | Capillary blood |  |
+| 828 | cb-ahco3 |  |  | 1082 | 776 | 6% | name+values | 79.39 | [19.3, 22, 23.8, 25.1, 26, 27, 28.2, 29.8, 32.8] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | N[57];A[168];L[29];H[56] |  |  |  | Capillary blood |  |
+| 829 | cb-hco3-st | mmol/l | mmol/l | 72302 | 16520 | 99% | name+unit+values | 0 | [21, 22.4, 23.3, 24, 25, 25.7, 26.5, 27.7, 29.7] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | N[3424];A[33734];L[687];H[1685] |  |  |  | Capillary blood | Stability |
+| 830 | cb-hco3-st |  |  | 402 | 352 | 1% | name | 100 |  | AF[22,26] | N[22];A[7] |  |  |  | Capillary blood | Stability |
+| 831 | cb-shco3 | mmol/l | mmol/l | 2960 | 823 | 99% | name+unit+values | 0 | [20, 22, 23, 24, 25, 26, 27, 28.2, 31] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | A[1713];L[12];H[62] |  |  |  | Capillary blood |  |
+| 832 | coc |  |  | 197 | 61 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 833 | cp-hco3st | mmol/l | mmol/l | 453 | 219 | 97% | name+unit+values | 0 | [20, 21, 22, 23, 23, 23, 24, 25, 26] |  | A[173] |  |  |  |  |  |
+| 834 | cp-shco3 | mmol/l | mmol/l | 1530 | 917 | 95% | name+unit+values | 0 | [21, 23, 23, 24, 25, 25, 26, 27, 30] | AF[22,26] AM[22,26] | A[612] |  |  |  |  |  |
+| 835 | e-coli. |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  | Erythrocyte |  |
+| 836 | hcov |  |  | 102 | 72 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 837 | l:e-coombo |  |  | 663 | 630 | 100% | name | 100 |  |  | N[46] | POS 11%, NEG 85% |  |  |  |  |
+| 838 | mb-hco3-st | mmol/l | mmol/l | 973 | 265 | 100% | name+unit+values | 0 | [19, 21, 22, 23, 23, 24, 25, 25, 27] |  | N[473] |  |  |  |  | Stability |
+| 839 | mers-cov |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 840 | nottocovid |  |  | 1701 | 945 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 841 | oma-covid-o |  |  | 1412 | 975 | 100% | name | 100 |  |  |  | POS 19%, NEG 78% |  |  |  | Qualitative test (also semi-quantitative) |
+| 842 | pt-dcosb-x |  |  | 2245 | 1628 | 100% | name | 100 |  |  | N[10] |  |  |  | Patient |  |
+| 843 | pt-dcosb1 |  |  | 161 | 137 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 844 | s-ye-col3 |  |  | 265 | 260 | 98% | name | 100 |  |  |  | NEG 63%, BELOW 32% |  |  | Serum |  |
+| 845 | s-ye-col9 |  |  | 262 | 257 | 98% | name | 100 |  |  |  | NEG 66%, BELOW 32% |  |  | Serum |  |
+| 846 | sars-cov-2 |  |  | 119 | 104 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 847 | ts-cc |  |  | 635 | 543 | 100% | name | 100 |  |  | N[280] |  |  |  | Tissue |  |
+| 848 | ts-colotk |  |  | 160 | 155 | 100% | name | 100 |  |  | N[84] |  |  |  | Tissue |  |
+| 849 | u-color |  |  | 160 | 159 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 850 | ua-hco3-st | mmol/l | mmol/l | 360 | 353 | 100% | name+unit+values | 0 | [16, 17, 18, 19, 20, 20, 21, 22, 23] |  | N[62] |  |  |  | Umbilical artery blood | Stability |
+| 851 | vb-ahco3 | mmol/l | mmol/l | 37306 | 10128 | 95% | name+unit+values | 0 | [20.9, 22.8, 24, 25, 25.8, 26.5, 27.3, 28.5, 30.1] | AF[22,29] AM[22,29] MF[22,29] MM[22,29] | N[12];A[13738] |  |  |  | Venous blood |  |
+| 852 | vb-ahco3 |  |  | 1866 | 1118 | 5% | name | 97.48 |  | AF[22,29] AM[22,29] MM[22,29] |  |  |  |  | Venous blood |  |
+| 853 | vb-ahco3vt | mmol/l | mmol/l | 354 | 236 | 46% | name+unit+values | 0 | [21.2, 22.5, 23.5, 24.3, 25, 25.7, 26.6, 27.8, 29.4] |  | N[36];A[94] |  |  |  | Venous blood |  |
+| 854 | vb-ahco3vt |  |  | 409 | 302 | 54% | name+values | 0.73 | [21.5, 23.1, 23.8, 24.7, 25.3, 26, 26.7, 27.8, 29.1] |  | A[77] |  |  |  | Venous blood |  |
+| 855 | vb-hco3-st | mmol/l | mmol/l | 113481 | 23569 | 100% | name+unit+values | 0 | [20, 21, 22, 23, 24, 25, 25, 26, 28] | AF[24,28] AM[24,28] MF[22,26] MM[22,26] | N[31054];A[20874];L[32479];LL[32];H[7405];HH[82] |  |  |  | Venous blood | Stability |
+| 856 | vb-hco3-st |  |  | 363 | 327 | 0% | name | 100 |  | AF[24,28] AM[24,28] | N[135];A[16] |  |  |  | Venous blood | Stability |
+| 857 | vb-hco3-vt |  |  | 185 | 146 | 100% | name+values | 0 | [21.6, 22.8, 23.9, 24.7, 25.3, 26.4, 26.9, 28.3, 29.9] |  |  |  |  |  | Venous blood |  |
+| 858 | vb-shco3 | mmol/l | mmol/l | 21009 | 6901 | 99% | name+unit+values | 0 | [20.3, 22.1, 23.2, 24.1, 24.8, 25.5, 26.3, 27.4, 29.1] | AF[24,28] AM[24,28] MF[24,28] MM[24,28] | A[7243];L[2626];H[1158];HH[140] |  |  |  | Venous blood |  |
+| 859 | vb-shco3 |  |  | 193 | 142 | 1% | name+values | 38.86 | [19, 21.3, 22.7, 23.8, 24.8, 25.4, 26.8, 29.8, 31.5] | AF[24,28] AM[24,28] | A[58];L[22] |  |  |  | Venous blood |  |
+| 860 | vp-hco3st | mmol/l | mmol/l | 123 | 45 | 93% | name+unit | 0 |  |  | A[58] |  |  |  |  |  |
+| 861 | vp-shco3 | mmol/l | mmol/l | 7449 | 1371 | 99% | name+unit+values | 0 | [19, 21, 22, 23, 23, 24, 25, 26, 28] | AM[24,28] | A[4429] |  |  |  |  |  |
+| 862 | zb-ahco3 | mmol/l | mmol/l | 4383 | 605 | 80% | name+unit+values | 0 | [22, 23.2, 24, 25, 26, 27, 28, 29, 31] | AF[22,29] AM[22,29] | A[1177] |  |  |  | Central blood |  |
+| 863 | zb-ahco3 |  |  | 1065 | 142 | 20% | name | 100 |  |  |  |  |  |  | Central blood |  |
 

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,34 +158,49 @@ Here is group 21 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 864 | -inrscvnho |  |  | 893 | 653 | 100% | name | 100 |  |  |  | POS 36%, NEG 62% |  |  |  |  |
-| 865 | -ncovnho |  |  | 12235 | 7551 | 100% | name | 100 |  |  | N[245];A[212] | POS 4%, NEG 44% |  |  |  |  |
-| 866 | -rbaktnho |  |  | 4663 | 3206 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 867 | -rcomnho |  |  | 3844 | 2891 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 868 | -resnho |  |  | 1493 | 898 | 100% | name | 100 |  |  |  | POS 11%, NEG 30% |  |  |  |  |
-| 869 | -respnho |  |  | 3056 | 2416 | 100% | name | 100 |  |  | N[391];A[12] |  |  |  |  |  |
-| 870 | -riennho |  |  | 818 | 610 | 100% | name | 100 |  |  | N[10];A[29] | NEG 92% |  |  |  |  |
-| 871 | -rievnho |  |  | 2192 | 1714 | 100% | name | 100 |  |  | N[350];A[172] | POS 8%, NEG 90% |  |  |  |  |
-| 872 | -rino/enterovirus,nho |  |  | 1248 | 913 | 100% | name | 100 |  |  | N[16];A[100] | NEG 92% |  |  |  |  |
-| 873 | -rsvanho |  |  | 1761 | 1320 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  |
-| 874 | -rsvbnho |  |  | 1760 | 1320 | 100% | name | 100 |  |  | A[9] | POS <1%, NEG 99% |  |  |  |  |
-| 875 | -tbennho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  |
-| 876 | -tmennho |  |  | 558 | 487 | 100% | name | 100 |  |  | N[76] | NEG 98% |  |  |  |  |
-| 877 | -ttonnho |  |  | 561 | 487 | 100% | name | 100 |  |  | N[61] | NEG 98% |  |  |  |  |
-| 878 | -zoonnho |  |  | 1616 | 1514 | 100% | name | 100 |  |  | N[631];A[20] | POS 13%, NEG 85% |  |  |  |  |
-| 879 | enrirsvnho |  |  | 835 | 586 | 100% | name | 100 |  |  | A[65] |  |  |  |  |  |
-| 880 | f-diennho |  |  | 1880 | 1526 | 100% | name | 100 |  |  | N[29];A[96] | POS 10%, NEG 82% |  |  | Feces |  |
-| 881 | infrsvnho |  |  | 1501 | 1122 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 882 | li-ecolnho |  |  | 614 | 519 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
-| 883 | li-lmonnho |  |  | 685 | 585 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
-| 884 | li-nmennho |  |  | 685 | 585 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
-| 885 | mersnho |  |  | 537 | 438 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 886 | resbaktnho |  |  | 771 | 660 | 100% | name | 100 |  |  | A[11] |  |  |  |  |  |
-| 887 | respnho |  |  | 538 | 438 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 888 | rin/entnho |  |  | 537 | 438 | 100% | name | 100 |  |  | A[9] | NEG 90% |  |  |  |  |
-| 889 | rinoentero |  |  | 619 | 441 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  |  |  |
-| 890 | rsnho |  |  | 7093 | 5030 | 100% | name | 100 |  |  |  | POS <1%, NEG 2% |  |  |  |  |
-| 891 | rsvanho |  |  | 3215 | 1620 | 100% | name | 100 |  |  | A[22] | POS <1%, NEG 99% |  |  |  |  |
-| 892 | rsvbnho |  |  | 3214 | 1619 | 100% | name | 100 |  |  | A[49] | POS 2%, NEG 98% |  |  |  |  |
-| 893 | rsvnhho |  |  | 969 | 567 | 100% | name | 100 |  |  |  | POS 2%, NEG 96% |  |  |  |  |
+| 994 | -cyp2b6 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
+| 995 | -cyp2c9 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
+| 996 | -cyp3a5 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
+| 997 | -cyp4f2 |  |  | 3121 | 3016 | 100% | name+values | 46.78 | [11, 11, 11, 11, 11, 11, 13, 13, 13] |  | N[1450] |  |  |  |  |  |
+| 998 | b-crp-0 | mg/l | mg/l | 280 | 137 | 64% | name+unit+values | 0 | [6, 8, 10, 13, 19, 26, 38, 55, 95] | AF[,10] | N[86];H[194] |  |  |  | Blood |  |
+| 999 | b-crp-0 |  |  | 159 | 92 | 36% | name | 100 |  | AF[,10] | N[150] | BELOW 95% |  |  | Blood |  |
+| 1000 | b-crp-os |  |  | 722 | 395 | 100% | name+values | 36.01 | [8, 12, 17, 22, 29, 39, 58, 72, 103] |  |  | ABOVE 2%, BELOW 33% |  |  | Blood |  |
+| 1001 | b-crp-ospkl |  |  | 718 | 401 | 100% | name+values | 33.29 | [7, 10, 13, 20, 29, 42, 58, 85, 116] |  |  | ABOVE 3%, BELOW 29% |  |  | Blood |  |
+| 1002 | b-crp-poc | mg/l | mg/l | 3324 | 1408 | 66% | name+unit+values | 0.15 | [6, 9, 12, 16, 21, 29, 40, 56, 85] |  |  |  |  |  | Blood |  |
+| 1003 | b-crp-poc |  |  | 1709 | 1044 | 34% | name | 98.89 |  |  |  | ABOVE 2%, BELOW 93% |  |  | Blood |  |
+| 1004 | b-crp-pt | mg/l | mg/l | 479 | 383 | 35% | name+unit+values | 0 | [7, 9, 13, 18, 26, 36, 49, 69, 108] | AF[0,9] AM[0,10] | N[68];A[372] |  |  |  | Blood |  |
+| 1005 | b-crp-pt |  |  | 895 | 696 | 65% | name+values | 71.06 | [7, 10, 13, 18, 26, 38, 55, 87, 119] | AF[0,10] AM[0,10] | N[447];A[94] | ABOVE 1%, BELOW 67% |  |  | Blood |  |
+| 1006 | b-crp-v | mg/l | mg/l | 1836 | 881 | 66% | name+unit+values | 0 | [4.8, 9.5, 12, 17, 23, 35, 49, 68, 107] | AF[0,10] AM[0,10] | A[1326] |  |  |  | Blood | Free or unconjugated |
+| 1007 | b-crp-v |  |  | 961 | 617 | 34% | name+values | 78.88 | [1.3, 1.6, 2.1, 2.7, 3.3, 4.1, 5.2, 6.1, 7.9] | AF[0,10] AM[0,10] |  | ABOVE 3%, BELOW 75% |  |  | Blood | Free or unconjugated |
+| 1008 | b-crpp | mg/l | mg/l | 6755 | 4559 | 55% | name+unit+values | 0.03 | [6, 7, 9, 12, 16, 22, 31, 46, 76] | AF[,10] AM[,10] MF[,10] | N[51];H[4418] |  |  |  | Blood |  |
+| 1009 | b-crpp |  |  | 5630 | 4184 | 45% | name | 100 |  | AF[,10] AM[,10] MF[,10] MM[,10] | N[104];H[23] | ABOVE 2%, BELOW 98% |  |  | Blood |  |
+| 1010 | cb-crp(qr) | mg/l | mg/l | 3605 | 1138 | 64% | name+unit+values | 0.08 | [6, 8, 10, 14, 19, 25, 35, 50, 81] | AF[0,10] | N[1087];A[2518] |  |  |  | Capillary blood |  |
+| 1011 | cb-crp(qr) |  |  | 2040 | 923 | 36% | name | 100 |  | AF[0,10] | N[2011];A[29] | ABOVE 2%, BELOW 97% |  |  | Capillary blood |  |
+| 1012 | crp-p | mg/l | mg/l | 1050 | 388 | 74% | name+unit+values | 0 | [7, 11, 15, 21, 28, 36, 49, 68, 105] | AF[0,10] AM[0,10] | N[205];A[845] |  |  | Metakoliinialtistuskoe, keuhkoputket |  | Upright (standing) |
+| 1013 | crp-p |  |  | 364 | 251 | 26% | name | 100 |  | AF[0,10] AM[0,10] | N[350];A[14] | ABOVE 4%, BELOW 93% |  | Metakoliinialtistuskoe, keuhkoputket |  | Upright (standing) |
+| 1014 | fs-jc-pept | nmol/l | nmol/l | 166 | 166 | 100% | name+unit+values | 0 | [0.37, 0.52, 0.64, 0.74, 0.85, 0.98, 1.16, 1.38, 1.8] |  | A[66] |  |  |  | Fasting serum |  |
+| 1015 | j-papa |  |  | 185 | 138 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1016 | p-c-pept-120min |  |  | 128 | 121 | 100% | name+values | 0 | [0.44, 0.7, 0.86, 1.1, 1.3, 1.6, 2, 2.3, 2.7] |  |  |  |  |  | Plasma |  |
+| 1017 | p-c-peptidi | nmol/l | nmol/l | 232 | 169 | 86% | name+unit+values | 0 | [0.45, 0.61, 0.81, 1, 1.2, 1.5, 1.8, 2.4, 3] |  | N[52] |  |  |  | Plasma |  |
+| 1018 | p-crp-hoi | mg/l | mg/l | 1174 | 336 | 75% | name+unit+values | 0 | [5, 7, 9.1, 14, 20, 30, 44, 66, 106] |  | A[533] |  |  |  | Plasma |  |
+| 1019 | p-crp-hoi |  |  | 391 | 199 | 25% | name | 100 |  |  |  | BELOW 89% |  |  | Plasma |  |
+| 1020 | p-crp-hy | mg/l | mg/l | 9241 | 5378 | 57% | name+unit+values | 0 | [7, 9, 12, 16, 21, 30, 42, 60, 94] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[3456];H[2217] |  |  |  | Plasma |  |
+| 1021 | p-crp-hy |  |  | 6857 | 4518 | 43% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[116];H[8] | ABOVE 2%, BELOW 95% |  |  | Plasma |  |
+| 1022 | p-crp-oma | mg/l | mg/l | 1613 | 702 | 55% | name+unit+values | 0 | [6, 8, 11, 15, 20, 26, 35, 52, 83] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[301];H[1169] |  |  |  | Plasma |  |
+| 1023 | p-crp-oma |  |  | 1306 | 763 | 45% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[578];H[22] | ABOVE 1%, BELOW 97% |  |  | Plasma |  |
+| 1024 | p-crp-p | mg/l | mg/l | 197 | 133 | 16% | name+unit+values | 0 | [1.2, 2.5, 4.6, 8.6, 15, 21, 30, 45, 70] | AF[,10] AM[,10] | A[107] |  |  |  | Plasma | Upright (standing) |
+| 1025 | p-crp-p |  |  | 1066 | 588 | 84% | name+values | 29.27 | [4.3, 6, 9, 13, 18, 26, 37, 54, 89] | AF[,10] AM[,10] | A[489] | ABOVE <1%, BELOW 28% |  |  | Plasma | Upright (standing) |
+| 1026 | p-crp-poc | mg/l | mg/l | 281 | 142 | 52% | name+unit+values | 0 | [4.4, 8, 12, 17, 24, 35, 50, 70, 100] |  | A[45] |  |  |  | Plasma |  |
+| 1027 | p-crp-poc |  |  | 257 | 150 | 48% | name+values | 46.3 | [1.3, 2.3, 3.8, 6, 9.4, 14, 27, 42, 79] |  |  | BELOW 45% |  |  | Plasma |  |
+| 1028 | p-crp-päi | mg/l | mg/l | 122 | 92 | 95% | name+unit+values | 0 | [0, 0, 1, 1, 3, 6, 12, 24, 44] |  | A[38] |  |  |  | Plasma |  |
+| 1029 | p-crp. | mg/l | mg/l | 761 | 332 | 73% | name+unit+values | 0 | [2, 4, 9, 13, 19, 27, 40, 62, 106] | AF[,10] | A[502] |  |  |  | Plasma |  |
+| 1030 | p-crp. |  |  | 275 | 214 | 27% | name | 100 |  | AF[,10] AM[,10] |  |  |  |  | Plasma |  |
+| 1031 | p-crphoi | mg/l | mg/l | 6246 | 3193 | 57% | name+unit+values | 0 | [6, 8, 12, 16, 22, 31, 45, 63, 97] | AF[,8] AM[,8] MF[,8] MM[,8] | A[4021];H[27] |  |  |  | Plasma |  |
+| 1032 | p-crphoi |  |  | 4708 | 2741 | 43% | name+values | 95.92 | [9, 12, 16, 21, 28, 32, 40, 59, 91] | AF[,8] AM[,8] MF[,8] MM[,8] | N[14] | ABOVE 2%, BELOW 93% |  |  | Plasma |  |
+| 1033 | p-crpos | mg/l | mg/l | 385 | 230 | 60% | name+unit+values | 1.56 | [7, 9, 12, 15, 21, 29, 37, 57, 81] |  | A[280] |  |  |  | Plasma |  |
+| 1034 | p-crpos |  |  | 259 | 180 | 40% | name | 100 |  |  |  | BELOW 97% |  |  | Plasma |  |
+| 1035 | s-c-pep-a | nmol/l | nmol/l | 3004 | 2351 | 84% | name+unit+values | 0.03 | [0.3, 0.49, 0.68, 0.85, 1.03, 1.295, 1.58, 1.96, 2.5] | AF[0.7,1.6] AM[0.7,1.6] MM[0.7,1.6] | N[415];A[415];L[698];H[645] |  |  |  | Serum |  |
+| 1036 | s-c-pep-a |  |  | 558 | 429 | 16% | name+values | 39.96 | [0.3, 0.52, 0.704, 0.88, 1.05, 1.304, 1.51, 1.88, 2.37] | AF[0.7,1.6] AM[0.7,1.6] | N[95];A[66];L[99];H[73] | BELOW 9% |  |  | Serum |  |
+| 1037 | s-c-pept | nmol/l | nmol/l | 1585 | 1171 | 84% | name+unit+values | 0 | [0.25, 0.44, 0.63, 0.79, 0.94, 1.13, 1.38, 1.73, 2.34] | AF[0.25,0.7] AM[0.25,0.7] | N[34];A[62] |  | S -C-peptidi |  | Serum |  |
+| 1038 | s-c-pept |  |  | 300 | 264 | 16% | name+values | 48.67 | [0.29, 0.48, 0.65, 0.85, 0.99, 1.21, 1.51, 1.93, 2.61] |  | N[46];A[47] | BELOW 23% | S -C-peptidi |  | Serum |  |
 

@@ -1,0 +1,413 @@
+{
+  "rows": [
+    {
+      "row_id": 10459,
+      "omop_concept_id": "21491103",
+      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
+      "reasoning": "Multiple drug resistant gram negative organism bcs LongName -Moniresistentit gramnegatiiviset sauvat and -mdrsjvi ; [Identifier] bcs no numeric values and A[13] flags ; in Specimen bcs no specimen stated in code ; by Culture bcs jatkoviljely (follow-up culture) and jvi suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No [Presence] candidate for MDR gram-negative bacteria by culture was returned; [Identifier] is chosen as the closest LOINC culture concept"
+        }
+      ]
+    },
+    {
+      "row_id": 10460,
+      "omop_concept_id": "21491103",
+      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
+      "reasoning": "Multiple drug resistant gram negative organism bcs LongName -Moniresistentit gramnegatiiviset sauvat and -mdrsvi ; [Identifier] bcs NEG 23% and N[1105];A[81] without numeric values ; in Specimen bcs no specimen stated in code ; by Culture bcs viljely (culture) and vi suffix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No [Presence] candidate for MDR gram-negative bacteria by culture was returned; [Identifier] fits mixed NEG and organism-named positive results"
+        }
+      ]
+    },
+    {
+      "row_id": 10461,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistentinstaphylococcusaureus(mrsa) ; [Presence] bcs no numeric values and qualitative MRSA screening test ; in Specimen bcs no specimen stated in code ; by Organism specific culture bcs viljely (culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10462,
+      "omop_concept_id": "3039355",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs NEG 96% and N[134] ; in Nose bcs nenästä (from nose) ; by Organism specific culture bcs viljely (culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10463,
+      "omop_concept_id": "46235760",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs NEG 97% and N[133] ; in Pharynx bcs nielusta (from pharynx/throat) ; by Organism specific culture bcs viljely (culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10464,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs NEG 96% and N[134] ; in Specimen bcs perineumista (from perineum) generalized to Specimen since no Perineum candidate exists ; by Organism specific culture bcs viljely (culture)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies perineumista (Perineum), but no MRSA in Perineum culture concept was in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 10465,
+      "omop_concept_id": "21491103",
+      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
+      "reasoning": "Multiple drug resistant gram negative organism bcs moniresistentitgram-negatiivisetsauvat ; [Identifier] bcs no numeric values and qualitative MDR culture ; in Specimen bcs no specimen stated in code ; by Culture bcs viljely (culture)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No [Presence] candidate for MDR gram-negative bacteria by culture was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 10466,
+      "omop_concept_id": "21491103",
+      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
+      "reasoning": "Multiple drug resistant gram negative organism bcs moniresistentitgramnegatiivisetsauvat ; [Identifier] bcs NEG 19% and no numeric values ; in Specimen bcs no specimen stated in code ; by Culture bcs viljely (culture)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No [Presence] candidate for MDR gram-negative bacteria by culture was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 10467,
+      "omop_concept_id": "21491103",
+      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
+      "reasoning": "Multiple drug resistant gram negative organism bcs resistentitgramnegatiivisetsauvat (resistant gram-negative rods, closest MDR candidate) ; [Identifier] bcs NEG 39% and N[24] ; in Specimen bcs no specimen stated in code ; by Culture bcs viljely (culture)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states resistentit (resistant) rather than moniresistentit (multidrug-resistant); no generic antibiotic-resistant gram-negative bacteria candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 10468,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistentinstaphylococcusaureus(mrs ; [Presence] bcs NEG 77% and N[104] ; in Specimen bcs no specimen stated in code ; by Organism specific culture bcs inferred standard MRSA organism culture method as code is truncated before method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033966",
+          "reason": "Code is truncated at (mrs and lacks explicit culture vs molecular method, though organism wording favors culture over DNA NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 10469,
+      "omop_concept_id": "3039355",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs N[122] and no numeric values ; in Nose bcs truncated ne (nenästä, nose) ; by Organism specific culture bcs viljely (culture)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019902",
+          "reason": "Specimen suffix is truncated to ne so generic Specimen could be chosen if truncation is considered ambiguous"
+        }
+      ]
+    },
+    {
+      "row_id": 10470,
+      "omop_concept_id": "3039355",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs NEG 95% and N[38] ; in Nose bcs nenästä (from nose) ; by Organism specific culture bcs viljely (culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10471,
+      "omop_concept_id": "46235760",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs N[122] and no numeric values ; in Pharynx bcs truncated ni (nielusta, pharynx/throat) ; by Organism specific culture bcs viljely (culture)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019902",
+          "reason": "Specimen suffix is truncated to ni so generic Specimen could be chosen if truncation is considered ambiguous"
+        }
+      ]
+    },
+    {
+      "row_id": 10472,
+      "omop_concept_id": "46235760",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs NEG 95% and N[40] ; in Pharynx bcs nielusta (from pharynx/throat) ; by Organism specific culture bcs viljely (culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10473,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs NEG 96% and N[123] ; in Specimen bcs truncated pe (perineumista) generalized to Specimen since no Perineum candidate exists ; by Organism specific culture bcs viljely (culture)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Truncated pe likely indicates perineum (perineumista), for which no MRSA in Perineum candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 10474,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaph.aureus ; [Presence] bcs NEG 95% and N[38] ; in Specimen bcs perineumista (from perineum) generalized to Specimen since no Perineum candidate exists ; by Organism specific culture bcs viljely (culture)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies perineumista (Perineum), but no MRSA in Perineum culture concept was in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 10475,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs metisilliiniresistenttistaphylococcusaureus(mrsa) ; [Presence] bcs NEG 100% ; in Specimen bcs no specimen stated in code ; by Organism specific culture bcs seulontaviljely (screening culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10476,
+      "omop_concept_id": "21491103",
+      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
+      "reasoning": "Multiple drug resistant gram negative organism bcs truncated moniresistentitgramnegatiivis ; [Identifier] bcs NEG 77% and no numeric values ; in Specimen bcs no specimen stated in code ; by Culture bcs method truncated from name and inferred as standard MDR culture",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Name is truncated after moniresistentitgramnegatiivis so culture method is not directly visible in the string"
+        }
+      ]
+    },
+    {
+      "row_id": 10477,
+      "omop_concept_id": "21491103",
+      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
+      "reasoning": "Multiple drug resistant gram negative organism bcs moniresistentitgramnegatiivisetsauvat ; [Identifier] bcs NEG 49% and no numeric values ; in Specimen bcs no specimen stated in code ; by Culture bcs viljely (culture)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No [Presence] candidate for MDR gram-negative bacteria by culture was returned"
+        }
+      ]
+    },
+    {
+      "row_id": 10478,
+      "omop_concept_id": "21491103",
+      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
+      "reasoning": "Multiple drug resistant gram negative organism bcs resistentitgramnegatiivisetsauvat (resistant gram-negative rods, closest MDR candidate) ; [Identifier] bcs NEG 20% and N[162] ; in Specimen bcs no specimen stated in code ; by Culture bcs viljely (culture)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states resistentit (resistant) rather than moniresistentit (multidrug-resistant); no generic antibiotic-resistant gram-negative bacteria candidate exists"
+        }
+      ]
+    },
+    {
+      "row_id": 10479,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhteellinentiheys (relative density) and deciles 1.01-1.025 ; of Urine bcs reference_ranges AF[1,1.03] AM[1,1.03] match urine specific gravity though no specimen is named in code ; no method bcs no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046619",
+          "reason": "No specimen is stated in TEST_NAME, though reference range 1-1.03 points specifically to urine"
+        }
+      ]
+    },
+    {
+      "row_id": 10480,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhteellinentiheys(kval) with quantitative values (value_missing_p 11.94%, deciles 1.011-1.029) ; of Urine bcs reference_ranges AF[1,1.03] match urine specific gravity though no specimen is named in code ; no method bcs 0.001-step deciles do not confirm manual test strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3046619",
+          "reason": "No specimen is stated in TEST_NAME, though reference range 1-1.03 points specifically to urine"
+        }
+      ]
+    },
+    {
+      "row_id": 10481,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhteellinentiheys and deciles 1.01-1.025 ; of Urine bcs virtsasta (from urine) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10482,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs suhteellinentiheys, deciles 1.008-1.025, and AF[1,1.03] ; of Urine bcs virtsasta (from urine) ; no method bcs osatutk. (subtest) does not state a method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10483,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs suhteellinentiheys and deciles 1.01-1.025 ; of Urine bcs virtsasta (from urine) ; by Test strip bcs vieritesti (point-of-care test) and 0.005-step deciles [1.01,1.015,1.02,1.025]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10484,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs u-suhteellinentiheys, UNIT 1, deciles 1.01-1.025, and ref ranges 1.01-1.02 ; of Urine bcs u- prefix (Urine) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10485,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs u-suhteellinentiheys, AF[1,1.03] AM[1,1.03], and ABOVE 50% BELOW 25% confirming quantitative cut-off values ; of Urine bcs u- prefix (Urine) ; no method bcs no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10486,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs u-suhteellinentiheys(ominaispaino) and deciles 1.009-1.025 ; of Urine bcs u- prefix (Urine) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10487,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs u-suhteellinentiheys,kval with quantitative values (value_missing_p 18.22%, deciles 1.01-1.025, AF[1,1.03]) ; of Urine bcs u- prefix (Urine) ; no method bcs 0.001-step deciles do not indicate manual test strip",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10488,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-suhteellinentiheys,kval with quantitative values (value_missing_p 11.21%, deciles 1.01-1.025) ; of Urine bcs u- prefix (Urine) ; by Test strip bcs vierit.hoitoyksikös (POC in care unit) and 0.005-step deciles [1.01,1.015,1.02,1.025]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10489,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs u-suhteellinentiheys and deciles 1.01-1.025 ; of Urine bcs u- prefix (Urine) ; no method bcs osatutkimus (subtest) does not state a method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10490,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs u-suhteellinentiheyskg/l, deciles 1.011-1.028, and AF[1.01,1.02] ; of Urine bcs u- prefix (Urine) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10491,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-suhteellinentiheysstix and deciles 1.005-1.025 ; of Urine bcs u- prefix (Urine) ; by Test strip bcs stix (dipstick) and 0.005-step deciles",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10492,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs LongName U -Suhteellinen tiheys, UNIT 1, and deciles 1.007-1.024 ; of Urine bcs u- prefix (Urine) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10493,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs LongName U -Suhteellinen tiheys, UNIT kg/l (equivalent to dimensionless SG for water-based urine), deciles 1.01-1.025, and ref ranges 1.01-1.02 ; of Urine bcs u- prefix (Urine) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10494,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs LongName U -Suhteellinen tiheys, UNIT kg/l (from g/ml), deciles 1.01-1.025, and ref ranges 1.01- ; of Urine bcs u- prefix (Urine) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10495,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs LongName U -Suhteellinen tiheys, UNIT ratio, and deciles 1.005-1.02 ; of Urine bcs u- prefix (Urine) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10496,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs LongName U -Suhteellinen tiheys, ref ranges 1-1.03, and ABOVE 18% BELOW 7% ; of Urine bcs u- prefix (Urine) ; no method bcs no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10497,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs u-suhti-o with numeric values on 97.4% of records (value_missing_p 2.56%, deciles 1.011-1.028) overriding -o suffix ; of Urine bcs u- prefix (Urine) ; no method bcs 0.001-step deciles do not indicate manual test strip",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10498,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs virtsansuhteellinentiheys, UNIT kg/l, deciles 1.008-1.027, and ref ranges 1.01-1.03 ; of Urine bcs virtsan (urine) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10499,
+      "omop_concept_id": "3033543",
+      "omop_concept_name": "Specific gravity of Urine",
+      "reasoning": "Specific gravity bcs virtsansuhteellinentiheys and deciles 1.01-1.025 ; of Urine bcs virtsan (urine) ; no method bcs no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 41 rows in group 243 were mapped, spanning three test families: urine specific gravity (21 rows), MRSA screening cultures (12 rows), and resistant/multidrug-resistant gram-negative rod cultures (8 rows). Urine specific gravity mapped cleanly to `Specific gravity of Urine` (3033543) or `Specific gravity of Urine by Test strip` (3000330) when POC/dipstick (`vieritesti`, `stix`) and 0.005-step deciles agreed; notably, `-o` and `(kval)` rows (`u-suhti-o`, `u-suhteellinentiheys,kval`) carry >80% numeric values with 0.001-step deciles, confirming quantitative reporting. Two candidate gaps were encountered: (1) no `MRSA [Presence] in Perineum by Organism specific culture` concept was present in the candidate list, forcing rows 10464, 10473, and 10474 (`perineumista` / `pe`) onto the generic `in Specimen` concept (3019902); (2) no `[Presence]` concept for multidrug-resistant or generic antibiotic-resistant gram-negative bacteria by culture was returned, so the MDR/resistant gram-negative culture rows were mapped to `Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture` (21491103), with lower certainty for truncated row 10476 and for rows 10467 and 10478 which omit `moni-` (multi-). Several MRSA and MDR test names are truncated around 30 or 45 characters in the source extract, hiding the method or part of the anatomical site."
+}

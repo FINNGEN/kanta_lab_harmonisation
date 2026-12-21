@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,28 +158,57 @@ Here is group 51 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2366 | p-fix | % | % | 1519 | 1158 | 95% | name+unit+values | 0 | [46, 71, 83, 93, 101, 110, 118, 128, 143] | AF[70,140] AM[70,140] | N[439];A[260];L[101];H[74] |  | P -Hyytymistekijä IX |  | Plasma |  |
-| 2367 | p-fs-mix |  |  | 1905 | 1519 | 100% | name+values | 95.7 | [28.6, 29, 29.6, 30, 30.6, 31, 31.9, 34, 37.6] |  | N[33] |  |  |  | Plasma |  |
-| 2368 | p-fsl-mix |  |  | 1904 | 1517 | 100% | name+values | 89.55 | [27.7, 28.2, 29, 29.4, 30, 30, 31, 32, 34] |  | N[33] |  |  |  | Plasma |  |
-| 2369 | p-fv | % | % | 7244 | 3039 | 96% | name+unit+values | 0.04 | [44, 59, 70, 80, 90, 100, 111, 123, 140] | AF[65,140] AM[65,140] MF[65,140] MM[65,140] | N[1716];A[1556];L[886];H[275] |  | P -Hyytymistekijä V |  | Plasma |  |
-| 2370 | p-fvii | % | % | 1891 | 1605 | 90% | name+unit+values | 0.16 | [48, 69, 86, 96, 104, 113, 123, 135, 151] | AF[76,170] AM[76,170] | N[379];A[300];L[157];H[29] |  | P -Hyytymistekijä VII |  | Plasma |  |
-| 2371 | p-fviii | % | % | 6596 | 4380 | 89% | name+unit+values | 0.05 | [82, 107, 127, 150, 171, 195, 224, 263, 325] | AF[70,160] AM[70,160] MF[70,160] MM[70,160] | N[1318];A[1066];L[214];H[2771] |  | P -Hyytymistekijä VIII |  | Plasma |  |
-| 2372 | p-fviii |  |  | 821 | 600 | 11% | name+values | 54.93 | [86, 101, 113, 125, 140, 162, 180, 202, 234] | AF[60,160] AM[70,160] | N[37];A[134];L[12];H[119] | ABOVE 8%, BELOW <1% | P -Hyytymistekijä VIII |  | Plasma |  |
-| 2373 | p-fx | % | % | 932 | 789 | 48% | name+unit+values | 0.32 | [46, 65, 76, 83, 91, 98, 105, 112, 123] | AF[73,128] AM[73,128] | N[89];A[223];L[81] |  | P -Hyytymistekijä X |  | Plasma |  |
-| 2374 | p-fx |  |  | 997 | 924 | 52% | name+values | 88.06 | [66, 79, 83, 90, 95, 99, 106, 113, 121] | AF[73,128] AM[73,128] | N[228];A[20] |  | P -Hyytymistekijä X |  | Plasma |  |
-| 2375 | p-fxi |  |  | 923 | 855 | 70% | name | 98.92 |  |  | N[255];H[11] | ABOVE 1% | P -Hyytymistekijä XI |  | Plasma |  |
-| 2376 | p-fxii |  |  | 930 | 862 | 71% | name | 98.82 |  | AF[60,150] | N[257];A[10] | BELOW 1% | P -Hyytymistekijä XII |  | Plasma |  |
-| 2377 | p-fxiii | % | % | 2289 | 1288 | 93% | name+unit+values | 0.13 | [47, 57, 68, 78, 90, 100, 114, 127, 142] | AF[76,156] AM[76,156] | N[516];A[418];L[449];H[24] |  | P -Hyytymistekijä XIII |  | Plasma |  |
-| 2378 | p-la1-mix |  |  | 1904 | 1518 | 100% | name+values | 92.44 | [37, 38, 39, 40, 41, 41.7, 43, 44.7, 47] |  | N[33] |  |  |  | Plasma |  |
-| 2379 | p-la2-mix |  |  | 1903 | 1518 | 100% | name+values | 96.22 | [33.9, 34.6, 35.4, 36.6, 38, 40, 42, 43.7, 50] |  | N[33] |  |  |  | Plasma |  |
-| 2380 | u-albstix |  |  | 989 | 728 | 100% | name+values | 76.04 | [1, 1, 1, 1, 2, 2, 2, 3, 5] |  |  | POS 32%, NEG 46% |  |  | Urine |  |
-| 2381 | u-erytstix |  |  | 1439 | 1006 | 100% | name+values | 73.8 | [1, 2, 2, 2, 3, 3, 3, 4, 25] |  |  | POS 44%, NEG 31% |  |  | Urine |  |
-| 2382 | u-glukstix |  |  | 1434 | 1006 | 100% | name+values | 92.05 | [2, 2, 3, 3, 3, 3, 4, 4, 50] |  |  | POS 13%, NEG 56% |  |  | Urine |  |
-| 2383 | u-ketostix |  |  | 1046 | 767 | 100% | name | 94.84 |  |  |  | POS 8%, NEG 72% |  |  | Urine |  |
-| 2384 | u-leukstix |  |  | 1441 | 1010 | 100% | name+values | 72.1 | [1, 1, 2, 2, 3, 3, 3, 4, 25] |  |  | POS 48%, NEG 38% |  |  | Urine |  |
-| 2385 | u-nitrstix |  |  | 1443 | 1011 | 100% | name | 100 |  |  |  | POS 19%, NEG 67% |  |  | Urine |  |
-| 2386 | u-niturstix |  |  | 1522 | 1016 | 100% | name | 100 |  |  | N[1061] | POS 16%, NEG 52% |  |  | Urine |  |
-| 2387 | u-phstix |  |  | 2895 | 1912 | 100% | name+values | 1.14 | [5, 5, 5.5, 6, 6, 6, 6.5, 6.5, 7] |  | N[1055] | NEG <1% |  |  | Urine |  |
-| 2388 | u-sokeristix |  |  | 1522 | 1017 | 100% | name | 97.24 |  |  | N[1061] | POS 11%, NEG 56% |  |  | Urine |  |
-| 2389 | u-stix |  |  | 865 | 649 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 2334 | -bakt-he |  |  | 111 | 65 | 100% | name | 100 |  |  |  |  |  |  |  | Antibiotic sensitivity |
+| 2335 | -bakt-lm |  |  | 545 | 265 | 100% | name | 100 |  |  |  |  |  |  |  | Species identification |
+| 2336 | b-ba/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [0.02, 0.02, 0.03, 0.03, 0.03, 0.04, 0.05, 0.05, 0.07] |  |  |  |  |  | Blood |  |
+| 2337 | b-bakt-vi |  |  | 1756 | 907 | 100% | name | 100 |  |  |  | NEG 20% |  |  | Blood | Culture |
+| 2338 | b-baktsvi |  |  | 6515 | 2453 | 100% | name | 100 |  |  |  | POS 2%, NEG 92% |  |  | Blood |  |
+| 2339 | b-baktvi. |  |  | 2240 | 934 | 100% | name | 100 |  |  |  | NEG 3% |  |  | Blood |  |
+| 2340 | b-baktvij |  |  | 1818 | 537 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2341 | b-bas | % | % | 15327 | 10586 | 59% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9, 1, 1] | AF[0,1] AM[0,1] | H[1509] |  |  |  | Blood |  |
+| 2342 | b-bas | e9/l | e9/l | 10542 | 1961 | 41% | name+unit+values | 0 | [0.01, 0.01, 0.02, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06] | AF[0,0.2] AM[0,0.2] MF[0,0.2] | N[9907];A[19];H[46] |  |  |  | Blood |  |
+| 2343 | b-bas |  |  | 119 | 111 | 0% | name | 100 |  | AF[0,0.2] AM[0,0.2] | N[6] |  |  |  | Blood |  |
+| 2344 | b-basabs | e9/l | e9/l | 108 | 88 | 100% | name+unit+values | 0 | [0.02, 0.03, 0.03, 0.04, 0.04, 0.04, 0.05, 0.06, 0.07] |  |  |  |  |  | Blood |  |
+| 2345 | b-basof | e9/l | e9/l | 25863 | 10127 | 100% | name+unit+values | 0 | [0.02, 0.03, 0.03, 0.04, 0.04, 0.05, 0.06, 0.07, 0.08] | AF[0,0.1] AM[0,0.1] MF[0,0.1] | A[1042] |  |  |  | Blood |  |
+| 2346 | b-gal | mmol/l | mmol/l | 1067 | 126 | 99% | name+unit+values | 2.16 | [0.48, 0.87, 1.32, 1.91, 2.55, 3.13, 3.7, 4.44, 5.25] |  |  |  | B -Galaktoosi |  | Blood |  |
+| 2347 | bakteerit |  |  | 9313 | 5285 | 100% | name | 100 |  |  | N[1217] | POS <1%, NEG 65% |  |  |  |  |
+| 2348 | basof | % | % | 18762 | 13271 | 100% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.4, 0.5, 0.5, 0.6, 0.8, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[7];H[1524] |  |  |  |  |  |
+| 2349 | d-baktvi |  |  | 120 | 107 | 100% | name | 100 |  |  |  |  |  | Bakteeri, viljely; -Bakteeri, viljely; Bakteeri, viljely suonikanyylista; Bakteeri, viljely peritoneaalidialyysinesteestä |  |  |
+| 2350 | f-bacevi |  |  | 118 | 115 | 100% | name | 100 |  |  |  |  |  |  | Feces |  |
+| 2351 | f-baktvip |  |  | 17335 | 13603 | 100% | name | 100 |  |  | N[6527];A[1010] | NEG <1% |  |  | Feces |  |
+| 2352 | l-bas | % | % | 9123 | 2482 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.4, 0.4, 0.5, 0.6, 0.7, 0.9] | AF[0,1] AM[0,1] MF[0,1] | N[5789];A[520] |  |  |  | Leukocyte |  |
+| 2353 | l-bas |  |  | 106 | 67 | 1% | name | 100 |  | AF[0,1] AM[0,1] |  |  |  |  | Leukocyte |  |
+| 2354 | l-baso-hy | % | % | 144 | 121 | 96% | name+unit+values | 0.69 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Leukocyte |  |
+| 2355 | l-baso-kd | % | % | 111 | 56 | 100% | name+unit | 0 |  | AM[0,1] |  |  |  |  | Leukocyte |  |
+| 2356 | l-baso-m | % | % | 6826 | 2076 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 1, 2] | AF[,1] AM[,1] MF[,1] MM[,1] | N[26];A[1342] |  |  |  | Leukocyte | Supine (lying down) |
+| 2357 | l-baso-m |  |  | 765 | 352 | 10% | name+values | 47.06 | [0, 0, 0, 0, 0, 1, 1, 1, 2] | AF[0,1] AM[,1] MF[,1] | N[71];A[115] |  |  |  | Leukocyte | Supine (lying down) |
+| 2358 | l-basof | % | % | 105413 | 22698 | 100% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | A[5933] |  |  |  | Leukocyte |  |
+| 2359 | l-basof |  |  | 306 | 217 | 0% | name | 100 |  | AF[0,1] AM[0,1] |  |  |  |  | Leukocyte |  |
+| 2360 | li-ba42/40 |  |  | 358 | 351 | 100% | name+values | 0.56 | [0.042, 0.053, 0.061, 0.08, 0.09, 0.105, 0.13, 0.16, 0.2] | AF[0.07,] AM[0.07,] | A[169] |  |  |  | Cerebrospinal fluid |  |
+| 2361 | li-bam40 |  |  | 109 | 109 | 62% | name+values | 3.67 | [5130, 6474, 7710, 8350, 9310, 10100, 11200, 12400, 13900] |  |  |  |  |  | Cerebrospinal fluid |  |
+| 2362 | p-fakb | g/l | g/l | 120 | 114 | 77% | name+unit+values | 0 | [0.14, 0.16, 0.18, 0.2, 0.21, 0.21, 0.23, 0.26, 0.3] |  |  |  | P -Faktori B |  | Plasma |  |
+| 2363 | p-lakthoi |  |  | 228 | 188 | 88% | name+values | 0 | [0.75, 0.9, 1.02, 1.13, 1.22, 1.38, 1.59, 1.91, 2.56] |  | A[36] |  |  |  | Plasma |  |
+| 2364 | ts-basave |  |  | 591 | 527 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 2365 | u-bact |  |  | 4569 | 3399 | 100% | name+values | 19.15 | [0.9, 2.9, 4.9, 9.2, 17.8, 36.4, 89, 322.4, 1910] |  | N[31] |  |  |  | Urine |  |
+| 2366 | u-bakt | e6/l | e6/l | 12886 | 3692 | 3% | name+unit+values | 0 | [1, 2, 4, 6, 13, 30, 94, 551, 5242] | AF[0,70] AM[0,70] MF[0,70] MM[0,70] | A[4145];H[10] |  |  |  | Urine |  |
+| 2367 | u-bakt | estimate | estimate | 14086 | 7463 | 3% | name+unit | 99.67 |  |  |  |  |  |  | Urine |  |
+| 2368 | u-bakt |  |  | 398476 | 120981 | 94% | name+values | 99.75 | [0, 0, 0, 0, 0, 0, 0, 1, 3] | AF[0,70] AM[0,70] | N[110163];A[5074] | POS 27%, NEG 55%, ABOVE <1% |  |  | Urine |  |
+| 2369 | u-bakt-vi |  |  | 14927 | 4992 | 100% | name | 100 |  |  | A[868] | POS <1%, NEG 27%, ABOVE 12%, BELOW <1% |  |  | Urine | Culture |
+| 2370 | u-bakt. | u/field | u/field | 554 | 314 | 25% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[554] |  |  |  | Urine |  |
+| 2371 | u-bakt. |  |  | 1622 | 514 | 75% | name | 100 |  |  | N[1622] | POS 1% |  |  | Urine |  |
+| 2372 | u-baktb |  |  | 210 | 145 | 100% | name+values | 4.29 | [1.7, 6, 11.7, 19.5, 30.2, 63.8, 182.2, 2103, 10880] |  | N[210] |  |  |  | Urine |  |
+| 2373 | u-baktbv | e6/l | e6/l | 3962 | 1595 | 98% | name+unit+values | 0 | [1, 2, 4, 7, 16, 44, 169, 1231, 12900] |  |  |  |  |  | Urine |  |
+| 2374 | u-bakteeri |  |  | 3074 | 2144 | 100% | name | 100 |  |  |  | POS 36%, NEG 44% |  |  | Urine |  |
+| 2375 | u-bakteerit | e6/l | e6/l | 2619 | 1164 | 9% | name+unit+values | 0 | [1, 4, 7, 16, 45, 173, 950, 7155, 27360] | AF[0,70] AM[0,70] | N[23];A[12];H[1202] |  |  |  | Urine |  |
+| 2376 | u-bakteerit |  |  | 28089 | 14366 | 91% | name | 99.97 |  | AF[0,70] AM[0,70] | N[1514];A[130] | POS 15%, NEG 54% |  |  | Urine |  |
+| 2377 | u-baktjvi. |  |  | 11571 | 3971 | 100% | name | 100 |  |  | N[20];A[1815] |  |  |  | Urine |  |
+| 2378 | u-baktla |  |  | 4577 | 2146 | 100% | name | 100 |  |  |  | POS 15%, NEG 77% |  |  | Urine |  |
+| 2379 | u-baktnim |  |  | 111 | 66 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 2380 | u-bakts |  |  | 1045 | 571 | 100% | name | 100 |  |  | N[1045] | NEG 24% |  |  | Urine |  |
+| 2381 | u-baktseu |  |  | 39889 | 9826 | 100% | name | 100 |  |  | N[15801] | NEG 28% |  |  | Urine |  |
+| 2382 | u-baktsjvi |  |  | 560 | 478 | 100% | name | 100 |  |  | A[32] |  |  |  | Urine |  |
+| 2383 | u-bakttun |  |  | 653 | 297 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 2384 | u-baktv |  |  | 1155 | 311 | 100% | name | 100 |  |  |  | NEG 39%, ABOVE 29%, BELOW 7% |  |  | Urine |  |
+| 2385 | u-baktvi/ |  |  | 563 | 245 | 100% | name | 100 |  |  |  | NEG 44%, ABOVE 16%, BELOW 7% |  |  | Urine |  |
+| 2386 | u-baktvtk |  |  | 1638 | 697 | 100% | name | 100 |  |  |  | NEG 41%, ABOVE 9%, BELOW 3% |  |  | Urine |  |
 

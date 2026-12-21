@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,72 +158,79 @@ Here is group 59 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2721 | -hdl/kol | % | % | 5342 | 3622 | 100% | name+unit+values | 0 | [21, 25, 28, 31, 34, 37, 40, 44, 49] |  | N[912] |  |  |  |  |  |
-| 2722 | -hdl/kol. | % | % | 6937 | 4436 | 100% | name+unit+values | 0 | [21, 25, 29, 32, 35, 38, 41, 46, 51] |  | N[1234] |  |  |  |  |  |
-| 2723 | -inrscov |  |  | 3062 | 2109 | 100% | name | 100 |  |  | N[46];A[6] | POS <1%, NEG 3% |  |  |  |  |
-| 2724 | -ku72/86 |  |  | 1000 | 857 | 100% | name | 100 |  |  | A[13] | POS 2%, NEG 98% |  |  |  |  |
-| 2725 | -mda5 |  |  | 874 | 765 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2726 | -neuvola1 |  |  | 593 | 420 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2727 | -nudt15 |  |  | 3128 | 3023 | 100% | name+values | 97.63 | [16, 16, 16, 16, 16, 16, 16, 16, 16] |  | N[1450] |  |  |  |  |  |
-| 2728 | ab-o2-vol | % | % | 266987 | 26383 | 96% | name+unit+values | 0 | [11.7, 12.6, 13.3, 14, 14.8, 15.6, 16.4, 17.4, 18.8] | AF[18,23] AM[18,23] MF[18,23] MM[18,23] | N[29317];A[38823];L[170923];H[499] |  |  |  | Arterial blood |  |
-| 2729 | ab-o2-vol | vol% | vol% | 1492 | 427 | 1% | name+unit+values | 0 | [11.9, 13.1, 14.1, 15, 15.7, 16.5, 17.4, 18.4, 19.7] | AF[16,23] AM[16,23] | A[795] |  |  |  | Arterial blood |  |
-| 2730 | ab-o2-vol |  |  | 9286 | 1920 | 3% | name | 99.5 |  | AF[15,23] AM[15,23] | N[28];A[4867] |  |  |  | Arterial blood |  |
-| 2731 | audit |  |  | 826 | 730 | 67% | name+values | 4.12 | [0, 1, 1, 2, 3, 4, 4, 6, 8] |  | N[132] | BELOW <1% |  |  |  |  |
-| 2732 | b-auria10 |  |  | 1807 | 1774 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2733 | b-molbiol |  |  | 592 | 380 | 100% | name | 100 |  |  | N[30] |  |  |  | Blood |  |
-| 2734 | b-myrkkyv |  |  | 653 | 478 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2735 | b-nrbc | /100leuk | /100leuk | 1164 | 349 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  | Blood |  |
-| 2736 | b-sopkoe |  |  | 707 | 293 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2737 | bioneuvola |  |  | 2832 | 2695 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2738 | bm-molbiol |  |  | 2435 | 1084 | 100% | name | 100 |  |  | N[151] |  |  |  | Bone marrow |  |
-| 2739 | cu-vm | ml | ml | 2756 | 1051 | 77% | name+unit+values | 0.07 | [297, 375, 450, 524, 604, 682, 783, 909, 1100] |  | N[461] |  |  |  | Collected urine |  |
-| 2740 | cu-vm |  |  | 828 | 599 | 23% | name+values | 11.47 | [282, 375, 448, 517, 596, 673, 789, 938, 1165] |  | N[710] |  |  |  | Collected urine |  |
-| 2741 | du-vm | ml | ml | 866 | 478 | 92% | name+unit+values | 0 | [1036, 1280, 1530, 1739, 1930, 2161, 2399, 2690, 3031] |  | N[62] |  |  |  | 24-hour urine |  |
-| 2742 | e-luov-vr |  |  | 538 | 416 | 100% | name | 100 |  |  | N[197] |  |  |  | Erythrocyte | Staining |
-| 2743 | e-rdw(ko) | % | % | 509 | 414 | 100% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 13, 14, 14] |  | N[488];A[21] |  |  |  | Erythrocyte |  |
-| 2744 | fl-fluor |  |  | 2060 | 1445 | 100% | name | 100 |  |  |  |  |  |  | Vaginal discharge |  |
-| 2745 | hdl/kol | % | % | 229219 | 49629 | 99% | name+unit+values | 0 | [21, 25, 28, 30, 33, 35, 38, 42, 47] |  | N[23298] |  |  |  |  |  |
-| 2746 | hdl/kol |  |  | 2193 | 2047 | 1% | name | 100 |  |  | N[7] |  |  |  |  |  |
-| 2747 | hdl/kol. | % | % | 20997 | 15359 | 99% | name+unit+values | 0 | [23, 27, 30, 33, 36, 39, 42, 45, 50] |  |  |  |  |  |  |  |
-| 2748 | ku72/86 |  |  | 1514 | 1335 | 100% | name | 100 |  |  |  | POS <1%, NEG 90% |  |  |  |  |
-| 2749 | li-muutsol |  |  | 944 | 819 | 70% | name | 100 |  | AF[0,1] AM[0,1] |  |  |  |  | Cerebrospinal fluid |  |
-| 2750 | luusto-is | u/l | u/l | 1056 | 929 | 94% | name+unit+values | 0 | [25, 31, 37, 43, 49, 57, 66, 79, 105] | AF[,66] AM[,77] | A[294] |  |  |  |  | Isoenzymes |
-| 2751 | mda5 |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  |  |
-| 2752 | mers-cov |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 2753 | muut,3-osa | % | % | 3042 | 2440 | 100% | name+unit+values | 0 | [3.4, 3.8, 4.2, 4.5, 4.8, 5.2, 5.6, 6.1, 7.1] | AF[2,17] AM[2,17] MF[2,17] | N[2976];L[6];H[21] |  |  |  |  |  |
-| 2754 | neuvola1 |  |  | 12334 | 7694 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2755 | neuvolanäy |  |  | 1938 | 1258 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2756 | p-lupusak. |  |  | 6637 | 5093 | 100% | name | 100 |  |  | N[2639];A[27] | POS 8%, NEG 75% |  |  | Plasma |  |
-| 2757 | pt-audio |  |  | 661 | 601 | 100% | name | 100 |  |  | N[60] |  |  |  | Patient |  |
-| 2758 | pt-audio-1 |  |  | 1337 | 1181 | 98% | name | 97.31 |  |  |  |  |  |  | Patient |  |
-| 2759 | pt-kudsop |  |  | 614 | 604 | 100% | name | 100 |  |  | N[442] |  |  |  | Patient |  |
-| 2760 | pt-luustog |  |  | 1368 | 902 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2761 | pt-luutih2 |  |  | 1701 | 1419 | 100% | name | 100 |  |  | N[201] |  |  |  | Patient |  |
-| 2762 | pt-luutil2 |  |  | 1790 | 1495 | 100% | name | 100 |  |  | N[97] |  |  |  | Patient |  |
-| 2763 | pt-uvb |  |  | 831 | 43 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2764 | pujo |  |  | 649 | 625 | 80% | name+values | 81.51 | [0, 0.4, 0.49, 0.63, 0.81, 1, 1.4, 2.3, 4] | AF[,0.35] AM[,0.35] | N[14];A[104] | BELOW 82% |  |  |  |  |
-| 2765 | s-kuab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 1%, NEG 98% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 2766 | s-kubico |  |  | 571 | 495 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2767 | s-kudosab |  |  | 1068 | 989 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Serum |  |
-| 2768 | s-mda5-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 2769 | s-prlbio | mu/l | mu/l | 2635 | 1850 | 94% | name+unit+values | 0 | [126, 173, 214, 264, 328, 422, 544, 727, 1284] |  | N[617] |  |  |  | Serum |  |
-| 2770 | s-pujospe | u/ml | u/ml | 646 | 624 | 67% | name+unit+values | 12.85 | [0.01, 0.02, 0.04, 0.1, 0.16, 0.29, 0.52, 1.06, 2.28] |  | A[136] |  |  |  | Serum |  |
-| 2771 | s-pähcome |  |  | 842 | 798 | 100% | name | 100 |  |  | N[455] |  |  |  | Serum |  |
-| 2772 | s-ruocome | u/ml | u/ml | 803 | 764 | 71% | name+unit+values | 0 | [0.02, 0.03, 0.04, 0.05, 0.08, 0.12, 0.2, 0.36, 1.26] |  | N[548];A[13];H[150] |  |  |  | Serum |  |
-| 2773 | s-ruokaer | u/ml | u/ml | 1309 | 1256 | 60% | name+unit+values | 0 | [0.03, 0.03, 0.04, 0.06, 0.08, 0.11, 0.17, 0.29, 0.69] | AF[,0.35] AM[0,0.35] MF[,0.35] MM[,0.35] | N[111];A[155];H[80] |  |  |  | Serum |  |
-| 2774 | s-ruokaer |  |  | 870 | 825 | 40% | name+values | 72.87 | [0.02, 0.03, 0.04, 0.07, 0.09, 0.14, 0.2, 0.42, 1.26] | AF[0,0.35] AM[0,0.35] MF[0,0.35] | N[35];A[17];H[47] | ABOVE 1%, BELOW 64% |  |  | Serum |  |
-| 2775 | sy-muutsol | % | % | 994 | 701 | 31% | name+unit+values | 33.4 | [0, 0, 0, 1, 2, 3, 4, 7, 12] |  |  |  |  |  | Synovial fluid |  |
-| 2776 | sy-muutsol |  |  | 2247 | 1629 | 69% | name+values | 94.26 | [0, 0, 1, 1, 2, 3, 4, 7, 11] |  | N[10] |  |  |  | Synovial fluid |  |
-| 2777 | ts-tupa15 |  |  | 583 | 526 | 71% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 2778 | u-huum-ct |  |  | 1657 | 230 | 100% | name | 100 |  |  |  |  |  |  | Urine | Confirmation, confirmatory test |
-| 2779 | u-huum-su |  |  | 1135 | 132 | 100% | name | 100 |  |  | N[381] |  |  |  | Urine |  |
-| 2780 | u-huumoct |  |  | 1578 | 862 | 100% | name | 100 |  |  | N[761] |  |  |  | Urine |  |
-| 2781 | u-huumtof |  |  | 2561 | 691 | 100% | name | 100 |  |  | N[232] | NEG 23% |  |  | Urine |  |
-| 2782 | u-liuskakokeet |  |  | 11368 | 6654 | 100% | name | 100 |  |  | N[8] |  |  |  | Urine |  |
-| 2783 | u-muulier | e6/l | e6/l | 11538 | 4271 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.13, 0.14, 0.41] | AF[,1] AM[,1] | N[1277];A[850] |  |  |  | Urine |  |
-| 2784 | u-muulier |  |  | 846 | 607 | 7% | name+values | 36.52 | [0, 0, 0, 0, 0, 0, 0, 0, 0.13] | AF[,1] AM[,1] | N[477];A[78] |  |  |  | Urine |  |
-| 2785 | u-seulonta(liuskakoe) |  |  | 10775 | 4775 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 2786 | vb-o2-vol | % | % | 17383 | 5626 | 100% | name+unit+values | 0.01 | [7, 8.4, 9.3, 10.1, 10.8, 11.5, 12.4, 13.6, 15.7] | AF[13,18] AM[13,18] MM[13,18] | N[3442];A[252];L[12847];H[636] |  |  |  | Venous blood |  |
-| 2787 | zb-o2-vol | % | % | 4877 | 736 | 80% | name+unit+values | 0 | [7.3, 8.3, 9, 9.6, 10.2, 10.9, 11.5, 12.4, 13.5] | AF[13,18] AM[13,18] | N[73];A[3771];L[80] |  |  |  | Central blood |  |
-| 2788 | zb-o2-vol |  |  | 1067 | 145 | 18% | name | 100 |  |  |  |  |  |  | Central blood |  |
+| 2738 | b-blamark |  |  | 403 | 339 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2739 | b-hla-bw |  |  | 611 | 603 | 93% | name | 100 |  |  | N[117] |  |  |  | Blood |  |
+| 2740 | b-hla1pk |  |  | 325 | 320 | 100% | name | 100 |  |  | N[68] |  |  |  | Blood |  |
+| 2741 | b-hla2frk |  |  | 128 | 120 | 100% | name | 100 |  |  | N[33] |  |  |  | Blood |  |
+| 2742 | b-hla2prk |  |  | 160 | 150 | 100% | name | 100 |  |  | N[19] |  |  |  | Blood |  |
+| 2743 | b-hlaag |  |  | 199 | 194 | 100% | name | 100 |  |  | N[26] |  |  |  | Blood |  |
+| 2744 | b-hlabg |  |  | 199 | 194 | 100% | name | 100 |  |  | N[26] |  |  |  | Blood |  |
+| 2745 | b-hlacg |  |  | 182 | 182 | 100% | name | 100 |  |  | N[24] |  |  |  | Blood |  |
+| 2746 | b-hladpb1g |  |  | 182 | 182 | 100% | name | 100 |  |  | N[24] |  |  |  | Blood |  |
+| 2747 | b-hladqb1g |  |  | 182 | 182 | 100% | name | 100 |  |  | N[24] |  |  |  | Blood |  |
+| 2748 | b-hladrb1g |  |  | 197 | 192 | 100% | name | 100 |  |  | N[25] |  |  |  | Blood |  |
+| 2749 | b-hlamaks |  |  | 293 | 274 | 100% | name | 100 |  |  | N[106] |  |  |  | Blood |  |
+| 2750 | b-hlasyke |  |  | 363 | 342 | 100% | name | 100 |  |  | N[96] |  |  |  | Blood |  |
+| 2751 | b-hlatrb |  |  | 147 | 123 | 100% | name | 100 |  |  | N[65] |  |  |  | Blood |  |
+| 2752 | b-la | form | form | 155 | 153 | 0% | name+unit+values | 0 | [2, 2, 3, 5, 6, 7, 8, 13, 16] | AF[0,20] AM[0,13] | H[7] |  | B -Lasko |  | Blood |  |
+| 2753 | b-la | mm/h | mm/h | 1479880 | 333692 | 98% | name+unit+values | 0.01 | [2, 4, 5, 7, 9, 12, 17, 25, 38] | AF[0,30] AM[0,20] MF[1,15] MM[1,15] | N[323495];A[205793];AA[63];H[83286];HH[7] |  | B -Lasko |  | Blood |  |
+| 2754 | b-la | mmol | mmol | 365 | 118 | 0% | name+unit+values | 0 | [3, 6, 7, 10, 11, 15, 21, 26, 40] | AF[1,20] | N[12];A[126] |  | B -Lasko |  | Blood |  |
+| 2755 | b-la |  |  | 24062 | 17356 | 2% | name | 100 |  | AF[0,25] AM[1,16] MF[0,20] MM[1,15] | N[1296];A[1640];L[56];H[83] | ABOVE <1%, BELOW 3% | B -Lasko |  | Blood |  |
+| 2756 | b-lasko | mm/h | mm/h | 26117 | 14381 | 93% | name+unit+values | 0 | [2, 5, 5, 8, 10, 14, 20, 27, 41] | AF[0,30] AM[0,25] | N[6449];A[3037];H[1760] |  |  |  | Blood |  |
+| 2757 | b-lasko |  |  | 2076 | 1636 | 7% | name | 100 |  | AF[0,30] AM[0,20] | N[19];A[19] | ABOVE <1%, BELOW <1% |  |  | Blood |  |
+| 2758 | b-malarv |  |  | 130 | 57 | 100% | name | 100 |  |  |  | NEG 84% |  |  | Blood |  |
+| 2759 | b-pyruv | umol/l | umol/l | 407 | 305 | 90% | name+unit+values | 1.23 | [44, 58, 69, 76, 84, 91, 99, 108, 128] |  | A[229];H[25] |  | B -Pyruvaatti |  | Blood |  |
+| 2760 | blankko |  |  | 174 | 152 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2761 | blasti | % | % | 1162 | 349 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[66] |  |  |  |  |  |
+| 2762 | bm-blamark |  |  | 998 | 786 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 2763 | du-oksal | mg/24h | mg/24h | 169 | 139 | 17% | name+unit+values | 1.18 | [13.4, 18.5, 23.1, 27.9, 31.7, 36, 39.8, 49, 63.2] |  | N[7];A[71] |  | dU-Oksalaatti |  | 24-hour urine |  |
+| 2764 | du-oksal | umol/24h | umol/24h | 794 | 535 | 78% | name+unit+values | 0 | [157, 212, 253, 290, 330, 371, 429, 504, 636] | AF[46,353] AM[80,502] | N[252];A[177];H[78] |  | dU-Oksalaatti |  | 24-hour urine |  |
+| 2765 | du-sitraat | mg/24h | mg/24h | 227 | 140 | 33% | name+unit+values | 0 | [77, 129, 205, 277, 344, 404, 466, 530, 722] |  | N[55];A[76];L[20];H[19] |  | dU-Sitraatti |  | 24-hour urine |  |
+| 2766 | du-sitraat | mmol | mmol | 162 | 104 | 23% | name+unit+values | 6.79 | [0.36, 0.7, 0.91, 1.26, 1.55, 1.97, 2.5, 3.01, 3.83] |  | N[24];A[58];L[8] |  | dU-Sitraatti |  | 24-hour urine |  |
+| 2767 | du-sitraat | mmol/24h | mmol/24h | 175 | 116 | 25% | name+unit+values | 0 | [0.6, 0.8, 1.4, 1.6, 1.9, 2.2, 2.6, 3.1, 3.7] |  | N[23];A[76] |  | dU-Sitraatti |  | 24-hour urine |  |
+| 2768 | du-sitraat |  |  | 131 | 85 | 19% | name | 87.79 |  |  | A[47] | BELOW 37% | dU-Sitraatti |  | 24-hour urine |  |
+| 2769 | du-uraat | mmol | mmol | 246 | 224 | 59% | name+unit+values | 0 | [1.6, 2.1, 2.5, 2.8, 3.1, 3.4, 3.9, 4.3, 5] | AF[3,6] AM[3,6] | N[34];A[91];L[28] |  | dU-Uraatti |  | 24-hour urine |  |
+| 2770 | f-uloste |  |  | 174 | 105 | 100% | name | 100 |  |  | N[40] |  |  |  | Feces |  |
+| 2771 | fb-folaat | nmol/l | nmol/l | 2987 | 2572 | 84% | name+unit+values | 0.03 | [138, 182, 234, 297, 359, 419, 481, 547, 647] | AF[150,] AM[280,] | N[156];A[10];L[13] |  | fB-Folaatti |  | Fasting blood; Foreign body / implant |  |
+| 2772 | fb-folaat |  |  | 581 | 533 | 16% | name+values | 54.04 | [233, 280, 323, 359, 386, 419, 470, 544, 641] |  | N[255];A[9] | ABOVE 2%, BELOW 5% | fB-Folaatti |  | Fasting blood; Foreign body / implant |  |
+| 2773 | fe-folaat | nmol/l | nmol/l | 103929 | 69609 | 83% | name+unit+values | 0.17 | [342, 435, 540, 687.5, 910, 1220, 1518, 1799, 2234] | AF[285,1475] AM[285,1475] MF[285,1475] MM[640,2854] | N[4382];A[11569];AA[48];L[352];H[2593];HH[166] |  | fE-Folaatti |  | Fasting erythrocyte |  |
+| 2774 | fe-folaat |  |  | 21403 | 15148 | 17% | name | 100 |  | AF[285,1475] AM[285,1475] | N[572];A[1646];L[43];H[121];HH[26] | ABOVE 8%, BELOW <1% | fE-Folaatti |  | Fasting erythrocyte |  |
+| 2775 | fe-folaatt | nmol/l | nmol/l | 173 | 154 | 100% | name+unit+values | 0 | [1045, 1127, 1208, 1331, 1453, 1567, 1823, 2041, 2545] |  | A[34] |  |  |  | Fasting erythrocyte |  |
+| 2776 | fp-folaat | nmol/l | nmol/l | 855 | 701 | 97% | name+unit+values | 0 | [7.5, 10.4, 12.6, 14.9, 18.1, 22, 28.5, 36, 45.4] | AF[7,40] AM[7,40] | N[39];A[270] |  | fP-Folaatti |  | Fasting plasma |  |
+| 2777 | fp-fosfaatti | mmol/l | mmol/l | 1954 | 515 | 91% | name+unit+values | 0 | [0.81, 0.93, 1.02, 1.1, 1.18, 1.28, 1.4, 1.53, 1.74] | AM[0.71,1.23] | A[816] |  |  |  | Fasting plasma |  |
+| 2778 | fp-fosfaatti |  |  | 183 | 165 | 9% | name+values | 27.87 | [0.8, 0.91, 0.94, 1, 1.04, 1.08, 1.12, 1.19, 1.29] | AF[0.76,1.41] AM[0.71,1.23] | N[115];A[18] |  |  |  | Fasting plasma |  |
+| 2779 | fp-uraat | umol/l | umol/l | 136 | 80 | 100% | name+unit+values | 0 | [295, 344, 384, 422, 453, 479, 508, 549, 628] |  | A[57] |  |  | Uraatti | Fasting plasma |  |
+| 2780 | fs-folaat | nmol/l | nmol/l | 222038 | 131118 | 93% | name+unit+values | 0.05 | [7.4, 9.6, 11.7, 14, 16.9, 20.8, 26.1, 33.5, 43.6] | AF[7,46] AM[7,42.4] MF[8,40] MM[8,40] | N[82438];A[13733];L[8108];H[777];HH[10] |  | fS-Folaatti |  | Fasting serum |  |
+| 2781 | fs-folaat |  |  | 16017 | 12769 | 7% | name | 100 |  | AF[8,] AM[8,42.4] MF[8,] MM[8,] | N[5944];A[1519];L[981];H[171] | ABOVE 64%, BELOW 12% | fS-Folaatti |  | Fasting serum |  |
+| 2782 | fs-folaatti | nmol/l | nmol/l | 12083 | 10199 | 91% | name+unit+values | 0 | [6.9, 8.9, 11, 13.4, 16.6, 21, 27.7, 36.8, 48.5] | AF[7,] AM[7,] | N[5521];A[911];L[426] |  |  |  | Fasting serum |  |
+| 2783 | fs-folaatti |  |  | 1244 | 1084 | 9% | name | 100 |  | AF[7,] AM[7,] | N[256];A[252] | ABOVE 60%, BELOW 20% |  |  | Fasting serum |  |
+| 2784 | l-blas-m | % | % | 297 | 92 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 4] |  |  |  |  |  | Leukocyte | Supine (lying down) |
+| 2785 | l-blast | % | % | 5234 | 1673 | 89% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AF[0,0] AM[0,0] MF[,0] MM[,0] | N[140];A[942];H[200];HH[21] |  |  |  | Leukocyte |  |
+| 2786 | l-blast |  |  | 670 | 360 | 11% | name+values | 75.67 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,0] AM[,0] | N[542];A[17] |  |  |  | Leukocyte |  |
+| 2787 | l-blast-m | % | % | 1522 | 513 | 68% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 1.5, 6] | AF[,0] AM[,0] MF[,0] | N[15];A[586] |  |  |  | Leukocyte | Supine (lying down) |
+| 2788 | l-blast-m |  |  | 711 | 324 | 32% | name+values | 48.8 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | N[80];A[64] |  |  |  | Leukocyte | Supine (lying down) |
+| 2789 | l-blasti |  |  | 153 | 100 | 85% | name+values | 8.5 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[95] |  |  |  | Leukocyte |  |
+| 2790 | lasko | mm/h | mm/h | 461 | 353 | 63% | name+unit+values | 0 | [2, 2, 5, 5, 8, 10, 14, 20, 34] | AF[0,30] AM[0,20] | N[394];A[53] |  |  |  |  |  |
+| 2791 | lasko |  |  | 272 | 76 | 37% | name | 100 |  |  | N[101] |  |  |  |  |  |
+| 2792 | ln-blamark |  |  | 545 | 453 | 100% | name | 100 |  |  |  |  |  |  | Lymph node |  |
+| 2793 | nlaatu |  |  | 36739 | 9338 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2794 | p-alat. | u/l | u/l | 896 | 626 | 99% | name+unit+values | 0 | [12, 15, 18, 20, 22, 25, 29, 36, 47] |  | A[125] |  |  |  | Plasma |  |
+| 2795 | p-laite | ug/l | ug/l | 106 | 85 | 100% | name+unit+values | 0 | [2.9, 3.2, 3.5, 3.7, 4, 4.4, 5.3, 6.2, 8] |  |  |  |  |  | Plasma |  |
+| 2796 | p-uraat | mmol/l | mmol/l | 2952 | 1329 | 1% | name+unit+values | 0 | [244, 281, 311, 339, 363, 389, 418, 451, 503] | AF[155,400] AM[230,480] | N[1312];A[468];L[31];H[195] |  | P -Uraatti |  | Plasma |  |
+| 2797 | p-uraat | umol/l | umol/l | 277115 | 96885 | 97% | name+unit+values | 0.01 | [227, 268, 300, 329, 358, 389, 423, 466, 529] | AF[155,400] AM[230,480] MF[120,330] MM[120,330] | N[51270];A[54357];L[3937];H[24435] |  | P -Uraatti |  | Plasma |  |
+| 2798 | p-uraat |  |  | 4785 | 3083 | 2% | name | 100 |  | AF[155,400] AM[230,480] MF[120,330] MM[120,330] | N[101];A[860];L[134] | BELOW 10% | P -Uraatti |  | Plasma |  |
+| 2799 | p-uraatti | umol/l | umol/l | 9913 | 6108 | 88% | name+unit+values | 0.03 | [232, 269, 298, 324, 351, 380, 411, 453, 512] | AF[155,400] AM[230,480] | N[881];A[2340];L[23];H[242] |  |  |  | Plasma |  |
+| 2800 | p-uraatti |  |  | 1325 | 1139 | 12% | name+values | 49.43 | [229, 259, 288, 318, 343, 368, 398, 430, 495] | AF[155,400] AM[230,480] | N[522];A[143];H[16] |  |  |  | Plasma |  |
+| 2801 | pn-blamark |  |  | 135 | 116 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2802 | pt-ttlaite |  |  | 589 | 130 | 100% | name | 100 |  |  | N[208] |  |  |  | Patient |  |
+| 2803 | s-chlacf |  |  | 1093 | 943 | 98% | name | 100 |  |  | N[30] | BELOW 74% |  |  | Serum |  |
+| 2804 | s-hladsa |  |  | 913 | 480 | 100% | name | 100 |  |  | N[342] |  |  |  | Serum |  |
+| 2805 | s-kalatue |  |  | 177 | 176 | 100% | name | 100 |  |  |  | BELOW 100% |  |  | Serum |  |
+| 2806 | s-kolaige |  |  | 181 | 181 | 93% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2807 | s-uraat | umol/l | umol/l | 39564 | 25316 | 99% | name+unit+values | 0 | [237, 269, 293, 316, 340, 363, 390, 425, 474] | AF[155,400] AM[230,480] | N[9160];A[261];L[470];H[5551] |  | S -Uraatti |  | Serum |  |
+| 2808 | s-uraat |  |  | 344 | 295 | 1% | name+values | 38.95 | [208, 248, 289, 308, 335, 360, 396, 434, 484] | AF[155,400] AM[230,480] | N[39];A[11];L[55];H[9] |  | S -Uraatti |  | Serum |  |
+| 2809 | s-uraatti | umol/l | umol/l | 625 | 547 | 94% | name+unit+values | 0 | [233, 258, 279, 298, 318, 345, 368, 403, 449] | AF[155,400] AM[230,480] | N[536];A[89] |  |  |  | Serum |  |
+| 2810 | u-uraat | mmol/l | mmol/l | 123 | 109 | 59% | name+unit+values | 0.81 | [0.57, 0.81, 1.07, 1.36, 1.7, 2, 2.5, 2.8, 3.5] |  | N[14] |  | U -Uraatti |  | Urine |  |
+| 2811 | uraatti | umol/l | umol/l | 5308 | 3142 | 100% | name+unit+values | 0 | [230, 266, 295, 322, 349, 379, 410, 452, 512] | AF[155,400] AM[230,480] | N[1488];A[954];L[71];H[340] |  |  |  |  |  |
+| 2812 | vb-hblask | g/l | g/l | 444 | 339 | 100% | name+unit+values | 0 | [105, 116, 126, 133, 139, 143, 150, 156, 163] |  | N[94] |  |  |  | Venous blood |  |
 

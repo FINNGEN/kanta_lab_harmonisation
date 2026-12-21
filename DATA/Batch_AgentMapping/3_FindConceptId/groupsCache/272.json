@@ -1,0 +1,338 @@
+{
+  "rows": [
+    {
+      "row_id": 11796,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs kudosnaytteenhistologinentutkimus means histological examination of tissue specimen and makropreparaatti indicates a large surgical specimen rather than gross-only exam ; no separate property or system bcs SNOMED concept covers tissue histopathology without inventing a stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964745",
+          "reason": "LOINC concept for microscopic observation in a pathology report, though it omits tissue specificity and covers only the microscopic observation section"
+        },
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue, but requires assuming Hematoxylin and eosin stain which is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 11797,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ihottumanaytteenhistologinentutkimus means histological examination of a skin rash biopsy ; skin specimen not captured bcs no LOINC skin candidate fits without adding an unstated infectious stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No skin-specific histopathology or plain Skin microscopic observation concept is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 11798,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs kudosn.hist.tutk.2nayt abbreviates kudosnaytteen histologinen tutkimus 2 naytetta (tissue histological examination, 2 specimens) ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E staining were assumed, though not stated in the code"
+        },
+        {
+          "omop_concept_id": "3964745",
+          "reason": "LOINC pathology report microscopic observation in Specimen without an unstated stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11799,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs kudosnayte1-3biopsiaa means tissue specimen 1-3 biopsies with pathology abnormal flags A[15] and no numeric values ; histology implied by tissue biopsy order",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E staining were assumed"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "LOINC pathology report final diagnosis, if the code reports only the diagnostic text"
+        }
+      ]
+    },
+    {
+      "row_id": 11800,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs kudosnaytteenhistologinentutkimus literally means histological examination of a tissue specimen ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue, though H&E stain is not explicitly stated in the code"
+        },
+        {
+          "omop_concept_id": "3964745",
+          "reason": "LOINC pathology report microscopic observation in Specimen without assuming a stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11801,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs kudosnaytteenhistologinentutkimus4 means histological examination of tissue specimen (tier 4) ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        },
+        {
+          "omop_concept_id": "3964745",
+          "reason": "LOINC pathology report microscopic observation in Specimen without assuming a stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11802,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs kudosnaytteet,1-3pientanaytepurkkia means tissue specimens in 1-3 small specimen jars with N[39] flags and no numeric values ; histology implied by tissue specimen jar submission",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        },
+        {
+          "omop_concept_id": "3045178",
+          "reason": "LOINC pathology report final diagnosis, if used for the pathology diagnosis text"
+        }
+      ]
+    },
+    {
+      "row_id": 11803,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs sk-ihottumanaytteenhistologinentutkimus means skin rash specimen histological examination ; skin specimen from sk- prefix not captured bcs no LOINC skin candidate lacks an unstated infectious stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a plain Skin histopathology or Skin microscopic observation concept without an unstated stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11804,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs sk-padihot and LongName Sk-Ihottumanaytteen histologinen tutkimus mean skin rash specimen histological examination ; skin specimen from sk- prefix not captured bcs no LOINC skin candidate lacks an unstated infectious stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a plain Skin histopathology or Skin microscopic observation concept without an unstated stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11805,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs suunnaytteenhistologinentutkimus means oral/mouth specimen histological examination ; mouth specimen not captured bcs no candidate covers oral tissue histopathology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list has no oral/mouth histopathology concept (only buccal cyto smear and saliva Gram stain)"
+        }
+      ]
+    },
+    {
+      "row_id": 11806,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-kudosnaytteenhistol.tutk.(1-3nayt.) means tissue specimen histological examination (1-3 specimens) ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        },
+        {
+          "omop_concept_id": "3964745",
+          "reason": "LOINC pathology report microscopic observation in Specimen without assuming a stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11807,
+      "omop_concept_id": "3021269",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Other stain",
+      "reasoning": "Microscopic observation bcs histologinen indicates microscopic tissue examination ; [Identifier] bcs qualitative histology result with N[281] and no numeric values ; in Tissue bcs ts- prefix and kudosnaytteen ; by Other stain bcs erikois-/lisavarjays means special or additional stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098214",
+          "reason": "General SNOMED Histopathology test, though it loses the special/additional stain distinction"
+        }
+      ]
+    },
+    {
+      "row_id": 11808,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-kudosnaytteenhistologinentutkimus,1-3erit.naytetta means tissue specimen histological examination, 1-3 separate specimens ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        },
+        {
+          "omop_concept_id": "3964745",
+          "reason": "LOINC pathology report microscopic observation in Specimen without assuming a stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11809,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-kudosnaytteenhistologinentutkimus,4taiusea means tissue specimen histological examination, 4 or more specimens ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        },
+        {
+          "omop_concept_id": "3964745",
+          "reason": "LOINC pathology report microscopic observation in Specimen without assuming a stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11810,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-kudosnaytteenhistologinentutkimus,laajaleik means tissue specimen histological examination of an extensive surgical resection specimen ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "LOINC pathology report final diagnosis, if the record carries the final pathology diagnosis"
+        },
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 11811,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-kudosnaytteenhistologinentutkimus,pieni means small tissue specimen histological examination ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        },
+        {
+          "omop_concept_id": "3964745",
+          "reason": "LOINC pathology report microscopic observation in Specimen without assuming a stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11812,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-kudosnaytteenhistologinentutkimus,suppealei means tissue specimen histological examination of a limited surgical resection specimen ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "LOINC pathology report final diagnosis, if the record carries the final pathology diagnosis"
+        },
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 11813,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-kudosnaytteenhistologinentutkimus,suppeaprepar means tissue specimen histological examination of a limited preparation ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045178",
+          "reason": "LOINC pathology report final diagnosis, if the record carries the final pathology diagnosis"
+        },
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 11814,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-kudosnaytteenhistologinentutkimus1-3n means tissue specimen histological examination, 1-3 specimens ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        },
+        {
+          "omop_concept_id": "3964745",
+          "reason": "LOINC pathology report microscopic observation in Specimen without assuming a stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11815,
+      "omop_concept_id": "4098214",
+      "omop_concept_name": "Histopathology test",
+      "reasoning": "Histopathology test bcs ts-kudosnayttenhistol.tutk.1-3naytetta means tissue specimen histological examination, 1-3 specimens ; no LOINC tissue candidate lacks an unstated stain",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "LOINC concept in Tissue if routine H&E stain were assumed"
+        },
+        {
+          "omop_concept_id": "3964745",
+          "reason": "LOINC pathology report microscopic observation in Specimen without assuming a stain"
+        }
+      ]
+    },
+    {
+      "row_id": 11816,
+      "omop_concept_id": "3017281",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Electron microscopy thin sectiion",
+      "reasoning": "Microscopic observation bcs microscopy implied by elektronimikroskooppinen tutkimus ; [Identifier] bcs qualitative microscopy observation ; in Tissue bcs ts- prefix and Kudosnayte in LongName ; by Electron microscopy thin sectiion bcs -em suffix and LongName elektronimikroskooppinen tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044928",
+          "reason": "Omits the unstated thin section qualifier, though it loses the explicit Tissue system"
+        }
+      ]
+    }
+  ],
+  "reflection": "All 21 rows in group 272 are tissue/skin/oral histopathology examination codes (`kudosnäytteen histologinen tutkimus`, `ihottumanäytteen histologinen tutkimus`, `suunnäytteen histologinen tutkimus`, `ts-pad-em`, and special stain `erikois-/lisävärjäys`).\n\n- **Mapped to LOINC (2 rows):** `11807` (`ts-kudosnäytteenhistologinenerikois-/lisävärjäys`) mapped cleanly to `3021269` (`Microscopic observation [Identifier] in Tissue by Other stain`), and `11816` (`ts-pad-em`) mapped to `3017281` (`Microscopic observation [Identifier] in Tissue by Electron microscopy thin sectiion`, with `3044928` as a method-exact Specimen alternative).\n- **Mapped to SNOMED (19 rows):** Because the earlier pass guessed `Microscopic observation [Identifier] in Tissue by Light microscopy`, `... in Skin by Light microscopy`, `... in Mouth by Light microscopy`, and `Surgical pathology study`, the candidate pool contains no plain LOINC tissue/skin/oral light-microscopy or surgical-pathology study concepts without specific unstated stains (e.g. `Hematoxylin and eosin stain`, `Gram stain`, `KOH preparation`). Consequently, the routine tissue, skin, and oral histopathology rows were mapped to SNOMED `4098214` (`Histopathology test`, in_target=TRUE, 2.7M records), with LOINC `3011173`, `3964745`, and `3045178` noted where relevant.\n- **Process observation:** For surgical pathology / PAD codes, including LOINC pathology study/document terms (e.g., `Pathology study`, `Surgical pathology` study/report terms) and generic `Skin` / `Oral` histopathology terms in the candidate search would clarify whether LOINC report/study concepts or SNOMED `Histopathology test` are preferred downstream."
+}

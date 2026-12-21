@@ -1,0 +1,616 @@
+{
+  "rows": [
+    {
+      "row_id": 10400,
+      "omop_concept_id": "3011412",
+      "omop_concept_name": "CD3 cells [#/volume] in Blood",
+      "reasoning": "CD3 cells bcs cd3-positiivisett-lymfosyytit ; [#/volume] bcs unit e6/l and values 295-2512 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10401,
+      "omop_concept_id": "3028167",
+      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
+      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4-positiivisett-lymfosyytit (CD4+ T-lymphocytes are CD3+CD4+) ; [#/volume] bcs unit e6/l and values 116-1290 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10402,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list has no plain CD8+ or CD3+CD8+ T-cell count concept, offering only specialized CD8+ double-positive subsets (CD8+HLA-DR+, CD8+CD38+, CD8+CD57+, etc.)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10403,
+      "omop_concept_id": "4195642",
+      "omop_concept_name": "Thrombophilia screening test",
+      "reasoning": "Thrombophilia screening test bcs tromboositaipumuksenselvittely (thrombophilia workup) ; no LOINC thrombophilia panel in candidates and SNOMED concept omits Blood specimen from b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106876",
+          "reason": "Alternative SNOMED panel if focusing on the coagulation testing component of thrombosis workup"
+        }
+      ]
+    },
+    {
+      "row_id": 10404,
+      "omop_concept_id": "4195642",
+      "omop_concept_name": "Thrombophilia screening test",
+      "reasoning": "Thrombophilia screening test bcs LongName B -Tromboositaipumuksen selvittely ; no LOINC thrombophilia panel in candidates and SNOMED concept omits Blood specimen from b- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106876",
+          "reason": "Alternative SNOMED panel if focusing on the coagulation testing component of thrombosis workup"
+        }
+      ]
+    },
+    {
+      "row_id": 10405,
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts/Leukocytes bcs blastit,osuusleukosyyteistä ; % property bcs unit % ; in Blood bcs standard leukocyte differential specimen (no specimen stated in code) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026596",
+          "reason": "Possible if performed on body fluid rather than blood, since no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 10406,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp ; [Mass/volume] bcs unit mg/l and values 5-42 (floor at 5 argues against high-sensitivity) ; in Serum or Plasma bcs routine CRP specimen (no specimen stated in code) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Includes Blood alongside Serum or Plasma, fitting an unprefixed office-visit test (vo:nyhteydessäotettu), though it has 0 network records"
+        }
+      ]
+    },
+    {
+      "row_id": 10407,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp ; [Mass/volume] bcs BELOW 82% indicates quantitative detection-limit reporting in standard Finnish mg/l ; in Serum or Plasma bcs routine CRP specimen (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Includes Blood alongside Serum or Plasma, fitting an unprefixed office-visit test (vo:nyhteydessäotettu)"
+        }
+      ]
+    },
+    {
+      "row_id": 10408,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: erikoiskäsittely means special specimen handling/processing",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10409,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: gynekologisennäytteenotto is gynecological sample collection",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10410,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemoglobiini ; [Mass/volume] bcs values 118-156 match g/L ; in Blood bcs standard specimen for hemoglobin (no specimen stated in code) ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10411,
+      "omop_concept_id": "40492338",
+      "omop_concept_name": "Cardiopulmonary exercise test",
+      "reasoning": "Cardiopulmonary exercise test bcs klr-spie and LongName Kliininen rasituskoe, spiroergometria ; no ergometer type stated so plain CPET concept chosen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10412,
+      "omop_concept_id": "4094501",
+      "omop_concept_name": "Cardiovascular stress test using bicycle ergometer",
+      "reasoning": "Cardiovascular stress test bcs klr-tje and LongName Kliininen rasituskoe, työjohteinen ; using bicycle ergometer bcs pyöräergometri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098347",
+          "reason": "Progressive exercise test on bicycle also matches incremental bicycle ergometer test (työjohteinen, pyöräergometri), though 0 record count"
+        },
+        {
+          "omop_concept_id": "4261794",
+          "reason": "Electrocardiogram with exercise test if emphasizing the ECG recording aspect"
+        }
+      ]
+    },
+    {
+      "row_id": 10413,
+      "omop_concept_id": "4213739",
+      "omop_concept_name": "Cardiovascular stress test using treadmill",
+      "reasoning": "Cardiovascular stress test bcs klr-tjj and LongName Kliininen rasituskoe, työjohteinen ; using treadmill bcs juoksumatto",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098518",
+          "reason": "Progressive exercise test on treadmill also matches incremental treadmill test (työjohteinen, juoksumatto)"
+        }
+      ]
+    },
+    {
+      "row_id": 10414,
+      "omop_concept_id": "4065416",
+      "omop_concept_name": "Exercise tolerance test",
+      "reasoning": "Exercise tolerance test bcs klr-vap and LongName Kliininen rasituskoe, vapaa rasitus (free-exercise stress test without fixed ergometer)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4261794",
+          "reason": "Electrocardiogram with exercise test if ECG monitoring is included"
+        }
+      ]
+    },
+    {
+      "row_id": 10415,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis Colon Endoscopy bcs kolonoskopianäyte,suolistosyöpäseulonta (histopathology of colonoscopy biopsy in bowel cancer screening) ; chosen despite in_target=FALSE because no in_target candidate covers non-cancer screening colon biopsy histopathology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42527793",
+          "reason": "In-target colorectal cancer pathology panel, though overly specific to confirmed cancer specimens rather than screening biopsies"
+        },
+        {
+          "omop_concept_id": "3022145",
+          "reason": "In-target colonoscopy study observation, though it represents the endoscopy study rather than the pathology specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 10416,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: käsittely means specimen processing/handling",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10417,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes/Leukocytes bcs metamyelosyytit,osuusleukosyyteistä ; % property bcs unit % and values 1-4 ; in Blood bcs standard differential specimen (no specimen stated in code) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024936",
+          "reason": "Possible if performed on body fluid rather than blood, since no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 10418,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes/Leukocytes bcs myelosyytit,osuusleukosyysteistä ; % property bcs unit % and values 1-6 ; in Blood bcs standard differential specimen (no specimen stated in code) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024394",
+          "reason": "Possible if performed on body fluid rather than blood, since no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 10419,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: neuvolanäytteenotto is maternity/child health clinic sample collection",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10420,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: näytteenottojakäsittel is sample collection and handling",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10421,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs p-tau-217 and LongName P -Tau-proteiini, 217-fosforyloitu ; [Mass/volume] bcs unit ng/l and values 0.096-0.811 ; in Serum or Plasma bcs p- prefix ; by Immunoassay bcs sole mass-concentration candidate available and values match immunoassay range",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10422,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs p-tau-217 and LongName P -Tau-proteiini, 217-fosforyloitu ; [Mass/volume] bcs values 0.117-0.748 and ref range <0.19 match ng/L ; in Serum or Plasma bcs p- prefix ; by Immunoassay bcs sole mass-concentration candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10423,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs p-tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs unit ng/l and values 0.094-0.821 ; in Serum or Plasma bcs p- prefix ; by Immunoassay bcs sole mass-concentration candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10424,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs p-tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs standard Finnish ng/L reporting (no unit or values on this row) ; in Serum or Plasma bcs p- prefix ; by Immunoassay bcs sole mass-concentration candidate available",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10425,
+      "omop_concept_id": "4106876",
+      "omop_concept_name": "Coagulation panel for thrombosis",
+      "reasoning": "Coagulation panel for thrombosis bcs p-tromboositaipumuksenselvittely where p- (Plasma) specifies the plasma coagulation workup for thrombosis",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4195642",
+          "reason": "Thrombophilia screening test is the literal translation of tromboositaipumuksen selvittely without specifying coagulation"
+        }
+      ]
+    },
+    {
+      "row_id": 10426,
+      "omop_concept_id": "4106876",
+      "omop_concept_name": "Coagulation panel for thrombosis",
+      "reasoning": "Coagulation panel for thrombosis bcs p-trombot and LongName P -Tromboositaipumuksen selvittely where p- (Plasma) specifies plasma coagulation testing for thrombosis",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4195642",
+          "reason": "Thrombophilia screening test is the literal translation of Tromboositaipumuksen selvittely"
+        }
+      ]
+    },
+    {
+      "row_id": 10427,
+      "omop_concept_id": "4150222",
+      "omop_concept_name": "Blood coagulation panel",
+      "reasoning": "Blood coagulation panel bcs p-vuotot and LongName P -Vuototaipumuksen selvittely (bleeding tendency investigation, Plasma); no DIC specified",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10428,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: patologiannäytteenkäsittely means pathology specimen handling/processing",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10429,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs plasmaproteiinia,raskauteenliittyvä ; [Units/volume] bcs unit mu/l and values 224-1931 ; in Serum or Plasma bcs routine specimen (no specimen prefix in code)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10430,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: polikliininennäytteenotto is outpatient clinic sample collection",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10431,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: pt-eristysnäytteenotto is isolation sample collection procedure",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10432,
+      "omop_concept_id": "40492338",
+      "omop_concept_name": "Cardiopulmonary exercise test",
+      "reasoning": "Cardiopulmonary exercise test bcs pt-kliininenrasituskoe,spiroergometria ; no ergometer type stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10433,
+      "omop_concept_id": "4094501",
+      "omop_concept_name": "Cardiovascular stress test using bicycle ergometer",
+      "reasoning": "Cardiovascular stress test bcs pt-kliininenrasituskoe,työjohteinen ; using bicycle ergometer bcs pyöräergometria",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098347",
+          "reason": "Progressive exercise test on bicycle also matches työjohteinen, pyöräergometria"
+        },
+        {
+          "omop_concept_id": "4261794",
+          "reason": "Electrocardiogram with exercise test if emphasizing ECG recording"
+        }
+      ]
+    },
+    {
+      "row_id": 10434,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: pt-meeting / LongName Pt-Potilastapauksen kliinispatologinen käsittely is a clinicopathological case review meeting",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10435,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: pt-nenänielunäytteenotto is nasopharyngeal sample collection",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10436,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: pt-näytteensaapuminenjakäsittely is sample arrival and handling",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10437,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: pt-potilastap.kliinispatologinenkäsittelyeilisälaus is clinicopathological case review without additional report",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10438,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: pt-potilastapkliinispat.käsitt.kokous,eilisälau is clinicopathological case review meeting without additional report",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10439,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs s-pappa and LongName S -Plasmaproteiini A, raskauteen liittyvä ; [Units/volume] bcs unit form is erroneous (0% share) and values 311-2116 match standard Finnish mU/l ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051741",
+          "reason": "Could be [Mass/volume] in ug/L if the corrupted unit 'form' originally represented mass concentration rather than mU/L"
+        }
+      ]
+    },
+    {
+      "row_id": 10440,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs s-pappa and LongName S -Plasmaproteiini A, raskauteen liittyvä ; [Units/volume] bcs unit mu/l and values 269.5-2215 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10441,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs s-pappa and LongName S -Plasmaproteiini A, raskauteen liittyvä ; [Units/volume] bcs standard Finnish mU/l reporting and BELOW 20% censored numbers (no unit on this row) ; in Serum or Plasma bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051741",
+          "reason": "Possible [Mass/volume] alternative since unit is missing on this row"
+        }
+      ]
+    },
+    {
+      "row_id": 10442,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs s-plasmaproteiinia,raskauteenliittyvä ; [Units/volume] bcs unit mu/l and values 235.1-2088 ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10443,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs s-plasmaproteiinia,raskauteenliittyvä(sikiöseula) ; [Units/volume] bcs unit mu/l and values 316-2193 (not MoM) ; in Serum or Plasma bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10444,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs s-pölyerittely (dust allergen IgE screen/differentiation) ; [Units/volume] bcs unit u/ml, values 0.57-20.4, and ref range 0-0.35 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002670",
+          "reason": "Finnish S-PölyEr is often a multi-dust-allergen mix (hx2), so Multiple inhalant allergen IgE Ab is an alternative if viewed as a multi-allergen mix rather than house dust specifically"
+        }
+      ]
+    },
+    {
+      "row_id": 10445,
+      "omop_concept_id": "3021147",
+      "omop_concept_name": "House dust IgE Ab [Units/volume] in Serum",
+      "reasoning": "House dust IgE Ab bcs s-pölyerittely ; [Units/volume] bcs ref range 0-0.35 and BELOW 98% (<0.35 U/ml censored quantitative values) ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002670",
+          "reason": "Alternative if S-PölyEr is mapped as a multi-allergen inhalant mix rather than house dust specifically"
+        }
+      ]
+    },
+    {
+      "row_id": 10446,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Food allergen IgE Ab or Multiple food allergen IgE Ab concept in Serum; candidates only contain individual foods (Milk, Egg white, Fig, Sole, Eel) and overly broad Miscellaneous allergen IgE Ab",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10447,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: seerumisilmätippojennäytteenottoja-käsittely is collection and processing of serum eye drops",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10448,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: talteen(plasma,kts.näytteenotto-ohje) is an instruction/code to save plasma specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10449,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: talteen(seerumi,kts.näytteenotto-ohje) is an instruction/code to save serum specimen",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10450,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs unit ng/l, values 0.106-0.752, and ref range <=0.19 ; in Serum or Plasma bcs blood-based ref range (no specimen stated in code) ; by Immunoassay bcs sole mass-concentration candidate available",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10451,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs standard Finnish ng/L reporting (no unit or values on this row) ; in Serum or Plasma bcs sole non-ratio mass-concentration p-tau217 candidate (no specimen stated in code) ; by Immunoassay bcs sole candidate available",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 10452,
+      "omop_concept_id": "1092155",
+      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Tau protein.phosphorylated 217 bcs tau-proteiini,217-fosforyloitu ; [Mass/volume] bcs unit ng/l and values 0.108-0.735 ; in Serum or Plasma bcs plasmasta ; by Immunoassay bcs sole mass-concentration candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10453,
+      "omop_concept_id": "4195642",
+      "omop_concept_name": "Thrombophilia screening test",
+      "reasoning": "Thrombophilia screening test bcs tromboositaipumuksenselvittely,veri ; SNOMED concept omits Blood specimen from veri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4106876",
+          "reason": "Coagulation panel for thrombosis if focusing on coagulation markers"
+        }
+      ]
+    },
+    {
+      "row_id": 10454,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis Colon Endoscopy bcs ts-colseul and LongName Ts-Kolonoskopianäyte, suolistosyöpäseulonta (Tissue specimen from screening colonoscopy) ; chosen despite in_target=FALSE because no in_target candidate covers non-cancer screening colon biopsy histopathology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42527793",
+          "reason": "In-target colorectal cancer pathology panel, though overly specific to confirmed cancer specimens rather than screening biopsies"
+        },
+        {
+          "omop_concept_id": "3022145",
+          "reason": "In-target colonoscopy study observation, though it represents the endoscopy study rather than the tissue histopathology"
+        }
+      ]
+    },
+    {
+      "row_id": 10455,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis Colon Endoscopy bcs ts-kolonoskopianäyte,suolisto-syöpäseulonta (Tissue prefix and screening colonoscopy specimen) ; chosen despite in_target=FALSE because no in_target candidate fits screening colon biopsy histopathology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42527793",
+          "reason": "In-target colorectal cancer pathology panel, though overly specific to confirmed cancer specimens"
+        },
+        {
+          "omop_concept_id": "3022145",
+          "reason": "In-target colonoscopy study observation, though it represents the endoscopy study rather than tissue histopathology"
+        }
+      ]
+    },
+    {
+      "row_id": 10456,
+      "omop_concept_id": "646837",
+      "omop_concept_name": "Histopathological diagnosis Colon Endoscopy",
+      "reasoning": "Histopathological diagnosis Colon Endoscopy bcs ts-kolonoskopianäyte,suolistosyöpäseulonta (Tissue prefix and screening colonoscopy specimen) ; chosen despite in_target=FALSE because no in_target candidate fits screening colon biopsy histopathology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42527793",
+          "reason": "In-target colorectal cancer pathology panel, though overly specific to confirmed cancer specimens"
+        },
+        {
+          "omop_concept_id": "3022145",
+          "reason": "In-target colonoscopy study observation, though it represents the endoscopy study rather than tissue histopathology"
+        }
+      ]
+    },
+    {
+      "row_id": 10457,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory test: valvottuvirtsanäytteenotto is supervised urine sample collection",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10458,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis panel - Urine bcs virtsatutkimus ; macro (dipstick) bcs in-office occupational health test taken during appointment (vo:nyhteydessäotettu),tth typically denotes dipstick screening",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036941",
+          "reason": "Urinalysis complete panel - Urine if the generic virtsatutkimus code covers both dipstick and microscopy"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 242, 41 of 59 rows were mapped and 18 were left unmapped. Fifteen unmapped rows are clearly non-measurement administrative, specimen-collection, handling, or meeting codes (e.g. `erikoiskäsittely`, `gynekologisennäytteenotto`, `pt-meeting`, `talteen(...)`, `valvottuvirtsanäytteenotto`). Three real laboratory test rows could not be mapped cleanly or stayed out-of-target: `b-cd8-positiivisett-lymfosyytit` (10402) lacked a plain `CD8 cells` or `CD3+CD8+` candidate (only specialized subsets like `CD8+HLA-DR+` were retrieved); `s-ruokaerittely` (10446) lacked `Food allergen IgE Ab` or `Multiple food allergen IgE Ab`; and the four screening colonoscopy biopsy rows (10415, 10454–10456) mapped to `646837` (`Histopathological diagnosis Colon Endoscopy`), which has `in_target = FALSE`—indicating a target gap, since the earlier guess `Surgical pathology study in Colon` pulled in an overly narrow `Cancer pathology panel - Colorectal cancer specimen`. Additionally, `s-pappa` row 10439 arrived with an erroneous unit (`form`, 0% share) that contradicted its `mU/L`-scale deciles, illustrating the value of checking `value_deciles`."
+}

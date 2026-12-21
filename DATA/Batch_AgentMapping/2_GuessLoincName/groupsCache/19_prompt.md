@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,71 +158,73 @@ Here is group 19 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 748 | -abcg2 |  |  | 3128 | 3023 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
-| 749 | -hcgbsuh |  |  | 2317 | 410 | 87% | name | 100 |  |  | N[841] |  |  |  |  |  |
-| 750 | -inabcv19 |  |  | 803 | 592 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 751 | -paksucv19 |  |  | 675 | 582 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 752 | -poccv19 |  |  | 10089 | 7106 | 100% | name | 100 |  |  | N[6323];A[200] | POS 2%, NEG 97% |  |  |  |  |
-| 753 | -rajcv19 |  |  | 1207 | 846 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 754 | ab-ahco3 | mmol/l | mmol/l | 102790 | 19657 | 91% | name+unit+values | 0 | [20, 22, 23.2, 24.2, 25, 26, 27.2, 29, 31.9] | AF[21,28] AM[21,28] MF[21,28] MM[21,28] | A[26374] |  |  |  | Arterial blood |  |
-| 755 | ab-ahco3 |  |  | 9743 | 2320 | 9% | name | 99.83 |  | AF[22,26] AM[22,26] | A[5438] |  |  |  | Arterial blood |  |
-| 756 | ab-hco3-st | mmol/l | mmol/l | 287123 | 25032 | 100% | name+unit+values | 0 | [20.6, 22, 23, 24, 25, 25, 26, 27, 29] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | N[132881];A[9404];L[49790];H[86779] |  |  |  | Arterial blood | Stability |
-| 757 | ab-shco3 | mmol/l | mmol/l | 51290 | 11084 | 99% | name+unit+values | 0 | [21.5, 23, 24, 24.8, 25.4, 26.1, 26.9, 27.9, 29.6] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | A[20974];L[1513];H[4798] |  |  |  | Arterial blood |  |
-| 758 | ap-hco3st | mmol/l | mmol/l | 750 | 327 | 100% | name+unit+values | 0 | [20, 22, 23, 24, 25, 25, 26, 27, 28] |  | A[333] |  |  |  |  |  |
-| 759 | b-crco |  |  | 3713 | 1767 | 100% | name | 100 |  |  | N[764] |  |  |  | Blood |  |
-| 760 | b-crcoti |  |  | 1360 | 604 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 761 | b-hkrp | % | % | 1281 | 200 | 99% | name+unit+values | 0 | [35.4, 37.8, 39.4, 40.5, 41.5, 42.6, 43.7, 45, 46.8] | AF[35,46] AM[39,50] | N[1004];L[206] |  |  |  | Blood |  |
-| 762 | b-qr-crp | mg/l | mg/l | 1925 | 790 | 51% | name+unit+values | 0 | [7, 10, 13, 17, 23, 33, 46, 64, 90] |  | H[29] |  |  |  | Blood |  |
-| 763 | b-qr-crp |  |  | 1846 | 816 | 49% | name+values | 78.87 | [9, 11, 13, 17, 24, 32, 45, 64, 90] |  |  | ABOVE <1%, BELOW 77% |  |  | Blood |  |
-| 764 | cb-ahco3 | mmol/l | mmol/l | 17652 | 6079 | 94% | name+unit+values | 0 | [19.1, 21.1, 22.7, 24, 25, 26.2, 27.5, 29.2, 32.2] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | A[7706];L[981];H[1249] |  |  |  | Capillary blood |  |
-| 765 | cb-ahco3 |  |  | 1082 | 776 | 6% | name+values | 79.39 | [19.3, 22, 23.8, 25.1, 26, 27, 28.2, 29.8, 32.8] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | N[57];A[168];L[29];H[56] |  |  |  | Capillary blood |  |
-| 766 | cb-hco3-st | mmol/l | mmol/l | 72302 | 16520 | 99% | name+unit+values | 0 | [21, 22.4, 23.3, 24, 25, 25.7, 26.5, 27.7, 29.7] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | N[3424];A[33734];L[687];H[1685] |  |  |  | Capillary blood | Stability |
-| 767 | cb-shco3 | mmol/l | mmol/l | 2960 | 823 | 99% | name+unit+values | 0 | [20, 22, 23, 24, 25, 26, 27, 28.2, 31] | AF[22,26] AM[22,26] MF[22,26] MM[22,26] | A[1713];L[12];H[62] |  |  |  | Capillary blood |  |
-| 768 | cp-crp | mg/l | mg/l | 2412 | 889 | 75% | name+unit+values | 0 | [6, 9.4, 14, 19, 27, 38, 52, 72, 108] | AF[0,10] AM[0,10] | N[540];A[1872] |  |  | C-reaktiivinen proteiini |  |  |
-| 769 | cp-crp |  |  | 820 | 543 | 25% | name | 100 |  | AF[0,10] AM[0,10] | N[773];A[47] | ABOVE 5%, BELOW 90% |  | C-reaktiivinen proteiini |  |  |
-| 770 | cp-crp-hy | mg/l | mg/l | 12184 | 4233 | 76% | name+unit+values | 0 | [3.4, 6, 9, 13, 18, 26, 38, 58, 92] | AF[,5] AM[,5] MF[,5] MM[,10] | A[8842] |  |  |  |  |  |
-| 771 | cp-crp-hy |  |  | 3870 | 2266 | 24% | name | 100 |  | AF[,5] AM[,5] MF[,10] MM[,5] |  | ABOVE 4%, BELOW 94% |  |  |  |  |
-| 772 | cp-shco3 | mmol/l | mmol/l | 1530 | 917 | 95% | name+unit+values | 0 | [21, 23, 23, 24, 25, 25, 26, 27, 30] | AF[22,26] AM[22,26] | A[612] |  |  |  |  |  |
-| 773 | e-cmbc3c |  |  | 875 | 783 | 100% | name | 100 |  |  | N[247] | NEG 99% |  |  | Erythrocyte |  |
-| 774 | e-cmbc3d |  |  | 891 | 797 | 100% | name | 100 |  |  | N[251] | POS 2%, NEG 96% |  |  | Erythrocyte |  |
-| 775 | e-cmbiga |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254] | NEG 98% |  |  | Erythrocyte |  |
-| 776 | e-cmbigg |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254];A[11] | POS 9%, NEG 88% |  |  | Erythrocyte |  |
-| 777 | e-cmbigm |  |  | 902 | 806 | 100% | name | 100 |  |  | N[254] | NEG 98% |  |  | Erythrocyte |  |
-| 778 | e-mchcp | g/l | g/l | 1281 | 194 | 99% | name+unit+values | 0 | [315, 319, 322, 324, 327, 329, 333, 336, 340] | AF[320,355] AM[320,355] | N[1004];L[266];H[11] |  |  |  | Erythrocyte |  |
-| 779 | e-mchp | pg | pg | 1279 | 194 | 99% | name+unit+values | 0 | [27.5, 28.5, 28.9, 29.4, 29.8, 30.3, 30.7, 31.3, 32.1] | AF[27,33] AM[27,33] | N[1146];L[92];H[41] |  |  |  | Erythrocyte |  |
-| 780 | e-mcvp | fl | fl | 1282 | 194 | 99% | name+unit+values | 0 | [85, 86.9, 88.4, 89.5, 90.6, 92, 93.2, 94.5, 97.2] | AF[82,98] AM[82,98] | N[1126];L[56];H[100] |  |  |  | Erythrocyte |  |
-| 781 | fp-ctx | ug/l | ug/l | 1474 | 889 | 74% | name+unit+values | 0.34 | [0.09, 0.14, 0.19, 0.25, 0.3, 0.38, 0.48, 0.61, 0.82] | AF[,0.57] | N[283];A[89];H[15] |  |  |  | Fasting plasma |  |
-| 782 | hcgbvkmom |  | ratio | 22241 | 14861 | 100% | name+unit+values | 5.3 | [0.48, 0.62, 0.74, 0.87, 1.01, 1.18, 1.39, 1.68, 2.19] |  | N[4345] |  |  |  |  |  |
-| 783 | hct | % | % | 3088 | 568 | 97% | name+unit+values | 0 | [0.34, 0.36, 0.38, 0.39, 0.4, 0.42, 0.43, 0.44, 0.46] | AF[0.35,0.46] AM[0.39,0.5] | A[715] |  |  |  |  |  |
-| 784 | hgb | g/l | g/l | 3107 | 564 | 100% | name+unit+values | 0 | [114, 122, 128, 131, 135, 139, 144, 148, 155] | AF[117,155] AM[134,167] | A[723] |  |  |  |  |  |
-| 785 | hoi-crp-pi |  |  | 3689 | 1511 | 100% | name+values | 39.12 | [7, 9, 13, 17, 24, 33, 46, 63, 99] |  |  | ABOVE <1%, BELOW 38% |  |  |  |  |
-| 786 | hoicrp |  |  | 3458 | 2394 | 94% | name+values | 45.26 | [7, 9, 12, 17, 23, 32, 43, 61, 95] |  |  | ABOVE <1%, BELOW 41% |  |  |  |  |
-| 787 | mb-ahco3 | mmol/l | mmol/l | 2772 | 161 | 96% | name+unit+values | 0 | [20.5, 22.1, 23, 23.7, 24.5, 25.1, 25.8, 26.5, 27.7] | AF[22,27] AM[22,27] | A[388] |  |  |  |  |  |
-| 788 | mb-hco3-st | mmol/l | mmol/l | 973 | 265 | 100% | name+unit+values | 0 | [19, 21, 22, 23, 23, 24, 25, 25, 27] |  | N[473] |  |  |  |  | Stability |
-| 789 | mb-phhco3 |  |  | 1010 | 240 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 790 | np-pikcv19 |  |  | 4239 | 3248 | 100% | name | 100 |  |  | A[91] | POS 1%, NEG 90% |  |  |  |  |
-| 791 | oma-crp-pi |  |  | 2049 | 1055 | 100% | name+values | 37.77 | [8, 11, 14, 18, 26, 34, 47, 70, 104] | AF[0,10] AM[0,10] | N[89];H[67] | ABOVE 1%, BELOW 35% |  |  |  |  |
-| 792 | oma-crp-pika |  |  | 1928 | 1025 | 99% | name+values | 31.64 | [8, 10, 14, 19, 26, 37, 49, 66, 95] | AF[0,10] AM[0,10] | N[168];H[190] | ABOVE 1%, BELOW 30% |  |  |  |  |
-| 793 | p-hbcfdn |  |  | 3484 | 2816 | 100% | name | 100 |  |  | N[2732] |  |  |  | Plasma |  |
-| 794 | p-hs-crp | mg/l | mg/l | 1316 | 502 | 95% | name+unit+values | 0 | [0.3, 0.5, 0.7, 1, 1.3, 1.8, 2.55, 3.8, 6.2] | AF[0,3] AM[0,3] | A[287];H[54] |  |  |  | Plasma |  |
-| 795 | pm-scl100 |  |  | 2199 | 1857 | 100% | name | 100 |  |  | N[53];A[13] | POS 2%, NEG 97% |  |  |  |  |
-| 796 | pm-scl75 |  |  | 2197 | 1857 | 100% | name | 100 |  |  | N[52];A[13] | POS 3%, NEG 96% |  |  |  |  |
-| 797 | s-hcgbv | ug/l | ug/l | 3404 | 2622 | 82% | name+unit+values | 0.06 | [23, 32.8, 41.4, 49.1, 58, 68, 80, 99, 128.4] |  |  |  |  |  | Serum |  |
-| 798 | s-hcgbv |  |  | 762 | 708 | 18% | name+values | 9.32 | [26.5, 34.6, 42.5, 49.7, 57.7, 66, 79.4, 95.3, 122] |  |  | BELOW 1% |  |  | Serum |  |
-| 799 | s-hcgbv/d | ug/l | ug/l | 19832 | 12675 | 99% | name+unit+values | 0 | [22.5, 30.9, 38.3, 45.8, 54.3, 64.3, 76.9, 93.3, 124] |  | N[4634] |  |  |  | Serum |  |
-| 800 | s-hcgbvtr | ug/l | ug/l | 1332 | 1081 | 100% | name+unit+values | 0 | [21, 30, 39, 47, 57, 69, 83, 102, 134] |  |  |  |  |  | Serum |  |
-| 801 | s-hcrp | mg/l | mg/l | 6473 | 5098 | 52% | name+unit+values | 0 | [0.5, 0.7, 1, 1.4, 1.8, 2.3, 3.1, 4.4, 7.3] | AF[,3] | H[1975] |  |  |  | Serum |  |
-| 802 | s-hcrp |  |  | 5999 | 4767 | 48% | name | 100 |  | AF[,3] AM[,3] MF[,3] |  | ABOVE <1%, BELOW 99% |  |  | Serum |  |
-| 803 | s-hs-crp | mg/l | mg/l | 8813 | 3829 | 94% | name+unit+values | 0.05 | [0.31, 0.5, 0.73, 1, 1.38, 1.93, 2.79, 4.47, 8.13] | AF[0.05,3] AM[0.05,2.5] | N[1986];A[1035];H[1555] |  |  |  | Serum |  |
-| 804 | s-hs-crp |  |  | 537 | 384 | 6% | name+values | 75.98 | [0.3, 0.5, 0.81, 1.04, 1.4, 1.79, 2.79, 4.35, 9.6] | AF[0.05,3] AM[0.05,2.5] | N[38];A[46] | ABOVE 1%, BELOW 71% |  |  | Serum |  |
-| 805 | s-ucrp | mg/l | mg/l | 3231 | 1928 | 88% | name+unit+values | 0 | [0.4, 0.6, 1, 1.4, 1.9, 2.8, 4.2, 6.4, 10] | AF[,3] | A[1278] |  |  |  | Serum |  |
-| 806 | thc50 |  |  | 507 | 22 | 100% | name | 100 |  |  |  | POS 5%, NEG 95% |  |  |  |  |
-| 807 | ts-cc |  |  | 635 | 543 | 100% | name | 100 |  |  | N[280] |  |  |  | Tissue |  |
-| 808 | vb-ahco3 | mmol/l | mmol/l | 37306 | 10128 | 95% | name+unit+values | 0 | [20.9, 22.8, 24, 25, 25.8, 26.5, 27.3, 28.5, 30.1] | AF[22,29] AM[22,29] MF[22,29] MM[22,29] | N[12];A[13738] |  |  |  | Venous blood |  |
-| 809 | vb-ahco3 |  |  | 1866 | 1118 | 5% | name | 97.48 |  | AF[22,29] AM[22,29] MM[22,29] |  |  |  |  | Venous blood |  |
-| 810 | vb-hco3-st | mmol/l | mmol/l | 113481 | 23569 | 100% | name+unit+values | 0 | [20, 21, 22, 23, 24, 25, 25, 26, 28] | AF[24,28] AM[24,28] MF[22,26] MM[22,26] | N[31054];A[20874];L[32479];LL[32];H[7405];HH[82] |  |  |  | Venous blood | Stability |
-| 811 | vb-shco3 | mmol/l | mmol/l | 21009 | 6901 | 99% | name+unit+values | 0 | [20.3, 22.1, 23.2, 24.1, 24.8, 25.5, 26.3, 27.4, 29.1] | AF[24,28] AM[24,28] MF[24,28] MM[24,28] | A[7243];L[2626];H[1158];HH[140] |  |  |  | Venous blood |  |
-| 812 | vp-shco3 | mmol/l | mmol/l | 7449 | 1371 | 99% | name+unit+values | 0 | [19, 21, 22, 23, 23, 24, 25, 26, 28] | AM[24,28] | A[4429] |  |  |  |  |  |
-| 813 | zb-ahco3 | mmol/l | mmol/l | 4383 | 605 | 80% | name+unit+values | 0 | [22, 23.2, 24, 25, 26, 27, 28, 29, 31] | AF[22,29] AM[22,29] | A[1177] |  |  |  | Central blood |  |
-| 814 | zb-ahco3 |  |  | 1065 | 142 | 20% | name | 100 |  |  |  |  |  |  | Central blood |  |
+| 864 | -aldrc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 865 | -ckdrc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 866 | -copdrc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 867 | -cvdrc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 868 | -lcrc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 869 | -omactgc |  |  | 606 | 360 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 870 | -pocabrc |  |  | 35243 | 19842 | 100% | name | 100 |  |  | N[23517] |  |  |  |  |  |
+| 871 | -pocabrc,-cv19nho |  |  | 400 | 313 | 100% | name | 100 |  |  | N[193] |  |  |  |  |  |
+| 872 | -pocabrc,-infanho |  |  | 111 | 95 | 100% | name | 100 |  |  | N[54] |  |  |  |  |  |
+| 873 | -t2drc |  |  | 147 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 874 | 7-acl |  |  | 143 | 55 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 875 | ab-sbc | mmol/l | mmol/l | 138 | 73 | 100% | name+unit+values | 0 | [22.5, 23.5, 24.3, 24.8, 25.6, 26, 26.8, 28, 29.5] |  | A[63] |  |  |  | Arterial blood |  |
+| 876 | ab-to2c | ml/dl | ml/dl | 1861 | 616 | 96% | name+unit+values | 3.39 | [11.3, 11.8, 12.3, 12.9, 13.4, 14.1, 14.9, 16, 17.4] | AM[15.8,25] | A[1414] |  |  |  | Arterial blood |  |
+| 877 | acl |  |  | 217 | 16 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 878 | b-blapcr |  |  | 138 | 102 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 879 | b-cmlpcr |  |  | 568 | 73 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 880 | b-nrbc | /100leuk | /100leuk | 1164 | 349 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  | Blood |  |
+| 881 | bl-balfc |  |  | 397 | 372 | 100% | name | 100 |  |  |  |  |  |  | Bronchoalveolar lavage |  |
+| 882 | bm-blapcr |  |  | 753 | 227 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 883 | bm-mmpcr |  |  | 128 | 108 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 884 | c-anca |  |  | 204 | 165 | 97% | name | 100 |  |  | A[17] | BELOW 87% |  | Neutrofiilien sytoplasma-antigeeni, vasta-aineet |  |  |
+| 885 | cb-sbc | mmol/l | mmol/l | 461 | 211 | 100% | name+unit+values | 0 | [17.9, 19.1, 20, 21.1, 21.9, 22.9, 23.7, 24.8, 26.3] |  | A[286] |  |  |  | Capillary blood |  |
+| 886 | cb-to2c | % | % | 7533 | 2851 | 45% | name+unit+values | 0 | [11.8, 13.2, 14.2, 15.1, 15.9, 16.8, 17.7, 18.6, 20] |  |  |  |  |  | Capillary blood |  |
+| 887 | cb-to2c | ml/dl | ml/dl | 8900 | 4949 | 53% | name+unit+values | 2.22 | [12, 13.5, 14.7, 15.6, 16.5, 17.4, 18.1, 19, 20.2] |  |  |  |  |  | Capillary blood |  |
+| 888 | cb-to2c |  |  | 391 | 346 | 2% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 889 | f-ehecvtx |  |  | 357 | 204 | 100% | name | 100 |  |  | N[8];A[82] | POS 6%, NEG 8% |  |  | Feces |  |
+| 890 | fp-ctx | ug/l | ug/l | 1474 | 889 | 74% | name+unit+values | 0.34 | [0.09, 0.14, 0.19, 0.25, 0.3, 0.38, 0.48, 0.61, 0.82] | AF[,0.57] | N[283];A[89];H[15] |  |  |  | Fasting plasma |  |
+| 891 | fp-ctx |  |  | 493 | 375 | 25% | name+values | 17.04 | [0.11, 0.19, 0.26, 0.33, 0.41, 0.53, 0.63, 0.86, 1.5] | AF[0.15,1] AM[,0.84] | N[60];A[66];L[10];H[10] | BELOW 11% |  |  | Fasting plasma |  |
+| 892 | hct | % | % | 3088 | 568 | 97% | name+unit+values | 0 | [0.34, 0.36, 0.38, 0.39, 0.4, 0.42, 0.43, 0.44, 0.46] | AF[0.35,0.46] AM[0.39,0.5] | A[715] |  |  |  |  |  |
+| 893 | hpvpapctgc |  |  | 116 | 113 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 894 | hpvrefctgc |  |  | 135 | 134 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 895 | levofloxac |  |  | 421 | 192 | 100% | name | 100 |  |  | N[421] |  |  |  |  |  |
+| 896 | mediscrn |  |  | 141 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 897 | oxy |  |  | 290 | 71 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 898 | oxy100 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 899 | pocabrc |  |  | 158 | 106 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 900 | pt-diascr |  |  | 527 | 460 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 901 | pt-dopatrg |  |  | 219 | 216 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 902 | pt-hpvlbc |  |  | 145 | 141 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 903 | pt-papalbc |  |  | 273 | 266 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 904 | pt-vitascr |  |  | 522 | 422 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 905 | pt-vscr |  |  | 832 | 623 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 906 | s-ancif |  |  | 627 | 536 | 89% | name | 100 |  |  | N[271] |  |  |  | Serum |  |
+| 907 | s-biofmc |  |  | 971 | 892 | 100% | name | 100 |  |  | N[91] |  |  |  | Serum |  |
+| 908 | s-c-anca | titre | titre | 307 | 143 | 3% | name+unit+values | 0 | [20, 20, 40, 40, 80, 160, 160, 160, 320] | AF[0,20] AM[0,20] | A[259] |  |  |  | Serum |  |
+| 909 | s-c-anca |  |  | 9249 | 7627 | 97% | name | 99.68 |  | AF[0,20] AM[0,20] MF[0,20] | N[75];A[35] | NEG 16%, ABOVE <1%, BELOW 38% |  |  | Serum |  |
+| 910 | s-c-ancab |  |  | 342 | 327 | 100% | name | 100 |  |  | N[13] | NEG 67% |  |  | Serum |  |
+| 911 | s-c-ancif | titre | titre | 186 | 139 | 4% | name+unit+values | 0 | [20, 50, 50, 50, 50, 200, 200, 200, 1280] | AF[,20] AM[,20] | A[124];H[25] |  |  |  | Serum |  |
+| 912 | s-c-ancif |  |  | 4710 | 3901 | 96% | name | 99.81 |  | AF[,20] AM[,20] MF[,20] MM[,20] | N[1608];A[13];H[7] | ABOVE <1%, BELOW 99% |  |  | Serum |  |
+| 913 | s-ctdscr |  |  | 123 | 121 | 100% | name+values | 15.45 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4, 1.2] |  | H[15] | NEG 11% |  |  | Serum |  |
+| 914 | s-etglygc |  |  | 108 | 99 | 74% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 915 | s-iglcvex |  |  | 189 | 137 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 916 | s-osacdt | mg/l | mg/l | 4577 | 2971 | 91% | name+unit+values | 0 | [29.3, 33, 35.9, 38.2, 40.6, 43.2, 46.4, 50.8, 59.2] |  | N[321] |  |  |  | Serum |  |
+| 917 | s-osacdt |  |  | 432 | 374 | 9% | name+values | 2.55 | [27.2, 32.2, 34.2, 37.1, 40.1, 42, 45.2, 49.9, 61.7] |  |  | BELOW 2% |  |  | Serum |  |
+| 918 | s-osacdtr | g/l | g/l | 4461 | 2885 | 91% | name+unit+values | 0 | [2.03, 2.22, 2.34, 2.45, 2.55, 2.67, 2.79, 2.94, 3.16] |  | N[317] |  |  |  | Serum |  |
+| 919 | s-osacdtr |  |  | 455 | 393 | 9% | name+values | 7.69 | [1.93, 2.16, 2.32, 2.46, 2.57, 2.69, 2.84, 2.98, 3.21] |  |  | BELOW 7% |  |  | Serum |  |
+| 920 | s-p-anca | titre | titre | 894 | 558 | 9% | name+unit+values | 0 | [40, 40, 80, 80, 160, 160, 160, 320, 640] | AF[0,20] AM[0,20] | A[821];H[23] |  |  |  | Serum |  |
+| 921 | s-p-anca |  |  | 8663 | 7281 | 91% | name | 99.17 |  | AF[0,20] AM[0,20] | N[63];A[82];H[13] | NEG 15%, ABOVE <1%, BELOW 36% |  |  | Serum |  |
+| 922 | s-p-ancab |  |  | 235 | 222 | 88% | name | 100 |  |  | N[12] | POS 11%, NEG 46%, BELOW 39% |  |  | Serum |  |
+| 923 | s-p-ancif | titre | titre | 1256 | 955 | 26% | name+unit+values | 0 | [20, 20, 50, 50, 50, 80, 200, 200, 320] | AF[,20] AM[,20] MF[,20] MM[,20] | N[328];A[562];H[101] |  |  |  | Serum |  |
+| 924 | s-p-ancif |  |  | 3652 | 3191 | 74% | name | 99.04 |  | AF[,20] AM[,20] MF[,20] MM[,20] | N[745];A[52];H[21] | ABOVE 2%, BELOW 97% |  |  | Serum |  |
+| 925 | s-toxabcf |  |  | 107 | 95 | 82% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 926 | s-toxocf | titre | titre | 122 | 109 | 12% | name+unit+values | 1.64 | [8, 8, 8, 8, 16, 16, 32, 32, 32] |  | N[6] |  |  |  | Serum |  |
+| 927 | s-toxocf |  |  | 924 | 787 | 88% | name | 99.03 |  |  | N[32] | BELOW 97% |  |  | Serum |  |
+| 928 | u-omactgc |  |  | 483 | 258 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 929 | u-oxy |  |  | 145 | 12 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 930 | u-oxy-o |  |  | 284 | 163 | 100% | name | 100 |  |  | A[20] | POS 7%, NEG 90% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 931 | v-hct |  |  | 258 | 144 | 100% | name+values | 1.16 | [0.33, 0.36, 0.38, 0.4, 0.41, 0.42, 0.45, 0.46, 0.49] |  |  |  |  |  |  |  |
+| 932 | vb-to2c | ml/dl | ml/dl | 801 | 113 | 97% | name+unit+values | 3 | [8.1, 9.4, 10.1, 10.9, 12, 13.1, 14.2, 14.9, 16.4] |  | A[343] |  |  |  | Venous blood |  |
 

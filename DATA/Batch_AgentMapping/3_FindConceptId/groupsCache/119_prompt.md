@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,489 +142,244 @@ Here is group 119.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 1.000 | 349,550 |
-| 3006363 | Amphetamines [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 1.000 | 633,900 |
-| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 880,220 |
-| 3028531 | Enolase.neuron specific [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 29,420 |
-| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 255,264,390 |
-| 3006504 | Eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 267,035,210 |
-| 3001893 | Eosinophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 1.000 | 64,780 |
-| 3030793 | Esophageal manometry study | LOINC | TRUE |  | 1.000 | 0 |
-| 3044643 | HFE gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 1.000 | 54,790 |
-| 3014326 | Insulin-like growth factor-I [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 17,620 |
-| 3048822 | levETIRAcetam [Moles/volume] in Serum or Plasma | LOINC | TRUE | mol/L | 1.000 | 4,960 |
-| 3029187 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 1.000 | 2,860,760 |
-| 3008295 | Osmolality of Serum or Plasma | LOINC | TRUE | mmol/kg | 1.000 | 39,991,130 |
-| 3026782 | Osmolality of Urine | LOINC | TRUE | mmol/kg | 1.000 | 1,849,520 |
-| 3051698 | Osmolality of Urine by calculated by sum of electrolytes | LOINC | TRUE | mmol/kg | 1.000 | 18,180 |
-| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,120 |
-| 21493451 | Spirometry panel | LOINC | TRUE |  | 1.000 | 0 |
-| 37020818 | Yersinia enterocolitica DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 10,630 |
-| 3019083 | Insulin-like growth factor [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.978 | 3,940 |
-| 3003017 | Amphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.974 | 159,220 |
-| 3025684 | Heparin unfractionated [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.971 | 759,030 |
-| 3001784 | Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma | LOINC | TRUE | % | 0.970 | 2,174,130 |
-| 3011371 | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.969 | 565,760 |
-| 44816808 | CXCL13 Ag [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.968 | 0 |
-| 21493470 | Yersinia enterocolitica DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.968 | 69,620 |
-| 3007104 | Heparinoid [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.965 | 8,520 |
-| 3007164 | IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.962 | 4,188,400 |
-| 3029435 | Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.961 | 1,930 |
-| 648637 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Immunoassay | LOINC | FALSE |  | 0.957 | 0 |
-| 3040905 | Dermatophagoides sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.956 | 6,820 |
-| 42529224 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.955 | 5,650 |
-| 3005791 | Eosinophil cationic protein (ECP) [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.948 | 44,250 |
-| 3010034 | Eosinophils/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.948 | 34,500 |
-| 3006792 | LMW Heparin [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.947 | 397,150 |
-| 3028956 | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.946 | 74,400 |
-| 3020666 | levETIRAcetam [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.945 | 163,730 |
-| 42870364 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ng/L | 0.944 | 4,964,660 |
-| 40760485 | Enolase.neuron specific [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.944 | 16,960 |
-| 1469712 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ng/L | 0.941 | 0 |
-| 3012002 | Dermatophagoides microceras IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.941 | 0 |
-| 1091300 | Yersinia enterocolitica DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
-| 40771903 | t(9;22)(q34.1;q11)(ABL1,BCR) b3a2 fusion transcript/control transcript (International Scale) in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.940 | 0 |
-| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.940 | 25,690 |
-| 3049207 | Fetal Trisomy 21 risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.939 | 248,480 |
-| 3050361 | Neisseria gonorrhoeae DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.939 | 50,650 |
-| 44786869 | Apixaban [Mass/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | ug/L | 0.939 | 0 |
-| 3004338 | Enolase.neuron specific [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.938 | 0 |
-| 40771902 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2 fusion transcript/control transcript (International Scale) in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.938 | 6,700 |
-| 3049056 | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | 1 | 0.937 | 12,020 |
-| 3015834 | Enolase.neuron specific [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.936 | 1,530 |
-| 3013273 | Insulin-like growth factor-I [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.935 | 397,450 |
-| 649308 | Natriuretic peptide.B prohormone N-Terminal [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.935 | 0 |
-| 3013314 | Amphetamines [Presence] in Serum or Plasma by Confirmatory method | LOINC | TRUE |  | 0.933 | 0 |
-| 3045028 | Neisseria gonorrhoeae rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 3,986,310 |
-| 42868526 | Granulocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.932 | 0 |
-| 42529225 | Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | pmol/L | 0.932 | 0 |
-| 3052427 | Insulin-like growth factor-I [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.929 | 4,600 |
-| 3043238 | Trisomy 21 risk [Likelihood] in Fetus | LOINC | TRUE | 1 | 0.929 | 253,240 |
-| 3013321 | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.928 | 59,550 |
-| 3021453 | Eosinophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.926 | 1,803,510 |
-| 3004398 | Amphetamines [Identifier] in Urine by Confirmatory method | LOINC | TRUE |  | 0.925 | 0 |
-| 3041559 | t(9;22)(q34.1;q11)(ABL1,BCR) b3a2 fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.925 | 25,960 |
-| 3034222 | Amphetamines [Presence] in Urine by SAMHSA confirm method | LOINC | TRUE |  | 0.924 | 0 |
-| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.923 | 4,637,190 |
-| 21492663 | Yersinia enterocolitica recN gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.922 | 54,340 |
-| 3039381 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2 fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.922 | 25,960 |
-| 36304353 | Dermatophagoides pteronyssinus recombinant (rDer p) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.922 | 0 |
-| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.921 | 613,875,770 |
-| 36031188 | Dermatophagoides pteronyssinus recombinant (rDer p) 23 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.920 | 0 |
-| 40758277 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2+b3a2 fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.920 | 11,600 |
-| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.920 | 169,163,810 |
-| 40764191 | Aquaporin 4 water channel Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.919 | 3,950 |
-| 3017626 | IgA.secretory [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.919 | 0 |
-| 3028615 | Eosinophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.917 | 153,493,630 |
-| 3042391 | t(9;22)(q34.1;q11)(ABL1,BCR) e1a2 fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.917 | 28,840 |
-| 3000866 | Neisseria gonorrhoeae DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.916 | 42,370 |
-| 1469767 | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Body fluid by Immunoassay | LOINC | TRUE | ng/L | 0.916 | 0 |
-| 3049111 | Enolase.neuron specific [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.916 | 0 |
-| 44816906 | t(9;22)(q34.1;q11)(ABL1,BCR) b2a2 fusion transcript [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.914 | 0 |
-| 3009932 | Eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.914 | 1,283,810 |
-| 3033848 | Amphetamines [Presence] in Meconium by Confirmatory method | LOINC | TRUE |  | 0.914 | 0 |
-| 3049473 | Enolase.neuron specific [Mass/volume] in Serum or Plasma by Radioimmunoassay (RIA) | LOINC | TRUE | ug/L | 0.914 | 0 |
-| 21494265 | Dermatophagoides pteronyssinus native (nDer p) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.913 | 0 |
-| 3037491 | Amphetamines [Mass/volume] in Urine by Confirmatory method | LOINC | TRUE | ug/L | 0.912 | 8,260 |
-| 3002272 | Eosinophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.912 | 1,650 |
-| 40771131 | Aquaporin 4 water channel IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.911 | 27,330 |
-| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.911 | 71,900 |
-| 40757581 | CYP2C9 and VKORC1 panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.911 | 0 |
-| 3012579 | Amphetamines [Presence] in Unknown substance by Confirmatory method | LOINC | TRUE |  | 0.911 | 0 |
-| 3003510 | Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.909 | 1,186,050 |
-| 40768810 | Amphetamine [Presence] in Serum or Plasma by Confirmatory method | LOINC | TRUE |  | 0.909 | 0 |
-| 3047712 | IgA [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.908 | 9,720 |
-| 3014028 | Methamphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.908 | 155,360 |
-| 3013539 | Creatinine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.908 | 6,710 |
-| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.907 | 192,550 |
-| 46235244 | Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.904 | 0 |
-| 3011007 | Insulin-like growth factor-II [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.904 | 42,820 |
-| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.899 | 83,690 |
-| 3046703 | Aquaporin 4 water channel IgG Ab [Units/volume] in Serum or Plasma by Immunofluorescence | LOINC | TRUE | 10*3.[arb'U]/L | 0.899 | 8,440 |
-| 3042779 | Enolase.neuron specific [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ug/L | 0.899 | 1,850 |
-| 3019298 | Eosinophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.899 | 89,410 |
-| 3024856 | Heparin unfractionated [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.898 | 149,080 |
-| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.897 | 20,710 |
-| 3033270 | Neisseria gonorrhoeae DNA [Presence] in Specimen from Donor by NAA with probe detection | LOINC | TRUE |  | 0.897 | 0 |
-| 43055410 | Prostate Specific Ag Free/Prostate specific Ag.total [Pure mass fraction] in Serum or Plasma | LOINC | TRUE |  | 0.896 | 0 |
-| 3007957 | LMW Heparin [Units/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 10*3.[arb'U]/L | 0.896 | 39,720 |
-| 3029869 | HBB gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.896 | 3,560 |
-| 44816756 | IgA.kappa [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.895 | 2,270 |
-| 40769146 | Heparin unfractionated [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.894 | 168,540 |
-| 40760299 | Neisseria gonorrhoeae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.894 | 0 |
-| 36032175 | Neisseria gonorrhoeae DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.893 | 165,820 |
-| 3042761 | Neisseria gonorrhoeae DNA [Presence] in Specimen by Probe with signal amplification | LOINC | TRUE |  | 0.893 | 44,690 |
-| 647727 | Enolase.neuron specific [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.893 | 0 |
-| 40759242 | IgA [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.893 | 0 |
-| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.893 | 17,660 |
-| 3021479 | IgA [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.893 | 14,020 |
-| 3032084 | Eosinophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 1,335,220 |
-| 4049641 | Esophageal manometry | SNOMED | TRUE |  | 0.892 | 28,870 |
-| 3045452 | LMW Heparin [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.892 | 75,490 |
-| 3025450 | Polymorphonuclear cells/100 leukocytes in Body fluid | LOINC | FALSE |  | 0.890 | 67,960 |
-| 43055442 | Apixaban [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.890 | 1,020 |
-| 21490587 | Arterial blood temperature | LOINC | TRUE |  | 0.889 | 0 |
-| 1469653 | Neisseria gonorrhoeae DNA [Presence] in Anal by NAA with probe detection | LOINC | TRUE |  | 0.889 | 0 |
-| 3023351 | European house dust mite IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.889 | 529,850 |
-| 44816757 | IgA.lambda [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.888 | 2,270 |
-| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.888 | 88,370 |
-| 1091454 | Yersinia pseudotuberculosis complex DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.888 | 0 |
-| 3032917 | Immature eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.887 | 0 |
-| 3036030 | Mite dust IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.887 | 0 |
-| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.887 | 48,290 |
-| 1616308 | Escherichia coli enteropathogenic DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
-| 3035611 | Eosinophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.886 | 31,280 |
-| 3040006 | Creatinine [Moles/volume] in 12 hour Urine | LOINC | TRUE | umol/L | 0.885 | 0 |
-| 40759023 | IgA [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.885 | 75,210 |
-| 3011960 | Natriuretic peptide B [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.885 | 6,007,880 |
-| 46234772 | IgA [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.885 | 0 |
-| 3037459 | Creatinine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.885 | 1,900 |
-| 42870592 | CBC W Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.884 | 15,180,960 |
-| 3017250 | Creatinine [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.884 | 35,760,710 |
-| 1616626 | Enolase.neuron specific [Mass/volume] in Aspirate | LOINC | TRUE | ug/L | 0.884 | 0 |
-| 3021940 | Eosinophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.882 | 36,630 |
-| 3032035 | Polymorphonuclear cells/100 leukocytes in Blood | LOINC | FALSE |  | 0.882 | 13,205,110 |
-| 647581 | Insulin-like growth factor-I [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.881 | 0 |
-| 1469649 | Campylobacter sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.881 | 0 |
-| 44786873 | Apixaban [Mass/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | ug/L | 0.880 | 0 |
-| 3048400 | Enolase.neuron specific [Mass/volume] in Cerebral spinal fluid by Immunoassay | LOINC | TRUE | ug/L | 0.880 | 8,770 |
-| 3040510 | Creatinine [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.879 | 0 |
-| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 0.879 | 102,610 |
-| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.879 | 1,890 |
-| 3050126 | Yersinia sp DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.879 | 87,540 |
-| 3038830 | Creatinine [Moles/volume] in Urine --baseline | LOINC | TRUE | mmol/L | 0.878 | 0 |
-| 3021147 | House dust IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.878 | 143,900 |
-| 1617651 | Dermatophagoides pteronyssinus recombinant (rDer p) 1 IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.878 | 0 |
-| 40763594 | HBA2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.877 | 0 |
-| 3965696 | Yersinia enterocolitica DNA [Presence] in Wound by NAA with probe detection | LOINC | TRUE |  | 0.877 | 0 |
-| 3031022 | Hirudin [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.876 | 0 |
-| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.876 | 6,797,280 |
-| 3000121 | Eosinophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.876 | 9,610 |
-| 40769162 | HBA1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.876 | 0 |
-| 4265529 | Carbon monoxide diffusing capacity measurement | SNOMED | TRUE |  | 0.876 | 3,013,090 |
-| 42868767 | Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.875 | 80,210 |
-| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.875 | 13,290 |
-| 3033284 | Insulin-like growth factor-I [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ug/L | 0.875 | 0 |
-| 3028941 | Granulocytes/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.874 | 3,280 |
-| 37471414 | Single breath carbon monoxide diffusing capacity | SNOMED | FALSE |  | 0.874 | 0 |
-| 3007361 | Insulin-like growth factor-I [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.873 | 0 |
-| 3966289 | Campylobacter jejuni DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.872 | 0 |
-| 37208784 | IgA (immunoglobulin A) mass concentration in serum | SNOMED | TRUE |  | 0.872 | 0 |
-| 44787047 | Eosinophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.871 | 0 |
-| 3032444 | FH gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.871 | 0 |
-| 3036780 | American house dust mite IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.870 | 554,860 |
-| 3002535 | Plasminogen [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3/L | 0.870 | 8,500 |
-| 645606 | Chemokine (C-X3-C motif) ligand 1 [Mass/volume] in Cerebral spinal fluid | LOINC | FALSE |  | 0.870 | 0 |
-| 3027955 | HFE gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.869 | 77,230 |
-| 647641 | Aquaporin 4 water channel IgG Ab [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.869 | 0 |
-| 3016487 | Eosinophils/Leukocytes in Pericardial fluid by Manual count | LOINC | TRUE | % | 0.869 | 2,760 |
-| 3012610 | Eosinophils/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.868 | 0 |
-| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.868 | 80,500 |
-| 4091113 | Methacholine challenge | SNOMED | TRUE |  | 0.867 | 1,100 |
-| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.865 | 0 |
-| 1092160 | HBG2 gene mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.864 | 0 |
-| 3052868 | Fetal Trisomy 18 risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.863 | 205,910 |
-| 3052285 | Heparin cofactor II Ag [Units/volume] in Platelet poor plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.863 | 0 |
-| 3966671 | Aeromonas sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.863 | 0 |
-| 3032929 | Immature eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 0.862 | 0 |
-| 40762329 | Prostate Specific Ag Free/Prostate specific Ag.total in Body fluid | LOINC | TRUE | % | 0.861 | 3,770 |
-| 3007922 | Insulin-like growth factor-I [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.861 | 447,590 |
-| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.860 | 2,670 |
-| 3006147 | Osmolality of 24 hour Urine | LOINC | TRUE | mmol/kg | 0.859 | 10,800 |
-| 43534060 | CYP2D6 gene and CYP2C19 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.858 | 0 |
-| 3966163 | Shigella sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.858 | 0 |
-| 3026898 | HFE gene.p.Cys282Tyr [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.858 | 26,220 |
-| 1092152 | HBG1 gene mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.857 | 0 |
-| 1616933 | Salmonella sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.856 | 0 |
-| 40758490 | Osmolality of Urine--baseline | LOINC | TRUE | mmol/kg | 0.855 | 0 |
-| 3043414 | Insulin-like growth factor binding protein 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.854 | 0 |
-| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.853 | 295,160 |
-| 3005013 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.852 | 1,397,470 |
-| 649172 | Prostate Specific Ag Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.852 | 0 |
-| 37398646 | Urine osmolality | SNOMED | TRUE |  | 0.851 | 0 |
-| 21493567 | CYP2C9 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.851 | 0 |
-| 46235246 | Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.851 | 1,960 |
-| 3044429 | Aquaporin 4 water channel IgG Ab [Titer] in Serum or Plasma by Immunofluorescence | LOINC | TRUE | 1 | 0.849 | 0 |
-| 3042569 | HPS1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.849 | 0 |
-| 3038720 | Eosinophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.847 | 25,700 |
-| 3046426 | Aquaporin 4 water channel IgG Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.846 | 3,420 |
-| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.846 | 252,239,060 |
-| 3034739 | Osmolality of Serum or Plasma by calculated by sum of electrolytes | LOINC | TRUE | mmol/kg | 0.844 | 13,986,230 |
-| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.844 | 237,200 |
-| 43055139 | VKORC1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.843 | 0 |
-| 3001138 | Prostate Specific Ag Free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.842 | 109,040 |
-| 3035782 | levETIRAcetam [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.842 | 0 |
-| 42868572 | Interleukin 13 [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.838 | 0 |
-| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.838 | 0 |
-| 648650 | CXCL13 Ag [Mass/volume] in Serum | LOINC | FALSE |  | 0.838 | 0 |
-| 46235238 | Fetal Trisomy 18 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.837 | 0 |
-| 3032072 | Eosinophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.836 | 1,110 |
-| 3005377 | Eosinophils/Leukocytes in Stool | LOINC | TRUE | % | 0.836 | 0 |
-| 37170859 | AQP4 (aquaporin-4) antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.836 | 0 |
-| 3043107 | Immature eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.836 | 0 |
-| 21493868 | CYP3A4 and CYP3A5 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.835 | 0 |
-| 40762328 | Prostate Specific Ag Free/Prostate specific Ag.total in Pleural fluid | LOINC | TRUE | % | 0.834 | 0 |
-| 44816763 | Rivaroxaban [Mass/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | ug/L | 0.834 | 0 |
-| 3032183 | Eosinophils [Presence] in Nose by Hansel stain | LOINC | TRUE |  | 0.834 | 0 |
-| 4193226 | Osmolality measurement, urine | SNOMED | TRUE |  | 0.834 | 5,086,180 |
-| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.833 | 0 |
-| 3028754 | Eosinophils [Presence] in Nose by Wright stain | LOINC | TRUE |  | 0.832 | 0 |
-| 37169890 | Apixaban mass concentration in plasma | SNOMED | TRUE |  | 0.830 | 0 |
-| 44786875 | Dabigatran [Mass/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | ug/L | 0.829 | 0 |
-| 40760208 | Eosinophil cationic protein (ECP) [Mass/volume] in Nasal fluid | LOINC | TRUE | ug/L | 0.829 | 0 |
-| 3029272 | Interleukin 6 [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.829 | 0 |
-| 36660577 | Edoxaban [Mass/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | ug/L | 0.828 | 0 |
-| 44786872 | Fondaparinux [Mass/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | mg/L | 0.825 | 0 |
-| 646862 | Prostate specific Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.825 | 0 |
-| 1002308 | Osmolality of Serum or Plasma--3 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.825 | 0 |
-| 36660608 | Aquaporin 4 water channel IgG Ab [Titer] in Serum by Cell binding immunofluorescent assay | LOINC | TRUE | 1 | 0.825 | 0 |
-| 40758548 | Home drug screening panel - Urine | LOINC | TRUE |  | 0.824 | 0 |
-| 1002022 | Osmolality of Serum or Plasma--1 hour post fluid fast | LOINC | TRUE | mmol/kg | 0.824 | 0 |
-| 36203860 | Aquaporin 4 water channel IgG Ab [Titer] in Serum or Plasma by Flow cytometry (FC) | LOINC | TRUE | 1 | 0.823 | 0 |
-| 1091949 | Eosinophils/Leukocytes in Urine sediment | LOINC | TRUE | % | 0.823 | 0 |
-| 1988559 | Interleukin 8 [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.823 | 0 |
-| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.822 | 0 |
-| 4232336 | Drug of abuse screen | SNOMED | TRUE |  | 0.822 | 0 |
-| 3965452 | Osmolality of Arterial blood by calculated by sum of electrolytes | LOINC | TRUE | mmol/kg | 0.821 | 0 |
-| 1002012 | Osmolality of Serum or Plasma--2 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.821 | 0 |
-| 3036349 | Prostate Specific Ag Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.821 | 7,430 |
-| 3002131 | Prostate specific Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.820 | 73,930 |
-| 1002018 | Osmolality of Serum or Plasma--4 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.820 | 0 |
-| 1469682 | Chromosome analysis in Blood by Microarray | LOINC | TRUE |  | 0.818 | 0 |
-| 40766170 | Aquaporin 4 water channel IgG Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.818 | 1,390 |
-| 3047352 | Trisomy 18 risk [Likelihood] in Fetus | LOINC | TRUE | 1 | 0.817 | 257,130 |
-| 4212065 | Erythrocyte sedimentation rate measurement | SNOMED | TRUE |  | 0.816 | 9,435,020 |
-| 1175629 | Drugs of abuse panel - Hair | LOINC | TRUE |  | 0.815 | 0 |
-| 1988550 | Interleukin 12 [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.815 | 0 |
-| 42868570 | Interleukin 7 [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.814 | 0 |
-| 1002040 | Osmolality of Serum or Plasma--6 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.814 | 0 |
-| 3049860 | Trisomy 21+Trisomy 18 risk [Likelihood] in Fetus | LOINC | TRUE |  | 0.814 | 0 |
-| 46235159 | Fetal Trisomy 13 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.814 | 0 |
-| 1002133 | Osmolality of Serum or Plasma--5 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.811 | 0 |
-| 40758492 | Argatroban [Mass/volume] in Platelet poor plasma | LOINC | TRUE | mg/L | 0.809 | 0 |
-| 40769150 | CYP2C19 gene targeted mutation analysis in Blood by Molecular genetics method | LOINC | TRUE |  | 0.809 | 2,450 |
-| 42868567 | Interleukin 5 [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.809 | 0 |
-| 434481 | Erythrocyte sedimentation rate - finding | SNOMED | TRUE |  | 0.808 | 0 |
-| 40757582 | CYP2C9 and VKORC1 [Interpretation] in Blood or Tissue by Molecular genetics method Narrative | LOINC | TRUE |  | 0.807 | 0 |
-| 37392177 | Serum osmolality | SNOMED | TRUE |  | 0.807 | 0 |
-| 1002379 | Osmolality of Serum or Plasma--7 hours post fluid fast | LOINC | TRUE | mmol/kg | 0.806 | 0 |
-| 1989352 | Interleukin 17 [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.806 | 0 |
-| 40760486 | Osmolality of 12 hour Urine | LOINC | TRUE | mmol/kg | 0.806 | 0 |
-| 3015183 | Erythrocyte sedimentation rate [Velocity] in Red Blood Cells | LOINC | TRUE | mm/h | 0.804 | 20,843,310 |
-| 3964627 | Osmolality of Venous blood by calculated by sum of electrolytes | LOINC | TRUE | mmol/kg | 0.804 | 0 |
-| 40761863 | Trisomy 13 risk [Likelihood] in Fetus | LOINC | TRUE |  | 0.802 | 4,160 |
-| 1092282 | Methadone Confirmatory panel - Urine | LOINC | TRUE |  | 0.801 | 0 |
-| 3028160 | Osmolality of Specimen | LOINC | TRUE | mmol/kg | 0.800 | 30,430 |
-| 3050401 | Trisomy 21 risk based on maternal age+Pregnancy associated plasma protein A+Choriogonadotropin+Nuchal translucency [Likelihood] in Fetus | LOINC | TRUE |  | 0.800 | 0 |
-| 3023300 | Diffusion capacity/Alveolar volume by Single breath.carbon monoxide+Helium | LOINC | TRUE |  | 0.800 | 0 |
-| 42870512 | Rivaroxaban [Units/volume] in Platelet poor plasma by Chromogenic method | LOINC | TRUE | 10*3.[arb'U]/L | 0.798 | 0 |
-| 4218581 | Osmolality measurement, calculated | SNOMED | TRUE |  | 0.797 | 29,870 |
-| 36659836 | Osmolality of Urine from Fetus | LOINC | TRUE | mmol/kg | 0.795 | 0 |
-| 3049410 | CYP2D6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.794 | 2,060 |
-| 4237146 | Osmolality | SNOMED | TRUE |  | 0.792 | 0 |
-| 40766806 | Chromosome analysis overall interpretation in Specimen Qualitative by Molecular genetics method | LOINC | TRUE |  | 0.792 | 3,700 |
-| 21494702 | CYP3A4 and CYP3A5 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.792 | 0 |
-| 3007558 | Diffusion capacity.carbon monoxide adjusted for hemoglobin by Helium single breath | LOINC | TRUE |  | 0.789 | 25,880 |
-| 46235240 | Fetal Trisomy 18 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.789 | 1,920 |
-| 3052990 | Drugs of abuse panel - Meconium | LOINC | TRUE |  | 0.788 | 0 |
-| 1002327 | Warfarin response genotype panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.788 | 0 |
-| 4064734 | Bronchial provocation test | SNOMED | TRUE |  | 0.785 | 159,060 |
-| 1002418 | Chromosome analysis in Blood or Tissue by Microarray | LOINC | TRUE |  | 0.781 | 0 |
-| 3008905 | Diffusion capacity.carbon monoxide | LOINC | TRUE |  | 0.781 | 69,320 |
-| 3002845 | Eosinophils/Leukocytes in Nose | LOINC | TRUE | % | 0.780 | 5,310 |
-| 3037640 | RHD gene allele [Genotype] in Amniotic fluid by Molecular genetics method Nominal | LOINC | TRUE |  | 0.779 | 0 |
-| 3027837 | Diffusion capacity adjusted to body conditions by Single breath.carbon monoxide+Helium | LOINC | TRUE |  | 0.778 | 0 |
-| 3051868 | Trisomy 21 risk based on maternal age+Alpha-1-Fetoprotein+Choriogonadotropin+Estriol.unconjugated [Likelihood] in Fetus | LOINC | TRUE |  | 0.777 | 5,420 |
-| 4016246 | Erythrocyte sedimentation rate, automated | SNOMED | TRUE |  | 0.771 | 24,936,950 |
-| 4001671 | Eosinophil count, nasal | SNOMED | TRUE |  | 0.771 | 410,680 |
-| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 0.770 | 0 |
-| 21491048 | Levulinate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.769 | 0 |
-| 3034603 | RHD gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.769 | 0 |
-| 40761511 | CBC panel - Blood by Automated count | LOINC | TRUE |  | 0.768 | 5,911,060 |
-| 3022515 | Vigabatrin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.768 | 0 |
-| 3009466 | Valproate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.764 | 22,610 |
-| 36660656 | CBC W Differential panel - Stem cell product | LOINC | TRUE |  | 0.764 | 0 |
-| 3036032 | LORazepam [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.763 | 0 |
-| 37169560 | Levetiracetam mass concentration in serum | SNOMED | TRUE |  | 0.763 | 0 |
-| 3029802 | Eosinophils [Presence] in Sputum by Hansel stain | LOINC | TRUE |  | 0.759 | 0 |
-| 40758373 | HPFH-6 gene [Presence] in Blood by Molecular genetics method | LOINC | TRUE |  | 0.757 | 0 |
-| 4036125 | Inhalation bronchial challenge testing | SNOMED | TRUE |  | 0.756 | 0 |
-| 3024684 | Eosinophils [Presence] in Sputum by Wright stain | LOINC | TRUE |  | 0.756 | 0 |
-| 44810004 | International normalized ratio time in therapeutic range expressed as percentage | SNOMED | TRUE |  | 0.756 | 0 |
-| 44806451 | Calculated osmolarity measurement | SNOMED | TRUE |  | 0.755 | 0 |
-| 3033744 | RHD and RHCE gene alleles [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.754 | 0 |
-| 40758532 | Asthma tracking panel | LOINC | TRUE |  | 0.753 | 0 |
-| 21494996 | Respiratory assessment panel | LOINC | TRUE |  | 0.751 | 0 |
-| 4015181 | Erythrocyte sedimentation rate, non-automated | SNOMED | TRUE |  | 0.751 | 15,837,600 |
-| 3051038 | Chromosome [Identifier] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.751 | 20,870 |
-| 43055246 | Days in therapeutic INR range/Days INR result determined [Ratio] | LOINC | TRUE | % | 0.751 | 0 |
-| 3044044 | Levodopa [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.751 | 0 |
-| 3027159 | OXcarbazepine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.750 | 0 |
-| 3013707 | Erythrocyte sedimentation rate [Velocity] in Red Blood Cells by Westergren method | LOINC | TRUE | mm/h | 0.746 | 9,827,300 |
-| 40765085 | Chromosome analysis.metaphase panel - Blood by FISH | LOINC | TRUE |  | 0.746 | 0 |
-| 3048921 | Eosinophils [Presence] in Specimen by Light microscopy | LOINC | TRUE |  | 0.746 | 22,800,600 |
-| 3006400 | Diffusion capacity.carbon monoxide adjusted for hemoglobin | LOINC | TRUE |  | 0.746 | 8,000 |
-| 3045014 | Basophils [Presence] in Nose by Light microscopy | LOINC | TRUE |  | 0.746 | 0 |
-| 3002083 | Esophagoscopy study | LOINC | TRUE |  | 0.745 | 0 |
-| 4013851 | Erythrocyte sedimentation rate within reference range | SNOMED | TRUE |  | 0.744 | 0 |
-| 21492232 | Plethysmogram Arterial blood Pulse oximetry | LOINC | TRUE |  | 0.743 | 0 |
-| 44789157 | Calculated serum osmolarity | SNOMED | TRUE |  | 0.741 | 0 |
-| 3002844 | Eosinophils [Presence] in Specimen by Wright stain | LOINC | TRUE |  | 0.741 | 16,900 |
-| 3015145 | Diffusion capacity.carbon monoxide Predicted | LOINC | TRUE |  | 0.740 | 0 |
-| 3965552 | Eosinophil derived neurotoxin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.740 | 0 |
-| 745568 | Red blood cell antigen (fetal rhd), pcr analysis of exon 4 of rhd gene and housekeeping control gene gapdh from whole blood in pregnant individuals at 10+ weeks gestation known to be rhd negative, reported as fetal rhd status (Deprecated) | CPT4 | TRUE |  | 0.740 | 0 |
-| 1259672 | Eosinophil derived neurotoxin [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | ug/L | 0.734 | 0 |
-| 40487879 | Exercise bronchial provocation test | SNOMED | TRUE |  | 0.733 | 0 |
-| 1617299 | Diffusion capacity.carbon monoxide/Predicted | LOINC | TRUE |  | 0.730 | 0 |
-| 40765089 | Chromosome analysis panel - Blood by G-banded | LOINC | TRUE |  | 0.730 | 9,650 |
-| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.730 | 684,850 |
-| 745526 | Red blood cell antigen (fetal RhD gene analysis), next-generation sequencing of circulating cell-free DNA (cfDNA) of blood in pregnant individuals known to be RhD negative, reported as positive or negative | CPT4 | TRUE |  | 0.729 | 0 |
-| 3016604 | IgE [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.729 | 334,980 |
-| 40487877 | 24 hour esophageal pH study | SNOMED | TRUE |  | 0.728 | 0 |
-| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.728 | 2,069,150 |
-| 3000492 | Spirometry study | LOINC | TRUE |  | 0.727 | 0 |
-| 3030728 | Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative | LOINC | TRUE |  | 0.727 | 1,440 |
-| 1761368 | RHD gene allele [Identifier] in Plasma cell-free DNA Nominal--fetus | LOINC | TRUE |  | 0.723 | 0 |
-| 3021133 | Inter alpha trypsin inhibitor [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.723 | 0 |
-| 1617225 | Diffusion capacity.carbon monoxide --pre bronchodilation | LOINC | TRUE |  | 0.723 | 0 |
-| 40760911 | Chromosome analysis.interphase [Interpretation] in Blood or Marrow by FISH Narrative | LOINC | TRUE |  | 0.723 | 4,080 |
-| 4013526 | Erythrocyte sedimentation rate above reference range | SNOMED | TRUE |  | 0.722 | 2,573,400 |
-| 44792519 | International normalised ratio within target range | SNOMED | TRUE |  | 0.722 | 0 |
-| 44789788 | Bronchial reaction studies | SNOMED | TRUE |  | 0.722 | 0 |
-| 3966680 | HBA1+2 gene FIL deletion [Presence] in Blood by Molecular genetics method | LOINC | TRUE |  | 0.720 | 0 |
-| 40765084 | Chromosome analysis copy number change panel by Microarray | LOINC | TRUE |  | 0.720 | 0 |
-| 36203349 | Presumptive Rh [Type] in Saliva (oral fluid) by Molecular genetics method | LOINC | TRUE |  | 0.720 | 0 |
-| 40765086 | Chromosome analysis.interphase panel - Blood by FISH | LOINC | TRUE |  | 0.719 | 0 |
-| 3029473 | pH of Arterial blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.718 | 3,062,840 |
-| 3019251 | Erythrocyte sedimentation rate [Relative Velocity] in Red Blood Cells by Zetafuge | LOINC | TRUE |  | 0.717 | 1,150 |
-| 40767142 | KIR3DP1 gene full variant [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.717 | 0 |
-| 3051246 | Choriogonadotropin.tumor marker [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.710 | 0 |
-| 21493223 | Uroflowmetry panel | LOINC | TRUE |  | 0.708 | 0 |
-| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.705 | 0 |
-| 3033688 | Peak flow meter device panel | LOINC | TRUE |  | 0.703 | 0 |
-| 3049799 | Mullerian inhibiting substance [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.695 | 0 |
-| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.695 | 0 |
-| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.691 | 28,990,570 |
-| 4298391 | Arterial blood pressure | SNOMED | TRUE |  | 0.690 | 415,320 |
-| 3000374 | Elastase.pancreatic [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.690 | 7,030 |
-| 3004185 | IgE.monoclonal [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.690 | 0 |
-| 4091608 | Inhalational provocation test | SNOMED | TRUE |  | 0.686 | 0 |
-| 3023075 | Type of EKG leads | LOINC | TRUE |  | 0.684 | 0 |
-| 3007675 | Apolipoprotein E [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.683 | 0 |
-| 3042818 | Melanoma inhibitory activity protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.683 | 0 |
-| 3030860 | Tumor necrosis factor.alpha [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.683 | 0 |
-| 4101912 | Pulse volume recorder plethysmography | SNOMED | TRUE |  | 0.680 | 0 |
-| 46234766 | Alpha 1 antitrypsin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.680 | 0 |
-| 3039211 | Alpha-1-fetoprotein.tumor marker [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.680 | 21,150 |
-| 3030109 | pH of Arterial cord blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.680 | 0 |
-| 3030073 | Trypsin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.680 | 3,520 |
-| 3016502 | Oxygen saturation in Arterial blood | LOINC | TRUE | % | 0.679 | 52,179,580 |
-| 3027665 | Carcinoembryonic Ag [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.676 | 0 |
-| 4354254 | Non-invasive arterial pressure | SNOMED | TRUE |  | 0.675 | 2,706,550 |
-| 4082379 | Plethysmographic monitoring | SNOMED | TRUE |  | 0.673 | 0 |
-| 3035542 | Esophagoscopy Study observation | LOINC | TRUE |  | 0.673 | 0 |
-| 738874 | Bronchodilatation test | OMOP Extension | TRUE |  | 0.673 | 0 |
-| 37472303 | Dose of methacholine to maximal drop of forced expired volume in 1 second | SNOMED | FALSE |  | 0.672 | 0 |
-| 3042084 | Tryptase [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.671 | 0 |
-| 1002224 | Polysomnography panel | LOINC | TRUE |  | 0.670 | 0 |
-| 42710021 | Prothrombin time within target range | SNOMED | TRUE |  | 0.669 | 0 |
-| 3022803 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 0.669 | 3,062,860 |
-| 36031657 | Pulmonary vasodilator test panel | LOINC | TRUE |  | 0.668 | 0 |
-| 4306576 | International normalized ratio within reference range | SNOMED | TRUE |  | 0.667 | 34,900 |
-| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.667 | 30,240,600 |
-| 44509522 | Other specified bronchial reaction studies | OPCS4 | TRUE |  | 0.666 | 0 |
-| 3034937 | Oxygen saturation device panel | LOINC | TRUE |  | 0.665 | 0 |
-| 2314069 | Inhalation bronchial challenge testing (not including necessary pulmonary function tests), with histamine, methacholine, or similar compounds | CPT4 | TRUE |  | 0.665 | 203,970 |
-| 4321858 | Esophagus acid reflux test with intraluminal pH electrode | SNOMED | TRUE |  | 0.664 | 6,930 |
-| 4098042 | Strain gauge plethysmography | SNOMED | TRUE |  | 0.660 | 0 |
-| 21490586 | Blood temperature | LOINC | TRUE |  | 0.657 | 0 |
-| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.654 | 0 |
-| 4353958 | Plethysmograph waveform | SNOMED | TRUE |  | 0.653 | 0 |
-| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.652 | 0 |
-| 4226401 | Taking arterial blood pressure | SNOMED | TRUE |  | 0.651 | 573,020 |
-| 1259761 | Pulse pressure by Noninvasive | LOINC | TRUE |  | 0.649 | 0 |
-| 1260125 | Pulse pressure by Invasive | LOINC | TRUE |  | 0.645 | 0 |
-| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.642 | 0 |
-| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.641 | 2,810 |
-| 3013512 | EKG study | LOINC | TRUE |  | 0.638 | 19,566,170 |
-| 44813798 | International normalised ratio above target range | SNOMED | TRUE |  | 0.637 | 0 |
-| 37017257 | Anorectal manometry | SNOMED | TRUE |  | 0.631 | 177,520 |
-| 3036957 | EGD Study | LOINC | TRUE |  | 0.629 | 0 |
-| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.628 | 0 |
-| 3044671 | QRS duration {Electrocardiograph lead} | LOINC | TRUE |  | 0.625 | 0 |
-| 4196718 | International normalized ratio above reference range | SNOMED | TRUE |  | 0.623 | 4,030 |
-| 4306239 | International normalized ratio | SNOMED | TRUE |  | 0.619 | 3,956,220 |
-| 44793006 | International normalised ratio below target range | SNOMED | TRUE |  | 0.611 | 0 |
-| 21490514 | Intraluminal [Pressure] Esophagus | LOINC | TRUE |  | 0.611 | 0 |
-| 4306577 | International normalized ratio outside reference range | SNOMED | TRUE |  | 0.609 | 12,160 |
-| 3015588 | Electromyogram study | LOINC | TRUE |  | 0.573 | 0 |
+| 3012234 | Amdinocillin [Susceptibility] | LOINC | TRUE |  | 1.000 | 0 |
+| 3004176 | fentaNYL [Presence] in Urine | LOINC | TRUE |  | 1.000 | 357,830 |
+| 36031415 | Gliadin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 0 |
+| 3017115 | Methotrexate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 34,460 |
+| 3016426 | Methylmalonate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 615,220 |
+| 3011069 | Methylphenidate [Presence] in Urine | LOINC | TRUE |  | 1.000 | 9,700 |
+| 3008832 | Norclozapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3009410 | PHENobarbital [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 1,650 |
+| 3022813 | Phenylalanine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 584,740 |
+| 3019779 | Phenytoin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 4,720 |
+| 3018851 | Theophylline [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 3009264 | Phenytoin Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.969 | 0 |
+| 36660697 | Celiac disease serology panel - Serum | LOINC | TRUE |  | 0.966 | 0 |
+| 3003966 | Gliadin IgG Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.965 | 72,770 |
+| 3037820 | Gliadin IgA Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.964 | 78,960 |
+| 3017726 | Gliadin Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.960 | 8,710 |
+| 3001660 | Gliadin IgM Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U]/L | 0.953 | 0 |
+| 3009799 | Methylmalonate [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.950 | 63,320 |
+| 40763814 | Methylphenidate [Presence] in Specimen | LOINC | TRUE |  | 0.940 | 1,790 |
+| 40761803 | Gliadin peptide IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.938 | 250,340 |
+| 40763806 | fentaNYL [Presence] in Specimen | LOINC | TRUE |  | 0.938 | 27,440 |
+| 40761804 | Gliadin peptide IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.937 | 214,350 |
+| 3015174 | Gliadin IgA Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [arb'U]/L | 0.935 | 138,440 |
+| 3004187 | Methotrexate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.931 | 4,050 |
+| 3015468 | Gliadin IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [arb'U]/L | 0.931 | 143,310 |
+| 44816559 | Phosphatidylethanol [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.930 | 15,780 |
+| 3022616 | Phenytoin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.930 | 1,442,670 |
+| 3007321 | Phenylalanine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.928 | 0 |
+| 3025411 | PHENobarbital [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.926 | 338,000 |
+| 40762735 | fentaNYL [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.922 | 405,930 |
+| 3016072 | Theophylline [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.921 | 396,380 |
+| 3012984 | Norclozapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.921 | 35,440 |
+| 3028520 | Gluten IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.921 | 31,460 |
+| 3010473 | Theophylline [Moles/volume] in Serum or Plasma --trough | LOINC | TRUE | umol/L | 0.921 | 0 |
+| 3005050 | Acylcarnitine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.921 | 65,010 |
+| 43055067 | Phenylpyruvate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.919 | 0 |
+| 3000064 | Acylcarnitine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.916 | 0 |
+| 3008477 | fentaNYL [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.916 | 11,300 |
+| 3038737 | Methotrexate [Moles/volume] in Serum or Plasma --12 hours post dose | LOINC | TRUE | mmol/L | 0.913 | 0 |
+| 3042373 | Methotrexate [Moles/volume] in Serum or Plasma --24 hours post dose | LOINC | TRUE | mmol/L | 0.913 | 0 |
+| 3042448 | fentaNYL [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.912 | 716,980 |
+| 3005893 | Phenytoin Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.910 | 224,660 |
+| 3024604 | Methylphenidate [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.909 | 0 |
+| 3035727 | Normephenytoin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.907 | 0 |
+| 1616674 | Phenytoin [Moles/volume] in Serum or Plasma --trough | LOINC | TRUE | umol/L | 0.907 | 0 |
+| 3021073 | Phenylalanine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.907 | 31,240 |
+| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.907 | 0 |
+| 1988128 | Methotrexate [Moles/volume] in Serum or Plasma --5 minutes post dose | LOINC | TRUE | umol/L | 0.907 | 0 |
+| 3033843 | Methylphenidate [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.907 | 0 |
+| 1989560 | Methotrexate [Moles/volume] in Serum or Plasma --18 hour post dose | LOINC | TRUE | umol/L | 0.906 | 0 |
+| 3009928 | Theophylline [Moles/volume] in Serum or Plasma --peak | LOINC | TRUE | umol/L | 0.906 | 0 |
+| 42868589 | Methotrexate [Moles/volume] in Serum or Plasma --9th specimen | LOINC | TRUE | umol/L | 0.905 | 0 |
+| 3030802 | Norclozapine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.905 | 0 |
+| 3039945 | Methotrexate [Moles/volume] in Serum or Plasma --48 hours post dose | LOINC | TRUE | mmol/L | 0.905 | 0 |
+| 42868581 | Methotrexate [Moles/volume] in Serum or Plasma --10th specimen | LOINC | TRUE | umol/L | 0.905 | 0 |
+| 42868326 | Methylsuccinate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.905 | 0 |
+| 3002342 | Phenylalanine [Units/volume] in Serum or Plasma | LOINC | TRUE |  | 0.905 | 0 |
+| 3002960 | cloZAPine+Norclozapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.904 | 0 |
+| 3040260 | Methotrexate [Moles/volume] in Serum or Plasma --4 hours post dose | LOINC | TRUE | mmol/L | 0.903 | 0 |
+| 3034147 | Methylphenidate [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.900 | 388,170 |
+| 40768057 | Phenytoin [Moles/volume] corrected for albumin in Serum or Plasma | LOINC | TRUE | umol/L | 0.900 | 110,400 |
+| 645697 | fentaNYL [Measurement] in Urine | LOINC | FALSE |  | 0.896 | 0 |
+| 1616571 | Phenytoin [Moles/volume] in Serum or Plasma --peak | LOINC | TRUE | umol/L | 0.890 | 0 |
+| 3000081 | cloZAPine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.889 | 0 |
+| 648586 | Methylphenidate [Measurement] in Urine | LOINC | FALSE |  | 0.886 | 0 |
+| 3036505 | Phosphoethanolamine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.886 | 0 |
+| 3026559 | Phenylalanine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.885 | 0 |
+| 3040395 | PHENobarbital [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.885 | 0 |
+| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.882 | 1,178,870 |
+| 3007785 | fentaNYL [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.881 | 1,089,430 |
+| 3007629 | Mephobarbital [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.879 | 0 |
+| 3011946 | Mephenytoin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.879 | 0 |
+| 649330 | PHENobarbital [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.878 | 0 |
+| 646618 | Phenylalanine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.876 | 0 |
+| 44816953 | Phenylacetate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.876 | 0 |
+| 3022989 | PENTobarbital [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.876 | 0 |
+| 648056 | Phenytoin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.875 | 0 |
+| 3009733 | Amdinocillin [Susceptibility] by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.874 | 0 |
+| 3043759 | Theophylline [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.874 | 0 |
+| 3001011 | Methylmalonate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.872 | 2,720 |
+| 3045233 | Primidone+PHENobarbital [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.871 | 0 |
+| 3048144 | Acylcarnitine short chain [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.870 | 0 |
+| 3007435 | Base excess in Venous cord blood by calculation | LOINC | TRUE | mmol/L | 0.870 | 114,250 |
+| 3045508 | Acylcarnitine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.870 | 0 |
+| 3029214 | Acylcarnitine [Moles/volume] in Amniotic fluid | LOINC | TRUE | umol/L | 0.869 | 0 |
+| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.869 | 24,690 |
+| 1001526 | Blood group antigens panel - Red Blood Cells | LOINC | TRUE |  | 0.868 | 0 |
+| 3006901 | Phenylalanine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.868 | 0 |
+| 3024886 | PHENobarbital [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.867 | 0 |
+| 43055070 | 3-Methylglutarate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.867 | 0 |
+| 42868324 | 2-Methylglutarate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.867 | 0 |
+| 44816874 | Phenytoin Free [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.867 | 0 |
+| 40761480 | fentaNYL+Norfentanyl [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.866 | 82,920 |
+| 21490946 | Ethylmalonate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.865 | 0 |
+| 43055557 | Base excess.100% oxygenated [Moles/volume] standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.864 | 0 |
+| 43533958 | fentaNYL [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.864 | 22,720 |
+| 44816817 | PHENobarbital [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.864 | 0 |
+| 21494222 | Theophylline free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.864 | 0 |
+| 3043115 | 3-Methylglutaconate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.862 | 0 |
+| 3006476 | PHENobarbital Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.862 | 1,330 |
+| 3002701 | Amdinocillin [Susceptibility] by Gradient strip | LOINC | TRUE |  | 0.862 | 0 |
+| 3041457 | Methylmalonylcarnitine (C4-DC) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.861 | 2,180 |
+| 44786740 | Norolanzapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.861 | 0 |
+| 3002551 | Phenytoin Free/Phenytoin.total in Serum or Plasma | LOINC | TRUE | % | 0.861 | 8,800 |
+| 40768812 | fentaNYL+Norfentanyl [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.859 | 44,810 |
+| 3018965 | Methylphenidate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.859 | 37,690 |
+| 3017821 | Norclomipramine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.857 | 0 |
+| 646159 | Norclozapine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.856 | 0 |
+| 3032998 | Acylcarnitine [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.856 | 0 |
+| 37170738 | Phenytoin, free molar concentration in plasma | SNOMED | TRUE |  | 0.856 | 0 |
+| 40758658 | Clopenthixol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.855 | 0 |
+| 1616418 | Base excess standard in Venous cord blood by calculation | LOINC | TRUE | mmol/L | 0.855 | 0 |
+| 3004559 | Base deficit in Venous blood | LOINC | TRUE | mmol/L | 0.853 | 232,970 |
+| 3022032 | Phenylalanine [Moles/volume] in Amniotic fluid | LOINC | TRUE | umol/L | 0.853 | 0 |
+| 37161643 | Methylmalonate molar concentration in serum | SNOMED | TRUE |  | 0.852 | 0 |
+| 3000310 | cloZAPine+Norclozapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.851 | 9,400 |
+| 40763846 | Methylphenidate [Presence] in Gastric fluid | LOINC | TRUE |  | 0.850 | 0 |
+| 3051833 | Acylcarnitine [Moles/volume] in DBS | LOINC | TRUE | umol/L | 0.848 | 0 |
+| 648453 | Theophylline [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.848 | 0 |
+| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 3018759 | Base deficit in Venous cord blood | LOINC | TRUE | mmol/L | 0.847 | 3,880 |
+| 40760886 | Gliadin peptide IgA and IgG panel - Serum | LOINC | TRUE |  | 0.846 | 2,060 |
+| 43055507 | Theophylline [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.845 | 0 |
+| 3000294 | Amdinocillin [Susceptibility] by Serum bactericidal titer | LOINC | TRUE | 1 | 0.844 | 1,030 |
+| 3039555 | Phenytoin.bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.841 | 0 |
+| 3004959 | Base excess in Arterial cord blood by calculation | LOINC | TRUE | mmol/L | 0.841 | 378,200 |
+| 3012501 | Base excess in Blood by calculation | LOINC | TRUE | mmol/L | 0.840 | 2,510,070 |
+| 3023586 | Amdinocillin [Susceptibility] by Disk diffusion (KB) | LOINC | TRUE |  | 0.839 | 0 |
+| 3009072 | Theophylline [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.833 | 23,770 |
+| 1091727 | Methylphenidate [Mass/volume] in Urine by LC/MS/MS | LOINC | TRUE | mg/L | 0.833 | 0 |
+| 3009403 | Ampicillin [Susceptibility] | LOINC | TRUE |  | 0.832 | 1,371,460 |
+| 3012313 | Amdinocillin [Susceptibility] by Minimum lethal concentration (MLC) | LOINC | TRUE |  | 0.831 | 0 |
+| 3011562 | Phosphoethanolamine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.830 | 6,980 |
+| 3025195 | Pivampicillin [Susceptibility] | LOINC | TRUE |  | 0.830 | 0 |
+| 1616880 | Base excess standard in Arterial cord blood by calculation | LOINC | TRUE | mmol/L | 0.829 | 0 |
+| 3023886 | Methylphenidate [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.829 | 0 |
+| 43055555 | Base excess.100% oxygenated [Moles/volume] standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.828 | 0 |
+| 3033954 | Theophylline [Mass/volume] in Serum or Plasma by Screen method | LOINC | TRUE | mg/L | 0.828 | 0 |
+| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.825 | 0 |
+| 3020320 | Base excess in Cord blood by calculation | LOINC | TRUE | mmol/L | 0.824 | 86,050 |
+| 43055554 | Base excess.100% oxygenated [Moles/volume] standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.824 | 0 |
+| 3034838 | Amoxicillin [Susceptibility] | LOINC | TRUE |  | 0.823 | 58,660 |
+| 42870586 | Tissue transglutaminase IgA + Gliadin peptides IgA and IgG panel - Serum | LOINC | TRUE |  | 0.822 | 3,540 |
+| 3047112 | Acrylylcarnitine (C3:1) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.819 | 0 |
+| 40758856 | Tissue transglutaminase IgA and IgG panel - Serum | LOINC | TRUE |  | 0.818 | 0 |
+| 3017809 | Bicarbonate [Moles/volume] in Arterial cord blood | LOINC | TRUE | mmol/L | 0.817 | 584,490 |
+| 3016091 | Mezlocillin [Susceptibility] | LOINC | TRUE |  | 0.816 | 9,350 |
+| 3045500 | Acylcarnitine [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 0.815 | 0 |
+| 37170733 | Acylcarnitine molar concentration in plasma | SNOMED | TRUE |  | 0.815 | 0 |
+| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.814 | 275,340 |
+| 3033811 | Base deficit in Arterial cord blood | LOINC | TRUE | mmol/L | 0.811 | 100,260 |
+| 3018650 | Bicarbonate [Moles/volume] in Venous cord blood | LOINC | TRUE | mmol/L | 0.810 | 105,290 |
+| 4030916 | Base excess | SNOMED | TRUE |  | 0.808 | 0 |
+| 37474014 | 6-methylmercaptopurine molar concentration in red blood cell | SNOMED | FALSE |  | 0.808 | 0 |
+| 3041008 | Bicarbonate [Moles/volume] standard in Arterial cord blood | LOINC | TRUE | mmol/L | 0.807 | 0 |
+| 46235199 | Phosphatidylethanol [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.806 | 1,050 |
+| 3964626 | Phosphatidylethanol panel - Blood | LOINC | TRUE |  | 0.806 | 0 |
+| 3003396 | Base excess in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.801 | 25,185,360 |
+| 3034859 | Tissue transglutaminase Ab panel - Serum | LOINC | TRUE |  | 0.801 | 10,660 |
+| 37172591 | 6-Methylmercaptopurine nucleotide mass concentration in plasma | SNOMED | TRUE |  | 0.799 | 0 |
+| 3027241 | Phosphoethanolamine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.795 | 0 |
+| 3021421 | Base excess standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.795 | 142,410 |
+| 3044992 | 6-Methylmercaptopurine [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.790 | 0 |
+| 36660558 | Celiac disease IgA and HLA typing and serology panel - Blood or Tissue | LOINC | TRUE |  | 0.783 | 0 |
+| 3044630 | ABO and Rh group panel - Blood | LOINC | TRUE |  | 0.783 | 519,720 |
+| 3021077 | Phosphoethanolamine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.781 | 1,540 |
+| 40757457 | Phosphoethanolamine [Moles/volume] in DBS | LOINC | TRUE | umol/L | 0.781 | 0 |
+| 37172766 | 6-Mercaptopurine molar concentration in red blood cells | SNOMED | TRUE |  | 0.780 | 0 |
+| 4310351 | Celiac disease screen | SNOMED | TRUE |  | 0.778 | 83,730 |
+| 3001574 | Phosphoethanolamine [Moles/volume] in Amniotic fluid | LOINC | TRUE | umol/L | 0.774 | 0 |
+| 3042717 | Mercaptopurine [Presence] in Blood | LOINC | TRUE |  | 0.771 | 0 |
+| 1001651 | Rh antigens and K Ag panel - Blood | LOINC | TRUE |  | 0.770 | 0 |
+| 3044584 | Phosphoethanolamine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.770 | 0 |
+| 3007796 | Mercaptopurine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.769 | 1,780 |
+| 3050153 | Food allergen panel - Serum | LOINC | TRUE |  | 0.754 | 31,430 |
+| 3044194 | HLA-A2 panel - Blood | LOINC | TRUE |  | 0.749 | 0 |
+| 44812021 | Red blood cell 6-methylmercaptopurine measurement | SNOMED | TRUE |  | 0.748 | 0 |
+| 3029161 | 6-Methylmercaptopurine [Entitic substance] in Red Blood Cells | LOINC | TRUE |  | 0.748 | 14,820 |
+| 3044649 | Blood type and Indirect antibody screen panel - Blood | LOINC | TRUE |  | 0.745 | 591,100 |
+| 44809313 | 6-methylmercaptopurine nucleotide measurement | SNOMED | TRUE |  | 0.743 | 0 |
+| 37173434 | 6-Methylmercaptopurine/6-thioguanine molar concentration ratio in red blood cells | SNOMED | TRUE |  | 0.740 | 0 |
+| 37397947 | Coeliac disease screen | SNOMED | TRUE |  | 0.735 | 0 |
+| 40771561 | Enterocyte Ab panel - Serum | LOINC | TRUE |  | 0.726 | 0 |
+| 36660484 | Platelet and HLA glycoprotein antibody panel - Blood | LOINC | TRUE |  | 0.726 | 0 |
+| 3044640 | Blood type and Crossmatch panel - Blood | LOINC | TRUE |  | 0.724 | 318,400 |
+| 1002362 | Rh antigens and K Ag during infancy panel - Blood | LOINC | TRUE |  | 0.716 | 0 |
+| 1469623 | Rh antigens C little c E little e panel - Red Blood Cells | LOINC | TRUE |  | 0.713 | 0 |
+| 1002146 | Rh antigens and K Ag panel - Cord blood | LOINC | TRUE |  | 0.712 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5154 | -eos | % | ratio | 1176 | 341 | 100% | name+unit+values | 0 | [0.006, 0.013, 0.019, 0.023, 0.027, 0.033, 0.04, 0.051, 0.067] |  | A[309] |  |  |  |  |  | Eosinophils/Leukocytes in Blood |
-| 5155 | ..-gonokokki/neisserea,nukl.haponos.(kval),pcr |  |  | 606 | 321 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  | Neisseria gonorrhoeae [Presence] in Specimen by NAA with probe detection |
-| 5156 | ab-lämpötila(he-tase) | °c | °c | 660 | 404 | 100% | name+unit+values | 0 | [36.3, 36.8, 37, 37, 37, 37, 37, 37.5, 38.1] |  |  |  |  |  | Arterial blood |  | Temperature of Arterial blood |
-| 5157 | b-bcr-qr |  |  | 1649 | 298 | 91% | name | 100 |  |  | N[30];A[31] |  | B -BCR-ABL1 -geenien fuusio-RNA: t(9:22), (kvant) |  | Blood |  | t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript in Blood by Molecular genetics method |
-| 5158 | b-hfe-d |  |  | 789 | 768 | 100% | name | 100 |  |  | N[155] | NEG 1% | B -Periytyvään hemokromatoosiin liittyvien HFE-geenin valtamutaatioiden tutkimus |  | Blood | DNA test | HFE gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5159 | b-lap | mm/h | mm/h | 2727 | 2271 | 100% | name+unit+values | 0 | [2, 3, 5, 5, 7, 8, 10, 15, 23] | AF[,20] AM[,20] MF[,20] | H[234] |  |  | Leusiiniaminopeptidaasi | Blood |  | Erythrocyte sedimentation rate |
-| 5160 | b-mksyn |  |  | 614 | 605 | 99% | name | 100 |  |  | N[92];A[9] |  | B -Molekyylikaryotyypitys, synnynnäiset poikkeavuudet (array) |  | Blood |  | Chromosome microarray analysis [Interpretation] in Blood by Molecular genetics method |
-| 5161 | b-sikiönrhd-veriryhmäsuojaustavarten |  |  | 717 | 585 | 100% | name | 100 |  |  | N[48];A[57] | POS 51%, NEG 26% |  |  | Blood |  | Fetal RHD gene [Presence] in Maternal blood by Molecular genetics method |
-| 5162 | b-varfa-d |  |  | 884 | 837 | 100% | name | 100 |  |  | N[261] |  | B -Varfariinin yksilölliseen annostukseen liittyvät VKORC1- ja CYP2C9-geenivariaatiot, DNA-tutkimus verestä |  | Blood | DNA test | CYP2C9 and VKORC1 gene mutation analysis panel - Blood by Molecular genetics method |
-| 5163 | dcos-b1 |  |  | 5320 | 3403 | 100% | name | 100 |  |  | N[7] |  | Diffuusiokapasiteetti, single-breath-menetelmä, tavallinen perusmittaus |  |  |  | Carbon monoxide diffusing capacity by Single breath |
-| 5164 | eos | % | % | 64284 | 17994 | 93% | name+unit+values | 0 | [0, 1, 2, 2, 3, 3, 4, 5, 7] | AF[1,5] AM[1,5] MF[1,5] MM[1,5] | N[8873];A[20038];L[54];H[958] |  |  | Eosinofiilit nenän limakalvolta; Eosinofiilit; Eosinofiilit, yskös |  |  | Eosinophils/100 leukocytes in Blood |
-| 5165 | eos | e9/l | e9/l | 4351 | 591 | 6% | name+unit+values | 0 | [0, 0, 0.01, 0.07, 0.11, 0.16, 0.21, 0.28, 0.41] | AF[0.01,0.4] AM[0.01,0.4] | A[1558] |  |  | Eosinofiilit nenän limakalvolta; Eosinofiilit; Eosinofiilit, yskös |  |  | Eosinophils [#/volume] in Blood |
-| 5166 | eso-pai |  |  | 1065 | 953 | 100% | name | 100 |  |  |  |  | Esofaguksen ja kardian painemittaus |  |  |  | Esophageal manometry study |
-| 5167 | f-yersiniaenterocoliticanukl.haponos. |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 96% |  |  | Feces |  | Yersinia enterocolitica DNA [Presence] in Stool by NAA with probe detection |
-| 5168 | huumeseulonta(amfet.,bents.,opiaatit,kannabis,kokaiini,buprenorfiini) |  |  | 544 | 486 | 100% | name | 100 |  |  | N[510];A[34] |  |  |  |  |  | Drugs of abuse screen panel - Urine |
-| 5169 | kreatiniini,virtsasta(huumeseulonnanyhteydessä) | mmol/l | mmol/l | 874 | 756 | 99% | name+unit+values | 0 | [2.2, 3.1, 4.2, 5.5, 6.8, 8.5, 10.5, 13.2, 17.6] | AF[2.1,99999] AM[2.1,99999] | N[798];A[76] |  |  |  |  |  | Creatinine [Moles/volume] in Urine |
-| 5170 | laajahuumeseulonta,varmistustasoinen,virtsasta |  |  | 1455 | 290 | 100% | name | 100 |  |  | N[265] | NEG 9% |  |  |  |  | Drugs of abuse confirmation panel - Urine |
-| 5171 | li-cxcl13 | ng/l | ng/l | 642 | 594 | 28% | name+unit+values | 4.05 | [0, 0, 8, 16, 25, 41, 72, 143, 470] |  | N[106];A[242];H[13] |  | Li-CXCL13 -kemokiinipitoisuus |  | Cerebrospinal fluid |  | CXCL13 [Mass/volume] in Cerebral spinal fluid |
-| 5172 | li-cxcl13 |  |  | 1632 | 1524 | 72% | name | 98.59 |  | AF[,7.8] AM[,7.8] | N[215];A[34] | NEG <1%, ABOVE 3%, BELOW 88% | Li-CXCL13 -kemokiinipitoisuus |  | Cerebrospinal fluid |  | CXCL13 [Mass/volume] in Cerebral spinal fluid |
-| 5173 | metak-p |  |  | 1734 | 1612 | 100% | name | 100 |  |  |  |  | Metakoliinialtistuskoe, keuhkoputket |  |  | Upright (standing) | Methacholine bronchial provocation study |
-| 5174 | n-terminaalinenpro-bnp(nt-probnp) | ng/l | ng/l | 3619 | 2432 | 99% | name+unit+values | 0 | [68, 125, 212, 345, 634, 1133, 1858, 2879, 5490] | AF[0,1800] | N[2397] |  |  |  |  |  | Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma |
-| 5175 | neutrofiilit+eosinofiilit,nivelneste | % | % | 694 | 466 | 57% | name+unit+values | 0 | [10, 22, 43, 60, 71, 79, 86, 90, 94] | AF[0,25] AM[0,25] | N[38];A[317];H[109] |  |  |  |  |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
-| 5176 | neutrofiilit+eosinofiilit,nivelneste |  |  | 534 | 398 | 43% | name | 100 |  |  |  |  |  |  |  |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
-| 5177 | normaaliekgrekisteröinti,osastollaotettava |  |  | 778 | 586 | 100% | name | 100 |  |  |  |  |  |  |  |  | 12 lead EKG panel |
-| 5178 | ns-eos |  |  | 1464 | 1156 | 100% | name+values | 92.01 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  | N[247];A[63] | POS 10%, NEG 47% | Ns-Eosinofiilit nenän limakalvolta |  | Nasal secretion |  | Eosinophils [Presence] in Nasal secretion |
-| 5179 | osmolaliteetinestimaatti | mosm/kgh2o | mosm/kgh2o | 8791 | 5090 | 95% | name+unit+values | 0 | [197, 251, 295, 335, 378, 421, 476, 548, 656] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[8401] |  |  |  |  |  | Osmolality of Urine by calculation |
-| 5180 | otettujenpurkkien/putkienlkm | u | u | 34426 | 23998 | 100% | name+unit+values | 0 | [1, 1, 1, 1, 1, 2, 3, 3, 4] |  |  |  |  |  |  |  |  |
-| 5181 | p-afxaapi | ug/l | ug/l | 1052 | 644 | 83% | name+unit+values | 0.19 | [28, 41, 54, 69, 88, 114, 138, 177, 252] |  | N[780] |  | P -Apiksabaani, estovaikutus hyytymistekijä Xa:han |  | Plasma |  | Apixaban [Mass/volume] in Platelet poor plasma by Anti-Xa assay |
-| 5182 | p-antifxa | iu/ml | iu/ml | 25470 | 7465 | 52% | name+unit+values | 0 | [0.13, 0.17, 0.21, 0.25, 0.3, 0.36, 0.43, 0.52, 0.69] |  | N[9364];A[10];HH[68] |  | P -Antifactori X-aktiivisuus (hepariinin estovaikutus aktivoituneeseen hyytymistekijä X) |  | Plasma |  | Heparin [Units/volume] in Platelet poor plasma by Chromogenic method |
-| 5183 | p-antifxa | u/ml | u/ml | 11380 | 3835 | 23% | name+unit+values | 1.7 | [0.14, 0.2, 0.27, 0.31, 0.4, 0.5, 0.59, 0.7, 0.9] |  | N[87];A[23] |  | P -Antifactori X-aktiivisuus (hepariinin estovaikutus aktivoituneeseen hyytymistekijä X) |  | Plasma |  | Heparin [Units/volume] in Platelet poor plasma by Chromogenic method |
-| 5184 | p-antifxa |  |  | 12120 | 6784 | 25% | name | 100 |  |  | N[5337];HH[8] | ABOVE 2%, BELOW 93% | P -Antifactori X-aktiivisuus (hepariinin estovaikutus aktivoituneeseen hyytymistekijä X) |  | Plasma |  | Heparin [Units/volume] in Platelet poor plasma by Chromogenic method |
-| 5185 | p-osmol | mosm/kgh2o | mosm/kgh2o | 1028 | 700 | 89% | name+unit+values | 0 | [255, 266, 276, 283, 289, 294, 298, 305, 321] |  | N[173];A[342];L[255];H[111] |  | P -Osmolaliteetti |  | Plasma |  | Osmolality of Serum or Plasma |
-| 5186 | pf-eos | % | % | 1318 | 992 | 82% | name+unit+values | 3.57 | [0, 0, 0, 0, 1, 1, 2, 3, 7] |  |  |  |  | Eosinofiilit nenän limakalvolta; Eosinofiilit; Eosinofiilit, yskös | Pleural fluid |  | Eosinophils/100 leukocytes in Pleural fluid |
-| 5187 | pt-diffuusiokapasiteetti,single-breath-menetelmä,tavallinenperusmittaus |  |  | 4781 | 2437 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Carbon monoxide diffusing capacity by Single breath |
-| 5188 | pt-down,trisomianmääritettyriskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Trisomy 21 risk [Likelihood] |
-| 5189 | pt-down,äidiniänmukainenriskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Trisomy 21 risk based on maternal age [Likelihood] |
-| 5190 | pt-enmgbo2 |  |  | 523 | 88 | 100% | name | 100 |  |  |  |  | Pt-Botuliinihoito elektromyografia (EMG) ohjauksessa, vaativa |  | Patient |  | Electromyography guidance for botulinum toxin injection |
-| 5191 | pt-spirom |  |  | 821 | 673 | 100% | name | 100 |  |  | N[159] |  |  | Spirometria, tavallinen dynaaminen aikatilavuusmittaus | Patient |  | Spirometry panel |
-| 5192 | s-allige,dermatophagoidespteronyssinus,pölypun |  |  | 515 | 511 | 85% | name | 100 |  |  | N[431] | NEG 4%, BELOW 78% |  |  | Serum |  | Dermatophagoides pteronyssinus IgE Ab [Units/volume] in Serum |
-| 5193 | s-aqp4ab |  |  | 999 | 867 | 97% | name | 100 |  |  | N[337] | NEG 26%, BELOW 69% | S -Akvaporiini 4, vasta-aineet (Neuromyelitis optica’n diagnostiikka) |  | Serum |  | Aquaporin 4 Ab [Units/volume] in Serum |
-| 5194 | s-dpteroe | u/ml | u/ml | 5946 | 5387 | 50% | name+unit+values | 1.65 | [0.03, 0.04, 0.05, 0.09, 0.13, 0.22, 0.41, 0.79, 2.36] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[1954];A[807];H[981] |  | S -Dermatophagoides pteronyssinus (d1), IgE-vasta-aineet |  | Serum |  | Dermatophagoides pteronyssinus IgE Ab [Units/volume] in Serum |
-| 5195 | s-dpteroe |  |  | 5888 | 5622 | 50% | name+values | 91.78 | [0.03, 0.06, 0.11, 0.16, 0.29, 0.44, 0.74, 1.18, 2.89] | AF[,0.35] AM[,0.35] MF[0,0.35] MM[,0.35] | N[1162];A[112];H[105] | NEG <1%, ABOVE <1%, BELOW 79% | S -Dermatophagoides pteronyssinus (d1), IgE-vasta-aineet |  | Serum |  | Dermatophagoides pteronyssinus IgE Ab [Units/volume] in Serum |
-| 5196 | s-ecp | ug/l | ug/l | 5078 | 1992 | 96% | name+unit+values | 0.02 | [6.8, 9.5, 12, 14.8, 17.5, 20.6, 24.7, 31, 43.2] | AF[,16] AM[,16] MF[,16] MM[,16] | N[931];A[1108];H[1743] |  | S -Eosinofiilisten granulosyyttien kationinen proteiini |  | Serum |  | Eosinophil cationic protein [Mass/volume] in Serum |
-| 5197 | s-igf1 | nmol/l | nmol/l | 10402 | 4140 | 97% | name+unit+values | 0.03 | [9, 12, 15, 17, 20, 22.1, 26, 31, 41] | AF[6,30] AM[7,33] | N[2359];A[914];L[158];H[326] |  | S -Insuliinin kaltainen kasvutekijä 1 |  | Serum |  | Insulin-like growth factor-I [Moles/volume] in Serum or Plasma |
-| 5198 | s-leveti | umol/l | umol/l | 510 | 221 | 83% | name+unit+values | 0.39 | [22.05, 32, 42, 53.92, 70, 93, 123, 157, 220] |  | N[108];A[132];L[77];H[9] |  | S -Levetirasetaami |  | Serum |  | Levetiracetam [Moles/volume] in Serum or Plasma |
-| 5199 | s-nse | ug/l | ug/l | 10781 | 5433 | 98% | name+unit+values | 0.04 | [9.3, 11, 12, 13, 14.34, 16, 19, 24, 44.4] | AF[0,17] AM[0,17] MF[,18] MM[,18] | N[1667];A[2848];H[994];HH[9] |  | S -Neuronispesifinen enolaasi |  | Serum |  | Enolase.neuron specific [Mass/volume] in Serum or Plasma |
-| 5200 | s-osmol | mosm/kgh2o | mosm/kgh2o | 5706 | 3865 | 87% | name+unit+values | 0.12 | [254, 264, 272, 279, 285, 289, 292, 296, 302] | AF[285,300] AM[285,300] MF[285,300] MM[285,300] | N[437];A[2770];L[333];H[94] |  | S -Osmolaliteetti |  | Serum |  | Osmolality of Serum or Plasma |
-| 5201 | s-osmol |  |  | 815 | 675 | 12% | name+values | 19.39 | [255, 263, 267, 272, 277, 283, 288, 292, 297] | AF[280,300] AM[280,300] | N[30];A[321];L[108];H[27] |  | S -Osmolaliteetti |  | Serum |  | Osmolality of Serum or Plasma |
-| 5202 | s-tati | nmol/l | nmol/l | 551 | 482 | 51% | name+unit+values | 0 | [1.3, 1.5, 1.6, 1.8, 2.1, 2.4, 2.7, 3.4, 6.1] | AF[,2.9] | N[68];A[133];H[36] |  | S -Tuumoriin liittyvä trypsiini-inhibiittori |  | Serum |  | Trypsin inhibitor.tumor associated [Moles/volume] in Serum or Plasma |
-| 5203 | s-vapaanjakokonais-psa:nsuhde | % | % | 816 | 543 | 25% | name+unit+values | 0 | [12, 15, 17, 19, 22, 24, 28, 31, 37] | AM[15,] | N[646];L[43];H[127] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 5204 | s-vapaanjakokonais-psa:nsuhde |  |  | 2478 | 1465 | 75% | name | 100 |  |  | N[1808] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 5205 | seeruminkokonais-iga-pitoisuusphadiaprimella |  |  | 3030 | 2847 | 100% | name | 100 |  |  | N[1087] |  |  |  |  |  | IgA [Mass/volume] in Serum |
-| 5206 | spirom |  |  | 645 | 575 | 100% | name | 98.6 |  |  | N[105];L[18] |  | Spirometria, tavallinen dynaaminen aikatilavuusmittaus |  |  |  | Spirometry panel |
-| 5207 | timeintherapeuticrange(sis.inr:n) | % | % | 1524 | 92 | 73% | name+unit+values | 0 | [47, 57, 65, 71, 76, 81, 85, 89, 95] |  | N[1032] |  |  |  |  |  | Time in therapeutic range.INR |
-| 5208 | timeintherapeuticrange(sis.inr:n) |  |  | 555 | 161 | 27% | name | 100 |  |  | N[371] |  |  |  |  |  | Time in therapeutic range.INR |
-| 5209 | tth-pakettia(ilmanpaastoa) |  |  | 1845 | 1753 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 5210 | täydellinennimi:pt-näytteenotto0maksu,kierronulkopuolisetnäytteet |  |  | 1688 | 890 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 5211 | täydellinenverenkuva,sis.perusverenkuvanjaleukosyyttienerittelylaskennan |  |  | 13262 | 3064 | 100% | name | 100 |  |  |  |  |  |  |  |  | CBC with differential panel - Blood |
-| 5212 | u-amfetct |  |  | 598 | 269 | 100% | name | 100 |  |  | N[59];A[30] | POS 14%, NEG 14% | U -Amfetamiini ja sen johdannaiset, varmistus |  | Urine |  | Amphetamines [Presence] in Urine by Confirmatory method |
-| 5213 | u-huumeseulonta(amfet.,bents.,opiaatit,kannabis,kokaiini,buprenorfiini) |  |  | 732 | 631 | 100% | name | 100 |  |  | N[732] |  |  |  | Urine |  | Drugs of abuse screen panel - Urine |
-| 5214 | u-osmol | mosm/kgh2o | mosm/kgh2o | 11357 | 8195 | 97% | name+unit+values | 0.09 | [172, 230, 278, 321, 367, 415, 471, 543, 642] | AF[50,1200] AM[50,1200] MF[50,1200] MM[50,1200] | N[2580];A[1086];L[45];LL[11] |  | U -Osmolaliteetti |  | Urine |  | Osmolality of Urine |
-| 5215 | u-osmolaliteetti | mosm/kgh2o | mosm/kgh2o | 5218 | 2852 | 94% | name+unit+values | 0 | [226, 280, 324, 366, 407, 447, 496, 562, 653] | AF[50,1200] AM[50,1200] | N[39];A[22] |  |  |  | Urine |  | Osmolality of Urine |
-| 5216 | vp-ple |  |  | 839 | 588 | 100% | name | 100 |  |  | N[9] |  | Valtimopaine ja verenvirtaus, pletysmografi |  |  |  | Arterial pressure and blood flow by Plethysmography |
-| 5217 | yersinia(lajitenterocolitica,pseudotuberculosis,pestis)nho,ulosteesta |  |  | 607 | 495 | 100% | name | 100 |  |  | A[12] | NEG 98% |  |  |  |  | Yersinia sp DNA [Presence] in Stool by NAA with probe detection |
+| 5408 | -mesillinaami |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  | Amdinocillin [Susceptibility] |
+| 5409 | b-6-metyyli-merkaptopuriini | pmol/02ml | pmol/02ml | 202 | 131 | 72% | name+unit+values | 0 | [85, 173, 268, 482, 941, 1240, 2010, 3750, 6140] |  |  |  |  |  | Blood |  | 6-Methylmercaptopurine [Moles/volume] in Blood |
+| 5410 | b-asyykar |  |  | 103 | 69 | 100% | name | 100 |  |  | N[16] |  | B -Asyylikarnitiini |  | Blood |  | Acylcarnitine [Moles/volume] in Blood |
+| 5411 | b-be | mmol/l | mmol/l | 36182 | 9297 | 98% | name+unit+values | 1.76 | [-5.1, -3, -1.5, -0.4, 0.6, 1.6, 2.8, 4.4, 7.1] | AF[-3,3] AM[-3,3] MF[-3,3] MM[-3,3] | A[16908] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Blood |  | Base excess [Moles/volume] in Blood |
+| 5412 | b-be |  |  | 657 | 509 | 2% | name | 100 |  | AF[-3,3] AM[-3,3] MM[-3,3] |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Blood |  | Base excess [Moles/volume] in Blood |
+| 5413 | b-elinkim |  |  | 152 | 126 | 100% | name | 100 |  |  | N[107] |  |  |  | Blood |  |  |
+| 5414 | b-fosfatidyylietanoli | umol/l | umol/l | 7580 | 4210 | 48% | name+unit+values | 0.07 | [0.06, 0.1, 0.15, 0.21, 0.29, 0.41, 0.6, 0.89, 1.48] | AF[0,0.3] AM[0,0.3] | N[2460];A[1749];H[1910] |  |  |  | Blood |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5415 | b-fosfatidyylietanoli |  |  | 8332 | 6260 | 52% | name+values | 90.59 | [0.08, 0.12, 0.19, 0.28, 0.39, 0.57, 0.79, 1.13, 1.86] | AF[0,0.3] AM[0,0.3] | N[4361];A[510];H[24] | ABOVE <1%, BELOW 84% |  |  | Blood |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5416 | b-fosfatidyylietanoli,verestä | umol/l | umol/l | 2216 | 1304 | 43% | name+unit+values | 0 | [0.07, 0.1, 0.14, 0.2, 0.28, 0.41, 0.57, 0.86, 1.42] | AF[,0.3] AM[0,0.3] | N[527];A[988];H[81] |  |  |  | Blood |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5417 | b-fosfatidyylietanoli,verestä |  |  | 2918 | 1979 | 57% | name | 98.25 |  | AF[0,0.3] AM[0,0.3] | N[801];A[55] | ABOVE <1%, BELOW 48% |  |  | Blood |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5418 | b-fosfatidyylietanolivita |  |  | 145 | 127 | 61% | name | 100 |  | AF[0,0.3] AM[0,0.3] |  |  |  |  | Blood |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5419 | desmetyyliklotsapiini | nmol/l | nmol/l | 1484 | 101 | 97% | name+unit+values | 0 | [350, 513, 643, 756, 879, 1030, 1168, 1368, 1692] |  | N[20] |  |  |  |  |  | Norclozapine [Moles/volume] in Serum or Plasma |
+| 5420 | e-fenoty |  |  | 5197 | 1528 | 100% | name | 100 |  |  | N[744] |  | E -Fenotyypitys |  | Erythrocyte |  | Red blood cell antigen panel - Blood |
+| 5421 | e-fenotyypitys |  |  | 554 | 232 | 100% | name | 100 |  |  | N[28] |  |  |  | Erythrocyte |  | Red blood cell antigen panel - Blood |
+| 5422 | fentanyyli |  |  | 710 | 88 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  | Fentanyl [Presence] in Urine |
+| 5423 | fosfatidyylietanoli | umol/l | umol/l | 2589 | 1587 | 47% | name+unit+values | 0 | [0.05, 0.08, 0.13, 0.19, 0.26, 0.39, 0.56, 0.89, 1.53] | AF[0,0.3] AM[0,0.3] | N[1001];A[707];H[476] |  |  |  |  |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5424 | fosfatidyylietanoli |  |  | 2973 | 2191 | 53% | name+values | 95.9 | [0.07, 0.18, 0.3, 0.41, 0.59, 0.87, 1.13, 1.38, 1.76] | AF[0,0.3] AM[0,0.3] | N[1396];A[93];H[7] | ABOVE <1%, BELOW 85% |  |  |  |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5425 | fosfatidyylietanoli,verestä | umol/l | umol/l | 4935 | 3369 | 48% | name+unit+values | 0 | [0.06, 0.08, 0.11, 0.15, 0.21, 0.29, 0.42, 0.64, 1.13] | AF[,0.3] AM[,0.3] | N[2442];A[641];H[1240] |  |  |  |  |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5426 | fosfatidyylietanoli,verestä |  |  | 5412 | 4636 | 52% | name | 99.21 |  | AF[0,0.3] AM[,0.3] | N[2545];A[30] | ABOVE <1%, BELOW 23% |  |  |  |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5427 | fosfatidyylietanoli,veri | umol/l | umol/l | 480 | 251 | 51% | name+unit+values | 0 | [0.06, 0.1, 0.15, 0.2, 0.29, 0.41, 0.6, 0.91, 1.44] |  | A[220];H[12] |  |  |  |  |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5428 | fosfatidyylietanoli,veri |  |  | 453 | 302 | 49% | name | 94.04 |  |  | A[21] | BELOW 90% |  |  |  |  | Phosphatidylethanol [Moles/volume] in Blood |
+| 5429 | mecillinam |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  | Amdinocillin [Susceptibility] |
+| 5430 | mesillin |  |  | 709 | 356 | 100% | name | 100 |  |  |  |  |  |  |  |  | Amdinocillin [Susceptibility] |
+| 5431 | metyylifenidaatti |  |  | 109 | 57 | 100% | name | 100 |  |  |  | NEG 89% |  |  |  |  | Methylphenidate [Presence] in Urine |
+| 5432 | s-desmetyyliklotsapiini | nmol/l | nmol/l | 2873 | 507 | 96% | name+unit+values | 0 | [262, 462, 582, 705, 837, 964, 1123, 1306, 1594] |  | N[12] |  |  |  | Serum |  | Norclozapine [Moles/volume] in Serum or Plasma |
+| 5433 | s-dmklots | nmol/l | nmol/l | 15797 | 1572 | 59% | name+unit+values | 0.18 | [356, 495, 612, 727, 850, 986, 1141, 1337, 1634] |  | N[661] |  | S -Desmetyyliklotsapiini |  | Serum |  | Norclozapine [Moles/volume] in Serum or Plasma |
+| 5434 | s-dmklots | umol/l | umol/l | 9715 | 1092 | 36% | name+unit+values | 0 | [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1, 1.2, 1.5] |  | N[704] |  | S -Desmetyyliklotsapiini |  | Serum |  | Norclozapine [Moles/volume] in Serum or Plasma |
+| 5435 | s-dmklots |  |  | 1173 | 543 | 4% | name | 100 |  |  | N[27] | BELOW 33% | S -Desmetyyliklotsapiini |  | Serum |  | Norclozapine [Moles/volume] in Serum or Plasma |
+| 5436 | s-fenob | umol/l | umol/l | 232 | 27 | 90% | name+unit | 0 |  |  | A[29] |  | S -Fenobarbitaali |  | Serum |  | Phenobarbital [Moles/volume] in Serum or Plasma |
+| 5437 | s-fenyt | umol/l | umol/l | 1456 | 452 | 82% | name+unit+values | 0.07 | [16, 26, 34, 39, 45, 50, 57, 65, 78] | AF[40,80] AM[40,80] | N[104];A[589];L[108];H[26] |  | S -Fenytoiini |  | Serum |  | Phenytoin [Moles/volume] in Serum or Plasma |
+| 5438 | s-fenyt |  |  | 325 | 129 | 18% | name | 70.77 |  | AF[40,80] | A[161];L[23] | BELOW 27% | S -Fenytoiini |  | Serum |  | Phenytoin [Moles/volume] in Serum or Plasma |
+| 5439 | s-fenytv | umol/l | umol/l | 245 | 109 | 63% | name+unit+values | 0 | [3.1, 3.6, 4.2, 4.7, 5.2, 5.9, 6.9, 8.1, 9.4] |  | N[40];A[33] |  | S -Fenytoiini, vapaa |  | Serum |  | Phenytoin.free [Moles/volume] in Serum or Plasma |
+| 5440 | s-fenytv |  |  | 141 | 61 | 37% | name | 79.43 |  |  | N[38];A[33] | BELOW 78% | S -Fenytoiini, vapaa |  | Serum |  | Phenytoin.free [Moles/volume] in Serum or Plasma |
+| 5441 | s-fenyylialaniini | mmol/l | mmol/l | 267 | 245 | 100% | name+unit+values | 0 | [0.054, 0.059, 0.062, 0.065, 0.068, 0.07, 0.074, 0.078, 0.088] | AF[0.04,0.09] AM[0.04,0.09] | N[237];H[30] |  |  |  | Serum |  | Phenylalanine [Moles/volume] in Serum or Plasma |
+| 5442 | s-gliadie | u/ml | u/ml | 579 | 538 | 83% | name+unit+values | 0.35 | [0, 0, 0, 0, 0.01, 0.01, 0.02, 0.07, 0.26] |  | N[287];A[18];H[29] |  |  |  | Serum |  | Gliadin IgE Ab [Units/volume] in Serum |
+| 5443 | s-gliadie |  |  | 118 | 117 | 17% | name+values | 6.78 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Serum |  | Gliadin IgE Ab [Units/volume] in Serum |
+| 5444 | s-keliakia |  |  | 224 | 218 | 100% | name | 100 |  |  | N[149] |  |  |  | Serum |  | Celiac disease panel - Serum |
+| 5445 | s-metmal | nmol/l | nmol/l | 212 | 191 | 72% | name+unit+values | 0 | [129, 152, 174, 196, 212, 246, 280, 356, 608] | AF[50,300] AM[50,300] | N[46];A[36];H[23] |  | S -Metyylimalonaatti |  | Serum |  | Methylmalonate [Moles/volume] in Serum or Plasma |
+| 5446 | s-mtx | umol/l | umol/l | 4974 | 528 | 88% | name+unit+values | 0.72 | [0.09, 0.12, 0.16, 0.24, 0.4, 0.72, 1.13, 2, 6.8] |  | N[846];A[26] |  | S -Metotreksaatti |  | Serum |  | Methotrexate [Moles/volume] in Serum or Plasma |
+| 5447 | s-mtx |  |  | 684 | 241 | 12% | name | 82.46 |  |  | N[12] | BELOW 53% | S -Metotreksaatti |  | Serum |  | Methotrexate [Moles/volume] in Serum or Plasma |
+| 5448 | s-teofy | umol/l | umol/l | 621 | 346 | 77% | name+unit+values | 0 | [20, 28, 34, 40, 45, 52, 58, 69, 84] | AF[25,100] AM[25,100] | N[96];A[200];L[30];H[6] |  | S -Teofylliini |  | Serum |  | Theophylline [Moles/volume] in Serum or Plasma |
+| 5449 | s-teofy |  |  | 179 | 136 | 22% | name+values | 26.82 | [12, 22, 32, 39, 43, 48, 52, 67, 87] | AF[50,100] AM[55,110] | A[96];L[28] | BELOW 21% | S -Teofylliini |  | Serum |  | Theophylline [Moles/volume] in Serum or Plasma |
+| 5450 | ua-be |  | mmol/l | 329 | 319 | 73% | name+unit+values | 2.74 | [-8.1, -6.7, -5.7, -4.6, -3.7, -2.8, -2.2, -1.6, -0.9] |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Umbilical artery blood |  | Base excess [Moles/volume] in Cord arterial blood |
+| 5451 | ua-be | mmol/l | mmol/l | 120 | 119 | 27% | name+unit+values | 0 | [-8.5, -5.7, -4.3, -3, -1.6, -0.5, 0.2, 0.5, 1.5] |  | N[62] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Umbilical artery blood |  | Base excess [Moles/volume] in Cord arterial blood |
+| 5452 | uv-be |  |  | 125 | 118 | 76% | name+values | 4 | [-7.8, -6.4, -4.8, -3.9, -3.4, -3, -2.3, -1.5, -1] |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Umbilical venous blood |  | Base excess [Moles/volume] in Cord venous blood |
+| 5453 | zb-be | mmol/l | mmol/l | 4875 | 687 | 88% | name+unit+values | 0 | [-4.1, -2.6, -1.6, -0.8, -0.1, 0.8, 1.7, 2.9, 4.9] | AF[-2.5,2.5] AM[-2.5,2.5] | A[1795] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Central blood |  | Base excess [Moles/volume] in Venous blood |
+| 5454 | zb-be |  |  | 695 | 120 | 12% | name | 100 |  |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Central blood |  | Base excess [Moles/volume] in Venous blood |
 

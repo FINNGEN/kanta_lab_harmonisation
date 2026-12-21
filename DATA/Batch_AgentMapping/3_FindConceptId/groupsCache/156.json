@@ -1,0 +1,576 @@
+{
+  "rows": [
+    {
+      "row_id": 6965,
+      "omop_concept_id": "3036048",
+      "omop_concept_name": "Francisella tularensis Ab [Titer] in Serum",
+      "reasoning": "Francisella tularensis Ab bcs LongName -Francisella tularensis, vasta-aineet ; [Titer] bcs pos_neg_p BELOW 70% indicates limit-censored dilution titers typical for tularemia serology ; in Serum bcs no specimen stated in -frtuab so Serum assumed as standard ; no method bcs none stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010614",
+          "reason": "Could be [Units/volume] if BELOW 70% reflects EIA arbitrary units rather than agglutination titer."
+        },
+        {
+          "omop_concept_id": "3015433",
+          "reason": "Agglutination is the standard method for tularemia titer and has 3,230 network records, though method is unstated in the code."
+        },
+        {
+          "omop_concept_id": "3040779",
+          "reason": "Specimenless [Presence] concept if the leading hyphen means unspecified specimen and results were qualitative."
+        }
+      ]
+    },
+    {
+      "row_id": 6966,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs TEST_NAME cladosporiumherbarum(m2),ige-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 82% indicates quantitative results below detection limit ; in Serum bcs no specimen stated in TEST_NAME so Serum assumed as standard for specific IgE ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in TEST_NAME, though specific IgE is routinely measured in serum."
+        }
+      ]
+    },
+    {
+      "row_id": 6967,
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs analyte_meaning Dermatophagoides pteronyssinus (d1), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.01 to 9.8, and reference_ranges AF[,0.35] ; in Serum bcs no specimen prefix in dpteroe so Serum assumed as standard for IgE ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not stated in the bare code dpteroe."
+        }
+      ]
+    },
+    {
+      "row_id": 6968,
+      "omop_concept_id": "3016184",
+      "omop_concept_name": "Myelin associated glycoprotein Ab [Units/volume] in Serum",
+      "reasoning": "Myelin associated glycoprotein Ab bcs TEST_NAME myeliiniinassosioituvaglykoproteiini,vasta-aineet ; [Units/volume] bcs deciles 0 to 6 indicate quantitative arbitrary units while UNIT e6/l is implausible for antibodies ; in Serum bcs no specimen stated in TEST_NAME so Serum assumed ; no method bcs none stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT e6/l is anomalous for antibody measurements and may indicate a source unit error or local encoding."
+        },
+        {
+          "omop_concept_id": "3015308",
+          "reason": "MAG antibodies are clinically IgM, though the code does not specify IgM."
+        }
+      ]
+    },
+    {
+      "row_id": 6969,
+      "omop_concept_id": "3016184",
+      "omop_concept_name": "Myelin associated glycoprotein Ab [Units/volume] in Serum",
+      "reasoning": "Myelin associated glycoprotein Ab bcs TEST_NAME myeliiniinassosioituvaglykoproteiini,vasta-aineet ; [Units/volume] bcs deciles 0 to 16 and reference_ranges AF[,10] AM[,10] ; in Serum bcs no specimen stated in TEST_NAME so Serum assumed ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015308",
+          "reason": "MAG antibodies are clinically IgM, though IgM is not stated in TEST_NAME."
+        },
+        {
+          "omop_concept_id": "3029768",
+          "reason": "Could be [Titer] if the numeric values 0 to 16 with cutoff 10 represent titer dilutions rather than arbitrary units."
+        }
+      ]
+    },
+    {
+      "row_id": 6970,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME pölyerittely,ruokaerittelyjakomponentit,igevasta-aineet,seerumista orders a combined inhalant/dust, food, and allergen component IgE panel in serum; no candidate panel covers both inhalant and food allergens plus components (candidates only cover single categories such as Food allergen panel or Indoor respiratory allergen IgE panel).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6971,
+      "omop_concept_id": "40760155",
+      "omop_concept_name": "Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Phadiatop inhalant allergen IgE Ab bcs TEST_NAME pölyryhmä(phadiatop),igevasta-aineet,seerumista ; [Units/volume] bcs UNIT u/ml and deciles 0.12 to 14 ; in Serum bcs seerumista in TEST_NAME ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002670",
+          "reason": "Generic Multiple inhalant allergen IgE Ab [Units/volume] in Serum has 42,560 records and matches the inhalant allergen mix concept without brand specificity."
+        }
+      ]
+    },
+    {
+      "row_id": 6972,
+      "omop_concept_id": "40760155",
+      "omop_concept_name": "Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Phadiatop inhalant allergen IgE Ab bcs TEST_NAME pölyryhmä(phadiatop),igevasta-aineet,seerumista ; [Units/volume] bcs pos_neg_p BELOW 100% indicates quantitative results censored at detection limit ; in Serum bcs seerumista in TEST_NAME ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002670",
+          "reason": "Generic Multiple inhalant allergen IgE Ab [Units/volume] in Serum has 42,560 records."
+        }
+      ]
+    },
+    {
+      "row_id": 6973,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs TEST_NAME s-allige,cladosporiumherbarum,home/mögel ; [Units/volume] bcs pos_neg_p BELOW 82% indicates limit-censored quantitative results ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6974,
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs TEST_NAME s-allige,dermatophagoidespteronyssinus,pölypun ; [Units/volume] bcs pos_neg_p BELOW 78% indicates limit-censored quantitative results ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6975,
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs TEST_NAME s-allige,dermatophagoidespteronyssinus,pölypunkki/dammvalster ; [Units/volume] bcs specific IgE is routinely reported as concentration in Finnish labs and no POS/NEG text is present ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6976,
+      "omop_concept_id": "3020616",
+      "omop_concept_name": "Bordetella pertussis Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis Ab bcs LongName S -Bordetella pertussis, vasta-aineet ; [Units/volume] bcs pertussis serology in Finland is typically EIA arbitrary/IU units and code is not qualitative ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023593",
+          "reason": "Could be [Presence] if S-BoPeAb reports an overall qualitative interpretation rather than a numeric result."
+        },
+        {
+          "omop_concept_id": "3025018",
+          "reason": "Could be [Titer] if reported as dilution titer."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "S-BoPeAb may represent an order panel for IgA/IgG/IgM antibodies, for which no full panel concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 6977,
+      "omop_concept_id": "3025149",
+      "omop_concept_name": "Bordetella pertussis IgA Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgA Ab bcs LongName S -Bordetella pertussis, IgA-vasta-aineet ; [Units/volume] bcs UNIT iu/ml, deciles 1.3 to 23, and reference_ranges AF[,10] AM[,10] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6978,
+      "omop_concept_id": "3025149",
+      "omop_concept_name": "Bordetella pertussis IgA Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgA Ab bcs LongName S -Bordetella pertussis, IgA-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 56%, deciles 3 to 44, and reference_ranges [0,12] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6979,
+      "omop_concept_id": "3026048",
+      "omop_concept_name": "Bordetella pertussis IgG Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgG Ab bcs LongName S -Bordetella pertussis, IgG-vasta-aineet ; [Units/volume] bcs UNIT iu/ml, deciles 1.3 to 91, and reference_ranges [,40] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6980,
+      "omop_concept_id": "3026048",
+      "omop_concept_name": "Bordetella pertussis IgG Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgG Ab bcs LongName S -Bordetella pertussis, IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 75%, deciles 10 to 5900, and reference_ranges [0,40] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6981,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName S -Bordetella pertussis, IgM-vasta-aineet with UNIT index, deciles 0.9 to 2.3, and reference_ranges AF[,1.1] requires a [Ratio] property; no [Ratio] concept for Bordetella pertussis IgM Ab is present in the candidate list, and [Units/volume] target units (10*3.[arb'U]/L) are incompatible with index.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6982,
+      "omop_concept_id": "3026883",
+      "omop_concept_name": "Bordetella pertussis IgM Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgM Ab bcs LongName S -Bordetella pertussis, IgM-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 62% and deciles up to 1900 ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037988",
+          "reason": "Bordetella pertussis IgM Ab [Units/volume] in Serum by Immunoassay has 9,080 records, though no method is stated in the code."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "reference_ranges [,1.1] and low deciles 1 to 2 indicate some records without unit may be index/ratio values mixed with arbitrary units 410 to 1900."
+        }
+      ]
+    },
+    {
+      "row_id": 6983,
+      "omop_concept_id": "3025149",
+      "omop_concept_name": "Bordetella pertussis IgA Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis IgA Ab bcs TEST_NAME s-bordetellapertussis,igavasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 26% and pertussis IgA EIA is routinely quantitative ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015099",
+          "reason": "pos_neg_p NEG 34% shows some results are recorded qualitatively as negative."
+        }
+      ]
+    },
+    {
+      "row_id": 6984,
+      "omop_concept_id": "3020616",
+      "omop_concept_name": "Bordetella pertussis Ab [Units/volume] in Serum",
+      "reasoning": "Bordetella pertussis Ab bcs TEST_NAME s-bordetellapertussis,vasta-aineet ; [Units/volume] bcs pertussis serology is standardly EIA units when no qualitative suffix is present ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023593",
+          "reason": "Could be [Presence] if reported qualitatively as positive/negative."
+        },
+        {
+          "omop_concept_id": "3025018",
+          "reason": "Could be [Titer] if reported as dilution titer."
+        }
+      ]
+    },
+    {
+      "row_id": 6985,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs TEST_NAME s-cladosporiumherbarum(m2),ige-vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0 to 0.08, and reference_ranges AF[,0.35] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6986,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs TEST_NAME s-cladosporiumherbarum,igevasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0 to 0.37, and reference_ranges AF[,0.35] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6987,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs TEST_NAME s-cladosporiumherbarum,igevasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 63% and reference_ranges AF[0,0.35] AM[0,0.35] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6988,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs LongName S -Cladosporium herbarum (m2), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0 to 0.42, and reference_ranges [,0.35] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6989,
+      "omop_concept_id": "3005136",
+      "omop_concept_name": "Cladosporium herbarum IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cladosporium herbarum IgE Ab bcs LongName S -Cladosporium herbarum (m2), IgE-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 92%, deciles 0 to 0.92, and reference_ranges [,0.35] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6990,
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs TEST_NAME s-dermatophagoidespteronyssinus,igevasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.02 to 3.77, and reference_ranges [0,0.35] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6991,
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs TEST_NAME s-dermatophagoidespteronyssinus,igevasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 65% and reference_ranges [0,0.35] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6992,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "LongName S -Gliadiinipeptidit, deamidoidut, vasta-aineet measures total/combined IgA+IgG antibodies (or orders a panel) against deamidated gliadin peptides; the candidate list lacks Gliadin peptide Ab or a Gliadin peptide Ab panel, offering only native Gliadin Ab or single-isotype Gliadin peptide IgA/IgG Ab.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6993,
+      "omop_concept_id": "40761803",
+      "omop_concept_name": "Gliadin peptide IgA Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgA Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgA-vasta-aineet ; [Units/volume] bcs UNIT au, deciles 10 to 106, and reference_ranges [,150] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT au lacks a volume denominator (/ml), though the values and reference range [,150] match arbitrary units per volume."
+        }
+      ]
+    },
+    {
+      "row_id": 6994,
+      "omop_concept_id": "40761803",
+      "omop_concept_name": "Gliadin peptide IgA Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgA Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgA-vasta-aineet ; [Units/volume] bcs UNIT eliau/ml, deciles 0.4 to 3.2, and reference_ranges [,7] ; in Serum bcs prefix s- ; no method bcs none stated in TEST_NAME or LongName",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766183",
+          "reason": "by Immunoassay could fit if UNIT eliau/ml (EliA) is treated as specifying the immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 6995,
+      "omop_concept_id": "40761803",
+      "omop_concept_name": "Gliadin peptide IgA Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgA Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgA-vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.4 to 15, and reference_ranges [0,7] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6996,
+      "omop_concept_id": "40761803",
+      "omop_concept_name": "Gliadin peptide IgA Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgA Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgA-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 93%, deciles 0.8 to 157, and reference_ranges [,7] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6997,
+      "omop_concept_id": "40761804",
+      "omop_concept_name": "Gliadin peptide IgG Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgG Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet ; [Units/volume] bcs UNIT au, deciles 2 to 50, and reference_ranges [,150] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT au lacks a volume denominator (/ml), though the values and reference range [,150] indicate arbitrary units per volume."
+        }
+      ]
+    },
+    {
+      "row_id": 6998,
+      "omop_concept_id": "40761804",
+      "omop_concept_name": "Gliadin peptide IgG Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgG Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet ; [Units/volume] bcs UNIT eliau/ml, deciles 0.4 to 4.4, and reference_ranges [,7] ; in Serum bcs prefix s- ; no method bcs none stated in TEST_NAME or LongName",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766189",
+          "reason": "by Immunoassay could fit if UNIT eliau/ml (EliA) is treated as specifying the immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 6999,
+      "omop_concept_id": "40761804",
+      "omop_concept_name": "Gliadin peptide IgG Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgG Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.6 to 47, and reference_ranges [0,7] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7000,
+      "omop_concept_id": "40761804",
+      "omop_concept_name": "Gliadin peptide IgG Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgG Ab bcs LongName S -Gliadiinipeptidit, deamidoidut, IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 94%, deciles 2 to 75, and reference_ranges [,7] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7001,
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs LongName S -Dermatophagoides pteronyssinus (d1), IgE-vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.03 to 2.36, and reference_ranges [,0.35] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7002,
+      "omop_concept_id": "3023351",
+      "omop_concept_name": "European house dust mite IgE Ab [Units/volume] in Serum",
+      "reasoning": "European house dust mite IgE Ab bcs LongName S -Dermatophagoides pteronyssinus (d1), IgE-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 79%, deciles 0.03 to 2.89, and reference_ranges [,0.35] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7003,
+      "omop_concept_id": "3036048",
+      "omop_concept_name": "Francisella tularensis Ab [Titer] in Serum",
+      "reasoning": "Francisella tularensis Ab bcs TEST_NAME s-francisellatularensis,vasta-aineet ; [Titer] bcs pos_neg_p BELOW 25% consistent with tularemia agglutination titer cutoff ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010614",
+          "reason": "Could be [Units/volume] if measured by EIA rather than dilution titer."
+        },
+        {
+          "omop_concept_id": "3015433",
+          "reason": "Agglutination has 3,230 records, though method is not stated in TEST_NAME."
+        },
+        {
+          "omop_concept_id": "3017903",
+          "reason": "Could be [Presence] if reported qualitatively."
+        }
+      ]
+    },
+    {
+      "row_id": 7004,
+      "omop_concept_id": "3036048",
+      "omop_concept_name": "Francisella tularensis Ab [Titer] in Serum",
+      "reasoning": "Francisella tularensis Ab bcs analyte_meaning -Francisella tularensis, vasta-aineet ; [Titer] bcs UNIT titre, deciles 0, 40, 80, 160, 320, 640, and reference_ranges AM[0,20] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7005,
+      "omop_concept_id": "3036048",
+      "omop_concept_name": "Francisella tularensis Ab [Titer] in Serum",
+      "reasoning": "Francisella tularensis Ab bcs analyte_meaning -Francisella tularensis, vasta-aineet ; [Titer] bcs pos_neg_p BELOW 80% and reference_ranges AF[0,40] AM[0,20] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7006,
+      "omop_concept_id": "3018198",
+      "omop_concept_name": "Francisella tularensis IgG Ab [Presence] in Serum",
+      "reasoning": "Francisella tularensis IgG Ab bcs LongName S -Francisella tularensis, IgG-vasta-aineet ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 18%, NEG 58% (76% qualitative) ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868604",
+          "reason": "pos_neg_p BELOW 16% suggests some records may be limit-censored [Units/volume] EIA results."
+        },
+        {
+          "omop_concept_id": "3029737",
+          "reason": "Alternative quantitative [Titer] concept with 2,080 records."
+        }
+      ]
+    },
+    {
+      "row_id": 7007,
+      "omop_concept_id": "3013620",
+      "omop_concept_name": "Francisella tularensis IgM Ab [Presence] in Serum",
+      "reasoning": "Francisella tularensis IgM Ab bcs LongName S -Francisella tularensis, IgM-vasta-aineet ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 5%, NEG 68% (73% qualitative) ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020602",
+          "reason": "pos_neg_p BELOW 19% suggests some records may be limit-censored [Units/volume] EIA results."
+        },
+        {
+          "omop_concept_id": "3029765",
+          "reason": "Alternative quantitative [Titer] concept with 2,090 records."
+        }
+      ]
+    },
+    {
+      "row_id": 7008,
+      "omop_concept_id": "40761803",
+      "omop_concept_name": "Gliadin peptide IgA Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgA Ab bcs TEST_NAME s-gliadiinipeptidit,deamidoidut,iga-vasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.3 to 2.4, and reference_ranges AF[0,7] AM[0,7] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7009,
+      "omop_concept_id": "40761804",
+      "omop_concept_name": "Gliadin peptide IgG Ab [Units/volume] in Serum",
+      "reasoning": "Gliadin peptide IgG Ab bcs TEST_NAME s-gliadiinipeptidit,deamidoidut,igg-vasta-aineet ; [Units/volume] bcs reference_ranges AF[0,7] AM[0,7] matching U/ml EliA cutoffs ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7010,
+      "omop_concept_id": "3016184",
+      "omop_concept_name": "Myelin associated glycoprotein Ab [Units/volume] in Serum",
+      "reasoning": "Myelin associated glycoprotein Ab bcs LongName S -Myeliiniin assosioituva glykoproteiini, vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 83% and reference_ranges AF[,1000] matching BTU/ml assay cutoff ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015308",
+          "reason": "MAG antibodies are typically IgM, though IgM is not stated in LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 7011,
+      "omop_concept_id": "37020271",
+      "omop_concept_name": "Myelin oligodendrocyte glycoprotein Ab [Titer] in Serum by Cell binding immunofluorescent assay",
+      "reasoning": "Myelin oligodendrocyte glycoprotein Ab bcs LongName S -Myeliinioligodendrosyyttiglykoproteiini, vasta-aineet ; [Titer] bcs pos_neg_p BELOW 74% indicates limit-censored titer values ; in Serum bcs prefix s- ; by Cell binding immunofluorescent assay bcs only MOG Ab [Titer] candidate available and matches standard CBA testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021531",
+          "reason": "MOG Ab [Presence] by Cell binding immunofluorescent assay has 5,990 records if NEG 23% reflects qualitative CBA reporting."
+        },
+        {
+          "omop_concept_id": "42529447",
+          "reason": "MOG IgG Ab [Titer] in Serum or Plasma by Immunofluorescence has 1,260 records, though IgG is not stated in LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 7012,
+      "omop_concept_id": "3002670",
+      "omop_concept_name": "Multiple inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Multiple inhalant allergen IgE Ab bcs TEST_NAME s-pölyer(ent.phadiatop)tykslab indicating dust/inhalant allergen mix formerly Phadiatop ; [Units/volume] bcs UNIT u/ml and deciles 0.02 to 6.65 ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760155",
+          "reason": "Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum if the assay itself is still Phadiatop despite the rename."
+        }
+      ]
+    },
+    {
+      "row_id": 7013,
+      "omop_concept_id": "40760155",
+      "omop_concept_name": "Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Phadiatop inhalant allergen IgE Ab bcs TEST_NAME s-pölyerittely(phadiatop),igevasta-aineet ; [Units/volume] bcs UNIT u/ml, deciles 0.14 to 19.2, and reference_ranges AF[,0.35] ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002670",
+          "reason": "Generic Multiple inhalant allergen IgE Ab [Units/volume] in Serum has 42,560 records."
+        }
+      ]
+    },
+    {
+      "row_id": 7014,
+      "omop_concept_id": "40760155",
+      "omop_concept_name": "Phadiatop inhalant allergen IgE Ab [Units/volume] in Serum",
+      "reasoning": "Phadiatop inhalant allergen IgE Ab bcs TEST_NAME s-pölyerittely(phadiatop),igevasta-aineet ; [Units/volume] bcs Phadiatop is routinely a quantitative IgE assay in U/ml and POS+NEG is only 20% ; in Serum bcs prefix s- ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002670",
+          "reason": "Generic Multiple inhalant allergen IgE Ab [Units/volume] in Serum has 42,560 records."
+        },
+        {
+          "omop_concept_id": "42868537",
+          "reason": "Multiple inhalant allergen IgE Ab [Presence] in Serum by Immunoassay if this unitless subset reports qualitative results (pos_neg_p NEG 20%)."
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 47 of 50 rows in group 156 across *Francisella tularensis*, *Bordetella pertussis*, *Cladosporium herbarum*, *Dermatophagoides pteronyssinus* (correctly matched to LOINC's `European house dust mite`), deamidated gliadin peptides (`Gliadin peptide`), MAG, MOG, and Phadiatop/inhalant allergen IgE. Three rows were left unmapped due to concrete candidate-list gaps: row 6970 (`pölyerittely,ruokaerittelyjakomponentit,igevasta-aineet,seerumista`) has no combined inhalant + food + component IgE panel candidate; row 6981 (`s-bopeabm` with `UNIT=index` and reference range `[,1.1]`) lacks a `[Ratio]` concept for *Bordetella pertussis* IgM Ab (even though the earlier pass guessed `[Ratio]`); and row 6992 (`s-dgpab`) lacks a non-isotype-specific `Gliadin peptide Ab` or `Gliadin peptide Ab panel` concept. Noticeably, several `name`-only rows (e.g. 6972, 6973, 6974, 7005, 7010, 7011) were resolved cleanly as quantitative (`[Units/volume]` or `[Titer]`) rather than `[Presence]` thanks to high `BELOW` percentages in `pos_neg_p`, whereas row 6982 (`s-bopeabm`) showed mixed `index` reference ranges (`[,1.1]`) and `U/ml`-scale deciles (`410..1900`) within the same unitless bucket."
+}

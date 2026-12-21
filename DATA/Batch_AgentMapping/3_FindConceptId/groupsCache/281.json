@@ -1,0 +1,569 @@
+{
+  "rows": [
+    {
+      "row_id": 12039,
+      "omop_concept_id": "3028459",
+      "omop_concept_name": "Influenza virus A Ag [Presence] in Specimen by Immunoassay",
+      "reasoning": "Influenza virus A Ag bcs influenssaavirusantigeeni ; [Presence] bcs pos_neg_p NEG 86% and antigeeni ; in Specimen bcs no specimen stated in code ; by Immunoassay bcs antigeeni and vieritutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492988",
+          "reason": "Captures vieritutkimus as Rapid immunoassay but adds Upper respiratory specimen which is not stated in the code"
+        },
+        {
+          "omop_concept_id": "3002523",
+          "reason": "Same component, [Presence], and Specimen without specifying Immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 12040,
+      "omop_concept_id": "46235078",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.5-4.6 ; in Serum, Plasma or Blood bcs no specimen prefix in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005456",
+          "reason": "Point-of-care vieritutkimus potassium is frequently measured on whole blood"
+        },
+        {
+          "omop_concept_id": "3023103",
+          "reason": "Most common routine chemistry specimen if plasma/serum is used"
+        }
+      ]
+    },
+    {
+      "row_id": 12041,
+      "omop_concept_id": "46235076",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs UNIT umol/l and values 60-137 ; in Serum, Plasma or Blood bcs no specimen prefix in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762887",
+          "reason": "Point-of-care vieritutkimus creatinine is frequently measured on whole blood"
+        },
+        {
+          "omop_concept_id": "3020564",
+          "reason": "Most common routine chemistry specimen if plasma/serum is used"
+        }
+      ]
+    },
+    {
+      "row_id": 12042,
+      "omop_concept_id": "46235784",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs UNIT mmol/l and values 135-142 ; in Serum, Plasma or Blood bcs no specimen prefix in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000285",
+          "reason": "Point-of-care vieritutkimus sodium is frequently measured on whole blood"
+        },
+        {
+          "omop_concept_id": "3019550",
+          "reason": "Most common routine chemistry specimen if plasma/serum is used"
+        }
+      ]
+    },
+    {
+      "row_id": 12043,
+      "omop_concept_id": "3020426",
+      "omop_concept_name": "Respiratory syncytial virus Ag [Presence] in Specimen by Immunoassay",
+      "reasoning": "Respiratory syncytial virus Ag bcs respiratorysyncytialvirus,antigeeni ; [Presence] bcs antigen POCT test ; in Specimen bcs no specimen stated in code ; by Immunoassay bcs antigeeni and vieritutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43534059",
+          "reason": "Captures vieritutkimus as Rapid immunoassay but assumes Nasopharynx specimen not stated in code"
+        },
+        {
+          "omop_concept_id": "3001684",
+          "reason": "Same component, [Presence], and Specimen without specifying Immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 12044,
+      "omop_concept_id": "40757494",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Blood",
+      "reasoning": "Bilirubin.total bcs b-bil-vt and LongName B -Bilirubiini, vieritutkimus ; [Moles/volume] bcs Finnish chemistry SI convention (no unit/values in row) ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 12045,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs UNIT e9/l and values 0.05-0.41 and reference range 0.01-0.4 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12046,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs b-k-vt and LongName B -Kalium, vieritutkimus ; [Moles/volume] bcs UNIT mmol/l and values 3.5-4.8 and reference range 3.3-4.9 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12047,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.4-4.9 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12048,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs b-krea-vt and LongName B -Kreatiniini, vieritutkimus ; [Moles/volume] bcs values 56-144 and reference range 50-100 matching umol/l (UNIT mmol/l is a source typo) ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12049,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs b-krea-vt and LongName B -Kreatiniini, vieritutkimus ; [Moles/volume] bcs UNIT umol/l and values 56-162 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12050,
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs laktaatti ; [Moles/volume] bcs UNIT mmol/l and values 0.8-2.9 and reference range 0.5-1.7 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12051,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs b-na-vt and LongName B -Natrium, vieritutkimus ; [Moles/volume] bcs UNIT mmol/l and values 131-144 and reference range 137-145 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12052,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs UNIT mmol/l and values 132-145 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12053,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs b-neut-vt and LongName B -Neutrofiilit, vieritutkimus ; [#/volume] bcs UNIT e9/l and values 2.8-8.6 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12054,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiili ; [#/volume] bcs UNIT e9/l and values 1.17-8.33 and reference range 1.5-6.7 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12055,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiili ; [#/volume] bcs reference range 1.5-6.7 matching 10*9/L ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12056,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l and values 1.9-6.7 and reference range 1.6-6.3 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12057,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l and values 2.08-7.25 and reference range 1.5-6.7 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12058,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs values 2.7-14.2 matching 10*9/L (not %) ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12059,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l and values 1.83-7.08 ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12060,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs values 1.86-6.72 and reference range 1.5-6.7 matching 10*9/L ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12061,
+      "omop_concept_id": "46235498",
+      "omop_concept_name": "Fetal Chromosome 13+18+21+X+Y aneuploidy [Presence] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA",
+      "reasoning": "Fetal Chromosome aneuploidy cfDNA bcs non-invasiivinenprenataalitutkimus,seulonta (NIPT screening) ; [Presence] bcs seulonta, test_outcome N/A, pos_neg_p POS ; in Plasma cell-free DNA bcs prefix b- (maternal blood NIPT) ; by Dosage of chromosome-specific cfDNA bcs closest LOINC NIPT concept though exact chromosomes/method not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46257465",
+          "reason": "CPT4 NIPT genomic sequence analysis panel in maternal blood (13, 18, 21) without assuming X+Y or dosage method, though non-LOINC"
+        },
+        {
+          "omop_concept_id": "43020943",
+          "reason": "SNOMED general fetal chromosomal abnormality screening if NIPT-specific chromosomes/method are too narrow"
+        }
+      ]
+    },
+    {
+      "row_id": 12062,
+      "omop_concept_id": "42870592",
+      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
+      "reasoning": "CBC W Differential panel bcs perusverenkuva,minidiff ; method unspecified bcs no auto or manual count stated in code ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760140",
+          "reason": "Point-of-care minidiff analyzers perform a 3-part automated differential"
+        }
+      ]
+    },
+    {
+      "row_id": 12063,
+      "omop_concept_id": "3966445",
+      "omop_concept_name": "Human papilloma virus cytology and high-risk genotypes panel - Cervix",
+      "reasoning": "Human papilloma virus cytology and high-risk genotypes panel bcs hpv+nestepapa,refleksitutkimus combining HPV and liquid-based Pap cytology ; in Cervix bcs anatomical site of Pap/HPV screening",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code states hpv without explicitly specifying high-risk genotypes"
+        }
+      ]
+    },
+    {
+      "row_id": 12064,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Generic administrative catch-all code for unspecified special clinical chemistry tests (kemianerikoistutkimukset); no analyte can be identified and no candidate applies",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 12065,
+      "omop_concept_id": "46235076",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum, Plasma or Blood",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs values 56-123 matching umol/l ; in Serum, Plasma or Blood bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762887",
+          "reason": "Rapid test pikatutkimus creatinine is frequently measured on whole blood"
+        },
+        {
+          "omop_concept_id": "3020564",
+          "reason": "Most common routine chemistry specimen if plasma/serum is used"
+        }
+      ]
+    },
+    {
+      "row_id": 12066,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs values 54-173 matching umol/l ; in Blood bcs Finnish specimen word verestä (from blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12067,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (Leukocyte) and neutrofiilit-osuus (fraction) ; [%] bcs UNIT % and values 51-79 and reference range 40-75 ; in Blood bcs standard specimen for leukocyte differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12068,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Generic administrative catch-all code for unspecified special microbiology tests (mikrobiologianerikoistutkimuk); no analyte or pathogen can be identified and no candidate applies",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 12069,
+      "omop_concept_id": "40758360",
+      "omop_concept_name": "Electrolytes panel - Blood",
+      "reasoning": "Electrolytes panel bcs nestearvot (fluid balance/electrolytes panel, value_missing_p 100) ; in Blood bcs pikatutkimus point-of-care testing though no specimen is stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027995",
+          "reason": "Serum or Plasma electrolytes panel if plasma is used, though adds 1998 qualifier and exact analytes in nestearvot are unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 12070,
+      "omop_concept_id": "3033521",
+      "omop_concept_name": "Obstetric 1996 panel - Serum and Blood",
+      "reasoning": "Obstetric panel bcs neuvola1,äitiysneuvolatutkimukset (maternity clinic first-visit laboratory screening bundle, value_missing_p 100) ; in Serum and Blood bcs standard obstetric lab specimens though no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42628031",
+          "reason": "CPT4 obstetric panel including HIV testing, which Finnish neuvola 1 screening includes, though non-LOINC"
+        },
+        {
+          "omop_concept_id": "4339534",
+          "reason": "General SNOMED Obstetric panel without 1996 qualifier or specified specimens"
+        }
+      ]
+    },
+    {
+      "row_id": 12071,
+      "omop_concept_id": "46235498",
+      "omop_concept_name": "Fetal Chromosome 13+18+21+X+Y aneuploidy [Presence] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA",
+      "reasoning": "Fetal Chromosome aneuploidy cfDNA bcs non-invasiivinenprenataalitutkimus,seulonta (NIPT screening) ; [Presence] bcs seulonta ; in Plasma cell-free DNA bcs NIPT test though no specimen prefix stated in code ; by Dosage of chromosome-specific cfDNA bcs closest LOINC NIPT concept though exact chromosomes/method not stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46257465",
+          "reason": "CPT4 NIPT genomic sequence analysis panel (13, 18, 21) without assuming X+Y or dosage method, though non-LOINC"
+        },
+        {
+          "omop_concept_id": "43020943",
+          "reason": "SNOMED general fetal chromosomal abnormality screening if NIPT-specific chromosomes/method are too narrow"
+        }
+      ]
+    },
+    {
+      "row_id": 12072,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs p-bil-vt and analyte_meaning Bilirubiini ; [Moles/volume] bcs UNIT umol/l and values 21-103 and reference range <=20 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12073,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs p-bil-vt and analyte_meaning Bilirubiini ; [Moles/volume] bcs pos_neg_p BELOW 100% and reference range <=20 matching umol/l ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12074,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs p-k-vt and analyte_meaning Kalium ; [Moles/volume] bcs values 3.4-4.5 and reference range 3.5-4.8 matching mmol/l (UNIT 1 is a source placeholder) ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12075,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs p-k-vt and analyte_meaning Kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.4-4.5 and reference range 3.5-4.8 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12076,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs UNIT mmol/l and values 3.5-4.8 and reference range 3.5-4.8 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12077,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs p-krea-vt and analyte_meaning Kreatiniini ; [Moles/volume] bcs UNIT umol/l and values 50-137 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12078,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs p-krea-vt and analyte_meaning Kreatiniini ; [Moles/volume] bcs values 53-153 and reference range 50-100 matching umol/l ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12079,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs UNIT umol/l and values 62-121 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12080,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs UNIT umol/l and values 50-158 and reference range 50-100 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12081,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs p-na-vt and analyte_meaning Natrium ; [Moles/volume] bcs UNIT mmol/l and values 134-144 and reference range 137-144 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12082,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs p-na-vt and analyte_meaning Natrium ; [Moles/volume] bcs values 132-144 and reference range 137-144 matching mmol/l ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12083,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs UNIT mmol/l and values 131-144 and reference range 137-144 ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12084,
+      "omop_concept_id": "3027995",
+      "omop_concept_name": "Electrolytes 1998 panel - Serum or Plasma",
+      "reasoning": "Electrolytes panel bcs nestearvot (fluid balance/electrolytes panel, value_missing_p 100) ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4066848",
+          "reason": "SNOMED Electrolytes measurement, serum without 1998 panel definition if nestearvot differs from Na/K/Cl/CO2"
+        }
+      ]
+    },
+    {
+      "row_id": 12085,
+      "omop_concept_id": "3027995",
+      "omop_concept_name": "Electrolytes 1998 panel - Serum or Plasma",
+      "reasoning": "Electrolytes panel bcs nestearvot (fluid balance/electrolytes panel, value_missing_p 95.35) ; in Serum or Plasma bcs prefix p- and prefix_meaning Plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4066848",
+          "reason": "SNOMED Electrolytes measurement, serum without 1998 panel definition if nestearvot differs from Na/K/Cl/CO2"
+        }
+      ]
+    },
+    {
+      "row_id": 12086,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs rsv and nh (nucleic acid) ; [Presence] bcs o suffix and pos_neg_p NEG 96% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nh (nucleic acid test) and vieritutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021152",
+          "reason": "Higher record count if respiratory system specimen is assumed, though specimen is not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 12087,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no surgical pathology or tissue dissection concept for products of conception (LongName Ts-Aborttikudoksen dissektiotutkimus); candidates only include biopsy reports and chromosome/karyotype analyses in products of conception",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 12088,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no frozen section surgical pathology interpretation concept (LongName Ts-Kudoksen pikaleiketutkimus); candidates only include Histochemical stain with frozen section, intraoperative document observation, and generic biopsy/histopathology reports",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 12089,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no general breast cancer prognostic factor/immunohistochemistry panel concept (ts-rintasyövänennustekijätutkimus); candidates only include Prosigna/multigene mRNA recurrence risk assays and CAP cancer protocol pathology panels",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 12090,
+      "omop_concept_id": "3001019",
+      "omop_concept_name": "Free T4 and TSH panel - Serum or Plasma",
+      "reasoning": "Free T4 and TSH panel bcs tyreotropiinirefleksointitutkimus (TSH reflex test to Free T4, value_missing_p 100) ; in Serum or Plasma bcs standard specimen for thyroid function tests (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies a TSH reflex test rather than an unconditional Free T4 and TSH panel, and does not state the specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 12091,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ketoaineet ; [Presence] bcs pos_neg_p POS 9%, NEG 66% and value_missing_p 94.97% ; in Urine bcs prefix u- and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12092,
+      "omop_concept_id": "3041354",
+      "omop_concept_name": "Potassium [Moles/volume] in Venous blood",
+      "reasoning": "Potassium bcs vb-k-vt and analyte_meaning Kalium ; [Moles/volume] bcs values 3.4-4.6 matching mmol/l ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12093,
+      "omop_concept_id": "3964702",
+      "omop_concept_name": "Creatinine [Moles/volume] in Venous blood",
+      "reasoning": "Creatinine bcs vb-krea-vt and analyte_meaning Kreatiniini ; [Moles/volume] bcs values 60-131 matching umol/l ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 12094,
+      "omop_concept_id": "3041473",
+      "omop_concept_name": "Sodium [Moles/volume] in Venous blood",
+      "reasoning": "Sodium bcs vb-na-vt and analyte_meaning Natrium ; [Moles/volume] bcs values 131-142 matching mmol/l ; in Venous blood bcs prefix vb- and prefix_meaning Venous blood",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 281, 51 of 56 rows were mapped. The routine point-of-care chemistry and hematology rows (`b-`, `p-`, `vb-`, and `l-` potassium, sodium, creatinine, bilirubin, lactate, eosinophils, neutrophils, and urine ketones) mapped cleanly with high certainty; notably, two data-quality unit anomalies (`b-krea-vt` row 12048 labeled `mmol/l` with `umol/l` values 56-144, and `p-k-vt` row 12074 labeled `1` with `mmol/l` values 3.4-4.5) and one missing-unit row (`p-bil-vt` row 12073 with `BELOW 100%` and reference limit `20`) were resolved using value distributions and reference ranges. Prefixless POCT rows (`-kalium`, `-kreatiniini`, `-natrium`, `kreatiniini,pikatutkimus`) mapped to `Serum, Plasma or Blood` concepts to avoid guessing between whole blood and plasma. Five rows were left unmapped: two generic administrative catch-all codes (`kemianerikoistutkimukset`, `mikrobiologianerikoistutkimuk`) with no identifiable analyte, and three tissue pathology codes (`ts-abortti`, `ts-padpika`, `ts-rintasyövänennustekijätutkimus`) where the candidate list lacked matching surgical pathology dissection, frozen section, and IHC prognostic panel concepts. The candidate retrieval was also slightly sparse for reflex panels (`tyreotropiinirefleksointitutkimus`), NIPT (`b-non-invasiivinenprenataalitutkimus,seulonta`), and `Electrolytes panel - Serum or Plasma` (only the `1998` panel was present)."
+}

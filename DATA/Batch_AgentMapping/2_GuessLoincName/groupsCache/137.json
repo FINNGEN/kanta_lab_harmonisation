@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "row_id": 6273,
+      "loinc_name_guess": "Jo-1 Ab in Serum"
+    },
+    {
+      "row_id": 6274,
+      "loinc_name_guess": "EJ Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6275,
+      "loinc_name_guess": "Jo-1 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6276,
+      "loinc_name_guess": "Ku Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6277,
+      "loinc_name_guess": "MDA5 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6278,
+      "loinc_name_guess": "Mi-2 alpha Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6279,
+      "loinc_name_guess": "Mi-2 beta Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6280,
+      "loinc_name_guess": "NXP2 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6281,
+      "loinc_name_guess": "OJ Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6282,
+      "loinc_name_guess": "PL-12 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6283,
+      "loinc_name_guess": "PL-7 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6284,
+      "loinc_name_guess": "PM-Scl 100 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6285,
+      "loinc_name_guess": "PM-Scl 75 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6286,
+      "loinc_name_guess": "SSA-52 (Ro52) Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6287,
+      "loinc_name_guess": "SAE1 Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6288,
+      "loinc_name_guess": "SRP Ab [Presence] in Serum"
+    },
+    {
+      "row_id": 6289,
+      "loinc_name_guess": "TIF1 gamma Ab [Presence] in Serum"
+    }
+  ],
+  "reflection": "All 17 rows represent myositis-specific and myositis-associated autoantibodies (typically from a myositis immunoblot panel, e.g., `vasta-aine` without a specimen prefix). Three systematic data issues appeared in this group: (1) false prefix decoding on `pl-12` and `pl-7` (`prefix_meaning` = `Placenta`, whereas `PL-7` and `PL-12` are aminoacyl-tRNA synthetase antigen names), (2) OCR/character-substitution typos in `pm-sc1100` and `pm-sc175` where lowercase `l` in `PM-Scl` became `1`, and `tif1y` where `γ` became `y`, and (3) missing `pos_neg_p` on several blot analytes (`ej-ab`, `mda5`, `mi-2a`, `nxp2`, `oj-ab`, `sae1`, `srp`) despite `n` ~ 240 matching the exact cohort size of the `NEG 95-98%` rows, suggesting local negative text strings not captured by the `POS`/`NEG` parser. Including sample text values (top non-numeric result strings) and the parent panel/order code when known would help confirm immunoblot method (`by Immunoblot`) and Ig class (`IgG Ab`) in the next step."
+}

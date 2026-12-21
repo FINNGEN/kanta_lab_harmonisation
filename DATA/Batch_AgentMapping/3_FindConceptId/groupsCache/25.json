@@ -1,884 +1,382 @@
 {
   "rows": [
     {
-      "row_id": 1066,
+      "row_id": 1157,
+      "omop_concept_id": "21493991",
+      "omop_concept_name": "Centromere protein A Ab [Presence] in Serum by Line blot",
+      "reasoning": "Centromere protein A Ab bcs cenp-a-ab in TEST_NAME ; [Presence] bcs value_missing_p 100 and NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code (autoantibody panel implies serum) ; by Line blot bcs (ib) states immunoblot and only Line blot candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is not explicitly stated in -cenp-a-ab(ib), and the code states (ib) (immunoblot) rather than specifically Line blot."
+        }
+      ]
+    },
+    {
+      "row_id": 1158,
+      "omop_concept_id": "40759853",
+      "omop_concept_name": "Centromere protein B Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Centromere protein B Ab bcs cenp-b-ab in TEST_NAME ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code (autoantibody panel implies serum) ; by Immunoblot bcs (ib) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen Serum is inferred from the autoantibody test rather than stated in -cenp-b-ab(ib)."
+        }
+      ]
+    },
+    {
+      "row_id": 1159,
+      "omop_concept_id": "21494119",
+      "omop_concept_name": "RNA polymerase III RP11 Ab [Presence] in Serum by Line blot",
+      "reasoning": "RNA polymerase III RP11 Ab bcs rp11 in TEST_NAME ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Line blot bcs (ib) states immunoblot and only Line blot candidate exists for generic Ab",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are not explicitly written in -rp11(ib), and (ib) maps to Line blot because no generic Immunoblot candidate is present."
+        }
+      ]
+    },
+    {
+      "row_id": 1160,
+      "omop_concept_id": "21494120",
+      "omop_concept_name": "RNA polymerase III RP155 Ab [Presence] in Serum by Line blot",
+      "reasoning": "RNA polymerase III RP155 Ab bcs rp155 in TEST_NAME ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Line blot bcs (ib) states immunoblot and only Line blot candidate exists for generic Ab",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are not explicitly written in -rp155(ib), and (ib) maps to Line blot because no generic Immunoblot candidate is present."
+        }
+      ]
+    },
+    {
+      "row_id": 1161,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl-70-ab in TEST_NAME ; [Presence] bcs (ib), value_missing_p 100, and NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs (ib) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen Serum is inferred from the autoantibody test rather than stated in -scl-70-ab(ib)."
+        }
+      ]
+    },
+    {
+      "row_id": 1162,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "search returned no Amoeba stain or trophozoite concept in unspecified Specimen (only Stool Wet preparation or Entamoeba histolytica by Trichrome stain in Stool); -amebvr / -Ameeba, värjäys (trofozoiitit) specifies staining of trophozoites with no specimen",
+      "reasoning": "Code b-rna.kt has an ambiguous analyte/suffix (.kt) that cannot be reliably identified, and the candidate list contains only specific viral/RNase P RNAs in Blood or RNA antibodies in Serum with no matching concept.",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 1067,
-      "omop_concept_id": "3002331",
-      "omop_concept_name": "Protein [Mass/volume] in Peritoneal fluid",
-      "reasoning": "Protein bcs -prot and As-Proteiini ; [Mass/volume] bcs UNIT g/l and values [7.1..44] with ref [0,30] ; in Peritoneal fluid bcs as- prefix and Ascitic fluid",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1068,
-      "omop_concept_id": "3048529",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
-      "reasoning": "Troponin T.cardiac bcs -tnt and Troponiini T ; [Mass/volume] bcs BELOW 91% and values [42..439] with ref [0,50] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1069,
-      "omop_concept_id": "3048529",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
-      "reasoning": "Troponin T.cardiac bcs -tnt-o and Troponiini T (kval) ; [Mass/volume] bcs UNIT ng/l and value_missing_p 0.4 despite -o suffix ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1070,
-      "omop_concept_id": "3048529",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
-      "reasoning": "Troponin T.cardiac bcs -tnt-o and Troponiini T (kval) ; [Mass/volume] bcs BELOW 86% and ref [0,50] despite -o suffix ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1071,
-      "omop_concept_id": "3015201",
-      "omop_concept_name": "Protein [Mass/volume] in Dialysis fluid",
-      "reasoning": "Protein bcs -prot and Di-Proteiini ; [Mass/volume] bcs UNIT mg/l and values [293..1327] ; in Dialysis fluid bcs di- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1072,
-      "omop_concept_id": "3020876",
-      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
-      "reasoning": "Protein bcs -prot and dU-Proteiini ; [Mass/time] bcs UNIT g/24h and ref [,0.1] ; in 24 hour Urine bcs du- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1073,
-      "omop_concept_id": "3020876",
-      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
-      "reasoning": "Protein bcs -prot and dU-Proteiini ; [Mass/time] bcs UNIT mg (total 24h mass) and values [99..4354] with ref [0,140] ; in 24 hour Urine bcs du- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1074,
-      "omop_concept_id": "3020876",
-      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
-      "reasoning": "Protein bcs -prot and dU-Proteiini ; [Mass/time] bcs ref [0,100] and BELOW 31% matching mg/24h excretion ; in 24 hour Urine bcs du- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011705",
-          "reason": "UNIT is missing and ref [0,100] could alternatively be mg/l concentration in 24 hour Urine"
-        }
-      ]
-    },
-    {
-      "row_id": 1075,
-      "omop_concept_id": "3048689",
-      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
-      "reasoning": "Calprotectin bcs -calpro and F -Kalprotektiini ; [Mass/mass] bcs UNIT ug/g and ref [0,100] ; in Stool bcs f- prefix and Feces",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1076,
-      "omop_concept_id": "3048689",
-      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
-      "reasoning": "Calprotectin bcs -calpro and F -Kalprotektiini ; [Mass/mass] bcs ABOVE 8% + BELOW 71% and ref [0,100] ; in Stool bcs f- prefix and Feces",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1077,
-      "omop_concept_id": "3048689",
-      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
-      "reasoning": "Calprotectin bcs -kalprotektiini ; [Mass/mass] bcs UNIT ug/g and ref [0,100] ; in Stool bcs f- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1078,
-      "omop_concept_id": "3048689",
-      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
-      "reasoning": "Calprotectin bcs -kalprotektiini ; [Mass/mass] bcs UNIT ug/g and ref [,100] ; in Stool bcs f- prefix",
+      "row_id": 1163,
+      "omop_concept_id": "21493991",
+      "omop_concept_name": "Centromere protein A Ab [Presence] in Serum by Line blot",
+      "reasoning": "Centromere protein A Ab bcs cenp-a in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 92% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Line blot bcs ib states immunoblot and only Line blot candidate exists",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "TEST_NAME states ,feia (fluorescence enzyme immunoassay), which is not specified in the candidate concept"
+          "reason": "Ab and Serum are inferred from cenp-a-ib, and ib maps to Line blot due to absence of a generic Immunoblot candidate."
         }
       ]
     },
     {
-      "row_id": 1079,
-      "omop_concept_id": "3048689",
-      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
-      "reasoning": "Calprotectin bcs -kalprotektiini ; [Mass/mass] bcs UNIT ug/g and ref [0,100] ; in Stool bcs f- prefix and ,ulosteesta",
+      "row_id": 1164,
+      "omop_concept_id": "40759853",
+      "omop_concept_name": "Centromere protein B Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Centromere protein B Ab bcs cenp-b in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 93% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are not explicitly stated in cenp-b-ib."
+        }
+      ]
+    },
+    {
+      "row_id": 1165,
+      "omop_concept_id": "42870555",
+      "omop_concept_name": "Ku Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ku Ab bcs ku-ab in TEST_NAME ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Immunoblot bcs (ib) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen Serum is inferred from the autoantibody test rather than stated in ku-ab(ib)."
+        }
+      ]
+    },
+    {
+      "row_id": 1166,
+      "omop_concept_id": "40759864",
+      "omop_concept_name": "PL-12 Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "PL-12 Ab bcs pl-12-ab in TEST_NAME (ignoring spurious Placenta prefix_meaning) ; [Presence] bcs (ib) and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Immunoblot bcs (ib) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen Serum is not explicitly stated in pl-12-ab(ib)."
+        }
+      ]
+    },
+    {
+      "row_id": 1167,
+      "omop_concept_id": "40759863",
+      "omop_concept_name": "PL-7 Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "PL-7 Ab bcs pl-7-ab in TEST_NAME (ignoring spurious Placenta prefix_meaning) ; [Presence] bcs (ib), value_missing_p 100, and NEG 95% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs (ib) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen Serum is not explicitly stated in pl-7-ab(ib)."
+        }
+      ]
+    },
+    {
+      "row_id": 1168,
+      "omop_concept_id": "40759851",
+      "omop_concept_name": "Ribosomal P Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ribosomal P Ab bcs ribos-p in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from ribos-p-ib rather than explicitly written."
+        }
+      ]
+    },
+    {
+      "row_id": 1169,
+      "omop_concept_id": "42528595",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Presence] in Serum by Line blot",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs rnp-70k in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Line blot bcs ib states immunoblot and no generic Immunoblot candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041131",
+          "reason": "Methodless U1 small nuclear ribonucleoprotein 70kD Ab [Presence] in Serum if ib should not be narrowed to Line blot."
+        }
+      ]
+    },
+    {
+      "row_id": 1170,
+      "omop_concept_id": "42528596",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein A Ab [Presence] in Serum by Line blot",
+      "reasoning": "U1 small nuclear ribonucleoprotein A Ab bcs rnp-a in TEST_NAME ; [Presence] bcs ib and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Line blot bcs ib states immunoblot and no generic Immunoblot candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051588",
+          "reason": "Methodless U1 small nuclear ribonucleoprotein A Ab [Presence] in Serum if ib should not be narrowed to Line blot."
+        }
+      ]
+    },
+    {
+      "row_id": 1171,
+      "omop_concept_id": "42528597",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein C Ab [Presence] in Serum by Line blot",
+      "reasoning": "U1 small nuclear ribonucleoprotein C Ab bcs rnp-c in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 100% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Line blot bcs ib states immunoblot and only Line blot candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from rnp-c-ib, and ib maps to Line blot."
+        }
+      ]
+    },
+    {
+      "row_id": 1172,
+      "omop_concept_id": "21494119",
+      "omop_concept_name": "RNA polymerase III RP11 Ab [Presence] in Serum by Line blot",
+      "reasoning": "RNA polymerase III RP11 Ab bcs rp11 in TEST_NAME ; [Presence] bcs NEG 98% in pos_neg_p and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Line blot bcs no methodless RP11 candidate exists and this avoids adding an unstated IgG qualifier",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055282",
+          "reason": "Alternative if the assay is an IgG-specific immunoassay rather than a line blot, though rp11 does not state IgG or method."
+        }
+      ]
+    },
+    {
+      "row_id": 1173,
+      "omop_concept_id": "21494120",
+      "omop_concept_name": "RNA polymerase III RP155 Ab [Presence] in Serum by Line blot",
+      "reasoning": "RNA polymerase III RP155 Ab bcs rp155 in TEST_NAME ; [Presence] bcs NEG 98% in pos_neg_p and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Line blot bcs no methodless RP155 candidate exists and this avoids adding an unstated IgG qualifier",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055281",
+          "reason": "Alternative if the assay is an IgG-specific immunoassay rather than a line blot, though rp155 does not state IgG or method."
+        }
+      ]
+    },
+    {
+      "row_id": 1174,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs cenp-ab in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles [1..152] ; in Serum bcs s- prefix in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1080,
-      "omop_concept_id": "3014702",
-      "omop_concept_name": "Chromogranin A [Moles/volume] in Serum or Plasma",
-      "reasoning": "Chromogranin A bcs -cga and fP-Kromograniini A ; [Moles/volume] bcs UNIT nmol/l and ref [,3] ; in Serum or Plasma bcs fp- prefix (no fasting candidate exists in list so plain chosen as instructed by rule 3, fasting noted as missing qualifier in reasoning, fasting does not change specimen but plain chosen when --fasting absent from candidates, no --fasting candidate exists in table, high certainty bcs exact match to available concept and rule 3 says take plain when no fasting candidate exists; Wait let's make it concise: in Serum or Plasma bcs fp- prefix (no --fasting candidate in list))",
+      "row_id": 1175,
+      "omop_concept_id": "3038026",
+      "omop_concept_name": "Centromere Ab [Units/volume] in Serum",
+      "reasoning": "Centromere Ab bcs cenp-ab in TEST_NAME ; [Units/volume] bcs reference_ranges AF[,7] and censored numeric pos_neg_p ABOVE 2%, BELOW 28% ; in Serum bcs s- prefix in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1081,
-      "omop_concept_id": "3014702",
-      "omop_concept_name": "Chromogranin A [Moles/volume] in Serum or Plasma",
-      "reasoning": "Chromogranin A bcs -cga and fP-Kromograniini A ; [Moles/volume] bcs values [1.9..8] and ref [,3] matching nmol/l ; in Serum or Plasma bcs fp- prefix (no --fasting candidate in list, BELOW 39%)",
+      "row_id": 1176,
+      "omop_concept_id": "3001199",
+      "omop_concept_name": "Ribosomal P Ab [Units/volume] in Serum",
+      "reasoning": "Ribosomal P Ab bcs rib-pab in TEST_NAME ; [Units/volume] bcs reference_ranges AF[,7] and censored numeric pos_neg_p BELOW 94% ; in Serum bcs s- prefix in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1082,
-      "omop_concept_id": "3014702",
-      "omop_concept_name": "Chromogranin A [Moles/volume] in Serum or Plasma",
-      "reasoning": "Chromogranin A bcs -cga and fS-Kromograniini A ; [Moles/volume] bcs UNIT nmol/l and ref [,2.1] ; in Serum or Plasma bcs fs- prefix (no --fasting candidate in list; fasting does not change specimen per rule 2/3, so plain chosen when --fasting absent from candidates, high certainty bcs all observable evidence aligns, no ambiguity among candidates, exact match to available concept and rule 3; wait keep concise: in Serum or Plasma bcs fs- prefix (no --fasting candidate in list))",
+      "row_id": 1177,
+      "omop_concept_id": "3039744",
+      "omop_concept_name": "RNA polymerase III Ab [Units/volume] in Serum",
+      "reasoning": "RNA polymerase III Ab bcs rnapol3 in TEST_NAME ; [Units/volume] bcs reference_ranges AF[,7] ; in Serum bcs s- prefix in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1083,
-      "omop_concept_id": "3013861",
-      "omop_concept_name": "Lipoprotein a [Mass/volume] in Serum or Plasma",
-      "reasoning": "Lipoprotein a bcs -lipo(a) and fS-Lipoproteiini (a) ; [Mass/volume] bcs UNIT mg/l and ref [,300] ; in Serum or Plasma bcs fs- prefix (no --fasting candidate in list; distinct from Lipoprotein.alpha which is alpha-lipoprotein/HDL, so 3013861 chosen; note: keep terse: in Serum or Plasma bcs fs- prefix (no --fasting candidate in list))",
+      "row_id": 1178,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs rnp70 in TEST_NAME ; [Units/volume] bcs reference_ranges AF[,7] AM[,7] and BELOW 43% in pos_neg_p ; in Serum bcs s- prefix in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1084,
-      "omop_concept_id": "3008364",
-      "omop_concept_name": "Apolipoprotein A-I [Mass/volume] in Serum or Plasma",
-      "reasoning": "Apolipoprotein A-I bcs -lipoa1 and apo A1 ; [Mass/volume] bcs UNIT g/l and values [1.24..1.9] ; in Serum or Plasma bcs fs- prefix (no --fasting candidate in list; g/l converts to target_unit mg/L, high certainty bcs all evidence aligns; keep terse: in Serum or Plasma bcs fs- prefix (no --fasting candidate in list))",
+      "row_id": 1179,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs rnp70-ab in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles [1..29] ; in Serum bcs s- prefix in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1085,
-      "omop_concept_id": "3014791",
-      "omop_concept_name": "Apolipoprotein B [Mass/volume] in Serum or Plasma",
-      "reasoning": "Apolipoprotein B bcs -lipob and apo B ; [Mass/volume] bcs UNIT g/l and values [0.62..1.31] ; in Serum or Plasma bcs fs- prefix (no --fasting candidate in list; g/l converts to target_unit mg/L, high certainty bcs exact match; keep terse: in Serum or Plasma bcs fs- prefix (no --fasting candidate in list))",
+      "row_id": 1180,
+      "omop_concept_id": "40762119",
+      "omop_concept_name": "U1 small nuclear ribonucleoprotein 70kD Ab [Units/volume] in Serum",
+      "reasoning": "U1 small nuclear ribonucleoprotein 70kD Ab bcs rnp70-ab in TEST_NAME ; [Units/volume] bcs reference_ranges AF[,7] and BELOW 28% in pos_neg_p ; in Serum bcs s- prefix in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1086,
+      "row_id": 1181,
+      "omop_concept_id": "40759842",
+      "omop_concept_name": "Ribonucleoprotein extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ribonucleoprotein extractable nuclear Ab bcs rnpab in TEST_NAME ; [Presence] bcs bl, value_missing_p 100, and POS 2%, NEG 97% in pos_neg_p ; in Serum bcs s- prefix in TEST_NAME ; by Immunoblot bcs bl in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1182,
+      "omop_concept_id": "40759851",
+      "omop_concept_name": "Ribosomal P Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Ribosomal P Ab bcs rrnpab (ribosomal RNP / Ribosomal P) in TEST_NAME ; [Presence] bcs value_missing_p 100 and POS <1%, NEG 100% in pos_neg_p ; in Serum bcs s- prefix in TEST_NAME ; by Immunoblot bcs trailing b (truncated bl) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Abbreviation rrnpabb is non-standard (interpreted as ribosomal RNP / Ribosomal P Ab by blot)."
+        }
+      ]
+    },
+    {
+      "row_id": 1183,
+      "omop_concept_id": "3010645",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Units/volume] in Serum",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl70-ab in TEST_NAME ; [Units/volume] bcs UNIT u/ml and value_deciles [0.7..1.8] ; in Serum bcs s- prefix in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1184,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl70 in TEST_NAME ; [Presence] bcs bl, value_missing_p 100, and POS <1%, NEG 99% in pos_neg_p ; in Serum bcs s- prefix in TEST_NAME ; by Immunoblot bcs bl in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1185,
+      "omop_concept_id": "40759812",
+      "omop_concept_name": "SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "SCL-70 extractable nuclear Ab bcs scl-70 in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and NEG 99% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from scl-70-ib rather than explicitly written."
+        }
+      ]
+    },
+    {
+      "row_id": 1186,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "not a laboratory test; kroon.inf. (krooninen infektio / chronic infection) is a clinical condition or administrative flag with no values, units, or matching candidate",
+      "reasoning": "Analyte is Smith (Sm) B antibody by immunoblot (sm-b-ib), and the candidate list contains no Smith (Sm) / Sm B antibody concepts.",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 1087,
-      "omop_concept_id": "3019473",
-      "omop_concept_name": "Protein [Mass/volume] in Cerebral spinal fluid",
-      "reasoning": "Protein bcs -prot and Li-Proteiini ; [Mass/volume] bcs UNIT mg/l and ref [250,450] ; in Cerebral spinal fluid bcs li- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1088,
-      "omop_concept_id": "3019473",
-      "omop_concept_name": "Protein [Mass/volume] in Cerebral spinal fluid",
-      "reasoning": "Protein bcs -prot and Li-Proteiini ; [Mass/volume] bcs values [242..790] and ref [150,450] matching mg/l ; in Cerebral spinal fluid bcs li- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1089,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs BELOW 86% and deciles [41..91] ; in Serum or Plasma bcs omap- is a non-standard prefix (likely local plasma code; Serum or Plasma is default chemistry system, low certainty bcs unclear prefix and missing unit, alternative Blood 3048529 in alternatives; keep terse: in Serum or Plasma bcs unclear omap- prefix defaulted to routine chemistry system; missing unit and unclear prefix make certainty low, alternative 3048529 in alternatives, note also no hs qualifier in name; keep terse: in Serum or Plasma bcs omap- prefix is unclear and defaults to Serum or Plasma while missing unit lowers certainty to low; keep terse: in Serum or Plasma bcs unclear omap- prefix defaulted to Serum or Plasma; [Mass/volume] bcs BELOW 86% and deciles [41..91])",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3048529",
-          "reason": "omap- is a non-standard prefix and deciles >40 with BELOW 86% could also come from a whole Blood point-of-care TnT assay"
-        }
-      ]
-    },
-    {
-      "row_id": 1090,
-      "omop_concept_id": "3035637",
-      "omop_concept_name": "Corticotropin [Mass/volume] in Plasma",
-      "reasoning": "Corticotropin bcs -acth and P -Adrenokortikotropiini ; [Mass/volume] bcs UNIT ng/l and ref [7,46] ; in Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1091,
-      "omop_concept_id": "3035637",
-      "omop_concept_name": "Corticotropin [Mass/volume] in Plasma",
-      "reasoning": "Corticotropin bcs -acth and P -Adrenokortikotropiini ; [Mass/volume] bcs values [9.5..59] and ref [7,46] with BELOW 64% matching ng/l ; in Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1092,
-      "omop_concept_id": "3035637",
-      "omop_concept_name": "Corticotropin [Mass/volume] in Plasma",
-      "reasoning": "Corticotropin bcs -adrenokortikotropiini ; [Mass/volume] bcs UNIT ng/l and ref [0,46] ; in Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1093,
-      "omop_concept_id": "3000515",
-      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
-      "reasoning": "Antithrombin bcs -at3 and P -Antitrombiini III ; actual/normal bcs UNIT % and ref [85,125] ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs only functional LOINC % candidate (standard for P-AT3, method not stated in code so certainty medium; keep terse: by Chromogenic method bcs no methodless LOINC % candidate and Chromogenic is the functional activity assay vs Ag immunoassay 3003771, method not stated in code so certainty medium; keep terse: by Chromogenic method bcs no methodless LOINC % candidate exists and P-AT3 is functional activity rather than Ag 3003771, method not stated in code so certainty medium; keep terse: by Chromogenic method bcs no methodless LOINC % candidate exists and functional activity fits P-AT3 better than Ag immunoassay 3003771 (method not stated in code))",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4268295",
-          "reason": "SNOMED Plasma antithrombin III activity avoids specifying the unstated chromogenic method, though LOINC is preferred when component/property/system match"
-        },
-        {
-          "omop_concept_id": "3003771",
-          "reason": "Antithrombin antigen immunoassay also uses % in plasma, though P-AT3 is normally activity"
-        }
-      ]
-    },
-    {
-      "row_id": 1094,
-      "omop_concept_id": "3000515",
-      "omop_concept_name": "Antithrombin actual/normal in Platelet poor plasma by Chromogenic method",
-      "reasoning": "Antithrombin bcs -at3 and P -Antitrombiini III ; actual/normal bcs values [78..120] and ref [87,111] matching % ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs no methodless LOINC % candidate exists and functional activity fits P-AT3 (method not stated in code and UNIT missing, certainty medium; keep terse: by Chromogenic method bcs no methodless LOINC % candidate exists and functional activity fits P-AT3 (method not stated in code))",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4268295",
-          "reason": "SNOMED Plasma antithrombin III activity avoids specifying the unstated chromogenic method"
-        },
-        {
-          "omop_concept_id": "3003771",
-          "reason": "Antithrombin antigen immunoassay also uses % in plasma, though P-AT3 is normally activity"
-        }
-      ]
-    },
-    {
-      "row_id": 1095,
-      "omop_concept_id": "37174123",
-      "omop_concept_name": "Coagulation factor II arbitrary concentration in plasma",
-      "reasoning": "Coagulation factor II bcs -fii and P -Protrombiini ; arbitrary concentration bcs UNIT % and ref [80,110] (no LOINC Factor II activity % candidate in list, so SNOMED arbitrary concentration chosen) ; in plasma bcs p- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "No LOINC Coagulation factor II activity actual/normal [%] candidate was returned by the search; SNOMED arbitrary concentration does not distinguish activity % from antigen"
-        }
-      ]
-    },
-    {
-      "row_id": 1096,
-      "omop_concept_id": "37174123",
-      "omop_concept_name": "Coagulation factor II arbitrary concentration in plasma",
-      "reasoning": "Coagulation factor II bcs -fii and P -Protrombiini ; arbitrary concentration bcs values [77..112] and ref [80,110] matching % (no LOINC Factor II activity % candidate in list) ; in plasma bcs p- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "No LOINC Coagulation factor II activity actual/normal [%] candidate was returned by the search, and UNIT is missing"
-        }
-      ]
-    },
-    {
-      "row_id": 1097,
-      "omop_concept_id": "3014791",
-      "omop_concept_name": "Apolipoprotein B [Mass/volume] in Serum or Plasma",
-      "reasoning": "Apolipoprotein B bcs -lipob and P -Lipoproteiini, apo B ; [Mass/volume] bcs UNIT g/l and values [0.6..1.16] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1098,
-      "omop_concept_id": "3020287",
-      "omop_concept_name": "Protein C actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Protein C bcs -pc and P -Proteiini C ; actual/normal bcs UNIT % and ref [74,141] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs no methodless LOINC % candidate exists and Coagulation assay has higher record_count among functional Protein C assays (method not stated in code, certainty medium; keep terse: by Coagulation assay bcs no methodless LOINC % candidate exists and 3020287 has highest record_count among functional assays (method not stated in code))",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3037384",
-          "reason": "Chromogenic method is an equally plausible functional Protein C % assay since TEST_NAME does not state the method"
-        },
-        {
-          "omop_concept_id": "3002022",
-          "reason": "Protein C antigen by Immunoassay also uses % in plasma, though P-PC is normally functional activity"
-        }
-      ]
-    },
-    {
-      "row_id": 1099,
-      "omop_concept_id": "3020287",
-      "omop_concept_name": "Protein C actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Protein C bcs -pc and P -Proteiini C ; actual/normal bcs values [85..154] and ref [73,126] matching % ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs no methodless LOINC % candidate exists and 3020287 has highest record_count among functional assays (method not stated in code and UNIT missing, certainty medium; keep terse: by Coagulation assay bcs no methodless LOINC % candidate exists and 3020287 has highest record_count among functional assays (method not stated in code))",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3037384",
-          "reason": "Chromogenic method is an equally plausible functional Protein C % assay since TEST_NAME does not state the method"
-        },
-        {
-          "omop_concept_id": "3002022",
-          "reason": "Protein C antigen by Immunoassay also uses % in plasma, though P-PC is normally functional activity"
-        }
-      ]
-    },
-    {
-      "row_id": 1100,
-      "omop_concept_id": "3021387",
-      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
-      "reasoning": "Prolactin bcs -prl and P -Prolaktiini ; [Units/volume] bcs UNIT mu/l and ref [102,496] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1101,
-      "omop_concept_id": "3036669",
-      "omop_concept_name": "Protein S actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Protein S bcs -ps and P -Proteiini S ; actual/normal bcs UNIT % and ref [57,103] / [72,139] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs no methodless LOINC % candidate exists and 3036669 has highest record_count among functional assays (method not stated in code, note suffix_meaning Basic screening is a false parse of -ps; keep terse: by Coagulation assay bcs no methodless LOINC % candidate exists and 3036669 has highest record_count (method not stated in code))",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020629",
-          "reason": "Protein S Free Ag by Immunoassay is commonly measured in % in plasma when P-PS is ordered as free antigen"
-        },
-        {
-          "omop_concept_id": "3037201",
-          "reason": "Total Protein S Ag by Immunoassay also uses % in plasma"
-        },
-        {
-          "omop_concept_id": "3019599",
-          "reason": "Chromogenic method is another functional Protein S % assay"
-        }
-      ]
-    },
-    {
-      "row_id": 1102,
-      "omop_concept_id": "3021337",
-      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin I.cardiac bcs -tni and P -Troponiini I ; [Mass/volume] bcs UNIT ng/l and values [4..706] with ref [,45] ; in Serum or Plasma bcs p- prefix (plain candidate without High sensitivity method chosen bcs code does not state herkka/hs, certainty medium since ng/l down to 4 suggests hs-TnI; keep terse: in Serum or Plasma bcs p- prefix; no method chosen bcs code does not state high sensitivity, certainty medium since ng/l values down to 4 may represent hs-TnI; keep terse: in Serum or Plasma bcs p- prefix (no high-sensitivity qualifier in code))",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36306105",
-          "reason": "UNIT ng/l and values down to 4 ng/l suggest a high-sensitivity Troponin I assay, though TEST_NAME does not state high sensitivity"
-        }
-      ]
-    },
-    {
-      "row_id": 1103,
-      "omop_concept_id": "3021337",
-      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin I.cardiac bcs -tni and P -Troponiini I ; [Mass/volume] bcs UNIT ug/l and ref [,0.04] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1104,
-      "omop_concept_id": "3021337",
-      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin I.cardiac bcs -tni and P -Troponiini I ; [Mass/volume] bcs BELOW 94% and numeric ref [,25] / [,0.04] / [,45] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36306105",
-          "reason": "UNIT is missing and some ref ranges ([,25], [,45]) fit hs-TnI in ng/l, though TEST_NAME does not state high sensitivity"
-        }
-      ]
-    },
-    {
-      "row_id": 1105,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs -tnt and P -Troponiini T ; [Mass/volume] bcs UNIT ng/l and ref [0,15] ; in Serum or Plasma bcs p- prefix (no high-sensitivity qualifier in code so plain chosen; keep terse: in Serum or Plasma bcs p- prefix (no high-sensitivity qualifier in code))",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40769783",
-          "reason": "UNIT ng/l, deciles [7..102], and ref [0,15] fit 5th-gen high-sensitivity Troponin T, though TEST_NAME does not state high sensitivity"
-        }
-      ]
-    },
-    {
-      "row_id": 1106,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs -tnt and P -Troponiini T ; [Mass/volume] bcs BELOW 93% and ref [0,15] ; in Serum or Plasma bcs p- prefix (no high-sensitivity qualifier in code so plain chosen; keep terse: in Serum or Plasma bcs p- prefix (no high-sensitivity qualifier in code))",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40769783",
-          "reason": "UNIT is missing and ref [0,15] with BELOW 93% fits high-sensitivity Troponin T in ng/l, though TEST_NAME does not state high sensitivity"
-        }
-      ]
-    },
-    {
-      "row_id": 1107,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs -tnt-o and P -Troponiini T (kval) ; [Mass/volume] bcs UNIT ng/l and value_missing_p 0 despite -o suffix ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1108,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs -tnt-o and P -Troponiini T (kval) ; [Mass/volume] bcs BELOW 92% and values [43..221] with ref [0,40] despite -o suffix ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1109,
-      "omop_concept_id": "3021337",
-      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin I.cardiac bcs -troponiinii ; [Mass/volume] bcs UNIT ng/l and values [4..234] with ref [,45] ; in Serum or Plasma bcs p- prefix (no high-sensitivity qualifier in code so plain chosen; keep terse: in Serum or Plasma bcs p- prefix (no high-sensitivity qualifier in code))",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36306105",
-          "reason": "UNIT ng/l and deciles starting at 4 ng/l suggest high-sensitivity Troponin I, though TEST_NAME does not state high sensitivity"
-        }
-      ]
-    },
-    {
-      "row_id": 1110,
-      "omop_concept_id": "3021337",
-      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin I.cardiac bcs -troponiinii ; [Mass/volume] bcs BELOW 79% and ref [,45] / [,34] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36306105",
-          "reason": "UNIT is missing and ref [,45] / [,34] with BELOW 79% fits hs-TnI in ng/l, though TEST_NAME does not state high sensitivity"
-        }
-      ]
-    },
-    {
-      "row_id": 1111,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs -troponiinit ; [Mass/volume] bcs UNIT ng/l and ref [0,14] ; in Serum or Plasma bcs p- prefix (no high-sensitivity qualifier in code so plain chosen; keep terse: in Serum or Plasma bcs p- prefix (no high-sensitivity qualifier in code))",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40769783",
-          "reason": "UNIT ng/l, deciles [8..95], and ref [0,14] fit high-sensitivity Troponin T, though TEST_NAME does not state high sensitivity"
-        }
-      ]
-    },
-    {
-      "row_id": 1112,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs -troponiinit ; [Mass/volume] bcs BELOW 91% and ref [0,14] / [0,15] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40769783",
-          "reason": "UNIT is missing and ref [0,14] / [0,15] with BELOW 91% fits high-sensitivity Troponin T in ng/l, though TEST_NAME does not state high sensitivity"
-        }
-      ]
-    },
-    {
-      "row_id": 1113,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs -tsh and P -Tyreotropiini ; [Units/volume] bcs UNIT miu/l and ref [0.3,4.2] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1114,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs -tsh and P -Tyreotropiini ; [Units/volume] bcs UNIT miu/l (mlu/l corrected) and ref [0.3,4.2] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1115,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs -tsh and P -Tyreotropiini ; [Units/volume] bcs UNIT mu/l and ref [0.4,4.2] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1116,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs -tsh and P -Tyreotropiini ; [Units/volume] bcs ref [0.4,4.2] and BELOW 40% matching mU/l ; in Serum or Plasma bcs p- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing in this extract, though reference range [0.4,4.2] confirms mU/l"
-        }
-      ]
-    },
-    {
-      "row_id": 1117,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs -tyreotropiini ; [Units/volume] bcs UNIT mu/l and ref [0.5,4.4] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1118,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs -tyreotropiini ; [Units/volume] bcs values [0.069..9.6] and ref [0.4,4.2] matching mU/l ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1119,
-      "omop_concept_id": "3036489",
-      "omop_concept_name": "Thrombin time",
-      "reasoning": "Thrombin time bcs -trombai (trombiiniaika), UNIT s, deciles [17..23], and ref [17,25] ; specimen p.- (Plasma) implied by LOINC Thrombin time",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1120,
-      "omop_concept_id": "3033926",
-      "omop_concept_name": "Protein [Mass/volume] in Peritoneal dialysis fluid",
-      "reasoning": "Protein bcs -prot and Pd-Proteiini ; [Mass/volume] bcs UNIT g/l and values [0.38..3.8] ; in Peritoneal dialysis fluid bcs pd- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1121,
-      "omop_concept_id": "3003434",
-      "omop_concept_name": "Protein [Mass/volume] in Pleural fluid",
-      "reasoning": "Protein bcs -prot and Pf-Proteiini ; [Mass/volume] bcs UNIT g/l and ref [0,30] ; in Pleural fluid bcs pf- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1122,
-      "omop_concept_id": "3003434",
-      "omop_concept_name": "Protein [Mass/volume] in Pleural fluid",
-      "reasoning": "Protein bcs -prot and Pf-Proteiini ; [Mass/volume] bcs values [15.9..47.7] and ref [0,30] matching g/l ; in Pleural fluid bcs pf- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1123,
-      "omop_concept_id": "2212138",
-      "omop_concept_name": "ACTH stimulation panel; for adrenal insufficiency This panel must include the following: Cortisol (82533 x 2) Adrenocorticotropic hormone (ACTH) is not measured? Wait copy verbatim!",
-      "reasoning": "ACTH stimulation panel for adrenal insufficiency bcs pt-acth-r1 and Pt-Adrenokortikotropiini-koe, lyhyt (short ACTH/Synacthen stimulation test measuring cortisol) ; patient-level panel bcs pt- prefix and value_missing_p 100",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3045515",
-          "reason": "LOINC ACTH stimulation test using IV corticosteroids in Serum or Plasma is a LOINC alternative, though wording says IV corticosteroids and Serum or Plasma rather than a Patient-level panel"
-        }
-      ]
-    },
-    {
-      "row_id": 1124,
-      "omop_concept_id": "3008364",
-      "omop_concept_name": "Apolipoprotein A-I [Mass/volume] in Serum or Plasma",
-      "reasoning": "Apolipoprotein A-I bcs -lipoa1 and apo A1 ; [Mass/volume] bcs UNIT g/l and ref [1.3,2.1] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1125,
-      "omop_concept_id": "3014791",
-      "omop_concept_name": "Apolipoprotein B [Mass/volume] in Serum or Plasma",
-      "reasoning": "Apolipoprotein B bcs -lipob and apo B ; [Mass/volume] bcs UNIT g/l and ref [0.6,1.3] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1126,
-      "omop_concept_id": "3021387",
-      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
-      "reasoning": "Prolactin bcs -prl and S -Prolaktiini ; [Units/volume] bcs UNIT miu/l and ref [96,770] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1127,
-      "omop_concept_id": "3021387",
-      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
-      "reasoning": "Prolactin bcs -prl and S -Prolaktiini ; [Units/volume] bcs UNIT mu/l and ref [102,496] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1128,
-      "omop_concept_id": "3021387",
-      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
-      "reasoning": "Prolactin bcs -prl and S -Prolaktiini ; [Units/volume] bcs ref [102,496] / [86,324] matching mU/l ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing in this extract, though reference ranges confirm mU/l"
-        }
-      ]
-    },
-    {
-      "row_id": 1129,
-      "omop_concept_id": "43055514",
-      "omop_concept_name": "Macroprolactin [Presence] in Serum or Plasma",
-      "reasoning": "Macroprolactin bcs -prlmakr and S -Prolaktiini, makro ; [Presence] bcs value_missing_p 100 and N[114] with no numeric ref range ; in Serum or Plasma bcs s- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "21491863",
-          "reason": "S-PrlMakr can in some laboratories report macroprolactin/prolactin recovery % rather than a qualitative presence interpretation"
-        },
-        {
-          "omop_concept_id": "44816844",
-          "reason": "UNIT and pos_neg_p are absent, so a quantitative macroprolactin result cannot be ruled out"
-        }
-      ]
-    },
-    {
-      "row_id": 1130,
-      "omop_concept_id": "3021387",
-      "omop_concept_name": "Prolactin [Units/volume] in Serum or Plasma",
-      "reasoning": "Prolactin bcs -prolaktiini ; [Units/volume] bcs UNIT mu/l and ref [102,496] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1131,
-      "omop_concept_id": "3020630",
-      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "Protein bcs -prot and S -Proteiini ; [Mass/volume] bcs UNIT g/l and ref [62,78] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1132,
-      "omop_concept_id": "3020630",
-      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "Protein bcs -prot and S -Proteiini ; [Mass/volume] bcs ref [62,78] matching g/l ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing in this extract, though reference range [62,78] confirms g/l"
-        }
-      ]
-    },
-    {
-      "row_id": 1133,
-      "omop_concept_id": "3020630",
-      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "Protein bcs -proteiini ; [Mass/volume] bcs UNIT g/l and ref [62,78] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1134,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs -tnt and S -Troponiini T ; [Mass/volume] bcs BELOW 98% and ref [0,40] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT is missing in this extract, though BELOW 98% and ref [0,40] support mass/volume in ng/l"
-        }
-      ]
-    },
-    {
-      "row_id": 1135,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs -tsh and S -Tyreotropiini ; [Units/volume] bcs UNIT miu/l and ref [0.4,4] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1136,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs -tsh and S -Tyreotropiini ; [Units/volume] bcs UNIT mu/l and ref [0.4,4] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1137,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs -tsh and S -Tyreotropiini ; [Units/volume] bcs ref [0.4,4] and BELOW 57% matching mU/l ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing in this extract, though reference range [0.4,4] confirms mU/l"
-        }
-      ]
-    },
-    {
-      "row_id": 1138,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs -tyreotropiini ; [Units/volume] bcs UNIT mu/l and ref [0.4,4] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1139,
-      "omop_concept_id": "3036670",
-      "omop_concept_name": "Protein [Mass/volume] in Synovial fluid",
-      "reasoning": "Protein bcs -prot and Sy-Proteiini ; [Mass/volume] bcs UNIT g/l and ref [10,30] ; in Synovial fluid bcs sy- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1140,
-      "omop_concept_id": "3036670",
-      "omop_concept_name": "Protein [Mass/volume] in Synovial fluid",
-      "reasoning": "Protein bcs -prot and Sy-Proteiini ; [Mass/volume] bcs values [26..47] and ref [11,25] / [10,30] matching g/l ; in Synovial fluid bcs sy- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1141,
+      "row_id": 1187,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "TEST_NAME troponiini does not specify Troponin T vs Troponin I and no specimen is stated; search returned no generic Troponin candidate (though ref [0,15] ng/l and deciles [7..46] suggest Troponin T.cardiac 3019800 or hs-TnT 40769783 if T is assumed; keep terse: no generic Troponin candidate in list and TEST_NAME troponiini does not specify Troponin T vs Troponin I or specimen (ref [0,15] ng/l suggests Troponin T))",
+      "reasoning": "Analyte is Smith (Sm) D antibody by immunoblot (sm-d-ib), and the candidate list contains no Smith (Sm) / Sm D antibody concepts.",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 1142,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs UNIT ng/l and ref [0,14] ; in Serum or Plasma bcs no specimen stated in code (default chemistry system, no hs qualifier in code so plain chosen; keep terse: in Serum or Plasma bcs no specimen stated in code (routine chemistry default))",
+      "row_id": 1188,
+      "omop_concept_id": "40766175",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ss-a-52 in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and POS 8%, NEG 92% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40769783",
-          "reason": "UNIT ng/l, deciles [7..88], and ref [0,14] fit high-sensitivity Troponin T, though TEST_NAME does not state high sensitivity"
-        },
-        {
-          "omop_concept_id": "3048529",
-          "reason": "No specimen is stated in troponiinit, so Blood is also possible"
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from ss-a-52-ib rather than explicitly written."
         }
       ]
     },
     {
-      "row_id": 1143,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs BELOW 80% and ref [0,14] matching ng/l ; in Serum or Plasma bcs no specimen stated in code",
+      "row_id": 1189,
+      "omop_concept_id": "40762107",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 60kD Ab bcs ss-a-60 in TEST_NAME ; [Presence] bcs ib, value_missing_p 100, and POS 5%, NEG 95% in pos_neg_p ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40769783",
-          "reason": "UNIT is missing and ref [0,14] with BELOW 80% fits high-sensitivity Troponin T in ng/l, though TEST_NAME does not state high sensitivity"
-        },
-        {
-          "omop_concept_id": "3048529",
-          "reason": "No specimen is stated in troponiinit, so Blood is also possible"
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from ss-a-60-ib rather than explicitly written."
         }
       ]
     },
     {
-      "row_id": 1144,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and ref [0.27,4.2] ; in Serum or Plasma bcs no specimen stated in code (routine chemistry default; keep terse: in Serum or Plasma bcs no specimen stated in code (routine chemistry default))",
+      "row_id": 1190,
+      "omop_concept_id": "40759844",
+      "omop_concept_name": "Sjogrens syndrome-B extractable nuclear Ab [Presence] in Serum by Immunoblot",
+      "reasoning": "Sjogrens syndrome-B extractable nuclear Ab bcs ss-b in TEST_NAME ; [Presence] bcs ib and value_missing_p 100 ; in Serum bcs no specimen stated in code ; by Immunoblot bcs ib in TEST_NAME",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3023399",
-          "reason": "No specimen is stated in tyreotropiini, though Serum or Plasma is standard over Blood"
+          "omop_concept_id": "",
+          "reason": "Ab and Serum are inferred from ss-b-ib rather than explicitly written."
         }
       ]
-    },
-    {
-      "row_id": 1145,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs ref [0.27,4.2] matching mU/l ; in Serum or Plasma bcs no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3023399",
-          "reason": "UNIT and specimen are missing in tyreotropiini, though ref [0.27,4.2] confirms mU/l and Serum or Plasma is standard"
-        }
-      ]
-    },
-    {
-      "row_id": 1146,
-      "omop_concept_id": "3009201",
-      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
-      "reasoning": "Thyrotropin bcs tyreotropiini(tsh) ; [Units/volume] bcs UNIT mu/l and ref [0.27,4.2] ; in Serum or Plasma bcs no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3023399",
-          "reason": "No specimen is stated in tyreotropiini(tsh), though Serum or Plasma is standard over Blood"
-        }
-      ]
-    },
-    {
-      "row_id": 1147,
-      "omop_concept_id": "3037121",
-      "omop_concept_name": "Protein [Mass/volume] in Urine",
-      "reasoning": "Protein bcs -prot and U -Proteiini ; [Mass/volume] bcs UNIT g/l and ref [0,0.1] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1148,
-      "omop_concept_id": "3037121",
-      "omop_concept_name": "Protein [Mass/volume] in Urine",
-      "reasoning": "Protein bcs -prot and U -Proteiini ; [Mass/volume] bcs UNIT mg/l and ref [0,200] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1149,
-      "omop_concept_id": "3037121",
-      "omop_concept_name": "Protein [Mass/volume] in Urine",
-      "reasoning": "Protein bcs -prot and U -Proteiini ; [Mass/volume] bcs ABOVE <1% + BELOW 60% and numeric ref [0,0.1] / [0,150] ; in Urine bcs u- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3037185",
-          "reason": "POS 7% + NEG 23% indicates some records in this unitless row may be qualitative protein presence results"
-        }
-      ]
-    },
-    {
-      "row_id": 1150,
-      "omop_concept_id": "3037121",
-      "omop_concept_name": "Protein [Mass/volume] in Urine",
-      "reasoning": "Protein bcs -proteiini ; [Mass/volume] bcs UNIT mg/l and ref [0,200] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1151,
-      "omop_concept_id": "3014051",
-      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
-      "reasoning": "Protein bcs -proteiini ; [Presence] bcs value_missing_p 96.19, POS 29% + NEG 34%, and 1..4 ordinal deciles ; in Urine bcs u- prefix ; by Test strip bcs tstix",
-      "certainty": "high",
-      "alternatives": []
     }
   ],
-  "reflection": "Wait - check row 1123 omop_concept_name verbatim! It must be exact: 'ACTH stimulation panel; for adrenal insufficiency This panel must include the following: Cortisol (82533 x 2)'! And clean up the reasoning notes where I thought out loud!"
+  "reflection": "Group 25 consists mainly of autoimmune extractable nuclear / systemic sclerosis autoantibody tests, split between quantitative serum immunoassays (rows 1174-1180 and 1183, all mapped with high certainty) and qualitative immunoblot panel components (1157-1161, 1163-1173, 1181-1182, 1184-1190). Thirty-one of 34 rows were mapped, all to in-target LOINC concepts. Three rows could not be mapped: row 1162 (b-rna.kt) is an unclear/ambiguous code with no matching candidate, and rows 1186-1187 (sm-b-ib, sm-d-ib) could not be mapped because the candidate pool lacked any Smith (Sm / Sm-B / Sm-D) antibody concepts despite the guesses naming them. Several candidate gaps forced method compromises: Centromere protein A, RNA polymerase III RP11/RP155, and U1 snRNP 70kD/A/C only had 'by Line blot' candidates rather than generic 'by Immunoblot' (or methodless candidates for RP11/RP155). Additionally, prefix_meaning misread pl-12-ab(ib) and pl-7-ab(ib) as Placenta."
 }

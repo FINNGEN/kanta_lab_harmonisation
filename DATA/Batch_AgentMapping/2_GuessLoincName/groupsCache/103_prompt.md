@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,52 +158,53 @@ Here is group 103 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4633 | -genläh |  |  | 812 | 750 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4634 | -genpyy |  |  | 835 | 761 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4635 | -mycoty |  |  | 540 | 342 | 100% | name | 100 |  |  | N[52] |  | -Mycobacterium, tyypitys |  |  |  |
-| 4636 | ab-happamuusaste,lämpötilakorjattu |  |  | 664 | 404 | 100% | name+values | 0.9 | [7.32, 7.37, 7.39, 7.41, 7.42, 7.44, 7.45, 7.47, 7.49] |  | A[21];L[87];H[187] |  |  |  | Arterial blood |  |
-| 4637 | ab-happiosapaine,lämpötilakorjattu | kpa | kpa | 655 | 404 | 99% | name+unit+values | 0 | [7.4, 8.2, 8.8, 9.3, 9.9, 10.6, 11.3, 12.3, 14.4] |  | L[454];H[89] |  |  |  | Arterial blood |  |
-| 4638 | ab-hiilidioksidiosapaine,lämpötilakorjattu | kpa | kpa | 658 | 404 | 99% | name+unit+values | 0 | [3.73, 4.13, 4.39, 4.63, 4.84, 5.08, 5.37, 5.75, 6.65] |  | L[267];H[97] |  |  |  | Arterial blood |  |
-| 4639 | ab-lämpö | °c | °c | 1072 | 605 | 100% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37.7] |  |  |  |  |  | Arterial blood |  |
-| 4640 | ab-lämpöti | °c | °c | 942 | 358 | 99% | name+unit+values | 0 | [36.4, 36.8, 37, 37, 37, 37, 37, 37, 37.4] |  |  |  |  |  | Arterial blood |  |
-| 4641 | b-ly-tyyps |  |  | 3886 | 1249 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 4642 | b-lydiff-t |  |  | 2267 | 1104 | 100% | name | 100 |  |  | N[738] |  |  |  | Blood |  |
-| 4643 | b-lydikll |  |  | 737 | 589 | 100% | name | 100 |  |  | N[265] |  |  |  | Blood |  |
-| 4644 | bm-lydikll |  |  | 521 | 450 | 100% | name | 100 |  |  | N[166] |  |  |  | Bone marrow |  |
-| 4645 | dialysointiteho |  |  | 1069 | 82 | 100% | name+values | 7.48 | [1.2, 1.3, 1.4, 1.4, 1.4, 1.4, 1.5, 1.5, 1.5] |  | A[382] |  |  |  |  |  |
-| 4646 | dialyysiaedeltäväp-urea | mmol/l | mmol/l | 798 | 43 | 97% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 4647 | dialyysinjälkeinenp-urea | mmol/l | mmol/l | 768 | 43 | 92% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 4648 | du-mg | mmol | mmol | 609 | 556 | 79% | name+unit+values | 0.33 | [2.1, 2.6, 3.1, 3.5, 4, 4.4, 5, 5.7, 7] | AF[1,12] AM[1,12] | N[197];A[20] |  | dU-Magnesium |  | 24-hour urine |  |
-| 4649 | e-fenoty |  |  | 5197 | 1528 | 100% | name | 100 |  |  | N[744] |  | E -Fenotyypitys |  | Erythrocyte |  |
-| 4650 | e-fenotyypitys |  |  | 554 | 232 | 100% | name | 100 |  |  | N[28] |  |  |  | Erythrocyte |  |
-| 4651 | lymängd | e9/l | e9/l | 10719 | 1993 | 100% | name+unit+values | 0 | [1, 1.3, 1.5, 1.68, 1.85, 2.03, 2.26, 2.56, 3.01] | AF[1.3,3.6] AM[1.3,3.6] | N[8211];A[2508] |  |  |  |  |  |
-| 4652 | p-magnesium | mmol/l | mmol/l | 3339 | 1668 | 95% | name+unit+values | 0 | [0.63, 0.7, 0.74, 0.77, 0.8, 0.82, 0.85, 0.88, 0.93] | AF[0.71,0.94] AM[0.71,0.94] | N[384];A[912];L[70];H[46] |  |  |  | Plasma |  |
-| 4653 | p-mg | mmol/l | mmol/l | 278449 | 73965 | 99% | name+unit+values | 0.03 | [0.64, 0.7, 0.74, 0.77, 0.8, 0.83, 0.86, 0.89, 0.94] | AF[0.71,0.94] AM[0.71,0.94] MF[0.7,1] MM[0.7,1] | N[56509];A[53948];L[21250];LL[231];H[8795];HH[36] |  | P -Magnesium |  | Plasma |  |
-| 4654 | p-mg |  |  | 2373 | 1508 | 1% | name | 100 |  | AF[0.71,0.94] AM[0.71,0.94] MF[0.71,0.94] MM[0.71,0.94] | N[24];A[442];L[12];LL[35] | BELOW 4% | P -Magnesium |  | Plasma |  |
-| 4655 | p-psa,leikattupotilas | ug/l | ug/l | 825 | 224 | 40% | name+unit+values | 0 | [0.007, 0.008, 0.01, 0.012, 0.015, 0.018, 0.023, 0.031, 0.046] |  |  |  |  |  | Plasma |  |
-| 4656 | p-psa,leikattupotilas |  |  | 1227 | 290 | 60% | name | 100 |  |  |  | BELOW 100% |  |  | Plasma |  |
-| 4657 | p-psa,sädehoidettupotilas |  |  | 1498 | 268 | 100% | name+values | 19.83 | [0.016, 0.033, 0.055, 0.087, 0.12, 0.16, 0.22, 0.301, 0.47] |  | N[10] | BELOW 20% |  |  | Plasma |  |
-| 4658 | poikkeavalämpötila | °c | °c | 21354 | 2714 | 100% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  |
-| 4659 | potilaanlämpötila | °c | °c | 10187 | 4794 | 95% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  |
-| 4660 | potilaanlämpötila |  |  | 586 | 485 | 5% | name | 100 |  |  |  |  |  |  |  |  |
-| 4661 | pt-lämpöt | °c | °c | 66463 | 12750 | 100% | name+unit+values | 0 | [36.3, 36.7, 37, 37, 37, 37, 37, 37.3, 37.7] |  |  |  |  |  | Patient |  |
-| 4662 | pt-lämpötila | °c | °c | 23035 | 7270 | 100% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37] |  | N[23] |  |  |  | Patient |  |
-| 4663 | pt-sydänuä |  |  | 3203 | 2652 | 100% | name | 100 |  |  | N[116] |  |  |  | Patient |  |
-| 4664 | s-allige,cladosporiumherbarum,home/mögel |  |  | 730 | 725 | 96% | name | 100 |  |  | N[608] | NEG 5%, BELOW 82% |  |  | Serum |  |
-| 4665 | s-allige,hevonen(hilse)/häst(mjäll) |  |  | 615 | 609 | 87% | name | 100 |  |  | N[516] | NEG 4%, BELOW 81% |  |  | Serum |  |
-| 4666 | s-allige,kissa(hilse)/katt(mjäll) |  |  | 518 | 513 | 78% | name | 100 |  |  | N[448] | NEG 75%, BELOW 6% |  |  | Serum |  |
-| 4667 | s-allige,koira(hilse)/hund(mjäl) |  |  | 510 | 505 | 77% | name | 100 |  |  | N[442] | NEG 75%, BELOW 6% |  |  | Serum |  |
-| 4668 | s-allige,koivu/björk |  |  | 519 | 513 | 67% | name | 100 |  |  | N[471] | NEG 2%, ABOVE 1%, BELOW 79% |  |  | Serum |  |
-| 4669 | s-allige,pujo/grabo |  |  | 651 | 645 | 83% | name | 100 |  |  | N[564] | NEG 4%, BELOW 81% |  |  | Serum |  |
-| 4670 | s-allige,timotei/timotej |  |  | 544 | 538 | 70% | name | 100 |  |  | N[499] | NEG 3%, BELOW 80% |  |  | Serum |  |
-| 4671 | s-ana-ty |  |  | 8293 | 6160 | 100% | name | 100 |  | AF[0,7] | N[733];A[819] | POS 17%, NEG 62%, BELOW <1% | S -Tuma, vasta-aineet, tyypitys |  | Serum | Typing |
-| 4672 | s-ige2pöl | u/ml | u/ml | 504 | 460 | 77% | name+unit+values | 0 | [0.01, 0.02, 0.03, 0.04, 0.07, 0.16, 0.77, 3.6, 10] |  | N[18];A[170] |  |  |  | Serum |  |
-| 4673 | s-igf1sds | nmol/l | nmol/l | 1410 | 857 | 100% | name+unit+values | 0 | [-2.3, -1.4, -0.9, -0.4, 0, 0.4, 0.9, 1.4, 2.3] | AF[-2,2] AM[-2,2] MF[-2,2] MM[-2,2] | A[351] |  |  |  | Serum |  |
-| 4674 | s-igg-sum | g/l | g/l | 1912 | 1318 | 99% | name+unit+values | 0 | [7.06, 8.28, 9.14, 9.9, 10.77, 11.67, 12.78, 14.31, 17.39] |  |  |  |  |  | Serum |  |
-| 4675 | s-lzm | mg/l | mg/l | 27437 | 12861 | 99% | name+unit+values | 0.02 | [1.9, 8.3, 10, 11.3, 12.6, 14, 15, 17, 20] | AF[0,12] AM[0,12] MF[0.4,12] MM[,12] | N[1729];A[11287];H[4759] |  | S -Lysotsyymi |  | Serum |  |
-| 4676 | s-mg | mmol/l | mmol/l | 7304 | 5834 | 100% | name+unit+values | 0 | [0.77, 0.8, 0.83, 0.85, 0.86, 0.88, 0.9, 0.92, 0.95] | AF[0.71,0.94] AM[0.71,0.94] MF[0.71,0.94] | N[3288];A[209];L[152];H[642] |  | S -Magnesium |  | Serum |  |
-| 4677 | s-pölyerittely |  |  | 778 | 724 | 73% | name | 100 |  | AF[0,0.35] AM[0,0.35] | N[586] | BELOW 98% |  |  | Serum |  |
-| 4678 | tb1antigen-putki |  |  | 944 | 895 | 97% | name | 100 |  |  |  | BELOW 96% |  |  |  |  |
-| 4679 | tb2antigen-putki |  |  | 947 | 898 | 97% | name | 100 |  |  |  | BELOW 96% |  |  |  |  |
-| 4680 | vb-lämpöti | °c | °c | 545 | 84 | 93% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  | Venous blood |  |
+| 4642 | -diagn. |  |  | 1487 | 1124 | 100% | name | 100 |  |  | N[709] |  |  |  |  |  |
+| 4643 | -diagn.. |  |  | 311 | 216 | 100% | name | 100 |  |  | N[99] |  |  |  |  |  |
+| 4644 | -s.yht. | e6 | e6 | 1580 | 1182 | 94% | name+unit+values | 0 | [1.75, 9.8, 23.2, 45, 69, 95, 132, 173.8, 260] | AM[39,] MM[39,] | N[529];A[217];L[368] |  |  |  |  |  |
+| 4645 | -siitt. | e6/ml | e6/ml | 3162 | 1458 | 95% | name+unit+values | 0 | [1.8, 6.2, 15, 23, 31, 40, 51, 68, 96] | AM[15,] MM[15,] | N[1331];A[330];L[610] |  |  |  |  |  |
+| 4646 | -siitt. |  |  | 184 | 115 | 5% | name | 100 |  | AM[15,] | N[21];A[115];L[24] | BELOW 76% |  |  |  |  |
+| 4647 | -tilav. | ml | ml | 1937 | 1317 | 100% | name+unit+values | 0 | [1, 1.5, 2, 2.2, 2.5, 3, 3.5, 4, 4.8] | AM[1.5,] MM[1.5,] | N[998];A[104];L[180] |  |  |  |  |  |
+| 4648 | ab-artkaas |  |  | 698 | 421 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 4649 | b-diflave |  |  | 1310 | 141 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4650 | b-mito |  |  | 1191 | 978 | 100% | name | 100 |  |  | N[12] |  |  |  | Blood |  |
+| 4651 | b-mito. |  |  | 4095 | 3713 | 100% | name | 100 |  |  | N[2343] |  |  |  | Blood |  |
+| 4652 | b-niptseu |  |  | 215 | 208 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 4653 | cu-tilav | ml | ml | 2549 | 1068 | 71% | name+unit+values | 0.04 | [340, 440, 550, 630, 710, 800, 950, 1100, 1350] |  | N[14] |  |  |  | Collected urine |  |
+| 4654 | cu-tilav |  |  | 1023 | 703 | 29% | name+values | 22.58 | [320, 430, 500, 580, 665, 760, 870, 990, 1260] |  |  |  |  |  | Collected urine |  |
+| 4655 | diabetes | form | form | 187 | 187 | 76% | name+unit+values | 0 | [3, 6, 7, 9, 10, 11, 13, 15, 17] |  |  |  |  |  |  |  |
+| 4656 | diabetes-p |  |  | 477 | 390 | 100% | name | 100 |  |  |  |  |  |  |  | Upright (standing) |
+| 4657 | du-tilav | ml | ml | 3559 | 1921 | 89% | name+unit+values | 0.93 | [800, 1150, 1400, 1650, 1900, 2150, 2400, 2700, 3150] |  |  |  |  |  | 24-hour urine |  |
+| 4658 | du-tilav |  |  | 462 | 335 | 11% | name+values | 22.08 | [1150, 1400, 1620, 1810, 2010, 2200, 2400, 2720, 3500] |  |  |  |  |  | 24-hour urine |  |
+| 4659 | du-tilavu | ml | ml | 611 | 317 | 96% | name+unit+values | 0 | [1200, 1500, 1770, 2000, 2200, 2400, 2550, 2860, 3200] |  |  |  |  |  | 24-hour urine |  |
+| 4660 | li-aitneu |  |  | 469 | 449 | 100% | name | 100 |  |  | N[185];A[7] | POS 6%, NEG 91% |  |  | Cerebrospinal fluid |  |
+| 4661 | li-aitpara |  |  | 318 | 310 | 100% | name | 100 |  |  | N[131] | POS 6%, NEG 70% |  |  | Cerebrospinal fluid |  |
+| 4662 | mittaustulos(mg/l) |  |  | 467 | 349 | 100% | name+values | 14.56 | [62.75, 79.01, 114, 156.7, 233.8, 344.7, 558, 985.6, 2003] |  |  | BELOW 15% |  |  |  |  |
+| 4663 | mittaustulos(mmol/l) |  |  | 727 | 450 | 100% | name+values | 0.69 | [1.285, 2.011, 2.47, 3.02, 3.821, 5.13, 8.645, 31.46, 62.89] |  |  |  |  |  |  |  |
+| 4664 | p-aptt-l |  |  | 1906 | 1521 | 100% | name | 100 |  |  | N[34] | POS 3%, NEG 88% |  |  | Plasma |  |
+| 4665 | p-aptt. | s | s | 829 | 761 | 96% | name+unit+values | 0 | [25, 26, 28, 29, 30, 31, 32, 34, 39] | AF[28,37] | N[204];A[171];L[74];H[42] |  |  |  | Plasma |  |
+| 4666 | p-apttm/m |  |  | 1907 | 1520 | 100% | name+values | 95.6 | [0.9, 0.93, 0.95, 0.96, 0.97, 1, 1.04, 1.06, 1.11] |  | N[33] |  |  |  | Plasma |  |
+| 4667 | p-apttspr | s | s | 146 | 137 | 78% | name+unit+values | 0.68 | [31.4, 32.3, 33.4, 34.9, 35.8, 36.3, 37.3, 38.5, 43.4] | AF[32,39] |  |  |  |  | Plasma |  |
+| 4668 | p-at3. | % | % | 4852 | 4357 | 95% | name+unit+values | 0 | [83, 91, 96, 100, 104, 108, 112, 117, 124] | AF[85,125] AM[85,125] MF[85,125] MM[85,125] | N[1515];A[658];L[246];H[221] |  |  |  | Plasma |  |
+| 4669 | p-at3. |  |  | 272 | 260 | 5% | name+values | 21.32 | [88, 93, 98, 100, 105, 109, 113, 118, 123] | AF[84,108] AM[85,125] | N[15];A[36];L[8];H[46] |  |  |  | Plasma |  |
+| 4670 | p-sit3.1 |  |  | 774 | 694 | 100% | name | 100 |  |  | N[23] |  |  |  | Plasma |  |
+| 4671 | p-sitr3.8 |  |  | 1063 | 790 | 100% | name | 100 |  |  | N[104] |  |  |  | Plasma |  |
+| 4672 | pituus | cm | cm | 2089 | 2016 | 98% | name+unit+values | 0 | [160, 162, 165, 168, 170, 173, 176, 179, 183] |  |  |  |  |  |  |  |
+| 4673 | pituus(cm) |  |  | 4193 | 3439 | 100% | name+values | 0.02 | [158, 161, 163, 165, 166, 168, 170, 172, 174.5] |  |  |  |  |  |  |  |
+| 4674 | pt-diabet |  |  | 135 | 114 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4675 | pt-pituus | cm | cm | 348 | 334 | 100% | name+unit+values | 0.29 | [160, 163, 165, 167, 169.5, 172, 175, 179, 183] |  |  |  |  |  | Patient |  |
+| 4676 | s-aitma |  |  | 2064 | 1741 | 100% | name | 100 |  |  | N[861] |  |  |  | Serum |  |
+| 4677 | s-aitneu |  |  | 1009 | 875 | 100% | name | 100 |  |  | N[481];A[33] | POS 9%, NEG 85% |  |  | Serum |  |
+| 4678 | s-aitpara |  |  | 897 | 789 | 100% | name | 100 |  |  | N[304];A[23] | POS 6%, NEG 71% |  |  | Serum |  |
+| 4679 | s-aitsu |  |  | 248 | 227 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 4680 | s-aridhas | ug/l | ug/l | 106 | 89 | 67% | name+unit+values | 0 | [141, 203, 233, 284, 324, 360, 420, 485, 645] |  | N[37];A[17];H[7] |  |  |  | Serum |  |
+| 4681 | s-aripi | nmol/l | nmol/l | 778 | 381 | 69% | name+unit+values | 0.13 | [195, 272.1, 341, 403, 481, 562, 636, 771, 1010] | AF[340,1100] | N[70];A[158];L[26];H[47] |  | S -Aripipratsoli |  | Serum |  |
+| 4682 | s-aripi | ug/l | ug/l | 131 | 95 | 12% | name+unit+values | 0 | [75.9, 115, 138, 176, 199, 221, 258, 317, 475] |  | N[47] |  | S -Aripipratsoli |  | Serum |  |
+| 4683 | s-aripi |  |  | 216 | 137 | 19% | name+values | 46.3 | [162, 238, 370, 500, 584, 649, 776, 963, 1220] | AF[340,1100] AM[340,1100] | N[21];A[39] | BELOW 10% | S -Aripipratsoli |  | Serum |  |
+| 4684 | s-aripipr | nmol/l | nmol/l | 316 | 174 | 65% | name+unit+values | 0 | [234, 358, 426, 515, 602, 669, 774, 890, 1170] |  | N[195];L[29];H[92] |  |  |  | Serum |  |
+| 4685 | s-aripipr | ug/l | ug/l | 156 | 91 | 32% | name+unit+values | 0 | [79.3, 121, 153, 180, 226, 261, 318, 444, 580] |  | N[92] |  |  |  | Serum |  |
+| 4686 | s-pisto1 |  |  | 533 | 426 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 4687 | s-pisto2 |  |  | 912 | 358 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 4688 | sitrver3.8 |  |  | 650 | 637 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4689 | sy-alitsvr |  |  | 181 | 133 | 100% | name | 100 |  |  |  |  |  |  | Synovial fluid |  |
+| 4690 | til.yks. |  |  | 253 | 250 | 100% | name+values | 73.91 | [2143000, 2435000, 7835000, 7835000, 7835000, 7835000, 7835000, 7835000, 21160000] |  |  |  |  |  |  |  |
 

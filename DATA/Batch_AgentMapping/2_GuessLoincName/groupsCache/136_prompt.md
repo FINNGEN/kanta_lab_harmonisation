@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,71 +158,62 @@ Here is group 136 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5869 | -cyp2c19 |  |  | 3138 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
-| 5870 | -cyp2d6 |  |  | 3122 | 3017 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
-| 5871 | -slco1b1 |  |  | 3129 | 3024 | 100% | name+values | 70.5 | [11, 11, 11, 11, 114, 137, 515, 1420, 1520] |  | N[1450] |  |  |  |  |  |
-| 5872 | b-bil-vt |  |  | 652 | 39 | 93% | name | 100 |  |  |  |  | B -Bilirubiini, vieritutkimus |  | Blood |  |
-| 5873 | b-cyp2c19 |  |  | 860 | 815 | 100% | name | 100 |  |  | N[256] |  | B -Sytokromi P450 2C19, CYP2C19-geenin alleelit *2 ja *17, DNA-tutkimus verestä |  | Blood |  |
-| 5874 | b-cyp2d6 |  |  | 967 | 918 | 100% | name | 100 |  |  | N[281] |  | B -Sytokromi P450 2D6, CYP2D6-geenin variaatiot, DNA-tutkimus verestä |  | Blood |  |
-| 5875 | b-eosinofiilit,b-diffiosatutkimus | e9/l | e9/l | 971 | 566 | 96% | name+unit+values | 0 | [0.05, 0.09, 0.12, 0.15, 0.18, 0.21, 0.25, 0.31, 0.41] | AF[0.01,0.4] AM[0.01,0.4] | N[397];A[101] |  |  |  | Blood |  |
-| 5876 | b-erybla(19978b-erybla),osatutkimus | e9/l | e9/l | 802 | 594 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Blood |  |
-| 5877 | b-erytrosyytit,poc-tutkimus | e12/l | e12/l | 584 | 151 | 100% | name+unit+values | 0 | [3.84, 4.12, 4.3, 4.45, 4.55, 4.63, 4.72, 4.84, 5.08] | AF[3.9,5.2] AM[4.3,5.7] | N[453];L[114];H[17] |  |  |  | Blood |  |
-| 5878 | b-fidd-vt | mg/l | mg/l | 2438 | 2239 | 73% | name+unit+values | 0.12 | [0.13, 0.16, 0.2, 0.23, 0.28, 0.33, 0.4, 0.53, 0.89] | AF[,0.5] AM[,0.5] | N[1862];A[16];H[539] |  | B -Fibriinin D-dimeerit, vieritutkimus |  | Blood |  |
-| 5879 | b-fidd-vt |  |  | 922 | 852 | 27% | name+values | 63.99 | [0.18, 0.25, 0.31, 0.37, 0.45, 0.58, 0.77, 1.08, 1.82] | AF[,0.5] AM[,0.5] | N[407];A[66];H[34] | ABOVE 5%, BELOW 57% | B -Fibriinin D-dimeerit, vieritutkimus |  | Blood |  |
-| 5880 | b-fii-d |  |  | 8081 | 7264 | 98% | name | 100 |  |  | N[1797] | NEG <1% | B -Protrombiinigeeni, DNA-tutkimus |  | Blood | DNA test |
-| 5881 | b-fv-d |  |  | 8543 | 7685 | 98% | name | 100 |  |  | N[1925];A[13] | NEG <1% | B -Hyytymistekijä V geeni, DNA-tutkimus |  | Blood | DNA test |
-| 5882 | b-hemok-d |  |  | 684 | 658 | 91% | name | 100 |  |  | N[31] | POS 7%, NEG 10% | B -Hemokromatoosi, DNA-tutkimus |  | Blood | DNA test |
-| 5883 | b-jak2-d |  |  | 5978 | 5608 | 98% | name | 100 |  |  | N[809];A[7] | POS 2%, NEG 12% | B -JAK2-geenin mutaatio, DNA-tutkimus |  | Blood | DNA test |
-| 5884 | b-k-vt | mmol/l | mmol/l | 26997 | 4008 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.5, 4.8] | AF[3.3,4.9] AM[3.3,4.9] MF[3.3,4.9] MM[3.3,4.9] | N[24050];H[2165] |  | B -Kalium, vieritutkimus |  | Blood |  |
-| 5885 | b-krea-vt | umol/l | umol/l | 1513 | 1091 | 90% | name+unit+values | 0 | [56, 63, 69, 75, 82, 89, 100, 119, 162] |  | N[912];L[108];H[493] |  | B -Kreatiniini, vieritutkimus |  | Blood |  |
-| 5886 | b-lakt-d |  |  | 29057 | 27273 | 100% | name | 100 |  |  | N[5072];A[106] |  | B -Laktoosi-intoleranssi, DNA-tutkimus |  | Blood | DNA test |
-| 5887 | b-laktoosi-intoleranssi,dna-tutkimus |  |  | 646 | 565 | 100% | name | 100 |  |  | N[53] |  |  |  | Blood |  |
-| 5888 | b-ldlre-d |  |  | 1183 | 1141 | 100% | name | 100 |  |  | N[209];A[27] | POS 2%, NEG 47% | B -LDL-reseptorigeenin mutaatio, DNA-tutkimus |  | Blood | DNA test |
-| 5889 | b-leuk-vt | e9/l | e9/l | 5662 | 3607 | 97% | name+unit+values | 0 | [4.9, 5.7, 6.4, 6.9, 7.6, 8.3, 9.1, 10.3, 12.1] | AF[3.4,8.2] AM[3.4,8.2] | N[1425];A[641];L[38];H[807] |  | B -Leukosyytit, vieritutkimus |  | Blood |  |
-| 5890 | b-leukosyytit,poc-tutkimus | e9/l | e9/l | 583 | 151 | 100% | name+unit+values | 0 | [4.7, 5.4, 6.1, 6.6, 7.1, 7.7, 8.2, 8.8, 10.2] | AF[3.4,8.2] AM[3.4,8.2] | N[405] |  |  |  | Blood |  |
-| 5891 | b-na-vt | mmol/l | mmol/l | 27007 | 4011 | 100% | name+unit+values | 0 | [131, 135, 136, 137, 139, 139, 141, 142, 144] | AF[137,145] AM[137,145] MM[137,145] | N[16728];L[8760] |  | B -Natrium, vieritutkimus |  | Blood |  |
-| 5892 | b-neutrofiili,erillistutkimuksena | e9/l | e9/l | 38236 | 5922 | 100% | name+unit+values | 0 | [1.17, 1.78, 2.31, 2.81, 3.36, 4.01, 4.82, 6, 8.33] | AF[1.5,6.7] AM[1.5,6.7] | N[26230];A[11741] |  |  |  | Blood |  |
-| 5893 | b-neutrofiilit,b-diffiosatutkimus | e9/l | e9/l | 1017 | 600 | 100% | name+unit+values | 0 | [1.9, 2.5, 2.9, 3.4, 3.7, 4.2, 4.8, 5.5, 6.7] | AF[1.6,6.3] AM[1.6,6.3] | N[406];A[176] |  |  |  | Blood |  |
-| 5894 | b-neutrofiilit,erillistutkimuksena | e9/l | e9/l | 1651 | 589 | 95% | name+unit+values | 0 | [2.08, 2.62, 3.1, 3.44, 3.76, 4.26, 4.86, 5.56, 7.25] | AF[1.5,6.7] AM[1.5,6.7] | N[728];A[256] |  |  |  | Blood |  |
-| 5895 | b-neutrofiiliterillistutkimuksena | e9/l | e9/l | 564 | 153 | 53% | name+unit+values | 0 | [1.83, 2.43, 2.88, 3.3, 3.64, 4.11, 4.71, 5.55, 7.08] |  | N[269];A[108] |  |  |  | Blood |  |
-| 5896 | b-neutrofiiliterillistutkimuksena |  |  | 508 | 288 | 47% | name+values | 0.79 | [1.86, 2.49, 2.95, 3.33, 3.76, 4.26, 4.82, 5.59, 6.72] | AF[1.5,6.7] | N[425];A[83] |  |  |  | Blood |  |
-| 5897 | b-pvk+t,osatutkimusb-morfonosatutkimukselle |  |  | 7455 | 6469 | 100% | name | 100 |  |  | A[129] |  |  |  | Blood |  |
-| 5898 | b-slco1b1 |  |  | 1016 | 966 | 100% | name | 100 |  |  | N[268] |  | B -SLCO1B1-geenin c.521T>C variaatio, DNA-tutkimus |  | Blood |  |
-| 5899 | b-tnt-vt |  |  | 6104 | 4888 | 96% | name+values | 97.84 | [41, 47, 51, 53, 60, 71, 86, 116, 172] |  | N[2282];A[36] | NEG <1%, BELOW 45% | B -Troponiini T, vieritutkimus |  | Blood |  |
-| 5900 | b-trombosyytit,poc-tutkimus | e9/l | e9/l | 585 | 151 | 100% | name+unit+values | 0 | [162, 200, 223, 239, 252, 265, 278, 296, 342] | AF[150,360] AM[150,360] | N[505];L[38];H[42] |  |  |  | Blood |  |
-| 5901 | bm-fish |  |  | 986 | 736 | 95% | name | 100 |  |  | N[241] |  |  | Fluoresenssi in situ hybridisaatiotutkimus, virtsan solut | Bone marrow |  |
-| 5902 | dpyd-geeninvarianttientutkimusverestä |  |  | 555 | 529 | 100% | name | 100 |  |  | N[60] |  |  |  |  |  |
-| 5903 | du-immfix |  |  | 3538 | 1963 | 100% | name | 100 |  |  | N[769];A[92] |  | dU-Immunofiksaatiotutkimus |  | 24-hour urine |  |
-| 5904 | e-rdw(19976e-rdw),osatutkimus | % | % | 801 | 594 | 100% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 13, 14, 15] | AF[0,15] AM[0,14] | N[735];A[66] |  |  |  | Erythrocyte |  |
-| 5905 | hpv+nestepapa,refleksitutkimus |  |  | 969 | 951 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5906 | ki-pad-if |  |  | 877 | 777 | 100% | name | 100 |  |  | N[26] |  | Ki-Munuainen, immunofluorenssitutkimus |  | Kidney | Immunofluorescence |
-| 5907 | kolesteroli/lipiditosatutkimus | mmol/l | mmol/l | 1181 | 890 | 100% | name+unit+values | 0 | [3.6, 4, 4.3, 4.6, 4.8, 5.1, 5.3, 5.7, 6.2] |  | N[651];A[530] |  |  |  |  |  |
-| 5908 | kudosnäyte,immunohistokemiallinentutkimus |  |  | 1436 | 1062 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5909 | p-bil-vt | umol/l | umol/l | 697 | 139 | 5% | name+unit+values | 0 | [21, 23, 26, 29, 34, 40, 50, 65, 103] | AM[,20] | N[41];H[656] |  |  | Bilirubiini, vieritutkimus | Plasma |  |
-| 5910 | p-bil-vt |  |  | 12296 | 4791 | 95% | name | 100 |  | AF[,20] AM[,20] MF[,20] MM[,20] | N[7701] | BELOW 100% |  | Bilirubiini, vieritutkimus | Plasma |  |
-| 5911 | p-fidd-vt | mg/l | mg/l | 624 | 504 | 71% | name+unit+values | 0.8 | [0.16, 0.2, 0.3, 0.35, 0.4, 0.5, 0.7, 1.1, 2] |  | N[57];A[246] |  |  | Fibriinin D-dimeerit, vieritutkimus | Plasma |  |
-| 5912 | p-k-vt | 1 | 1 | 1467 | 762 | 40% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.5] | AF[3.5,4.8] AM[3.5,4.8] | N[344];A[171] |  |  | Kalium, vieritutkimus | Plasma |  |
-| 5913 | p-k-vt | mmol/l | mmol/l | 2213 | 1106 | 60% | name+unit+values | 0.05 | [3.4, 3.6, 3.8, 3.9, 4, 4, 4.2, 4.3, 4.5] | AF[3.5,4.8] AM[3.5,4.8] | N[157];A[256] |  |  | Kalium, vieritutkimus | Plasma |  |
-| 5914 | p-krea-vt | umol/l | umol/l | 2816 | 1388 | 76% | name+unit+values | 0 | [50, 58, 64, 69, 75, 82, 91, 104, 137] |  | N[127];A[542] |  |  | Kreatiniini, vieritutkimus | Plasma |  |
-| 5915 | p-krea-vt |  |  | 776 | 332 | 21% | name+values | 3.35 | [53, 61, 70, 77, 84, 93, 105, 122, 153] | AF[50,90] AM[60,100] | N[167];A[257] | BELOW 1% |  | Kreatiniini, vieritutkimus | Plasma |  |
-| 5916 | p-na-vt | mmol/l | mmol/l | 2863 | 1393 | 78% | name+unit+values | 0.03 | [134, 137, 138, 139, 140, 141, 142, 143, 144] | AF[137,144] AM[137,144] | N[130];A[698] |  |  | Natrium, vieritutkimus | Plasma |  |
-| 5917 | p-na-vt |  |  | 767 | 323 | 21% | name+values | 1.56 | [132, 135, 136, 138, 139, 140, 141, 142, 144] | AF[137,144] AM[137,144] | N[262];A[189] |  |  | Natrium, vieritutkimus | Plasma |  |
-| 5918 | p-tnt-vt | ng/l | ng/l | 1259 | 601 | 13% | name+unit+values | 0.16 | [43, 46, 49, 54, 59, 69, 90, 124, 233] | AF[0,50] AM[0,50] | N[25];A[832] |  |  | Troponiini T, vieritutkimus | Plasma |  |
-| 5919 | p-tnt-vt |  |  | 8733 | 4922 | 87% | name | 99.43 |  | AF[0,50] AM[0,50] | N[859];A[25] | NEG 1%, ABOVE <1%, BELOW 98% |  | Troponiini T, vieritutkimus | Plasma |  |
-| 5920 | p-troponiinit,pikatutkimus |  |  | 1309 | 938 | 88% | name | 100 |  | AF[,50] AM[,50] | N[1086] | BELOW 99% |  |  | Plasma |  |
-| 5921 | p-troponiinit,vieritesti |  |  | 753 | 539 | 87% | name | 100 |  |  |  | BELOW 100% |  |  | Plasma |  |
-| 5922 | pt-gfreepinosatutkimus |  |  | 1055 | 589 | 100% | name+values | 0.09 | [67, 75, 81, 85, 90, 94, 97, 101, 109] |  | N[800] |  |  |  | Patient |  |
-| 5923 | s-c-def |  |  | 1432 | 1041 | 100% | name | 100 |  |  | N[298] |  | S -Komplementti, puutostutkimus |  | Serum |  |
-| 5924 | s-immfix |  |  | 15667 | 9229 | 98% | name | 100 |  |  | N[1800];A[385] |  | S -Immunofiksaatiotutkimus |  | Serum |  |
-| 5925 | s-immunofiksaatiotutkimus |  |  | 730 | 545 | 100% | name | 100 |  |  | N[23];A[31] |  |  |  | Serum |  |
-| 5926 | sk-pad-if |  |  | 4781 | 4152 | 100% | name | 100 |  |  | N[627] |  | Sk-Iho, immunofluoresenssitutkimus |  | Skin | Immunofluorescence |
-| 5927 | troponiinit,pikatesti,veri |  |  | 722 | 583 | 93% | name | 100 |  |  | N[19] | BELOW 96% |  |  |  |  |
-| 5928 | ts-fnab |  |  | 14331 | 11252 | 100% | name | 100 |  |  | N[1461];A[65];AA[461] |  | Ts-Ohutneulabiopsiatutkimus |  | Tissue |  |
-| 5929 | ts-her2ish |  |  | 2114 | 1896 | 100% | name | 100 |  |  | N[419];A[34];AA[200] |  | Ts-HER-2, onkogeeni, ISH-tutkimus |  | Tissue |  |
-| 5930 | ts-pad-ih |  |  | 55374 | 38080 | 100% | name | 100 |  |  | N[3111];A[672];AA[2933] |  | Ts-Kudosnäyte, immunohistokemiallinen tutkimus |  | Tissue | Immunohistochemical |
-| 5931 | ts-pad-ish |  |  | 3756 | 3047 | 100% | name | 100 |  |  | N[195];A[17];AA[258] |  | Ts-Kudosnäyte, in situ-hybridisaatiotutkimus |  | Tissue | In situ hybridization |
-| 5932 | ts-padpika |  |  | 8358 | 6912 | 100% | name | 100 |  |  | N[1354];A[24];AA[737] |  | Ts-Kudoksen pikaleiketutkimus |  | Tissue |  |
-| 5933 | ts-res |  |  | 1362 | 1142 | 100% | name | 100 |  |  |  |  | Ts-Reseptoritutkimus |  | Tissue |  |
-| 5934 | tyreotropiinirefleksointitutkimus |  |  | 2354 | 2038 | 100% | name | 100 |  |  | N[2354] |  |  |  |  |  |
-| 5935 | u-immfix |  |  | 3801 | 2298 | 100% | name | 100 |  |  | N[147];A[16] |  | U -Immunofiksaatiotutkimus |  | Urine |  |
+| 6215 | -hivagab |  |  | 385 | 374 | 100% | name | 100 |  |  | N[25] | NEG 45% | -HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus |  |  |  |
+| 6216 | hepatiittib-virus,c-antigeeni,vasta-aineet |  |  | 849 | 548 | 100% | name | 100 |  |  | N[27] | NEG 4% |  |  |  |  |
+| 6217 | hepatiittic-virus,antigeeniavasta-aineet,yhdistelmätut |  |  | 609 | 444 | 100% | name | 100 |  |  |  | POS 1%, NEG 72% |  |  |  |  |
+| 6218 | hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätut |  |  | 2550 | 2038 | 100% | name | 100 |  |  | N[148] | POS <1%, NEG 27% |  |  |  |  |
+| 6219 | hepatiitticvirus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 887 | 607 | 100% | name | 100 |  |  |  | NEG 3% |  |  |  |  |
+| 6220 | hi-virus,antigeenijavasta-aineet,seerumista |  |  | 888 | 654 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  |
+| 6221 | hi-virus,antigeenijavasta-aineet,seerumista(akkred.) |  |  | 352 | 300 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
+| 6222 | hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 1756 | 1211 | 100% | name | 100 |  |  | N[43] | NEG 96% |  |  |  |  |
+| 6223 | hiv,antigeenijavasta-aineet,yhdistelmätutkimus,seerumista |  |  | 247 | 178 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 6224 | s-bp230ab |  |  | 143 | 131 | 82% | name | 100 |  |  | N[88] | BELOW 80% | S -BP230-antigeeni, vasta-aineet |  | Serum |  |
+| 6225 | s-enaab | ratio | ratio | 288 | 224 | 1% | name+unit+values | 0 | [0.22, 0.7, 0.9, 1.3, 1.9, 2.9, 4.1, 6.4, 14] | AF[,0.7] AM[,0.7] | N[58];A[119];H[100] |  | S -Tuma, liukoiset antigeenit, vasta-aineet |  | Serum |  |
+| 6226 | s-enaab | u/ml | u/ml | 3667 | 3151 | 15% | name+unit+values | 0 | [0.1, 0.1, 0.17, 0.2, 0.2, 0.2, 0.3, 0.4, 0.9] | AF[,0.7] AM[,0.7] | N[39];A[247];H[167] |  | S -Tuma, liukoiset antigeenit, vasta-aineet |  | Serum |  |
+| 6227 | s-enaab |  |  | 20345 | 16357 | 84% | name | 100 |  | AF[,0.7] AM[,0.7] | N[1879];A[410];H[11] | POS 10%, NEG 56%, ABOVE <1%, BELOW 6% | S -Tuma, liukoiset antigeenit, vasta-aineet |  | Serum |  |
+| 6228 | s-hbcab |  |  | 64114 | 42338 | 100% | name | 100 |  |  | N[17429];A[201] | POS 3%, NEG 93% | S -Hepatiitti B -virus, c-antigeeni, vasta-aineet |  | Serum |  |
+| 6229 | s-hbcab-o |  |  | 455 | 397 | 100% | name | 100 |  |  |  |  |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 6230 | s-hbcabm |  |  | 19199 | 14571 | 100% | name | 100 |  |  | N[10604];A[11] | POS <1%, NEG 13% | S -Hepatiitti B -virus, c-antigeeni, IgM-vasta-aineet |  | Serum |  |
+| 6231 | s-hbeab |  |  | 493 | 311 | 100% | name | 100 |  |  | N[88];A[26] | POS 44%, NEG 51% | S -Hepatiitti B -virus, e-antigeeni, vasta-aineet |  | Serum |  |
+| 6232 | s-hbsab | iu/l | iu/l | 1741 | 1624 | 7% | name+unit+values | 0 | [19, 32, 55, 86, 125, 178, 260, 397, 594] | AF[10,1000] | N[1327];A[15] |  | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  |
+| 6233 | s-hbsab | miu/ml | miu/ml | 7817 | 6146 | 32% | name+unit+values | 0 | [19, 32, 49, 77, 120, 183, 278, 413, 633] | AF[,10] AM[0,10] | N[3752];A[591];H[1138] |  | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  |
+| 6234 | s-hbsab | u/l | u/l | 1364 | 1251 | 6% | name+unit+values | 6.09 | [10, 21, 40, 73, 117, 183, 283, 448, 652] |  | N[969] |  | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  |
+| 6235 | s-hbsab |  |  | 13434 | 10677 | 55% | name+values | 95.41 | [12.78, 23, 41, 68, 98, 158, 232, 344, 595] | AF[0,10] AM[0,10] | N[5804];A[472];H[107] | POS <1%, NEG <1%, ABOVE 28%, BELOW 46% | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  |
+| 6236 | s-hepatiittib-virus,c-antigeeni,igm-vasta-aineet |  |  | 319 | 295 | 100% | name | 100 |  |  | N[36] | NEG 14% |  |  | Serum |  |
+| 6237 | s-hepatiittib-virus,c-antigeeni,vasta-aineet |  |  | 1194 | 762 | 100% | name | 100 |  |  | N[634] | POS <1%, NEG 97% |  |  | Serum |  |
+| 6238 | s-hepatiittib-virus,s-antigeeni,vasta-aineet | miu/ml | miu/ml | 359 | 164 | 54% | name+unit+values | 0 | [25, 45, 79, 113, 156, 207, 288, 490, 649] | AF[0,10] AM[0,10] | A[348] |  |  |  | Serum |  |
+| 6239 | s-hepatiittib-virus,s-antigeeni,vasta-aineet |  |  | 308 | 162 | 46% | name | 95.78 |  | AF[0,10] AM[0,10] | N[129];A[139] | ABOVE 16%, BELOW 8% |  |  | Serum |  |
+| 6240 | s-hepatiittibvirus,c-antigeeni,vasta-aineet |  |  | 344 | 300 | 100% | name | 100 |  |  | N[136] | POS 2%, NEG 98% |  |  | Serum |  |
+| 6241 | s-hepatiittibvirus,s-antigeeni,vasta-aineet |  |  | 115 | 90 | 61% | name | 100 |  |  | N[52];A[6] | ABOVE 31%, BELOW 30% |  |  | Serum |  |
+| 6242 | s-hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 1572 | 1307 | 100% | name | 100 |  |  | N[13];A[35] | NEG 98% |  |  | Serum |  |
+| 6243 | s-hepatitisbvirus,c-antigeeni,vasta-aineet |  |  | 639 | 580 | 100% | name | 100 |  |  | N[47] | NEG 30% |  |  | Serum |  |
+| 6244 | s-hepatitisbvirus,s-antigeeni,vasta-aineet |  |  | 270 | 219 | 64% | name | 100 |  |  | N[116];A[35] | ABOVE 5%, BELOW 20% |  |  | Serum |  |
+| 6245 | s-hi-viruksenantigeenijavasta-aineet |  |  | 2192 | 1630 | 100% | name | 100 |  |  |  | NEG 73% |  |  | Serum |  |
+| 6246 | s-hi-virus,antigeenijavasta-aine,yhdistekmätutkimus |  |  | 991 | 782 | 100% | name | 100 |  |  |  | NEG 83% |  |  | Serum |  |
+| 6247 | s-hi-virus,antigeenijavasta-aineet |  |  | 1238 | 935 | 100% | name | 100 |  |  | N[131] | NEG 98% |  |  | Serum |  |
+| 6248 | s-hi-virus,antigeenijavasta-aineet,yhdistelmät |  |  | 375 | 363 | 100% | name | 100 |  |  | N[102] |  |  |  | Serum |  |
+| 6249 | s-hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 2028 | 1404 | 100% | name | 100 |  |  | N[761] | NEG 98% |  |  | Serum |  |
+| 6250 | s-hi-virus,antigeenijavasta-aineetyhdistelmät |  |  | 351 | 293 | 100% | name | 100 |  |  |  | NEG 78% |  |  | Serum |  |
+| 6251 | s-hivagab |  |  | 225882 | 105688 | 100% | name | 100 |  |  | N[44084];A[202] | POS <1%, NEG 96% | S -HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus |  | Serum |  |
+| 6252 | s-hivirus,antigeenijavasta-aine |  |  | 687 | 628 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 6253 | s-hivirus,antigeenijavasta-aine,yhdistelmätutkimus |  |  | 1937 | 1252 | 100% | name | 100 |  |  | N[9] | NEG 27% |  |  | Serum |  |
+| 6254 | s-hivirus,antigeenijavasta-aineet,yhdistelmä |  |  | 1059 | 919 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 6255 | s-hivirus,antigeenijavasta-aineet,yhdistelmätutk |  |  | 102 | 82 | 100% | name | 100 |  |  |  | NEG 100% |  |  | Serum |  |
+| 6256 | s-hivirus,antigeenijavasta-aineet,yhdistelmätutk. |  |  | 205 | 194 | 100% | name | 100 |  |  | N[35] | NEG 100% |  |  | Serum |  |
+| 6257 | s-lc1ab-o |  |  | 3148 | 2271 | 100% | name | 100 |  |  | N[1094] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 6258 | s-pemfiab | u/ml | u/ml | 1342 | 590 | 25% | name+unit+values | 0 | [9, 11, 14, 17, 21, 28, 37, 50, 77] | AF[,9] AM[,9] | N[14];A[892];H[296] |  | S -Pemfigoidi, BP180-antigeeni, vasta-aineet |  | Serum |  |
+| 6259 | s-pemfiab |  |  | 3781 | 2988 | 71% | name | 98.94 |  | AF[,9] AM[,9] | N[1095];A[83];H[28] | ABOVE 1%, BELOW 81% | S -Pemfigoidi, BP180-antigeeni, vasta-aineet |  | Serum |  |
+| 6260 | s-pemfigoidi,bp180-antigeeni,vasta-aineet |  |  | 162 | 159 | 80% | name | 100 |  | AF[,20] AM[,20] | N[31];A[9] | BELOW 57% |  |  | Serum |  |
+| 6261 | s-slaab-o |  |  | 3147 | 2270 | 100% | name | 100 |  |  | N[1093] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 6262 | s-sox1ab |  |  | 175 | 163 | 100% | name | 100 |  |  |  |  | S -SOX1-antigeeni, vasta-aineet |  | Serum |  |
+| 6263 | s-tuma,liukoisetantig,vasta-aineet |  |  | 466 | 302 | 100% | name | 100 |  |  |  | POS 13%, NEG 65% |  |  | Serum |  |
+| 6264 | s-tuma,liukoisetantigeenit,seulonta,vasta-aineet |  |  | 209 | 200 | 100% | name | 100 |  |  | N[7] | NEG 90% |  |  | Serum |  |
+| 6265 | s-tuma,liukoisetantigeenit,vasta-aineet |  |  | 1131 | 937 | 94% | name | 100 |  | AF[,0.7] AM[,0.7] | N[211];A[20] | POS 10%, NEG 49%, BELOW 5% |  |  | Serum |  |
+| 6266 | s-tuma,liukoisetantigeenit,vasta-aineet,laaja |  |  | 263 | 247 | 100% | name | 100 |  |  | N[10] | POS 11%, NEG 83% |  |  | Serum |  |
+| 6267 | s-zic4ab |  |  | 174 | 162 | 100% | name | 100 |  |  |  |  | S -Zic4-antigeeni, vasta-aineet |  | Serum |  |
+| 6268 | tuma,liukoisetantigeenit,vasta-aineet |  |  | 252 | 206 | 100% | name | 100 |  |  | N[44] | POS 18%, NEG 76% |  |  |  |  |
+| 6269 | vt-hbcab |  |  | 193 | 186 | 100% | name | 100 |  |  | N[55] | NEG 97% |  | Hepatiitti B -virus, c-antigeeni, vasta-aineet | Point-of-care test |  |
+| 6270 | vt-hbsab | iu/l | iu/l | 136 | 115 | 60% | name+unit+values | 0 | [18, 31, 48, 82, 123, 160, 266, 375, 610] |  | N[78] |  |  | Hepatiitti B -virus, s-antigeeni, vasta-aineet | Point-of-care test |  |
+| 6271 | vt-hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 135 | 133 | 100% | name | 100 |  |  |  |  |  |  | Point-of-care test |  |
+| 6272 | vt-hivagab |  |  | 802 | 716 | 100% | name | 100 |  |  | N[142] |  |  | -HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus; HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus | Point-of-care test |  |
 

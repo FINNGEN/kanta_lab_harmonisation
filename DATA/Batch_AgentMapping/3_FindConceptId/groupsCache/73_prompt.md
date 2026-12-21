@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,147 +142,116 @@ Here is group 73.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
+| 3043723 | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 486,640 |
+| 3043747 | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 489,520 |
+| 3014825 | Centromere Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 96,340 |
+| 4099372 | Corneal topography | SNOMED | TRUE |  | 1.000 | 70,730 |
+| 3013293 | Extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 76,040 |
 | 3015171 | Extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 12,570 |
-| 3021879 | Hepatitis B virus core Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 2,588,590 |
-| 3013527 | Hepatitis B virus core IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 3,411,940 |
-| 3023421 | Hepatitis B virus surface Ab [Units/volume] in Serum | LOINC | TRUE | [iU]/L | 1.000 | 2,037,210 |
-| 3009628 | Neutrophil cytoplasmic Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 121,560 |
+| 3004176 | fentaNYL [Presence] in Urine | LOINC | TRUE |  | 1.000 | 357,830 |
 | 3033818 | Extractable nuclear Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.972 | 3,440 |
-| 3045115 | Hepatitis B virus core IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.971 | 146,190 |
-| 3020458 | Soluble liver Ab [Presence] in Serum | LOINC | TRUE |  | 0.961 | 0 |
-| 40761553 | Hepatitis B virus surface Ag [Units/volume] in Serum | LOINC | TRUE | [iU]/L | 0.956 | 5,706,750 |
-| 3042118 | Hepatitis B virus core IgG+IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.951 | 86,640 |
-| 1091714 | HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.951 | 0 |
-| 3004595 | Liver cytosol Ab [Presence] in Serum | LOINC | TRUE |  | 0.950 | 0 |
-| 3036282 | Hepatitis B virus core Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.949 | 2,115,360 |
-| 3017797 | Hepatitis B virus surface Ab [Presence] in Serum | LOINC | TRUE |  | 0.947 | 2,521,900 |
-| 3017121 | Hepatitis B virus core Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.946 | 6,600 |
-| 3013293 | Extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.945 | 76,040 |
-| 3013731 | Hepatitis B virus surface Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [iU]/L | 0.945 | 1,163,960 |
-| 3032077 | Neutrophil cytoplasmic Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.941 | 21,080 |
-| 3022560 | Hepatitis B virus core IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.939 | 1,650,260 |
-| 3022600 | Neutrophil cytoplasmic IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.939 | 186,780 |
-| 3033106 | HIV 1 p24 Ab [Presence] in Serum | LOINC | TRUE |  | 0.935 | 0 |
-| 3017143 | Hepatitis C virus Ab [Presence] in Serum | LOINC | TRUE |  | 0.934 | 11,539,260 |
-| 3043974 | Hepatitis B virus core IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.932 | 0 |
-| 3022844 | Hepatitis B virus surface Ab [Units/volume] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE | 1 | 0.928 | 261,400 |
-| 3036073 | Neutrophil cytoplasmic Ab.classic [Presence] in Serum | LOINC | TRUE |  | 0.927 | 20,170 |
-| 21492993 | HIV 1+2 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.927 | 22,120 |
-| 40771495 | HIV 1 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.927 | 31,490 |
-| 3043496 | Extractable nuclear Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.926 | 0 |
-| 646451 | Extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.926 | 0 |
-| 21494565 | Hepatitis C virus core Ab+Ag [Presence] in Serum | LOINC | TRUE |  | 0.925 | 0 |
-| 3018223 | Hepatitis B virus core IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 0 |
-| 40760007 | HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.924 | 6,811,540 |
+| 40766122 | Extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.959 | 47,090 |
+| 3046681 | Beta 2 globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.955 | 0 |
+| 3003379 | Centromere Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.952 | 30,750 |
+| 40760849 | Centromere Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.952 | 0 |
+| 40760543 | Extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.940 | 0 |
+| 40763806 | fentaNYL [Presence] in Specimen | LOINC | TRUE |  | 0.938 | 27,440 |
+| 3031774 | Centromere IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.935 | 1,860 |
+| 3043496 | Extractable nuclear Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.925 | 0 |
+| 646451 | Extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.925 | 0 |
+| 40766252 | Centromere Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.922 | 0 |
+| 40762735 | fentaNYL [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.922 | 405,930 |
+| 3016520 | Beta globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.921 | 1,936,440 |
 | 40766119 | Extractable nuclear Ab [Units/volume] in Body fluid by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.921 | 0 |
-| 3005878 | Neutrophil cytoplasmic IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.920 | 0 |
-| 40766122 | Extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.919 | 47,090 |
-| 3038787 | Hepatitis B virus core IgM Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.919 | 9,990 |
 | 3016921 | Smith extractable nuclear Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.918 | 559,850 |
-| 3028734 | HIV 1 p24 Ag [Presence] in Serum | LOINC | TRUE |  | 0.918 | 648,660 |
-| 3049865 | Hepatitis B virus surface IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.918 | 0 |
-| 46235448 | HIV 1+2 Ab and HIV1 p24 Ag [Identifier] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.918 | 7,750 |
-| 40760858 | Liver cytosol Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.917 | 0 |
-| 3036588 | Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum | LOINC | TRUE |  | 0.917 | 15,340 |
-| 3017979 | Hepatitis C virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.916 | 254,950 |
-| 3005135 | Extractable nuclear Ab identified in Serum | LOINC | TRUE |  | 0.915 | 2,440 |
-| 40760543 | Extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.915 | 0 |
-| 3018647 | Hepatitis B virus surface Ab [Units/volume] in Serum from Donor | LOINC | TRUE | 10*3.[arb'U]/L | 0.914 | 20,200 |
-| 3026172 | Hepatitis B virus surface Ab [Units/volume] in Serum from Donor by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.913 | 0 |
-| 3021592 | Neutrophil cytoplasmic IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.912 | 0 |
-| 40766283 | Hepatitis B virus surface Ag [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [iU]/L | 0.911 | 138,100 |
-| 3019284 | Hepatitis B virus surface Ag [Presence] in Serum | LOINC | TRUE |  | 0.910 | 13,563,770 |
-| 3016557 | Hepatitis B virus core Ab [Units/volume] in Serum by Immunoassay | LOINC | FALSE |  | 0.909 | 60,150 |
-| 42529217 | Hepatitis B virus core IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.908 | 15,540 |
-| 3040890 | HIV 1 p24 Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.908 | 1,020 |
-| 3006453 | Hepatitis B virus surface Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.906 | 1,970,780 |
-| 3011325 | HIV 1+2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.905 | 6,461,530 |
-| 3013801 | Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.905 | 5,576,950 |
-| 21493867 | HIV 2 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.905 | 31,440 |
-| 3013327 | Hepatitis A virus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.905 | 847,290 |
-| 3020647 | HIV 1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.901 | 110,020 |
-| 43533927 | HIV 1+2 IgG Ab [Presence] in Serum or Plasma by Rapid immunoassay | LOINC | TRUE |  | 0.901 | 0 |
-| 3029075 | Extractable nuclear Ab panel - Serum | LOINC | TRUE |  | 0.901 | 0 |
-| 3010463 | Neutrophil cytoplasmic Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.899 | 0 |
-| 1091466 | Neutrophil cytoplasmic Ab.perinuclear.atypical [Presence] in Serum | LOINC | TRUE |  | 0.898 | 0 |
-| 3001307 | Neutrophil Ab [Presence] in Serum | LOINC | TRUE |  | 0.898 | 7,470 |
-| 40759838 | Liver cytosol Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.897 | 0 |
-| 3013906 | HIV 1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.896 | 676,320 |
-| 3007921 | HIV 1 Ag [Presence] in Serum | LOINC | TRUE |  | 0.895 | 0 |
-| 3032249 | Soluble liver Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.894 | 0 |
+| 3030664 | Beta 1 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.916 | 12,710 |
+| 3023428 | Smith extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.916 | 117,310 |
+| 3008477 | fentaNYL [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.916 | 11,300 |
+| 3044821 | Beta 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.916 | 146,840 |
+| 3042448 | fentaNYL [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.912 | 716,980 |
+| 3030947 | Beta 1 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.910 | 99,000 |
+| 3033099 | Centromere Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.909 | 3,300 |
+| 40757485 | Beta 2 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.908 | 6,790 |
+| 40757484 | Beta 1 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.907 | 1,400 |
+| 3005135 | Extractable nuclear Ab identified in Serum | LOINC | TRUE |  | 0.904 | 2,440 |
+| 40766121 | Extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.902 | 0 |
+| 3001775 | Smith extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.896 | 1,116,270 |
+| 645697 | fentaNYL [Measurement] in Urine | LOINC | FALSE |  | 0.896 | 0 |
+| 646468 | Centromere Ab [Measurement] in Serum | LOINC | FALSE |  | 0.895 | 0 |
+| 3030972 | Beta 2 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.895 | 99,000 |
 | 3045792 | Smith extractable nuclear Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.894 | 192,760 |
-| 3041870 | Hepatitis C virus IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.893 | 332,110 |
-| 46234899 | Hepatitis B virus core Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.892 | 0 |
-| 40759841 | Soluble liver Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.890 | 0 |
-| 21494795 | HIV 1 and 2 Ab [Identifier] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.886 | 44,770 |
-| 3034979 | HIV 1+2 IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.880 | 0 |
-| 40766121 | Extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.879 | 0 |
+| 40759849 | Smith extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.891 | 0 |
+| 1988608 | Beta 2 globulin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.890 | 0 |
+| 3042239 | Centromere protein B Ab [Presence] in Serum | LOINC | TRUE |  | 0.888 | 6,120 |
+| 1989002 | Beta 1 globulin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.888 | 0 |
+| 3045286 | Beta globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.884 | 0 |
+| 40766254 | Centromere Ab [Presence] in Body fluid by Immunofluorescence | LOINC | TRUE |  | 0.882 | 0 |
+| 40766253 | Centromere Ab [Presence] in Body fluid by Immunoassay | LOINC | TRUE |  | 0.882 | 0 |
+| 3007785 | fentaNYL [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.881 | 1,089,430 |
+| 3015322 | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.881 | 2,246,980 |
 | 3000502 | Smith extractable nuclear Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[arb'U]/L | 0.878 | 0 |
-| 21492332 | Hepatitis C virus core Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.877 | 0 |
-| 3033479 | HIV 1 Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.875 | 43,800 |
-| 645820 | Liver cytosol Ab [Measurement] in Serum | LOINC | FALSE |  | 0.874 | 0 |
-| 3018883 | Hepatitis C virus 100-3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.873 | 0 |
-| 3023428 | Smith extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.873 | 117,310 |
-| 3022659 | Hepatitis C virus c33c Ab [Presence] in Serum | LOINC | TRUE |  | 0.873 | 0 |
-| 3014801 | Hepatitis C virus 22-3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.869 | 0 |
-| 3002708 | Liver kidney microsomal 1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.868 | 7,800 |
-| 43055007 | Hepatitis C virus Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.861 | 13,340 |
-| 3002302 | Hepatitis C virus Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.856 | 261,620 |
-| 3044442 | Hepatitis C virus c100p+5-1-1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.853 | 0 |
-| 3031757 | Liver cytosol Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.853 | 0 |
-| 3045090 | Basement membrane zone BP180 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.842 | 0 |
-| 647472 | Soluble liver Ab [Measurement] in Serum | LOINC | FALSE |  | 0.842 | 0 |
-| 42527100 | Soluble liver IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.840 | 0 |
-| 3009731 | Liver kidney microsomal Ab [Presence] in Serum | LOINC | TRUE |  | 0.831 | 190,160 |
-| 40762165 | Liver kidney microsomal 1 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.828 | 0 |
-| 40760848 | Basement membrane zone BP180 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.823 | 2,930 |
-| 42529056 | Liver cytosol IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.822 | 0 |
-| 3050930 | Basement membrane zone BP180 IgG Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U] | 0.813 | 1,190 |
-| 3028327 | Soluble liver Ab [Units/volume] in Serum | LOINC | TRUE | [arb'U] | 0.807 | 0 |
-| 3017800 | H Ab [Presence] in Serum | LOINC | TRUE |  | 0.801 | 0 |
-| 37170117 | BP180 (bullous pemphigoid 180 kiloDalton) antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.774 | 0 |
-| 3021865 | Basement membrane Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.772 | 6,220 |
-| 3039805 | Beta 2 glycoprotein 1 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.767 | 0 |
-| 3007691 | PM-1 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.764 | 0 |
-| 3000194 | Beta 2 glycoprotein 1 IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.755 | 208,680 |
-| 40759658 | Beta 2 glycoprotein 1 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.754 | 0 |
-| 3018434 | Basement membrane Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.754 | 12,590 |
+| 40761480 | fentaNYL+Norfentanyl [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.866 | 82,920 |
+| 43533958 | fentaNYL [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.864 | 22,720 |
+| 40768812 | fentaNYL+Norfentanyl [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.859 | 44,810 |
+| 609162 | Atherosclerotic cardiovascular disease risk assessment score | SNOMED | TRUE |  | 0.815 | 0 |
+| 4212972 | Elevation-based corneal topography | SNOMED | TRUE |  | 0.814 | 0 |
+| 4226932 | Interferometric corneal topography | SNOMED | TRUE |  | 0.813 | 0 |
+| 4235821 | QRISK cardiovascular disease risk score | SNOMED | TRUE |  | 0.801 | 0 |
+| 602833 | Framingham cardiovascular disease 30 year risk score | SNOMED | TRUE |  | 0.796 | 0 |
+| 44792509 | QRISK cardiovascular disease 10 year risk score | SNOMED | TRUE |  | 0.795 | 0 |
+| 35621952 | QRISK cardiovascular disease 10 year risk calculator score | SNOMED | TRUE |  | 0.790 | 0 |
+| 40768547 | Cardiovascular disease 10Y risk [#] SCORE.Quick.Conroy 2003 | LOINC | TRUE |  | 0.784 | 0 |
+| 40768546 | Cardiovascular disease 10Y risk [#] SCORE.PC.Conroy 2003 | LOINC | TRUE |  | 0.778 | 0 |
+| 4196272 | Framingham coronary heart disease 10 year risk score | SNOMED | TRUE |  | 0.750 | 0 |
+| 4201634 | Framingham coronary heart disease 5 year risk score | SNOMED | TRUE |  | 0.746 | 0 |
+| 4222842 | Raster photogrammetry corneal topography | SNOMED | TRUE |  | 0.744 | 0 |
+| 35609806 | Framingham Cardiovascular Disease 10 year risk score calculator | SNOMED | TRUE |  | 0.739 | 0 |
+| 4099540 | Keratometry | SNOMED | TRUE |  | 0.687 | 829,940 |
+| 4265744 | Keratoscopy | SNOMED | TRUE |  | 0.682 | 0 |
+| 4259496 | Corneal pachymetry | SNOMED | TRUE |  | 0.650 | 0 |
+| 4090500 | Corneal thickness | SNOMED | TRUE |  | 0.649 | 18,960 |
+| 21490962 | Left cornea Corneal curvature by Keratometry | LOINC | TRUE |  | 0.648 | 0 |
+| 21490961 | Right cornea Corneal curvature by Keratometry | LOINC | TRUE |  | 0.643 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3410 | hepatiittib-virus,c-antigeeni,vasta-aineet |  |  | 849 | 548 | 100% | name | 100 |  |  | N[27] | NEG 4% |  |  |  |  | Hepatitis B virus core Ab [Presence] in Serum or Plasma |
-| 3411 | hepatiittic-virus,antigeeniavasta-aineet,yhdistelmätut |  |  | 609 | 444 | 100% | name | 100 |  |  |  | POS 1%, NEG 72% |  |  |  |  | Hepatitis C virus Ag and Ab [Presence] in Serum or Plasma |
-| 3412 | hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätut |  |  | 2550 | 2038 | 100% | name | 100 |  |  | N[148] | POS <1%, NEG 27% |  |  |  |  | Hepatitis C virus Ag and Ab [Presence] in Serum or Plasma |
-| 3413 | hepatiitticvirus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 887 | 607 | 100% | name | 100 |  |  |  | NEG 3% |  |  |  |  | Hepatitis C virus Ag and Ab [Presence] in Serum or Plasma |
-| 3414 | hi-virus,antigeenijavasta-aineet,seerumista |  |  | 888 | 654 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum |
-| 3415 | hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 1756 | 1211 | 100% | name | 100 |  |  | N[43] | NEG 96% |  |  |  |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum or Plasma |
-| 3416 | s-anca |  |  | 14769 | 11566 | 100% | name | 100 |  |  | N[2434] | NEG <1%, BELOW <1% | S -Neutrofiilien sytoplasma-antigeeni, vasta-aineet |  | Serum |  | Neutrophil cytoplasmic Ab [Presence] in Serum |
-| 3417 | s-enaab | u/ml | u/ml | 3667 | 3151 | 15% | name+unit+values | 0 | [0.1, 0.1, 0.17, 0.2, 0.2, 0.2, 0.3, 0.4, 0.9] | AF[,0.7] AM[,0.7] | N[39];A[247];H[167] |  | S -Tuma, liukoiset antigeenit, vasta-aineet |  | Serum |  | Extractable nuclear Ab [Units/volume] in Serum |
-| 3418 | s-enaab |  |  | 20345 | 16357 | 84% | name | 100 |  | AF[,0.7] AM[,0.7] | N[1879];A[410];H[11] | POS 10%, NEG 56%, ABOVE <1%, BELOW 6% | S -Tuma, liukoiset antigeenit, vasta-aineet |  | Serum |  | Extractable nuclear Ab in Serum |
-| 3419 | s-hbcab |  |  | 64114 | 42338 | 100% | name | 100 |  |  | N[17429];A[201] | POS 3%, NEG 93% | S -Hepatiitti B -virus, c-antigeeni, vasta-aineet |  | Serum |  | Hepatitis B virus core Ab [Presence] in Serum |
-| 3420 | s-hbcabm |  |  | 19199 | 14571 | 100% | name | 100 |  |  | N[10604];A[11] | POS <1%, NEG 13% | S -Hepatiitti B -virus, c-antigeeni, IgM-vasta-aineet |  | Serum |  | Hepatitis B virus core IgM Ab [Presence] in Serum |
-| 3421 | s-hbsab | iu/l | iu/l | 1741 | 1624 | 7% | name+unit+values | 0 | [19, 32, 55, 86, 125, 178, 260, 397, 594] | AF[10,1000] | N[1327];A[15] |  | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  | Hepatitis B virus surface Ab [Units/volume] in Serum |
-| 3422 | s-hbsab | miu/ml | miu/ml | 7817 | 6146 | 32% | name+unit+values | 0 | [19, 32, 49, 77, 120, 183, 278, 413, 633] | AF[,10] AM[0,10] | N[3752];A[591];H[1138] |  | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  | Hepatitis B virus surface Ab [Units/volume] in Serum |
-| 3423 | s-hbsab | u/l | u/l | 1364 | 1251 | 6% | name+unit+values | 6.09 | [10, 21, 40, 73, 117, 183, 283, 448, 652] |  | N[969] |  | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  | Hepatitis B virus surface Ab [Units/volume] in Serum |
-| 3424 | s-hbsab |  |  | 13434 | 10677 | 55% | name+values | 95.41 | [12.78, 23, 41, 68, 98, 158, 232, 344, 595] | AF[0,10] AM[0,10] | N[5804];A[472];H[107] | POS <1%, NEG <1%, ABOVE 28%, BELOW 46% | S -Hepatiitti B -virus, s-antigeeni, vasta-aineet |  | Serum |  | Hepatitis B virus surface Ab [Units/volume] in Serum |
-| 3425 | s-hepatiittib-virus,c-antigeeni,vasta-aineet |  |  | 1194 | 762 | 100% | name | 100 |  |  | N[634] | POS <1%, NEG 97% |  |  | Serum |  | Hepatitis B virus core Ab [Presence] in Serum |
-| 3426 | s-hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 1572 | 1307 | 100% | name | 100 |  |  | N[13];A[35] | NEG 98% |  |  | Serum |  | Hepatitis C virus Ag and Ab [Presence] in Serum |
-| 3427 | s-hepatitisbvirus,c-antigeeni,vasta-aineet |  |  | 639 | 580 | 100% | name | 100 |  |  | N[47] | NEG 30% |  |  | Serum |  | Hepatitis B virus core Ab [Presence] in Serum |
-| 3428 | s-hi-viruksenantigeenijavasta-aineet |  |  | 2192 | 1630 | 100% | name | 100 |  |  |  | NEG 73% |  |  | Serum |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum |
-| 3429 | s-hi-virus,antigeenijavasta-aine,yhdistekmätutkimus |  |  | 991 | 782 | 100% | name | 100 |  |  |  | NEG 83% |  |  | Serum |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum |
-| 3430 | s-hi-virus,antigeenijavasta-aineet |  |  | 1238 | 935 | 100% | name | 100 |  |  | N[131] | NEG 98% |  |  | Serum |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum |
-| 3431 | s-hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus |  |  | 2028 | 1404 | 100% | name | 100 |  |  | N[761] | NEG 98% |  |  | Serum |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum |
-| 3432 | s-hivagab |  |  | 225882 | 105688 | 100% | name | 100 |  |  | N[44084];A[202] | POS <1%, NEG 96% | S -HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus |  | Serum |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum |
-| 3433 | s-hivirus,antigeenijavasta-aine |  |  | 687 | 628 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum |
-| 3434 | s-hivirus,antigeenijavasta-aine,yhdistelmätutkimus |  |  | 1937 | 1252 | 100% | name | 100 |  |  | N[9] | NEG 27% |  |  | Serum |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum |
-| 3435 | s-hivirus,antigeenijavasta-aineet,yhdistelmä |  |  | 1059 | 919 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum |
-| 3436 | s-lc1ab-o |  |  | 3148 | 2271 | 100% | name | 100 |  |  | N[1094] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) | Liver cytosol 1 Ab [Presence] in Serum |
-| 3437 | s-neutrofiiliensytoplasma-antigeeni,vasta-ainetutkimus |  |  | 1127 | 1029 | 100% | name | 100 |  |  | N[220] |  |  |  | Serum |  | Neutrophil cytoplasmic Ab [Presence] in Serum |
-| 3438 | s-pemfiab | u/ml | u/ml | 1342 | 590 | 25% | name+unit+values | 0 | [9, 11, 14, 17, 21, 28, 37, 50, 77] | AF[,9] AM[,9] | N[14];A[892];H[296] |  | S -Pemfigoidi, BP180-antigeeni, vasta-aineet |  | Serum |  | BP180 Ab [Units/volume] in Serum |
-| 3439 | s-pemfiab |  |  | 3781 | 2988 | 71% | name | 98.94 |  | AF[,9] AM[,9] | N[1095];A[83];H[28] | ABOVE 1%, BELOW 81% | S -Pemfigoidi, BP180-antigeeni, vasta-aineet |  | Serum |  | BP180 Ab [Units/volume] in Serum |
-| 3440 | s-slaab-o |  |  | 3147 | 2270 | 100% | name | 100 |  |  | N[1093] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) | Soluble liver Ag Ab [Presence] in Serum |
-| 3441 | s-tuma,liukoisetantigeenit,vasta-aineet |  |  | 1131 | 937 | 94% | name | 100 |  | AF[,0.7] AM[,0.7] | N[211];A[20] | POS 10%, NEG 49%, BELOW 5% |  |  | Serum |  | Extractable nuclear Ab in Serum |
-| 3442 | vt-hivagab |  |  | 802 | 716 | 100% | name | 100 |  |  | N[142] |  |  | -HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus; HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus | Point-of-care test |  | HIV 1 and 2 Ab and HIV 1 p24 Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay |
+| 3260 | b-edt |  |  | 123 | 119 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 3261 | b-edta |  |  | 1443 | 1380 | 100% | name | 100 |  |  | N[1102] |  |  |  | Blood |  |  |
+| 3262 | b-edta-blo |  |  | 764 | 745 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 3263 | b-edta-nä |  |  | 185 | 146 | 100% | name | 100 |  |  | N[38] |  |  |  | Blood |  |  |
+| 3264 | b-edta-näy |  |  | 2102 | 1403 | 100% | name | 100 |  |  | N[266] |  |  |  | Blood |  |  |
+| 3265 | b-edta10ml |  |  | 2369 | 1391 | 100% | name | 100 |  |  | N[303] |  |  |  | Blood |  |  |
+| 3266 | b-edta2 |  |  | 474 | 473 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 3267 | b-edta20 |  |  | 123 | 117 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 3268 | b-edta20ml |  |  | 787 | 446 | 100% | name | 100 |  |  | N[97] |  |  |  | Blood |  |  |
+| 3269 | b-edta5/4 |  |  | 568 | 408 | 100% | name | 100 |  |  | N[320] |  |  |  | Blood |  |  |
+| 3270 | b-edtanäy |  |  | 3177 | 1960 | 100% | name | 100 |  |  | N[974] |  |  |  | Blood |  |  |
+| 3271 | b-edtaproj |  |  | 580 | 407 | 100% | name | 100 |  |  | N[257] |  |  |  | Blood |  |  |
+| 3272 | b-edtaputk |  |  | 215 | 106 | 100% | name | 100 |  |  | N[89] |  |  |  | Blood |  |  |
+| 3273 | b-edtatutk |  |  | 702 | 554 | 100% | name | 100 |  |  | N[298] |  |  |  | Blood |  |  |
+| 3274 | beeta-1 | g/l | g/l | 1630 | 746 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.8, 3.9, 4.1, 4.2, 4.4, 4.7, 5] |  | A[133] |  |  |  |  |  | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 3275 | beeta-2 | g/l | g/l | 1631 | 745 | 100% | name+unit+values | 0 | [2, 2.3, 2.6, 2.9, 3.2, 3.6, 4, 4.5, 5.5] |  | A[62] |  |  |  |  |  | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 3276 | edta-vara |  |  | 136 | 58 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 3277 | edta-veril |  |  | 336 | 113 | 100% | name | 100 |  |  | N[83] |  |  |  |  |  |  |
+| 3278 | extra |  |  | 145 | 117 | 100% | name | 100 |  |  | N[145] |  |  |  |  |  |  |
+| 3279 | p-edta |  |  | 141 | 138 | 100% | name | 100 |  |  | N[99] |  |  |  | Plasma |  |  |
+| 3280 | p-edta2 |  |  | 474 | 473 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |  |
+| 3281 | p-edtapak |  |  | 761 | 293 | 100% | name | 100 |  |  | N[26] |  |  |  | Plasma |  |  |
+| 3282 | pt-hertta |  |  | 152 | 144 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Cardiovascular disease risk score |
+| 3283 | pt-pentaca |  |  | 426 | 30 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Corneal topography |
+| 3284 | pt-terta |  |  | 456 | 362 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 3285 | s-beeta-1 | g/l | g/l | 274 | 235 | 98% | name+unit+values | 0 | [3.6, 3.8, 4, 4.2, 4.3, 4.4, 4.6, 4.7, 5.2] |  | N[15];L[7];H[9] |  |  |  | Serum |  | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 3286 | s-beeta-2 | g/l | g/l | 273 | 234 | 98% | name+unit+values | 0 | [2.5, 2.7, 3, 3.2, 3.5, 3.6, 3.9, 4.1, 4.7] |  | N[13];H[13] |  |  |  | Serum |  | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 3287 | s-beta-1 | g/l | g/l | 32472 | 14041 | 100% | name+unit+values | 0 | [3.3, 3.6, 3.7, 3.9, 4, 4.2, 4.4, 4.6, 5] | AF[3.3,5.7] AM[3.3,5.7] MF[3.3,5.7] | N[13502];A[1905];L[1652];H[558] |  |  |  | Serum |  | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 3288 | s-beta-2 | g/l | g/l | 32421 | 14013 | 100% | name+unit+values | 0 | [2.2, 2.6, 2.8, 3.1, 3.3, 3.6, 4, 4.5, 5.4] | AF[2.1,5.2] AM[2.1,5.2] MF[2.1,5.2] | N[12785];A[2272];L[648];H[2408] |  |  |  | Serum |  | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 3289 | s-beta1 | g/l | g/l | 1836 | 1021 | 95% | name+unit+values | 0 | [3.6, 3.8, 4.1, 4.2, 4.5, 4.6, 4.9, 5.1, 5.5] | AF[2,8] AM[2,8] | N[362];A[190] |  |  |  | Serum |  | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 3290 | s-beta2 | g/l | g/l | 1843 | 1029 | 95% | name+unit+values | 0 | [2, 2.2, 2.5, 2.8, 3, 3.4, 3.8, 4.3, 5.3] | AF[2,8] AM[2,8] | N[347];A[219] |  |  |  | Serum |  | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
+| 3291 | s-ena |  |  | 1476 | 1345 | 100% | name+values | 62.4 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.5, 1.2] |  | N[56];A[49];H[66] | POS 8%, NEG 53%, BELOW <1% |  |  | Serum |  | Extractable nuclear Ab [Units/volume] in Serum |
+| 3292 | s-enal |  |  | 841 | 730 | 100% | name | 100 |  |  | N[117];A[121] | POS 16%, NEG 80% |  |  | Serum |  | Extractable nuclear Ab [Presence] in Serum |
+| 3293 | s-extra |  |  | 1550 | 1484 | 100% | name | 100 |  |  | N[1129] |  |  |  | Serum |  |  |
+| 3294 | s-extra2 |  |  | 474 | 473 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 3295 | s-sentabb |  |  | 4619 | 3935 | 100% | name | 100 |  |  | N[2000] | POS 4%, NEG 96% |  |  | Serum |  | Centromere Ab [Presence] in Serum |
+| 3296 | u-fenta-o |  |  | 4023 | 1802 | 100% | name | 100 |  |  | N[1545];A[15] | POS 3%, NEG 96% |  |  | Urine | Qualitative test (also semi-quantitative) | Fentanyl [Presence] in Urine |
 

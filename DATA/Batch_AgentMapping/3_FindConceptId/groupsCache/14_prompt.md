@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,63 +142,308 @@ Here is group 14.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,578,100 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 1.000 | 164,060 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 1.000 | 6,953,000 |
-| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.966 | 0 |
-| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.931 | 2,422,920 |
-| 46234771 | C reactive protein [Moles/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | nmol/L | 0.921 | 1,340 |
-| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.918 | 0 |
-| 648940 | C reactive protein [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.900 | 0 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
-| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.888 | 0 |
-| 3028766 | C reactive protein [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.881 | 59,270 |
-| 3000965 | C reactive protein [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 131,460 |
-| 3034254 | C reactive protein [Quintile] in Serum or Plasma by High sensitivity method | LOINC | TRUE |  | 0.840 | 5,440 |
-| 40762274 | C reactive protein [Mass/volume] in Cerebral spinal fluid by High sensitivity method | LOINC | TRUE | mg/L | 0.837 | 0 |
-| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
-| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
+| 3020013 | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 11,270 |
+| 3044539 | Alkaline phosphatase.intestinal [Presence] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
+| 3044039 | Cell count panel - Body fluid | LOINC | TRUE |  | 1.000 | 35,050 |
+| 3045788 | Cell count panel - Pleural fluid | LOINC | TRUE |  | 1.000 | 0 |
+| 3044941 | Cell count panel - Synovial fluid | LOINC | TRUE |  | 1.000 | 2,680 |
+| 3044007 | Cell count panel - Peritoneal fluid | LOINC | TRUE |  | 1.000 | 10,420 |
+| 3044290 | Cell count panel - Cerebral spinal fluid | LOINC | TRUE |  | 1.000 | 15,300 |
+| 42870529 | Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay | LOINC | TRUE | mmol/L | 1.000 | 316,650 |
+| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,797,280 |
+| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 880,220 |
+| 3029856 | Leukocytes [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 1.000 | 6,270 |
+| 3023487 | Leukocytes [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 1.000 | 32,990 |
+| 3023199 | Leukocytes [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 1.000 | 73,380 |
+| 3000475 | Leukocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*6/L | 1.000 | 33,280 |
+| 4147583 | Specific gravity of urine | SNOMED | TRUE |  | 1.000 | 0 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 1.000 | 125,271,600 |
+| 3021253 | Trimethoprim+Sulfamethoxazole [Susceptibility] | LOINC | TRUE |  | 1.000 | 1,579,940 |
+| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
+| 44816654 | Soluble fms-like tyrosine kinase-1 [Mass/volume] in Serum | LOINC | TRUE | ng/L | 0.984 | 0 |
+| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.967 | 40,030 |
+| 42870305 | Alkaline phosphatase.intestinal 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.956 | 0 |
+| 42870306 | Alkaline phosphatase.intestinal 3 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.951 | 0 |
+| 1988100 | Leukocytes [#/volume] in Peritoneal dialysis fluid by Automated count | LOINC | TRUE | 10*9/L | 0.946 | 0 |
+| 40763641 | Cell count and Differential panel - Peritoneal dialysis fluid | LOINC | TRUE |  | 0.943 | 0 |
+| 3033206 | Leukocytes other [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.941 | 0 |
+| 3001076 | Trimethoprim [Susceptibility] | LOINC | TRUE |  | 0.941 | 84,950 |
+| 3040562 | Leukocytes [#/volume] in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | 10*9/L | 0.940 | 0 |
+| 21495030 | Cell count and Differential panel - Dialysis fluid | LOINC | TRUE |  | 0.939 | 0 |
+| 3019055 | Sulfamethoxazole [Susceptibility] | LOINC | TRUE |  | 0.938 | 0 |
+| 3009966 | Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay | LOINC | TRUE | mg/L | 0.937 | 28,910,310 |
+| 3033183 | Leukocytes other [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.936 | 0 |
+| 3002858 | Leukocytes [#/volume] in Peritoneal fluid by Manual count | LOINC | TRUE | 10*9/L | 0.934 | 157,370 |
+| 3033822 | Leukocytes [#/volume] in Peritoneal fluid by Automated count | LOINC | TRUE | 10*9/L | 0.933 | 19,060 |
+| 3044298 | Cell count and Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.931 | 30,610 |
+| 3033195 | Leukocytes other [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.931 | 0 |
+| 3045777 | Cell count and Differential panel - Synovial fluid | LOINC | TRUE |  | 0.928 | 0 |
+| 3033878 | Leukocytes [#/volume] in Synovial fluid by Manual count | LOINC | TRUE | 10*6/L | 0.924 | 137,020 |
+| 3037822 | Leukocytes [#/volume] in Pleural fluid by Manual count | LOINC | TRUE | 10*9/L | 0.924 | 106,750 |
+| 3038189 | Leukocytes [#/volume] in Synovial fluid by Automated count | LOINC | TRUE | 10*6/L | 0.923 | 13,300 |
+| 3044320 | Cell count and Differential panel - Peritoneal fluid | LOINC | TRUE |  | 0.923 | 0 |
+| 3044478 | Alkaline phosphatase.intestinal+renal [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.922 | 0 |
+| 3044045 | Cell count and Differential panel - Body fluid | LOINC | TRUE |  | 0.921 | 130,020 |
+| 3037296 | Leukocytes [#/volume] in Pleural fluid by Automated count | LOINC | TRUE | 10*9/L | 0.921 | 12,230 |
+| 3039919 | Specific gravity of Urine by Automated test strip | LOINC | TRUE | 1 | 0.920 | 3,737,220 |
+| 3035995 | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.918 | 233,686,740 |
+| 3044282 | Cell count and Differential panel - Pleural fluid | LOINC | TRUE |  | 0.918 | 0 |
+| 3012720 | Neutrophils [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.914 | 0 |
+| 3001308 | Cholesterol in LDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.909 | 3,110,520 |
+| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.908 | 409,586,930 |
+| 3013539 | Creatinine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.908 | 6,710 |
+| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 0.907 | 192,550 |
+| 1260102 | Creatinine [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | umol/L | 0.906 | 0 |
+| 3030833 | Lymphocytes [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.904 | 7,670 |
+| 42868609 | Leukocytes [#/volume] corrected for nucleated erythrocytes in Pleural fluid | LOINC | TRUE | 10*9/L | 0.902 | 0 |
+| 43533618 | Ormetroprim+Sulfamethoxazole [Susceptibility] | LOINC | TRUE |  | 0.902 | 0 |
+| 3031154 | Granulocytes [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.901 | 40,790 |
+| 3051232 | Leukocytes [#/volume] in Dialysis fluid | LOINC | TRUE | 10*9/L | 0.901 | 0 |
+| 3007970 | Alkaline phosphatase.bile [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.898 | 0 |
+| 44786797 | Granulocytes [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.898 | 0 |
+| 40771016 | Leukocytes other [#/volume] in Peritoneal fluid by Manual count | LOINC | TRUE | 10*9/L | 0.896 | 0 |
+| 3008359 | Neutrophils [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.896 | 9,840 |
+| 3041735 | Creatinine [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.894 | 0 |
+| 3009328 | Leukocytes [#/volume] in Pericardial fluid | LOINC | TRUE | 10*6/L | 0.894 | 1,480 |
+| 40757361 | Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid | LOINC | TRUE |  | 0.893 | 0 |
+| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.893 | 17,660 |
+| 3035400 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.892 | 16,160 |
+| 4016234 | Cell count, pleural fluid | SNOMED | TRUE |  | 0.892 | 0 |
+| 42870590 | Cell count panel - Pericardial fluid | LOINC | TRUE |  | 0.891 | 0 |
+| 3030845 | Lymphocytes [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.890 | 3,820 |
+| 46235077 | Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.887 | 64,100 |
+| 3031142 | Granulocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.886 | 6,450 |
+| 3021538 | Neutrophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.886 | 4,140 |
+| 40771017 | Leukocytes other [#/volume] in Pleural fluid by Manual count | LOINC | TRUE | 10*9/L | 0.886 | 0 |
+| 3040006 | Creatinine [Moles/volume] in 12 hour Urine | LOINC | TRUE | umol/L | 0.885 | 0 |
+| 3037459 | Creatinine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.885 | 1,900 |
+| 3017250 | Creatinine [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.884 | 35,760,710 |
+| 3027572 | Xanthochromia [Presence] of Cerebral spinal fluid Qualitative | LOINC | TRUE |  | 0.884 | 36,780 |
+| 3006442 | Creatine [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.884 | 3,020 |
+| 40771018 | Leukocytes other [#/volume] in Synovial fluid by Manual count | LOINC | TRUE | 10*9/L | 0.883 | 0 |
+| 3032064 | Lymphocytes [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.881 | 4,660 |
+| 3002214 | Alkaline phosphatase.renal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.881 | 0 |
+| 3001467 | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.881 | 17,390 |
+| 3040510 | Creatinine [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.879 | 0 |
+| 3038830 | Creatinine [Moles/volume] in Urine --baseline | LOINC | TRUE | mmol/L | 0.878 | 0 |
+| 4016233 | Cell count, peritoneal fluid | SNOMED | TRUE |  | 0.878 | 0 |
+| 44786796 | Mononuclear cells [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.877 | 0 |
+| 3005829 | Sulfonamide [Susceptibility] | LOINC | TRUE |  | 0.876 | 0 |
+| 3013635 | Trimethoprim+Sulfamethoxazole [Susceptibility] by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.875 | 336,720 |
+| 3000850 | Epithelial cells [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.873 | 667,050 |
+| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.873 | 0 |
+| 40757365 | Cell count and Diff panel with Gluc and Prot - Body fluid | LOINC | TRUE |  | 0.872 | 0 |
+| 3028622 | Alkaline phosphatase.lung [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.867 | 0 |
+| 3044715 | Alkaline phosphatase.liver [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.863 | 0 |
+| 3045524 | Bilirubin direct and total panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.862 | 162,740 |
+| 4281824 | Cell count and differential, peritoneal fluid | SNOMED | TRUE |  | 0.862 | 0 |
+| 1175889 | Cholesterol in LDL 1 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.861 | 0 |
+| 1989222 | Leukocytes [#/volume] in Bronchoalveolar lavage by Automated count | LOINC | TRUE | 10*9/L | 0.860 | 0 |
+| 4220540 | Cell count and differential, pleural fluid | SNOMED | TRUE |  | 0.860 | 0 |
+| 36303309 | Sulfathiazole [Susceptibility] | LOINC | TRUE |  | 0.860 | 0 |
+| 4133662 | Peritoneal dialysis fluid cell count | SNOMED | TRUE |  | 0.858 | 0 |
+| 3038988 | Cholesterol in LDL [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | mmol/L | 0.858 | 298,720 |
+| 3035521 | Bilirubin.direct/Bilirubin.total in Serum or Plasma | LOINC | TRUE | % | 0.858 | 1,532,330 |
+| 3018522 | Trimethoprim+Sulfamethoxazole [Susceptibility] by Gradient strip | LOINC | TRUE |  | 0.857 | 0 |
+| 1989460 | Leukocytes [#/volume] in Bronchoalveolar lavage by Manual count | LOINC | TRUE | 10*9/L | 0.857 | 0 |
+| 3042479 | Alkaline phosphatase.bone [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.857 | 2,200 |
+| 3028437 | Cholesterol in LDL [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.856 | 124,476,490 |
+| 1175998 | Cholesterol in LDL 2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.856 | 0 |
+| 4241221 | Cell count, body fluid | SNOMED | TRUE |  | 0.855 | 2,502,160 |
+| 4263865 | Cell count of synovial fluid | SNOMED | TRUE |  | 0.855 | 0 |
+| 1175617 | Cholesterol in LDL 5 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.853 | 0 |
+| 37397907 | Pleural fluid cell count | SNOMED | TRUE |  | 0.853 | 0 |
+| 1175571 | Cholesterol in LDL 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.853 | 0 |
+| 3020990 | Alkaline phosphatase.intestinal/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.852 | 103,530 |
+| 4014487 | Cell count, cerebrospinal fluid | SNOMED | TRUE |  | 0.852 | 57,690 |
+| 1175794 | Cholesterol in LDL 7 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 36304622 | Ormetoprim+Sulfadimethoxine [Susceptibility] | LOINC | TRUE |  | 0.845 | 0 |
+| 36303396 | Sulfadimethoxine [Susceptibility] | LOINC | TRUE |  | 0.845 | 0 |
+| 3028949 | Nucleated cells [#/volume] in Bronchial specimen by Manual count | LOINC | TRUE | 10*6/L | 0.842 | 6,880 |
+| 3025217 | Xanthochromia [Presence] of Body fluid Qualitative | LOINC | TRUE |  | 0.841 | 99,010 |
+| 4286658 | Cell count and differential, cerebrospinal fluid | SNOMED | TRUE |  | 0.841 | 135,040 |
+| 44816655 | Soluble fms-like tyrosine kinase-1/placental growth factor [Ratio] in Serum | LOINC | TRUE | % | 0.840 | 2,510 |
+| 40762348 | Cell count and Differential panel - Pericardial fluid | LOINC | TRUE |  | 0.839 | 0 |
+| 1988274 | Cells Counted Total [#] in Bronchoalveolar lavage | LOINC | TRUE | 1 | 0.839 | 0 |
+| 3039488 | Alkaline phosphatase.intestinal 2/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.837 | 0 |
+| 1092041 | Xanthochromia [Presence] of Specimen Qualitative | LOINC | TRUE |  | 0.836 | 0 |
+| 3039730 | Alkaline phosphatase.intestinal 3/Alkaline phosphatase.total in Serum or Plasma | LOINC | TRUE | % | 0.834 | 0 |
+| 3047120 | Alkaline phosphatase.liver+bone [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.834 | 0 |
+| 1259598 | Other cells/Leukocytes in Bronchoalveolar lavage by Manual count | LOINC | TRUE | % | 0.830 | 0 |
+| 3035211 | Cells Counted Total [#] in Peritoneal fluid | LOINC | TRUE | 1 | 0.829 | 11,100 |
+| 3004391 | Epithelial cells [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.827 | 139,050 |
+| 36303442 | Epithelial cells [#/volume] in Urine by Automated | LOINC | TRUE | 10*6/L | 0.826 | 211,150 |
+| 43054874 | Cells [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.824 | 17,590 |
+| 4193927 | Cell count and differential, body fluid | SNOMED | TRUE |  | 0.823 | 0 |
+| 3034076 | Specific gravity of 24 hour Urine | LOINC | TRUE |  | 0.823 | 8,130 |
+| 3004206 | Cells Counted Total [#] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.820 | 215,500 |
+| 35609595 | Urine specific gravity | SNOMED | TRUE |  | 0.820 | 0 |
+| 3019150 | Specific gravity of Urine by Refractometry | LOINC | TRUE | 1 | 0.819 | 3,768,370 |
+| 40758914 | Nucleated cells [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.817 | 85,350 |
+| 1469591 | Tubular cells [#/volume] in Urine sediment | LOINC | TRUE | /uL | 0.817 | 0 |
+| 1989461 | Erythrocytes [#/volume] in Bronchoalveolar lavage by Manual count | LOINC | TRUE | 10*12/L | 0.816 | 0 |
+| 3002582 | Erythrocytes [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.816 | 2,559,630 |
+| 37399695 | Presence of xanthochromia | SNOMED | TRUE |  | 0.816 | 0 |
+| 3033543 | Specific gravity of Urine | LOINC | TRUE | 1 | 0.815 | 92,125,400 |
+| 3036391 | Cells Counted Total [#] in Synovial fluid | LOINC | TRUE | 1 | 0.814 | 15,210 |
+| 1988099 | Erythrocytes [#/volume] in Bronchoalveolar lavage by Automated count | LOINC | TRUE | 10*12/L | 0.813 | 0 |
+| 4269727 | Synovial fluid cell count - finding | SNOMED | TRUE |  | 0.809 | 0 |
+| 1469835 | Neutrophils/cells in Bronchoalveolar lavage | LOINC | TRUE | % | 0.809 | 0 |
+| 44816662 | Soluble fms-like tyrosine kinase-1 and placental growth factor panel - Serum or Plasma | LOINC | TRUE |  | 0.805 | 0 |
+| 4014489 | Cell count, urine | SNOMED | TRUE |  | 0.803 | 0 |
+| 3034578 | Cells Counted Total [#] in Body fluid | LOINC | TRUE | 1 | 0.802 | 111,490 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 0.801 | 125,016,930 |
+| 4175470 | Specific gravity | SNOMED | TRUE |  | 0.801 | 108,390 |
+| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
+| 3004229 | Colony count [#/volume] in Dialysis fluid | LOINC | TRUE | 10*3/L | 0.798 | 0 |
+| 3022036 | Colony count [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.798 | 131,340 |
+| 37399247 | CSF (cerebrospinal fluid) cell count | SNOMED | TRUE |  | 0.797 | 0 |
+| 3041920 | Lymphocytes/Leukocytes in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | % | 0.793 | 6,270 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
+| 1091200 | Bacteria [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.790 | 0 |
+| 3041071 | Nucleated cells [#/volume] in Dialysis fluid by Automated count | LOINC | TRUE | 10*9/L | 0.788 | 0 |
+| 3043812 | Specific gravity of 24 hour Urine by Refractometry | LOINC | TRUE |  | 0.786 | 0 |
+| 1175825 | Sexually transmitted pathogens panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.785 | 7,900 |
+| 3001695 | Erythrocytes [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.783 | 221,540 |
+| 1092301 | Erythrocytes [#/volume] in Urine sediment | LOINC | TRUE | 10*12/L | 0.782 | 0 |
+| 36303790 | Epithelial cells [Presence] in Urine | LOINC | TRUE |  | 0.781 | 34,860 |
+| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
+| 37021492 | Other cells/Leukocytes in Dialysis fluid by Manual count | LOINC | TRUE | % | 0.780 | 0 |
+| 44816705 | Nucleated cells [#/volume] in Dialysis fluid by Manual count | LOINC | TRUE | 10*6/L | 0.776 | 0 |
+| 3043347 | Bilirubin.direct [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.776 | 0 |
+| 647600 | Bilirubin.direct [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.776 | 0 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.775 | 130,388,900 |
+| 3027597 | Bilirubin.direct [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.775 | 42,178,840 |
+| 36304340 | Urinary cell count CNAMTS panel - 3 hour Urine | LOINC | TRUE |  | 0.774 | 0 |
+| 4065802 | CSF appearance: xanthochromia | SNOMED | TRUE |  | 0.774 | 0 |
+| 3029287 | Urinalysis microscopic panel [#/volume] - Urine by Automated count | LOINC | TRUE |  | 0.773 | 131,020 |
+| 3046619 | Specific gravity of Specimen | LOINC | TRUE |  | 0.771 | 396,160 |
+| 21495038 | Differential panel - Dialysis fluid | LOINC | TRUE |  | 0.769 | 0 |
+| 649466 | Bilirubin.total [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.769 | 0 |
+| 3014568 | SCL-70 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.768 | 109,190 |
+| 40761535 | Cells panel - Urine sediment | LOINC | TRUE |  | 0.767 | 0 |
+| 43533387 | Sample icteric [Presence] of Cerebral spinal fluid Qualitative by Spectrophotometry | LOINC | TRUE |  | 0.767 | 0 |
+| 37174403 | sFlt-1 (soluble fms-like tyrosine kinase 1)/PlGF (placental growth factor) mass concentration ratio in serum | SNOMED | TRUE |  | 0.766 | 0 |
+| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
+| 3044599 | Bilirubin.conjugated/Bilirubin.total in Serum or Plasma | LOINC | TRUE | 1 | 0.765 | 0 |
+| 3966146 | Soluble urokinase plasminogen activator receptor [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.764 | 0 |
+| 3017651 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.763 | 8,090 |
+| 3037850 | Specific gravity of Body fluid | LOINC | TRUE |  | 0.763 | 217,740 |
+| 3024128 | Bilirubin.total [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.759 | 239,247,560 |
+| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
+| 3025726 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.755 | 0 |
+| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
+| 646145 | Sexually transmitted blood borne infections panel - Serum by Immunoassay | LOINC | FALSE |  | 0.755 | 0 |
+| 3028638 | Bilirubin.direct [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.754 | 334,670 |
+| 3000049 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.753 | 27,120 |
+| 46235359 | Vascular endothelial growth factor A [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.752 | 17,700 |
+| 3010350 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.751 | 29,030 |
+| 3029991 | Specific gravity of Urine by Refractometry automated | LOINC | TRUE | 1 | 0.750 | 1,672,410 |
+| 3002842 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.750 | 1,190 |
+| 3965350 | Soluble urokinase plasminogen activator receptor [Mass/volume] in Plasma | LOINC | TRUE | ug/L | 0.748 | 0 |
+| 40759812 | SCL-70 extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.748 | 0 |
+| 3031767 | Vascular endothelial growth factor [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.746 | 16,400 |
+| 3033000 | Neonatal bilirubin panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.745 | 43,060 |
+| 3041668 | Urinalysis microscopic panel [#/area] - Urine sediment by Automated count | LOINC | TRUE |  | 0.745 | 69,690 |
+| 1092033 | Epithelial cells [Presence] in Urine sediment | LOINC | TRUE |  | 0.742 | 0 |
+| 646600 | SCL-70 extractable nuclear IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.739 | 0 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.738 | 4,910 |
+| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.736 | 83,500 |
+| 645131 | SCL-70 extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.734 | 0 |
+| 3965684 | Tumor necrosis factor ligand superfamily member 10 [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | ng/L | 0.734 | 0 |
+| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
+| 3043685 | SCL-70 extractable nuclear Ab [Titer] in Serum by Immune diffusion (ID) | LOINC | TRUE | 1 | 0.734 | 0 |
+| 36304468 | Casts [Presence] in Urine | LOINC | TRUE |  | 0.732 | 11,270 |
+| 42529047 | Vascular endothelial growth factor D [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.732 | 0 |
+| 1092089 | Epithelial cells.squamous [Presence] in Urine | LOINC | TRUE |  | 0.730 | 0 |
+| 1092007 | Epithelial cells.non-squamous [Presence] in Urine | LOINC | TRUE |  | 0.728 | 0 |
+| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 0.726 | 38,093,470 |
+| 46236998 | Fibers [Presence] in Urine | LOINC | TRUE |  | 0.715 | 0 |
+| 36304419 | Bacteria [Presence] in Urine | LOINC | TRUE |  | 0.714 | 560,830 |
+| 40761557 | Bladder cells [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.710 | 0 |
+| 3011422 | Epithelial cells [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.708 | 3,506,920 |
+| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
+| 36031817 | Treponema pallidum and Haemophilus ducreyi and Herpes simplex virus DNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.682 | 0 |
+| 21494667 | Xanthopterin [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | nmol/L | 0.681 | 0 |
+| 3038934 | Bilirubin.total [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.670 | 0 |
+| 43533395 | Sample hemolyzed [Presence] of Cerebral spinal fluid Qualitative | LOINC | TRUE |  | 0.670 | 0 |
+| 724990 | Oncology (prostate) gene expression profile by real-time RT-PCR of 3 genes (ERG, PCA3, and SPDEF), urine, algorithm reported as risk score | CPT4 | TRUE |  | 0.669 | 27,770 |
+| 3049243 | Free Hemoglobin [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.667 | 0 |
+| 37019810 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.662 | 0 |
+| 3966078 | Chlamydia trachomatis rRNA and Neisseria gonorrhoeae rRNA and Trichomonas vaginalis RNA and Candida sp RNA panel | LOINC | TRUE |  | 0.659 | 0 |
+| 3030893 | Treponema pallidum IgG and IgM panel - Serum | LOINC | TRUE |  | 0.657 | 0 |
+| 36031325 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.654 | 0 |
+| 37021472 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.651 | 0 |
+| 1091651 | Herpes simplex virus 1 and 2 and Varicella zoster virus and Treponema pallidum DNA panel by NAA with probe detection | LOINC | TRUE |  | 0.651 | 0 |
+| 745527 | Oncology (prostate), analysis of circulating plasma proteins (tPSA, fPSA, KLK2, PSP94, and GDF15), germline polygenic risk score (60 variants), clinical information (age, family history of prostate cancer, prior negative prostate biopsy), algorithm rep... | CPT4 | TRUE |  | 0.648 | 0 |
+| 1091701 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis rRNA panel - Vagina by NAA with probe detection | LOINC | TRUE |  | 0.644 | 0 |
+| 42527794 | Cancer pathology panel - Prostate cancer | LOINC | TRUE |  | 0.641 | 0 |
+| 44809744 | QCancer prostate cancer risk | SNOMED | TRUE |  | 0.637 | 0 |
+| 709864 | Oncology (prostate), measurement of PCA3 and TMPRSS2-ERG in urine and PSA in serum following prostatic massage, by RNA amplification and fluorescence-based detection, algorithm reported as risk score | CPT4 | TRUE |  | 0.630 | 0 |
+| 36660443 | Aggressive prostate cancer risk [Score] by Calculated by ExoDx | LOINC | TRUE | 1 | 0.628 | 0 |
+| 724547 | Oncology (prostate cancer), image analysis of at least 128 histologic features and clinical factors, prognostic algorithm determining the risk of distant metastases, and prostate cancer-specific mortality, includes predictive algorithm to androgen depr... | CPT4 | TRUE |  | 0.620 | 0 |
+| 1733811 | Oncology (prostate cancer), biochemical analysis of 3 proteins (total PSA, free PSA, and HE4), plasma, serum, prognostic algorithm incorporating 3 proteins and digital rectal examination, results reported as a probability score for clinically significa... | CPT4 | FALSE |  | 0.616 | 0 |
+| 710006 | Oncology (prostate), mRNA, microarray gene expression profiling of 22 content genes, utilizing formalin-fixed paraffin-embedded tissue, algorithm reported as metastasis risk score | CPT4 | TRUE |  | 0.611 | 13,720 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 536 | b-crp-os |  |  | 722 | 395 | 100% | name+values | 36.01 | [8, 12, 17, 22, 29, 39, 58, 72, 103] |  |  | ABOVE 2%, BELOW 33% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 537 | b-crp-ospkl |  |  | 718 | 401 | 100% | name+values | 33.29 | [7, 10, 13, 20, 29, 42, 58, 85, 116] |  |  | ABOVE 3%, BELOW 29% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 538 | b-crp-pik | mg/l | mg/l | 1414 | 734 | 55% | name+unit+values | 0 | [7, 11, 14, 20, 26, 35, 48, 63, 100] | AF[0,10] AM[0,10] | N[33];H[298] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 539 | b-crp-pik |  |  | 1155 | 722 | 45% | name | 100 |  | AF[0,10] AM[0,10] | N[296];H[10] | ABOVE 2%, BELOW 96% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 540 | b-crp-pika | mg/l | mg/l | 2098 | 864 | 46% | name+unit+values | 0 | [6, 8, 11, 15, 21, 30, 44, 65, 102] | AF[0,10] AM[0,10] | N[425];H[988] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 541 | b-crp-pika |  |  | 2433 | 1260 | 54% | name+values | 67.57 | [6, 8, 10, 15, 21, 30, 43, 63, 94] | AF[0,10] AM[0,10] | N[681];H[47] | ABOVE 2%, BELOW 64% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 542 | b-crp-poc | mg/l | mg/l | 3324 | 1408 | 66% | name+unit+values | 0.15 | [6, 9, 12, 16, 21, 29, 40, 56, 85] |  |  |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 543 | b-crp-poc |  |  | 1709 | 1044 | 34% | name | 98.89 |  |  |  | ABOVE 2%, BELOW 93% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 544 | b-crp-pt |  |  | 895 | 696 | 65% | name+values | 71.06 | [7, 10, 13, 18, 26, 38, 55, 87, 119] | AF[0,10] AM[0,10] | N[447];A[94] | ABOVE 1%, BELOW 67% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 545 | b-crp-v | mg/l | mg/l | 1836 | 881 | 66% | name+unit+values | 0 | [4.8, 9.5, 12, 17, 23, 35, 49, 68, 107] | AF[0,10] AM[0,10] | A[1326] |  |  |  | Blood | Free or unconjugated | C reactive protein [Mass/volume] in Blood |
-| 546 | b-crp-v |  |  | 961 | 617 | 34% | name+values | 78.88 | [1.3, 1.6, 2.1, 2.7, 3.3, 4.1, 5.2, 6.1, 7.9] | AF[0,10] AM[0,10] |  | ABOVE 3%, BELOW 75% |  |  | Blood | Free or unconjugated | C reactive protein [Mass/volume] in Blood |
-| 547 | b-crpp | mg/l | mg/l | 6755 | 4559 | 55% | name+unit+values | 0.03 | [6, 7, 9, 12, 16, 22, 31, 46, 76] | AF[,10] AM[,10] MF[,10] | N[51];H[4418] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 548 | b-crpp |  |  | 5630 | 4184 | 45% | name | 100 |  | AF[,10] AM[,10] MF[,10] MM[,10] | N[104];H[23] | ABOVE 2%, BELOW 98% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 549 | cb-crp(qr) | mg/l | mg/l | 3605 | 1138 | 64% | name+unit+values | 0.08 | [6, 8, 10, 14, 19, 25, 35, 50, 81] | AF[0,10] | N[1087];A[2518] |  |  |  | Capillary blood |  | C reactive protein [Mass/volume] in Capillary blood |
-| 550 | cb-crp(qr) |  |  | 2040 | 923 | 36% | name | 100 |  | AF[0,10] | N[2011];A[29] | ABOVE 2%, BELOW 97% |  |  | Capillary blood |  | C reactive protein [Mass/volume] in Capillary blood |
-| 551 | crp,tk |  | mg/l | 13305 | 4161 | 100% | name+unit+values | 33.01 | [2, 5, 7, 11, 15, 22, 30, 46, 73] | AF[,10] AM[,10] MF[,10] MM[,10] | N[7830];H[5428] | ABOVE <1%, BELOW 32% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 552 | crp-p | mg/l | mg/l | 1050 | 388 | 74% | name+unit+values | 0 | [7, 11, 15, 21, 28, 36, 49, 68, 105] | AF[0,10] AM[0,10] | N[205];A[845] |  |  | Metakoliinialtistuskoe, keuhkoputket |  | Upright (standing) | C reactive protein [Mass/volume] in Serum or Plasma |
-| 553 | crp-pika | mg/l | mg/l | 8497 | 3782 | 63% | name+unit+values | 0.06 | [6, 8, 12, 16, 24, 34, 47, 69, 104] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1304];A[2490];H[1651] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 554 | crp-pika |  |  | 4898 | 3097 | 37% | name | 100 |  | AF[0,10] AM[0,10] MF[0,20] | N[1356];A[62];H[56] | ABOVE 3%, BELOW 89% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 555 | crppika | mg/l | mg/l | 1294 | 840 | 39% | name+unit+values | 0 | [6, 7, 10, 13, 19, 27, 39, 57, 89] | AF[0,10] AM[0,10] | A[594] |  |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 556 | crppika |  |  | 1976 | 1008 | 60% | name+values | 64.73 | [5, 10, 16, 23, 31, 43, 59, 88, 121] | AF[0,10] AM[0,10] | A[22] | ABOVE 2%, BELOW 55% |  |  |  |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 557 | p-crp-hoi | mg/l | mg/l | 1174 | 336 | 75% | name+unit+values | 0 | [5, 7, 9.1, 14, 20, 30, 44, 66, 106] |  | A[533] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 558 | p-crp-hy | mg/l | mg/l | 9241 | 5378 | 57% | name+unit+values | 0 | [7, 9, 12, 16, 21, 30, 42, 60, 94] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[3456];H[2217] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 559 | p-crp-hy |  |  | 6857 | 4518 | 43% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[116];H[8] | ABOVE 2%, BELOW 95% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 560 | p-crp-oma | mg/l | mg/l | 1613 | 702 | 55% | name+unit+values | 0 | [6, 8, 11, 15, 20, 26, 35, 52, 83] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[301];H[1169] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 561 | p-crp-oma |  |  | 1306 | 763 | 45% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[578];H[22] | ABOVE 1%, BELOW 97% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 562 | p-crp-p |  |  | 1066 | 588 | 84% | name+values | 29.27 | [4.3, 6, 9, 13, 18, 26, 37, 54, 89] | AF[,10] AM[,10] | A[489] | ABOVE <1%, BELOW 28% |  |  | Plasma | Upright (standing) | C reactive protein [Mass/volume] in Serum or Plasma |
-| 563 | p-crp. | mg/l | mg/l | 761 | 332 | 73% | name+unit+values | 0 | [2, 4, 9, 13, 19, 27, 40, 62, 106] | AF[,10] | A[502] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 564 | p-crp/pik | mg/l | mg/l | 3427 | 2089 | 62% | name+unit+values | 0 | [6, 8, 10, 14, 20, 28, 39, 55, 88] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1097];H[2330] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 565 | p-crp/pik |  |  | 2100 | 1469 | 38% | name | 96.86 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1934];H[107] | ABOVE 3%, BELOW 91% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 566 | p-crp/pika | mg/l | mg/l | 6095 | 2656 | 60% | name+unit+values | 0 | [6, 8, 10, 14, 20, 28, 40, 58, 91] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1885];H[4210] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 567 | p-crp/pika |  |  | 4132 | 2020 | 40% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[3947];H[74] | ABOVE 2%, BELOW 95% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 568 | p-crphoi | mg/l | mg/l | 6246 | 3193 | 57% | name+unit+values | 0 | [6, 8, 12, 16, 22, 31, 45, 63, 97] | AF[,8] AM[,8] MF[,8] MM[,8] | A[4021];H[27] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 569 | p-crphoi |  |  | 4708 | 2741 | 43% | name+values | 95.92 | [9, 12, 16, 21, 28, 32, 40, 59, 91] | AF[,8] AM[,8] MF[,8] MM[,8] | N[14] | ABOVE 2%, BELOW 93% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 570 | p-crppika | mg/l | mg/l | 947 | 656 | 32% | name+unit+values | 0 | [7, 9, 12, 18, 24, 33, 45, 60, 90] | AF[,8] AM[,8] MF[,8] | N[42];A[767] |  |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 571 | p-crppika |  |  | 2000 | 1242 | 68% | name+values | 60.8 | [6, 8, 12, 17, 25, 36, 51, 76, 118] | AF[0,10] AM[0,10] MF[,8] | N[241];A[583] | ABOVE <1%, BELOW 59% |  |  | Plasma |  | C reactive protein [Mass/volume] in Serum or Plasma |
-| 572 | s-crp,herkkä | mg/l | mg/l | 12275 | 9217 | 71% | name+unit+values | 0 | [0.4, 0.5, 0.7, 0.95, 1.2, 1.6, 2.2, 3.1, 5.6] | AF[0,3] AM[0,5] MF[,5] | N[10151] |  |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
-| 573 | s-crp,herkkä |  |  | 4899 | 4050 | 29% | name | 100 |  | AF[,5] | N[837] | ABOVE <1%, BELOW 83% |  |  | Serum |  | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method |
+| 618 | -selvtyö |  |  | 362 | 337 | 100% | name | 100 |  |  | N[17] |  |  |  |  |  |  |
+| 619 | -solut |  |  | 843 | 722 | 100% | name | 100 |  |  | N[371] |  |  |  |  |  | Cell count panel - Body fluid |
+| 620 | as-solut | e6/l | e6/l | 797 | 340 | 23% | name+unit+values | 0.5 | [64, 94, 127, 160, 204, 283, 410, 596, 1350] |  |  |  | As-Solut |  | Ascitic fluid |  | Leukocytes [#/volume] in Peritoneal fluid |
+| 621 | as-solut |  |  | 2711 | 1406 | 77% | name | 99.19 |  |  | N[649] | ABOVE <1% | As-Solut |  | Ascitic fluid |  | Cell count panel - Peritoneal fluid |
+| 622 | b-solusäi |  |  | 157 | 72 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 623 | bl-solut | e6/l | e6/l | 820 | 716 | 89% | name+unit+values | 0.49 | [92, 142, 193, 250, 303, 374, 480, 621, 917] |  |  |  |  | Solut | Bronchoalveolar lavage |  | Nucleated cells [#/volume] in Bronchoalveolar lavage |
+| 624 | di-solut |  |  | 540 | 48 | 100% | name | 100 |  |  | A[375] |  | Di-Solut |  | Dialysis fluid |  | Cell count panel - Dialysis fluid |
+| 625 | li-solut |  |  | 15348 | 10662 | 100% | name | 100 |  |  | N[2442] |  | Li-Solut |  | Cerebrospinal fluid |  | Cell count panel - Cerebral spinal fluid |
+| 626 | li-solut,1.putki |  |  | 405 | 339 | 100% | name | 100 |  |  | N[81] |  |  |  | Cerebrospinal fluid |  | Cell count panel - Cerebral spinal fluid |
+| 627 | li-solut,3.putki |  |  | 370 | 314 | 100% | name | 100 |  |  | N[72] |  |  |  | Cerebrospinal fluid |  | Cell count panel - Cerebral spinal fluid |
+| 628 | li-spektri |  |  | 1114 | 1078 | 97% | name | 100 |  |  | N[135] |  | Li-Spektri (320-640 nm) |  | Cerebrospinal fluid |  | Xanthochromia [Presence] in Cerebral spinal fluid by Spectrophotometry |
+| 629 | li-säilyt |  |  | 238 | 202 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |  |
+| 630 | p-bilit |  |  | 2754 | 2034 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Bilirubin.total and Bilirubin.direct panel - Serum or Plasma |
+| 631 | p-seulkre |  |  | 437 | 436 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 632 | p-sldl | mmol/l | mmol/l | 2970 | 947 | 91% | name+unit+values | 0 | [1.5, 1.8, 2.1, 2.3, 2.6, 2.9, 3.2, 3.5, 4.1] | AF[0,3] AM[0,3] | N[1877];A[68];H[968] |  |  |  | Plasma |  | Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay |
+| 633 | p-sldl |  |  | 282 | 234 | 9% | name | 86.52 |  | AF[0,3] AM[0,3] | H[37] |  |  |  | Plasma |  | Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay |
+| 634 | pd-solut | e6/l | e6/l | 987 | 99 | 66% | name+unit+values | 2.03 | [14, 27, 51, 80, 132, 216, 439, 950, 2905] |  |  |  | Pd-Solut |  | Peritoneal dialysis fluid |  | Leukocytes [#/volume] in Peritoneal dialysis fluid |
+| 635 | pd-solut |  |  | 514 | 105 | 34% | name | 100 |  |  | N[14] | ABOVE 7%, BELOW 2% | Pd-Solut |  | Peritoneal dialysis fluid |  | Cell count panel - Peritoneal dialysis fluid |
+| 636 | pf-solut | e6/l | e6/l | 1222 | 825 | 16% | name+unit+values | 1.72 | [125, 240, 362, 505, 679, 941, 1304, 2015, 3701] |  |  |  | Pf-Solut |  | Pleural fluid |  | Leukocytes [#/volume] in Pleural fluid |
+| 637 | pf-solut |  |  | 6567 | 4482 | 84% | name | 99.86 |  |  | N[1736] | ABOVE <1% | Pf-Solut |  | Pleural fluid |  | Cell count panel - Pleural fluid |
+| 638 | pt-selvit |  |  | 589 | 548 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 639 | pt-sthlm3 |  |  | 102 | 95 | 100% | name | 100 |  |  |  | POS 8%, NEG 11% |  |  | Patient |  | Stockholm3 prostate cancer risk assessment panel |
+| 640 | pt-säil |  |  | 194 | 186 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 641 | s-scl-t |  |  | 836 | 716 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | DNA topoisomerase I (Scl-70) Ab in Serum |
+| 642 | s-sflt-1 | ng/l | ng/l | 318 | 200 | 100% | name+unit+values | 0 | [1290, 1660, 2350, 2979, 3743, 4775, 6066, 7209, 9201] |  |  |  |  |  | Serum |  | Soluble fms-like tyrosine kinase-1 [Mass/volume] in Serum or Plasma |
+| 643 | s-sldl | mmol/l | mmol/l | 2207 | 806 | 93% | name+unit+values | 0 | [1.7, 2.1, 2.4, 2.7, 3, 3.2, 3.5, 3.8, 4.2] | AF[1.7,4.7] | N[1958];L[156];H[93] |  |  |  | Serum |  | Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay |
+| 644 | s-sldl |  |  | 177 | 158 | 7% | name | 100 |  |  |  |  |  |  | Serum |  | Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay |
+| 645 | s-suoli | u/l | u/l | 116 | 105 | 92% | name+unit+values | 0 | [0, 0, 0, 0, 2.7, 5.3, 7.5, 12, 20.1] |  | H[21] |  |  |  | Serum |  | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma |
+| 646 | s-suolist | u/l | u/l | 102 | 95 | 56% | name+unit+values | 0 | [2, 4, 5, 9, 10, 13, 15, 18, 28] |  | A[45] |  |  |  | Serum |  | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma |
+| 647 | se-solut |  |  | 234 | 47 | 100% | name | 100 |  |  | N[23] |  |  | Solut | Secretion |  | Cell count panel - Body fluid |
+| 648 | sp-suld |  |  | 332 | 118 | 100% | name | 100 |  |  | N[170] |  |  |  | Sperm / semen |  |  |
+| 649 | sukup.tau1 |  |  | 211 | 187 | 100% | name | 100 |  |  |  |  |  |  |  |  | Sexually transmitted disease panel |
+| 650 | sukup1 |  |  | 184 | 152 | 100% | name | 100 |  |  |  |  |  |  |  |  | Sexually transmitted disease panel |
+| 651 | sukup2 |  |  | 101 | 72 | 100% | name | 100 |  |  |  |  |  |  |  |  | Sexually transmitted disease panel |
+| 652 | sul-trim |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trimethoprim+Sulfamethoxazole [Susceptibility] |
+| 653 | sul/trim |  |  | 109 | 66 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trimethoprim+Sulfamethoxazole [Susceptibility] |
+| 654 | suolis-is | u/l | u/l | 630 | 570 | 56% | name+unit+values | 0 | [2, 3, 4, 6, 8, 10, 13, 19, 29] | AF[,12] AM[,12] | A[217] |  |  |  |  | Isoenzymes | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma |
+| 655 | suolis-is |  |  | 491 | 440 | 44% | name | 95.11 |  |  | A[15] | NEG 90% |  |  |  | Isoenzymes | Alkaline phosphatase.intestinal [Presence] in Serum or Plasma |
+| 656 | sy-solut | e6/l | e6/l | 4444 | 2579 | 26% | name+unit+values | 1.01 | [100, 200, 373, 804, 2288, 4620, 8371, 15420, 31020] | AF[0,200] AM[0,200] | N[154];A[1419];H[253] |  | Sy-Solut |  | Synovial fluid |  | Leukocytes [#/volume] in Synovial fluid |
+| 657 | sy-solut |  |  | 12462 | 8582 | 74% | name+values | 96.31 | [90, 155, 276, 459, 1280, 2920, 5260, 9184, 18340] | AF[0,200] AM[0,200] | N[3039];A[114];H[45] |  | Sy-Solut |  | Synovial fluid |  | Cell count panel - Synovial fluid |
+| 658 | u-seul.hy |  |  | 447 | 324 | 100% | name | 100 |  |  |  | POS 19%, NEG 19% |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
+| 659 | u-seulakr |  |  | 430 | 430 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Creatinine [Moles/volume] in Urine |
+| 660 | u-solu |  |  | 2077 | 1198 | 100% | name | 100 |  |  | N[753] |  |  |  | Urine |  | Cell count panel - Urine |
+| 661 | u-solu. |  |  | 88090 | 24030 | 100% | name | 99.97 |  |  | N[127] |  |  |  | Urine |  | Cell count panel - Urine |
+| 662 | u-solut | e6/l | e6/l | 233 | 138 | 0% | name+unit+values | 0 | [0.2, 1, 1.2, 1.5, 1.8, 2.2, 2.8, 4.2, 7.8] | AF[,10] AM[,10] | N[180];H[23] |  | U -Solut |  | Urine |  | Cells [#/volume] in Urine |
+| 663 | u-solut |  |  | 603516 | 167215 | 100% | name | 99.98 |  | AM[0,15.1] | N[119353];A[355] | POS <1%, NEG <1%, BELOW <1% | U -Solut |  | Urine |  | Cell count panel - Urine |
+| 664 | u-solut,muut |  |  | 136 | 118 | 100% | name | 88.24 |  |  | N[95] |  |  |  | Urine |  | Cells.other [Presence] in Urine |
+| 665 | u-solut. |  |  | 355 | 295 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Cell count panel - Urine |
+| 666 | u-solutla |  |  | 7471 | 2878 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Urine |  | Cell count panel - Urine |
+| 667 | u-soluttykslab |  |  | 176 | 138 | 100% | name | 100 |  |  | N[176] |  |  |  | Urine |  | Cell count panel - Urine |
+| 668 | u-suht-hy |  |  | 2336 | 1280 | 100% | name+values | 10.7 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] | AF[1,1.03] AM[1,1.03] |  | ABOVE 1%, BELOW <1% |  |  | Urine |  | Specific gravity of Urine |
+| 669 | u-suhti. |  |  | 25914 | 11547 | 100% | name+values | 3.89 | [1.009, 1.01, 1.012, 1.014, 1.015, 1.017, 1.02, 1.021, 1.025] |  | N[7118] | ABOVE 2%, BELOW <1% |  |  | Urine |  | Specific gravity of Urine |
+| 670 | u-suhtih | kg/l | kg/l | 46612 | 13722 | 83% | name+unit+values | 0.01 | [1.01, 1.01, 1.013, 1.015, 1.015, 1.018, 1.02, 1.022, 1.025] | AF[1.01,1.03] AM[1,1.03] MF[1,1.03] MM[1,1.03] | N[5743];A[6711] |  |  |  | Urine |  | Specific gravity of Urine |
+| 671 | u-suhtih |  |  | 9855 | 3921 | 17% | name | 100 |  | AF[1.01,1.02] AM[1.01,1.03] MF[1.01,] | N[570];A[553] | ABOVE 3%, BELOW 1% |  |  | Urine |  | Specific gravity of Urine |
+| 672 | u-suhtih-o |  |  | 141 | 93 | 100% | name+values | 5.67 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  | Urine | Qualitative test (also semi-quantitative) | Specific gravity of Urine by Test strip |
+| 673 | u-suhtihu |  |  | 206 | 137 | 100% | name | 91.75 |  |  | N[15] |  |  |  | Urine |  | Specific gravity of Urine |
+| 674 | u-suhtiv |  |  | 766 | 525 | 100% | name+values | 0.13 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  | Urine |  | Specific gravity of Urine |
 

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,47 +158,58 @@ Here is group 130 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5695 | as-diffi |  |  | 2712 | 1405 | 100% | name | 100 |  |  | N[631] |  | As-Leukosyytit, erittelylaskenta |  | Ascitic fluid |  |
-| 5696 | b-diffi |  |  | 1074788 | 158295 | 100% | name | 100 |  | AF[0.01,0.06] AM[0.01,0.06] | N[258750];A[62];L[23] |  | B -Leukosyytit, erittelylaskenta |  | Blood |  |
-| 5697 | b-leukosyytit,erittelylaskenta |  |  | 17256 | 6833 | 100% | name | 100 |  |  | N[2300] |  |  |  | Blood |  |
-| 5698 | b-leukosyytit,erittelylaskenta(mikrosk.) |  |  | 17887 | 6827 | 100% | name | 100 |  |  | N[2230] |  |  |  | Blood |  |
-| 5699 | b-leukosyytit,erittelylaskenta,mikroskopointi |  |  | 2304 | 881 | 100% | name | 100 |  |  | N[21] |  |  |  | Blood |  |
-| 5700 | b-leukosyytit,erittelylaskenta,osa |  |  | 1823 | 1532 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 5701 | b-leukosyytit,erittelylaskenta,osuudet |  |  | 1081 | 701 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 5702 | b-leukosyytit,erittelylaskenta,veri |  |  | 2213 | 510 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 5703 | b-leukosyytiterittelylaskenta,koneellinen |  |  | 617 | 357 | 100% | name | 100 |  |  | N[84] |  |  |  | Blood |  |
-| 5704 | b-leukosyyttienerittelylaskenta,tarkistettumikroskoopissa |  |  | 1081 | 567 | 100% | name | 100 |  |  | N[189] |  |  |  | Blood |  |
-| 5705 | basofiilit,absol.arvot | e9/l | e9/l | 28314 | 9691 | 93% | name+unit+values | 0 | [0.02, 0.02, 0.03, 0.04, 0.04, 0.05, 0.05, 0.06, 0.08] | AF[0.01,0.09] AM[0.01,0.09] MM[0,0.1] | N[25325];A[279];L[362];H[1147] |  |  |  |  |  |
-| 5706 | basofiilit,absol.arvot |  |  | 2070 | 807 | 7% | name | 100 |  | AF[0.01,0.09] AM[0.01,0.09] | N[20] |  |  |  |  |  |
-| 5707 | basofiilit,konediffi(),osatutk.b-diffi | % | % | 1539 | 402 | 100% | name+unit+values | 0 | [0.2, 0.3, 0.5, 0.6, 0.7, 0.9, 1, 1, 1.3] | AF[0,1] | H[284] |  |  |  |  |  |
-| 5708 | eosinofiilit,absol.arvot | e9/l | e9/l | 28914 | 9984 | 93% | name+unit+values | 0 | [0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.22, 0.28, 0.39] | AF[0.01,0.45] AM[0.01,0.45] MM[0,0.3] | N[24341];A[610];L[1112];H[1718] |  |  |  |  |  |
-| 5709 | eosinofiilit,absol.arvot |  |  | 2060 | 805 | 7% | name | 100 |  | AF[0.01,0.45] AM[0.01,0.45] | N[20] |  |  |  |  |  |
-| 5710 | eosinofiilit,konediffi(),osatutk.b-diffi | % | % | 1540 | 402 | 100% | name+unit+values | 0 | [0.2, 1.2, 1.9, 2.4, 3, 3.5, 4.1, 5, 6.7] | AF[1,6] | L[240];H[182] |  |  |  |  |  |
-| 5711 | eosinofiilitabs,konediffi,osatutk.b-diffi | e9/l | e9/l | 1540 | 402 | 100% | name+unit+values | 0 | [0.01, 0.07, 0.11, 0.14, 0.17, 0.21, 0.27, 0.32, 0.45] | AF[0.01,0.4] AM[0.01,0.4] | L[124];H[186] |  |  |  |  |  |
-| 5712 | l-basofiilit,automaatio | % | % | 15896 | 5750 | 98% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[495];A[2206];H[124] |  |  |  | Leukocyte |  |
-| 5713 | l-eosinofiilit,automaatio | % | % | 15896 | 5750 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] | AF[1,6] AM[1,6] | N[454];A[4243];L[122];H[145] |  |  |  | Leukocyte |  |
-| 5714 | l-leukosyytit,basofiiliset,mikroskopointi | % | % | 2222 | 846 | 99% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 2, 2] | AF[,1] AM[,1] | N[555];A[324];H[161] |  |  |  | Leukocyte |  |
-| 5715 | l-leukosyytit,eosinofiiliset,mikroskopointi | % | % | 2220 | 848 | 99% | name+unit+values | 0 | [0, 0, 1, 1, 1, 2, 3, 4, 5] | AF[1,6] AM[1,6] | N[503];A[480];L[161];H[50] |  |  |  | Leukocyte |  |
-| 5716 | l-lymfosyytit,automaatio | % | % | 27348 | 10057 | 100% | name+unit+values | 0 | [15, 20, 24, 27, 29, 32, 35, 39, 44] | AF[20,45] AM[20,45] MF[20,45] | N[3954];A[7488];L[89];H[39] |  |  |  | Leukocyte |  |
-| 5717 | l-lymfosyytit,mikroskopointi | % | % | 2222 | 853 | 98% | name+unit+values | 0 | [9, 16, 23, 30, 36, 41.5, 48, 57, 69] | AF[18,52] AM[18,52] | N[415];A[717];L[160];H[148] |  |  |  | Leukocyte |  |
-| 5718 | l-metamyelosyytit,mikroskopointi | % | % | 579 | 252 | 90% | name+unit+values | 0.17 | [0, 1, 1, 1, 1, 2, 2, 3, 4] |  | N[38];A[303];H[192] |  |  |  | Leukocyte |  |
-| 5719 | l-monosyytit,automaatio | % | % | 27343 | 10057 | 99% | name+unit+values | 0 | [6, 7, 7, 8, 9, 9, 10, 11, 13] | AF[1,11] AM[1,11] MF[1,11] | N[4148];A[5265];H[159] |  |  |  | Leukocyte |  |
-| 5720 | l-monosyytit,mikroskopointi | % | % | 2231 | 862 | 98% | name+unit+values | 0 | [2, 3, 4, 5, 6, 7, 8, 11, 16] | AF[4,12] AM[4,12] | N[439];A[680];L[154];H[130] |  |  |  | Leukocyte |  |
-| 5721 | l-myelosyytit,mikroskopointi | % | % | 653 | 284 | 91% | name+unit+values | 0.15 | [1, 1, 1, 1, 1, 2, 2, 3, 4] |  | N[33];A[355];H[224] |  |  |  | Leukocyte |  |
-| 5722 | l-neutrofiilit,automaatio | % | % | 27346 | 10057 | 99% | name+unit+values | 0 | [41, 47, 51, 54, 57, 60, 63, 67, 73] | AF[41,81] AM[41,81] MF[41,81] | N[4204];A[3259];L[41];H[13] |  |  |  | Leukocyte |  |
-| 5723 | l-neutrofiilit,mikroskopointi | % | % | 2294 | 900 | 99% | name+unit+values | 0 | [20, 31, 39, 45, 51, 56, 62, 69, 80] | AF[35,72] AM[35,72] | N[546];A[685];L[134];H[108] |  |  |  | Leukocyte |  |
-| 5724 | li-diffi |  |  | 8918 | 5978 | 100% | name | 100 |  |  | N[2418] |  | Li-Leukosyytit, erittelylaskenta |  | Cerebrospinal fluid |  |
-| 5725 | lymfosyytit,absol.arvot | e9/l | e9/l | 30936 | 10117 | 99% | name+unit+values | 0 | [0.84, 1.12, 1.35, 1.54, 1.74, 1.95, 2.2, 2.53, 3.06] | AF[1.2,3.5] AM[1.2,3.5] MM[1,4.5] | N[21096];A[1229];L[6157];H[1437] |  |  |  |  |  |
-| 5726 | lymfosyytit,konediffi(),osatutk.b-diffi | % | % | 1540 | 402 | 100% | name+unit+values | 0 | [14.5, 18.4, 21.2, 24, 27, 30, 33, 36.6, 41] | AF[18,52] AM[18,52] | L[278];H[12] |  |  |  |  |  |
-| 5727 | monosyytit,absol.arvot | e9/l | e9/l | 27352 | 9105 | 93% | name+unit+values | 0 | [0.35, 0.42, 0.48, 0.53, 0.58, 0.63, 0.7, 0.79, 0.93] | AF[0.2,0.8] AM[0.2,0.8] MM[0,0.5] | N[20729];A[694];L[417];H[4476] |  |  |  |  |  |
-| 5728 | monosyytit,absol.arvot |  |  | 2072 | 808 | 7% | name | 100 |  | AF[0.2,0.8] AM[0.2,0.8] | N[20] |  |  |  |  |  |
-| 5729 | monosyytit,konediffi(),osatutk.b-diffi | % | % | 1540 | 402 | 100% | name+unit+values | 0 | [6, 7, 7.6, 8.2, 9, 9.6, 10.6, 11.7, 13.2] | AF[4,12] | L[26];H[250] |  |  |  |  |  |
-| 5730 | monosyytitabsol.arvot | e9/l | e9/l | 1582 | 1111 | 100% | name+unit+values | 0 | [0.33, 0.38, 0.43, 0.46, 0.51, 0.55, 0.6, 0.66, 0.77] | AF[0.2,0.8] AM[0.2,0.8] | N[1449];A[133] |  |  |  |  |  |
-| 5731 | neutrofiiliset,konediffi(),osatutk.b-diffi | % | % | 1540 | 402 | 100% | name+unit+values | 0 | [43.8, 48.4, 52.4, 56, 59, 61.8, 65, 69.5, 74] | AF[35,72] AM[35,72] | L[42];H[217] |  |  |  |  |  |
-| 5732 | neutrofiilit,absol.arvot | e9/l | e9/l | 41605 | 13635 | 99% | name+unit+values | 0 | [1.97, 2.54, 2.99, 3.39, 3.82, 4.31, 4.92, 5.83, 7.41] | AF[1.6,6.2] AM[1.6,6.2] MF[1.6,7.5] MM[1.6,7.5] | N[21497];A[3585];L[1565];H[4362] |  |  |  |  |  |
-| 5733 | neutrofiilit.absol.arvot | e9/l | e9/l | 1613 | 1115 | 100% | name+unit+values | 0 | [2.07, 2.56, 2.9, 3.26, 3.58, 4, 4.47, 5.05, 6.07] | AF[1.6,6.2] AM[1.6,6.2] | N[1411];A[202] |  |  |  |  |  |
-| 5734 | neutrofiilitabs,konediffi,osatutk.b-diffi | e9/l | e9/l | 1540 | 402 | 100% | name+unit+values | 0 | [1.9, 2.39, 2.8, 3.23, 3.61, 4.1, 4.66, 5.4, 6.69] | AF[1.6,6.3] AM[1.6,6.3] | L[84];H[192] |  |  |  |  |  |
-| 5735 | pd-diffi |  |  | 1160 | 137 | 100% | name | 100 |  |  | N[13] |  | Pd-Leukosyytit, erittelylaskenta |  | Peritoneal dialysis fluid |  |
-| 5736 | pf-diffi |  |  | 6714 | 4550 | 100% | name | 99.91 |  |  | N[1705] |  | Pf-Leukosyytit, erittelylaskenta |  | Pleural fluid |  |
-| 5737 | sy-diffi |  |  | 14003 | 8892 | 99% | name | 99.72 |  |  | N[2828] |  | Sy-Leukosyytit, erittelylaskenta |  | Synovial fluid |  |
+| 5955 | -ctgcnho(nro:1738) |  |  | 159 | 119 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5956 | -gcnho/kau |  |  | 1193 | 776 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
+| 5957 | -ro52(ssa) |  |  | 251 | 233 | 100% | name | 100 |  |  | N[54] | NEG 93% |  |  |  |  |
+| 5958 | -ro52ssa |  |  | 289 | 256 | 100% | name | 100 |  |  | A[10] | NEG 91% |  |  |  |  |
+| 5959 | 1.savuke(min) |  |  | 114 | 112 | 100% | name+values | 31.58 | [0, 0, 0, 0, 0, 0, 0, 0, 10] |  |  |  |  |  |  |  |
+| 5960 | cu-aika(s) | s | s | 1457 | 669 | 93% | name+unit+values | 0 | [25080, 27060, 28320, 29460, 30420, 31440, 32490, 33780, 36000] |  |  |  |  |  | Collected urine |  |
+| 5961 | cu-aika(s) |  |  | 102 | 98 | 7% | name+values | 32.35 | [27660, 28500, 29340, 30360, 31380, 33000, 34020, 35400, 37200] |  |  |  |  |  | Collected urine |  |
+| 5962 | fp-rauta(osat.) | umol/l | umol/l | 398 | 300 | 100% | name+unit+values | 0 | [9, 12, 14, 15, 17, 18, 19, 22, 25] | AF[9,34] AM[9,34] | N[348];A[50] |  |  |  | Fasting plasma |  |
+| 5963 | fs-apob/a1 |  |  | 367 | 347 | 85% | name+values | 0 | [0.38, 0.45, 0.53, 0.6, 0.64, 0.71, 0.78, 0.9, 1.06] |  | N[9];A[102];H[53] |  |  |  | Fasting serum |  |
+| 5964 | gamma | g/l | g/l | 1629 | 743 | 100% | name+unit+values | 0 | [4.3, 6.1, 7.2, 8.2, 9.4, 10.9, 12.7, 15.3, 21.9] |  | A[222] |  |  |  |  |  |
+| 5965 | hb(nla) | g/l | g/l | 1062 | 149 | 100% | name+unit+values | 0 | [110, 115, 118, 121, 124, 127, 130, 135, 140] |  |  |  |  |  |  |  |
+| 5966 | hdl/kol.(ilmanpaastoa) | % | % | 104 | 102 | 100% | name+unit+values | 0 | [23, 26, 28, 30, 33, 35, 37, 40, 46] |  | N[104] |  |  |  |  |  |
+| 5967 | igekissa | u/ml | u/ml | 229 | 217 | 89% | name+unit+values | 0 | [0.18, 0.32, 0.64, 1.04, 1.7, 2.6, 4.4, 8.9, 17] |  | H[145] |  |  |  |  |  |
+| 5968 | kissa | u/ml | u/ml | 151 | 147 | 18% | name+unit+values | 0.66 | [0.41, 0.77, 1.3, 1.6, 2.2, 3.9, 6.5, 9.5, 20] |  | A[139] |  |  |  |  |  |
+| 5969 | kissa |  |  | 638 | 608 | 77% | name+values | 77.27 | [0.16, 0.44, 0.8, 1.2, 2.1, 3, 4.8, 6.8, 15] | AF[,0.35] AM[,0.35] | N[11];A[135] | ABOVE 2%, BELOW 75% |  |  |  |  |
+| 5970 | kissae | u/ml | u/ml | 216 | 197 | 69% | name+unit+values | 0 | [0, 0, 0.03, 0.13, 0.26, 0.7, 1.3, 2.58, 8.1] | AF[,0.35] | A[105] |  |  |  |  |  |
+| 5971 | l-baso(a) | % | % | 142479 | 38369 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[8727];A[5710];H[4751] |  |  |  | Leukocyte |  |
+| 5972 | l-baso(a) |  |  | 496 | 393 | 0% | name | 100 |  | AF[0,1] AM[0,1] |  |  |  |  | Leukocyte |  |
+| 5973 | l-eos(a) | % | % | 142543 | 38375 | 100% | name+unit+values | 0 | [0, 1, 2, 2, 2, 3, 4, 4, 6] | AF[1,6] AM[1,6] MF[0,6] MM[0,6] | N[7867];A[14038];L[9616];H[6780] |  |  |  | Leukocyte |  |
+| 5974 | l-eos(a) |  |  | 495 | 392 | 0% | name | 100 |  | AF[1,6] AM[1,6] |  |  |  |  | Leukocyte |  |
+| 5975 | l-mono(a) | % | % | 680666 | 85641 | 99% | name+unit+values | 0 | [6, 7, 8, 8, 9, 10, 11, 12, 13] | AF[1,11] AM[1,11] MF[4,9] MM[4,9] | N[243017];A[68175];L[1401];H[94283] |  |  |  | Leukocyte |  |
+| 5976 | l-mono(a) |  |  | 3490 | 1314 | 1% | name | 100 |  | AF[1,11] AM[1,11] MM[4,9] | N[1062];A[19];H[11] |  |  |  | Leukocyte |  |
+| 5977 | lmono(a) | % | % | 256 | 118 | 100% | name+unit+values | 0 | [5, 7, 7, 8, 9, 9, 10, 12, 14] |  | N[195] |  |  |  |  |  |
+| 5978 | no/an |  |  | 164 | 52 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5979 | p-apob/a1 |  |  | 122 | 119 | 100% | name+values | 0.82 | [0.35, 0.4, 0.43, 0.46, 0.5, 0.54, 0.59, 0.66, 0.71] |  | N[6];A[19] |  |  |  | Plasma |  |
+| 5980 | pot.syönyt(pvm,klo) |  |  | 183 | 59 | 100% | name | 79.23 |  |  |  |  |  |  |  |  |
+| 5981 | pt-hemodialyysinteho(daugirdas) |  |  | 117 | 13 | 100% | name | 23.08 |  |  |  |  |  |  | Patient |  |
+| 5982 | pt-näysaap |  |  | 6879 | 1553 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5983 | pt-rinoman |  |  | 283 | 281 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5984 | ro52(ssa) |  |  | 2384 | 2060 | 100% | name | 100 |  |  | A[64] | POS 8%, NEG 86% |  |  |  |  |
+| 5985 | s-apob/a1 |  | ratio | 2607 | 2051 | 100% | name+unit+values | 0.08 | [0.39, 0.44, 0.5, 0.55, 0.6, 0.65, 0.71, 0.79, 0.92] | AF[,0.6] | H[957] |  |  |  | Serum |  |
+| 5986 | s-gad65ab |  |  | 142 | 133 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 5987 | s-gamma | g/l | g/l | 33588 | 14956 | 100% | name+unit+values | 0 | [4.6, 6.3, 7.5, 8.5, 9.5, 10.4, 11.7, 13.5, 17.2] | AF[7.5,15.1] AM[7.5,15.1] MF[7.5,15.1] | N[8817];A[6595];L[5147];H[2586] |  |  |  | Serum |  |
+| 5988 | s-healthindex(nhi) |  |  | 267 | 245 | 100% | name+values | 0 | [61, 68, 70, 74, 77, 79, 81, 84, 87] |  |  |  |  |  | Serum |  |
+| 5989 | s-jgadab |  |  | 162 | 159 | 95% | name | 100 |  |  |  | BELOW 96% |  |  | Serum |  |
+| 5990 | s-kissae | u/ml | u/ml | 2265 | 2140 | 62% | name+unit+values | 0 | [0, 0.01, 0.03, 0.08, 0.27, 0.71, 1.7, 4.22, 13.2] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[213];A[701];H[382] |  |  |  | Serum |  |
+| 5991 | s-kissae |  |  | 1410 | 1311 | 38% | name+values | 80.92 | [0.01, 0.02, 0.08, 0.41, 0.92, 1.77, 3.28, 7.07, 18.4] | AF[0,0.35] AM[0,0.35] MF[,0.35] MM[,0.35] | N[229];A[94];H[109] | ABOVE 3%, BELOW 43% |  |  | Serum |  |
+| 5992 | s-käsmak |  |  | 316 | 117 | 100% | name | 100 |  |  | N[25] |  |  |  | Serum |  |
+| 5993 | s-ngab/a1 |  |  | 157 | 154 | 100% | name+values | 1.91 | [0.37, 0.42, 0.48, 0.51, 0.56, 0.61, 0.66, 0.76, 0.92] |  | H[41] |  |  |  | Serum |  |
+| 5994 | tark1(eipaasto) |  |  | 842 | 665 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5995 | tark2(paasto) |  |  | 1510 | 1417 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5996 | tark2b(eipaasto) |  |  | 12862 | 11903 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5997 | tark4(paasto) |  |  | 192 | 160 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5998 | ts-ngssca1 |  |  | 457 | 447 | 100% | name | 100 |  |  | A[20] |  |  |  | Tissue |  |
+| 5999 | ts-ngsshs1 |  |  | 190 | 169 | 100% | name | 100 |  |  | N[152] |  |  |  | Tissue |  |
+| 6000 | tth-pakettia(ilmanpaastoa) |  |  | 1845 | 1753 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 6001 | u-ds4a |  |  | 461 | 437 | 100% | name | 100 |  |  |  | NEG 2% |  |  | Urine |  |
+| 6002 | u-ds5 |  |  | 133 | 128 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 6003 | u-ds5b |  |  | 1156 | 1103 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Urine |  |
+| 6004 | u-ds6 |  |  | 387 | 356 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 6005 | u-ds6a |  |  | 1325 | 1235 | 100% | name | 100 |  |  |  | NEG 3% |  |  | Urine |  |
+| 6006 | u-käsma |  |  | 954 | 496 | 100% | name | 100 |  |  | N[252] |  |  |  | Urine |  |
+| 6007 | uristix(nla) |  |  | 1053 | 137 | 100% | name | 100 |  |  |  | NEG 86% |  |  |  |  |
+| 6008 | väsymyslaaja |  |  | 780 | 761 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

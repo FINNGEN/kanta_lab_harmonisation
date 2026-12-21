@@ -1,0 +1,378 @@
+{
+  "rows": [
+    {
+      "row_id": 9457,
+      "omop_concept_id": "36032419",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs covid-19-koronavirustauti,antigeeni ; [Presence] bcs POS 2%, NEG 86% ; in Upper respiratory specimen bcs no specimen stated in code and no Specimen-level SARS-CoV-2 Ag candidate offered ; by Immunoassay bcs standard antigen method without inventing Rapid",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "723477",
+          "reason": "Broader Respiratory system specimen and high record count if the assay is a rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "1091110",
+          "reason": "Specimen-level and methodless, though broader component SARS-CoV+SARS-CoV-2 Ag"
+        }
+      ]
+    },
+    {
+      "row_id": 9458,
+      "omop_concept_id": "723477",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs covid-19-koronavirustauti,antigeeni ; [Presence] bcs NEG 94% ; in Respiratory system specimen bcs no specimen stated in code and no Specimen-level SARS-CoV-2 Ag candidate offered ; by Rapid immunoassay bcs vieritutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36033641",
+          "reason": "Upper respiratory specimen instead of Respiratory system specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 9459,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nho ; [Presence] bcs (kval) and NEG 89% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9460,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nho ; [Presence] bcs (kval) and POS 22%, NEG 76% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho-pikatesti (no separate rapid NAA candidate offered)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "649402",
+          "reason": "Out-of-target NAA with non-probe detection if the rapid NAA test uses isothermal amplification rather than probe PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 9461,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nukleiinihappo ; [Presence] bcs (kval) and POS 13%, NEG 83% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9462,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nukleiinihappo ; [Presence] bcs (kval) and NEG 86% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9463,
+      "omop_concept_id": "36032419",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs -cv19ag and LongName antigeeni ; [Presence] bcs POS 5%, NEG 93% and 99.12% missing numeric values ; in Upper respiratory specimen bcs no specimen stated in code and no Specimen-level SARS-CoV-2 Ag candidate offered ; by Immunoassay bcs standard antigen method without inventing Rapid",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "723477",
+          "reason": "Broader Respiratory system specimen and high record count if performed by rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "1091110",
+          "reason": "Specimen-level and methodless, though broader component SARS-CoV+SARS-CoV-2 Ag"
+        }
+      ]
+    },
+    {
+      "row_id": 9464,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs -cv19nho and LongName nukleiinihappo ; [Presence] bcs LongName (kval) and POS 14%, NEG 83% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9465,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs -cv19nho and nukleiinihappo ; [Presence] bcs (kval) and 100% missing numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092311",
+          "reason": "Methodless Specimen-level SARS-CoV-2 RNA [Presence], though nukleiinihappo specifies NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 9466,
+      "omop_concept_id": "36661369",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ab bcs cv19ab ; [Presence] bcs -o suffix and 100% missing numeric values ; in Serum, Plasma or Blood bcs b- prefix ; by Rapid immunoassay bcs only Blood-including Ab [Presence] candidate offered (Rapid not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "586515",
+          "reason": "Drops Rapid qualifier if not a rapid test, though system narrows to Serum or Plasma and drops Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 9467,
+      "omop_concept_id": "706181",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) IgG Ab bcs b-cv19abg and LongName IgG-vasta-aineet ; [Presence] bcs POS 7%, NEG 88% ; in Serum, Plasma or Blood bcs b- prefix and LongName B ; by Rapid immunoassay bcs only Blood-including IgG Ab [Presence] candidate offered (Rapid not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "723474",
+          "reason": "Non-rapid Immunoassay if not a rapid test, though system is Serum or Plasma without Blood"
+        },
+        {
+          "omop_concept_id": "1091424",
+          "reason": "Methodless in Specimen without adding Rapid, though loses Blood specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 9468,
+      "omop_concept_id": "706180",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) IgM Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) IgM Ab bcs b-cv19abm and LongName IgM-vasta-aineet ; [Presence] bcs POS 7%, NEG 88% ; in Serum, Plasma or Blood bcs b- prefix and LongName B ; by Rapid immunoassay bcs only Blood-including IgM Ab [Presence] candidate offered (Rapid not stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "723475",
+          "reason": "Non-rapid Immunoassay if not a rapid test, though system is Serum or Plasma without Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 9469,
+      "omop_concept_id": "36032419",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs covid-19-koronavirustauti,antigeeni ; [Presence] bcs POS 2%, NEG 92% ; in Upper respiratory specimen bcs no specimen stated in code and no Specimen-level SARS-CoV-2 Ag candidate offered ; by Immunoassay bcs standard antigen method without inventing Rapid",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "723477",
+          "reason": "Broader Respiratory system specimen and high record count if performed by rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "1091110",
+          "reason": "Specimen-level and methodless, though broader component SARS-CoV+SARS-CoV-2 Ag"
+        }
+      ]
+    },
+    {
+      "row_id": 9470,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nhovtm10 ; [Presence] bcs NEG 88% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho and vieritutkimus (no separate rapid NAA candidate offered)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "649402",
+          "reason": "Out-of-target NAA with non-probe detection if rapid POCT NAA is isothermal rather than probe PCR"
+        }
+      ]
+    },
+    {
+      "row_id": 9471,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nuk (truncated nukleiinihappo) ; [Presence] bcs POS 9%, NEG 88% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nuk (truncated nukleiinihappo)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9472,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nukleiinihappo ; [Presence] bcs NEG 49% and 100% missing numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9473,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nukleiinihappo ; [Presence] bcs (kval) and POS 5%, NEG 65% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9474,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19-koronavirustauti,nukleiinihappo,osatutkimus ; [Presence] bcs POS 6%, NEG 64% and 100% missing numeric values ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9475,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte/test modality (RNA vs Ag vs Ab) is unspecified in covid-19-koronavirustauti,poistettukäytöstä1.11.2023 (retired code), and the candidate list has no generic SARS-CoV-2 (COVID-19) [Presence] in Specimen concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9476,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid-19koronavirus,2019-ncov,pcr-tutkimus ; [Presence] bcs POS 18%, NEG 81% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs pcr-tutkimus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9477,
+      "omop_concept_id": "36032419",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19ag and analyte_meaning antigeeni ; [Presence] bcs POS 3%, NEG 96% ; in Upper respiratory specimen bcs no specimen stated in code and no Specimen-level SARS-CoV-2 Ag candidate offered ; by Immunoassay bcs standard antigen method without inventing Rapid",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "723477",
+          "reason": "Broader Respiratory system specimen and high record count if performed by rapid immunoassay"
+        },
+        {
+          "omop_concept_id": "1091110",
+          "reason": "Specimen-level and methodless, though broader component SARS-CoV+SARS-CoV-2 Ag"
+        }
+      ]
+    },
+    {
+      "row_id": 9478,
+      "omop_concept_id": "706170",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs cv19nho and analyte_meaning nukleiinihappo ; [Presence] bcs analyte_meaning (kval) and POS 11%, NEG 87% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9479,
+      "omop_concept_id": "723473",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) IgA Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) IgA Ab bcs s-covid-19-koronavirustauti,iga-vasta-aineet ; [Presence] bcs POS 4%, NEG <1% and 100% missing numeric values ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs standard serology method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "723459",
+          "reason": "Quantitative [Units/volume] if the assay reports numeric units omitted from this extract"
+        },
+        {
+          "omop_concept_id": "648299",
+          "reason": "Out-of-target [Measurement] in Serum or Plasma without method"
+        }
+      ]
+    },
+    {
+      "row_id": 9480,
+      "omop_concept_id": "723474",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) IgG Ab bcs s-covid-19-koronavirustauti,igg-vasta-aineet ; [Presence] bcs POS 6%, NEG 91% ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs standard serology method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9481,
+      "omop_concept_id": "586522",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ab bcs piikkiproteiinivasta-aineet (no S protein Ab [Units/volume] candidate offered) ; [Units/volume] bcs UNIT au/ml and value_deciles 210 to 24820 ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs standard quantitative serology method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619029",
+          "reason": "Includes S protein, though adds RBD neutralizing which is not stated in code"
+        },
+        {
+          "omop_concept_id": "706177",
+          "reason": "IgG Ab [Units/volume] with target_unit 10*3.[arb'U]/L matching au/ml and cutoff 50, though code does not specify IgG"
+        }
+      ]
+    },
+    {
+      "row_id": 9482,
+      "omop_concept_id": "586515",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ab bcs s-cv19ab and LongName vasta-aineet ; [Presence] bcs POS 3%, NEG 13% and 100% missing numeric values ; in Serum or Plasma bcs s- prefix and LongName S ; by Immunoassay bcs standard serology method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "586522",
+          "reason": "Quantitative [Units/volume] if numeric results were not carried in this extract"
+        },
+        {
+          "omop_concept_id": "723480",
+          "reason": "Ab [Interpretation] in Serum or Plasma if reported as interpretive text"
+        }
+      ]
+    },
+    {
+      "row_id": 9483,
+      "omop_concept_id": "723473",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) IgA Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) IgA Ab bcs s-cv19aba and LongName IgA-vasta-aineet ; [Presence] bcs 100% missing numeric values (no unit or values) ; in Serum or Plasma bcs s- prefix and LongName S ; by Immunoassay bcs standard serology method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "723459",
+          "reason": "Quantitative [Units/volume] (49,310 records) if numeric values were omitted from this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 9484,
+      "omop_concept_id": "723474",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) IgG Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) IgG Ab bcs s-cv19abg and LongName IgG-vasta-aineet ; [Presence] bcs POS 38%, NEG 50% ; in Serum or Plasma bcs s- prefix and LongName S ; by Immunoassay bcs standard serology method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9485,
+      "omop_concept_id": "723475",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) IgM Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) IgM Ab bcs s-cv19abm and LongName IgM- vasta-aineet ; [Presence] bcs NEG 85% ; in Serum or Plasma bcs s- prefix and LongName S ; by Immunoassay bcs standard serology method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9486,
+      "omop_concept_id": "586522",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ab bcs s-cv19sab and LongName piikkiproteiini, vasta-aineet (no S protein Ab [Units/volume] candidate offered) ; [Units/volume] bcs UNIT au/ml and value_deciles 1.4 to 21130 ; in Serum or Plasma bcs s- prefix and LongName S ; by Immunoassay bcs standard quantitative serology method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619029",
+          "reason": "Includes S protein, though adds RBD neutralizing which is not stated in code"
+        },
+        {
+          "omop_concept_id": "706177",
+          "reason": "IgG Ab [Units/volume] with target_unit 10*3.[arb'U]/L matching au/ml, though code does not specify IgG"
+        }
+      ]
+    },
+    {
+      "row_id": 9487,
+      "omop_concept_id": "586522",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "SARS-CoV-2 (COVID-19) Ab bcs s-cv19sab and LongName piikkiproteiini, vasta-aineet (no S protein Ab [Units/volume] candidate offered) ; [Units/volume] bcs ABOVE 86%, BELOW 8% indicating quantitative values cut at reporting limits ; in Serum or Plasma bcs s- prefix and LongName S ; by Immunoassay bcs standard quantitative serology method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1619029",
+          "reason": "Includes S protein, though adds RBD neutralizing which is not stated in code"
+        },
+        {
+          "omop_concept_id": "706177",
+          "reason": "IgG Ab [Units/volume] if the spike antibody assay is specifically IgG"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 30 of 31 rows across SARS-CoV-2 RNA, antigen, and antibody tests; left `9475` (`covid-19-koronavirustauti,poistettukäytöstä1.11.2023`) unmapped because the retired local name omits whether it measured RNA, antigen, or antibodies and the candidate list lacked a generic `SARS-CoV-2 (COVID-19) [Presence] in Specimen` concept (`3033385` is SARS-CoV-1). Three candidate gaps lowered certainty: (1) no `SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen` concept was retrieved for unprefixed antigen rows (`9457`, `9458`, `9463`, `9469`, `9477`), forcing selection between `Upper respiratory specimen by Immunoassay` (`36032419`) and `Respiratory system specimen by Rapid immunoassay` (`723477`); (2) no `SARS-CoV-2 (COVID-19) S protein Ab [Units/volume]` or `S protein IgG Ab [Units/volume]` concept was in the candidate pool for spike protein antibody rows (`9481`, `9486`, `9487`), leaving a choice between generic `Ab [Units/volume]` (`586522`) and `S protein RBD neutralizing antibody` (`1619029`); and (3) whole-blood antibody rows (`9466`, `9467`, `9468`) only had `Rapid immunoassay` concepts matching `Blood` (`Serum, Plasma or Blood`)."
+}

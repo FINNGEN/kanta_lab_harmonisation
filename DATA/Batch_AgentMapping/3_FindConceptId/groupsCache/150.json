@@ -1,0 +1,370 @@
+{
+  "rows": [
+    {
+      "row_id": 6794,
+      "omop_concept_id": "3031478",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs -chlamydiapneumoniae,keuhkoklamydia(twar)nukle ; [Presence] bcs qualitative nucleic acid test with no numeric values or unit ; in Specimen bcs no specimen prefix in code ; by NAA with probe detection bcs nukle indicates nucleic acid amplification and probe detection is the standard in_target LOINC concept",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6795,
+      "omop_concept_id": "3019540",
+      "omop_concept_name": "Chlamydophila pneumoniae [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Chlamydophila pneumoniae bcs chpn in -chpnvi and LongName -Chlamydia pneumoniae, viljely ; [Presence] bcs culture (-Vi / viljely) is qualitative ; in Specimen bcs no specimen stated in code ; by Organism specific culture bcs -Vi suffix and LongName viljely",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "value_deciles [5..21] and reference_ranges AF[,21] AM[,21] with no unit are unexpected for a culture [Presence] test"
+        }
+      ]
+    },
+    {
+      "row_id": 6796,
+      "omop_concept_id": "3031478",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs chlamydiapneumoniae,nukleiin ; [Presence] bcs qualitative nucleic acid test with no numeric values or unit ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiin indicates nucleic acid amplification and probe detection is the standard in_target LOINC concept",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6797,
+      "omop_concept_id": "3035929",
+      "omop_concept_name": "Mycoplasma pneumoniae Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Mycoplasma pneumoniae Ab bcs mypnab and LongName Mycoplasma pneumoniae, vasta-aineet ; [Units/volume] bcs missing unit and values so standard Finnish EIA units/volume is selected among in_target candidates ; in Cerebral spinal fluid bcs li- prefix and prefix_meaning",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028849",
+          "reason": "Could be [Titer] if the underlying CSF assay is complement fixation or immunofluorescence rather than EIA"
+        },
+        {
+          "omop_concept_id": "648979",
+          "reason": "Out-of-target [Measurement] concept avoids committing to [Units/volume] or [Titer] when value_missing_p is 100 and no unit is present"
+        }
+      ]
+    },
+    {
+      "row_id": 6798,
+      "omop_concept_id": "3002823",
+      "omop_concept_name": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Cerebral spinal fluid",
+      "reasoning": "Mycoplasma pneumoniae IgG Ab bcs mypnabg and LongName Mycoplasma pneumoniae, IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 76% (>=50%) indicates quantitative results censored at a detection limit ; in Cerebral spinal fluid bcs li- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033391",
+          "reason": "UNIT is absent so [Titer] cannot be excluded, though BELOW 76% strongly favours an EIA [Units/volume] assay"
+        }
+      ]
+    },
+    {
+      "row_id": 6799,
+      "omop_concept_id": "649481",
+      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Measurement] in Cerebral spinal fluid",
+      "reasoning": "Mycoplasma pneumoniae IgM Ab bcs mypnabm and LongName Mycoplasma pneumoniae, IgM-vasta-aineet ; [Measurement] bcs pos_neg_p NEG 98% requires a qualitative [Presence] concept which is absent from the candidate list so out-of-target scaleless [Measurement] is chosen over strictly quantitative [Units/volume] ; in Cerebral spinal fluid bcs li- prefix and prefix_meaning",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016955",
+          "reason": "in_target [Units/volume] candidate if an underlying quantitative EIA scale is preferred despite NEG 98%"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No Mycoplasma pneumoniae IgM Ab [Presence] in Cerebral spinal fluid concept is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6800,
+      "omop_concept_id": "3017558",
+      "omop_concept_name": "Chlamydophila pneumoniae IgM Ab [Presence] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgM Ab bcs chlamydiapneumoniae,igmvasta-aineet ; [Presence] bcs value_missing_p 88.24 (>80%) and pos_neg_p NEG 76% with only N flags ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025830",
+          "reason": "11.76% of records carry numeric values and NEG 76% is slightly below 80%, so [Units/volume] is possible"
+        },
+        {
+          "omop_concept_id": "3017913",
+          "reason": "Could be [Titer] if the 11.76% numeric values are dilution titers"
+        }
+      ]
+    },
+    {
+      "row_id": 6801,
+      "omop_concept_id": "1988651",
+      "omop_concept_name": "Chlamydophila pneumoniae Ab panel - Serum",
+      "reasoning": "Chlamydophila pneumoniae Ab panel bcs chlamydiapneumoniae,vasta-aineet with plural antibodies, no Ig class, no unit, and value_missing_p 100 indicates an antibody panel order ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026220",
+          "reason": "Could be single qualitative total antibody [Presence] if not a panel order"
+        },
+        {
+          "omop_concept_id": "3016661",
+          "reason": "Could be single quantitative total antibody [Units/volume] if not a panel order"
+        }
+      ]
+    },
+    {
+      "row_id": 6802,
+      "omop_concept_id": "1988651",
+      "omop_concept_name": "Chlamydophila pneumoniae Ab panel - Serum",
+      "reasoning": "Chlamydophila pneumoniae Ab panel bcs s-chpnab and LongName S -Chlamydia pneumoniae, vasta-aineet with no Ig class, no unit, value_missing_p 100, and N/A flags indicate the Finnish bundle order code ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026220",
+          "reason": "Could be single qualitative total antibody [Presence] if not a panel order"
+        },
+        {
+          "omop_concept_id": "3016661",
+          "reason": "Could be single quantitative total antibody [Units/volume] if not a panel order"
+        }
+      ]
+    },
+    {
+      "row_id": 6803,
+      "omop_concept_id": "3004915",
+      "omop_concept_name": "Chlamydophila pneumoniae IgA Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgA Ab bcs chpnaba and LongName IgA-vasta-aineet ; [Units/volume] bcs UNIT eiu and value_deciles 9-54 ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6804,
+      "omop_concept_id": "3004915",
+      "omop_concept_name": "Chlamydophila pneumoniae IgA Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgA Ab bcs chpnaba and LongName IgA-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles 0.1-45, and reference_ranges [,18] ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6805,
+      "omop_concept_id": "3004915",
+      "omop_concept_name": "Chlamydophila pneumoniae IgA Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgA Ab bcs chpnaba and LongName IgA-vasta-aineet ; [Units/volume] bcs value_missing_p 71.79 (<=80%), pos_neg_p BELOW 55% (>=50%), and value_deciles 2.2-8.4 ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6806,
+      "omop_concept_id": "3006237",
+      "omop_concept_name": "Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgG Ab bcs chpnabg and LongName IgG-vasta-aineet ; [Units/volume] bcs UNIT bu/ml, value_deciles 1-77, and reference_ranges [0,10] ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6807,
+      "omop_concept_id": "3006237",
+      "omop_concept_name": "Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgG Ab bcs chpnabg and LongName IgG-vasta-aineet ; [Units/volume] bcs UNIT eiu and value_deciles 44-182 ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6808,
+      "omop_concept_id": "3008436",
+      "omop_concept_name": "Chlamydophila pneumoniae IgG Ab [Titer] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgG Ab bcs chpnabg and LongName IgG-vasta-aineet ; [Titer] bcs UNIT titre and two-fold dilution value_deciles 32-256 ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6809,
+      "omop_concept_id": "3006237",
+      "omop_concept_name": "Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgG Ab bcs chpnabg and LongName IgG-vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles 6.4-160.9, and reference_ranges [,18] ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6810,
+      "omop_concept_id": "3006237",
+      "omop_concept_name": "Chlamydophila pneumoniae IgG Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgG Ab bcs chpnabg and LongName IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 8% + BELOW 77% (85% >=50%) and reference_ranges AF[0,10] ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6811,
+      "omop_concept_id": "3025830",
+      "omop_concept_name": "Chlamydophila pneumoniae IgM Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgM Ab bcs chpnabm and LongName IgM-vasta-aineet ; [Units/volume] bcs UNIT index, value_deciles 0.05-0.28, and reference_ranges [,0.9] map to arbitrary units/volume in LOINC ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6812,
+      "omop_concept_id": "3025830",
+      "omop_concept_name": "Chlamydophila pneumoniae IgM Ab [Units/volume] in Serum",
+      "reasoning": "Chlamydophila pneumoniae IgM Ab bcs chpnabm and LongName IgM-vasta-aineet ; [Units/volume] bcs numeric value_deciles 0.1-7.5, reference_ranges [,0.9], H[95], and BELOW 18%, with POS+NEG ~62% (<80%) ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017558",
+          "reason": "value_missing_p is 82.59 (>80%) and NEG is 62%, so [Presence] could fit the predominantly text-reported records"
+        }
+      ]
+    },
+    {
+      "row_id": 6813,
+      "omop_concept_id": "3018387",
+      "omop_concept_name": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgG Ab bcs mycoplasmapneumoniae,iggvasta-aineet ; [Units/volume] bcs UNIT eiu, value_deciles 40-221, and reference_ranges [0,45] ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6814,
+      "omop_concept_id": "3018387",
+      "omop_concept_name": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgG Ab bcs mycoplasmapneumoniae,iggvasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 10% + BELOW 50% (60% >=50%) indicates censored quantitative values ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6815,
+      "omop_concept_id": "3021082",
+      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Presence] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgM Ab bcs mycoplasmapneumoniae,igmvasta-aineet ; [Presence] bcs value_missing_p 100, pos_neg_p POS 6% + NEG 67%, and N/A flags only ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008417",
+          "reason": "reference_ranges [0,1.04] and BELOW 15% suggest an underlying quantitative index assay ([Units/volume])"
+        }
+      ]
+    },
+    {
+      "row_id": 6816,
+      "omop_concept_id": "3035420",
+      "omop_concept_name": "Mycoplasma pneumoniae Ab [Presence] in Serum",
+      "reasoning": "Mycoplasma pneumoniae Ab bcs mycoplasmapneumoniae,vasta-aineet ; [Presence] bcs value_missing_p 100 and N[112] with no panel concept for M. pneumoniae Ab in candidates ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026395",
+          "reason": "Could be [Titer] if representing a CF/agglutination total antibody test with missing values"
+        },
+        {
+          "omop_concept_id": "3007522",
+          "reason": "Could be [Units/volume] if representing a quantitative total antibody EIA with missing values"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "vasta-aineet without Ig class may be an antibody panel order (Mycoplasma pneumoniae Ab panel - Serum), which is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6817,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-mycoplasmapneumoniae,vasta-aineet,lausunto specifies a narrative interpretation ([Interpretation]), and no [Interpretation] concept for Mycoplasma pneumoniae Ab is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6818,
+      "omop_concept_id": "3021082",
+      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Presence] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgM Ab bcs mykoplasmapneumoniae,igmvasta-aineet ; [Presence] bcs value_missing_p 80.53 (>80%), pos_neg_p NEG 77%, and N[36] flags only ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008417",
+          "reason": "19.47% of records carry numeric values and NEG 77% is slightly below 80%, so [Units/volume] is possible"
+        }
+      ]
+    },
+    {
+      "row_id": 6819,
+      "omop_concept_id": "3035420",
+      "omop_concept_name": "Mycoplasma pneumoniae Ab [Presence] in Serum",
+      "reasoning": "Mycoplasma pneumoniae Ab bcs mypnab and LongName Mycoplasma pneumoniae, vasta-aineet ; [Presence] bcs value_missing_p 99.94 and N[3020];A[33] with no panel concept for M. pneumoniae Ab in candidates ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026395",
+          "reason": "Could be [Titer] if representing a CF/agglutination total antibody test with missing values"
+        },
+        {
+          "omop_concept_id": "3007522",
+          "reason": "Could be [Units/volume] if representing a quantitative total antibody EIA with missing values"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "S-MypnAb is commonly a bundle order (Mycoplasma pneumoniae Ab panel - Serum), which is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 6820,
+      "omop_concept_id": "3018387",
+      "omop_concept_name": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgG Ab bcs mypnabg and LongName IgG-vasta-aineet ; [Units/volume] bcs UNIT au/ml, value_deciles 0.5-21, and reference_ranges [,10] ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6821,
+      "omop_concept_id": "3018387",
+      "omop_concept_name": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgG Ab bcs mypnabg and LongName IgG-vasta-aineet ; [Units/volume] bcs UNIT eiu, value_deciles 51-257, and reference_ranges [0,45] ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6822,
+      "omop_concept_id": "3018387",
+      "omop_concept_name": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgG Ab bcs mypnabg and LongName IgG-vasta-aineet ; [Units/volume] bcs UNIT ru/ml and value_deciles 20-80 ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6823,
+      "omop_concept_id": "3018387",
+      "omop_concept_name": "Mycoplasma pneumoniae IgG Ab [Units/volume] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgG Ab bcs mypnabg and LongName IgG-vasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE 10% + BELOW 80% (90% >=50%) and reference_ranges [0,10] ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6824,
+      "omop_concept_id": "3008417",
+      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgM Ab bcs mypnabm and LongName IgM-vasta-aineet ; [Units/volume] bcs UNIT index, value_deciles 1.2-9.7, and reference_ranges [,10] ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6825,
+      "omop_concept_id": "3008417",
+      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Units/volume] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgM Ab bcs mypnabm and LongName IgM-vasta-aineet ; [Units/volume] bcs UNIT s/co, value_deciles 0.1-1.1, and reference_ranges [0,1.1] map to arbitrary units/volume in LOINC ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is s/co (signal-to-cutoff ratio), whereas the LOINC property is [Units/volume] with target_unit 10*3.[arb'U]/L"
+        }
+      ]
+    },
+    {
+      "row_id": 6826,
+      "omop_concept_id": "3021082",
+      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Presence] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgM Ab bcs mypnabm and LongName IgM-vasta-aineet ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 3% + NEG 88% (91% >=80%) ; in Serum bcs s- prefix and prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "### Group 150 Summary\n- **Mapped (32 of 33 rows):** All *Chlamydophila pneumoniae* and *Mycoplasma pneumoniae* NAA, culture, and IgA/IgG/IgM/total antibody rows were mapped to LOINC concepts (`in_target = TRUE` for 31 rows, `in_target = FALSE` for 1 row).\n- **Unmapped (1 row):** Row `6817` (`s-mycoplasmapneumoniae,vasta-aineet,lausunto`) could not be mapped because the candidate list lacks an `[Interpretation]` concept for *Mycoplasma pneumoniae* antibodies in serum.\n\n### Candidate Gaps & Edge Cases\n1. **Missing CSF `[Presence]` concept (`6799`):** `li-mypnabm` has `NEG 98%` (clearly qualitative), yet even though the earlier pass queried `Mycoplasma pneumoniae IgM Ab [Presence] in Cerebral spinal fluid` verbatim, no such concept appeared in the candidates. Mapped to out-of-target `649481` (`[Measurement]`) with `low` certainty to avoid assigning a strictly quantitative `[Units/volume]` concept.\n2. **Missing *M. pneumoniae* Ab panel & `[Interpretation]` (`6816`, `6817`, `6819`):** While *Chlamydophila pneumoniae* had `1988651` (`Ab panel - Serum`) in the candidates for `S-ChpnAb` (`6801`, `6802`), *Mycoplasma pneumoniae* had neither an `Ab panel - Serum` nor an `Ab [Interpretation] in Serum` candidate. `6816` and `6819` were tentatively mapped to `[Presence]` (`3035420`) with `low` certainty and panel-order doubts noted.\n3. **Data anomalies / mixed scale reporting:** Row `6795` (`-chpnvi`, *C. pneumoniae* culture) unexpectedly carries numeric deciles `[5..21]` and `AF[,21]` without a unit, and several unitless IgM rows (`6800`, `6812`, `6815`, `6818`) mix qualitative `NEG` strings with partial numeric index values or quantitative cutoffs (`[0,1.04]`, `[,0.9]`)."
+}

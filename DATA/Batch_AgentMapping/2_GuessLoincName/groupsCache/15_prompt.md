@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,46 +158,37 @@ Here is group 15 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 574 | -cyp2b6 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
-| 575 | -cyp2c9 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
-| 576 | -cyp3a5 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
-| 577 | -cyp4f2 |  |  | 3121 | 3016 | 100% | name+values | 46.78 | [11, 11, 11, 11, 11, 11, 13, 13, 13] |  | N[1450] |  |  |  |  |  |
-| 578 | -nxp2 |  |  | 874 | 765 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 579 | -tpmt |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
-| 580 | ap-k | mmol/l | mmol/l | 50273 | 10798 | 100% | name+unit+values | 0.04 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.6] | AF[3.4,4.7] AM[3.4,4.7] MF[3.4,4.7] MM[3.4,4.7] | A[6416];L[916];H[633];HH[66] |  |  | Kalium |  |  |
-| 581 | ap-na | mmol/l | mmol/l | 50288 | 10809 | 100% | name+unit+values | 0.07 | [131, 133, 135, 136, 137, 138, 139, 140, 142] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | N[16];A[18534];L[4460];LL[632];H[452] |  |  | Natrium |  | Native preparation |
-| 582 | b-tpmt-d |  |  | 616 | 588 | 95% | name | 100 |  |  | N[40] |  |  |  | Blood | DNA test |
-| 583 | bm-aspir |  |  | 2021 | 1112 | 100% | name | 98.66 |  |  |  |  |  |  | Bone marrow |  |
-| 584 | fs-tp-1 |  |  | 1698 | 1432 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 585 | fs-tp-3 |  |  | 868 | 693 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 586 | fs-tp-4 |  |  | 927 | 845 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 587 | happi | % | % | 838 | 168 | 48% | name+unit+values | 0.24 | [26, 30, 35, 40, 45, 50, 55, 65, 85] |  |  |  |  |  |  |  |
-| 588 | happi |  |  | 774 | 418 | 44% | name | 93.54 |  |  |  |  |  |  |  |  |
-| 589 | nxp2 |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  |  |
-| 590 | pf-pmn | % | % | 562 | 398 | 92% | name+unit+values | 0 | [2, 3, 5, 8, 11, 16, 25, 39, 64] |  |  |  |  |  | Pleural fluid |  |
-| 591 | pt-apri |  |  | 1030 | 809 | 100% | name+values | 5.05 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.7, 0.9, 1.5] | AF[,0.5] AM[,0.5] | N[173];A[187];H[173] |  |  |  | Patient |  |
-| 592 | pt-spird-x |  |  | 9267 | 7226 | 100% | name | 100 |  |  | N[695] |  |  |  | Patient |  |
-| 593 | pt-spiro-x |  |  | 850 | 781 | 100% | name | 100 |  |  | N[23] |  |  |  | Patient |  |
-| 594 | pt-spirob, |  |  | 746 | 586 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 595 | pt-spirob,tk |  |  | 986 | 724 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 596 | pt-spr |  |  | 752 | 437 | 100% | name | 100 |  |  | N[148] |  |  |  | Patient |  |
-| 597 | pt-utp-1 |  |  | 3450 | 3164 | 100% | name | 100 |  |  | N[362];A[75];AA[1548] |  |  |  | Patient |  |
-| 598 | s-aspfumg | mg/l | mg/l | 745 | 580 | 89% | name+unit+values | 0 | [8, 12.7, 18.1, 24.7, 32.6, 43.2, 56.7, 78.8, 120] |  | N[151] |  |  |  | Serum |  |
-| 599 | s-hephiv |  |  | 965 | 635 | 100% | name | 100 |  |  | N[181];A[26] |  |  |  | Serum |  |
-| 600 | s-nxp2-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 601 | s-stpn18c | mg/l | mg/l | 547 | 363 | 71% | name+unit+values | 0 | [0.054, 0.11, 0.22, 0.37, 0.6, 0.86, 1.5, 3, 7] |  | N[148] |  |  |  | Serum |  |
-| 602 | s-stpn19f | mg/l | mg/l | 506 | 340 | 66% | name+unit+values | 0 | [0.1, 0.17, 0.27, 0.52, 0.85, 1.3, 2.6, 4.5, 9.5] |  | N[128] |  |  |  | Serum |  |
-| 603 | s-stpn23f | mg/l | mg/l | 526 | 348 | 68% | name+unit+values | 0 | [0.046, 0.1, 0.19, 0.36, 0.53, 0.91, 1.6, 2.9, 8.7] |  | N[140] |  |  |  | Serum |  |
-| 604 | s-stpn7f | mg/l | mg/l | 542 | 355 | 70% | name+unit+values | 0 | [0.071, 0.15, 0.26, 0.48, 0.7, 1.2, 1.9, 2.8, 5.1] |  | N[140] |  |  |  | Serum |  |
-| 605 | sy-pmn | % | % | 1206 | 793 | 78% | name+unit+values | 0 | [8, 19, 33, 49, 62, 73, 81, 88, 92] |  |  |  |  |  | Synovial fluid |  |
-| 606 | ts-hnpccih |  |  | 1515 | 1419 | 100% | name | 100 |  |  | N[84];A[25];AA[641] |  |  |  | Tissue |  |
-| 607 | tyyppi16hpv |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[9] | POS 2%, NEG 98% |  |  |  |  |
-| 608 | tyyppi18hpv |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  |
-| 609 | u-epi | e6/l | e6/l | 8723 | 2678 | 98% | name+unit+values | 0 | [0.2, 0.8, 1, 1.7, 2.2, 3.4, 5, 8.8, 18.4] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] |  |  |  |  | Urine |  |
-| 610 | u-epit | e6/l | e6/l | 189498 | 74467 | 94% | name+unit+values | 0.13 | [0.2, 1, 1, 1.8, 2, 3.1, 5, 8, 16.3] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[3511];A[19793];H[2070] |  |  |  | Urine |  |
-| 611 | u-epit |  |  | 10746 | 7848 | 5% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] MM[0,10] | N[1072];A[112];H[18] | NEG <1%, ABOVE 1% |  |  | Urine |  |
-| 612 | vp-cl | mmol/l | mmol/l | 10891 | 4603 | 98% | name+unit+values | 0 | [100, 102, 104, 105, 106, 107, 108, 110, 111] | AF[100,110] AM[100,110] MF[96,107] MM[100,110] | A[3297] |  |  | Kloridi |  | Clearance |
-| 613 | vp-k | mmol/l | mmol/l | 10892 | 4606 | 98% | name+unit+values | 0 | [3.6, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.5, 4.7] | AF[3.5,4.8] AM[3.5,4.8] | A[1524] |  |  | Kalium |  |  |
-| 614 | vp-na | mmol/l | mmol/l | 10895 | 4607 | 98% | name+unit+values | 0 | [133, 135, 137, 138, 139, 140, 140, 141, 143] | AF[137,145] AM[137,145] MF[137,145] MM[137,145] | A[3165] |  |  | Natrium |  | Native preparation |
-| 615 | vp-ph |  |  | 5129 | 1015 | 100% | name+values | 1.38 | [7.27, 7.3, 7.32, 7.33, 7.35, 7.36, 7.37, 7.39, 7.42] | AF[7.32,7.42] AM[7.32,7.42] | A[2027] | BELOW <1% |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  |
+| 675 | -ku72/86 |  |  | 1000 | 857 | 100% | name | 100 |  |  | A[13] | POS 2%, NEG 98% |  |  |  |  |
+| 676 | -nudt15 |  |  | 3128 | 3023 | 100% | name+values | 97.63 | [16, 16, 16, 16, 16, 16, 16, 16, 16] |  | N[1450] |  |  |  |  |  |
+| 677 | -tupa15 |  |  | 118 | 108 | 89% | name | 100 |  |  |  |  |  |  |  |  |
+| 678 | audit | form | form | 399 | 398 | 33% | name+unit+values | 0 | [0, 1, 2, 2, 3, 4, 5, 7, 9] |  |  |  |  |  |  |  |
+| 679 | audit |  |  | 826 | 730 | 67% | name+values | 4.12 | [0, 1, 1, 2, 3, 4, 4, 6, 8] |  | N[132] | BELOW <1% |  |  |  |  |
+| 680 | audit-c |  |  | 187 | 163 | 100% | name+values | 0 | [1, 1, 2, 2, 3, 3, 3, 4, 5] |  |  |  |  |  |  |  |
+| 681 | auditkysely | form | form | 414 | 411 | 100% | name+unit+values | 0 | [0, 1, 1, 2, 3, 3, 4, 6, 7] |  |  |  |  |  |  |  |
+| 682 | bup |  |  | 644 | 77 | 100% | name | 100 |  |  |  | NEG 33% |  |  |  |  |
+| 683 | bup10 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 684 | ku72/86 |  |  | 1514 | 1335 | 100% | name | 100 |  |  |  | POS <1%, NEG 90% |  |  |  |  |
+| 685 | pt-aud-koj |  |  | 121 | 37 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 686 | pt-audio |  |  | 661 | 601 | 100% | name | 100 |  |  | N[60] |  |  |  | Patient |  |
+| 687 | pt-audio, |  |  | 249 | 238 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 688 | pt-audio,tk |  |  | 446 | 407 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 689 | pt-audio-1 |  |  | 1337 | 1181 | 98% | name | 97.31 |  |  |  |  |  |  | Patient |  |
+| 690 | pt-audio/i |  |  | 442 | 399 | 100% | name+values | 4.07 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  |  |  |  |  | Patient |  |
+| 691 | pt-audit |  |  | 116 | 111 | 100% | name+values | 5.17 | [0, 1, 1, 2, 3, 3, 4, 5, 8] |  |  |  |  |  | Patient |  |
+| 692 | pt-kudsop |  |  | 614 | 604 | 100% | name | 100 |  |  | N[442] |  |  |  | Patient |  |
+| 693 | pt-uvb |  |  | 831 | 43 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 694 | pujo | u/ml | u/ml | 120 | 117 | 15% | name+unit+values | 0 | [0.05, 0.35, 0.45, 0.56, 0.82, 1.2, 1.7, 4.6, 7.4] |  | A[96] |  |  |  |  |  |
+| 695 | pujo |  |  | 649 | 625 | 80% | name+values | 81.51 | [0, 0.4, 0.49, 0.63, 0.81, 1, 1.4, 2.3, 4] | AF[,0.35] AM[,0.35] | N[14];A[104] | BELOW 82% |  |  |  |  |
+| 696 | s-kb-lop |  |  | 192 | 190 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 697 | s-kuab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 1%, NEG 98% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 698 | s-kudosab |  |  | 1068 | 989 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Serum |  |
+| 699 | s-pujospe | u/ml | u/ml | 646 | 624 | 67% | name+unit+values | 12.85 | [0.01, 0.02, 0.04, 0.1, 0.16, 0.29, 0.52, 1.06, 2.28] |  | A[136] |  |  |  | Serum |  |
+| 700 | s-pujospe |  |  | 313 | 300 | 33% | name | 83.39 |  |  | N[12];A[7] | BELOW 78% |  |  | Serum |  |
+| 701 | ts-tupa15 | form | form | 238 | 225 | 29% | name+unit | 100 |  |  |  |  |  |  | Tissue |  |
+| 702 | ts-tupa15 |  |  | 583 | 526 | 71% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 703 | u-bup |  |  | 145 | 12 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 704 | u-bupre-0 |  |  | 642 | 391 | 100% | name | 100 |  |  |  | POS 1%, NEG 97% |  |  | Urine |  |
+| 705 | u-tub.ep | u/field | u/field | 128 | 96 | 6% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[128] |  |  |  | Urine |  |
+| 706 | u-tub.ep |  |  | 2024 | 585 | 94% | name | 100 |  |  | N[2024] |  |  |  | Urine |  |
+| 707 | u-tubulep | u/field | u/field | 123 | 112 | 68% | name+unit+values | 7.32 | [0, 1, 1, 1, 1, 1, 1, 1, 2] |  |  |  |  |  | Urine |  |
 

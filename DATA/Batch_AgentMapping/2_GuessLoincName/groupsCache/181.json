@@ -1,0 +1,137 @@
+{
+  "rows": [
+    {
+      "row_id": 7816,
+      "loinc_name_guess": "Actinomyces sp [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7817,
+      "loinc_name_guess": "Candida auris [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7818,
+      "loinc_name_guess": "Candida sp [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7819,
+      "loinc_name_guess": "Candida auris [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7820,
+      "loinc_name_guess": "Yeast [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7821,
+      "loinc_name_guess": "Yeast [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7822,
+      "loinc_name_guess": "Legionella sp [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7823,
+      "loinc_name_guess": "Listeria sp [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7824,
+      "loinc_name_guess": "Nocardia sp [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7825,
+      "loinc_name_guess": "Fungus identified in Specimen by Culture"
+    },
+    {
+      "row_id": 7826,
+      "loinc_name_guess": "Virus identified in Specimen by Culture"
+    },
+    {
+      "row_id": 7827,
+      "loinc_name_guess": "Fungus identified in Blood by Culture"
+    },
+    {
+      "row_id": 7828,
+      "loinc_name_guess": "Cell culture in Bone marrow"
+    },
+    {
+      "row_id": 7829,
+      "loinc_name_guess": "Candida auris [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7830,
+      "loinc_name_guess": "Yeast [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7831,
+      "loinc_name_guess": "Fungus identified in Sputum by Culture"
+    },
+    {
+      "row_id": 7832,
+      "loinc_name_guess": "Salmonella sp [Presence] in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 7833,
+      "loinc_name_guess": "Salmonella sp [Presence] in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 7834,
+      "loinc_name_guess": "Shigella sp [Presence] in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 7835,
+      "loinc_name_guess": "Shigella sp [Presence] in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 7836,
+      "loinc_name_guess": "Yersinia sp [Presence] in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 7837,
+      "loinc_name_guess": "Yersinia sp [Presence] in Stool by Organism specific culture"
+    },
+    {
+      "row_id": 7838,
+      "loinc_name_guess": "Yeast [Presence] in Vaginal fluid by Organism specific culture"
+    },
+    {
+      "row_id": 7839,
+      "loinc_name_guess": "Yeast [Presence] in Vaginal fluid by Organism specific culture"
+    },
+    {
+      "row_id": 7840,
+      "loinc_name_guess": "Yeast [Presence] in Vaginal fluid by Organism specific culture"
+    },
+    {
+      "row_id": 7841,
+      "loinc_name_guess": "Yeast [Presence] in Mucous membrane by Organism specific culture"
+    },
+    {
+      "row_id": 7842,
+      "loinc_name_guess": "Fungus identified in Abscess by Culture"
+    },
+    {
+      "row_id": 7843,
+      "loinc_name_guess": "Fungus identified in Abscess by Culture"
+    },
+    {
+      "row_id": 7844,
+      "loinc_name_guess": "Fungus identified in Specimen by Culture"
+    },
+    {
+      "row_id": 7845,
+      "loinc_name_guess": "Fungus identified in Specimen by Culture"
+    },
+    {
+      "row_id": 7846,
+      "loinc_name_guess": "Fungus identified in Skin by Culture"
+    },
+    {
+      "row_id": 7847,
+      "loinc_name_guess": "Fungus identified in Skin by Culture"
+    },
+    {
+      "row_id": 7848,
+      "loinc_name_guess": "Bacteria identified in Urine by Culture"
+    }
+  ],
+  "reflection": "This group consists almost entirely of microbiology culture tests (`viljely` / `-vi`), where all rows lack units and numeric values (`evidence_level` = `name`) because results are qualitative/nominal text. Key ambiguities in this group include: (1) Finnish `Pu-` (`Pus`) does not map cleanly to a single LOINC system (it can represent `Abscess`, `Wound`, or `Body fluid` depending on the clinical source); (2) `-candvi` has the official Finnish name `-Hiiva, viljely` (yeast culture), making it ambiguous between `Yeast` and `Candida sp`; (3) `bm-soluvi` (`Bm-Soluviljely`, bone marrow cell culture) is a hematologic/cytogenetic preparation rather than a microbiology culture and may lack a direct single LOINC match without knowing whether it feeds chromosome analysis or progenitor colony assays; and (4) `u-jatkoviljely` (urine follow-up/subculture) represents secondary identification after a primary urine culture. Note also that `f-salmvi` shows `value_missing_p` = 99.95 and `reference_ranges` `AF[0,0] AM[0,0]`, which are clearly spurious placeholder numeric entries on a qualitative culture."
+}

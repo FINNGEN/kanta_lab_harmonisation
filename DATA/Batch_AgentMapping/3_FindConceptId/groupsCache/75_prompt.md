@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,119 +142,62 @@ Here is group 75.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3011797 | Bacteria identified in Abscess by Aerobe culture | LOINC | TRUE |  | 1.000 | 26,320 |
-| 3009986 | Bacteria identified in Catheter tip by Culture | LOINC | TRUE |  | 1.000 | 219,690 |
-| 3026008 | Bacteria identified in Urine by Culture | LOINC | TRUE |  | 1.000 | 49,285,820 |
-| 40763091 | Bacteria identified in Peritoneal dialysis fluid by Culture | LOINC | TRUE |  | 1.000 | 6,480 |
-| 3013867 | Bacteria identified in Specimen by Aerobe culture | LOINC | TRUE |  | 1.000 | 1,859,200 |
-| 3002619 | Bacteria identified in Specimen by Culture | LOINC | TRUE |  | 1.000 | 12,736,890 |
-| 3043814 | Bacteria identified in Wound deep by Culture | LOINC | TRUE |  | 0.959 | 3,840 |
-| 3013146 | Bacteria identified in Wound by Aerobe culture | LOINC | TRUE |  | 0.940 | 91,620 |
-| 3014137 | Bacteria identified in Wound shallow by Aerobe culture | LOINC | TRUE |  | 0.936 | 26,470 |
-| 1175982 | Bacteria identified in Peritoneal dialysis fluid by Aerobe culture | LOINC | TRUE |  | 0.934 | 0 |
-| 46234833 | Bacteria identified in Abscess by Anaerobe+Aerobe culture | LOINC | TRUE |  | 0.933 | 0 |
-| 1470002 | Bacteria identified in Abscess by Anaerobe culture | LOINC | TRUE |  | 0.930 | 0 |
-| 3024447 | Bacteria identified in Specimen by Anaerobe+Aerobe culture | LOINC | TRUE |  | 0.927 | 125,120 |
-| 1176221 | Bacteria identified in Catheter tip by Aerobe culture | LOINC | TRUE |  | 0.926 | 0 |
-| 1175346 | Bacteria identified in Peritoneal dialysis fluid by Anaerobe culture | LOINC | TRUE |  | 0.925 | 0 |
-| 3024461 | Microorganism identified in Specimen by Culture | LOINC | TRUE |  | 0.924 | 3,642,490 |
-| 3025037 | Bacteria identified in Peritoneal fluid by Culture | LOINC | TRUE |  | 0.923 | 154,390 |
-| 1175370 | Bacteria identified in Catheter tip by Anaerobe culture | LOINC | TRUE |  | 0.922 | 0 |
-| 3025941 | Bacteria identified in Stool by Culture | LOINC | TRUE |  | 0.922 | 307,380 |
-| 3018368 | Bacteria identified in Wound deep by Aerobe culture | LOINC | TRUE |  | 0.919 | 18,870 |
-| 3009451 | Bacteria identified in 24 hour Urine by Culture | LOINC | TRUE |  | 0.916 | 46,470 |
-| 3003714 | Bacteria identified in Wound by Culture | LOINC | TRUE |  | 0.911 | 1,260,350 |
-| 3053009 | Bacteria # 3 identified in Specimen by Aerobe culture | LOINC | TRUE |  | 0.911 | 0 |
-| 3048895 | Bacteria # 8 identified in Specimen by Aerobe culture | LOINC | TRUE |  | 0.908 | 0 |
-| 3045560 | Bacteria # 2 identified in Specimen by Culture | LOINC | TRUE |  | 0.907 | 191,810 |
-| 3049818 | Bacteria # 7 identified in Specimen by Aerobe culture | LOINC | TRUE |  | 0.906 | 0 |
-| 3027247 | Bacteria identified in Specimen | LOINC | TRUE |  | 0.899 | 85,160 |
-| 3015532 | Bacteria identified in Bronchial specimen by Aerobe culture | LOINC | TRUE |  | 0.897 | 7,490 |
-| 3019479 | Bacteria # 2 identified in Urine by Culture | LOINC | TRUE |  | 0.896 | 9,020 |
-| 3046647 | Bacteria # 4 identified in Specimen by Culture | LOINC | TRUE |  | 0.895 | 119,400 |
-| 3018069 | Bacteria identified in Genital specimen by Aerobe culture | LOINC | TRUE |  | 0.894 | 957,190 |
-| 3014320 | Bacteria identified in Urethra by Culture | LOINC | TRUE |  | 0.893 | 45,780 |
-| 3017227 | Bacteria identified in Wound deep by Anaerobe culture | LOINC | TRUE |  | 0.893 | 18,330 |
-| 3023764 | Bacteria identified in Specimen by Respiratory culture | LOINC | TRUE |  | 0.892 | 1,460,670 |
-| 3008129 | Bacteria # 2 identified in Wound shallow by Aerobe culture | LOINC | TRUE |  | 0.891 | 0 |
-| 3005745 | Bacteria identified in Blood by Aerobe culture | LOINC | TRUE |  | 0.891 | 69,300 |
-| 3045058 | Bacteria # 3 identified in Specimen by Culture | LOINC | TRUE |  | 0.891 | 149,150 |
-| 3043867 | Bacteria # 8 identified in Specimen by Culture | LOINC | TRUE |  | 0.891 | 0 |
-| 3024362 | Bacteria identified in Dialysis fluid by Culture | LOINC | TRUE |  | 0.890 | 0 |
-| 3016337 | Bacteria # 5 identified in Wound shallow by Aerobe culture | LOINC | TRUE |  | 0.889 | 0 |
-| 3052283 | Bacteria # 7 identified in Wound shallow by Aerobe culture | LOINC | TRUE |  | 0.888 | 0 |
-| 3044420 | Bacteria # 6 identified in Specimen by Culture | LOINC | TRUE |  | 0.888 | 0 |
-| 37020691 | Bacteria identified in Upper respiratory specimen by Aerobe culture | LOINC | TRUE |  | 0.888 | 0 |
-| 3016043 | Bacteria # 4 identified in Wound shallow by Aerobe culture | LOINC | TRUE |  | 0.886 | 0 |
-| 3003392 | Bacteria # 4 identified in Urine by Culture | LOINC | TRUE |  | 0.885 | 8,980 |
-| 1091323 | Fungus identified in Catheter tip by Culture | LOINC | TRUE |  | 0.884 | 0 |
-| 3052875 | Bacteria # 8 identified in Wound shallow by Aerobe culture | LOINC | TRUE |  | 0.883 | 0 |
-| 3011765 | Bacteria # 6 identified in Wound shallow by Aerobe culture | LOINC | TRUE |  | 0.881 | 0 |
-| 1091465 | Bacteria # 2 identified in Catheter tip by Aerobe culture | LOINC | TRUE |  | 0.880 | 0 |
-| 3046484 | Bacteria # 8 identified in Urine by Culture | LOINC | TRUE |  | 0.879 | 0 |
-| 3045335 | Bacteria # 7 identified in Urine by Culture | LOINC | TRUE |  | 0.879 | 0 |
-| 3015506 | Bacteria # 3 identified in Wound shallow by Aerobe culture | LOINC | TRUE |  | 0.878 | 0 |
-| 3003113 | Bacteria # 5 identified in Urine by Culture | LOINC | TRUE |  | 0.878 | 0 |
-| 3005024 | Bacteria # 3 identified in Urine by Culture | LOINC | TRUE |  | 0.877 | 8,980 |
-| 3002013 | Bacteria # 6 identified in Urine by Culture | LOINC | TRUE |  | 0.876 | 0 |
-| 1091909 | Bacteria # 2 identified in Catheter tip by Anaerobe culture | LOINC | TRUE |  | 0.875 | 0 |
-| 1092302 | Bacteria identified in Surgical wound by Culture | LOINC | TRUE |  | 0.871 | 0 |
-| 3000943 | Bacteria # 2 identified in Peritoneal fluid by Culture | LOINC | TRUE |  | 0.870 | 0 |
-| 1469525 | Bacteria identified in Pus by Culture | LOINC | TRUE |  | 0.868 | 0 |
-| 3016528 | Bacteria # 4 identified in Peritoneal fluid by Culture | LOINC | TRUE |  | 0.867 | 0 |
-| 1091623 | Bacteria # 3 identified in Catheter tip by Anaerobe culture | LOINC | TRUE |  | 0.866 | 0 |
-| 1092431 | Bacteria # 3 identified in Catheter tip by Aerobe culture | LOINC | TRUE |  | 0.866 | 0 |
-| 3035734 | Bacteria # 2 identified in Wound deep by Aerobe culture | LOINC | TRUE |  | 0.865 | 0 |
-| 3021618 | Bacteria # 5 identified in Peritoneal fluid by Culture | LOINC | TRUE |  | 0.860 | 0 |
-| 36305689 | Fungus identified in Peritoneal dialysis fluid by Culture | LOINC | TRUE |  | 0.860 | 1,430 |
-| 3010799 | Bacteria # 3 identified in Peritoneal fluid by Culture | LOINC | TRUE |  | 0.860 | 0 |
-| 645405 | Fungus identified in Wound deep by Culture | LOINC | FALSE |  | 0.859 | 0 |
-| 3036247 | Bacteria # 3 identified in Wound deep by Aerobe culture | LOINC | TRUE |  | 0.858 | 0 |
-| 3036465 | Bacteria # 4 identified in Wound deep by Aerobe culture | LOINC | TRUE |  | 0.857 | 0 |
-| 3023050 | Bacteria # 5 identified in Wound deep by Aerobe culture | LOINC | TRUE |  | 0.855 | 0 |
-| 3008582 | Bacteria identified in Aspirate by Aerobe culture | LOINC | TRUE |  | 0.855 | 6,600 |
-| 3027005 | Bacteria identified in Tissue by Aerobe culture | LOINC | TRUE |  | 0.854 | 25,990 |
-| 3013978 | Campylobacter sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.852 | 670,600 |
-| 3028072 | Vibrio sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.847 | 3,650 |
-| 1469672 | Bacteria identified in Pus by Anaerobe culture | LOINC | TRUE |  | 0.843 | 0 |
-| 1259757 | Campylobacter and Salmonella and Shigella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.843 | 0 |
-| 3042645 | Salmonella and Shigella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.842 | 547,870 |
-| 3023470 | Bacteria # 2 identified in Stool by Culture | LOINC | TRUE |  | 0.842 | 0 |
-| 3004716 | Salmonella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.841 | 0 |
-| 3034384 | Amoeba identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.840 | 0 |
-| 3000455 | Bacteria identified in Stool by Anaerobe culture | LOINC | TRUE |  | 0.837 | 0 |
-| 3003776 | Bacteria # 4 identified in Stool by Culture | LOINC | TRUE |  | 0.836 | 0 |
-| 21492393 | Bacteria identified in Implanted device by Culture | LOINC | TRUE |  | 0.833 | 0 |
-| 1091213 | Bacteria identified in Periumbilical by Aerobe culture | LOINC | TRUE |  | 0.831 | 0 |
-| 3012167 | Candida sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.828 | 0 |
-| 3014398 | Bacteria identified in Bone by Aerobe culture | LOINC | TRUE |  | 0.827 | 60,660 |
-| 3012927 | Fungus identified in Stool by Culture | LOINC | TRUE |  | 0.827 | 0 |
-| 3043614 | Bacteria identified in Aspirate by Culture | LOINC | TRUE |  | 0.820 | 55,840 |
-| 3044495 | Bacteria identified in Tissue by Culture | LOINC | TRUE |  | 0.813 | 3,220,380 |
-| 1092208 | Mycobacterium sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.807 | 0 |
-| 1259619 | Campylobacter and Salmonella and Shigella and Yersinia sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.805 | 0 |
-| 645850 | Bacteria identified in Fistula by Culture | LOINC | FALSE |  | 0.798 | 0 |
+| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 1.000 | 0 |
+| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 1.000 | 0 |
+| 3966454 | Gas and electrolytes panel - Venous blood | LOINC | TRUE |  | 1.000 | 0 |
+| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 1.000 | 0 |
+| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 1.000 | 1,655,540 |
+| 3022313 | Gas panel - Capillary blood | LOINC | TRUE |  | 1.000 | 554,540 |
+| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 1.000 | 207,270 |
+| 3005833 | Gas panel - Blood | LOINC | TRUE |  | 1.000 | 404,120 |
+| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.941 | 0 |
+| 3039402 | Gas panel - Mixed venous blood | LOINC | TRUE |  | 0.927 | 0 |
+| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.905 | 0 |
+| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.903 | 0 |
+| 3042095 | Gas panel - Arterial cord blood | LOINC | TRUE |  | 0.891 | 3,770 |
+| 40758360 | Electrolytes panel - Blood | LOINC | TRUE |  | 0.877 | 0 |
+| 3041849 | Gas panel - Venous cord blood | LOINC | TRUE |  | 0.875 | 4,140 |
+| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.868 | 0 |
+| 3022200 | Gas and Carbon monoxide panel - Capillary blood | LOINC | TRUE |  | 0.839 | 0 |
+| 3011090 | Gas panel - Body fluid | LOINC | TRUE |  | 0.823 | 0 |
+| 3023757 | Gas and Carbon monoxide panel - Venous blood | LOINC | TRUE |  | 0.821 | 0 |
+| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.816 | 48,240 |
+| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.804 | 0 |
+| 3044023 | Electrolytes 1998 and Venous pH panel - Serum or Plasma + Blood venous | LOINC | TRUE |  | 0.802 | 0 |
+| 3023227 | Gas and Carbon monoxide panel - Blood | LOINC | TRUE |  | 0.786 | 0 |
+| 3015002 | Electrolytes 3 panel - Urine | LOINC | TRUE |  | 0.752 | 237,680 |
+| 3013885 | Electrolytes 3 panel - Body fluid | LOINC | TRUE |  | 0.749 | 0 |
+| 3965096 | Lactate and pyruvate panel - Serum, Plasma or Blood | LOINC | TRUE |  | 0.734 | 0 |
+| 46235449 | Electrolytes 3 panel - 24 hour Urine | LOINC | TRUE |  | 0.727 | 0 |
+| 40492414 | Measurement of blood gases in mixed venous blood specimen | SNOMED | TRUE |  | 0.721 | 225,280 |
+| 3027995 | Electrolytes 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.721 | 23,910 |
+| 4030799 | Blood gases, capillary measurement | SNOMED | TRUE |  | 0.711 | 7,160 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3484 | bakteeri,viljely1(anaerobi-sekäaerobiviljelysekävärjäys) |  |  | 1174 | 618 | 100% | name | 100 |  |  |  |  |  |  |  |  | Bacteria identified in Specimen by Culture |
-| 3485 | bakteeri,viljely1,syvämärkänäyte(anaerobi+aerobi) |  |  | 1146 | 610 | 100% | name | 100 |  |  | A[362] |  |  |  |  |  | Bacteria identified in Wound.deep by Culture |
-| 3486 | bakteeri,viljely2(aerobiviljely) |  |  | 535 | 366 | 100% | name | 100 |  |  |  |  |  |  |  |  | Bacteria identified in Specimen by Aerobe culture |
-| 3487 | bakteeri,viljely2,pinnallinenmärkänäyte(aerobi) |  |  | 985 | 578 | 100% | name | 100 |  |  | A[371] |  |  |  |  |  | Bacteria identified in Wound.superficial by Aerobe culture |
-| 3488 | ca-baktvi |  |  | 1648 | 1207 | 100% | name | 100 |  |  | A[118] | NEG 20% | Ca-Bakteeri, viljely suonikanyylista |  |  |  | Bacteria identified in Catheter tip by Culture |
-| 3489 | f-baktvi1 |  |  | 33380 | 26722 | 100% | name | 100 |  |  | N[3211];A[200] | NEG 21% | F -Bakteeri, viljely 1 (Salmonella, Shigella, Yersinia, Campylobacter) |  | Feces |  | Bacteria identified in Stool by Organism specific culture |
-| 3490 | f-baktvi2 |  |  | 739 | 656 | 100% | name | 100 |  |  | N[140];A[12] | NEG 1% | F -Bakteeri, viljely 2 (Clostridium difficile, Staphylococcus aureus, candida) |  | Feces |  | Bacteria and Fungi identified in Stool by Organism specific culture |
-| 3491 | f-baktvi3 |  |  | 1454 | 1377 | 100% | name | 100 |  |  | N[111];A[56] | NEG 7% | F -Bakteeri, viljely 3 (viljely 1 + Bacillus cereus, Clostridium perfringens, Staphylococcus aureus) |  | Feces |  | Bacteria identified in Stool by Organism specific culture |
-| 3492 | pd-baktvi |  |  | 980 | 268 | 100% | name | 100 |  |  | N[119];A[81] | NEG 18% | Pd-Bakteeri, viljely peritoneaalidialyysinesteestä |  | Peritoneal dialysis fluid |  | Bacteria identified in Peritoneal dialysis fluid by Culture |
-| 3493 | pu-bakteeri,viljely1(anaerobi+aerobiviljely, |  |  | 1767 | 1009 | 100% | name | 100 |  |  | N[99];A[814] |  |  |  | Pus |  | Bacteria identified in Abscess by Culture |
-| 3494 | pu-bakteeri,viljely1(anaerobi-jaaerobiviljelysekävärjäys) |  |  | 634 | 364 | 100% | name | 100 |  |  |  |  |  |  | Pus |  | Bacteria identified in Abscess by Culture |
-| 3495 | pu-bakteeri,viljely1(punk,kudos,ymsyvät) |  |  | 919 | 556 | 100% | name | 100 |  |  |  | NEG 7% |  |  | Pus |  | Bacteria identified in Wound.deep by Culture |
-| 3496 | pu-bakteeri,viljely2(aerobiviljely) |  |  | 704 | 487 | 100% | name | 100 |  |  |  |  |  |  | Pus |  | Bacteria identified in Abscess by Aerobe culture |
-| 3497 | pu-bakteeri,viljely2(aerobiviljely,pintamärkä) |  |  | 2496 | 1752 | 100% | name | 100 |  |  | N[163];A[643] | NEG <1% |  |  | Pus |  | Bacteria identified in Wound.superficial by Aerobe culture |
-| 3498 | pu-bakteeri,viljely2(pintamärkä,iho,ym) |  |  | 912 | 627 | 100% | name | 100 |  |  |  | NEG 2% |  |  | Pus |  | Bacteria identified in Wound.superficial by Aerobe culture |
-| 3499 | pu-baktvi1 |  |  | 140459 | 67343 | 100% | name | 100 |  |  | N[17244];A[18979] | POS <1%, NEG 5% | Pu-Bakteeri, viljely 1 (anaerobi + aerobiviljely, syvämärkä) |  | Pus |  | Bacteria identified in Wound.deep by Culture |
-| 3500 | pu-baktvi2 |  |  | 102865 | 57148 | 100% | name | 100 |  |  | N[11446];A[19581] | POS <1%, NEG 2% | Pu-Bakteeri, viljely 2 (aerobiviljely, pintamärkä) |  | Pus |  | Bacteria identified in Wound.superficial by Aerobe culture |
-| 3501 | u-bakteeri,viljelytk(suupohja,kuusiokunnat,jik) |  |  | 1415 | 618 | 100% | name | 100 |  |  |  | NEG 8% |  |  | Urine |  | Bacteria identified in Urine by Culture |
+| 3313 | ab-veion |  |  | 1783 | 564 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Electrolytes panel - Arterial blood |
+| 3314 | ab-vekaasl |  |  | 48521 | 10011 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Gas and electrolytes panel - Arterial blood |
+| 3315 | ab-vekaast |  |  | 355 | 273 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Gas panel - Arterial blood |
+| 3316 | ab-vekael3 |  |  | 155 | 73 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Gas and electrolytes panel - Arterial blood |
+| 3317 | ab-vekaion |  |  | 2435 | 1071 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Gas and electrolytes panel - Arterial blood |
+| 3318 | ab-vekapkt |  |  | 1226 | 582 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Gas panel - Arterial blood |
+| 3319 | cb-veion |  |  | 8955 | 4963 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Electrolytes panel - Capillary blood |
+| 3320 | cb-vekaasl |  |  | 314 | 109 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Gas and electrolytes panel - Capillary blood |
+| 3321 | cb-vekacg4 |  |  | 276 | 246 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Gas and lactate panel - Capillary blood |
+| 3322 | cb-vekaos |  |  | 135 | 100 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Gas panel - Capillary blood |
+| 3323 | cb-vekapak |  |  | 3149 | 1982 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Gas panel - Capillary blood |
+| 3324 | cb-vekapkt |  |  | 467 | 276 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  | Gas panel - Capillary blood |
+| 3325 | mb-vekaion |  |  | 2607 | 51 | 100% | name | 100 |  |  |  |  |  |  |  |  | Gas and electrolytes panel - Mixed venous blood |
+| 3326 | vb-veion |  |  | 160 | 50 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Electrolytes panel - Venous blood |
+| 3327 | vb-veionos |  |  | 959 | 712 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Electrolytes panel - Venous blood |
+| 3328 | vb-vekaasl |  |  | 20214 | 6708 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Gas and electrolytes panel - Venous blood |
+| 3329 | vb-vekaast |  |  | 10980 | 4562 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Gas panel - Venous blood |
+| 3330 | vb-vekacg4 |  |  | 929 | 723 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Gas and lactate panel - Venous blood |
+| 3331 | vb-vekaion |  |  | 16754 | 5393 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Gas and electrolytes panel - Venous blood |
+| 3332 | vb-vekalab |  |  | 190 | 112 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Gas panel - Venous blood |
+| 3333 | vb-vekapkt |  |  | 1489 | 752 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  | Gas panel - Venous blood |
+| 3334 | vekapak1 |  |  | 306782 | 25977 | 100% | name | 100 |  |  | N[216700] |  |  |  |  |  | Gas panel - Blood |
+| 3335 | vekapak4 |  |  | 1936 | 51 | 100% | name | 100 |  |  | N[946] |  |  |  |  |  | Gas panel - Blood |
 

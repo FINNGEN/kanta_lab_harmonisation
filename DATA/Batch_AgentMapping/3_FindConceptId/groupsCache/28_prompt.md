@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,272 +142,277 @@ Here is group 28.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3025662 | Manual Differential panel - Blood | LOINC | TRUE |  | 1.000 | 3,594,510 |
-| 3013869 | Basophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 164,852,120 |
-| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 169,163,810 |
-| 3042299 | inFLIXimab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 14,130 |
-| 3018204 | Influenza virus A Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 1.000 | 30,730 |
-| 3013622 | Influenza virus B Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 1.000 | 11,600 |
-| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 1.000 | 0 |
-| 40758594 | Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 99,910 |
-| 3030120 | Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 96,550 |
-| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 72,776,170 |
-| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
-| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 1.000 | 220,360 |
-| 3037511 | Lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 184,384,600 |
-| 3011948 | Monocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 162,710,420 |
-| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 143,776,910 |
-| 3008342 | Neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 142,440,150 |
-| 43055457 | inFLIXimab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.978 | 8,210 |
-| 645278 | Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.977 | 0 |
-| 646255 | Influenza virus A H1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.973 | 0 |
-| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 13,580 |
-| 3011688 | Influenza virus B Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.970 | 34,030 |
-| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.970 | 1,518,890 |
-| 40761091 | Influenza virus A H2 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
-| 3030001 | Influenza virus A+B Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.966 | 0 |
-| 3028459 | Influenza virus A Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.965 | 19,620 |
-| 1988089 | Influenza virus A N1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 0 |
-| 3032731 | Influenza virus A H3 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.962 | 97,640 |
-| 3044938 | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 704,380 |
-| 37020197 | Influenza virus A H1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 40763592 | Influenza virus A H1+H3+B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 0 |
-| 1091372 | Adenovirus DNA [Presence] in Specimen | LOINC | TRUE |  | 0.958 | 0 |
-| 3036107 | Influenza virus A H5 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 36305253 | inFLIXimab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.956 | 0 |
-| 36660200 | Influenza virus A H1 2009 pandemic RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
-| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.955 | 4,637,190 |
-| 40763479 | Parainfluenza virus 4 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.955 | 0 |
-| 3966116 | Influenza virus A H1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.954 | 0 |
-| 3013149 | Basophils+Eosinophils+Monocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.952 | 55,060 |
-| 3009797 | Basophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.952 | 16,728,500 |
-| 3003740 | Influenza virus B Ag [Presence] in Specimen | LOINC | TRUE |  | 0.951 | 165,960 |
-| 3022407 | Monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.948 | 9,813,340 |
-| 1092044 | Influenza virus A RNA [Presence] in Specimen | LOINC | TRUE |  | 0.947 | 0 |
-| 21492989 | Influenza virus B Ag [Presence] in Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.946 | 84,980 |
-| 3040533 | Influenza virus B Ab [Units/volume] in Serum by Complement fixation | LOINC | TRUE | 10*3.[arb'U]/L | 0.945 | 0 |
-| 36031949 | Influenza virus A and B and SARS-CoV+SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.944 | 0 |
-| 46236738 | Influenza virus A H1 2009 pandemic RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.942 | 71,450 |
-| 3047101 | Adenovirus Ab [Presence] in Specimen | LOINC | TRUE |  | 0.939 | 4,190 |
-| 3003330 | Adenovirus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.939 | 0 |
-| 36033643 | Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.939 | 0 |
-| 21492988 | Influenza virus A Ag [Presence] in Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.938 | 42,890 |
-| 3041479 | Influenza virus A Ab [Units/volume] in Serum by Complement fixation | LOINC | TRUE | 10*3.[arb'U]/L | 0.936 | 0 |
-| 3002523 | Influenza virus A Ag [Presence] in Specimen | LOINC | TRUE |  | 0.935 | 48,790 |
-| 1259853 | Infliximab and Infliximab Ab Panel - Serum or Plasma | LOINC | TRUE |  | 0.934 | 0 |
-| 1617384 | Influenza virus types A and B and subtypes RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 0 |
-| 3012646 | Influenza virus A+B Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.933 | 3,750 |
-| 3044700 | Influenza virus B Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.933 | 0 |
-| 3024400 | Influenza virus A Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.932 | 749,210 |
-| 646531 | Influenza virus A and Influenza virus B and SARS coronavirus 2 and Respiratory syncytial virus Ag panel - Nose by Rapid immunoassay | LOINC | FALSE |  | 0.931 | 0 |
-| 3013704 | Influenza virus B Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.931 | 591,390 |
-| 36304486 | inFLIXimab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.931 | 0 |
-| 40758595 | Influenza virus A H1 2009 pandemic RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 14,210 |
-| 1091603 | Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.929 | 0 |
-| 3027368 | Neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.927 | 1,878,280 |
-| 3045315 | Influenza virus A Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.925 | 0 |
-| 21493334 | Influenza virus A H1 2009 pandemic RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.925 | 82,640 |
-| 3033622 | Lymphocytes/Leukocytes in Specimen by Automated count | LOINC | TRUE | % | 0.920 | 353,140 |
-| 3006504 | Eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 0.920 | 267,035,210 |
-| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.919 | 3,885,950 |
-| 3011980 | Influenza virus C Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.918 | 0 |
-| 21492987 | Influenza virus A and B Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.917 | 1,550 |
-| 3038058 | Lymphocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.917 | 5,701,050 |
-| 3019069 | Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.913 | 276,690,310 |
-| 3966519 | Influenza virus A H1 2009 pandemic RNA [Presence] in Throat by NAA with non-probe detection | LOINC | TRUE |  | 0.912 | 0 |
-| 3043038 | Influenza virus B Ag [Presence] in Bronchial specimen | LOINC | TRUE |  | 0.912 | 0 |
-| 42528606 | Influenza virus A and B and H1 2009 pandemic RNA [Identifier] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.912 | 0 |
-| 37020181 | Influenza virus types A and B panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.911 | 0 |
-| 40765199 | Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.911 | 54,600 |
-| 3000500 | Influenza virus A Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.910 | 0 |
-| 3002853 | Influenza virus B Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.910 | 52,180 |
-| 3022096 | Basophils/Leukocytes in Blood | LOINC | TRUE | % | 0.910 | 262,177,290 |
-| 3039228 | Parainfluenza virus 4 Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.907 | 0 |
-| 1092430 | Influenza virus A H1 RNA [Presence] in Specimen | LOINC | TRUE |  | 0.907 | 0 |
-| 3024574 | Basophils/Leukocytes in Specimen by Manual count | LOINC | TRUE | % | 0.906 | 1,900 |
-| 3010064 | Influenza virus A+B Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.906 | 18,110 |
-| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.906 | 278,180,760 |
-| 3024891 | Influenza virus A+B Ag [Presence] in Specimen | LOINC | TRUE |  | 0.905 | 1,801,930 |
-| 40757371 | Influenza virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.905 | 0 |
-| 3008839 | Basophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.904 | 17,330 |
-| 3005117 | Influenza virus A Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.903 | 26,830 |
-| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.902 | 80,500 |
-| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.901 | 282,512,310 |
-| 3018055 | Influenza virus B Ab [Titer] in Serum by Complement fixation --1st specimen | LOINC | TRUE | 1 | 0.900 | 0 |
-| 3010557 | Basophils+Eosinophils+Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.900 | 150,000 |
-| 3043362 | Influenza virus B Ag [Presence] in Nasopharynx by Immunoassay | LOINC | TRUE |  | 0.899 | 41,290 |
-| 1092022 | Parainfluenza virus 4 RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.899 | 0 |
-| 3034531 | Granulocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.899 | 26,001,190 |
-| 43054990 | Influenza virus A and B Ag [Identifier] in Specimen by Rapid immunoassay | LOINC | TRUE |  | 0.898 | 11,360 |
-| 3046524 | Influenza virus A Ag [Presence] in Nasopharynx by Immunoassay | LOINC | TRUE |  | 0.897 | 59,320 |
-| 21494892 | Influenza virus types A and B and subtypes RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.896 | 0 |
-| 3009640 | Influenza virus A Ab [Titer] in Serum by Complement fixation --1st specimen | LOINC | TRUE | 1 | 0.894 | 0 |
-| 3008529 | Influenza virus B Ab [Titer] in Serum by Complement fixation --2nd specimen | LOINC | TRUE | 1 | 0.893 | 0 |
-| 3025611 | Influenza virus A+B Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.893 | 0 |
-| 3012817 | Influenza virus A+B+C Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.893 | 0 |
-| 3048627 | Influenza virus B [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.892 | 5,880 |
-| 3024940 | Influenza virus B Ag [Presence] in Throat by Immunoassay | LOINC | TRUE |  | 0.892 | 12,680 |
-| 3004411 | Monocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.892 | 79,190 |
-| 3030740 | Influenza virus B Ab [Titer] in Serum by Hemagglutination inhibition | LOINC | TRUE | 1 | 0.891 | 0 |
-| 3042756 | Influenza virus B Ag [Presence] in Bronchial specimen by Immunofluorescence | LOINC | TRUE |  | 0.890 | 0 |
-| 3048504 | Influenza virus A and B RNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.890 | 33,810 |
-| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.889 | 3,940 |
-| 36304096 | Influenza virus types A and B panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.889 | 0 |
-| 3047276 | Influenza virus A Ag [Presence] in Bronchial specimen | LOINC | TRUE |  | 0.889 | 0 |
-| 3009923 | Basophils/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.887 | 8,390 |
-| 3048858 | Influenza virus A [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.887 | 5,980 |
-| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
-| 3038297 | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 328,080 |
-| 3014886 | Neutrophils [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.887 | 0 |
-| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.885 | 213,920,280 |
-| 3012608 | Segmented neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.885 | 7,427,620 |
-| 3046253 | Influenza virus B Ag [Presence] in Nose by Immunoassay | LOINC | TRUE |  | 0.883 | 10,920 |
-| 3011136 | Eosinophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.882 | 7,070 |
-| 40770420 | Parainfluenza virus 4b RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
-| 3021578 | Parainfluenza virus 2 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.881 | 113,860 |
-| 3002272 | Eosinophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.881 | 1,650 |
-| 3011647 | Adenovirus Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.878 | 0 |
-| 3019947 | Neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.878 | 108,200 |
-| 1092136 | Influenza virus B RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.878 | 0 |
-| 40757372 | Influenza virus B Ag [Presence] in Isolate | LOINC | TRUE |  | 0.878 | 0 |
-| 3002030 | Lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.877 | 280,827,340 |
-| 645902 | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.877 | 0 |
-| 3005880 | Parainfluenza virus 3 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.876 | 113,860 |
-| 40758225 | Adenovirus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.875 | 17,060 |
-| 3038288 | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.875 | 706,020 |
-| 3010464 | Parainfluenza virus 1 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.875 | 113,860 |
-| 40770419 | Parainfluenza virus 4a RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.874 | 0 |
-| 3011185 | Granulocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.874 | 19,828,660 |
-| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.874 | 0 |
-| 3022055 | Basophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.873 | 9,500 |
-| 3016970 | Eosinophils/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.872 | 221,780 |
-| 1175556 | inFLIXimab Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.871 | 2,490 |
-| 3021453 | Eosinophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.871 | 1,803,510 |
-| 3005940 | Basophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.870 | 2,500 |
-| 3023444 | Influenza virus A+B+C Ag [Presence] in Specimen | LOINC | TRUE |  | 0.870 | 0 |
-| 3002521 | Monocytes/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.869 | 0 |
-| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.869 | 2,160 |
-| 3019402 | Monocytes Abnormal/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.869 | 0 |
-| 3013950 | Basophils+Eosinophils+Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.869 | 55,330 |
-| 3013942 | Lymphocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.868 | 11,050 |
-| 3020161 | Adenovirus Ag [Presence] in Conjunctival specimen | LOINC | TRUE |  | 0.867 | 0 |
-| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.867 | 0 |
-| 3030357 | Immature monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.866 | 0 |
-| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.865 | 30,113,660 |
-| 3013429 | Basophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.865 | 140,363,950 |
-| 3010332 | Basophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.864 | 0 |
-| 3001465 | Band form neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.863 | 325,080 |
-| 3011429 | Monocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.863 | 10,660 |
-| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.863 | 1,380 |
-| 3031368 | Variant lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.862 | 287,160 |
-| 3016845 | Adenovirus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.859 | 325,780 |
-| 3003611 | Monocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.859 | 67,380 |
-| 3046663 | Adenovirus Ag [Presence] in Genital specimen | LOINC | TRUE |  | 0.858 | 0 |
-| 3020393 | Adenovirus Ag [Presence] in Stool | LOINC | TRUE |  | 0.856 | 13,390 |
-| 3003540 | Lymphocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.856 | 88,370 |
-| 43055369 | Neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.854 | 5,500 |
-| 3014528 | Neutrophils [#/volume] in Pleural fluid by Automated count | LOINC | TRUE | 10*9/L | 0.851 | 0 |
-| 3041623 | Adenovirus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.850 | 722,170 |
-| 3028108 | Segmented neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.844 | 10,781,090 |
-| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.835 | 3,020 |
-| 3035839 | Band form neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.835 | 325,230 |
-| 3004327 | Lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.832 | 158,057,640 |
-| 3028895 | Lymphoblasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.830 | 1,750 |
-| 44786774 | Adalimumab [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.829 | 10,020 |
-| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.826 | 0 |
-| 3039326 | INR in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | 1 | 0.823 | 0 |
-| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.822 | 192,170 |
-| 36304617 | Golimumab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | mg/L | 0.818 | 0 |
-| 3038102 | aPTT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.818 | 702,620 |
-| 37160342 | Infliximab mass concentration in serum | SNOMED | TRUE |  | 0.817 | 0 |
-| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.816 | 613,875,770 |
-| 3005836 | Basophils+Eosinophils+Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.810 | 150,000 |
-| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.809 | 684,850 |
-| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.804 | 795,060 |
-| 36306063 | Golimumab Ab [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.802 | 0 |
-| 44786773 | Adalimumab Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.798 | 7,420 |
-| 3016407 | Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | mg/L | 0.798 | 7,649,810 |
-| 40758530 | Warfarin tracking panel - Platelet poor plasma | LOINC | TRUE |  | 0.796 | 0 |
-| 1616701 | Thrombin generation test panel - Platelet poor plasma | LOINC | TRUE |  | 0.784 | 0 |
-| 3031305 | aPTT panel - Platelet poor plasma | LOINC | TRUE |  | 0.783 | 497,440 |
-| 3031705 | Inflammatory bowel disease Ab panel - Serum | LOINC | TRUE |  | 0.780 | 1,120 |
-| 1989156 | Adalimumab and Adalimumab Ab panel - Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.779 | 0 |
-| 3045509 | PT and aPTT panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.770 | 160,480 |
-| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
-| 1001553 | PT mixing study panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.767 | 0 |
-| 44787056 | Differential panel - Cord blood | LOINC | TRUE |  | 0.757 | 0 |
-| 3965476 | Ustekinumab and Ustekinumab Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.757 | 0 |
-| 40762152 | Inflammatory bowel disease Ab 7 panel - Serum | LOINC | TRUE |  | 0.755 | 0 |
-| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
-| 3037799 | Differential panel - Body fluid | LOINC | TRUE |  | 0.753 | 33,030 |
-| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.753 | 237,200 |
-| 1617375 | aPTT mixing study panel - Platelet poor plasma | LOINC | TRUE |  | 0.744 | 0 |
-| 1091638 | Risankizumab Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.743 | 0 |
-| 3045501 | PT panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.740 | 1,195,980 |
-| 37395370 | Serum infliximab antibody concentration | SNOMED | TRUE |  | 0.737 | 0 |
-| 3048268 | PT and aPTT and Fibrinogen panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.736 | 0 |
-| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.730 | 0 |
-| 3965382 | Torch Ab.IgG panel - Serum | LOINC | TRUE |  | 0.728 | 0 |
-| 3034859 | Tissue transglutaminase Ab panel - Serum | LOINC | TRUE |  | 0.726 | 10,660 |
-| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
-| 3030494 | Manual differential performed [Presence] in Blood | LOINC | TRUE |  | 0.719 | 765,700 |
-| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.714 | 1,890 |
-| 3051861 | Differential panel - Bone marrow | LOINC | TRUE |  | 0.713 | 3,040 |
-| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
-| 3021223 | Hemogram without Platelets and with Manual Differential panel - Blood | LOINC | TRUE |  | 0.711 | 142,340 |
-| 3041830 | Prothrombin time (PT) PIVKA sensitive actual/normal in Capillary blood by Coagulation assay | LOINC | TRUE | % | 0.699 | 0 |
-| 3042392 | Prothrombin time (PT) PIVKA insensitive actual/normal in Capillary blood by Coagulation assay | LOINC | TRUE | % | 0.698 | 0 |
-| 21493275 | Clotting time of Capillary blood by Sukharev method | LOINC | TRUE | min | 0.683 | 0 |
+| 3006093 | Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,446,550 |
+| 36659909 | DPYD gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 1.000 | 0 |
+| 1001873 | DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 1.000 | 0 |
+| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 1.000 | 361,155,380 |
+| 40757578 | FLT3 gene targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 1.000 | 1,840 |
+| 3025156 | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain | LOINC | TRUE |  | 1.000 | 17,230 |
+| 3035004 | Microscopic observation [Identifier] in Urine by Cyto stain | LOINC | TRUE |  | 1.000 | 12,620 |
+| 3037060 | TPMT gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 1.000 | 9,200 |
+| 3023328 | Complement C3d [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.990 | 0 |
+| 1092096 | Chlamydia trachomatis L1 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.971 | 0 |
+| 3024421 | Chlamydia trachomatis DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.967 | 70,120 |
+| 1091948 | Chlamydia trachomatis L3 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 0 |
+| 3051893 | Chlamydia trachomatis L2 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
+| 3025991 | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain Narrative | LOINC | TRUE |  | 0.955 | 47,800 |
+| 1002341 | TPMT gene and NUDT15 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.955 | 0 |
+| 3029984 | BRCA1+BRCA2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.953 | 3,380 |
+| 3025378 | Microscopic observation [Identifier] in Cervix by Cyto stain | LOINC | TRUE |  | 0.952 | 2,280,550 |
+| 1259990 | TP53 gene full mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.951 | 0 |
+| 3034878 | Chlamydia sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.946 | 14,480 |
+| 3004275 | Chlamydia trachomatis DNA [Presence] in Conjunctival specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
+| 3049135 | FLT3 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.940 | 1,200 |
+| 40761064 | DPYD2A gene targeted mutation analysis [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.938 | 0 |
+| 3020200 | Chlamydia trachomatis DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.931 | 206,130 |
+| 42528716 | CALR gene exon 9 full mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.929 | 0 |
+| 3049703 | Chlamydia trachomatis DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.928 | 2,700 |
+| 3018006 | Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep | LOINC | TRUE |  | 0.928 | 2,172,990 |
+| 3036736 | Chlamydia trachomatis+Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.925 | 32,420 |
+| 40758733 | Microscopic observation [Identifier] in Endometrium by Cyto stain | LOINC | TRUE |  | 0.918 | 0 |
+| 3011173 | Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.918 | 49,040 |
+| 3035330 | Microscopic observation [Identifier] in Cervix by Other stain | LOINC | TRUE |  | 0.914 | 17,760 |
+| 3049840 | Microscopic observation [Identifier] in Endocervical brush by Cyto stain | LOINC | TRUE |  | 0.908 | 0 |
+| 3019701 | Microscopic observation [Identifier] in Lymph node fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.907 | 0 |
+| 36660362 | BRCA1+BRCA2 gene deletion+duplication and full mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.903 | 39,790 |
+| 3036910 | Microscopic observation [Identifier] in Tissue by Trichrome stain | LOINC | TRUE |  | 0.902 | 0 |
+| 3035792 | Gene XXX targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.901 | 5,740 |
+| 3044283 | MT-TK gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.901 | 0 |
+| 3022667 | Microscopic observation [Identifier] in Cervix by Wet preparation | LOINC | TRUE |  | 0.899 | 0 |
+| 3006864 | Microscopic observation [Identifier] in Tissue by Tetrachrome stain | LOINC | TRUE |  | 0.899 | 0 |
+| 3052926 | Gene mutations tested for [#] in Blood or Tissue by Molecular genetics method | LOINC | TRUE | 1 | 0.897 | 2,220 |
+| 3012055 | Complement C4d [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.896 | 0 |
+| 3014979 | Microscopic observation [Identifier] in Tissue by Wet preparation | LOINC | TRUE |  | 0.896 | 0 |
+| 3021269 | Microscopic observation [Identifier] in Tissue by Other stain | LOINC | TRUE |  | 0.896 | 0 |
+| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.896 | 1,963,280 |
+| 3001977 | Microscopic observation [Identifier] in Tissue by Hematoxylin-eosin-Mayers progressive stain | LOINC | TRUE |  | 0.895 | 0 |
+| 3024198 | Microscopic observation [Identifier] in Tissue by Giemsa stain | LOINC | TRUE |  | 0.891 | 0 |
+| 21492350 | BRCA1 gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.891 | 0 |
+| 21493201 | MYD88 gene p.Leu265Pro targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.891 | 0 |
+| 3037855 | Complement C3 fragment [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.888 | 0 |
+| 3017281 | Microscopic observation [Identifier] in Tissue by Electron microscopy thin sectiion | LOINC | TRUE |  | 0.887 | 0 |
+| 1091136 | Microscopic observation [Identifier] in Specimen | LOINC | TRUE |  | 0.887 | 0 |
+| 1091494 | Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep.computer assisted | LOINC | TRUE |  | 0.887 | 0 |
+| 3026439 | Microscopic observation [Identifier] in Tissue by Cyto stain | LOINC | TRUE |  | 0.887 | 0 |
+| 40758330 | KIT gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.885 | 1,340 |
+| 3016825 | Microscopic observation [Identifier] in Body fluid by Cyto stain | LOINC | TRUE |  | 0.885 | 2,530 |
+| 21492351 | BRCA2 gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.885 | 0 |
+| 1176003 | Microscopic observation [Identifier] in Skin by Gram stain | LOINC | TRUE |  | 0.884 | 0 |
+| 3036128 | AR gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.883 | 0 |
+| 3002208 | Microscopic observation [Identifier] in Prostate fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.882 | 0 |
+| 36660126 | TP53 gene deletion+duplication and full mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.882 | 0 |
+| 40766184 | TPMT gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.881 | 0 |
+| 3001529 | Microscopic observation [Identifier] in Cervix by Gram stain | LOINC | TRUE |  | 0.881 | 179,440 |
+| 3021339 | Microscopic observation [Identifier] in Tissue by Wright Giemsa stain | LOINC | TRUE |  | 0.881 | 0 |
+| 3018559 | Microscopic observation [Identifier] in Buccal smear by Cyto stain | LOINC | TRUE |  | 0.880 | 0 |
+| 3050931 | Microscopic observation [Identifier] in Endometrium by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.879 | 0 |
+| 42528663 | IVD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.878 | 3,480 |
+| 21494286 | MPI gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.877 | 0 |
+| 36660327 | Microscopic observation [Identifier] in Skin by Acid fast stain | LOINC | TRUE |  | 0.875 | 0 |
+| 3000130 | Microscopic observation [Identifier] in Cervix by KOH preparation | LOINC | TRUE |  | 0.875 | 0 |
+| 3042486 | TH gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.874 | 0 |
+| 3044197 | NEB gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.873 | 3,990 |
+| 3025986 | Microscopic observation [Identifier] in Specimen by Cyto stain | LOINC | TRUE |  | 0.872 | 43,000 |
+| 3012512 | Microscopic observation [Identifier] in Sputum by Cyto stain | LOINC | TRUE |  | 0.872 | 0 |
+| 3037063 | GBA gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.871 | 0 |
+| 3019634 | Microscopic observation [Identifier] in Tissue by Wright stain | LOINC | TRUE |  | 0.870 | 0 |
+| 3004240 | Microscopic observation [Identifier] in Tissue by Supravital stain | LOINC | TRUE |  | 0.870 | 0 |
+| 3007738 | Microscopic observation [Identifier] in Breast fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.869 | 0 |
+| 3052934 | PTEN gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.868 | 0 |
+| 3030547 | TSC gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.868 | 0 |
+| 36305844 | Microscopic observation [Identifier] in Cervix by Acid fast stain | LOINC | TRUE |  | 0.868 | 0 |
+| 3019847 | Complement C3b-C4b receptor [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.866 | 0 |
+| 1616323 | Hereditary breast and gynecologic cancer multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.865 | 0 |
+| 3016717 | Microscopic observation [Identifier] in Tissue by Steiner stain | LOINC | TRUE |  | 0.864 | 0 |
+| 40763093 | PIK3CA gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.864 | 0 |
+| 1259496 | DPYD gene.c.2846A>T [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.863 | 0 |
+| 21494281 | TPP1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.861 | 3,480 |
+| 1616537 | Hereditary cancer multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.860 | 0 |
+| 3040034 | Microscopic observation [Identifier] in Urine by Wright stain | LOINC | TRUE |  | 0.860 | 0 |
+| 3036449 | Gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.860 | 19,240 |
+| 1761762 | PALB2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.858 | 0 |
+| 3032512 | TPMT gene c.460G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.856 | 0 |
+| 1091265 | DPYD gene.c.1236G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.855 | 0 |
+| 3038224 | Microscopic observation [Identifier] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.854 | 15,257,480 |
+| 1259714 | DPYD gene.c.1679T>G [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.853 | 0 |
+| 3022001 | Microscopic observation [Identifier] in Skin by KOH preparation | LOINC | TRUE |  | 0.853 | 3,220 |
+| 1259589 | DPYD gene.c.1905+1G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.853 | 0 |
+| 3049410 | CYP2D6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.853 | 2,060 |
+| 3033354 | Complement C3d [Entitic number] in Red Blood Cells | LOINC | TRUE |  | 0.853 | 0 |
+| 3023360 | Microscopic observation [Identifier] in Stool by Trichrome stain | LOINC | TRUE |  | 0.851 | 81,430 |
+| 36032206 | TERT gene promotor region targeted mutation analysis in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.851 | 0 |
+| 42527977 | FLT3 gene internal tandem duplication [Presence] in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.850 | 0 |
+| 3966043 | MTTP gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.850 | 0 |
+| 46234924 | PDHA1 gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.849 | 0 |
+| 3002832 | BRCA1 gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.847 | 3,300 |
+| 3003745 | Microscopic observation [Identifier] in Urine by Gram stain | LOINC | TRUE |  | 0.847 | 545,280 |
+| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.847 | 0 |
+| 3035351 | Complement+Immunoglobulin [Presence] in Red Blood Cells | LOINC | TRUE |  | 0.845 | 20,820 |
+| 40762134 | BRCA1+BRCA2 gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.845 | 3,200 |
+| 3033015 | TPMT gene c.238G>C [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.844 | 0 |
+| 3048514 | TGFBR1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.844 | 0 |
+| 1092341 | POLE targeted gene mutation analysis in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.844 | 0 |
+| 3020068 | Microscopic observation [Identifier] in Duodenal fluid by Trichrome stain | LOINC | TRUE |  | 0.843 | 0 |
+| 3049254 | BRCA2 gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.842 | 3,420 |
+| 44786665 | CYP3A4 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.842 | 3,940 |
+| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.839 | 11,134,140 |
+| 3051963 | DYS gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.839 | 0 |
+| 3030112 | TPMT gene c.719A>G [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.838 | 0 |
+| 3048498 | TGFBR2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.837 | 0 |
+| 3047679 | PEO gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.836 | 0 |
+| 40758729 | Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain | LOINC | TRUE |  | 0.835 | 0 |
+| 1091504 | H3C14 gene targeted mutation analysis in Tissue by Molecular genetics method | LOINC | TRUE |  | 0.835 | 0 |
+| 3029661 | DMD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.834 | 0 |
+| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.834 | 0 |
+| 3032949 | MTM1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.834 | 0 |
+| 645338 | Gene mutations present/reference genome sequence in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.834 | 0 |
+| 3050912 | CILD2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.832 | 0 |
+| 3026719 | Microscopic observation [Identifier] in Skin by Tzanck smear | LOINC | TRUE |  | 0.831 | 1,020 |
+| 21493137 | IVD gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.830 | 0 |
+| 21494669 | JAK2 gene exon 12 targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.828 | 18,000 |
+| 3037998 | Microscopic observation [Identifier] in Specimen by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.827 | 0 |
+| 36660630 | DNM2 gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.827 | 0 |
+| 21494671 | JAK2 gene exon 14 targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.825 | 0 |
+| 3035461 | Microscopic observation [Identifier] in Duodenal fluid by Wet preparation | LOINC | TRUE |  | 0.824 | 0 |
+| 21494303 | SLC17A5 gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.824 | 3,480 |
+| 645603 | Microscopic observation [Identifier] in Lymph node by Acid fast stain.Kinyoun modified | LOINC | FALSE |  | 0.823 | 0 |
+| 45770652 | CALR (calreticulin) targeted genetic test | SNOMED | TRUE |  | 0.823 | 0 |
+| 43533999 | Cancer related multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.823 | 2,080 |
+| 36203728 | Whole exome sequence analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.822 | 0 |
+| 40758429 | JAK2 gene exon 12 targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.822 | 21,690 |
+| 36660494 | NDRG1 gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.821 | 0 |
+| 3048870 | JAK2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.820 | 82,490 |
+| 21494670 | JAK2 gene exon 14 targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.820 | 0 |
+| 3001952 | Microscopic observation [Identifier] in Stool by Wet preparation | LOINC | TRUE |  | 0.820 | 5,800 |
+| 3035309 | COL3A1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.819 | 0 |
+| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.818 | 18,125,380 |
+| 3017672 | Microscopic observation [Identifier] in Gastric fluid by Cyto stain | LOINC | TRUE |  | 0.818 | 0 |
+| 36031976 | ABCD1 gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.817 | 0 |
+| 36660019 | SLC25A20 gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.817 | 0 |
+| 3001426 | Microscopic observation [Identifier] in Stool by Gram stain | LOINC | TRUE |  | 0.817 | 9,920 |
+| 3018156 | Microscopic observation [Identifier] in Specimen by Trichrome stain | LOINC | TRUE |  | 0.816 | 0 |
+| 40758430 | JAK2 gene exon 13 targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.816 | 11,900 |
+| 3036843 | Microscopic observation [Identifier] in Soft tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.812 | 0 |
+| 40758895 | Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.811 | 2,280 |
+| 3025056 | Microscopic observation [Identifier] in Gastric fluid by Acid fast stain | LOINC | TRUE |  | 0.811 | 0 |
+| 40763545 | LCA gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.811 | 0 |
+| 21492353 | FLT3 gene internal tandem duplication [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.811 | 1,290 |
+| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.811 | 5,390,340 |
+| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.810 | 39,847,170 |
+| 3011798 | Microscopic observation [Identifier] in Tissue by Mucicarmine stain | LOINC | TRUE |  | 0.808 | 0 |
+| 46237016 | CALR gene exon 9 mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.806 | 20,670 |
+| 3050276 | COL5A1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.806 | 0 |
+| 3014500 | Microscopic observation [Identifier] in Deep tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.806 | 0 |
+| 3035975 | Microscopic observation [Identifier] in Neck mass fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.805 | 0 |
+| 3006413 | Microscopic observation [Identifier] in Nipple discharge by Cyto stain | LOINC | TRUE |  | 0.804 | 0 |
+| 3966084 | RTEL1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.804 | 0 |
+| 40759592 | Direct antiglobulin test.complement C3c specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.803 | 0 |
+| 3001939 | NB gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.802 | 0 |
+| 3036801 | Microscopic observation [Identifier] in Tissue by Periodic acid-Schiff stain with diatase digestion | LOINC | TRUE |  | 0.801 | 0 |
+| 3034502 | CBS gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.801 | 0 |
+| 43055147 | FLT3 gene.p.Asp835+Ile836 mutations [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.800 | 0 |
+| 1259855 | MET gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.800 | 0 |
+| 3047891 | FGFR2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.800 | 0 |
+| 3004993 | Microscopic observation [Identifier] in Superficial tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.798 | 0 |
+| 40757581 | CYP2C9 and VKORC1 panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.798 | 0 |
+| 3039049 | Pharmacogenetic DNA analysis panel | LOINC | TRUE |  | 0.798 | 1,650 |
+| 40762049 | Direct antiglobulin test.complement C3b+C4d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.797 | 6,500 |
+| 37019932 | FLT3 gene p.Asp835 mutations [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.797 | 0 |
+| 36031843 | Gene XXX mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.796 | 0 |
+| 3020521 | Microscopic observation [Identifier] in Tissue by Periodic acid-Schiff stain | LOINC | TRUE |  | 0.794 | 0 |
+| 43534060 | CYP2D6 gene and CYP2C19 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.792 | 0 |
+| 3025451 | HP gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.791 | 0 |
+| 40757541 | Direct antiglobulin test.complement C3 specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.790 | 18,900 |
+| 1617545 | FLT3 gene.p.Asp835+Ile836 mutations/Normal in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.789 | 0 |
+| 1259680 | KIT gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.787 | 0 |
+| 19643394 | FLT3 gene rearrangement measurement | OMOP Genomic | FALSE |  | 0.786 | 0 |
+| 37019966 | CSF3R gene exons 14 and 17 targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.786 | 9,870 |
+| 648345 | JAK2 gene.p.Val617Phe mutant/Normal in Specimen by Molecular genetics method | LOINC | FALSE |  | 0.784 | 0 |
+| 21492686 | Pharmacogenomic analysis basic associated observations panel - Blood or Tissue | LOINC | TRUE |  | 0.783 | 0 |
+| 21493868 | CYP3A4 and CYP3A5 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.782 | 0 |
+| 3043405 | Microscopic observation [Identifier] in Specimen by Non-gynecological cytology method | LOINC | TRUE |  | 0.781 | 10,840 |
+| 21493179 | Pharmacogenomics result panel | LOINC | TRUE |  | 0.780 | 0 |
+| 3005580 | BRCA1 gene.c.185 del AG [presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.780 | 0 |
+| 3038346 | JAK2 gene.p.Val617Phe mutant/Normal in Blood or Tissue by Molecular genetics method | LOINC | TRUE | % | 0.779 | 9,670 |
+| 40760960 | Microscopic observation [Identifier] in Urethra by Wet preparation | LOINC | TRUE |  | 0.778 | 0 |
+| 3020271 | Microscopic observation [Identifier] in Pelvis fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.778 | 0 |
+| 40766152 | JAK2 gene exon 12 mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.778 | 4,100 |
+| 3017155 | Microscopic observation [Identifier] in Specimen by Iron hematoxylin stain | LOINC | TRUE |  | 0.777 | 0 |
+| 1616848 | MYD88 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.776 | 0 |
+| 36303968 | JAK2 gene.p.Val617Phe mutant/Normal in Bone marrow by Molecular genetics method | LOINC | TRUE | % | 0.774 | 0 |
+| 3051704 | Genechip kit panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.773 | 0 |
+| 3023376 | Microscopic observation [Identifier] in Tissue by Hematoxylin-eosin-Harris regressive stain | LOINC | TRUE |  | 0.773 | 0 |
+| 3000360 | BRCA1 gene c.5382insC [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.766 | 0 |
+| 1002327 | Warfarin response genotype panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.765 | 0 |
+| 46235747 | MBL2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.763 | 0 |
+| 4281085 | Red cell distribution width determination | SNOMED | TRUE |  | 0.761 | 59,584,140 |
+| 36659869 | Psychotropic medication pharmacogenomic analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.760 | 0 |
+| 3049122 | Sequencing methodology panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.760 | 0 |
+| 36203729 | Whole genome sequence analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.755 | 0 |
+| 36659935 | BTD gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.753 | 0 |
+| 40763549 | MAP2K1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.748 | 0 |
+| 40763540 | MED12 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.748 | 0 |
+| 36659712 | Whole mRNA transcriptome sequence analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.747 | 0 |
+| 3034608 | Chronic lymphocytic leukemia gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.743 | 9,670 |
+| 36659680 | SBF2 gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.730 | 0 |
+| 46236291 | ENG gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.725 | 0 |
+| 3050032 | Hemoglobin distribution width [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.721 | 2,795,540 |
+| 36660470 | GBA gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.719 | 0 |
+| 46235726 | HEXB gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.718 | 0 |
+| 36304306 | HBA1 and HBA2 gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.717 | 0 |
+| 46235730 | HEXA gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.716 | 0 |
+| 46236845 | TFB1M gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.714 | 0 |
+| 46234908 | INS gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.712 | 0 |
+| 36660050 | BPGM gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.711 | 0 |
+| 1989558 | ASXL1 gene exon 13 full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.711 | 0 |
+| 3965027 | Copy number variation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.710 | 0 |
+| 46235075 | TYROBP gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.676 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1246 | -infabnh |  |  | 961 | 769 | 100% | name | 100 |  |  | N[62];A[49] |  |  |  |  |  | Influenza virus A and B RNA panel - Specimen by NAA with probe detection |
-| 1247 | -infah09 |  |  | 594 | 450 | 100% | name | 100 |  |  | N[8] | NEG 97% |  |  |  |  | Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection |
-| 1248 | -infah1 |  |  | 586 | 443 | 100% | name | 100 |  |  | N[10] |  |  |  |  |  | Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection |
-| 1249 | -infavt |  |  | 3458 | 2723 | 100% | name | 100 |  |  | A[347] | POS 10%, NEG 89% |  |  |  |  | Influenza virus A Ag [Presence] in Specimen by Rapid immunoassay |
-| 1250 | -infbvt |  |  | 3458 | 2723 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Influenza virus B Ag [Presence] in Specimen by Rapid immunoassay |
-| 1251 | -infrpak |  |  | 1338 | 1096 | 100% | name | 100 |  |  | N[944] |  |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 1252 | -inrc-vt |  |  | 8047 | 5734 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus Ag panel - Specimen by Rapid immunoassay |
-| 1253 | -inrs-vt |  |  | 661 | 611 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus Ag panel - Specimen by Rapid immunoassay |
-| 1254 | adenovirus |  |  | 672 | 492 | 100% | name | 100 |  |  |  |  |  |  |  |  | Adenovirus [Presence] in Specimen |
-| 1255 | b-diff-mik |  |  | 5213 | 1828 | 100% | name | 100 |  |  | N[28] |  |  |  | Blood |  | Manual differential panel - Blood |
-| 1256 | b-diffi-kd |  |  | 16103 | 3750 | 100% | name | 100 |  |  | N[113] |  |  |  | Blood |  | Automated differential panel - Blood |
-| 1257 | b-diffi-m |  |  | 8771 | 2642 | 100% | name | 100 |  |  | N[184] |  |  |  | Blood | Supine (lying down) | Manual differential panel - Blood |
-| 1258 | b-diffim |  |  | 1623 | 597 | 100% | name | 100 |  |  | N[292] |  |  |  | Blood |  | Manual differential panel - Blood |
-| 1259 | b-diffmik |  |  | 10901 | 3222 | 100% | name | 100 |  |  | N[176] |  |  |  | Blood |  | Manual differential panel - Blood |
-| 1260 | b-difftark |  |  | 1574 | 822 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Manual differential panel - Blood |
-| 1261 | b-inr-pik |  |  | 5531 | 2405 | 100% | name+values | 1.9 | [1, 1, 1.1, 1.4, 1.9, 2.2, 2.4, 2.7, 3.1] |  | N[753];A[11];L[230] | BELOW <1% |  |  | Blood |  | INR in Blood by Coagulation assay |
-| 1262 | b-inr-pika |  |  | 853 | 44 | 100% | name | 0.7 |  |  |  |  |  |  | Blood |  | INR in Blood by Coagulation assay |
-| 1263 | b-konedif,lymph | % | % | 1312 | 591 | 100% | name+unit+values | 0 | [18, 23, 26, 29, 31, 34, 36, 39, 43] |  |  |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood by Automated count |
-| 1264 | b-konedif,mxd | % | % | 1306 | 588 | 100% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 11, 12, 14] |  |  |  |  |  | Blood |  | Monocytes+Eosinophils+Basophils/100 leukocytes in Blood by Automated count |
-| 1265 | b-konedif,neut | % | % | 1304 | 587 | 100% | name+unit+values | 0 | [47, 51, 55, 57, 60, 63, 66, 69, 74] |  |  |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood by Automated count |
-| 1266 | b-konedif,neuttot | e9/l | e9/l | 1301 | 586 | 100% | name+unit+values | 0 | [2.4, 2.8, 3, 3.3, 3.7, 4.1, 4.6, 5.2, 6.3] |  |  |  |  |  | Blood |  | Neutrophils [#/volume] in Blood by Automated count |
-| 1267 | cb-inr-hoi | inr | inr | 799 | 96 | 73% | name+unit+values | 0 | [1.9, 2.1, 2.2, 2.3, 2.5, 2.6, 2.8, 3, 3.4] |  |  |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
-| 1268 | cb-inr-oma |  |  | 954 | 132 | 100% | name+values | 0.1 | [1.9, 2.1, 2.3, 2.5, 2.7, 2.8, 3, 3.2, 3.6] | AM[2,3] | N[197];A[225] |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
-| 1269 | cb-inrc-c |  |  | 4289 | 125 | 100% | name+values | 0.54 | [1.8, 2, 2.1, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2] | AF[2,3] AM[2,3] | N[2979];A[1310] |  |  |  | Capillary blood |  | INR in Capillary blood by Coagulation assay |
-| 1270 | infavirus |  |  | 1507 | 946 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  | Influenza virus A [Presence] in Specimen |
-| 1271 | infbvirus |  |  | 1507 | 946 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Influenza virus B [Presence] in Specimen |
-| 1272 | inr,tk |  |  | 2984 | 167 | 100% | name+values | 1.34 | [1.8, 2, 2.2, 2.3, 2.4, 2.6, 2.8, 3, 3.4] | AF[2,3] AM[2,3] | N[1875];L[500];H[569] |  |  |  |  |  | INR in Platelet poor plasma by Coagulation assay |
-| 1273 | inr-pika |  |  | 4365 | 126 | 100% | name+values | 0.21 | [1.8, 2, 2.1, 2.3, 2.4, 2.6, 2.8, 3, 3.4] |  | N[249] |  |  |  |  |  | INR in Blood by Coagulation assay |
-| 1274 | inr/hoito |  |  | 1132 | 25 | 100% | name | 0.44 |  |  | A[207] |  |  |  |  |  | INR in Platelet poor plasma by Coagulation assay |
-| 1275 | konediffi,baso | % | % | 2384 | 778 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  | Basophils/100 leukocytes in Blood by Automated count |
-| 1276 | konediffi,eos | % | % | 2392 | 779 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] |  |  |  |  |  |  |  | Eosinophils/100 leukocytes in Blood by Automated count |
-| 1277 | konediffi,lym | % | % | 2407 | 780 | 100% | name+unit+values | 0 | [16, 20, 24, 27, 29, 32, 34, 37, 42] |  |  |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood by Automated count |
-| 1278 | konediffi,mono | % | % | 2404 | 780 | 100% | name+unit+values | 0 | [6, 7, 8, 9, 9, 10, 10, 11, 12] |  |  |  |  |  |  |  | Monocytes/100 leukocytes in Blood by Automated count |
-| 1279 | konediffi,neut | % | % | 2399 | 779 | 100% | name+unit+values | 0 | [43, 48, 52, 54, 57, 60, 63, 67, 73] |  |  |  |  |  |  |  | Neutrophils/100 leukocytes in Blood by Automated count |
-| 1280 | konediffi,neuttot | e9/l | e9/l | 2378 | 778 | 100% | name+unit+values | 0 | [2.1, 2.5, 2.9, 3.3, 3.6, 4, 4.6, 5.5, 7.1] |  |  |  |  |  |  |  | Neutrophils [#/volume] in Blood by Automated count |
-| 1281 | p-inr+ttr |  |  | 913 | 413 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | INR and Time in therapeutic range panel - Platelet poor plasma |
-| 1282 | p-inr-hy |  |  | 20586 | 570 | 100% | name+values | 1.7 | [1.9, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.1, 3.4] |  |  | ABOVE <1% |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
-| 1283 | p-inr-pi |  |  | 2844 | 114 | 100% | name+values | 0.21 | [1.8, 2, 2.2, 2.3, 2.5, 2.6, 2.8, 3, 3.4] |  |  |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
-| 1284 | p-inr-pik |  |  | 1730 | 78 | 100% | name+values | 0.58 | [1.9, 2, 2.2, 2.3, 2.4, 2.6, 2.7, 3, 3.3] |  |  |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
-| 1285 | p-inr-pika | % | % | 3828 | 181 | 100% | name+unit+values | 0 | [1.9, 2.1, 2.3, 2.4, 2.6, 2.7, 2.9, 3.2, 3.5] |  |  |  |  |  | Plasma |  | INR in Platelet poor plasma by Coagulation assay |
-| 1286 | parainfluenzavirus4 |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  | Parainfluenza virus 4 [Presence] in Specimen |
-| 1287 | s-infacf |  |  | 743 | 648 | 70% | name | 96.1 |  |  | N[32] | BELOW 91% |  |  | Serum |  | Influenza virus A Ab [Titer] in Serum by Complement fixation |
-| 1288 | s-infbcf | titre | titre | 595 | 518 | 57% | name+unit+values | 0 | [8, 8, 8, 8, 8, 16, 16, 16, 32] |  | N[12] |  |  |  | Serum |  | Influenza virus B Ab [Titer] in Serum by Complement fixation |
-| 1289 | s-infli | mg/l | mg/l | 4753 | 1454 | 74% | name+unit+values | 0.08 | [2.4, 4.3, 5.88, 7.39, 9, 10.92, 12.84, 15.48, 20.6] |  | N[1365] |  | S -Infliksimabi |  | Serum |  | Infliximab [Mass/volume] in Serum or Plasma |
-| 1290 | s-infli |  |  | 1532 | 694 | 24% | name+values | 34.79 | [2, 3.6, 5.04, 6.2, 7.68, 8.88, 10.92, 13.92, 18] |  | N[113] | ABOVE 17%, BELOW 11% | S -Infliksimabi |  | Serum |  | Infliximab [Mass/volume] in Serum or Plasma |
-| 1291 | s-infliks | mg/l | mg/l | 951 | 352 | 75% | name+unit+values | 0 | [1.8, 2.9, 4.4, 5.5, 6.6, 8, 10, 13, 19] |  |  |  |  |  | Serum |  | Infliximab [Mass/volume] in Serum or Plasma |
-| 1292 | s-inflipa |  |  | 4749 | 1430 | 100% | name | 100 |  |  | N[1029] |  |  |  | Serum |  | Infliximab and Infliximab Ab panel - Serum |
+| 1326 | -c3d |  |  | 313 | 259 | 100% | name | 89.14 |  |  |  | NEG 87% |  |  |  |  | Complement C3d [Presence] on Red Blood Cells |
+| 1327 | -ctr-d |  |  | 115 | 69 | 100% | name | 100 |  |  |  |  |  |  |  | DNA test | Chlamydia trachomatis DNA [Presence] in Specimen by NAA with probe detection |
+| 1328 | -dpyd |  |  | 3129 | 3024 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
+| 1329 | 4043ts-padgast |  |  | 1256 | 992 | 100% | name | 100 |  |  | A[30] |  |  |  |  |  | Microscopic observation [Identifier] in Stomach by Histology |
+| 1330 | 4044pt-papa-1 |  |  | 1552 | 920 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain |
+| 1331 | 4049ln-pad |  |  | 152 | 89 | 100% | name | 100 |  |  | A[56] |  |  |  |  |  | Microscopic observation [Identifier] in Lymph node by Histology |
+| 1332 | 4054ts-pad-1 |  |  | 4581 | 2862 | 100% | name | 100 |  |  | A[663] |  |  |  |  |  | Microscopic observation [Identifier] in Tissue by Histology |
+| 1333 | 4056ts-pad-3 |  |  | 1831 | 1269 | 100% | name | 100 |  |  | A[413] |  |  |  |  |  | Microscopic observation [Identifier] in Tissue by Histology |
+| 1334 | 4078u-syto-1 |  |  | 796 | 340 | 100% | name | 100 |  |  | A[12] |  |  |  |  |  | Microscopic observation [Identifier] in Urine by Cyto stain |
+| 1335 | 4184sk-padihot |  |  | 251 | 173 | 100% | name | 100 |  |  | A[9] |  |  |  |  |  | Microscopic observation [Identifier] in Skin by Histology |
+| 1336 | 4191ts-pad-ih |  |  | 1212 | 851 | 100% | name | 100 |  |  | A[626] |  |  |  |  | Immunohistochemical | Microscopic observation [Identifier] in Tissue by Immune stain |
+| 1337 | 4194ts-pad-4 |  |  | 386 | 299 | 100% | name | 100 |  |  | A[46] |  |  |  |  |  | Microscopic observation [Identifier] in Tissue by Histology |
+| 1338 | 4763ts-padpros |  |  | 169 | 138 | 100% | name | 100 |  |  | A[116] |  |  |  |  |  | Microscopic observation [Identifier] in Prostate by Histology |
+| 1339 | 4764ts-padcolo |  |  | 1519 | 1161 | 100% | name | 100 |  |  | A[49] |  |  |  |  |  | Microscopic observation [Identifier] in Colon by Histology |
+| 1340 | 4765ln-padsent |  |  | 133 | 95 | 100% | name | 100 |  |  | A[28] |  |  |  |  |  | Microscopic observation [Identifier] in Sentinel lymph node by Histology |
+| 1341 | 6144ts-padbrea |  |  | 133 | 89 | 100% | name | 100 |  |  | A[59] |  |  |  |  |  | Microscopic observation [Identifier] in Breast by Histology |
+| 1342 | 6146br-pad-4 |  |  | 239 | 150 | 100% | name | 100 |  |  | A[129] |  |  |  |  |  | Microscopic observation [Identifier] in Breast by Histology |
+| 1343 | 6147gi-pad-4 |  |  | 208 | 119 | 100% | name | 100 |  |  | A[124] |  |  |  |  |  | Microscopic observation [Identifier] in Gastrointestinal tract by Histology |
+| 1344 | 6388ts-padkolp |  |  | 250 | 162 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microscopic observation [Identifier] in Cervix by Histology |
+| 1345 | 6389ts-padendo |  |  | 450 | 316 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microscopic observation [Identifier] in Endometrium by Histology |
+| 1346 | b-bo3-d |  |  | 1117 | 1109 | 100% | name | 100 |  |  | N[723] |  |  |  | Blood | DNA test | BRCA1 and BRCA2 and PALB2 gene panel - Blood by Molecular genetics method |
+| 1347 | b-brcay-d |  |  | 562 | 554 | 100% | name | 100 |  |  | N[97] |  |  |  | Blood | DNA test | BRCA1 and BRCA2 gene analysis in Blood or Tissue by Molecular genetics method |
+| 1348 | b-calr-d |  |  | 429 | 418 | 100% | name | 100 |  |  | N[10];A[7] |  |  |  | Blood | DNA test | CALR gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
+| 1349 | b-dpyd-d | form | form | 211 | 210 | 6% | name+unit | 100 |  |  |  |  |  |  | Blood | DNA test | DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
+| 1350 | b-dpyd-d |  |  | 3117 | 3029 | 94% | name | 100 |  |  | N[804] |  |  |  | Blood | DNA test | DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
+| 1351 | b-dpydl-d |  |  | 101 | 97 | 100% | name | 100 |  |  |  |  |  |  | Blood | DNA test | DPYD gene full mutation analysis in Blood or Tissue by Sequencing |
+| 1352 | b-exkon-d |  |  | 227 | 226 | 100% | name | 100 |  |  | N[91] |  |  |  | Blood | DNA test | Whole exome sequence analysis in Blood by Sequencing |
+| 1353 | b-exseq-d |  |  | 105 | 103 | 100% | name | 100 |  |  | N[57] |  |  |  | Blood | DNA test | Whole exome sequence analysis in Blood by Sequencing |
+| 1354 | b-extri-d |  |  | 151 | 150 | 100% | name | 100 |  |  | N[78] |  |  |  | Blood | DNA test | Whole exome trio sequence analysis in Blood by Sequencing |
+| 1355 | b-mut-d |  |  | 262 | 257 | 100% | name | 100 |  |  |  |  |  |  | Blood | DNA test | Targeted mutation analysis in Blood or Tissue by Molecular genetics method |
+| 1356 | b-ngs-d |  |  | 279 | 271 | 100% | name | 100 |  |  |  |  |  |  | Blood | DNA test | Gene mutations tested for in Blood by Molecular genetics method |
+| 1357 | b-pgx-d |  |  | 3310 | 3203 | 100% | name | 100 |  |  | N[1448] |  |  |  | Blood | DNA test | Pharmacogenomics panel - Blood by Molecular genetics method |
+| 1358 | b-sekvy-d |  |  | 1398 | 1383 | 96% | name | 100 |  |  | N[416] |  |  |  | Blood | DNA test | DNA sequence analysis in Blood by Sequencing |
+| 1359 | b-tp53-d |  |  | 242 | 217 | 100% | name | 100 |  |  | N[110] |  |  |  | Blood | DNA test | TP53 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
+| 1360 | b-tpmt-d |  |  | 616 | 588 | 95% | name | 100 |  |  | N[40] |  |  |  | Blood | DNA test | TPMT gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
+| 1361 | bm-flt3-d |  |  | 140 | 135 | 94% | name | 100 |  |  | N[18] |  |  |  | Bone marrow | DNA test | FLT3 gene targeted mutation analysis in Bone marrow by Molecular genetics method |
+| 1362 | bm-myd88-d |  |  | 101 | 100 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow | DNA test | MYD88 gene targeted mutation analysis in Bone marrow by Molecular genetics method |
+| 1363 | cpd |  |  | 179 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 1364 | e-rwd | % | % | 171 | 149 | 100% | name+unit+values | 0 | [12, 12, 12, 13, 13, 13, 13, 13, 14] |  | N[152];H[19] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] |
+| 1365 | mpmut-d |  |  | 404 | 278 | 100% | name | 100 |  |  |  |  |  |  |  | DNA test | JAK2 and CALR and MPL gene mutation panel by Molecular genetics method |
+| 1366 | ts-makon-d |  |  | 268 | 228 | 100% | name | 100 |  |  | N[98] |  |  |  | Tissue | DNA test | Targeted mutation analysis in Tissue by Molecular genetics method |
+| 1367 | ts.pad-ih |  |  | 224 | 195 | 100% | name | 100 |  |  |  |  |  |  |  | Immunohistochemical | Microscopic observation [Identifier] in Tissue by Immune stain |
+| 1368 | tspadbrea |  |  | 128 | 122 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microscopic observation [Identifier] in Breast by Histology |
 

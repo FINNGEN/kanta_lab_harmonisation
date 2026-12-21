@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,38 +158,71 @@ Here is group 26 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1152 | -coinrsv |  |  | 2659 | 2138 | 100% | name | 100 |  |  | N[65] |  |  |  |  |  |
-| 1153 | -mikrx |  |  | 1664 | 908 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1154 | b-d-dimer | mg/l | mg/l | 538 | 423 | 92% | name+unit+values | 0 | [0.16, 0.2, 0.24, 0.3, 0.35, 0.48, 0.64, 0.89, 1.67] | AF[,0.5] AM[,0.5] | N[18];A[180];H[20] |  |  |  | Blood |  |
-| 1155 | b-difmorf |  |  | 650 | 274 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 1156 | b-fiddp | mg/l | mg/l | 777 | 704 | 86% | name+unit+values | 0 | [0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 1] |  | H[151] |  |  |  | Blood |  |
-| 1157 | b-fvfii-d |  |  | 765 | 704 | 94% | name | 100 |  |  | N[8] | POS 9%, NEG 71% |  |  | Blood | DNA test |
-| 1158 | b-inrvieri |  |  | 978 | 41 | 100% | name | 0.31 |  |  |  |  |  |  | Blood |  |
-| 1159 | b-mkimer |  |  | 948 | 97 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 1160 | b-sikiörh |  |  | 6215 | 4009 | 100% | name | 100 |  |  | N[685];A[717] | POS 60%, NEG 31% |  |  | Blood |  |
-| 1161 | cp-inr-hy |  |  | 913 | 108 | 100% | name+values | 0 | [1.7, 1.9, 2.1, 2.3, 2.4, 2.5, 2.7, 2.9, 3.5] |  |  |  |  |  |  |  |
-| 1162 | cp-inr-vt |  |  | 1897 | 237 | 100% | name+values | 0.21 | [1.6, 1.9, 2.1, 2.2, 2.4, 2.5, 2.7, 3, 3.4] |  |  |  |  | Tromboplastiiniaika, vieritutkimus |  |  |
-| 1163 | crp-vieri |  |  | 1762 | 505 | 100% | name+values | 35.58 | [6, 8, 10, 15, 21, 30, 42, 64, 103] | AF[0,10] | N[955];H[807] | ABOVE <1%, BELOW 35% |  |  |  |  |
-| 1164 | crpvieri | mg/l | mg/l | 4902 | 2452 | 61% | name+unit+values | 0 | [4, 6, 10, 14, 20, 28, 42, 62, 94] |  |  |  |  |  |  |  |
-| 1165 | crpvieri |  |  | 3096 | 1956 | 39% | name+values | 82.27 | [1.3, 1.7, 2.3, 3.1, 4.1, 5.4, 7.2, 9, 24] |  |  | ABOVE 3%, BELOW 79% |  |  |  |  |
-| 1166 | crpvieritesti | mg/l | mg/l | 1671 | 1089 | 63% | name+unit+values | 0 | [2.2, 5.4, 9, 13, 21, 30, 44, 65, 96] |  |  |  |  |  |  |  |
-| 1167 | crpvieritesti |  |  | 993 | 794 | 37% | name+values | 48.04 | [1.3, 1.8, 2.7, 3.9, 5.5, 7.2, 11, 22, 49] |  | A[130] | ABOVE 3%, BELOW 45% |  |  |  |  |
-| 1168 | cv19infrs |  |  | 7934 | 4299 | 100% | name | 100 |  |  |  | NEG 2% |  |  |  |  |
-| 1169 | cv19vieri |  |  | 1789 | 1281 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
-| 1170 | hba1cvieri | mmol/mol | mmol/mol | 593 | 293 | 46% | name+unit+values | 0 | [38, 42, 44, 47, 50, 54, 59, 64, 72] |  |  |  |  |  |  |  |
-| 1171 | hbvieri | g/l | g/l | 1634 | 1035 | 98% | name+unit+values | 0.06 | [96, 106, 114, 120, 125, 130, 135, 141, 149] |  |  |  |  |  |  |  |
-| 1172 | inr-vieri |  |  | 8661 | 209 | 100% | name+values | 0.31 | [1.8, 2, 2.2, 2.3, 2.4, 2.6, 2.8, 3, 3.4] | AF[0.8,3.5] AM[0.8,3.5] | N[7305];L[21];H[513] |  |  |  |  |  |
-| 1173 | inrvieri | inr | inr | 1325 | 69 | 96% | name+unit+values | 0.08 | [1.8, 2, 2.2, 2.3, 2.4, 2.5, 2.7, 2.9, 3.3] |  |  |  |  |  |  |  |
-| 1174 | np-pinfrsv |  |  | 4505 | 3272 | 100% | name | 100 |  |  | A[515] |  |  |  |  |  |
-| 1175 | np-pkorsi |  |  | 11509 | 7315 | 100% | name | 100 |  |  | A[1483] |  |  |  |  |  |
-| 1176 | p-fibr. | g/l | g/l | 813 | 745 | 95% | name+unit+values | 0 | [2.1, 2.4, 2.7, 2.9, 3.2, 3.4, 3.7, 4.2, 5] | AF[2,4] | N[217];A[131];L[24];H[75] |  |  |  | Plasma |  |
-| 1177 | p-fidd-lb | mg/l | mg/l | 808 | 613 | 93% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.7, 1, 1.7] |  | A[305] |  |  |  | Plasma |  |
-| 1178 | p-fviii. | % | % | 28772 | 11058 | 93% | name+unit+values | 0 | [100, 128, 149, 171, 193, 217, 246, 283, 344] | AF[60,160] AM[60,160] MF[60,160] MM[60,160] | N[3856];A[9842];L[238];H[9486] |  |  |  | Plasma |  |
-| 1179 | p-fviii. |  |  | 2054 | 1133 | 7% | name+values | 76.24 | [102, 122, 137, 154, 170, 188, 206, 229, 275] | AF[60,160] AM[60,160] MF[60,160] | N[575];A[195];L[6];H[342] | ABOVE 10%, BELOW <1% |  |  | Plasma |  |
-| 1180 | p-fxiii. | % | % | 814 | 746 | 97% | name+unit+values | 0 | [69, 81, 90, 100, 110, 120, 130, 139, 147] | AF[76,156] | N[250];A[88];L[44];H[17] |  |  |  | Plasma |  |
-| 1181 | pt-fib-4 |  |  | 12780 | 9829 | 100% | name+values | 2.62 | [0.55, 0.75, 0.91, 1.06, 1.21, 1.39, 1.6, 1.9, 2.38] | AF[,2.67] AM[,2.67] | N[5297];A[256];H[426] |  |  |  | Patient |  |
-| 1182 | pt-sydperq |  |  | 923 | 907 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1183 | strbvieri |  |  | 511 | 404 | 100% | name | 100 |  |  | A[28] | NEG 82% |  |  |  |  |
-| 1184 | u-makrof. |  |  | 1958 | 577 | 91% | name | 100 |  |  | N[1958] |  |  |  | Urine |  |
-| 1185 | u-morf-o |  |  | 561 | 62 | 100% | name | 100 |  |  | N[477] | NEG 98% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 1191 | -mi-2a |  |  | 874 | 765 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1192 | -mi-2b |  |  | 874 | 765 | 100% | name | 100 |  |  | A[12] | NEG 98% |  |  |  |  |
+| 1193 | 3990ts-fnab |  |  | 202 | 125 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1194 | ap-cl | mmol/l | mmol/l | 271 | 208 | 76% | name+unit+values | 0 | [96, 102, 104, 106, 107, 109, 110, 111, 114] |  | A[141] |  |  | Kloridi |  | Clearance |
+| 1195 | ap-k | mmol/l | mmol/l | 50273 | 10798 | 100% | name+unit+values | 0.04 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.6] | AF[3.4,4.7] AM[3.4,4.7] MF[3.4,4.7] MM[3.4,4.7] | A[6416];L[916];H[633];HH[66] |  |  | Kalium |  |  |
+| 1196 | ap-k |  |  | 226 | 212 | 0% | name | 92.48 |  | AM[3.4,4.7] |  |  |  | Kalium |  |  |
+| 1197 | ap-na | mmol/l | mmol/l | 50288 | 10809 | 100% | name+unit+values | 0.07 | [131, 133, 135, 136, 137, 138, 139, 140, 142] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | N[16];A[18534];L[4460];LL[632];H[452] |  |  | Natrium |  | Native preparation |
+| 1198 | ap-na |  |  | 240 | 225 | 0% | name | 92.92 |  | AM[137,144] | A[11];L[6] |  |  | Natrium |  | Native preparation |
+| 1199 | ap-nak |  |  | 155 | 70 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1200 | ap-ph |  |  | 265 | 190 | 100% | name+values | 1.89 | [7.35, 7.38, 7.41, 7.43, 7.44, 7.45, 7.46, 7.48, 7.5] |  | A[132] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  |
+| 1201 | b-6-me-mp | pmol/02ml | pmol/02ml | 346 | 243 | 26% | name+unit+values | 0 | [147, 251, 406, 647, 933, 1440, 2270, 3850, 6950] |  |  |  |  |  | Blood |  |
+| 1202 | b-6-me-mp | umol/l | umol/l | 111 | 79 | 8% | name+unit+values | 0.9 | [8, 10, 12, 15, 18, 34, 40, 66, 99] | AF[,50] AM[,50] | A[12] |  |  |  | Blood |  |
+| 1203 | b-6-me-mp |  |  | 880 | 594 | 66% | name+values | 12.73 | [109, 227, 358, 566, 868, 1410, 2258, 3820, 7307] |  | N[317] | BELOW 11% |  |  | Blood |  |
+| 1204 | b-aso2-qd |  |  | 102 | 12 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 1205 | b-jcv-ab |  |  | 434 | 185 | 100% | name | 100 |  |  |  | POS 27%, NEG 65% |  |  | Blood | Antibodies |
+| 1206 | b-kim-d |  |  | 246 | 65 | 100% | name | 100 |  |  |  |  |  |  | Blood | DNA test |
+| 1207 | b-kim-fd |  |  | 1600 | 179 | 100% | name | 100 |  |  | N[767] |  |  |  | Blood |  |
+| 1208 | b-kml-qr |  |  | 1947 | 206 | 100% | name | 100 |  |  | N[550] |  |  |  | Blood |  |
+| 1209 | bm-aso-qd |  |  | 233 | 37 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 1210 | bm-aso2-qd |  |  | 522 | 85 | 100% | name | 100 |  |  | N[89] |  |  |  | Bone marrow |  |
+| 1211 | bm-npm1-qd |  |  | 183 | 27 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 1212 | bm-npm1-qr |  |  | 108 | 16 | 100% | name | 100 |  |  | N[70] |  |  |  | Bone marrow |  |
+| 1213 | cp-k | mmol/l | mmol/l | 307 | 134 | 94% | name+unit+values | 0 | [3.7, 3.9, 4.1, 4.2, 4.4, 4.5, 4.7, 4.9, 5.2] |  | A[16] |  |  | Kalium |  |  |
+| 1214 | cp-na | mmol/l | mmol/l | 305 | 133 | 94% | name+unit+values | 0 | [132, 134, 136, 137, 138, 139, 140, 142, 143] |  | A[13] |  |  | Natrium |  | Native preparation |
+| 1215 | cp-ph |  |  | 204 | 115 | 100% | name+values | 0.49 | [7.35, 7.38, 7.4, 7.41, 7.42, 7.43, 7.44, 7.46, 7.48] |  | A[63] |  |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  |
+| 1216 | fs-tp-1 |  |  | 1698 | 1432 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 1217 | fs-tp-3 |  |  | 868 | 693 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 1218 | fs-tp-4 |  |  | 927 | 845 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 1219 | fs-tp-7 |  |  | 399 | 369 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 1220 | gds-15 |  |  | 136 | 98 | 100% | name | 83.09 |  |  |  |  |  | EKG, 15 kytkentää |  |  |
+| 1221 | li-/s-alb | mg/g | mg/g | 1163 | 1082 | 95% | name+unit+values | 0 | [2.91, 3.56, 4.04, 4.49, 4.99, 5.66, 6.58, 8.29, 11.29] |  | N[435];A[136];H[76] |  |  |  | Cerebrospinal fluid |  |
+| 1222 | mi-2a |  |  | 1482 | 1327 | 100% | name | 100 |  |  | N[26] | POS <1%, NEG 91% |  |  |  |  |
+| 1223 | mi-2b |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | POS 1%, NEG 89% |  |  |  |  |
+| 1224 | pf-ada/s-ada |  |  | 202 | 175 | 100% | name+values | 2.97 | [0.3, 0.4, 0.5, 0.7, 0.8, 0.9, 1.1, 1.4, 1.8] |  | N[136] |  |  |  | Pleural fluid |  |
+| 1225 | pt-klr-spi |  |  | 372 | 342 | 100% | name | 100 |  |  | N[25] |  |  |  | Patient |  |
+| 1226 | pt-klr-tau |  |  | 661 | 612 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 1227 | pt-klr-tje | form | form | 111 | 111 | 3% | name+unit | 100 |  |  |  |  |  |  | Patient |  |
+| 1228 | pt-klr-tje |  |  | 3301 | 3035 | 97% | name | 100 |  |  | N[83] |  |  |  | Patient |  |
+| 1229 | pt-klr-tjm |  |  | 393 | 369 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 1230 | pt-utp-1 |  |  | 3450 | 3164 | 100% | name | 100 |  |  | N[362];A[75];AA[1548] |  |  |  | Patient |  |
+| 1231 | pt-utp-2 |  |  | 369 | 358 | 100% | name | 100 |  |  | N[70];AA[139] |  |  |  | Patient |  |
+| 1232 | pt-utp-3 |  |  | 183 | 177 | 100% | name | 100 |  |  | N[20];AA[60] |  |  |  | Patient |  |
+| 1233 | pt-vp-ple |  |  | 104 | 101 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 1234 | s-d-25-32 | nmol/l | nmol/l | 1987 | 1223 | 95% | name+unit+values | 0 | [43, 53, 60, 66, 72, 79, 85, 94, 108] | AF[50,] AM[50,] MF[50,] MM[50,] | N[246];A[241];L[24];H[14] |  |  |  | Serum |  |
+| 1235 | s-d-25-32 |  |  | 110 | 106 | 5% | name+values | 31.82 | [39, 42, 47, 52, 63, 66, 76, 85, 101] | AF[50,] | A[16];H[10] |  |  |  | Serum |  |
+| 1236 | s-hbc-ab |  |  | 149 | 134 | 100% | name | 100 |  |  |  | NEG 95% |  |  | Serum | Antibodies |
+| 1237 | s-hbs-ag |  |  | 1216 | 859 | 100% | name | 100 |  |  | N[20] | NEG 96% |  |  | Serum | Antigen |
+| 1238 | s-hcv-ab |  |  | 438 | 333 | 100% | name | 100 |  |  | A[6] | POS 2%, NEG 83% |  |  | Serum | Antibodies |
+| 1239 | s-k/l-ex |  |  | 163 | 122 | 92% | name+values | 0 | [0.11, 0.84, 1.05, 1.24, 1.52, 1.97, 3.16, 6.25, 17.07] |  | A[95] |  |  |  | Serum |  |
+| 1240 | s-k/l-s-v | ratio | ratio | 42563 | 13253 | 98% | name+unit+values | 0 | [0.18, 0.77, 1.01, 1.2, 1.39, 1.62, 2.01, 3.55, 14.9] | AF[0.52,1.4] AM[0.52,1.4] | N[4614];A[17001];L[1950];H[6733] |  |  |  | Serum | Free or unconjugated |
+| 1241 | s-k/l-s-v |  |  | 889 | 279 | 2% | name | 100 |  | AF[0.52,1.4] AM[0.52,1.4] | N[72];A[219] | BELOW 3% |  |  | Serum | Free or unconjugated |
+| 1242 | s-kap-ex |  |  | 172 | 124 | 91% | name+values | 3.49 | [10.3, 13.1, 18.9, 23.7, 32.4, 44.6, 68.8, 107, 267] |  | A[122] |  |  |  | Serum |  |
+| 1243 | s-lam-ex |  |  | 174 | 124 | 92% | name+values | 3.45 | [5.9, 8.8, 10, 12.3, 15.7, 19.9, 30.4, 49.5, 186] |  | A[79] |  |  |  | Serum |  |
+| 1244 | s-mi-2 |  |  | 207 | 202 | 72% | name | 100 |  | AF[,7] |  |  |  |  | Serum |  |
+| 1245 | s-mi-2a-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 1246 | s-mi-2b-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | NEG 98% |  |  | Serum | Qualitative test (also semi-quantitative) |
+| 1247 | sms-1mak |  |  | 1192 | 288 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1248 | u-hcgo-lb |  |  | 122 | 102 | 100% | name | 100 |  |  | A[12] | POS 10%, NEG 90% |  |  | Urine |  |
+| 1249 | v-hb |  |  | 253 | 142 | 100% | name+values | 17 | [109, 119, 126, 133, 136, 143, 150, 156, 163] |  |  |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  |
+| 1250 | v-k |  |  | 265 | 149 | 100% | name+values | 0.75 | [3.4, 3.6, 3.7, 3.9, 4, 4.1, 4.2, 4.3, 4.6] |  | N[265] |  |  | Kalium |  |  |
+| 1251 | vp-cl | mmol/l | mmol/l | 10891 | 4603 | 98% | name+unit+values | 0 | [100, 102, 104, 105, 106, 107, 108, 110, 111] | AF[100,110] AM[100,110] MF[96,107] MM[100,110] | A[3297] |  |  | Kloridi |  | Clearance |
+| 1252 | vp-cl |  |  | 175 | 170 | 2% | name | 100 |  |  |  |  |  | Kloridi |  | Clearance |
+| 1253 | vp-k | mmol/l | mmol/l | 10892 | 4606 | 98% | name+unit+values | 0 | [3.6, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.5, 4.7] | AF[3.5,4.8] AM[3.5,4.8] | A[1524] |  |  | Kalium |  |  |
+| 1254 | vp-k |  |  | 176 | 171 | 2% | name | 100 |  | AM[3.5,4.8] |  |  |  | Kalium |  |  |
+| 1255 | vp-na | mmol/l | mmol/l | 10895 | 4607 | 98% | name+unit+values | 0 | [133, 135, 137, 138, 139, 140, 140, 141, 143] | AF[137,145] AM[137,145] MF[137,145] MM[137,145] | A[3165] |  |  | Natrium |  | Native preparation |
+| 1256 | vp-na |  |  | 174 | 169 | 2% | name | 100 |  |  |  |  |  | Natrium |  | Native preparation |
+| 1257 | vp-ph |  |  | 5129 | 1015 | 100% | name+values | 1.38 | [7.27, 7.3, 7.32, 7.33, 7.35, 7.36, 7.37, 7.39, 7.42] | AF[7.32,7.42] AM[7.32,7.42] | A[2027] | BELOW <1% |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  |
 

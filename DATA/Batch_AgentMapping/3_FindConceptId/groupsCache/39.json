@@ -1,369 +1,627 @@
 {
   "rows": [
     {
+      "row_id": 1791,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -lab-läh is an administrative/referral code (laboratoriolähete) rather than an identifiable laboratory analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1792,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -tb-lh refers to Mycobacterium tuberculosis drug susceptibility (lh = lääkeherkkyys), but the candidate list only contains individual antimicrobial susceptibility tests and a combined microscopy/culture/sensitivities concept rather than a general M. tuberculosis susceptibility concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
       "row_id": 1793,
-      "omop_concept_id": "3041642",
-      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Human coronavirus 229E bcs kor229e in TEST_NAME ; [Presence] bcs pos_neg_p is POS <1%, NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; RNA by NAA with probe detection bcs only available Human coronavirus 229E assay in candidates",
+      "omop_concept_id": "43054991",
+      "omop_concept_name": "Microscopic observation [Presence] in Specimen by Acid fast stain",
+      "reasoning": "Microscopic observation bcs vr in -tbpvr (värjäys, stain) for tb (tuberculosis/mycobacteria) ; [Presence] bcs no unit or numeric values ; in Specimen bcs no specimen prefix before -tbpvr ; by Acid fast stain bcs tb + vr denotes mycobacterial staining",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3965970",
-          "reason": "Respiratory system specimen is clinically likely for a respiratory virus panel sub-test, though not stated in -kor229e"
+          "omop_concept_id": "3027744",
+          "reason": "Microscopic observation [Identifier] in Specimen by Acid fast stain if specific organism or grading identifier is reported"
         }
       ]
     },
     {
       "row_id": 1794,
-      "omop_concept_id": "40765160",
-      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Human coronavirus HKU1 bcs korhku1 in TEST_NAME ; [Presence] bcs pos_neg_p is NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; RNA by NAA with probe detection bcs only available Human coronavirus HKU1 assay in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3964787",
-          "reason": "Respiratory system specimen is clinically likely for a respiratory virus panel sub-test, though not stated in -korhku1"
-        }
-      ]
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tb + vi (viljely, culture) + vr (värjäys, stain) in -tbvivr ; Specimen bcs no specimen prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1795,
-      "omop_concept_id": "3040359",
-      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Human coronavirus NL63 bcs kornl63 in TEST_NAME ; [Presence] bcs pos_neg_p is POS <1%, NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; RNA by NAA with probe detection bcs only available Human coronavirus NL63 assay in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3965395",
-          "reason": "Respiratory system specimen is clinically likely for a respiratory virus panel sub-test, though not stated in -kornl63"
-        }
-      ]
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tb + vr (värjäys, stain) + vi (viljely, culture) in -tbvrvi ; Specimen bcs no specimen prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1796,
-      "omop_concept_id": "3034661",
-      "omop_concept_name": "Human coronavirus Ag [Presence] in Specimen by Immunofluorescence",
-      "reasoning": "Human coronavirus Ag bcs koroag (koronavirus antigeeni) in TEST_NAME ; [Presence] bcs pos_neg_p is NEG 96% ; in Specimen bcs no specimen stated in TEST_NAME ; by Immunofluorescence bcs only seasonal Human coronavirus Ag candidate available",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091110",
-          "reason": "If -koroag locally referred to SARS-CoV+SARS-CoV-2 antigen rather than seasonal human coronavirus"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code ab-bio-0 is a biobank sample collection/administrative code (bio = biopankki) and not a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 1797,
-      "omop_concept_id": "3038546",
-      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Human coronavirus OC43 bcs koroc43 in TEST_NAME ; [Presence] bcs pos_neg_p is POS <1%, NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; RNA by NAA with probe detection bcs only available Human coronavirus OC43 assay in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3966673",
-          "reason": "Respiratory system specimen is clinically likely for a respiratory virus panel sub-test, though not stated in -koroc43"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code b-bio is a biobank blood sample collection/administrative code (bio = biopankki) and not a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 1798,
-      "omop_concept_id": "3964652",
-      "omop_concept_name": "VKORC1 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
-      "reasoning": "VKORC1 gene allele bcs -vkorc1 in TEST_NAME ; [Genotype] Nominal bcs pharmacogenetic gene testing typically reports allele genotype without numeric values ; in Blood or Tissue by Molecular genetics method bcs standard molecular genetics LOINC system and method",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3030676",
-          "reason": "Could be reported as mutations found [Identifier] if only variant presence/name is recorded"
-        },
-        {
-          "omop_concept_id": "43055139",
-          "reason": "Could map to targeted mutation analysis if treated as a generic mutation panel result"
-        },
-        {
-          "omop_concept_id": "43055134",
-          "reason": "Could be a specific variant such as c.1173C>T or c.-1639G>A (the latter is absent from candidates)"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code b-bio-0 is a biobank blood sample collection/administrative code (bio = biopankki) and not a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 1799,
-      "omop_concept_id": "3027391",
-      "omop_concept_name": "Platelet function (closure time) collagen+ADP induced [Time] in Blood",
-      "reasoning": "Platelet function (closure time) collagen+ADP induced bcs ko/adp1 in TEST_NAME and AF[62,100] reference range ; [Time] bcs UNIT is s and value_deciles [73..151] ; in Blood bcs b- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code b-biodna is a biobank blood DNA sample collection/administrative code and not a laboratory analyte measurement.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1800,
-      "omop_concept_id": "3027391",
-      "omop_concept_name": "Platelet function (closure time) collagen+ADP induced [Time] in Blood",
-      "reasoning": "Platelet function (closure time) collagen+ADP induced bcs ko/adp2 in TEST_NAME and AF[62,100] reference range ; [Time] bcs UNIT is s and value_deciles [75..154] ; in Blood bcs b- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code b-biomam is a biobank blood sample collection/administrative code (biomam) and not a laboratory analyte measurement.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1801,
-      "omop_concept_id": "3005807",
-      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
-      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi1 in TEST_NAME and AF[82,150] reference range ; [Time] bcs UNIT is s and value_deciles [90..201] ; in Blood bcs b- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code b-biomamd is a biobank blood sample collection/administrative code (biomamd) and not a laboratory analyte measurement.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1802,
-      "omop_concept_id": "3005807",
-      "omop_concept_name": "Platelet function (closure time) collagen+EPINEPHrine induced [Time] in Blood",
-      "reasoning": "Platelet function (closure time) collagen+EPINEPHrine induced bcs ko/epi2 in TEST_NAME and AF[82,150] reference range ; [Time] bcs UNIT is s and value_deciles [89..208] ; in Blood bcs b- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code bio-nla-b is a biobank/non-laboratory-analyte administrative or sample collection code without an identifiable analyte or candidates.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1803,
-      "omop_concept_id": "3041642",
-      "omop_concept_name": "Human coronavirus 229E RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Human coronavirus 229E bcs corona229e in TEST_NAME ; [Presence] bcs qualitative viral detection assay with no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; RNA by NAA with probe detection bcs only available Human coronavirus 229E assay in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3965970",
-          "reason": "Respiratory system specimen is clinically likely for a respiratory panel test, though not stated in corona229e"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code bio-nla-p is a biobank/non-laboratory-analyte administrative or sample collection code without an identifiable analyte or candidates.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 1804,
-      "omop_concept_id": "40765160",
-      "omop_concept_name": "Human coronavirus HKU1 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Human coronavirus HKU1 bcs coronahku1 in TEST_NAME ; [Presence] bcs pos_neg_p is NEG 100% ; in Specimen bcs no specimen stated in TEST_NAME ; RNA by NAA with probe detection bcs only available Human coronavirus HKU1 assay in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3964787",
-          "reason": "Respiratory system specimen is clinically likely for a respiratory panel test, though not stated in coronahku1"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code bio-nla-s is a biobank/non-laboratory-analyte administrative or sample collection code without an identifiable analyte or candidates.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 1805,
-      "omop_concept_id": "3040359",
-      "omop_concept_name": "Human coronavirus NL63 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Human coronavirus NL63 bcs coronanl63 in TEST_NAME ; [Presence] bcs qualitative viral detection assay with no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; RNA by NAA with probe detection bcs only available Human coronavirus NL63 assay in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3965395",
-          "reason": "Respiratory system specimen is clinically likely for a respiratory panel test, though not stated in coronanl63"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code bioctdna is a biobank circulating tumor DNA sample collection code rather than a reported laboratory measurement.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 1806,
-      "omop_concept_id": "3038546",
-      "omop_concept_name": "Human coronavirus OC43 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Human coronavirus OC43 bcs coronaoc43 in TEST_NAME ; [Presence] bcs qualitative viral detection assay with no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; RNA by NAA with probe detection bcs only available Human coronavirus OC43 assay in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3966673",
-          "reason": "Respiratory system specimen is clinically likely for a respiratory panel test, though not stated in coronaoc43"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code biopctdna is a biobank circulating tumor DNA sample collection code rather than a reported laboratory measurement.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 1807,
-      "omop_concept_id": "3052592",
-      "omop_concept_name": "Norovirus Ag [Presence] in Stool",
-      "reasoning": "Norovirus Ag bcs noroag in TEST_NAME ; [Presence] bcs pos_neg_p is POS 6%, NEG 84% ; in Stool bcs f- prefix (Feces)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code biopdna is a biobank DNA sample collection code rather than a reported laboratory measurement.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1808,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolhdl in TEST_NAME ; [Moles/volume] bcs UNIT is mmol/l and value_deciles [0.97..2.12] ; in Serum or Plasma bcs fp- prefix (no --fasting HDL candidate available)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code biopplasma is a biobank plasma sample collection code rather than a reported laboratory measurement.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1809,
-      "omop_concept_id": "3016087",
-      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
-      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/hdl in TEST_NAME ; [Molar ratio] bcs UNIT is ratio, value_deciles [2.5..4.9], and Finnish cholesterol values are in mmol/l ; in Serum or Plasma bcs no specimen prefix in TEST_NAME, routine chemistry default",
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts/Leukocytes bcs bla (blastit) and % unit ; [ratio/fraction %] bcs UNIT % and deciles [0..0] ; in Blood bcs reference_ranges [,0] matches normal peripheral blood (no specimen stated in code)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3011163",
-          "reason": "Numerically identical to molar ratio and has much higher OHDSI record_count, though Finnish labs calculate from mmol/l"
+          "omop_concept_id": "3026596",
+          "reason": "Blasts/Leukocytes in Body fluid if code bla was used on non-blood fluid"
+        },
+        {
+          "omop_concept_id": "3023643",
+          "reason": "Blasts/Leukocytes in Blood by Manual count if performed by manual microscopy"
         }
       ]
     },
     {
       "row_id": 1810,
-      "omop_concept_id": "3016087",
-      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
-      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/hdl in TEST_NAME (suh = suhde) ; [Molar ratio] bcs UNIT is ratio, value_deciles [2.3..5.3], and Finnish cholesterol values are in mmol/l ; in Serum or Plasma bcs no specimen prefix in TEST_NAME, routine chemistry default",
+      "omop_concept_id": "3045142",
+      "omop_concept_name": "Bone marrow Pathology biopsy report",
+      "reasoning": "Pathology biopsy report bcs biopsia in bm-biopsia and value_missing_p 100 ; in Bone marrow bcs bm- prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3011163",
-          "reason": "Numerically identical to molar ratio and has much higher OHDSI record_count, though Finnish labs calculate from mmol/l"
+          "omop_concept_id": "4192429",
+          "reason": "Bone marrow trephine examination if considered a procedure/exam concept rather than pathology report"
         }
       ]
     },
     {
       "row_id": 1811,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "li-borrabl is an unspecified-isotype Borrelia burgdorferi antibody immunoblot in cerebrospinal fluid (or a panel ordering IgG and IgM), and the candidate list contains only isotype-specific CSF IgG/IgM immunoblot concepts or Serum total Ab, not Borrelia burgdorferi Ab [Presence] in Cerebral spinal fluid by Immunoblot",
-      "certainty": "",
+      "omop_concept_id": "3045942",
+      "omop_concept_name": "Benzodiazepines [Presence] in Specimen",
+      "reasoning": "Benzodiazepines bcs bzd ; [Presence] bcs pos_neg_p POS 30%, NEG 70% ; in Specimen bcs no specimen prefix in bzd",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3012749",
-          "reason": "CSF IgG immunoblot if li-borrabl reports only IgG"
-        },
-        {
-          "omop_concept_id": "3015707",
-          "reason": "CSF IgM immunoblot if li-borrabl reports only IgM"
+          "omop_concept_id": "3000764",
+          "reason": "Benzodiazepines [Presence] in Urine if urine is the implied drug screen specimen"
         }
       ]
     },
     {
       "row_id": 1812,
-      "omop_concept_id": "3027008",
-      "omop_concept_name": "Opiates [Presence] in Urine",
-      "reasoning": "Opiates bcs mor/opi in TEST_NAME ; [Presence] bcs 300 ng/ml cutoff screening test ; in Urine bcs 300 ng/ml is the standard urine opiates cutoff, though no u- prefix in TEST_NAME",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3015208",
-          "reason": "300 ng/ml cutoff implies a screening immunoassay method"
-        },
-        {
-          "omop_concept_id": "3044286",
-          "reason": "No specimen prefix is explicitly stated in mor/opi300"
-        }
-      ]
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs abo-rh in e-abo-rh ; [Type] bcs blood group typing ; in Blood bcs e- prefix (erythrocyte blood group)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1813,
-      "omop_concept_id": "3006899",
-      "omop_concept_name": "Norfloxacin [Susceptibility]",
-      "reasoning": "Norfloxacin bcs norfloksas in TEST_NAME ; [Susceptibility] bcs bare antimicrobial name in microbiology testing, no method or unit stated",
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs aborh in e-aborh-t ; [Type] bcs blood group typing ; in Blood bcs e- prefix ; no clear confirmatory method stated by -t alone",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3015406",
-          "reason": "If susceptibility is measured by MIC rather than qualitative S/I/R"
+          "omop_concept_id": "46236098",
+          "reason": "ABO and Rh group [Type] in Blood by Confirmatory method if -t stands for tarkistus (confirmatory check)"
         }
       ]
     },
     {
       "row_id": 1814,
-      "omop_concept_id": "3006899",
-      "omop_concept_name": "Norfloxacin [Susceptibility]",
-      "reasoning": "Norfloxacin bcs norfloxaci in TEST_NAME ; [Susceptibility] bcs bare antimicrobial name with N[511] flags and no method or unit stated",
+      "omop_concept_id": "3044649",
+      "omop_concept_name": "Blood type and Indirect antibody screen panel - Blood",
+      "reasoning": "Blood type and Indirect antibody screen panel bcs aborh (ABO/Rh) + ab (antibody screen) in e-aborhab ; in Blood bcs e- prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3015406",
-          "reason": "If susceptibility is measured by MIC rather than qualitative S/I/R"
+          "omop_concept_id": "3003694",
+          "reason": "ABO and Rh group [Type] in Blood if ab denotes something other than antibody screen"
         }
       ]
     },
     {
       "row_id": 1815,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "pt-konsul (Potilas, konsultaatio) is a local administrative/clinical consultation code rather than a laboratory test, and candidate 3024203 (Courtesy consultation Document) is a clinical document concept rather than a laboratory measurement",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs aborh in e-aborhne ; [Type] bcs blood group typing ; in Blood bcs e- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013221",
+          "reason": "ABO and Rh group [Type] in Blood from Newborn if ne suffix stands for neonatus"
+        }
+      ]
     },
     {
       "row_id": 1816,
-      "omop_concept_id": "40761025",
-      "omop_concept_name": "Borrelia burgdorferi C6 Ab [Presence] in Serum",
-      "reasoning": "Borrelia burgdorferi C6 Ab bcs borc6ab in TEST_NAME ; [Presence] bcs pos_neg_p is POS 13%, NEG 7% and test_outcome N/A ; in Serum bcs s- prefix",
-      "certainty": "high",
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs aborh in e-aborhsp ; [Type] bcs blood group typing ; in Blood bcs e- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 1817,
-      "omop_concept_id": "21494261",
-      "omop_concept_name": "Hazelnut recombinant (rCor a) 14 IgE Ab [Units/volume] in Serum",
-      "reasoning": "Hazelnut recombinant (rCor a) 14 IgE Ab bcs cora14e in TEST_NAME ; [Units/volume] bcs UNIT is u/ml and value_deciles [0..0.62] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs aborh in e-aborht ; [Type] bcs blood group typing ; in Blood bcs e- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236098",
+          "reason": "ABO and Rh group [Type] in Blood by Confirmatory method if t stands for tarkistus (confirmatory check)"
+        }
+      ]
     },
     {
       "row_id": 1818,
-      "omop_concept_id": "40768453",
-      "omop_concept_name": "Hazelnut native (nCor a) 9 IgE Ab [Units/volume] in Serum",
-      "reasoning": "Hazelnut native (nCor a) 9 IgE Ab bcs cora9e in TEST_NAME ; [Units/volume] bcs UNIT is u/ml and value_deciles [0..1.19] ; in Serum bcs s- prefix",
-      "certainty": "high",
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs aborh in e-aborhvp ; [Type] bcs blood group typing ; in Blood bcs e- prefix",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 1819,
-      "omop_concept_id": "3032700",
-      "omop_concept_name": "Glomerular basement membrane Ab [Units/volume] in Serum",
-      "reasoning": "Glomerular basement membrane Ab bcs goodpk (Goodpasture) in TEST_NAME ; [Units/volume] bcs pos_neg_p BELOW 92% and reference_ranges AF[,7] ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3003455",
-          "reason": "Routine anti-GBM immunoassays typically detect IgG antibodies, though IgG is not stated in s-goodpk"
-        }
-      ]
-    },
-    {
-      "row_id": 1820,
-      "omop_concept_id": "3016087",
-      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
-      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kol/hdl in TEST_NAME ; [Molar ratio] bcs value_deciles [2.1..4.4] and Finnish cholesterol values are in mmol/l ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011163",
-          "reason": "Numerically identical to molar ratio and has much higher OHDSI record_count, though Finnish labs calculate from mmol/l"
-        }
-      ]
-    },
-    {
-      "row_id": 1821,
-      "omop_concept_id": "3042973",
-      "omop_concept_name": "Cortisol [Moles/volume] in Serum or Plasma --post dose dexamethasone",
-      "reasoning": "Cortisol bcs kors in TEST_NAME ; [Moles/volume] bcs UNIT is nmol/l and value_deciles [25..208] ; in Serum or Plasma bcs s- prefix ; --post dose dexamethasone bcs /r suppression test suffix and suppressed cortisol median 49 nmol/l",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3048821",
-          "reason": "The standard Finnish dexamethasone suppression test uses 1 mg dexamethasone PO overnight, though dose/timing are not written in s-kors/r"
-        }
-      ]
-    },
-    {
-      "row_id": 1822,
-      "omop_concept_id": "3008832",
-      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
-      "reasoning": "Norclozapine bcs norklot in TEST_NAME ; [Moles/volume] bcs UNIT is nmol/l and value_deciles [345..1709] ; in Serum or Plasma bcs s- prefix",
+      "omop_concept_id": "3002529",
+      "omop_concept_name": "ABO group [Type] in Blood",
+      "reasoning": "ABO group bcs abo in e-abotark (tark = tarkistus, check) ; [Type] bcs blood group typing ; in Blood bcs e- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
+      "row_id": 1820,
+      "omop_concept_id": "3002529",
+      "omop_concept_name": "ABO group [Type] in Blood",
+      "reasoning": "ABO group bcs abo in e-abovarm (varm = varmistus, confirmation) ; [Type] bcs blood group typing ; in Blood bcs e- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1821,
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tb + vi (viljely) + vr (värjäys) in ex-tbvivr ; Specimen bcs closest LOINC panel available for ex- (sputum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1822,
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tb + vr (värjäys) + vi (viljely) in ex-tbvrvi ; Specimen bcs closest LOINC panel available for ex- (sputum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
       "row_id": 1823,
-      "omop_concept_id": "3008832",
-      "omop_concept_name": "Norclozapine [Moles/volume] in Serum or Plasma",
-      "reasoning": "Norclozapine bcs norklot in TEST_NAME ; [Moles/volume] bcs pos_neg_p BELOW 78% shows quantitative limit-censored reporting and Finnish therapeutic drugs use SI nmol/l ; in Serum or Plasma bcs s- prefix",
+      "omop_concept_id": "3025159",
+      "omop_concept_name": "Blasts/Leukocytes in Blood",
+      "reasoning": "Blasts/Leukocytes bcs l- (Leukocyte) and bla (blasts) ; [ratio/fraction %] bcs UNIT % and deciles [0..0] ; in Blood bcs reference_ranges [,0] matches normal blood leukocyte differential",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023643",
+          "reason": "Blasts/Leukocytes in Blood by Manual count if performed by manual microscopy"
+        }
+      ]
+    },
+    {
+      "row_id": 1824,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs abo-rh in l:e-abo-rh ; [Type] bcs blood group typing ; in Blood bcs e- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1825,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code li-bio is a biobank cerebrospinal fluid sample collection/administrative code (bio = biopankki) and not a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1826,
+      "omop_concept_id": "44786921",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon ESAT-6 Ag spot count [#] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon ESAT-6 Ag spot count bcs ly-tbspota (T-SPOT.TB panel A = ESAT-6) ; [#] bcs UNIT spot/e6lymfos and deciles [0..10] ; in Blood bcs ly- (lymphocyte from blood)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3012984",
-          "reason": "Unit is absent on this row, so mass concentration (ug/L) cannot be completely ruled out"
+          "omop_concept_id": "",
+          "reason": "UNIT is spot/e6lymfos (spots per 10^6 lymphocytes) while target_unit of 44786921 is dimensionless count 1"
+        }
+      ]
+    },
+    {
+      "row_id": 1827,
+      "omop_concept_id": "44786921",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon ESAT-6 Ag spot count [#] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon ESAT-6 Ag spot count bcs ly-tbspota (T-SPOT.TB panel A = ESAT-6) ; [#] bcs reference_ranges AF[,25] AM[,25] and BELOW 2% ; in Blood bcs ly- (lymphocyte from blood)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1828,
+      "omop_concept_id": "44786920",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count [#] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count bcs ly-tbspotb (T-SPOT.TB panel B = CFP-10) ; [#] bcs UNIT spot/e6lymfos and deciles [0..16] ; in Blood bcs ly- (lymphocyte from blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is spot/e6lymfos (spots per 10^6 lymphocytes) while target_unit of 44786920 is dimensionless count 1"
+        }
+      ]
+    },
+    {
+      "row_id": 1829,
+      "omop_concept_id": "44786920",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count [#] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon CFP10 Ag spot count bcs ly-tbspotb (T-SPOT.TB panel B = CFP-10) ; [#] bcs reference_ranges AF[,25] AM[,25] and BELOW 2% ; in Blood bcs ly- (lymphocyte from blood)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1830,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code ly-tbspppd with UNIT spot/e6lymfos and deciles [0..531] is a quantitative PPD-stimulated gamma interferon spot count, but the candidate table only contains a qualitative [Presence] concept (3046425) and a mitogen ratio (3040373) for tuberculin-stimulated gamma interferon.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1831,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code ly-tbspppd with deciles [0..330] is a quantitative PPD-stimulated gamma interferon spot count, but the candidate table lacks a quantitative PPD/tuberculin spot count concept.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1832,
+      "omop_concept_id": "3029429",
+      "omop_concept_name": "A IgG Ab [Titer] in Serum or Plasma",
+      "reasoning": "A IgG Ab bcs aboab (ABO antibody) + a (anti-A) + g (IgG) in p-aboabag ; [Titer] bcs UNIT titre ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1833,
+      "omop_concept_id": "3029429",
+      "omop_concept_name": "A IgG Ab [Titer] in Serum or Plasma",
+      "reasoning": "A IgG Ab bcs aboab + a + g in p-aboabag ; [Titer] bcs standard reporting form for p-aboabag in Finnish labs (no unit/values in this row) ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493397",
+          "reason": "A IgG Ab [Presence] in Serum or Plasma if reported qualitatively when unit is absent"
+        }
+      ]
+    },
+    {
+      "row_id": 1834,
+      "omop_concept_id": "3030746",
+      "omop_concept_name": "A IgM Ab [Titer] in Serum or Plasma",
+      "reasoning": "A IgM Ab bcs aboab (ABO antibody) + a (anti-A) + m (IgM) in p-aboabam ; [Titer] bcs UNIT titre and deciles [0..32] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1835,
+      "omop_concept_id": "3030746",
+      "omop_concept_name": "A IgM Ab [Titer] in Serum or Plasma",
+      "reasoning": "A IgM Ab bcs aboab + a + m in p-aboabam ; [Titer] bcs standard reporting form for p-aboabam in Finnish labs (no unit/values in this row) ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1836,
+      "omop_concept_id": "3030447",
+      "omop_concept_name": "B IgG Ab [Titer] in Serum or Plasma",
+      "reasoning": "B IgG Ab bcs aboab (ABO antibody) + b (anti-B) + g (IgG) in p-aboabbg ; [Titer] bcs UNIT titre ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1837,
+      "omop_concept_id": "3030447",
+      "omop_concept_name": "B IgG Ab [Titer] in Serum or Plasma",
+      "reasoning": "B IgG Ab bcs aboab + b + g in p-aboabbg ; [Titer] bcs standard reporting form for p-aboabbg in Finnish labs (no unit/values in this row) ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493399",
+          "reason": "B IgG Ab [Presence] in Serum or Plasma if reported qualitatively when unit is absent"
+        }
+      ]
+    },
+    {
+      "row_id": 1838,
+      "omop_concept_id": "3029945",
+      "omop_concept_name": "B IgM Ab [Titer] in Serum or Plasma",
+      "reasoning": "B IgM Ab bcs aboab (ABO antibody) + b (anti-B) + m (IgM) in p-aboabbm ; [Titer] bcs UNIT titre and deciles [0..32] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1839,
+      "omop_concept_id": "3029945",
+      "omop_concept_name": "B IgM Ab [Titer] in Serum or Plasma",
+      "reasoning": "B IgM Ab bcs aboab + b + m in p-aboabbm ; [Titer] bcs standard reporting form for p-aboabbm in Finnish labs (no unit/values in this row) ; in Serum or Plasma bcs p- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1840,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs bil-lap (pediatric bilirubin) ; [Moles/volume] bcs UNIT umol/l and deciles [6..241] ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1841,
+      "omop_concept_id": "3006140",
+      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bilirubin.total bcs bil-lap (pediatric bilirubin) ; [Moles/volume] bcs pos_neg_p BELOW 99% confirms quantitative assay and Finnish bilirubin uses umol/l ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 1842,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code p-hbcfdn is a biobank plasma cell-free DNA sample collection code (Helsinki Biobank cfDNA) and not a reported laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1843,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code p-hbcfdna is a biobank plasma cell-free DNA sample collection code (Helsinki Biobank cfDNA) and not a reported laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1844,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code p-laboratorio is a local administrative/non-analyte code without an identifiable laboratory test.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1845,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pt-biomam is a biobank administrative/sample code rather than a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1846,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Tissue Pathology biopsy report bcs biop (biopsia) in pt-biop and value_missing_p 100 ; pt- indicates patient-level pathology order",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4098214",
+          "reason": "Histopathology test (SNOMED) as a general histopathology concept"
+        }
+      ]
+    },
+    {
+      "row_id": 1847,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code s-bio is a biobank serum sample collection/administrative code (bio = biopankki) and not a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1848,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code s-biol is a biobank serum sample collection/administrative code and not a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1849,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code s-biomam is a biobank serum sample collection/administrative code (biomam) and not a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1850,
+      "omop_concept_id": "3028479",
+      "omop_concept_name": "European tick borne encephalitis virus Ab [Units/volume] in Serum",
+      "reasoning": "European tick borne encephalitis virus Ab bcs tbetot (TBE total antibodies) in s-tbetot ; [Units/volume] bcs pos_neg_p BELOW 71% proves quantitative assay and Finnish TBE total Ab EIA is reported in U/ml ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017588",
+          "reason": "European tick borne encephalitis virus Ab [Titer] in Serum if the assay reports titers rather than units/volume"
+        }
+      ]
+    },
+    {
+      "row_id": 1851,
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tb + vr (värjäys) + vi (viljely) in tbvrvi ; Specimen bcs no specimen prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1852,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code u-bio is a biobank urine sample collection/administrative code (bio = biopankki) and not a laboratory analyte measurement.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1853,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs bld in u-bld-o ; [Presence] bcs -o qualitative/semi-quantitative suffix with POS 22%, NEG 13% and ordinal grades [0..3] ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Hemoglobin [Presence] in Urine if mapped by the dipstick chemical analyte detected (record_count 11M)"
+        },
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Erythrocytes [Presence] in Urine if mapped to urinary erythrocytes (record_count 10M)"
+        }
+      ]
+    },
+    {
+      "row_id": 1854,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs blod (Swedish: blood) in u-blod-0 ; [Presence] bcs -0 (-O) suffix, value_missing_p 91.41, POS 10%, NEG 4% and ordinal grades [1..3] ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003344",
+          "reason": "Hemoglobin [Presence] in Urine if mapped by dipstick hemoglobin (record_count 11M)"
+        },
+        {
+          "omop_concept_id": "3045424",
+          "reason": "Erythrocytes [Presence] in Urine if mapped to urinary erythrocytes (record_count 10M)"
+        }
+      ]
+    },
+    {
+      "row_id": 1855,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs bzd in u-bzd ; [Presence] bcs standard qualitative urine benzodiazepine test (no unit/values) ; in Urine bcs u- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007682",
+          "reason": "Benzodiazepines [Presence] in Urine by Screen method if u-bzd represents a screening immunoassay"
         }
       ]
     }
   ],
-  "reflection": "In group 39, 29 of 31 rows could be mapped and 2 were left unmapped (`1811` `li-borrabl` and `1815` `pt-konsul`). The coronavirus rows (`1793`-`1797`, `1803`-`1806`) had earlier guesses naming `Respiratory specimen`, which does not match any LOINC system verbatim; choosing the generic `in Specimen` RNA/NAA concepts avoided inventing an unstated respiratory specimen while preserving the right analytes. For `1798` (`-vkorc1`), the guess specified `c.-1639G>A [Genotype]`, which was missing from the candidate list, leaving only generic VKORC1 genotype/mutation-analysis concepts or `c.1173C>T`. For `1808` (`fp-kolhdl`), no `--fasting` HDL concept appeared in the candidates, so the plain HDL concept was chosen. `1811` (`li-borrabl`) was left unmapped because the candidate list contained only IgG/IgM CSF immunoblot concepts or Serum total Ab, missing an unspecified-isotype CSF Borrelia burgdorferi Ab immunoblot or panel concept. Finally, `1815` (`pt-konsul`) is a local consultation code rather than a laboratory test, and the search's `Courtesy consultation Document` (`0.566`) is not an appropriate lab measurement."
+  "reflection": "In group 39, most clinical laboratory rows could be mapped: mycobacterial stain/culture panels (`-tbvivr`, `-tbvrvi`, `ex-tbvivr`, `ex-tbvrvi`, `tbvrvi`, `-tbpvr`), ABO/Rh blood group and isoagglutinin titers (`e-abo*`, `p-aboab*`), T-SPOT.TB ESAT-6 and CFP-10 spot counts (`ly-tbspota`, `ly-tbspotb`), pediatric bilirubin (`p-bil-lap`), TBE total antibodies (`s-tbetot`), blasts (`bla`, `l-bla`), benzodiazepines (`bzd`, `u-bzd`), urine blood (`u-bld-o`, `u-blod-0`), and biopsy reports (`bm-biopsia`, `pt-biop`). A large cluster of 21 rows were biobank sample collection or administrative codes (`*bio*`, `p-hbcfdn*`, `-lab-läh`, `p-laboratorio`), which correctly had no guesses and were left unmapped. Two notable candidate gaps blocked mapping of real tests: `-tb-lh` (M. tuberculosis drug susceptibility) lacked a general susceptibility/panel concept, and `ly-tbspppd` (quantitative PPD-stimulated IFN-gamma spot count with values up to 531 spot/e6lymfos) lacked a quantitative spot count concept (only `[Presence]` and a mitogen ratio were retrieved). For `ly-tbspota`/`ly-tbspotb`, the Finnish unit `spot/e6lymfos` does not align cleanly with the LOINC spot count target unit `1`."
 }

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,168 +142,424 @@ Here is group 129.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3004809 | Band form neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 19,107,730 |
-| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 252,239,060 |
+| 3000764 | Benzodiazepines [Presence] in Urine | LOINC | TRUE |  | 1.000 | 3,467,410 |
+| 3018954 | Choriogonadotropin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 18,414,760 |
 | 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 255,264,390 |
-| 3022096 | Basophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 262,177,290 |
-| 3013869 | Basophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 164,852,120 |
 | 3006504 | Eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 267,035,210 |
-| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 169,163,810 |
-| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 278,180,760 |
-| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 143,776,910 |
-| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 282,512,310 |
-| 3008342 | Neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 142,440,150 |
+| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 4,637,190 |
+| 3027018 | Heart rate | LOINC | TRUE |  | 1.000 | 821,913,490 |
+| 3022948 | Iron [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 324,020 |
+| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
+| 3016825 | Microscopic observation [Identifier] in Body fluid by Cyto stain | LOINC | TRUE |  | 1.000 | 2,530 |
+| 3035651 | Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation | LOINC | TRUE |  | 1.000 | 1,570 |
+| 3021614 | Rheumatoid factor [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 3,621,630 |
 | 3017354 | Segmented neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 18,073,290 |
-| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 20,710 |
-| 3000919 | Neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 1.000 | 79,580 |
-| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.955 | 4,637,190 |
-| 3009797 | Basophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.952 | 16,728,500 |
-| 3035839 | Band form neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.951 | 325,230 |
-| 3022340 | Neutrophils/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.942 | 19,950 |
-| 3040949 | Neutrophils/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.940 | 30,900 |
-| 3017161 | Band form neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.935 | 614,200 |
+| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 1.000 | 125,271,600 |
+| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
+| 3001684 | Respiratory syncytial virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.987 | 15,420 |
+| 36032269 | Testosterone Free [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | pmol/L | 0.983 | 3,660 |
+| 3027401 | Testosterone Free/Testosterone.total in Serum or Plasma | LOINC | TRUE | % | 0.973 | 373,910 |
+| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.964 | 3,940 |
+| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 0.963 | 361,155,380 |
+| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.955 | 169,163,810 |
+| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 1,380 |
+| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 2,160 |
+| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 0 |
+| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.944 | 80,500 |
+| 3030625 | Rheumatoid factor IgG [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.941 | 37,100 |
+| 3039914 | Respiratory syncytial virus Ab [Units/volume] in Serum by Complement fixation | LOINC | TRUE |  | 0.941 | 0 |
+| 3002400 | Iron [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.934 | 16,730,830 |
 | 3012608 | Segmented neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.934 | 7,427,620 |
 | 3022005 | Segmented neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.933 | 680,130 |
-| 3007591 | Band form neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.930 | 6,906,650 |
-| 3027368 | Neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.927 | 1,878,280 |
+| 3020426 | Respiratory syncytial virus Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.932 | 59,180 |
+| 3022632 | Rheumatoid factor IgM [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.931 | 53,760 |
+| 36660394 | Lipid and glucose panel - Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
+| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.928 | 0 |
+| 36305564 | Microscopic observation [Identifier] in Body fluid by Giemsa stain | LOINC | TRUE |  | 0.928 | 0 |
+| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.928 | 13,580 |
+| 3005444 | Respiratory syncytial virus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.926 | 459,470 |
 | 3021453 | Eosinophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.926 | 1,803,510 |
-| 3021302 | Basophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.924 | 1,744,760 |
+| 3009370 | Microscopic observation [Identifier] in Body fluid by Other stain | LOINC | TRUE |  | 0.925 | 0 |
+| 3015688 | Rheumatoid factor [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.924 | 38,810 |
+| 3966536 | Testosterone Free [Mass/volume] in Serum or Plasma by Calculation | LOINC | TRUE | ng/L | 0.922 | 0 |
+| 3000012 | Reticulocyte production index | LOINC | TRUE | % | 0.922 | 202,730 |
 | 3028108 | Segmented neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.922 | 10,781,090 |
-| 3013429 | Basophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.921 | 140,363,950 |
-| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.919 | 3,885,950 |
+| 3039919 | Specific gravity of Urine by Automated test strip | LOINC | TRUE | 1 | 0.920 | 3,737,220 |
+| 3035868 | Respiratory syncytial virus Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.919 | 0 |
+| 3024763 | Rheumatoid factor [Units/volume] in Serum by Nephelometry | LOINC | TRUE | 10*3.[iU]/L | 0.918 | 199,410 |
+| 1091917 | Rheumatoid factor [Units/volume] in Specimen | LOINC | TRUE | 10*3.[iU]/L | 0.918 | 0 |
+| 3045942 | Benzodiazepines [Presence] in Specimen | LOINC | TRUE |  | 0.918 | 55,450 |
+| 3011136 | Eosinophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.917 | 7,070 |
+| 3016970 | Eosinophils/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.917 | 221,780 |
 | 3028615 | Eosinophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.917 | 153,493,630 |
+| 36304759 | Respiratory syncytial virus Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.917 | 0 |
 | 3009932 | Eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.914 | 1,283,810 |
+| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.913 | 2,660 |
+| 3024408 | Eosinophils/Leukocytes in Urine sediment by Manual count | LOINC | TRUE | % | 0.912 | 122,460 |
+| 36031764 | Microscopic observation [Identifier] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.912 | 0 |
 | 3002272 | Eosinophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.912 | 1,650 |
-| 3027651 | Basophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.909 | 5,629,740 |
-| 3022055 | Basophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.908 | 9,500 |
-| 3024574 | Basophils/Leukocytes in Specimen by Manual count | LOINC | TRUE | % | 0.906 | 1,900 |
-| 3014502 | Neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.906 | 2,658,390 |
-| 3008839 | Basophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.904 | 17,330 |
-| 3030548 | Basophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.903 | 1,330,220 |
-| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.902 | 80,500 |
-| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.900 | 48,290 |
-| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.900 | 8,120 |
-| 3034531 | Granulocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.899 | 26,001,190 |
-| 3030924 | Segmented neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.898 | 0 |
-| 3024684 | Eosinophils [Presence] in Sputum by Wright stain | LOINC | TRUE |  | 0.896 | 0 |
+| 3015057 | Respiratory syncytial virus Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.912 | 0 |
+| 647106 | Designer benzodiazepines [Presence] in Urine | LOINC | FALSE |  | 0.908 | 0 |
+| 21492990 | Choriogonadotropin [Presence] in Urine by Rapid immunoassay | LOINC | TRUE |  | 0.907 | 1,240 |
+| 3020688 | Eosinophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.906 | 2,130 |
+| 3006803 | Eosinophils/Leukocytes in Nose by Manual count | LOINC | TRUE | % | 0.906 | 3,710 |
+| 3008947 | Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation --1st specimen | LOINC | TRUE |  | 0.905 | 0 |
+| 40760809 | Lipid panel with direct LDL - Serum or Plasma | LOINC | TRUE |  | 0.904 | 919,580 |
+| 3027003 | Microscopic observation [Identifier] in Body fluid by Gram stain | LOINC | TRUE |  | 0.904 | 72,150 |
+| 3021508 | Respiratory syncytial virus Ag [Presence] in Throat | LOINC | TRUE |  | 0.902 | 0 |
+| 3030930 | Rheumatoid factor IgA [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.900 | 43,860 |
+| 3025986 | Microscopic observation [Identifier] in Specimen by Cyto stain | LOINC | TRUE |  | 0.900 | 43,000 |
+| 3025472 | Microscopic observation [Identifier] in Body fluid by Wet preparation | LOINC | TRUE |  | 0.899 | 0 |
+| 3010946 | Lipid 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.899 | 483,130 |
+| 3009417 | Choriogonadotropin.beta subunit [Presence] in Urine | LOINC | TRUE |  | 0.898 | 1,099,750 |
+| 3007682 | Benzodiazepines [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.898 | 22,087,550 |
+| 3035732 | Benzodiazepines [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.897 | 645,360 |
+| 3046856 | Respiratory syncytial virus Ag [Presence] in Nose | LOINC | TRUE |  | 0.896 | 13,490 |
+| 42529563 | Testosterone [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.896 | 0 |
+| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.895 | 1,963,280 |
+| 3016656 | Respiratory syncytial virus IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.895 | 0 |
+| 3023837 | Testosterone.free+weakly bound/Testosterone.total in Serum or Plasma | LOINC | TRUE | % | 0.894 | 97,670 |
+| 3017446 | Testosterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.893 | 67,010 |
+| 1092223 | Testosterone [Mass/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | ng/L | 0.893 | 0 |
+| 3016102 | Rheumatoid factor IgM [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.893 | 58,790 |
+| 40771500 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Immunoassay | LOINC | TRUE |  | 0.893 | 1,320 |
+| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.893 | 3,119,440 |
+| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.893 | 0 |
 | 3032084 | Eosinophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 1,335,220 |
-| 3029802 | Eosinophils [Presence] in Sputum by Hansel stain | LOINC | TRUE |  | 0.892 | 0 |
-| 3030913 | Segmented neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.891 | 14,850 |
-| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.888 | 5,898,250 |
+| 3003095 | Rheumatoid factor [Units/volume] in Synovial fluid | LOINC | TRUE | 10*3.[iU]/L | 0.892 | 0 |
+| 3015490 | Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation --2nd specimen | LOINC | TRUE |  | 0.892 | 0 |
+| 3037590 | Respiratory syncytial virus IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.892 | 0 |
+| 648034 | Choriogonadotropin [Measurement] in Urine | LOINC | FALSE |  | 0.891 | 0 |
+| 3031951 | Benzodiazepines [Presence] in Blood | LOINC | TRUE |  | 0.889 | 35,930 |
+| 3023800 | Rheumatoid factor [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[iU]/L | 0.889 | 3,200 |
+| 40758732 | Microscopic observation [Identifier] in Synovial fluid by Cyto stain | LOINC | TRUE |  | 0.889 | 0 |
+| 43534059 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Rapid immunoassay | LOINC | TRUE |  | 0.888 | 1,340 |
 | 3032917 | Immature eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.887 | 0 |
-| 3009923 | Basophils/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.887 | 8,390 |
-| 3014886 | Neutrophils [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.887 | 0 |
-| 3005207 | Neutrophils/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.886 | 1,400 |
+| 3023609 | Respiratory syncytial virus Ag [Presence] in Throat by Immunoassay | LOINC | TRUE |  | 0.887 | 0 |
+| 46236091 | Respiratory syncytial virus Ag [Presence] in Nasopharynx by Immunofluorescence | LOINC | TRUE |  | 0.887 | 0 |
+| 40758230 | Respiratory syncytial virus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.886 | 2,590 |
+| 4339534 | Obstetric panel | SNOMED | TRUE |  | 0.886 | 0 |
+| 3016643 | Respiratory syncytial virus IgM Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.886 | 0 |
+| 3012728 | Benzodiazepines [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.886 | 192,410 |
 | 3037285 | Segmented neutrophils/cells in Bone marrow | LOINC | TRUE | % | 0.886 | 22,720 |
-| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.885 | 213,920,280 |
-| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 18,074,310 |
+| 3035004 | Microscopic observation [Identifier] in Urine by Cyto stain | LOINC | TRUE |  | 0.885 | 12,620 |
+| 3030913 | Segmented neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.885 | 14,850 |
+| 3018301 | Testosterone Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.885 | 32,580 |
+| 37020439 | Respiratory syncytial virus [Presence] in Upper respiratory specimen by Organism specific culture | LOINC | TRUE |  | 0.884 | 0 |
+| 645187 | Iron [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.884 | 0 |
+| 3966513 | Influenza virus A and Influenza virus B and SARS coronavirus 2 RNA panel - Nose by NAA with non-probe detection | LOINC | TRUE |  | 0.883 | 0 |
+| 3008586 | Respiratory syncytial virus IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.883 | 0 |
 | 3021940 | Eosinophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.882 | 36,630 |
-| 3011136 | Eosinophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.882 | 7,070 |
-| 44787049 | Basophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
-| 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.878 | 1,329,480 |
-| 3019947 | Neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.878 | 108,200 |
-| 3035933 | Granulocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.878 | 1,185,480 |
-| 3042845 | Band form neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.876 | 0 |
+| 40758731 | Microscopic observation [Identifier] in Pleural fluid by Cyto stain | LOINC | TRUE |  | 0.880 | 0 |
+| 36661375 | Influenza virus A and B and SARS-CoV-2 (COVID-19) identified in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.880 | 0 |
+| 36032352 | SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.879 | 0 |
+| 36031949 | Influenza virus A and B and SARS-CoV+SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.876 | 0 |
+| 37019563 | Respiratory syncytial virus [Presence] in Lower respiratory specimen by Organism specific culture | LOINC | TRUE |  | 0.876 | 0 |
 | 3000121 | Eosinophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.876 | 9,610 |
-| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.876 | 2,932,900 |
-| 3021056 | Basophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.876 | 0 |
-| 3004995 | Neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.874 | 27,380 |
-| 3011185 | Granulocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.874 | 19,828,660 |
-| 3016970 | Eosinophils/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.872 | 221,780 |
+| 647235 | Benzodiazepines [Measurement] in Urine | LOINC | FALSE |  | 0.875 | 0 |
 | 3023500 | Segmented neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.872 | 71,460 |
 | 44787047 | Eosinophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.871 | 0 |
-| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.871 | 474,580 |
-| 3005940 | Basophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.870 | 2,500 |
+| 3030924 | Segmented neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.870 | 0 |
+| 3026439 | Microscopic observation [Identifier] in Tissue by Cyto stain | LOINC | TRUE |  | 0.869 | 0 |
 | 3030345 | Segmented neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.869 | 0 |
-| 3014725 | Band form neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.867 | 141,640 |
+| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.866 | 18,074,310 |
+| 3044254 | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.865 | 666,060 |
 | 3001893 | Eosinophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.865 | 64,780 |
-| 3010332 | Basophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.864 | 0 |
-| 3001465 | Band form neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.863 | 325,080 |
+| 1092081 | Respiratory syncytial virus RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.864 | 0 |
+| 3015760 | Choriogonadotropin [Presence] in Body fluid | LOINC | TRUE |  | 0.864 | 5,250 |
+| 3003191 | Choriogonadotropin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.863 | 3,894,180 |
+| 1001641 | Benzodiazepines panel [Presence] - Urine by Screen method | LOINC | TRUE |  | 0.863 | 0 |
+| 1633488 | Minimal residual disease | Cancer Modifier | TRUE |  | 0.862 | 0 |
+| 3020896 | Bacterial susceptibility panel | LOINC | TRUE |  | 0.862 | 1,810 |
 | 3032929 | Immature eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 0.862 | 0 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.861 | 375,926,800 |
-| 3032035 | Polymorphonuclear cells/100 leukocytes in Blood | LOINC | FALSE |  | 0.861 | 13,205,110 |
-| 3026514 | Neutrophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.861 | 36,630 |
-| 3032890 | Immature basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.860 | 0 |
-| 3014390 | Basophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.857 | 9,610 |
-| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.857 | 0 |
-| 43055369 | Neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.854 | 5,500 |
-| 3030571 | Basophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.853 | 57,750 |
-| 3014528 | Neutrophils [#/volume] in Pleural fluid by Automated count | LOINC | TRUE | 10*9/L | 0.851 | 0 |
-| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.851 | 25,690 |
-| 1091122 | Band form neutrophils [Presence] in Blood | LOINC | TRUE |  | 0.850 | 0 |
-| 1989444 | Band form neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.849 | 0 |
+| 3005156 | Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.862 | 59,790 |
+| 3046728 | Iron [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.861 | 2,930 |
+| 3020979 | Major crossmatch.re-crossmatch [Interpretation] | LOINC | TRUE |  | 0.860 | 0 |
+| 3023511 | Choriogonadotropin [Units/volume] in Urine | LOINC | TRUE | [iU]/L | 0.859 | 54,630 |
+| 3010424 | Ferritin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.859 | 132,980 |
+| 1989578 | Choriogonadotropin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.858 | 0 |
+| 3015271 | Benzodiazepines [Presence] in Stool | LOINC | TRUE |  | 0.857 | 0 |
+| 3016049 | Testosterone Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.856 | 3,283,860 |
+| 3038697 | Lupus anticoagulant neutralization platelet [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.853 | 2,790 |
+| 40762045 | Testosterone free and total panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.853 | 84,720 |
+| 40766210 | Pseudomonas aeruginosa.multidrug resistant isolate [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.849 | 0 |
+| 3017427 | Lupus anticoagulant neutralization dilute phospholipid [Presence] in Platelet poor plasma | LOINC | TRUE |  | 0.848 | 16,880 |
 | 3038720 | Eosinophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.847 | 25,700 |
-| 3041717 | Basophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.846 | 211,920 |
-| 3030902 | Basophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.846 | 0 |
-| 40768825 | Basophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.845 | 0 |
+| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.847 | 0 |
+| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.846 | 252,239,060 |
+| 3021862 | Iron [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.845 | 78,030 |
+| 648106 | Testosterone Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.845 | 0 |
+| 3027184 | Lupus anticoagulant [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.844 | 113,720 |
+| 21491103 | Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture | LOINC | TRUE |  | 0.843 | 15,120 |
+| 3032491 | Iron [Mass/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | ug/L | 0.842 | 0 |
+| 3048593 | Testosterone Free/Testosterone.total in Serum or Plasma by Detection limit <= 1.0 ng/dL | LOINC | TRUE | % | 0.842 | 11,810 |
+| 645112 | Stenotrophomonas maltophilia.multidrug resistant [Presence] in Specimen by Organism specific culture | LOINC | FALSE |  | 0.842 | 0 |
+| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.842 | 0 |
+| 42529564 | Testosterone [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.840 | 16,310 |
+| 3004592 | Major crossmatch [Interpretation] | LOINC | TRUE |  | 0.840 | 824,550 |
+| 3039152 | Microscopic observation [Identifier] in Blood by Giemsa stain | LOINC | TRUE |  | 0.840 | 0 |
+| 3002903 | Transferrin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.840 | 35,660 |
+| 3052662 | Ceruloplasmin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.839 | 0 |
 | 3032072 | Eosinophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.836 | 1,110 |
+| 40761810 | Testosterone.free+weakly bound and total panel - Serum or Plasma | LOINC | TRUE |  | 0.836 | 2,100 |
 | 3043107 | Immature eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.836 | 0 |
-| 3042527 | Neutrophils.immature/Leukocytes in Blood | LOINC | TRUE | % | 0.804 | 5,527,820 |
-| 3048921 | Eosinophils [Presence] in Specimen by Light microscopy | LOINC | TRUE |  | 0.794 | 22,800,600 |
-| 3002844 | Eosinophils [Presence] in Specimen by Wright stain | LOINC | TRUE |  | 0.788 | 16,900 |
-| 3037579 | Eosinophils [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.786 | 48,580 |
-| 40763574 | Eosinophils [Presence] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.780 | 0 |
-| 3020688 | Eosinophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.780 | 2,130 |
-| 3028754 | Eosinophils [Presence] in Nose by Wright stain | LOINC | TRUE |  | 0.780 | 0 |
+| 40758648 | Testosterone [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | nmol/L | 0.835 | 0 |
+| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.835 | 18,125,380 |
+| 3012512 | Microscopic observation [Identifier] in Sputum by Cyto stain | LOINC | TRUE |  | 0.834 | 0 |
+| 3031053 | Iron [Mass/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | ug/L | 0.833 | 0 |
+| 37473899 | Testosterone molar concentration in serum by mass spectrometry | SNOMED | FALSE |  | 0.833 | 0 |
+| 40758729 | Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain | LOINC | TRUE |  | 0.832 | 0 |
+| 4301868 | Pulse rate | SNOMED | TRUE |  | 0.830 | 402,059,520 |
+| 3031354 | Microscopic observation [Identifier] in Cerebral spinal fluid by Cyto stain | LOINC | TRUE |  | 0.830 | 0 |
+| 3036664 | Testosterone Free [Moles/volume] in Serum or Plasma by Radioimmunoassay (RIA) | LOINC | TRUE | pmol/L | 0.830 | 7,350 |
+| 3036932 | Minor crossmatch [Interpretation] | LOINC | TRUE |  | 0.825 | 0 |
+| 3008893 | Testosterone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.822 | 6,572,560 |
+| 3033521 | Obstetric 1996 panel - Serum and Blood | LOINC | TRUE |  | 0.822 | 11,350 |
+| 3005687 | Testosterone.bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.821 | 0 |
+| 42868713 | Testosterone [Moles/volume] in Serum or Plasma by Detection limit <= 3.47 pmol/L | LOINC | TRUE | pmol/L | 0.819 | 0 |
+| 46235835 | Testosterone/Cortisol [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.818 | 0 |
+| 3027945 | Reticulocytes/Erythrocytes in Blood | LOINC | TRUE | % | 0.818 | 3,837,440 |
+| 1091931 | Rheumatoid Factor IgM and IgA antibody panel - Serum or Plasma | LOINC | TRUE |  | 0.818 | 0 |
+| 3032794 | Iron [Mass/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | ug/L | 0.816 | 0 |
+| 3013770 | Testosterone [Mass/volume] adjusted for sex hormone binding globulin in Serum or Plasma | LOINC | TRUE | ng/L | 0.816 | 53,640 |
+| 1616739 | Blood pressure panel 24 hour mean | LOINC | TRUE |  | 0.816 | 0 |
+| 3965527 | Cardiovascular risk panel - Serum or Plasma | LOINC | TRUE |  | 0.815 | 0 |
+| 3033543 | Specific gravity of Urine | LOINC | TRUE | 1 | 0.815 | 92,125,400 |
+| 3043079 | Bacterial Ag panel - Urine | LOINC | TRUE |  | 0.815 | 0 |
+| 3004248 | Sex hormone binding globulin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.814 | 843,460 |
+| 37170198 | Calculated free testosterone molar concentration in serum | SNOMED | TRUE |  | 0.814 | 0 |
+| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.813 | 11,134,140 |
+| 4194579 | 24 hour blood pressure | SNOMED | TRUE |  | 0.811 | 0 |
+| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.811 | 5,390,340 |
+| 3036005 | Urine sediment comments by Light microscopy Narrative | LOINC | TRUE |  | 0.808 | 7,583,050 |
+| 3011099 | Sex hormone binding globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.807 | 151,630 |
+| 3028973 | Iron [Mass/volume] in Serum or Plasma --7th specimen | LOINC | TRUE | ug/L | 0.807 | 0 |
+| 3033067 | Iron [Mass/volume] in Serum or Plasma --8th specimen | LOINC | TRUE | ug/L | 0.806 | 0 |
+| 3030122 | Iron [Mass/volume] in Serum or Plasma --6th specimen | LOINC | TRUE | ug/L | 0.805 | 0 |
+| 3019150 | Specific gravity of Urine by Refractometry | LOINC | TRUE | 1 | 0.802 | 3,768,370 |
+| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 0.801 | 125,016,930 |
+| 40761534 | Crystals panel - Urine sediment | LOINC | TRUE |  | 0.801 | 24,290 |
+| 46235366 | Rheumatoid arthritis disease activity panel - Serum or Plasma by VectraDA | LOINC | TRUE |  | 0.800 | 0 |
+| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
+| 3015222 | Testosterone.free+weakly bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.800 | 369,900 |
+| 3030187 | Testosterone.free+weakly bound [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.799 | 0 |
+| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.797 | 39,847,170 |
+| 36659876 | Respiratory viral pathogens DNA and RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.796 | 0 |
+| 3027112 | dRVVT actual/normal [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.795 | 20,130 |
+| 37392288 | Respiratory virus screen by polymerase chain reaction | SNOMED | TRUE |  | 0.794 | 0 |
+| 3038571 | Testosterone.free+weakly bound [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.794 | 0 |
+| 42868714 | Testosterone Free [Moles/volume] in Serum or Plasma by Detection limit <= 3.47 pmol/L | LOINC | TRUE | pmol/L | 0.793 | 0 |
+| 40481601 | Resting heart rate | SNOMED | TRUE |  | 0.792 | 0 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
+| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.791 | 0 |
+| 3034022 | Lactate dehydrogenase panel - Serum or Plasma | LOINC | TRUE |  | 0.790 | 871,840 |
+| 3009299 | Lupus anticoagulant neutralization platelet [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.789 | 58,100 |
+| 40761535 | Cells panel - Urine sediment | LOINC | TRUE |  | 0.789 | 0 |
+| 706162 | Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection | LOINC | TRUE |  | 0.789 | 15,350 |
+| 40762373 | Cardiac stress echo study | LOINC | TRUE |  | 0.789 | 0 |
+| 40761533 | Casts panel - Urine sediment | LOINC | TRUE |  | 0.788 | 0 |
+| 3000481 | Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.787 | 0 |
+| 3003488 | Major crossmatch [Interpretation] by Immediate spin | LOINC | TRUE |  | 0.787 | 18,646,360 |
+| 3017523 | Thyroxine (T4)/Thyroxine binding globulin [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.787 | 2,310 |
+| 3050667 | Rheumatoid Factor and Cyclic Citrullinated Peptide IgG panel [Units/volume] - Serum | LOINC | TRUE |  | 0.786 | 3,300 |
+| 3038950 | Acinetobacter sp multidrug resistant identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.784 | 0 |
+| 37020688 | Human metapneumovirus and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.783 | 0 |
+| 3039189 | Lupus anticoagulant neutralization dilute phospholipid [Time] in Platelet poor plasma | LOINC | TRUE |  | 0.782 | 28,000 |
+| 37019495 | Oxysterols panel - Serum or Plasma | LOINC | TRUE |  | 0.782 | 0 |
+| 37020812 | Human metapneumovirus and Respiratory syncytial virus RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.781 | 0 |
+| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
+| 37021212 | Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.780 | 0 |
+| 40758231 | Respiratory pathogens panel - Specimen by Organism specific culture | LOINC | TRUE |  | 0.779 | 63,970 |
+| 3003160 | Major crossmatch [Interpretation] --post immediate spin | LOINC | TRUE |  | 0.778 | 0 |
+| 3031203 | Blood pressure panel | LOINC | TRUE |  | 0.778 | 0 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.775 | 130,388,900 |
+| 647875 | Respiratory pathogens DNA and RNA panel - Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.775 | 0 |
+| 37393424 | Rheumatoid arthritis screening test | SNOMED | TRUE |  | 0.772 | 0 |
+| 44789342 | Rheumatoid arthritis test | SNOMED | TRUE |  | 0.772 | 0 |
+| 3019902 | Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.770 | 5,977,360 |
+| 3023601 | Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.770 | 68,020 |
+| 4178181 | Heart rate response | SNOMED | TRUE |  | 0.769 | 0 |
+| 1246796 | Rheumatoid factor in serum | SNOMED | TRUE |  | 0.769 | 0 |
+| 3049997 | Major crossmatch [Interpretation] --after transfusion reaction | LOINC | TRUE |  | 0.766 | 0 |
+| 4281085 | Red cell distribution width determination | SNOMED | TRUE |  | 0.766 | 59,584,140 |
+| 3015717 | Testosterone.weakly bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.766 | 0 |
+| 4173097 | Estrogen-progesterone receptor assay measurement | SNOMED | TRUE |  | 0.766 | 0 |
+| 3002809 | Reticulocytes/Erythrocytes in Blood by Manual | LOINC | TRUE | % | 0.765 | 210,660 |
+| 4064383 | Rheumatoid arthritis screening | SNOMED | TRUE |  | 0.764 | 34,030 |
+| 3001997 | Major crossmatch [Interpretation] by Prewarmed | LOINC | TRUE |  | 0.763 | 0 |
+| 40761537 | Casts [Type] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.761 | 633,130 |
+| 3027627 | Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.761 | 2,440 |
+| 3028334 | Neisseria gonorrhoeae [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.761 | 10,740 |
+| 1091032 | Multiple myeloma minimal residual disease analysis [Presence] in Bone marrow by NAA with non-probe detection | LOINC | TRUE |  | 0.761 | 0 |
+| 36303714 | Connective tissue autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.761 | 0 |
+| 1259791 | Lupus anticoagulant aPTT screening panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.760 | 0 |
+| 3033295 | Lupus anticoagulant neutralization dilute phospholipid actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.760 | 0 |
+| 3019512 | Cardiac stress study Procedure | LOINC | TRUE |  | 0.760 | 0 |
+| 37393267 | Urine microscopy | SNOMED | TRUE |  | 0.758 | 0 |
+| 36203273 | Bacterial identification and susceptibility panel - Isolate | LOINC | TRUE |  | 0.758 | 0 |
+| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
+| 3003291 | Casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.756 | 4,190,140 |
+| 1761772 | Urinary tract pathogens panel - Urine by Culture | LOINC | TRUE |  | 0.756 | 0 |
+| 3013901 | Heart rate 1 hour | LOINC | TRUE |  | 0.755 | 0 |
+| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
+| 3038224 | Microscopic observation [Identifier] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.755 | 15,257,480 |
+| 3040891 | Heart rate --resting | LOINC | TRUE |  | 0.754 | 0 |
+| 3019174 | dRVVT (LA screen) | LOINC | TRUE | s | 0.754 | 330,650 |
+| 3007124 | Reticulocytes/Erythrocytes in Blood by Automated count | LOINC | TRUE | % | 0.753 | 2,886,790 |
+| 3051807 | B cell crossmatch [Interpretation] | LOINC | TRUE |  | 0.753 | 49,260 |
+| 3046513 | Cardiolipin IgA and IgG and IgM panel - Serum | LOINC | TRUE |  | 0.752 | 26,040 |
+| 3012487 | Cardiolipin IgG and IgM panel - Serum | LOINC | TRUE |  | 0.752 | 11,570 |
+| 3043075 | Burkholderia sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.751 | 0 |
+| 3003289 | Progesterone receptor [Interpretation] in Tissue | LOINC | TRUE |  | 0.750 | 4,870 |
+| 3029991 | Specific gravity of Urine by Refractometry automated | LOINC | TRUE | 1 | 0.750 | 1,672,410 |
+| 3047126 | Platelet crossmatch [Interpretation] | LOINC | TRUE |  | 0.749 | 0 |
+| 3043812 | Specific gravity of 24 hour Urine by Refractometry | LOINC | TRUE |  | 0.748 | 0 |
+| 1092060 | Bacterial resistance panel | LOINC | TRUE |  | 0.748 | 0 |
+| 3038350 | Major crossmatch [Interpretation] by Electronic | LOINC | TRUE |  | 0.747 | 13,187,150 |
+| 37208697 | Reticulocyte count in blood | SNOMED | TRUE |  | 0.746 | 0 |
+| 3000996 | Heart rate method | LOINC | TRUE |  | 0.746 | 0 |
+| 40758546 | Short blood pressure panel | LOINC | TRUE |  | 0.745 | 0 |
+| 1761723 | Pseudomonas aeruginosa [Presence] in Lower respiratory specimen by Organism specific culture | LOINC | TRUE |  | 0.744 | 0 |
+| 3006863 | Aeromonas sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.744 | 80,560 |
+| 3002500 | Reticulocytes.aggregate/Erythrocytes in Blood | LOINC | TRUE | % | 0.742 | 7,260 |
+| 3004390 | Estrogen receptor [Interpretation] in Tissue | LOINC | TRUE |  | 0.738 | 4,480 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.738 | 4,910 |
+| 3044016 | Orthostatic blood pressure panel | LOINC | TRUE |  | 0.737 | 0 |
+| 3039958 | Megaloblasts/cells in Bone marrow | LOINC | TRUE | % | 0.737 | 0 |
+| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.736 | 83,500 |
+| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
+| 3022318 | Heart rate rhythm | LOINC | TRUE |  | 0.734 | 2,673,820 |
+| 2212094 | Obstetric panel This panel must include the following: Blood count, complete (CBC), automated and automated differential WBC count (85025 or 85027 and 85004) OR Blood count, complete (CBC), automated (85027) and appropriate manual differential WBC coun... | CPT4 | TRUE |  | 0.733 | 4,167,020 |
+| 3031939 | Bacterial susceptibility panel by Gradient strip | LOINC | TRUE |  | 0.733 | 0 |
+| 3015006 | Heart rate 10 hour | LOINC | TRUE |  | 0.732 | 0 |
+| 3030687 | Bacterial susceptibility panel by Minimum inhibitory concentration (MIC) | LOINC | TRUE |  | 0.732 | 22,150 |
+| 3050032 | Hemoglobin distribution width [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.731 | 2,795,540 |
+| 44816659 | Microcytes/Erythrocytes in Blood | LOINC | TRUE | % | 0.730 | 0 |
+| 46235810 | Reticulocytes.hypochromic/Erythrocytes in Blood by Automated count | LOINC | TRUE | % | 0.729 | 0 |
+| 3041343 | Estrogen receptor Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.729 | 11,420 |
+| 3031455 | OB ultrasound panel | LOINC | TRUE |  | 0.726 | 0 |
+| 3003594 | Reticulocytes.punctate/Erythrocytes in Blood | LOINC | TRUE | % | 0.726 | 0 |
+| 3966397 | Mean heart rate | LOINC | TRUE |  | 0.726 | 0 |
+| 42628031 | Obstetric panel (includes HIV testing) This panel must include the following: Blood count, complete (CBC), and automated differential WBC count (85025 or 85027 and 85004) OR Blood count, complete (CBC), automated (85027) and appropriate manual differen... | CPT4 | TRUE |  | 0.725 | 2,095,850 |
+| 40758505 | Megaloblasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.725 | 0 |
+| 1001763 | ABO and Rh group panel - Cord blood | LOINC | TRUE |  | 0.724 | 0 |
+| 37174440 | Medium RNA reticulocyte percent count in blood | SNOMED | TRUE |  | 0.722 | 0 |
+| 46235184 | Cardiac stress test EKG study Type | LOINC | TRUE |  | 0.721 | 17,430 |
+| 40760201 | Antepartum record panel | LOINC | TRUE |  | 0.719 | 0 |
+| 3044630 | ABO and Rh group panel - Blood | LOINC | TRUE |  | 0.718 | 519,720 |
+| 1002387 | ABO and Rh group during infancy panel - Blood | LOINC | TRUE |  | 0.716 | 0 |
+| 3965536 | Acute myeloid leukemia minimal residual disease in Bone marrow by Flow cytometry (FC) Narrative | LOINC | TRUE |  | 0.714 | 0 |
+| 37174474 | Reticulocyte percent count in blood | SNOMED | TRUE |  | 0.712 | 0 |
+| 3965612 | Streptococcus agalactiae [Susceptibility] in Urine by Culture | LOINC | TRUE |  | 0.711 | 0 |
+| 1450303 | Average 24 hour blood pressure | SNOMED | TRUE |  | 0.710 | 0 |
+| 1450315 | Minimum 24 hour blood pressure | SNOMED | TRUE |  | 0.706 | 0 |
+| 1989494 | Urinary tract pathogens panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.704 | 0 |
+| 3021725 | Central cardiovascular Study observation by US | LOINC | TRUE |  | 0.704 | 0 |
+| 3029385 | Bacterial susceptibility panel by Disk diffusion (KB) | LOINC | TRUE |  | 0.703 | 0 |
+| 4197167 | 24 hour systolic blood pressure | SNOMED | TRUE |  | 0.703 | 0 |
+| 3014424 | Cardiac echo study Procedure stress method | LOINC | TRUE |  | 0.703 | 0 |
+| 1761394 | Routine prenatal assessment panel | LOINC | TRUE |  | 0.701 | 0 |
+| 4263581 | Reticulocyte count | SNOMED | TRUE |  | 0.700 | 1,205,270 |
+| 1450333 | Average ambulatory day interval blood pressure | SNOMED | TRUE |  | 0.699 | 0 |
+| 3041608 | Progesterone receptor Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.699 | 11,390 |
+| 4197837 | Reticulocyte percent count | SNOMED | TRUE |  | 0.695 | 31,450 |
+| 3044303 | Reticulocytes.mid/Reticulocytes.total in Blood | LOINC | TRUE | % | 0.694 | 0 |
+| 3028846 | Blood pressure device panel | LOINC | TRUE |  | 0.694 | 0 |
+| 647819 | Reticulocytes [Measurement] in Blood | LOINC | FALSE |  | 0.693 | 0 |
+| 3016794 | Cells.estrogen receptor/cells in Tissue by Immune stain | LOINC | TRUE | % | 0.693 | 7,310 |
+| 3966100 | ESR1 gene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.692 | 0 |
+| 3022156 | Cells.progesterone receptor/cells in Tissue by Immune stain | LOINC | TRUE | % | 0.692 | 7,340 |
+| 37174421 | Status of progesterone receptor stain in control cells by immunohistochemistry | SNOMED | TRUE |  | 0.691 | 0 |
+| 3031639 | Reticulocytes panel - Blood | LOINC | TRUE |  | 0.689 | 79,990 |
+| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
+| 3023520 | Reticulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.683 | 2,797,090 |
+| 37020002 | Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.682 | 2,250 |
+| 649098 | B-ALL minimal residual disease detection in Bone marrow by Flow cytometry (FC) Narrative | LOINC | FALSE |  | 0.680 | 0 |
+| 648479 | CLL minimal residual disease detection in Bone marrow by Flow cytometry (FC) Narrative | LOINC | FALSE |  | 0.670 | 0 |
+| 645216 | T-ALL minimal residual disease detection in Bone marrow by Flow cytometry (FC) Narrative | LOINC | FALSE |  | 0.667 | 0 |
+| 3045253 | Malignant cells/cells in Bone marrow | LOINC | TRUE | % | 0.663 | 0 |
+| 3015618 | Central cardiovascular Overall Study observation by US | LOINC | TRUE |  | 0.663 | 0 |
+| 3965853 | B-Cell lymphoblastic leukemia monitoring minimal residual disease detection in Blood or Marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.660 | 0 |
+| 40762190 | Left ventricular Meridional wall stress [Pressure] by US | LOINC | TRUE |  | 0.659 | 0 |
+| 44786698 | BCR-ABL1 p210 Major Molecular Response (MMR) [Presence] in Blood or Tissue by Molecular genetics method --post treatment | LOINC | TRUE |  | 0.656 | 0 |
+| 3010322 | Cardiac catheterization study | LOINC | TRUE |  | 0.656 | 0 |
+| 3013905 | Stress study Stage by US | LOINC | TRUE |  | 0.655 | 0 |
+| 3026936 | Central cardiovascular Study observation Narrative by US | LOINC | TRUE |  | 0.648 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5639 | -neut | % | ratio | 1172 | 341 | 100% | name+unit+values | 0 | [0.426, 0.469, 0.504, 0.531, 0.557, 0.588, 0.621, 0.659, 0.722] |  | A[130] |  |  |  |  |  | Neutrophils/Leukocytes in Blood |
-| 5640 | b-basofiilit | e9/l | e9/l | 27143 | 9274 | 95% | name+unit+values | 0 | [0, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06, 0.07, 0.1] | AF[0.01,0.09] AM[0.01,0.09] | N[3394];A[1294] |  |  |  | Blood |  | Basophils [#/volume] in Blood |
-| 5641 | b-basofiilit |  |  | 1439 | 397 | 5% | name | 100 |  | AF[0.01,0.09] AM[0.01,0.09] |  |  |  |  | Blood |  | Basophils [#/volume] in Blood |
-| 5642 | b-eos | % | % | 25788 | 14018 | 2% | name+unit+values | 0 | [1, 1.4, 2, 2.2, 2.9, 3.1, 4, 4.9, 6.2] | AF[1,5] AM[1,5] MF[1,5] | N[762];A[1369];L[1527];H[2393] |  | B -Eosinofiilit |  | Blood |  | Eosinophils/100 leukocytes in Blood |
-| 5643 | b-eos | e9/l | e9/l | 1568651 | 234181 | 97% | name+unit+values | 0.02 | [0.02, 0.06, 0.1, 0.12, 0.15, 0.19, 0.23, 0.3, 0.4] | AF[0.03,0.44] AM[0.03,0.44] MF[0.03,0.44] MM[0.03,0.44] | N[398145];A[167816];L[72071];H[48041] |  | B -Eosinofiilit |  | Blood |  | Eosinophils [#/volume] in Blood |
-| 5644 | b-eos |  |  | 22413 | 8789 | 1% | name | 100 |  | AF[0.01,0.45] AM[0.01,0.45] MF[0,0.3] MM[0,0.3] | N[1586];A[1426];L[92] | BELOW 3% | B -Eosinofiilit |  | Blood |  | Eosinophils [#/volume] in Blood |
-| 5645 | b-eosinofiilit | e9/l | e9/l | 80390 | 27495 | 97% | name+unit+values | 0 | [0.01, 0.06, 0.1, 0.12, 0.15, 0.2, 0.23, 0.3, 0.4] | AF[0.01,0.44] AM[0.01,0.44] MM[0.03,0.44] | N[11664];A[12469];L[827];H[810] |  |  |  | Blood |  | Eosinophils [#/volume] in Blood |
-| 5646 | b-eosinofiilit |  |  | 2352 | 835 | 3% | name | 100 |  | AF[0.01,0.45] AM[0.01,0.45] | N[35] |  |  |  | Blood |  | Eosinophils [#/volume] in Blood |
-| 5647 | b-eosinofiilit,lukumäärä | e9/l | e9/l | 2863 | 904 | 100% | name+unit+values | 0 | [0.01, 0.06, 0.09, 0.12, 0.15, 0.18, 0.22, 0.27, 0.38] | AF[0.03,0.44] AM[0.03,0.44] | N[21];A[116];L[299];H[156] |  |  |  | Blood |  | Eosinophils [#/volume] in Blood |
-| 5648 | b-eosinofiilit,verestä | e9/l | e9/l | 732 | 557 | 100% | name+unit+values | 0.68 | [0.05, 0.08, 0.11, 0.13, 0.16, 0.19, 0.22, 0.26, 0.37] | AF[0.03,0.44] AM[0.03,0.44] | N[645];A[87] |  |  |  | Blood |  | Eosinophils [#/volume] in Blood |
-| 5649 | b-neut | % | % | 25622 | 15005 | 1% | name+unit+values | 0.02 | [42, 47, 50.5, 53.5, 56.1, 59, 62, 66, 71] | AF[40,80] AM[40,80] MF[40,75] MM[40,75] | N[2980];A[499];L[1454];H[449] |  | B -Neutrofiilit |  | Blood |  | Neutrophils/100 leukocytes in Blood |
-| 5650 | b-neut | e9/l | e9/l | 2638717 | 266453 | 98% | name+unit+values | 0.03 | [1.69, 2.3, 2.76, 3.2, 3.67, 4.2, 4.85, 5.8, 7.57] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] MM[1.5,6.7] | N[626178];A[367796];L[63079];LL[6103];H[136016] |  | B -Neutrofiilit |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 5651 | b-neut |  |  | 36097 | 11185 | 1% | name | 100 |  | AF[1.6,6.3] AM[1.6,6.3] MF[1.6,6.3] MM[1.5,6.7] | N[3139];A[8221];L[956];LL[1535];H[6] | BELOW 24% | B -Neutrofiilit |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 5652 | b-neutrofiilit | % | % | 1076 | 691 | 1% | name+unit+values | 0 | [0.514, 0.583, 0.715, 44, 50, 55, 59, 63, 68] | AF[41,81] AM[41,81] MF[29,73] MM[29,73] | N[968];L[33];H[9] |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood |
-| 5653 | b-neutrofiilit | e9/l | e9/l | 112867 | 30284 | 98% | name+unit+values | 0 | [1.82, 2.4, 2.88, 3.3, 3.74, 4.26, 4.9, 5.81, 7.5] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] MM[1.5,6.7] | N[18532];A[20934];L[579];LL[11];H[1984] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 5654 | b-neutrofiilit |  |  | 773 | 401 | 1% | name | 100 |  | AF[1.5,6.7] AM[1.6,6.2] | N[37];A[183] | BELOW 25% |  |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 5655 | b-neutrofiilit,3-osa | e9/l | e9/l | 3039 | 2437 | 100% | name+unit+values | 0 | [2.3, 2.9, 3.3, 3.8, 4.2, 4.7, 5.2, 6, 7.5] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] | N[2530];L[38];LL[8];H[422] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood by Automated count |
-| 5656 | b-neutrofiilit,lukumäärä | e9/l | e9/l | 3154 | 947 | 100% | name+unit+values | 0 | [2.09, 2.72, 3.23, 3.65, 4.04, 4.52, 5.16, 6.19, 8.12] | AF[1.5,6.7] AM[1.5,6.7] | N[22];A[127];L[119];H[390] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood |
-| 5657 | basofiilit | % | % | 30237 | 9838 | 99% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MM[0,1] | N[27395];A[218];H[1372] |  |  |  |  |  | Basophils/100 leukocytes in Blood |
-| 5658 | basofiilit,5-osa | % | % | 6309 | 5173 | 100% | name+unit+values | 0 | [0.3, 0.5, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.3] | AF[0,1] AM[0,1] | N[5091];H[1218] |  |  |  |  |  | Basophils/100 leukocytes in Blood by Automated count |
-| 5659 | basofiilit-osuus | % | % | 1422 | 1208 | 100% | name+unit+values | 0 | [0, 0.3, 1, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] | N[1180];A[179];H[63] |  |  |  |  |  | Basophils/100 leukocytes in Blood |
-| 5660 | basofiilitosuus | % | % | 6381 | 4898 | 100% | name+unit+values | 0 | [0, 1, 1, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] | N[4121] |  |  |  |  |  | Basophils/100 leukocytes in Blood |
-| 5661 | eosinofiil. |  |  | 4414 | 3161 | 100% | name+values | 4.58 | [0, 0, 0, 0, 0, 1, 1, 2, 3] |  |  |  |  |  |  |  | Eosinophils/100 leukocytes in Blood |
-| 5662 | eosinofiilit | % | % | 31078 | 10299 | 97% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 3, 4, 6] | AF[1,6] AM[1,6] MF[0,3] MM[0,3] | N[23902];A[998];L[3088];H[1980] |  |  |  |  |  | Eosinophils/100 leukocytes in Blood |
-| 5663 | eosinofiilit | e9/l | e9/l | 685 | 520 | 2% | name+unit+values | 0 | [0.06, 0.09, 0.11, 0.13, 0.16, 0.2, 0.24, 0.3, 0.4] | AF[0.01,0.44] AM[0.03,0.44] | N[615];A[64] |  |  |  |  |  | Eosinophils [#/volume] in Blood |
-| 5664 | eosinofiilit,5-osa | % | % | 6310 | 5174 | 100% | name+unit+values | 0 | [0.9, 1.3, 1.8, 2.2, 2.6, 3, 3.6, 4.5, 6] | AF[1,6] AM[1,6] | N[5017];L[667];H[626] |  |  |  |  |  | Eosinophils/100 leukocytes in Blood by Automated count |
-| 5665 | eosinofiilit,osuus | % | % | 4885 | 4026 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] | AF[1,6] AM[1,6] | N[4260];H[429] |  |  |  |  |  | Eosinophils/100 leukocytes in Blood |
-| 5666 | eosinofiilit-osuus | % | % | 1427 | 1212 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 4.5, 6] | AF[1,6] AM[1,6] | N[1206];A[191];L[13];H[17] |  |  |  |  |  | Eosinophils/100 leukocytes in Blood |
-| 5667 | eosinofiilitosuus | % | % | 1495 | 1144 | 99% | name+unit+values | 0 | [1, 1, 2, 2, 2, 3, 3, 4, 5] | AF[1,6] | N[1304];L[110];H[81] |  |  |  |  |  | Eosinophils/100 leukocytes in Blood |
-| 5668 | ex-eos |  |  | 610 | 473 | 100% | name+values | 87.7 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  | N[14];A[39] | POS 18%, NEG 37% | Ex-Eosinofiilit, yskös |  | Expectorate (sputum) |  | Eosinophils [Presence] in Sputum |
-| 5669 | l-basofiili | % | % | 18105 | 4773 | 99% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] | A[1069] |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood |
-| 5670 | l-basofiilit | % | % | 77792 | 19589 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[51546];A[10463];H[25] |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood |
-| 5671 | l-eos | % | % | 1021444 | 151654 | 99% | name+unit+values | 0.03 | [0, 1, 1, 2, 2, 3, 4, 4, 6] | AF[1,6] AM[1,6] MF[0,6] MM[0,6] | N[262591];A[152991];L[69650];H[39149];HH[9] |  | L -Eosinofiilit |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
-| 5672 | l-eos | e9/l | e9/l | 4141 | 1351 | 0% | name+unit+values | 0 | [0, 0.02, 0.08, 0.11, 0.15, 0.19, 0.23, 0.29, 0.38] | AF[0.01,0.4] AM[0.01,0.4] MF[0.01,0.4] | N[192];A[1044] |  | L -Eosinofiilit |  | Leukocyte |  | Eosinophils [#/volume] in Blood |
-| 5673 | l-eos |  |  | 9608 | 4581 | 1% | name | 100 |  | AF[1,6] AM[1,6] MF[0,3] MM[0,6] | N[1414];A[1340];L[13] |  | L -Eosinofiilit |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
-| 5674 | l-eosinofiili | % | % | 17787 | 4657 | 100% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 4, 6] | AF[1,6] AM[1,6] | A[3975] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
-| 5675 | l-eosinofiilit | % | % | 85247 | 22124 | 100% | name+unit+values | 0 | [0, 1, 2, 2, 2, 3, 4, 5, 6] | AF[1,5] AM[1,5] | N[40393];A[27751];L[85];H[36] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
-| 5676 | l-eosonofiilit | % | % | 11887 | 4338 | 99% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 4, 6] | AF[1,6] AM[1,6] | A[2450] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
-| 5677 | l-neut | % | % | 411075 | 77554 | 97% | name+unit+values | 0.07 | [40, 47, 51.6, 55, 58, 62, 65, 70, 76] | AF[37,75] AM[37,75] MF[40,75] MM[40,75] | N[27530];A[55979];L[5096];H[7587];HH[42] |  |  | Neutrofiilit | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
-| 5678 | l-neut | e9/l | e9/l | 4519 | 1546 | 1% | name+unit+values | 0 | [1.98, 2.49, 2.91, 3.37, 3.8, 4.3, 4.9, 5.7, 7] | AF[1.6,6.3] AM[1.6,6.3] MF[1.6,6.3] | N[64];A[730] |  |  | Neutrofiilit | Leukocyte |  | Neutrophils [#/volume] in Blood |
-| 5679 | l-neut |  |  | 6122 | 3326 | 1% | name | 100 |  | AF[35,72] AM[35,72] MF[35,72] MM[35,72] | N[124];A[787];L[9] |  |  | Neutrofiilit | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
-| 5680 | l-neutrofiilit | % | % | 118623 | 34679 | 100% | name+unit+values | 0 | [42, 48.1, 53, 56, 59, 62, 65.6, 70, 76] | AF[41,81] AM[41,81] MF[40,75] MM[40,75] | N[57940];A[15144];L[535];H[922] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood |
-| 5681 | l-neutrofiilit,liuskatumaiset | % | % | 5173 | 1725 | 98% | name+unit+values | 0 | [19, 36, 45, 52, 59, 65, 71, 77, 84] | AF[41,81] AM[41,81] | N[2887];A[1937];L[45];H[27] |  |  |  | Leukocyte |  | Segmented neutrophils/100 leukocytes in Blood |
-| 5682 | l-neutrofiilit,sauvatumaiset | % | % | 5094 | 1711 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 2, 5] | AF[0,5] AM[0,5] | N[4190];A[436] |  |  |  | Leukocyte |  | Band form neutrophils/100 leukocytes in Blood |
-| 5683 | neut | % | % | 74114 | 20294 | 94% | name+unit+values | 0 | [43, 48.9, 52.1, 56, 59, 62, 65, 69, 75] | AF[41,81] AM[41,81] MF[41,81] MM[41,81] | N[17854];A[8312];L[636];H[713] |  |  | Neutrofiilit |  |  | Neutrophils/100 leukocytes in Blood |
-| 5684 | neut | e9/l | e9/l | 4351 | 591 | 6% | name+unit+values | 0 | [1.9, 2.5, 3, 3.4, 3.9, 4.4, 5.1, 5.9, 7.3] | AF[1.6,6.3] AM[1.6,6.3] | A[1001] |  |  | Neutrofiilit |  |  | Neutrophils [#/volume] in Blood |
-| 5685 | neutrofiilit | % | % | 45173 | 15912 | 71% | name+unit+values | 0 | [42, 48, 52, 56, 59, 62, 65, 69, 76] | AF[37,75] AM[37,75] MF[40,75] MM[40,75] | N[26586];A[2542];L[1391];H[2934] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood |
-| 5686 | neutrofiilit | e9/l | e9/l | 12354 | 1659 | 19% | name+unit+values | 0 | [1.51, 2.18, 2.7, 3.21, 3.77, 4.4, 5.2, 6.42, 9.14] | AF[1.6,6.2] AM[1.6,6.2] | N[757];A[2386];L[614];H[967] |  |  |  |  |  | Neutrophils [#/volume] in Blood |
-| 5687 | neutrofiilit |  |  | 6036 | 4128 | 9% | name+values | 11.5 | [2, 6, 11, 20, 34, 53, 70, 82, 90] | AF[1.6,6.2] AM[1.6,6.2] | N[40];A[28] | BELOW <1% |  |  |  |  | Neutrophils/100 leukocytes in Blood |
-| 5688 | neutrofiilit,3-osa | % | % | 3040 | 2438 | 100% | name+unit+values | 0 | [52.3, 56.9, 59.9, 62.7, 65.1, 68, 70.7, 74.3, 79] | AF[40,75] AM[40,75] MF[40,76] MM[36,77] | N[2445];L[45];H[550] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood by Automated count |
-| 5689 | neutrofiilit,5-osa | % | % | 6309 | 5174 | 100% | name+unit+values | 0 | [42.4, 47.3, 50.4, 53.2, 55.7, 58.2, 60.9, 64.1, 69] | AF[40,75] AM[40,75] | N[5660];L[430];H[219] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood by Automated count |
-| 5690 | neutrofiilit,osuus | % | % | 4886 | 4027 | 100% | name+unit+values | 0 | [43, 48, 51, 54, 56, 59, 61, 65, 69] | AF[40,75] AM[40,75] | N[4464];L[266] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood |
-| 5691 | neutrofiilit-osuus | % | % | 2977 | 2526 | 99% | name+unit+values | 0 | [41, 46, 50, 53, 55, 58, 60.7, 64, 68] | AF[40,80] AM[41,81] | N[2687];A[140];L[125];H[25] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood |
-| 5692 | neutrofiilitosuus | % | % | 1495 | 1144 | 99% | name+unit+values | 0 | [44, 48, 52, 55, 58, 60, 63, 67, 71] | AF[40,75] | N[1328];L[85];H[82] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood |
-| 5693 | pf-neut | % | % | 1292 | 974 | 89% | name+unit+values | 3.33 | [2, 3, 5, 7, 10, 16, 25, 44, 71] |  | A[30] |  |  | Neutrofiilit | Pleural fluid |  | Neutrophils/100 leukocytes in Pleural fluid |
-| 5694 | sy-neut | % | % | 1433 | 1027 | 86% | name+unit+values | 0 | [6, 15, 33, 52, 67, 78, 85, 90, 94] |  | N[8];A[211] |  |  | Neutrofiilit | Synovial fluid |  | Neutrophils/100 leukocytes in Synovial fluid |
+| 5883 | -neuvola1 |  |  | 593 | 420 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5884 | -respcv19 |  |  | 197 | 193 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 and Respiratory syncytial virus RNA panel - Respiratory specimen by NAA with probe detection |
+| 5885 | -respvt |  |  | 3458 | 2723 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory virus panel - Respiratory specimen |
+| 5886 | -rsv |  |  | 220 | 211 | 100% | name | 100 |  |  |  | POS 4%, NEG 96% |  |  |  |  | Respiratory syncytial virus [Presence] in Respiratory specimen |
+| 5887 | -rsvagvt |  |  | 297 | 213 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory syncytial virus Ag [Presence] in Respiratory specimen |
+| 5888 | -rsvvt |  |  | 3458 | 2723 | 100% | name | 100 |  |  | A[92] | POS 3%, NEG 96% |  |  |  |  | Respiratory syncytial virus [Presence] in Respiratory specimen |
+| 5889 | b-eosin | e9/l | e9/l | 33276 | 12749 | 100% | name+unit+values | 0 | [0.04, 0.08, 0.11, 0.14, 0.17, 0.21, 0.25, 0.32, 0.44] | AF[0.03,0.44] AM[0.03,0.44] MF[0.03,0.44] MM[0.03,0.44] | N[8];A[5579] |  |  |  | Blood |  | Eosinophils [#/volume] in Blood |
+| 5890 | b-retind | osuus | % | 11249 | 5142 | 82% | name+unit+values | 0.61 | [0.4, 0.5, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.9] |  | N[165] |  |  |  | Blood |  | Reticulocyte production index in Blood |
+| 5891 | b-retind |  |  | 2429 | 1626 | 18% | name | 100 |  |  | N[18] |  |  |  | Blood |  | Reticulocyte production index in Blood |
+| 5892 | b-retlnd | osuus | osuus | 111 | 96 | 77% | name+unit+values | 0 | [0.5, 0.5, 0.7, 0.7, 0.8, 0.9, 1, 1.1, 1.4] |  | N[75] |  |  |  | Blood |  | Reticulocyte production index in Blood |
+| 5893 | b-ristaus |  |  | 4487 | 2025 | 100% | name | 100 |  |  | N[2801] | POS 3%, NEG 94% |  |  | Blood |  | Crossmatch [Interpretation] in Blood |
+| 5894 | bentsod |  |  | 170 | 29 | 100% | name | 100 |  |  |  | POS 59%, NEG 31% |  |  |  |  | Benzodiazepines [Presence] in Urine |
+| 5895 | bioneuvola |  |  | 2832 | 2695 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5896 | bm-resid |  |  | 474 | 137 | 100% | name | 100 |  |  | N[118] |  |  |  | Bone marrow |  | Minimal residual disease [Presence] in Bone marrow |
+| 5897 | e-rdv | % | % | 3960 | 1415 | 99% | name+unit+values | 0 | [12.7, 13, 13, 13.8, 14, 14, 15, 15, 17] | AF[0,15] AM[0,14] | N[960];A[1012];H[30] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
+| 5898 | e-reti-ma | % | % | 227 | 56 | 100% | name+unit | 0 |  |  | N[119] |  |  |  | Erythrocyte | Macro | Macrocytic reticulocytes/100 reticulocytes in Red Blood Cells |
+| 5899 | eosin | % | % | 18343 | 13259 | 97% | name+unit+values | 0 | [1, 1.5, 1.9, 2.3, 2.7, 3.2, 3.8, 4.5, 5.9] | AF[1,6] AM[1,6] MF[1,6] | L[1633];H[1698] |  |  |  |  |  | Eosinophils/100 leukocytes in Blood |
+| 5900 | eosin |  |  | 495 | 60 | 3% | name | 9.7 |  | AF[1,6] AM[1,6] | A[462];L[17] |  |  |  |  |  | Eosinophils/100 leukocytes in Blood |
+| 5901 | fd-syto |  |  | 340 | 328 | 100% | name | 100 |  |  |  |  |  | -Irtosolututkimus, muu; Peritoneaalinesteen irtosolututkimus; Bronkuseritteen irtosolututkimus; Likvorin irtosolututkimus; Mahalaukun irtosolututkimus; Nenän irtosolututkimus; Pleuranesteen irtosolututkimus; Rintarauhaseritteen irtosolututkimus; Virtsan irtosolututkimus; Ysköksen irtosolututkimus; Kohdun irtosolututkimus; Irtosolututkimus, nivelneste; Irtosolututkimus, poskiontelo; Irtosolututkimus, silmän sidekalvo |  |  | Microscopic observation [Identifier] in Body fluid by Cyto stain |
+| 5902 | fp-fe | umol/l | umol/l | 170684 | 63198 | 99% | name+unit+values | 0.03 | [5, 7, 8.7, 10.3, 11.9, 13.6, 15.5, 18, 22] | AF[9,34] AM[9,34] MF[9,34] MM[9,34] | N[49631];A[32146];L[22762];H[1108] |  | fP-Rauta |  | Fasting plasma |  | Iron [Moles/volume] in Serum or Plasma --fasting |
+| 5903 | fp-fe |  |  | 1548 | 1267 | 1% | name | 100 |  | AF[9,34] AM[9,34] | N[38];A[19];L[13] | BELOW 2% | fP-Rauta |  | Fasting plasma |  | Iron [Moles/volume] in Serum or Plasma --fasting |
+| 5904 | fp-rauta | umol/l | umol/l | 6749 | 3757 | 93% | name+unit+values | 0.03 | [5, 7.1, 9, 10.6, 12.3, 14.2, 16, 18.6, 22.5] | AF[9,34] AM[9,34] | N[404];A[2057];L[84] |  |  |  | Fasting plasma |  | Iron [Moles/volume] in Serum or Plasma --fasting |
+| 5905 | fp-rauta |  |  | 543 | 470 | 7% | name+values | 11.05 | [5, 7, 8, 10, 12, 14, 16, 18, 22] | AF[9,34] AM[9,34] | N[328];A[155] |  |  |  | Fasting plasma |  | Iron [Moles/volume] in Serum or Plasma --fasting |
+| 5906 | fs-fe | umol/l | umol/l | 44959 | 21495 | 97% | name+unit+values | 0 | [5, 7.5, 9, 11, 13, 15, 17, 20, 24] | AF[9,34] AM[9,34] MF[9,34] MM[9,34] | N[4910];A[11156];L[1320];H[209] |  | fS-Rauta |  | Fasting serum |  | Iron [Moles/volume] in Serum or Plasma --fasting |
+| 5907 | fs-fe |  |  | 1241 | 816 | 3% | name+values | 52.86 | [5, 7, 9, 10, 12, 13.4, 15, 18, 23] | AF[9,34] AM[9,34] | N[293];A[344];AA[22];L[32] | BELOW <1% | fS-Rauta |  | Fasting serum |  | Iron [Moles/volume] in Serum or Plasma --fasting |
+| 5908 | fs-rauta | umol/l | umol/l | 156 | 123 | 90% | name+unit+values | 0 | [6, 8, 10, 12, 14, 16, 18, 21, 26] | AF[9,34] AM[9,34] | N[113] |  |  |  | Fasting serum |  | Iron [Moles/volume] in Serum or Plasma --fasting |
+| 5909 | l-eos-hy | % | % | 144 | 121 | 96% | name+unit+values | 1.39 | [0, 0, 1, 1, 1, 2, 2, 3, 3] |  | A[39] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
+| 5910 | l-eos-kd | % | % | 111 | 56 | 100% | name+unit | 0 |  | AM[1,6] | N[63];L[35];H[13] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
+| 5911 | l-eos-m | % | % | 7452 | 2232 | 91% | name+unit+values | 0.01 | [0, 0, 1, 1, 1, 2, 3, 3.5, 5] | AF[1,6] AM[1,6] | N[17];A[2746] |  |  |  | Leukocyte | Supine (lying down) | Eosinophils/100 leukocytes in Blood by Manual count |
+| 5912 | l-eos-m |  |  | 775 | 356 | 9% | name+values | 47.23 | [0, 0, 1, 1, 1, 2, 3, 3, 5] | AF[1,6] AM[1,6] | N[38];A[286] |  |  |  | Leukocyte | Supine (lying down) | Eosinophils/100 leukocytes in Blood by Manual count |
+| 5913 | l-eosin | % | % | 103921 | 22348 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] | AF[1,5] AM[1,5] MF[1,5] MM[1,5] | A[24712] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
+| 5914 | l-eosin |  |  | 303 | 216 | 0% | name | 100 |  | AF[1,5] AM[1,5] | A[9] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
+| 5915 | l-segm | % | % | 135 | 83 | 39% | name+unit+values | 0 | [8, 17, 28, 36, 43, 48, 57, 65, 74] | AF[40,75] AM[40,75] | N[14];A[71] |  |  |  | Leukocyte |  | Segmented neutrophils/100 leukocytes in Blood |
+| 5916 | l-segm |  |  | 207 | 122 | 61% | name+values | 46.86 | [11, 20, 31, 40, 47, 53, 58, 65, 75] | AF[40,75] AM[40,75] | N[149] |  |  |  | Leukocyte |  | Segmented neutrophils/100 leukocytes in Blood |
+| 5917 | neuvola1 |  |  | 12334 | 7694 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5918 | neuvolanäy |  |  | 1938 | 1258 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5919 | p-fe | umol/l | umol/l | 2840 | 1754 | 79% | name+unit+values | 0 | [5.5, 7.7, 9.5, 11.2, 13.2, 14.9, 16.9, 19.4, 23.3] | AF[9,34] AM[9,34] MF[9,34] | A[211];L[584];H[45] |  |  | Rauta | Plasma |  | Iron [Moles/volume] in Serum or Plasma |
+| 5920 | p-fe |  |  | 760 | 564 | 21% | name+values | 35.66 | [5.1, 6.8, 8.6, 10, 12.2, 14, 16.4, 19.5, 23.5] |  | L[162];H[13] |  |  | Rauta | Plasma |  | Iron [Moles/volume] in Serum or Plasma |
+| 5921 | p-rasuraat | umol/l | umol/l | 153 | 51 | 62% | name+unit | 0 |  |  | A[129] |  |  |  | Plasma |  | Iron [Moles/volume] in Serum or Plasma |
+| 5922 | p-rauta | umol/l | umol/l | 140 | 91 | 100% | name+unit+values | 0 | [4.8, 6.5, 7.4, 10.3, 12.5, 14.8, 16.7, 21.9, 28.4] |  | A[55] |  |  |  | Plasma |  | Iron [Moles/volume] in Serum or Plasma |
+| 5923 | p-reumafa |  |  | 198 | 171 | 75% | name | 100 |  |  |  | BELOW 100% |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5924 | p-rvvt-l |  |  | 1905 | 1521 | 100% | name | 100 |  |  | N[34] | POS 6%, NEG 76% |  |  | Plasma |  | Lupus anticoagulant [Presence] in Platelet poor plasma by dRVVT |
+| 5925 | pt-notsd |  |  | 226 | 211 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 5926 | pt-rasukg |  |  | 109 | 104 | 100% | name | 100 |  |  | N[6] |  |  |  | Patient |  | Cardiac stress study by US |
+| 5927 | pt-rr-pa |  |  | 378 | 323 | 100% | name | 100 |  |  |  |  |  |  | Patient | Long-term / prolonged | 24 hour ambulatory blood pressure panel |
+| 5928 | pt-sprneuvolanäytteet |  |  | 315 | 228 | 100% | name | 100 |  |  | N[82] |  |  |  | Patient |  | Obstetric panel - Blood |
+| 5929 | pt-syke | times/min | times/min | 159 | 146 | 100% | name+unit+values | 0 | [55, 60, 63, 67, 71, 74, 78, 83, 89] |  |  |  |  |  | Patient |  | Heart rate |
+| 5930 | pt-syn |  |  | 947 | 594 | 100% | name | 100 |  |  | N[947] |  |  |  | Patient |  |  |
+| 5931 | rasvat |  |  | 811 | 461 | 100% | name | 100 |  |  |  |  |  |  |  |  | Lipid panel - Serum or Plasma |
+| 5932 | rauta | umol/l | umol/l | 4737 | 2896 | 97% | name+unit+values | 0 | [5.2, 7.4, 9.2, 10.9, 12.5, 14.2, 16.1, 18.6, 22.9] | AF[9,34] AM[9,34] MM[5,25] | N[3068];A[127];L[1227];H[91] |  |  |  |  |  | Iron [Moles/volume] in Serum or Plasma |
+| 5933 | rauta |  |  | 170 | 124 | 3% | name+values | 44.71 | [3, 4.2, 4.9, 5.5, 6, 7.3, 7.9, 8.6, 8.9] |  | A[94] |  |  |  |  |  | Iron [Moles/volume] in Serum or Plasma |
+| 5934 | resgnsvi |  |  | 2111 | 966 | 100% | name | 100 |  |  |  | NEG 11% |  |  |  |  | Multidrug resistant Gram negative bacteria [Presence] in Specimen by Organism specific culture |
+| 5935 | reuma |  |  | 264 | 255 | 100% | name | 100 |  |  |  |  |  |  |  |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
+| 5936 | rsv |  |  | 1507 | 946 | 100% | name | 100 |  |  |  | POS 2%, NEG 98% |  |  |  |  | Respiratory syncytial virus [Presence] in Respiratory specimen |
+| 5937 | s-leusyto |  |  | 276 | 37 | 100% | name | 100 |  |  | A[12] |  |  |  | Serum |  | Microscopic observation [Identifier] in Serum by Cyto stain |
+| 5938 | s-reumapa |  |  | 172 | 167 | 100% | name | 100 |  |  | N[7] |  |  |  | Serum |  | Rheumatoid arthritis panel - Serum |
+| 5939 | s-reumpak |  |  | 583 | 570 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Rheumatoid arthritis panel - Serum |
+| 5940 | s-rsvcf | titre | titre | 605 | 521 | 58% | name+unit+values | 0 | [8, 8, 8, 8, 8, 16, 16, 32, 32] |  | N[11];H[6] |  |  |  | Serum |  | Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation |
+| 5941 | s-rsvcf |  |  | 447 | 395 | 42% | name | 91.05 |  |  | N[27] | BELOW 84% |  |  | Serum |  | Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation |
+| 5942 | s-tes-vlik | pmol/l | pmol/l | 3054 | 2284 | 98% | name+unit+values | 0 | [132, 163, 184, 200, 217, 234, 255, 280, 327] | AM[220,800] | L[1402];H[13] |  |  |  | Serum |  | Testosterone.free [Moles/volume] in Serum or Plasma by calculation |
+| 5943 | s-tesmsvl | pmol/l | pmol/l | 151 | 137 | 100% | name+unit+values | 0.66 | [8, 9, 12, 14, 16, 22, 28, 47, 140] |  | N[77];A[8];L[39];H[17] |  |  |  | Serum |  | Testosterone.free [Moles/volume] in Serum or Plasma by calculation |
+| 5944 | s-testo-vl | pmol/l | pmol/l | 1580 | 911 | 81% | name+unit+values | 0 | [89, 124, 145, 163, 183, 203, 230, 266, 334] | AM[190,560] | N[12];A[815] |  |  |  | Serum |  | Testosterone.free [Moles/volume] in Serum or Plasma by calculation |
+| 5945 | s-testo-vl |  |  | 381 | 223 | 19% | name+values | 49.08 | [69, 109, 118, 129, 142, 148, 157, 174, 243] |  | A[172] |  |  |  | Serum |  | Testosterone.free [Moles/volume] in Serum or Plasma by calculation |
+| 5946 | s-testoms | nmol/l | nmol/l | 869 | 572 | 90% | name+unit+values | 0 | [0.4, 0.6, 0.9, 1.2, 1.8, 3.5, 7.3, 11.3, 15.5] | AF[0.4,2] | N[409];A[84];L[118];H[101] |  |  |  | Serum |  | Testosterone [Moles/volume] in Serum or Plasma by Tandem mass spectrometry |
+| 5947 | s-testov | % | % | 149 | 118 | 69% | name+unit+values | 0 | [1, 1.2, 1.3, 1.4, 1.5, 1.5, 1.6, 1.7, 1.8] | AM[0.9,2.1] |  |  |  |  | Serum |  | Testosterone.free/Testosterone.total in Serum or Plasma |
+| 5948 | testo/shbg |  |  | 667 | 523 | 100% | name+values | 0 | [9.3, 15.3, 23.3, 36.8, 69, 220.6, 343.8, 438, 592.6] | AM[410,1400] | A[244] |  |  |  |  |  | Testosterone/Sex hormone binding globulin [Molar ratio] in Serum or Plasma |
+| 5949 | ts-resepto |  |  | 1079 | 933 | 100% | name | 100 |  |  | A[74] |  |  |  | Tissue |  | Estrogen and Progesterone receptor panel - Tissue |
+| 5950 | u-kems-hy |  |  | 1450 | 960 | 100% | name | 100 |  |  |  | POS 21%, NEG 13% |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
+| 5951 | u-raskaus |  |  | 157 | 130 | 100% | name | 100 |  |  |  | NEG 89% |  |  | Urine |  | Choriogonadotropin [Presence] in Urine |
+| 5952 | u-resist. |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  | Urine |  | Bacterial susceptibility panel - Urine |
+| 5953 | u-sed |  |  | 2162 | 622 | 100% | name | 100 |  |  | N[2162] |  |  |  | Urine |  | Urinalysis sediment panel - Urine by Light microscopy |
+| 5954 | u-sg | kg/l | kg/l | 3821 | 2147 | 98% | name+unit+values | 0 | [1.005, 1.01, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.025] |  | N[130] |  |  |  | Urine |  | Specific gravity of Urine by Test strip |
 

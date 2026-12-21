@@ -1,135 +1,235 @@
 {
   "rows": [
     {
-      "row_id": 4824,
-      "omop_concept_id": "42870364",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs b-probnp and analyte_meaning Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi ; [Mass/volume] bcs UNIT ng/l and values [130..4000] with ref [0,300] ; in Blood bcs b- prefix and prefix_meaning Blood ; by Immunoassay bcs no methodless in Blood candidate exists and NT-proBNP is measured by immunoassay",
+      "row_id": 4828,
+      "omop_concept_id": "3015816",
+      "omop_concept_name": "F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "F5 gene p.Arg506Gln bcs TEST_NAME b-fv-d and LongName Hyytymistekijä V geeni, DNA-tutkimus refer to Factor V Leiden ; [Presence] bcs qualitative DNA test (-d suffix, 100% missing values, UNIT form) ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs -d (DNA test) and DNA-tutkimus",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "by Immunoassay is not explicitly stated in b-probnp, though no methodless in Blood concept is among the candidates"
+          "omop_concept_id": "37019707",
+          "reason": "UNIT 'form' could represent a structured genotype call rather than simple presence"
         },
         {
-          "omop_concept_id": "1469712",
-          "reason": "whole blood NT-proBNP in Finland can be a point-of-care rapid test, though the code does not state rapid"
+          "omop_concept_id": "3009055",
+          "reason": "If the local code reports broader F5 mutation findings as an identifier rather than specifically p.Arg506Gln presence"
         }
       ]
     },
     {
-      "row_id": 4825,
-      "omop_concept_id": "3011960",
-      "omop_concept_name": "Natriuretic peptide B [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide B bcs p-bnp and LongName P -Natriureettinen peptidi, B-tyypin (32-) ; [Mass/volume] bcs UNIT ng/l and values [20..888] with ref [,100] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4826,
-      "omop_concept_id": "3011960",
-      "omop_concept_name": "Natriuretic peptide B [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide B bcs p-bnp and LongName P -Natriureettinen peptidi, B-tyypin (32-) ; [Mass/volume] bcs missing unit but reference_ranges [,100] and [,35] match ng/L and pos_neg_p ABOVE 4%, BELOW 38% confirms numeric limit reporting ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4827,
-      "omop_concept_id": "3029187",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs p-natriureettinenpeptidi,b-tyypinn-terminaalin ; [Mass/volume] bcs UNIT ng/l and values [83..6029] with ref [,352] and [,229] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4828,
-      "omop_concept_id": "3029187",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs p-natriureettinenpeptidi,b-tyypinn-terminaalin ; [Mass/volume] bcs missing unit but reference_ranges [,352] and [,229] match ng/L and pos_neg_p BELOW 26% shows limit-censored numeric reporting ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
       "row_id": 4829,
-      "omop_concept_id": "3029187",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs p-natriureettinenpeptidi,b-tyypn-term.propeptidi ; [Mass/volume] bcs UNIT ng/l and values [101..7210] with ref [0,738] and [0,486] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3015816",
+      "omop_concept_name": "F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "F5 gene p.Arg506Gln bcs TEST_NAME b-fv-d and LongName Hyytymistekijä V geeni, DNA-tutkimus refer to Factor V Leiden ; [Presence] bcs -d suffix, 100% missing values, N/A test_outcome and NEG results ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs -d (DNA test) and DNA-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019707",
+          "reason": "Could be reported as a nominal genotype rather than presence"
+        },
+        {
+          "omop_concept_id": "3009055",
+          "reason": "Could be reported as F5 mutations found identifier"
+        }
+      ]
     },
     {
       "row_id": 4830,
-      "omop_concept_id": "3029187",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs p-probnp and LongName P -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi ; [Mass/volume] bcs UNIT ng/l and values [81..5863] with ref [0,352] and [0,241] ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3015816",
+      "omop_concept_name": "F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "F5 gene p.Arg506Gln bcs TEST_NAME b-hyytymistekijävgeeni,dna-tutkimus refers to Factor V Leiden ; [Presence] bcs dna-tutkimus with 100% missing values and N[12] outcome ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019707",
+          "reason": "Could be reported as a nominal genotype rather than presence"
+        },
+        {
+          "omop_concept_id": "3009055",
+          "reason": "Could be reported as F5 mutations found identifier"
+        }
+      ]
     },
     {
       "row_id": 4831,
-      "omop_concept_id": "3029187",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs p-probnp and LongName P -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi ; [Mass/volume] bcs missing unit but reference_ranges [0,247] and [0,194] match ng/L and pos_neg_p ABOVE 3%, BELOW 82% shows limit-censored numeric reporting ; in Serum or Plasma bcs p- prefix and prefix_meaning Plasma",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3015816",
+      "omop_concept_name": "F5 gene p.Arg506Gln [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "F5 gene p.Arg506Gln bcs TEST_NAME hyytymistekijävgeeni,dna-tutkimus refers to Factor V Leiden ; [Presence] bcs dna-tutkimus with 100% missing values ; in Blood or Tissue bcs no specimen prefix stated in the code and Blood or Tissue is the standard specimen for germline DNA ; by Molecular genetics method bcs dna-tutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019707",
+          "reason": "Could be reported as a nominal genotype rather than presence"
+        },
+        {
+          "omop_concept_id": "3009055",
+          "reason": "Could be reported as F5 mutations found identifier"
+        }
+      ]
     },
     {
       "row_id": 4832,
-      "omop_concept_id": "3041449",
-      "omop_concept_name": "Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma",
-      "reasoning": "Collagen crosslinked C-telopeptide bcs s-ictp and LongName S -Kollageeni I:n karboksiterminaalinen telopeptidi ; [Mass/volume] bcs UNIT ug/l and values [2.7..11.3] ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "omop_concept_id": "3006109",
+      "omop_concept_name": "Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor IX bcs TEST_NAME p-fix and LongName P -Hyytymistekijä IX ; activity actual/normal bcs UNIT % and deciles [46..143] with ref [70,140] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FIX when no methodless candidate exists",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4833,
-      "omop_concept_id": "42869547",
-      "omop_concept_name": "Procollagen type III.N-terminal propeptide [Mass/volume] in Serum",
-      "reasoning": "Procollagen type III.N-terminal propeptide bcs s-piiinp and LongName S -Prokollageeni III:n aminoterminaalinen propeptidi ; [Mass/volume] bcs UNIT ug/l and values [5.2..15.3] with ref [4.95,8.1] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "omop_concept_id": "3005757",
+      "omop_concept_name": "Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor V bcs TEST_NAME p-fv and LongName P -Hyytymistekijä V ; activity actual/normal bcs UNIT % and deciles [44..140] with ref [65,140] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FV when no methodless candidate exists",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4834,
-      "omop_concept_id": "3049714",
-      "omop_concept_name": "Procollagen type I.N-terminal propeptide [Mass/volume] in Serum",
-      "reasoning": "Procollagen type I.N-terminal propeptide bcs s-pinp and LongName S -Prokollageeni I:n aminoterminaalinen propeptidi ; [Mass/volume] bcs UNIT ug/l and values [17.5..175] with ref [15,59] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "omop_concept_id": "3005757",
+      "omop_concept_name": "Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor V bcs TEST_NAME p-fv and LongName P -Hyytymistekijä V ; activity actual/normal bcs deciles [69..134] and ref [79,139]/[70,140] matching percentage activity ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FV when no methodless candidate exists",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4835,
-      "omop_concept_id": "3029187",
-      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
-      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs s-probnp and LongName S -Natriureettinen peptidi, B-tyypin N-terminaalinen propeptidi ; [Mass/volume] bcs UNIT ng/l and values [28.2..1290] with ref [0,125] ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "omop_concept_id": "3011547",
+      "omop_concept_name": "Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VII bcs TEST_NAME p-fvii and LongName P -Hyytymistekijä VII ; activity actual/normal bcs UNIT % and deciles [48..151] with ref [76,170] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FVII when no methodless candidate exists",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4836,
-      "omop_concept_id": "3010391",
-      "omop_concept_name": "Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in Urine",
-      "reasoning": "Collagen crosslinked N-telopeptide/Creatinine bcs u-intp, LongName U -Kollageeni I:n aminoterminaalinen telopeptidi, and UNIT nmol/mmol indicating creatinine-normalized ratio ; [Molar ratio] bcs UNIT nmol/mmol and values [16..150] with ref [,65] ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "omop_concept_id": "3011547",
+      "omop_concept_name": "Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VII bcs TEST_NAME p-fvii and LongName P -Hyytymistekijä VII ; activity actual/normal bcs deciles [67..162] and ref [78,155] matching percentage activity ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FVII when no methodless candidate exists",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4837,
-      "omop_concept_id": "3010391",
-      "omop_concept_name": "Collagen crosslinked N-telopeptide/Creatinine [Molar ratio] in Urine",
-      "reasoning": "Collagen crosslinked N-telopeptide/Creatinine bcs u-intp and LongName U -Kollageeni I:n aminoterminaalinen telopeptidi, which Finnish laboratories report normalized to urine creatinine ; [Molar ratio] bcs missing unit and values in this row, with quantitative flags L[54];H[218] and Finnish standard reporting in nmol/mmol Crea ; in Urine bcs u- prefix and prefix_meaning Urine",
-      "certainty": "low",
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-fviii and LongName P -Hyytymistekijä VIII ; activity actual/normal bcs UNIT % and deciles [82..325] with ref [70,160] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FVIII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4838,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-fviii and LongName P -Hyytymistekijä VIII ; activity actual/normal bcs deciles [86..234] and ref [60,160]/[70,160] matching percentage activity ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FVIII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4839,
+      "omop_concept_id": "3032768",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-fviiire and LongName P-Hyytymistekijä VIII, rekombinantti ; activity actual/normal bcs UNIT % ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Chromogenic method bcs recombinant FVIII monitoring test (P-FVIIIre) uses chromogenic/specialized assay rather than routine one-stage P-FVIII",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3014038",
-          "reason": "Missing unit and values cannot rule out unnormalized molar concentration in urine if reported without creatinine ratio"
-        },
-        {
-          "omop_concept_id": "3045170",
-          "reason": "Missing unit cannot rule out mass/molar creatinine ratio (mg/mol) if reported in mass units per mole creatinine"
+          "omop_concept_id": "3019250",
+          "reason": "LongName does not explicitly state chromogenic method, and 3032768 lacks a target_unit while the row has UNIT '%'; could be a coagulation assay calibrated for recombinant FVIII"
         }
       ]
+    },
+    {
+      "row_id": 4840,
+      "omop_concept_id": "3004409",
+      "omop_concept_name": "Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor X bcs TEST_NAME p-fx and LongName P -Hyytymistekijä X ; activity actual/normal bcs UNIT % and deciles [46..123] with ref [73,128] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FX when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4841,
+      "omop_concept_id": "3004409",
+      "omop_concept_name": "Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor X bcs TEST_NAME p-fx and LongName P -Hyytymistekijä X ; activity actual/normal bcs deciles [66..121] and ref [73,128] matching percentage activity ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FX when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4842,
+      "omop_concept_id": "3001850",
+      "omop_concept_name": "Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor XI bcs TEST_NAME p-fxi and LongName P -Hyytymistekijä XI ; activity actual/normal bcs UNIT % and deciles [49..141] with ref [60,120] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FXI when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4843,
+      "omop_concept_id": "3001850",
+      "omop_concept_name": "Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor XI bcs TEST_NAME p-fxi and LongName P -Hyytymistekijä XI ; activity actual/normal bcs standard Finnish P-FXI quantitative activity (H[11] flags and ABOVE 1%, though unit and deciles missing in this row) ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FXI when no methodless candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4844,
+      "omop_concept_id": "3002348",
+      "omop_concept_name": "Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor XII bcs TEST_NAME p-fxii and LongName P -Hyytymistekijä XII ; activity actual/normal bcs UNIT % and deciles [39..120] with ref [52,142] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FXII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4845,
+      "omop_concept_id": "3002348",
+      "omop_concept_name": "Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor XII bcs TEST_NAME p-fxii and LongName P -Hyytymistekijä XII ; activity actual/normal bcs ref AF[60,150] and BELOW 1% matching percentage activity (unit and deciles missing in this row) ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for P-FXII when no methodless candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4846,
+      "omop_concept_id": "3020066",
+      "omop_concept_name": "Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Coagulation factor XIII bcs TEST_NAME p-fxiii and LongName P -Hyytymistekijä XIII ; activity actual/normal bcs UNIT % and deciles [47..142] with ref [76,156] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Chromogenic method bcs only quantitative % activity candidate for FXIII (standard photometric assay in Finland)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4847,
+      "omop_concept_id": "3020066",
+      "omop_concept_name": "Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method",
+      "reasoning": "Coagulation factor XIII bcs TEST_NAME p-fxiii and LongName P -Hyytymistekijä XIII ; activity actual/normal bcs deciles [92..152] and ref [64,154] matching percentage activity ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Chromogenic method bcs only quantitative % activity candidate for FXIII (standard photometric assay in Finland)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4848,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-hyytymistekijäviii ; activity actual/normal bcs UNIT % and deciles [101..328] with ref [70,160] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for FVIII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4849,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-hyytymistekijäviii(t) ; activity actual/normal bcs UNIT % ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for FVIII when no methodless candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The meaning of the '(t)' suffix in p-hyytymistekijäviii(t) is not stated in LongName (likely functional/toiminnallinen or a local variant)"
+        }
+      ]
+    },
+    {
+      "row_id": 4850,
+      "omop_concept_id": "3019250",
+      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Coagulation factor VIII bcs TEST_NAME p-hyytymistekijäviii. ; activity actual/normal bcs UNIT % and deciles [107..367] ; in Platelet poor plasma bcs prefix p- (Plasma) ; by Coagulation assay bcs standard method for FVIII when no methodless candidate exists",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "All 14 rows in group 107 were mapped to standard in-target LOINC concepts. The group consists of natriuretic peptides (BNP and NT-proBNP in blood, plasma, and serum) and collagen turnover markers (S-ICTP, S-PIIINP, S-PINP, and U-INTP). Twelve rows had strong quantitative confirmation from units and/or reference ranges, including the unitless BNP/NT-proBNP rows (4826, 4828, 4831) whose reference ranges unambiguously match ng/L. Row 4824 (b-probnp) required choosing `by Immunoassay` (42870364) because no methodless `in Blood` concept was in the candidate list. Row 4837 (unitless u-intp) had neither unit, values, nor reference ranges, so its mapping to creatinine-normalized molar ratio relies on Finnish reporting convention and was marked low certainty with unnormalized and mass-ratio alternatives."
+  "reflection": "All 23 rows in group 107 could be mapped to standard LOINC concepts. The group consists of Factor V Leiden DNA tests (`b-fv-d` and long-form variants, rows 4828-4831) and plasma coagulation factor activity assays (FIX, FV, FVII, FVIII, FX, FXI, FXII, FXIII). For `p-fxiii` (rows 4846-4847), the earlier pass guessed `by Coagulation assay` (which does not exist in LOINC for quantitative `%` FXIII activity), whereas the candidate pool appropriately included `3020066` (`by Chromogenic method`), which matches Finnish clinical practice. Two minor uncertainties remain: (1) whether `b-fv-d` should map to `[Presence]` (`3015816`) vs `[Genotype] ... Nominal` (`37019707`, which has 0 record count) or `mutations found [Identifier]` (`3009055`); and (2) `p-fviiire` (`3032768`, chromogenic method), where the LOINC concept has an empty `target_unit` despite the row clearly reporting `%` values."
 }

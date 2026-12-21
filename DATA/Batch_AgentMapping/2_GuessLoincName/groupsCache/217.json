@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "row_id": 9648,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9649,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9650,
+      "loinc_name_guess": "Celiac disease [Interpretation] in Serum"
+    },
+    {
+      "row_id": 9651,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9652,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9653,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9654,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9655,
+      "loinc_name_guess": "IgA and Tissue transglutaminase IgA Ab panel - Serum"
+    },
+    {
+      "row_id": 9656,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9657,
+      "loinc_name_guess": "IgA [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 9658,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9659,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9660,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9661,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    },
+    {
+      "row_id": 9662,
+      "loinc_name_guess": "Celiac disease panel - Serum"
+    }
+  ],
+  "reflection": "All 15 rows in this group lack units, numeric values, reference ranges, and LongName entries (`evidence_level` is `name` with 100% `value_missing_p`). Most represent locally coined Finnish celiac disease panel variants (`seulonta`, `paketti`, `suppea`, `medium`, `laaja`) that lack standardized Kuntaliitto abbreviations, making it impossible to know the exact analyte composition of `suppea`, `medium`, and `laaja` without local lab catalog metadata—except row 9655 which explicitly lists `s-iga,s-ttgaba`. Row 9657 (`s-keliakia,totaaliiga`) is an individual quantitative component (Total IgA) nested under a celiac naming convention, evidenced by `ABOVE 24%` in `pos_neg_p`, while row 9650 (`keliakiatutkimus,lausunto`) is a narrative interpretation sub-result. Row 9662 contains a duplicated specimen prefix (`s-s-`). Mapping these accurately downstream would benefit from linking local sub-codes to their parent panel definitions and extracting text-result lengths or sample strings for `lausunto` and `ABOVE` rows."
+}

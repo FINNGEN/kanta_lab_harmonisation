@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,34 +158,41 @@ Here is group 92 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4211 | fp-glukoosi,paastonäyte | mmol/l | mmol/l | 17656 | 11988 | 100% | name+unit+values | 0 | [5.1, 5.4, 5.5, 5.7, 5.9, 6.1, 6.4, 6.8, 7.6] | AF[4,6] | N[10133];L[15];H[7508] |  |  |  | Fasting plasma |  |
-| 4212 | glukoosi(hoitaja) | mmol/l | mmol/l | 976 | 112 | 90% | name+unit+values | 0 | [5.5, 6, 6.4, 6.8, 7.3, 8.1, 9.1, 10.5, 13.5] |  |  |  |  |  |  |  |
-| 4213 | glukoosi(kval) | estimate | estimate | 2638 | 1690 | 83% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1411] |  |  |  |  |  |
-| 4214 | glukoosi(kval) |  |  | 531 | 383 | 17% | name+values | 51.6 | [1, 1, 3, 3, 3, 3, 3, 3, 3] |  | N[167] | POS 48%, NEG 32% |  |  |  |  |
-| 4215 | glukoosi(päiv.hoitaja) |  |  | 643 | 392 | 92% | name+values | 3.58 | [4.8, 5.3, 5.6, 6, 6.5, 7.2, 8.1, 9.3, 12.5] |  |  |  |  |  |  |  |
-| 4216 | glukoosi,koneveri | mmol/l | mmol/l | 504 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 4217 | glukoosi,vieritutkimus |  |  | 509 | 378 | 100% | name+values | 0.39 | [5.2, 5.7, 6.1, 6.5, 7.3, 8.1, 8.9, 10.6, 13.3] |  |  |  |  |  |  |  |
-| 4218 | glukoosi-koe,oraalinen,raskaudenaikainen |  |  | 695 | 414 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4219 | glukoosi-koe,oraalinenlyhyt |  |  | 652 | 492 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4220 | glukoosikoe,oraalinenraskaudenaikainen |  |  | 597 | 413 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4221 | glukoosinpikamittaus | 1 | 1 | 987 | 427 | 69% | name+unit+values | 0 | [5.4, 5.8, 6.2, 6.7, 7.3, 8.1, 8.9, 10.1, 11.4] |  |  |  |  |  |  |  |
-| 4222 | p-glukoosirasitus,120minnäyte | mmol/l | mmol/l | 610 | 556 | 95% | name+unit+values | 0 | [4.7, 5.2, 5.6, 6.1, 6.6, 7.2, 7.9, 8.7, 10.2] |  | N[40] |  |  |  | Plasma |  |
-| 4223 | pt-gluk-r |  |  | 15093 | 8338 | 100% | name | 100 |  |  | N[357] |  |  | Glukoosi (rasitus) | Patient | Exercise / functional test |
-| 4224 | pt-gluk-r1 |  |  | 74325 | 44050 | 99% | name | 99.94 |  | AF[0,6.4] | N[5154];A[66] |  | Pt-Glukoosi-koe, oraalinen, lyhyt |  | Patient |  |
-| 4225 | pt-gluk-r6 |  |  | 23944 | 12807 | 98% | name | 100 |  |  | N[871] |  | Pt-Glukoosi-koe, oraalinen, raskaudenaikainen |  | Patient |  |
-| 4226 | pt-glukoosi-koe,oraalinen,lyhyt |  |  | 1626 | 1310 | 100% | name | 100 |  |  | N[112] |  |  |  | Patient |  |
-| 4227 | pt-glukoosi-koe,oraalinen,lyhyt,(0h,2h) |  |  | 857 | 682 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 4228 | pt-glukoosi-koe,oraalinen,lyhyt,0ja2h-näyte |  |  | 545 | 422 | 100% | name | 100 |  |  | N[48] |  |  |  | Patient |  |
-| 4229 | pt-glukoosi-koe,oraalinen,lyhyt,raskaudenaikainen |  |  | 656 | 360 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 4230 | pt-glukoosikoe |  |  | 664 | 404 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 4231 | pt-glukoosikoe,oraalinen,lyhyt(0,1,2h) |  |  | 1213 | 712 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 4232 | pt-glukoosikoe,oraalinen,lyhyt(0,2h) |  |  | 1304 | 1007 | 100% | name | 100 |  |  | N[355] |  |  |  | Patient |  |
-| 4233 | s-infektioseulonta,raskaudenaikainen |  |  | 663 | 590 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 4234 | u-gluk-o | estimate | estimate | 207251 | 58411 | 23% | name+unit+values | 1.09 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  | N[14378];A[9978] | POS 12% | U -Glukoosi (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 4235 | u-gluk-o | form | form | 842 | 483 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AM[0,0] | N[783] |  | U -Glukoosi (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 4236 | u-gluk-o |  |  | 694624 | 197427 | 77% | name | 100 |  | AF[0,0] AM[0,0] MM[0,0] | N[159570];A[21860] | POS 7%, NEG 90% | U -Glukoosi (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 4237 | u-glukoosi(kval) | estimate | estimate | 23839 | 11828 | 24% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[200] |  |  |  | Urine |  |
-| 4238 | u-glukoosi(kval) |  |  | 74992 | 33383 | 76% | name+values | 92.18 | [1, 2, 3, 3, 3, 3, 3, 3, 3] |  | N[11099];A[3656] | POS 20%, NEG 79% |  |  | Urine |  |
-| 4239 | u-glukoosi,kval |  |  | 1712 | 932 | 100% | name | 100 |  |  | N[181];A[221] | POS 13%, NEG 86% |  |  | Urine |  |
-| 4240 | u-glukoosiosoitus |  |  | 626 | 338 | 100% | name | 100 |  |  | N[340] | NEG 79% |  |  | Urine |  |
+| 4185 | b-tioguaniini | pmol/02ml | pmol/02ml | 189 | 116 | 81% | name+unit+values | 0 | [92, 118, 133, 151, 194, 213, 245, 295, 358] |  |  |  |  |  | Blood |  |
+| 4186 | fp-cga | nmol/l | nmol/l | 10783 | 3352 | 95% | name+unit+values | 0.04 | [0.7, 1, 1.7, 2.2, 2.7, 3.4, 4.4, 7.5, 18.1] | AF[,3] AM[,3] MM[,3] | N[2820];A[4233];H[1292] |  | fP-Kromograniini A |  | Fasting plasma |  |
+| 4187 | fp-cga |  |  | 621 | 405 | 5% | name+values | 76.97 | [1.9, 2.3, 2.5, 2.9, 3.1, 3.7, 4.5, 5.8, 8] | AF[,3] AM[,3] | N[82];A[133];H[19] | BELOW 39% | fP-Kromograniini A |  | Fasting plasma |  |
+| 4188 | fp-kromograniinia | nmol/l | nmol/l | 142 | 65 | 100% | name+unit+values | 0.7 | [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.4, 2.8, 5.1] |  | A[36] |  |  |  | Fasting plasma |  |
+| 4189 | fs-cga | nmol/l | nmol/l | 6435 | 1973 | 95% | name+unit+values | 0.22 | [0.7, 0.9, 1.2, 1.4, 1.9, 2.5, 3.4, 5.3, 12.9] | AF[,2.1] AM[,2.1] | N[169];A[2483];H[159] |  | fS-Kromograniini A |  | Fasting serum |  |
+| 4190 | fs-cga |  |  | 333 | 235 | 5% | name+values | 32.13 | [1, 1, 1, 1.2, 2, 2.1, 3.2, 4.7, 10.5] | AF[,2.1] AM[,2.1] | A[89] | BELOW 4% | fS-Kromograniini A |  | Fasting serum |  |
+| 4191 | fs-kromograniinia | nmol/l | nmol/l | 325 | 161 | 96% | name+unit+values | 0 | [0.9, 1.1, 1.3, 1.5, 1.8, 2.1, 3.1, 5, 9.1] |  | A[127] |  |  |  | Fasting serum |  |
+| 4192 | klotsapiini | nmol/l | nmol/l | 899 | 190 | 92% | name+unit+values | 0 | [659, 877, 1078, 1293, 1446, 1615, 1817, 2072, 2466] | AF[1100,1800] | N[19];A[552] |  |  |  |  |  |
+| 4193 | kokaiini |  |  | 205 | 118 | 100% | name | 100 |  |  | N[8] | NEG 94% |  |  |  |  |
+| 4194 | kromograniinia | nmol/l | nmol/l | 302 | 132 | 96% | name+unit+values | 0 | [0.7, 0.9, 1.1, 1.4, 1.6, 2.1, 2.9, 5.3, 12.1] |  | A[120] |  |  |  |  |  |
+| 4195 | p-kopept | pmol/l | pmol/l | 951 | 747 | 82% | name+unit+values | 0 | [1.99, 2.6, 3.2, 3.87, 4.9, 7.04, 10.5, 16, 33.2] | AF[0.8,28.2] AM[0.8,28.2] | N[148];A[32];H[29] |  | P -Kopeptiini |  | Plasma |  |
+| 4196 | p-kopept |  |  | 211 | 192 | 18% | name+values | 36.97 | [1.86, 2.2, 2.6, 2.9, 3.4, 4.5, 6.19, 8.3, 14] |  | N[14];A[6] | BELOW 24% | P -Kopeptiini |  | Plasma |  |
+| 4197 | p-kysc | mg/l | mg/l | 61163 | 13671 | 100% | name+unit+values | 0.03 | [0.85, 0.97, 1.09, 1.23, 1.41, 1.63, 1.92, 2.33, 3.11] | AF[0,1.2] AM[0,1.2] MF[0,1] MM[0,1] | N[6631];A[21864];H[20279] |  | P -Kystatiini C |  | Plasma |  |
+| 4198 | p-kysc |  |  | 233 | 201 | 0% | name | 100 |  | AF[0,1.2] AM[0,1.4] MF[,1.2] MM[,1.2] | N[8];A[10];L[6] | BELOW 3% | P -Kystatiini C |  | Plasma |  |
+| 4199 | p-kystatiinic | mg/l | mg/l | 1074 | 682 | 98% | name+unit+values | 0 | [0.9, 1.01, 1.13, 1.25, 1.44, 1.63, 1.9, 2.39, 3.13] | AF[0,1.2] AM[0,1.2] | N[23];A[720];H[26] |  |  |  | Plasma |  |
+| 4200 | s-kerulo | g/l | g/l | 1618 | 1533 | 37% | name+unit+values | 0.31 | [0.2, 0.23, 0.24, 0.26, 0.27, 0.29, 0.3, 0.32, 0.35] | AF[0.16,0.45] AM[0.22,0.48] | N[239];A[418] |  | S -Keruloplasmiini |  | Serum |  |
+| 4201 | s-kerulo | mg/l | mg/l | 2336 | 2202 | 54% | name+unit+values | 0.17 | [205, 235, 253, 272, 292, 310, 329, 354, 392] | AF[200,600] AM[200,600] MF[200,600] MM[200,600] | N[862];A[100];L[38];H[9] |  | S -Keruloplasmiini |  | Serum |  |
+| 4202 | s-kerulo |  |  | 383 | 350 | 9% | name+values | 15.4 | [0.21, 0.23, 0.24, 0.26, 0.28, 0.31, 0.37, 216, 267] | AF[0.27,0.61] AM[0.22,0.48] | A[132] |  | S -Keruloplasmiini |  | Serum |  |
+| 4203 | s-ketiap | nmol/l | nmol/l | 721 | 439 | 74% | name+unit+values | 0 | [92, 168, 246, 330, 416, 519, 660, 889, 1343] | AF[260,1300] AM[260,1300] | N[95];A[167];L[73];H[27] |  | S -Ketiapiini |  | Serum |  |
+| 4204 | s-ketiap |  |  | 259 | 133 | 26% | name+values | 22.39 | [87, 139, 223, 303, 425, 491, 592, 820, 1315] | AF[260,1300] AM[260,1300] | A[64] | BELOW 9% | S -Ketiapiini |  | Serum |  |
+| 4205 | s-klopi | nmol/l | nmol/l | 168 | 66 | 68% | name+unit+values | 0 | [115, 172, 248, 308, 343, 374, 430, 553, 766] |  | N[44] |  | S -Klomipramiini |  | Serum |  |
+| 4206 | s-klotsa | nmol/l | nmol/l | 44279 | 2760 | 66% | name+unit+values | 0.07 | [582, 865, 1092, 1310, 1517, 1734, 1981, 2300, 2780] | AF[1100,1800] AM[1100,1800] | N[9759];A[5066];L[1480];H[1742] |  | S -Klotsapiini |  | Serum |  |
+| 4207 | s-klotsa | umol/l | umol/l | 10936 | 1193 | 16% | name+unit+values | 0 | [0.5, 0.7, 0.9, 1.1, 1.3, 1.5, 1.8, 2, 2.5] | AF[1.1,1.8] AM[1.1,1.8] | N[587];A[5554];L[186];H[81];HH[6] |  | S -Klotsapiini |  | Serum |  |
+| 4208 | s-klotsa |  |  | 11944 | 1582 | 18% | name | 100 |  | AF[1.1,1.8] AM[1.1,1.8] | N[140];A[292];L[28] | BELOW 5% | S -Klotsapiini |  | Serum |  |
+| 4209 | s-klotsapiini | nmol/l | nmol/l | 2618 | 476 | 85% | name+unit+values | 0 | [643, 919, 1160, 1366, 1555, 1771, 2020, 2340, 2890] | AF[1100,1800] AM[1100,1800] | N[198];A[1093];L[109];H[166] |  |  |  | Serum |  |
+| 4210 | s-klotsapiini | umol/l | umol/l | 267 | 120 | 9% | name+unit+values | 0 | [0.8, 1.1, 1.3, 1.4, 1.6, 1.7, 2, 2.3, 3] |  | A[149] |  |  |  | Serum |  |
+| 4211 | s-klotsapiini |  |  | 189 | 122 | 6% | name | 100 |  | AF[1100,1800] AM[1100,1800] | A[25] | BELOW 15% |  |  | Serum |  |
+| 4212 | s-kopept | pmol/l | pmol/l | 431 | 328 | 78% | name+unit+values | 0.46 | [1.9, 2.4, 3.1, 3.7, 4.8, 6.3, 9.2, 14.8, 34.8] |  | N[16] |  | S -Kopeptiini |  | Serum |  |
+| 4213 | s-kopept |  |  | 125 | 99 | 22% | name | 76.8 |  |  | N[18] | BELOW 25% | S -Kopeptiini |  | Serum |  |
+| 4214 | s-kysc | mg/l | mg/l | 6022 | 2783 | 87% | name+unit+values | 0 | [0.81, 0.89, 0.97, 1.06, 1.17, 1.31, 1.51, 1.8, 2.32] | AF[0.62,1.11] AM[0.61,1.2] | N[734];A[2059];H[477] |  | S -Kystatiini C |  | Serum |  |
+| 4215 | s-kysc |  |  | 869 | 489 | 13% | name+values | 16 | [0.94, 1.12, 1.25, 1.37, 1.55, 1.78, 1.97, 2.31, 3] | AF[0.7,1.53] AM[0.7,1.53] | A[583] |  | S -Kystatiini C |  | Serum |  |
+| 4216 | s-norklom | nmol/l | nmol/l | 147 | 56 | 86% | name+unit | 0 |  |  | N[44] |  | S -Norklomipramiini |  | Serum |  |
+| 4217 | s-norklotsapiini | nmol/l | nmol/l | 351 | 59 | 100% | name+unit | 0 |  |  |  |  |  |  | Serum |  |
+| 4218 | s-olants | nmol/l | nmol/l | 4375 | 1714 | 87% | name+unit+values | 0.07 | [53, 75, 97, 119, 142, 166, 195, 235, 289] | AF[64,256] AM[64,256] | N[815];A[776];L[206];H[239] |  | S -Olantsapiini |  | Serum |  |
+| 4219 | s-olants |  |  | 647 | 391 | 13% | name+values | 34.47 | [61, 87, 114, 135, 159, 188, 219, 262, 324] | AF[65,260] AM[65,260] | N[27];A[184];L[21];H[40] | BELOW 15% | S -Olantsapiini |  | Serum |  |
+| 4220 | s-olantsapiini | nmol/l | nmol/l | 107 | 65 | 93% | name+unit+values | 0 | [62, 89, 106, 124, 143, 167, 181, 210, 242] | AF[65,260] AM[65,260] | N[19];A[14] |  |  |  | Serum |  |
+| 4221 | u-cot |  |  | 474 | 366 | 79% | name | 100 |  |  | N[178] | BELOW 96% | U -Kotiniini |  | Urine |  |
 

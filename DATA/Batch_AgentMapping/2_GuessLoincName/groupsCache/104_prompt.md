@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,41 +158,50 @@ Here is group 104 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4681 | asetoniaineet(kval),virtsasta,osatutk. |  |  | 1832 | 931 | 100% | name | 96.78 |  |  | A[60] | POS 3%, NEG 95% |  |  |  |  |
-| 4682 | asetoniaineet(kval),virtsasta,vieritesti |  |  | 751 | 552 | 100% | name | 100 |  |  |  | POS 11%, NEG 89% |  |  |  |  |
-| 4683 | cp-glukoosi,ihopistosn,vieritestihoitoyksikössä | mmol/l | mmol/l | 9030 | 492 | 100% | name+unit+values | 0 | [5.4, 6.4, 7.2, 8.2, 9.2, 10.4, 12.1, 14.1, 17] | AM[4,11] | A[3329];H[134] |  |  |  |  |  |
-| 4684 | erytrosyytit(kval),virtsasta,vieritesti |  |  | 745 | 543 | 100% | name | 100 |  |  |  | POS 37%, NEG 41% |  |  |  |  |
-| 4685 | glukoosi(kval),virtsasta,osatutk. |  |  | 1832 | 931 | 100% | name+values | 88.97 | [2, 2, 2, 3, 3, 3, 3, 3, 3] |  | A[204] | POS 11%, NEG 87% |  |  |  |  |
-| 4686 | glukoosi(kval),virtsasta,vieritesti |  |  | 758 | 555 | 100% | name | 100 |  |  |  | POS 11%, NEG 89% |  |  |  |  |
-| 4687 | leukosyytit(kval),virtsasta,vieritesti |  |  | 760 | 555 | 100% | name | 100 |  |  |  | NEG 56% |  |  |  |  |
-| 4688 | nitriitti(kval),virtsasta,osatutk. |  |  | 1832 | 931 | 100% | name | 100 |  |  | A[174] | POS 10%, NEG 88% |  |  |  |  |
-| 4689 | nitriitti(kval),virtsasta,vieritesti |  |  | 761 | 556 | 100% | name | 100 |  |  |  | POS 14%, NEG 86% |  |  |  |  |
-| 4690 | p-crp-hy,osoitushoitoyksikössä | mg/l | mg/l | 994 | 676 | 53% | name+unit+values | 0 | [6, 8, 11, 14, 19, 28, 40, 59, 91] | AF[0,10] | A[703] |  |  |  | Plasma |  |
-| 4691 | p-crp-hy,osoitushoitoyksikössä |  |  | 888 | 662 | 47% | name | 100 |  | AF[0,10] | A[20] | ABOVE 2%, BELOW 98% |  |  | Plasma |  |
-| 4692 | p-inr-hy,hoitoyksikkö | 1 | 1 | 573 | 56 | 65% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
-| 4693 | proteiini(kval),virtsasta,vieritesti |  |  | 757 | 554 | 100% | name | 100 |  |  |  | POS 37%, NEG 56% |  |  |  |  |
-| 4694 | proteiini,(kval),virtsasta,osatutk. |  |  | 1832 | 931 | 100% | name+values | 88.92 | [1, 1, 1, 1, 1, 2, 2, 2, 2] |  | A[208] | POS 11%, NEG 87% |  |  |  |  |
-| 4695 | suhteellinentiheys,virtsasta |  |  | 5954 | 2871 | 100% | name+values | 0.66 | [1.01, 1.012, 1.013, 1.015, 1.016, 1.018, 1.019, 1.022, 1.025] |  |  |  |  |  |  |  |
-| 4696 | suhteellinentiheys,virtsasta,osatutk. |  |  | 1773 | 916 | 100% | name+values | 2.09 | [1.008, 1.01, 1.011, 1.013, 1.014, 1.016, 1.018, 1.021, 1.025] | AF[1,1.03] | A[106] | ABOVE <1%, BELOW <1% |  |  |  |  |
-| 4697 | suhteellinentiheys,virtsasta,vieritesti |  |  | 709 | 529 | 100% | name+values | 0 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  |  |  |
-| 4698 | u-asetoniaineet,kval,vieritestihoitoyksikössä |  |  | 589 | 419 | 100% | name | 100 |  |  | A[58] | NEG 90% |  |  | Urine |  |
-| 4699 | u-erytrosyytit,kval,vieritestihoitoyksikössä |  |  | 580 | 411 | 100% | name | 100 |  |  | A[281] | POS 48%, NEG 49% |  |  | Urine |  |
-| 4700 | u-glukoosi,kvalvieritestihoitoyksikössä |  |  | 597 | 423 | 100% | name | 100 |  |  | A[84] | NEG 86% |  |  | Urine |  |
-| 4701 | u-happamuusaste,vieritestihoitoyksikössä |  |  | 521 | 369 | 100% | name+values | 0.38 | [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
-| 4702 | u-leukosyytit,kval,vieritestihoitoyksikössä |  |  | 596 | 421 | 100% | name | 100 |  |  | A[231] | NEG 61% |  |  | Urine |  |
-| 4703 | u-liuska,seulontahoitoyksiköt |  |  | 637 | 502 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 4704 | u-nitriitti,kval,vieritestihoitoyksikössä |  |  | 590 | 420 | 100% | name | 100 |  |  | A[89] | NEG 84% |  |  | Urine |  |
-| 4705 | u-proteiini,kval,vieritestihoitoyksikössä |  |  | 595 | 421 | 100% | name | 100 |  |  | A[205] | POS 34%, NEG 64% |  |  | Urine |  |
-| 4706 | u-suhteellinentiheys | 1 | 1 | 25445 | 13916 | 95% | name+unit+values | 0 | [1.01, 1.012, 1.015, 1.015, 1.017, 1.02, 1.02, 1.023, 1.025] | AF[1.01,1.02] AM[1.01,1.02] MF[1,1.02] | N[5985];A[2339];L[2223];H[2943] |  |  |  | Urine |  |
-| 4707 | u-suhteellinentiheys |  |  | 1383 | 1204 | 5% | name | 100 |  | AF[1,1.03] AM[1,1.03] | N[75];A[942];L[21];H[130] | ABOVE 50%, BELOW 25% |  |  | Urine |  |
-| 4708 | u-suhteellinentiheys,kval |  |  | 4143 | 1806 | 100% | name+values | 18.22 | [1.01, 1.011, 1.014, 1.015, 1.016, 1.019, 1.02, 1.023, 1.025] | AF[1,1.03] AM[1,1.03] MM[1,1.03] | H[89] | ABOVE 6%, BELOW <1% |  |  | Urine |  |
-| 4709 | u-suhteellinentiheys,kval,vierit.hoitoyksikös |  |  | 544 | 390 | 100% | name+values | 11.21 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] |  |  | ABOVE 2% |  |  | Urine |  |
-| 4710 | u-suhteellinentiheyskg/l |  |  | 2143 | 1215 | 100% | name+values | 1.91 | [1.011, 1.013, 1.015, 1.016, 1.018, 1.019, 1.021, 1.024, 1.028] | AF[1.01,1.02] AM[1.01,1.02] | A[1241] | ABOVE <1% |  |  | Urine |  |
-| 4711 | u-suhteellinentiheysstix |  |  | 1514 | 1011 | 100% | name+values | 0.86 | [1.005, 1.01, 1.01, 1.01, 1.015, 1.015, 1.02, 1.02, 1.025] |  | N[1054] |  |  |  | Urine |  |
-| 4712 | u-suhti | 1 | 1 | 664 | 536 | 0% | name+unit+values | 0 | [1.007, 1.01, 1.011, 1.012, 1.014, 1.015, 1.018, 1.02, 1.024] |  |  |  | U -Suhteellinen tiheys |  | Urine |  |
-| 4713 | u-suhti | kg/l | kg/l | 327992 | 88146 | 89% | name+unit+values | 0 | [1.01, 1.012, 1.015, 1.015, 1.017, 1.02, 1.02, 1.024, 1.025] | AF[1.01,1.02] AM[1.01,1.02] MF[1.01,1.02] MM[1.01,1.02] | N[30536];A[51611];L[24279];H[29995] |  | U -Suhteellinen tiheys |  | Urine |  |
-| 4714 | u-suhti | g/ml | kg/l | 3084 | 2234 | 1% | name+unit+values | 0.03 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] | AF[1.01,] AM[1.01,] MF[1.01,] MM[1.01,] | N[7];L[533] |  | U -Suhteellinen tiheys |  | Urine |  |
-| 4715 | u-suhti | ratio | ratio | 607 | 94 | 0% | name+unit+values | 0.16 | [1.005, 1.008, 1.01, 1.012, 1.013, 1.015, 1.016, 1.018, 1.02] |  | N[12];A[299] |  | U -Suhteellinen tiheys |  | Urine |  |
-| 4716 | u-suhti |  |  | 34878 | 22184 | 9% | name | 100 |  | AF[1,1.03] AM[1,1.03] MF[1.01,1.03] MM[1,1.03] | N[1743];A[4861];L[2276];H[1771] | POS <1%, NEG <1%, ABOVE 18%, BELOW 7% | U -Suhteellinen tiheys |  | Urine |  |
-| 4717 | u-suhti-o |  |  | 47147 | 10381 | 100% | name+values | 2.56 | [1.011, 1.013, 1.015, 1.016, 1.018, 1.02, 1.021, 1.024, 1.028] | AF[1.01,] AM[1.01,] MF[1.01,] MM[1.01,] | N[13507];A[12532] | ABOVE <1%, BELOW <1% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 4691 | -näythem |  |  | 258 | 86 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4692 | -näytkäs |  |  | 143 | 29 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4693 | bm-notto |  |  | 364 | 338 | 100% | name | 100 |  |  | N[19] |  |  |  | Bone marrow |  |
+| 4694 | gyn.notto |  |  | 1754 | 1400 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4695 | huumn.otto |  |  | 1041 | 1008 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4696 | n-otto |  |  | 165 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4697 | n.otto |  |  | 258 | 189 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4698 | notto |  |  | 4008 | 1107 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4699 | notto,neuv |  |  | 634 | 353 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4700 | notto,tyks |  |  | 417 | 293 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4701 | notto/eris |  |  | 444 | 352 | 100% | name | 100 |  |  | N[133] |  |  |  |  |  |
+| 4702 | nottopkl |  |  | 3516 | 1203 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4703 | nottoverikoe |  |  | 2399 | 919 | 100% | name | 100 |  |  | N[2106] |  |  |  |  |  |
+| 4704 | näyt.käsit |  |  | 520 | 271 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4705 | näyt.ot-1 |  |  | 174 | 112 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4706 | näyt.ot. |  |  | 10009 | 1303 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4707 | näyt.otto |  |  | 5063 | 1490 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4708 | näyte |  |  | 2563 | 468 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4709 | näytekulje |  |  | 408 | 287 | 100% | name | 100 |  |  | N[35] |  |  |  |  |  |
+| 4710 | näytt.otto |  |  | 7190 | 2560 | 100% | name | 100 |  |  | N[6543] |  |  |  |  |  |
+| 4711 | näytteenlausunto |  |  | 140 | 97 | 100% | name | 100 |  |  | N[18] |  |  |  |  |  |
+| 4712 | näytteenot |  |  | 601 | 273 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4713 | näytteenotto |  |  | 1478 | 401 | 100% | name | 100 |  |  | N[204] |  |  |  |  |  |
+| 4714 | näytteenotto(nordlab) |  |  | 604 | 477 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4715 | näytteenottoislab |  |  | 549 | 400 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4716 | näytteenottomaksu |  |  | 177 | 140 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4717 | ottotapa | h | h | 452 | 304 | 1% | name+unit+values | 0 | [2, 3, 4, 4, 4, 5, 6, 7, 8] |  |  |  |  |  |  |  |
+| 4718 | ottotapa |  |  | 73400 | 24977 | 99% | name | 100 |  |  | N[3574] |  |  |  |  |  |
+| 4719 | pt-notto |  |  | 2853 | 832 | 100% | name | 100 |  |  | N[34] |  |  |  | Patient |  |
+| 4720 | pt-notto-h |  |  | 253 | 188 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4721 | pt-notto1 |  |  | 126737 | 12262 | 100% | name | 100 |  |  | N[128] |  |  |  | Patient |  |
+| 4722 | pt-notto2 |  |  | 352 | 146 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4723 | pt-notto3 |  |  | 8766 | 4039 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4724 | pt-notto4 |  |  | 5585 | 2779 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4725 | pt-nottono |  |  | 15734 | 1797 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4726 | pt-nottopä |  |  | 1201 | 663 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4727 | pt-näytott |  |  | 669 | 101 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4728 | pt-näytteenotto,normaali |  |  | 4951 | 1344 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4729 | pt-näytteenotto,päivystys |  |  | 302 | 218 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 4730 | pt-näytteenottomaksu(oletus) |  |  | 40311 | 8480 | 100% | name | 100 |  |  | N[38546] |  |  |  | Patient |  |
+| 4731 | s-näytteenotto,veriviljely |  |  | 1279 | 759 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 4732 | ts-näytker |  |  | 488 | 487 | 100% | name | 100 |  |  | N[184] |  |  |  | Tissue |  |
+| 4733 | u-näytk10 |  |  | 391 | 129 | 100% | name | 100 |  |  | N[40] |  |  |  | Urine |  |
+| 4734 | u-näytkäs |  |  | 240 | 121 | 100% | name | 100 |  |  | N[17] |  |  |  | Urine |  |
+| 4735 | u-ottotap |  |  | 363 | 248 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 4736 | u-tutk/ottotapa |  |  | 5923 | 4065 | 100% | name | 100 |  |  | N[1556] |  |  |  | Urine |  |
 

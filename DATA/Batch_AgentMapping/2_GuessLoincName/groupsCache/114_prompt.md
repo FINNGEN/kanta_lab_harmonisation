@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,18 +158,46 @@ Here is group 114 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5094 | -sieni,värjäys |  |  | 1330 | 995 | 100% | name | 100 |  |  | N[19] |  |  |  |  |  |
-| 5095 | -sienvr |  |  | 9572 | 7038 | 100% | name | 100 |  |  | N[807] |  | -Sieni, värjäys |  |  |  |
-| 5096 | albumiini,osoitus,virtsa | estimate | estimate | 5280 | 2708 | 83% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[59] |  |  |  |  |  |
-| 5097 | albumiini,osoitus,virtsa |  |  | 1101 | 710 | 17% | name+values | 42.23 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  | A[87] | POS 66%, NEG 26% |  |  |  |  |
-| 5098 | epiteelisolut,virtsa | e6/l | e6/l | 9501 | 3274 | 98% | name+unit+values | 0 | [0.3, 0.6, 1, 1.5, 2.2, 3.3, 5.3, 9.1, 19.6] | AF[0,10] AM[0,10] MF[0,10] | N[29];A[1702] |  |  |  |  |  |
-| 5099 | epiteelisolut,virtsasta | e6/l | e6/l | 5964 | 2177 | 98% | name+unit+values | 0 | [0.1, 0.4, 0.7, 1.2, 1.8, 2.7, 4.2, 7.1, 14.8] | AF[,10] AM[,10] | A[668] |  |  |  |  |  |
-| 5100 | ex-sieni,viljely,yskös |  |  | 523 | 238 | 100% | name | 100 |  |  | A[76] | NEG 19% |  |  | Expectorate (sputum) |  |
-| 5101 | klonatsepaamin(7acl)osoitusvirtsasta. |  |  | 517 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5102 | lieriöt,virtsa | e6/l | e6/l | 9501 | 3275 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0.13, 0.14, 0.28, 0.54, 1.12] | AF[0,1] AM[0,1] MF[0,1] | N[31];A[1008] |  |  |  |  |  |
-| 5103 | lieriöt,virtsasta | e6/l | e6/l | 5963 | 2177 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.13, 0.27, 0.41, 0.96] | AF[,1] AM[,1] | A[416] |  |  |  |  |  |
-| 5104 | metyylifenidaatinosoitus,virtsasta |  |  | 516 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5105 | sieni,värjäys |  |  | 725 | 588 | 100% | name | 100 |  |  | N[26] |  |  |  |  |  |
-| 5106 | sk-sieni,viljely(pintanäyte) |  |  | 667 | 539 | 100% | name | 100 |  |  | A[270] |  |  |  | Skin |  |
-| 5107 | sk-sieni,viljely(pintasieniviljely,sisältäävärjäyksen) |  |  | 574 | 452 | 100% | name | 100 |  |  |  |  |  |  | Skin |  |
+| 5122 | -dnaex |  |  | 2880 | 2661 | 100% | name | 100 |  |  | N[317] |  | -DNA, eristys |  |  |  |
+| 5123 | -kvriski |  |  | 149 | 141 | 100% | name+values | 0.67 | [0, 2, 2, 4, 5, 6, 7, 7, 9] |  |  |  |  |  |  |  |
+| 5124 | -tunnist |  |  | 812 | 123 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5125 | b-dnaex | form | form | 420 | 412 | 35% | name+unit | 100 |  |  |  |  |  | -DNA, eristys | Blood |  |
+| 5126 | b-dnaex |  |  | 766 | 731 | 65% | name | 100 |  |  |  |  |  | -DNA, eristys | Blood |  |
+| 5127 | b-erblas | e9/l | e9/l | 2891 | 1624 | 47% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Blood |  |
+| 5128 | b-erblas |  |  | 3289 | 1666 | 53% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 5129 | b-erblast | e9/l | e9/l | 677775 | 92811 | 88% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[224260] |  |  |  | Blood |  |
+| 5130 | b-erblast |  |  | 96432 | 27628 | 12% | name | 100 |  |  | N[7517] | BELOW 97% |  |  | Blood |  |
+| 5131 | b-kllfish |  |  | 245 | 196 | 100% | name | 100 |  |  | N[84] |  |  |  | Blood |  |
+| 5132 | bm-dnaex |  |  | 148 | 122 | 77% | name | 100 |  |  |  |  |  | -DNA, eristys | Bone marrow |  |
+| 5133 | down-riski |  |  | 3450 | 2634 | 100% | name | 100 |  |  | N[88] |  |  |  |  |  |
+| 5134 | down-riskisuhde |  |  | 230 | 207 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5135 | down-risuh |  |  | 19824 | 12474 | 100% | name | 100 |  |  | N[4496] |  |  |  |  |  |
+| 5136 | erblast |  |  | 974 | 657 | 100% | name+values | 23.61 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | BELOW 24% |  |  |  |  |
+| 5137 | fertil.sel |  |  | 126 | 125 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5138 | ikäriski |  |  | 21402 | 14476 | 100% | name | 100 |  |  | N[4335] |  |  |  |  |  |
+| 5139 | l-erblast | u/100leuk | u/100leuk | 1314 | 418 | 85% | name+unit+values | 0 | [1, 1, 1, 1, 2, 2, 3, 5, 9] |  |  |  |  |  | Leukocyte |  |
+| 5140 | l-erblast |  |  | 133 | 82 | 9% | name+values | 11.28 | [1, 1, 1, 1, 2, 3, 4, 5, 9] |  |  |  |  |  | Leukocyte |  |
+| 5141 | p-lh/fsh |  |  | 906 | 761 | 100% | name+values | 0.55 | [0.5, 0.7, 0.9, 1, 1.2, 1.4, 1.7, 2.1, 2.8] |  | N[51] |  |  |  | Plasma |  |
+| 5142 | pt-downiri |  |  | 481 | 455 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5143 | pt-downris |  |  | 481 | 455 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5144 | pt-erist |  |  | 1541 | 953 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5145 | pt-naistp |  |  | 118 | 110 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5146 | pt-tahdist |  |  | 211 | 209 | 100% | name | 100 |  |  | N[73] |  |  |  | Patient |  |
+| 5147 | s-9-hrisp | nmol/l | nmol/l | 357 | 231 | 72% | name+unit+values | 0.56 | [20, 32.4, 39, 45.6, 54, 64.9, 84.6, 103.2, 141] |  | N[98] |  |  |  | Serum |  |
+| 5148 | s-9-hrisp |  |  | 141 | 77 | 28% | name | 21.28 |  |  |  | BELOW 14% |  |  | Serum |  |
+| 5149 | s-9hrispe | nmol/l | nmol/l | 177 | 103 | 88% | name+unit+values | 0 | [23.2, 32.8, 42.1, 46.8, 53.8, 66, 77.2, 86.6, 107.6] |  | N[31] |  |  |  | Serum |  |
+| 5150 | s-kvriski |  |  | 251 | 232 | 97% | name+values | 4.38 | [1, 2, 3, 4, 5, 6, 7, 8, 10] |  | N[7] |  |  |  | Serum |  |
+| 5151 | s-riski |  |  | 126 | 124 | 100% | name+values | 0.79 | [1, 2, 3, 4, 5, 6, 6, 7, 10] |  |  |  |  |  | Serum |  |
+| 5152 | s-sumrisp | nmol/l | nmol/l | 167 | 120 | 49% | name+unit+values | 2.99 | [33, 45, 57, 67.9, 81, 97.6, 113.1, 151, 195.2] |  | N[43];A[19];L[18];H[25] |  |  |  | Serum |  |
+| 5153 | s-sumrisp |  |  | 175 | 128 | 51% | name | 94.29 |  |  | N[53] |  |  |  | Serum |  |
+| 5154 | t18-riski |  |  | 3421 | 2606 | 100% | name | 100 |  |  | N[88] |  |  |  |  |  |
+| 5155 | tr13riskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5156 | tr13risuh |  |  | 461 | 439 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5157 | tr18riskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5158 | tr18risuh |  |  | 461 | 439 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5159 | tri18risuh |  |  | 18779 | 12300 | 100% | name | 100 |  |  | N[4258] |  |  |  |  |  |
+| 5160 | ts-hercish |  |  | 1828 | 1638 | 100% | name | 100 |  |  | N[12] |  |  |  | Tissue |  |
+| 5161 | tu-fish | form | form | 102 | 99 | 35% | name+unit | 100 |  |  |  |  |  | Fluoresenssi in situ hybridisaatiotutkimus, virtsan solut |  |  |
+| 5162 | tu-fish |  |  | 193 | 177 | 65% | name | 100 |  |  |  |  |  | Fluoresenssi in situ hybridisaatiotutkimus, virtsan solut |  |  |
+| 5163 | tunnistus |  |  | 128 | 97 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

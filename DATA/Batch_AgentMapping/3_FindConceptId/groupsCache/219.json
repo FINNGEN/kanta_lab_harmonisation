@@ -1,0 +1,275 @@
+{
+  "rows": [
+    {
+      "row_id": 9687,
+      "omop_concept_id": "3048879",
+      "omop_concept_name": "Bone marrow aspiration report",
+      "reasoning": "Bone marrow aspiration bcs bm-luuydintutkimus,aspiraatio ; report bcs lausunto in TEST_NAME and 100% missing numeric values with N[105]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9688,
+      "omop_concept_id": "3045142",
+      "omop_concept_name": "Bone marrow Pathology biopsy report",
+      "reasoning": "Bone marrow biopsy bcs bm-luuydintutkimus,biopsia ; Pathology report bcs lausunto in TEST_NAME and 100% missing numeric values with N[69]",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40768802",
+          "reason": "Narrative variant of Bone marrow Pathology biopsy report, though 3045142 has 10,470 records vs 0"
+        }
+      ]
+    },
+    {
+      "row_id": 9689,
+      "omop_concept_id": "4243800",
+      "omop_concept_name": "Bone marrow staining and interpretation",
+      "reasoning": "Bone marrow bcs bm-luuydintutkimus ; staining and interpretation bcs mgg-jarautavärjäys naming two stains (May-Grünwald-Giemsa and iron) with no LOINC concept covering both",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014837",
+          "reason": "Covers the MGG/Wright-Giemsa stain in LOINC but drops the iron stain"
+        },
+        {
+          "omop_concept_id": "3018543",
+          "reason": "Covers the iron stain in LOINC but drops the MGG stain"
+        },
+        {
+          "omop_concept_id": "40760874",
+          "reason": "LOINC bone marrow cytology interpretation concept, though it does not capture the specific stains"
+        }
+      ]
+    },
+    {
+      "row_id": 9690,
+      "omop_concept_id": "4243800",
+      "omop_concept_name": "Bone marrow staining and interpretation",
+      "reasoning": "Bone marrow bcs bm-luuydintutkimus ; staining and interpretation bcs mggjafe-värj. naming two stains (MGG and iron/Fe) with no LOINC concept covering both",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014837",
+          "reason": "Covers the MGG/Wright-Giemsa stain in LOINC but drops the iron stain"
+        },
+        {
+          "omop_concept_id": "3018543",
+          "reason": "Covers the iron stain in LOINC but drops the MGG stain"
+        }
+      ]
+    },
+    {
+      "row_id": 9691,
+      "omop_concept_id": "4243800",
+      "omop_concept_name": "Bone marrow staining and interpretation",
+      "reasoning": "Bone marrow bcs bm- prefix and LongName Bm-Luuydintutkimus ; staining and interpretation bcs mggfe and LongName MGG- ja rautavärjäys plus UNIT form indicating a structured report with no LOINC concept covering both stains",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014837",
+          "reason": "Covers the MGG/Wright-Giemsa stain in LOINC but drops the iron stain"
+        },
+        {
+          "omop_concept_id": "3018543",
+          "reason": "Covers the iron stain in LOINC but drops the MGG stain"
+        }
+      ]
+    },
+    {
+      "row_id": 9692,
+      "omop_concept_id": "4243800",
+      "omop_concept_name": "Bone marrow staining and interpretation",
+      "reasoning": "Bone marrow bcs bm- prefix and LongName Bm-Luuydintutkimus ; staining and interpretation bcs mggfe, LongName MGG- ja rautavärjäys, and N[2124];A[106] with no LOINC concept covering both stains",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014837",
+          "reason": "Covers the MGG/Wright-Giemsa stain in LOINC but drops the iron stain"
+        },
+        {
+          "omop_concept_id": "3018543",
+          "reason": "Covers the iron stain in LOINC but drops the MGG stain"
+        },
+        {
+          "omop_concept_id": "40760874",
+          "reason": "LOINC bone marrow cytology interpretation concept, though it omits the dual staining"
+        }
+      ]
+    },
+    {
+      "row_id": 9693,
+      "omop_concept_id": "3043937",
+      "omop_concept_name": "Drugs identified in Specimen by Confirmatory method",
+      "reasoning": "Drugs identified bcs huume-jalääkeainetutkimus,laaja ; in Specimen bcs no specimen is stated in TEST_NAME ; by Confirmatory method bcs varmistus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042009",
+          "reason": "Comprehensive confirmatory drug panels are typically performed in urine, though the code omits the specimen"
+        },
+        {
+          "omop_concept_id": "4020714",
+          "reason": "SNOMED Drug, confirmation assay, which is higher volume but non-LOINC"
+        }
+      ]
+    },
+    {
+      "row_id": 9694,
+      "omop_concept_id": "3040711",
+      "omop_concept_name": "Drugs identified in Urine",
+      "reasoning": "Drugs identified bcs laajasemikvantitatiivinenhuume-jalääkeainetutkimus ; in Urine bcs virtsasta in TEST_NAME ; no method stated in code and no semiquantitative candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Panel concept for urine drug screening, though TEST_NAME includes medications and does not state Screen method"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidates lack a semiquantitative drug and medication panel in Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 9695,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Local or administrative report code (lausuntotutkimusvsvalausunto) naming no analyte, specimen, organ, or imaging modality, and no candidate matches a generic statement request",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9696,
+      "omop_concept_id": "3050489",
+      "omop_concept_name": "Study report Skeletal system DXA",
+      "reasoning": "Study report bcs lausuttuna ; Skeletal system bcs 2kohdetta (two sites) ; DXA bcs luuntiheysmittaus and Finnish radiology code nk6sa",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529473",
+          "reason": "Quantitative DXA panel concept (799,930 records) if the code represents the full ordered 2-site study rather than only the narrative report"
+        },
+        {
+          "omop_concept_id": "4195803",
+          "reason": "SNOMED Bone density scan if DXA modality is not assumed"
+        }
+      ]
+    },
+    {
+      "row_id": 9697,
+      "omop_concept_id": "4243800",
+      "omop_concept_name": "Bone marrow staining and interpretation",
+      "reasoning": "Bone marrow bcs luuydintutkimus ; staining and interpretation bcs mgg-jarautavärjäys naming two stains (MGG and iron) with no LOINC concept covering both",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014837",
+          "reason": "Covers the MGG/Wright-Giemsa stain in LOINC but drops the iron stain"
+        },
+        {
+          "omop_concept_id": "3018543",
+          "reason": "Covers the iron stain in LOINC but drops the MGG stain"
+        }
+      ]
+    },
+    {
+      "row_id": 9698,
+      "omop_concept_id": "42529473",
+      "omop_concept_name": "Bone density quantitative measurement by DXA panel",
+      "reasoning": "Bone density quantitative measurement panel bcs luuntiheysmittaus,2kohdetta,ilmanlausuntoa (2-site measurement without report) ; in Pt bcs pt- prefix ; by DXA bcs standard modality for 2-site bone densitometry",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4195803",
+          "reason": "SNOMED Bone density scan does not add the DXA method not explicitly spelled in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 9699,
+      "omop_concept_id": "36305828",
+      "omop_concept_name": "Drugs of abuse screen W Reflex confirm panel - Urine",
+      "reasoning": "Drugs of abuse panel bcs huume-jalääkeaineseulonta,laaja ; screen and confirm bcs (seulontajavarmistus) ; in Urine bcs u- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040711",
+          "reason": "Drugs identified in Urine covers both drugs of abuse and medications, though it omits the screen-and-confirm workflow"
+        },
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Screen-only panel if confirmatory testing is not reflexed"
+        }
+      ]
+    },
+    {
+      "row_id": 9700,
+      "omop_concept_id": "3042009",
+      "omop_concept_name": "Drugs identified in Urine by Confirmatory method",
+      "reasoning": "Drugs identified bcs huume-jalääkeainetutkimus,laaja ; in Urine bcs u- prefix ; by Confirmatory method bcs varmistus and NEG 8%",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9701,
+      "omop_concept_id": "3040711",
+      "omop_concept_name": "Drugs identified in Urine",
+      "reasoning": "Drugs identified bcs huume-jalääkeainetutkimus ; in Urine bcs u- prefix and virtsasta ; no Screen or Confirmatory method stated and no semiquantitative candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Panel concept for urine drugs of abuse, though TEST_NAME includes medications and does not state Screen method"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidates lack a semiquantitative drug and medication panel in Urine"
+        }
+      ]
+    },
+    {
+      "row_id": 9702,
+      "omop_concept_id": "3042009",
+      "omop_concept_name": "Drugs identified in Urine by Confirmatory method",
+      "reasoning": "Drugs identified bcs u-huumlct and LongName Huume- ja lääkeainetutkimus, laaja ; in Urine bcs U- prefix ; by Confirmatory method bcs varmistus in LongName with N[8151] and POS <1%, NEG 5%",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9703,
+      "omop_concept_id": "3040711",
+      "omop_concept_name": "Drugs identified in Urine",
+      "reasoning": "Drugs identified bcs laajahuume-jalääkeainetutkimus ; in Urine bcs u- prefix ; no method stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Urine drugs of abuse screening panel, though the code neither restricts to drugs of abuse nor states screening"
+        },
+        {
+          "omop_concept_id": "3042009",
+          "reason": "If the broad test is performed by confirmatory mass spectrometry"
+        }
+      ]
+    },
+    {
+      "row_id": 9704,
+      "omop_concept_id": "3040711",
+      "omop_concept_name": "Drugs identified in Urine",
+      "reasoning": "Drugs identified bcs laajahuume-jalääkeainetutkimus ; in Urine bcs u- prefix ; no Screen or Confirmatory method stated and no semiquantitative candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870589",
+          "reason": "Panel concept for urine drugs of abuse, though TEST_NAME includes medications and does not state Screen method"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidates lack a semiquantitative drug and medication panel in Urine"
+        }
+      ]
+    }
+  ],
+  "reflection": "Group 219 contains three clusters (bone marrow examinations/stains, broad urine/unspecified drug testing, and 2-site bone density DXA) plus one unmappable administrative report code (`9695`, `lausuntotutkimusvsvalausunto`). Four rows (`9687`, `9688`, `9700`, `9702`) had exact LOINC matches. Two clear vocabulary/candidate gaps appeared: first, the five MGG-plus-iron bone marrow stain rows (`9689`–`9692`, `9697`) combine two stains (`mgg` and `rauta`/`fe`), so no single LOINC stain candidate covers both without dropping one, requiring fallback to the SNOMED concept `4243800` (`Bone marrow staining and interpretation`); second, the semiquantitative comprehensive drug and medication urine tests (`9694`, `9701`, `9704`) had no semiquantitative panel candidate in the retrieved list, and `Drugs of abuse` LOINC panels do not capture prescription medications (`lääkeaine`), so `3040711` (`Drugs identified in Urine`) was the safest match. Additionally, row `9696` highlights that Finnish radiological procedure codes (`nk6sa`) embedded in test names carry modality information (`DXA`) that should be preserved when generating search queries."
+}

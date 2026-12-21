@@ -1,0 +1,783 @@
+{
+  "rows": [
+    {
+      "row_id": 10825,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) and values [85..99.8]% ; [%] bcs UNIT % and ref [97,100] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10826,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) and values [94.1..100]% ; [%] bcs UNIT % and ref [94,98] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10827,
+      "omop_concept_id": "3027801",
+      "omop_concept_name": "Oxygen [Partial pressure] in Arterial blood",
+      "reasoning": "Oxygen bcs happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, values [6.5..18.1], ref [10,13] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10828,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and LongName Happikyllästeisyys (hemoglobiini) ; [%] bcs UNIT % and values [92..99.6] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10829,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and LongName Happikyllästeisyys (hemoglobiini) ; [%] bcs values [79.8..99] and ref [91.9,98.5] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10830,
+      "omop_concept_id": "3027946",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine, UNIT kpa, values [4.2..7], ref [4.5,6] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10831,
+      "omop_concept_id": "3028653",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Arterial blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hiilimonoksidi-hb ; [%] bcs UNIT %, values [0.4..1.8], ref [0,3] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10832,
+      "omop_concept_id": "3028653",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Arterial blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hiilimonoksidihemoglobiini ; [%] bcs UNIT % and values [0.3..2.3] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10833,
+      "omop_concept_id": "3017569",
+      "omop_concept_name": "Oxygen content in Arterial blood",
+      "reasoning": "Oxygen content bcs o2-sis and LongName Happisisältö ; [mol/L target] bcs only content concept available for arterial blood (values [11.6..19.9]%, ref [18,23] are vol% convertible via 22.4 mL/mmol) ; in Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % (vol%, mL O2/100 mL) representing a volume fraction, whereas the candidate target_unit is mol/L (substance concentration; stoichiometrically convertible via 22.4 mL/mmol at STP), and no Oxygen [Volume Fraction] in Arterial blood concept exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 10834,
+      "omop_concept_id": "3017569",
+      "omop_concept_name": "Oxygen content in Arterial blood",
+      "reasoning": "Oxygen content bcs o2-sis and LongName Happisisältö ; [mol/L target] bcs only content concept available for arterial blood (values [119..202] ml/l are volume concentration convertible via 22.4 mL/mmol) ; in Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is ml/l (volume fraction) whereas the candidate target_unit is mol/L (substance concentration; stoichiometrically convertible via 22.4 mL/mmol at STP), and no Oxygen [Volume Fraction] in Arterial blood concept exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 10835,
+      "omop_concept_id": "3017569",
+      "omop_concept_name": "Oxygen content in Arterial blood",
+      "reasoning": "Oxygen content bcs o2-sis and LongName Happisisältö ; [mol/L target] bcs only content concept available for arterial blood (ref [18,23] indicates vol%) ; in Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and reference range [18,23] fits vol% (volume fraction), whereas the candidate target_unit is mol/L (convertible via 22.4 mL/mmol)."
+        }
+      ]
+    },
+    {
+      "row_id": 10836,
+      "omop_concept_id": "3027946",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial blood",
+      "reasoning": "Carbon dioxide bcs pco2 and LongName Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, values [4.1..6.5], ref [4.5,6] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10837,
+      "omop_concept_id": "3027946",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial blood",
+      "reasoning": "Carbon dioxide bcs pco2 and LongName Hiilidioksidiosapaine ; [Partial pressure] bcs pco2 and ref [4.5,6] kPa (UNIT missing) ; in Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10838,
+      "omop_concept_id": "3027801",
+      "omop_concept_name": "Oxygen [Partial pressure] in Arterial blood",
+      "reasoning": "Oxygen bcs po2 and LongName Happiosapaine ; [Partial pressure] bcs po2, UNIT kpa, values [8.1..21.6], ref [9.7,12.7] ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10839,
+      "omop_concept_id": "3027801",
+      "omop_concept_name": "Oxygen [Partial pressure] in Arterial blood",
+      "reasoning": "Oxygen bcs po2 and LongName Happiosapaine ; [Partial pressure] bcs po2 and ref [11,13] kPa (UNIT missing) ; in Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10840,
+      "omop_concept_id": "3013502",
+      "omop_concept_name": "Oxygen saturation in Blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs UNIT % ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10841,
+      "omop_concept_id": "3027315",
+      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
+      "reasoning": "Oxygen bcs happiosapaine ; [Partial pressure] bcs osapaine and UNIT kpa ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10842,
+      "omop_concept_id": "3013502",
+      "omop_concept_name": "Oxygen saturation in Blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and analyte_meaning Happikyllästeisyys (hemoglobiini) ; [%] bcs UNIT % and values [58.5..94.8] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10843,
+      "omop_concept_id": "3013290",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Blood",
+      "reasoning": "Carbon dioxide bcs pco2 and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, values [4.2..6.6], ref [4.5,6] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10844,
+      "omop_concept_id": "3013290",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Blood",
+      "reasoning": "Carbon dioxide bcs pco2 and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, values [4.2..6.9], ref [4.5,6] kPa ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10845,
+      "omop_concept_id": "3027315",
+      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
+      "reasoning": "Oxygen bcs po2 and analyte_meaning Happiosapaine ; [Partial pressure] bcs po2, UNIT kpa, values [6.2..11.3], ref [10,14.7] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10846,
+      "omop_concept_id": "3027315",
+      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
+      "reasoning": "Oxygen bcs po2 and analyte_meaning Happiosapaine ; [Partial pressure] bcs po2, values [6.2..10.3], ref [10,14.7] kPa ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10847,
+      "omop_concept_id": "3021901",
+      "omop_concept_name": "Oxygen saturation in Capillary blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiinin,osuustoiminnallisestahb:sta) meaning fraction of functional Hb ; [%] bcs UNIT % and values [84..97] ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10848,
+      "omop_concept_id": "3028626",
+      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
+      "reasoning": "Oxygen bcs happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, values [6.6..11.5] ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10849,
+      "omop_concept_id": "3021901",
+      "omop_concept_name": "Oxygen saturation in Capillary blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and LongName Happikyllästeisyys (hemoglobiini) ; [%] bcs UNIT %, values [81.5..96.6], ref [95,100] ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10850,
+      "omop_concept_id": "3021901",
+      "omop_concept_name": "Oxygen saturation in Capillary blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and LongName Happikyllästeisyys (hemoglobiini) ; [%] bcs values [81..95.7] and ref [95,100] ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10851,
+      "omop_concept_id": "3023024",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Capillary blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine, UNIT kpa, values [4.2..6] ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10852,
+      "omop_concept_id": "3004097",
+      "omop_concept_name": "Oxygen content in Capillary blood",
+      "reasoning": "Oxygen content bcs o2-sis and LongName Happisisältö ; [mol/L target] bcs unmethoded content concept for capillary blood (values [11.8..20.2]% are vol% convertible via 22.4 mL/mmol) ; in Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40767503",
+          "reason": "Has target_unit % matching UNIT %, though it adds method 'by calculation' which is not stated in TEST_NAME and has 0 record_count."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % (vol%) whereas chosen candidate target_unit is mol/L (convertible via 22.4 mL/mmol)."
+        }
+      ]
+    },
+    {
+      "row_id": 10853,
+      "omop_concept_id": "3004097",
+      "omop_concept_name": "Oxygen content in Capillary blood",
+      "reasoning": "Oxygen content bcs o2-sis and LongName Happisisältö ; [mol/L target] bcs unmethoded content concept for capillary blood (values [136..203] ml/l are volume concentration convertible via 22.4 mL/mmol) ; in Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is ml/l (volume fraction) whereas candidate target_unit is mol/L (convertible via 22.4 mL/mmol at STP)."
+        }
+      ]
+    },
+    {
+      "row_id": 10854,
+      "omop_concept_id": "3004097",
+      "omop_concept_name": "Oxygen content in Capillary blood",
+      "reasoning": "Oxygen content bcs o2-sis and LongName Happisisältö ; [mol/L target] bcs unmethoded content concept for capillary blood (UNIT and values missing) ; in Capillary blood bcs prefix cb-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40767503",
+          "reason": "Has target_unit % (Finnish O2-sis is commonly vol% or ml/l), though it adds 'by calculation'."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No UNIT or values recorded; Finnish O2-sis is typically vol% or ml/l rather than mol/L."
+        }
+      ]
+    },
+    {
+      "row_id": 10855,
+      "omop_concept_id": "3023024",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Capillary blood",
+      "reasoning": "Carbon dioxide bcs pco2 and LongName Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, values [4.2..6.6], ref [4.5,6] ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10856,
+      "omop_concept_id": "3023024",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Capillary blood",
+      "reasoning": "Carbon dioxide bcs pco2 and LongName Hiilidioksidiosapaine ; [Partial pressure] bcs pco2 and ref [4.5,6] kPa (UNIT missing) ; in Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10857,
+      "omop_concept_id": "3028626",
+      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
+      "reasoning": "Oxygen bcs po2 and LongName Happiosapaine ; [Partial pressure] bcs po2, UNIT kpa, values [6.3..11.9], ref [9,14] ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10858,
+      "omop_concept_id": "3028626",
+      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
+      "reasoning": "Oxygen bcs po2 and LongName Happiosapaine ; [Partial pressure] bcs po2 and ref [9,14] kPa (UNIT missing) ; in Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10859,
+      "omop_concept_id": "3009343",
+      "omop_concept_name": "pH of Capillary blood",
+      "reasoning": "pH bcs happamuusaste, UNIT ph, values [7.34..7.46], ref [7.35,7.45] ; of Capillary blood bcs kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10860,
+      "omop_concept_id": "3021901",
+      "omop_concept_name": "Oxygen saturation in Capillary blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs UNIT % and values [76..95] ; in Capillary blood bcs kapillaariverestä (pikatesti = POC blood gas, no POC LOINC method in candidates)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10861,
+      "omop_concept_id": "3021901",
+      "omop_concept_name": "Oxygen saturation in Capillary blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs UNIT % and values [80.1..95.8] ; in Capillary blood bcs kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10862,
+      "omop_concept_id": "3021901",
+      "omop_concept_name": "Oxygen saturation in Capillary blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs standard unit for oxygen saturation (UNIT and values missing) ; in Capillary blood bcs kapillaariveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10863,
+      "omop_concept_id": "3013502",
+      "omop_concept_name": "Oxygen saturation in Blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs UNIT % ; in Blood bcs koneveri (machine/extracorporeal circuit blood; no circuit-specific specimen in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "koneveri denotes blood from an extracorporeal/heart-lung machine rather than generic Blood, though no circuit-blood specimen exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 10864,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs UNIT %, values [25.7..88.3], ref [65,80] ; in Venous blood bcs laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10865,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs ref [65,80] (UNIT missing) ; in Venous blood bcs laskimoveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10866,
+      "omop_concept_id": "3013502",
+      "omop_concept_name": "Oxygen saturation in Blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs UNIT % and values [87..99] ; in Blood bcs no specimen stated in name (osatutk = sub-test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME ('osatutk' = sub-test); values [87..99]% suggest arterial or capillary blood rather than unspecified Blood."
+        }
+      ]
+    },
+    {
+      "row_id": 10867,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs UNIT % and values [81.9..98.4] ; in Arterial blood bcs valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10868,
+      "omop_concept_id": "3028626",
+      "omop_concept_name": "Oxygen [Partial pressure] in Capillary blood",
+      "reasoning": "Oxygen bcs happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, values [6..10.5] ; in Capillary blood bcs kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10869,
+      "omop_concept_id": "3027315",
+      "omop_concept_name": "Oxygen [Partial pressure] in Blood",
+      "reasoning": "Oxygen bcs happiosapaine ; [Partial pressure] bcs osapaine and UNIT kpa ; in Blood bcs koneveri (machine/circuit blood; no circuit-specific specimen in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "koneveri denotes blood from an extracorporeal/heart-lung machine rather than generic Blood, though no circuit-blood specimen exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 10870,
+      "omop_concept_id": "3024354",
+      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
+      "reasoning": "Oxygen bcs happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, values [2.7..7.4], ref [4,6.7] ; in Venous blood bcs laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10871,
+      "omop_concept_id": "3024354",
+      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
+      "reasoning": "Oxygen bcs happiosapaine ; [Partial pressure] bcs osapaine and ref [4,6.7] kPa (UNIT missing) ; in Venous blood bcs laskimoveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10872,
+      "omop_concept_id": "3027801",
+      "omop_concept_name": "Oxygen [Partial pressure] in Arterial blood",
+      "reasoning": "Oxygen bcs happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, values [5.9..13.5] ; in Arterial blood bcs valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10873,
+      "omop_concept_id": "3004097",
+      "omop_concept_name": "Oxygen content in Capillary blood",
+      "reasoning": "Oxygen content bcs happisisältö ; [mol/L target] bcs unmethoded content concept for capillary blood (values [11.8..20.3]% are vol% convertible via 22.4 mL/mmol) ; in Capillary blood bcs kapillaariveri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40767503",
+          "reason": "Has target_unit % matching UNIT %, though it adds 'by calculation' not stated in TEST_NAME and has 0 record_count."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % (vol%) whereas chosen candidate target_unit is mol/L (convertible via 22.4 mL/mmol)."
+        }
+      ]
+    },
+    {
+      "row_id": 10874,
+      "omop_concept_id": "3004097",
+      "omop_concept_name": "Oxygen content in Capillary blood",
+      "reasoning": "Oxygen content bcs happisisältö ; [mol/L target] bcs unmethoded content concept for capillary blood (UNIT and values missing) ; in Capillary blood bcs kapillaariveri",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40767503",
+          "reason": "Has target_unit % (Finnish happisisältö is commonly vol% or ml/l), though it adds 'by calculation'."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No UNIT or values recorded; Finnish happisisältö is typically vol% or ml/l rather than mol/L."
+        }
+      ]
+    },
+    {
+      "row_id": 10875,
+      "omop_concept_id": "3011648",
+      "omop_concept_name": "Oxygen content in Venous blood",
+      "reasoning": "Oxygen content bcs happisisältö ; [mol/L target] bcs only content concept available for venous blood (values [4.2..15.8]%, ref [13,18] are vol% convertible via 22.4 mL/mmol) ; in Venous blood bcs laskimoveri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % (vol%) whereas candidate target_unit is mol/L (convertible via 22.4 mL/mmol at STP), and no Oxygen [Volume Fraction] in Venous blood concept exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 10876,
+      "omop_concept_id": "3011648",
+      "omop_concept_name": "Oxygen content in Venous blood",
+      "reasoning": "Oxygen content bcs happisisältö ; [mol/L target] bcs only content concept available for venous blood (ref [13,18] indicates vol%) ; in Venous blood bcs laskimoveri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and reference range [13,18] fits vol% (volume fraction), whereas candidate target_unit is mol/L (convertible via 22.4 mL/mmol)."
+        }
+      ]
+    },
+    {
+      "row_id": 10877,
+      "omop_concept_id": "3017569",
+      "omop_concept_name": "Oxygen content in Arterial blood",
+      "reasoning": "Oxygen content bcs happisisältö ; [mol/L target] bcs only content concept available for arterial blood (values [12.2..19.8]% are vol% convertible via 22.4 mL/mmol) ; in Arterial blood bcs valtimoveri",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % (vol%) whereas candidate target_unit is mol/L (convertible via 22.4 mL/mmol at STP), and no Oxygen [Volume Fraction] in Arterial blood concept exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 10878,
+      "omop_concept_id": "3023024",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Capillary blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine, UNIT kpa, values [4.2..6.7] ; in Capillary blood bcs kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10879,
+      "omop_concept_id": "3013290",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine and UNIT kpa ; in Blood bcs koneveri (machine/circuit blood; no circuit-specific specimen in candidates)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "koneveri denotes blood from an extracorporeal/heart-lung machine rather than generic Blood, though no circuit-blood specimen exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 10880,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine, UNIT kpa, values [4.6..6.8], ref [5.3,7.3] ; in Venous blood bcs laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10881,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine and ref [5.3,7.3] kPa (UNIT missing) ; in Venous blood bcs laskimoveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10882,
+      "omop_concept_id": "3027946",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine, UNIT kpa, values [3.7..7] ; in Arterial blood bcs valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10883,
+      "omop_concept_id": "3003932",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Arterial cord blood",
+      "reasoning": "Carbon dioxide bcs pco2 and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, values [5..9.5] ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10884,
+      "omop_concept_id": "3021706",
+      "omop_concept_name": "Oxygen [Partial pressure] in Arterial cord blood",
+      "reasoning": "Oxygen bcs po2 and analyte_meaning Happiosapaine ; [Partial pressure] bcs po2, UNIT kpa, values [1.9..5] ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10885,
+      "omop_concept_id": "3007696",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous cord blood",
+      "reasoning": "Carbon dioxide bcs pco2 and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, values [4.5..7.9] ; in Venous cord blood bcs prefix uv- (Umbilical venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10886,
+      "omop_concept_id": "3026677",
+      "omop_concept_name": "Oxygen [Partial pressure] in Venous cord blood",
+      "reasoning": "Oxygen bcs po2 and analyte_meaning Happiosapaine ; [Partial pressure] bcs po2, UNIT kpa, values [2.5..5.3] ; in Venous cord blood bcs prefix uv- (Umbilical venous blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10887,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs UNIT %, values [23..87], ref [65,80] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10888,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiinin,osuustoimin meaning fraction of functional Hb ; [%] bcs UNIT % and values [32.2..96.9] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10889,
+      "omop_concept_id": "3024354",
+      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
+      "reasoning": "Oxygen bcs happiosapaine ; [Partial pressure] bcs osapaine, UNIT kpa, values [2.5..7.6], ref [4,6.7] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10890,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and LongName Happikyllästeisyys (hemoglobiini) ; [%] bcs UNIT %, values [27.2..89.6], ref [65,80] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10891,
+      "omop_concept_id": "3024928",
+      "omop_concept_name": "Oxygen saturation in Venous blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and LongName Happikyllästeisyys (hemoglobiini) ; [%] bcs values [32.9..92.5] and ref [65,80] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10892,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine, UNIT kpa, values [4.8..7.4], ref [5.3,7.3] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10893,
+      "omop_concept_id": "3010517",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hiilimonoksidi-hb ; [%] bcs UNIT %, values [0.6..2], ref [0,3] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10894,
+      "omop_concept_id": "3010517",
+      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hiilimonoksidi-hb ; [%] bcs ref [0,3] and BELOW 39% (UNIT missing) ; in Venous blood bcs prefix vb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10895,
+      "omop_concept_id": "3011648",
+      "omop_concept_name": "Oxygen content in Venous blood",
+      "reasoning": "Oxygen content bcs o2-sis and LongName Happisisältö ; [mol/L target] bcs only content concept available for venous blood (values [4.7..15.8]%, ref [13,18] are vol% convertible via 22.4 mL/mmol) ; in Venous blood bcs prefix vb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is % (vol%) whereas candidate target_unit is mol/L (convertible via 22.4 mL/mmol at STP), and no Oxygen [Volume Fraction] in Venous blood concept exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 10896,
+      "omop_concept_id": "3011648",
+      "omop_concept_name": "Oxygen content in Venous blood",
+      "reasoning": "Oxygen content bcs o2-sis and LongName Happisisältö ; [mol/L target] bcs only content concept available for venous blood (values [8.1..152] ml/l are volume concentration convertible via 22.4 mL/mmol) ; in Venous blood bcs prefix vb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is ml/l (volume fraction) whereas candidate target_unit is mol/L (convertible via 22.4 mL/mmol at STP)."
+        }
+      ]
+    },
+    {
+      "row_id": 10897,
+      "omop_concept_id": "3011648",
+      "omop_concept_name": "Oxygen content in Venous blood",
+      "reasoning": "Oxygen content bcs o2-sis and LongName Happisisältö ; [mol/L target] bcs only content concept available for venous blood (ref [13,18] indicates vol%) ; in Venous blood bcs prefix vb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is missing and reference range [13,18] fits vol% (volume fraction), whereas candidate target_unit is mol/L (convertible via 22.4 mL/mmol)."
+        }
+      ]
+    },
+    {
+      "row_id": 10898,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs pco2 and LongName Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, values [4.7..7.1], ref [5.3,7.3] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10899,
+      "omop_concept_id": "3021447",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Venous blood",
+      "reasoning": "Carbon dioxide bcs pco2 and LongName Hiilidioksidiosapaine ; [Partial pressure] bcs pco2 and ref [5.3,7.3] kPa (UNIT missing) ; in Venous blood bcs prefix vb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10900,
+      "omop_concept_id": "3024354",
+      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
+      "reasoning": "Oxygen bcs po2 and LongName Happiosapaine ; [Partial pressure] bcs po2, UNIT kpa, values [2.8..8.2], ref [4,6.7] ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10901,
+      "omop_concept_id": "3024354",
+      "omop_concept_name": "Oxygen [Partial pressure] in Venous blood",
+      "reasoning": "Oxygen bcs po2 and LongName Happiosapaine ; [Partial pressure] bcs po2 and ref [4,6.7] kPa (UNIT missing) ; in Venous blood bcs prefix vb-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10902,
+      "omop_concept_id": "1616373",
+      "omop_concept_name": "Oxygen saturation in Central venous blood",
+      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; [%] bcs UNIT % and values [60.2..88.3] ; in Central venous blood bcs prefix zb- (Central blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10903,
+      "omop_concept_id": "1616373",
+      "omop_concept_name": "Oxygen saturation in Central venous blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and analyte_meaning Happikyllästeisyys (hemoglobiini) ; [%] bcs UNIT %, values [58..84], ref [70,80] ; in Central venous blood bcs prefix zb- (Central blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10904,
+      "omop_concept_id": "1616373",
+      "omop_concept_name": "Oxygen saturation in Central venous blood",
+      "reasoning": "Oxygen saturation bcs hbo2sat and analyte_meaning Happikyllästeisyys (hemoglobiini) ; [%] bcs standard unit for oxygen saturation (UNIT and values missing) ; in Central venous blood bcs prefix zb- (Central blood)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10905,
+      "omop_concept_id": "1616989",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Central venous blood",
+      "reasoning": "Carbon dioxide bcs pco2 and LongName Hiilidioksidiosapaine ; [Partial pressure] bcs pco2, UNIT kpa, values [5.1..7.1], ref [5,6.7] ; in Central venous blood bcs prefix zb- (Central blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10906,
+      "omop_concept_id": "1616989",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] in Central venous blood",
+      "reasoning": "Carbon dioxide bcs pco2 and LongName Hiilidioksidiosapaine ; [Partial pressure] bcs pco2 (UNIT and values missing) ; in Central venous blood bcs prefix zb- (Central blood)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10907,
+      "omop_concept_id": "1616654",
+      "omop_concept_name": "Oxygen [Partial pressure] in Central venous blood",
+      "reasoning": "Oxygen bcs po2 and LongName Happiosapaine ; [Partial pressure] bcs po2, UNIT kpa, values [3.8..6.4], ref [4,6.1] ; in Central venous blood bcs prefix zb- (Central blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10908,
+      "omop_concept_id": "1616654",
+      "omop_concept_name": "Oxygen [Partial pressure] in Central venous blood",
+      "reasoning": "Oxygen bcs po2 and LongName Happiosapaine ; [Partial pressure] bcs po2 (UNIT and values missing) ; in Central venous blood bcs prefix zb- (Central blood)",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 84 blood-gas rows in group 252 were mapped to `in_target = TRUE` LOINC concepts. Partial pressure (`pO2`, `pCO2` in `kpa`), oxygen saturation (`hbo2sat` / `happikyllästeisyys` in `%`), carboxyhemoglobin (`hiilimonoksidi-hb` in `%`), and capillary pH mapped cleanly across arterial (`ab-`), venous (`vb-`), capillary (`cb-`), umbilical (`ua-`, `uv-`), central venous (`zb-`), and unspecified blood (`b-`). Two systematic gaps required lower certainty and alternatives: (1) `o2-sis` / `happisisältö` (rows 10833-10835, 10852-10854, 10873-10877, 10895-10897) is reported in `%` (vol%) or `ml/l`, whereas the earlier pass guessed non-existent `Oxygen [Volume Fraction]` LOINC names and the available `Oxygen content` concepts (`3017569`, `3011648`, `3004097`) have `target_unit = mol/L` (requiring conversion via 22.4 mL/mmol at STP), except capillary `40767503` which adds `by calculation`; (2) `koneveri` (machine/extracorporeal circuit blood, rows 10863, 10869, 10879) and `osatutk` (unspecified specimen, row 10866) had to be mapped to generic `Blood` concepts."
+}

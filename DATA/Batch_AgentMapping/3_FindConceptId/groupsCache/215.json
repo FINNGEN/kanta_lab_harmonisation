@@ -1,0 +1,559 @@
+{
+  "rows": [
+    {
+      "row_id": 9550,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-perusverenkuva ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists and automated count adds least",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9551,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-perusverenkuva+trombosyytit (CBC already includes platelets) ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9552,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs b-perusverenkuva,leuk.erittelylaskentakoneella ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9553,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-perusverenkuva,leukos.kon.eritt.,tromb.jaretik. orders CBC with automated differential plus reticulocytes, and no candidate panel covers both CBC with differential and reticulocytes",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9554,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-perusverenkuva,leukos.kon.eritt.,trombos.jaretikulos. orders CBC with automated differential plus reticulocytes, and no candidate panel covers both CBC with differential and reticulocytes",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9555,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs b-perusverenkuva,leukosyyttienerittelylaskenta,koneellinen ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9556,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-perusverenkuva,paikallisanalytiikka ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9557,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-perusverenkuva,tromb+neutr orders CBC with platelets and neutrophils specifically, and no candidate panel covers CBC plus neutrophils without either dropping neutrophils or over-claiming a full differential",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9558,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-perusverenkuva,trombosyytit (CBC already includes platelets) ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9559,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-perusverenkuva,trombosyytitjaeosinofiilit orders CBC with platelets and eosinophils specifically, and no candidate panel covers CBC plus eosinophils without either dropping eosinophils or over-claiming a full differential",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9560,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs b-perusverenkuva,trombosyytitjakonediffi ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9561,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-perusverenkuva,trombosyytitjaneutrofiilit orders CBC with platelets and neutrophils specifically, and no candidate panel covers CBC plus neutrophils without either dropping neutrophils or over-claiming a full differential",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9562,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-perusverenkuva,trombosyytitjaneutrofiilit,pvk+neut orders CBC with platelets and neutrophils specifically, and no candidate panel covers CBC plus neutrophils without either dropping neutrophils or over-claiming a full differential",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9563,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-perusverenkuva,trombosyytitjaretikulosyytit orders CBC with platelets and reticulocytes, and no candidate panel covers both CBC and reticulocytes",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9564,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-perusverenkuvajaneutrofiilit,paikallisanalytiikka orders CBC with neutrophils specifically, and no candidate panel covers CBC plus neutrophils without either dropping neutrophils or over-claiming a full differential",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9565,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-perusverenkuvajatrombosyytit ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9566,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-perusverenkuvajatrombosyytit(lks),osatutkimus names the bundle with no specific sub-component, unit, or values ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Name includes osatutkimus (sub-test), so this may be an unspecified single CBC component rather than the full panel, though no unit or values exist to identify it"
+        }
+      ]
+    },
+    {
+      "row_id": 9567,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-perusverenkuvajatrombosyytit,osatutk. names the bundle with no specific sub-component, unit, or values ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Name includes osatutk. (sub-test), so this may be an unspecified single CBC component rather than the full panel, though no unit or values exist to identify it"
+        }
+      ]
+    },
+    {
+      "row_id": 9568,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs osavastausleuk ; [#/volume] bcs standard Finnish reporting for B-Leuk without unit or values ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9569,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs osavastausb-eryt-vt ; [#/volume] bcs value_deciles 3.3-5.2 fit 10*12/L ; in Blood bcs b- in b-eryt-vt and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9570,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs osavastausb-hb-vt ; [Mass/volume] bcs value_deciles 105-155 fit g/L ; in Blood bcs b- in b-hb-vt and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9571,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs osavastausb-hkr-vt ; [Volume Fraction] bcs value_deciles 30.4-46.3 fit % ; of Blood bcs b- in b-hkr-vt and prefix_meaning Blood ; by calculation bcs no methodless LOINC candidate exists and hematology analyzers calculate hematocrit",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050746",
+          "reason": "Point-of-care (vieritutkimus) devices sometimes estimate hematocrit rather than calculating from RBC and MCV"
+        }
+      ]
+    },
+    {
+      "row_id": 9572,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs osavastausb-leuk-vt ; [#/volume] bcs value_deciles 4.8-11.4 fit 10*9/L ; in Blood bcs b- in b-leuk-vt and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9573,
+      "omop_concept_id": "3007461",
+      "omop_concept_name": "Platelets [#/volume] in Blood",
+      "reasoning": "Platelets bcs osavastausb-trom-vt ; [#/volume] bcs value_deciles 153-353 fit 10*9/L ; in Blood bcs b- in b-trom-vt and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9574,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs osavastause-mch-vt ; [Entitic mass] bcs value_deciles 29-33.8 fit pg ; no system or method in LOINC concept",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9575,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs osavastause-mchc-vt ; [Entitic Mass/volume] bcs value_deciles 327-345 fit g/L ; in Red Blood Cells bcs e- in e-mchc-vt",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9576,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs osavastause-mcv-vt ; [Entitic mean volume] bcs value_deciles 87.2-99.1 fit fL ; in Red Blood Cells bcs e- in e-mcv-vt",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9577,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs osavastause-rdw-vt ; % target_unit bcs value_deciles 12.1-15.3 fit RDW CV% ; in Red Blood Cells bcs e- in e-rdw-vt",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9578,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs value_deciles 13-15 and reference_ranges AF[,15] AM[,14] fit RDW under b-pvk ; % target_unit bcs UNIT % ; in Red Blood Cells bcs component is an erythrocyte index of B -Perusverenkuva",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9579,
+      "omop_concept_id": "3026361",
+      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
+      "reasoning": "Erythrocytes bcs UNIT e12/l and value_deciles 4.35-5.35 uniquely identify RBC among B -Perusverenkuva components ; [#/volume] bcs UNIT e12/l ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9580,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs value_deciles 1-7 (4.6-9.4) fit WBC under b-pvk ; [#/volume] bcs UNIT e9/l ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007461",
+          "reason": "Value deciles 8-9 (210, 278) show ~20% platelet counts mixed into the same b-pvk + e9/l row"
+        }
+      ]
+    },
+    {
+      "row_id": 9581,
+      "omop_concept_id": "3024731",
+      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
+      "reasoning": "MCV bcs UNIT fl and value_deciles 85-93 uniquely identify MCV among B -Perusverenkuva components ; [Entitic mean volume] bcs UNIT fl ; in Red Blood Cells bcs MCV is an erythrocyte index",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9582,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs value_deciles 5-9 (319-344, median 319) fit MCHC under b-pvk ; [Entitic Mass/volume] bcs UNIT g/l ; in Red Blood Cells bcs MCHC is an erythrocyte index",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000963",
+          "reason": "Value deciles 1-4 (135-159) show ~45% hemoglobin values mixed into the same b-pvk + g/l row"
+        }
+      ]
+    },
+    {
+      "row_id": 9583,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-pvk (LongName B -Perusverenkuva) and UNIT paketti with encoded order values ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9584,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs UNIT pg and value_deciles 28-32 uniquely identify MCH among B -Perusverenkuva components ; [Entitic mass] bcs UNIT pg",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9585,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-pvk (LongName B -Perusverenkuva) with no unit or numeric values ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9586,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs RDW is a standard B -Perusverenkuva ja trombosyytit component matching reference_ranges AF[0,15] and deciles 6-7 (12-13) ; % target_unit bcs UNIT % ; in Red Blood Cells bcs RDW is an erythrocyte index",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002030",
+          "reason": "reference_ranges AM[20,45] and decile 8 (30) fit Lymphocytes %"
+        },
+        {
+          "omop_concept_id": "3009542",
+          "reason": "Decile 9 (52) may include Hematocrit % mixed into the same % bucket"
+        }
+      ]
+    },
+    {
+      "row_id": 9587,
+      "omop_concept_id": "3035933",
+      "omop_concept_name": "Granulocytes/Leukocytes in Blood",
+      "reasoning": "Granulocytes/Leukocytes bcs UNIT %g and value_deciles 50.9-72.6 ; % target_unit bcs UNIT %g ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9588,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs UNIT %l, value_deciles 19.1-39.5, and reference_ranges AF[20,45] AM[20,45] ; % target_unit bcs UNIT %l ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9589,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs UNIT %m and value_deciles 6-12.5 ; % target_unit bcs UNIT %m ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9590,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs reference_ranges AF[3.4,8.2] AM[3.4,8.2] and value_deciles 5-9 (4.4-7.9) ; [#/volume] bcs UNIT e9/l ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Value deciles 1-4 are all 0, suggesting another e9/l cell count or zero-filled values mixed in"
+        }
+      ]
+    },
+    {
+      "row_id": 9591,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-pvk+t (LongName B -Perusverenkuva ja trombosyytit) and UNIT form with binary 0/1 order flags ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9592,
+      "omop_concept_id": "3003338",
+      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
+      "reasoning": "MCHC bcs value_deciles 322-349 and reference_ranges AF[320,355] AM[320,355] ; [Entitic Mass/volume] bcs UNIT g/l ; in Red Blood Cells bcs MCHC is an erythrocyte index",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9593,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-pvk+t (LongName B -Perusverenkuva ja trombosyytit) and UNIT paketti with value 1 order flags ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9594,
+      "omop_concept_id": "3035941",
+      "omop_concept_name": "MCH [Entitic mass]",
+      "reasoning": "MCH bcs UNIT pg, value_deciles 29-33.5, and reference_ranges AF[27,33] ; [Entitic mass] bcs UNIT pg",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9595,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs b-pvk+t (LongName B -Perusverenkuva ja trombosyytit) with no unit or values ; in Blood bcs prefix b- and prefix_meaning Blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9596,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes/Leukocytes bcs LongName includes leukosyyttien erittelylaskenta and median deciles 4-6 (25.1-38) fit Lymphocytes % ; % target_unit bcs UNIT % ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018010",
+          "reason": "Deciles 7-9 (46.4-59.5) fit Neutrophils % mixed into the same b-pvk+tkd + % row"
+        },
+        {
+          "omop_concept_id": "3019069",
+          "reason": "Deciles 1-3 (7.1-10.9) fit Monocytes % mixed into the same b-pvk+tkd + % row"
+        }
+      ]
+    },
+    {
+      "row_id": 9597,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs b-pvk+tkd (LongName B -Perusverenkuva, leukosyyttien erittelylaskenta koneella, solujakauma, trombosyytit) and 99.78% missing values (only 1 flags) ; in Blood bcs prefix b- and prefix_meaning Blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9598,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-retikulosyytit,perusverenkuvajatrombosyytit orders both reticulocytes and CBC with platelets, and no candidate panel covers both CBC and reticulocytes",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9599,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "masennus,erotusdiagnostiikka is a Finnish clinical laboratory order bundle for differential diagnosis of depression; retrieved candidates are depression screening questionnaires and rating scales rather than a lab panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9600,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs perusverenkuva+trombosyytit (CBC includes platelets) ; in Blood bcs verenkuva implies blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9601,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "perusverenkuva,trombosyytitjaneutrofiilit,verestä orders CBC with platelets and neutrophils specifically, and no candidate panel covers CBC plus neutrophils without either dropping neutrophils or over-claiming a full differential",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9602,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit ; in Blood bcs verenkuva implies blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9603,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit(2474b-pvk) ; in Blood bcs b-pvk and verenkuva imply blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9604,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit(b-pvk) ; in Blood bcs b-pvk and verenkuva imply blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9605,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit(pvk) ; in Blood bcs verenkuva implies blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9606,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs perusverenkuvajatrombosyytit,verestä ; in Blood bcs verestä ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9607,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs perusverenkuvatth (occupational health CBC) ; in Blood bcs verenkuva implies blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 9608,
+      "omop_concept_id": "40761511",
+      "omop_concept_name": "CBC panel - Blood by Automated count",
+      "reasoning": "CBC panel bcs pieniverenkuvajatrombosyytit(k) (pieni verenkuva is synonymous with PVK) ; in Blood bcs verenkuva implies blood ; by Automated count bcs no methodless CBC panel candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758558",
+          "reason": "Short blood count panel - Blood is a literal match for pieni verenkuva, though it has 0 OHDSI records and (k) may indicate capillary or a local tag"
+        }
+      ]
+    },
+    {
+      "row_id": 9609,
+      "omop_concept_id": "40764191",
+      "omop_concept_name": "Aquaporin 4 water channel Ab [Units/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Aquaporin 4 water channel Ab bcs s-aqp4ab and LongName S -Akvaporiini 4, vasta-aineet (IgG not stated) ; [Units/volume] bcs pos_neg_p BELOW 69% (>=50%) indicates quantitative results cut at a detection limit ; in Serum or Plasma bcs prefix s- and prefix_meaning Serum ; by Immunoassay bcs no methodless [Units/volume] candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40771131",
+          "reason": "IgG Ab [Units/volume] by Immunoassay has higher record_count (27,330 vs 3,950), though IgG is not stated in s-aqp4ab"
+        },
+        {
+          "omop_concept_id": "3046703",
+          "reason": "IgG Ab [Units/volume] by Immunofluorescence is an alternative quantitative method"
+        },
+        {
+          "omop_concept_id": "3046426",
+          "reason": "Presence in Serum or Plasma is possible given 26% NEG results, though BELOW 69% favors quantitative"
+        }
+      ]
+    },
+    {
+      "row_id": 9610,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "verenpainetauti,erotusdiagnostiikka is a Finnish clinical laboratory order bundle for differential diagnosis of hypertension; retrieved candidates are blood pressure measurement panels or urine anti-hypertensive drug screens rather than a lab panel",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 215 consists primarily of `B-PVK` / `B-PVK+T` / `B-PVK+TKD` panel orders and sub-component results reported under panel codes, plus `s-aqp4ab` and two clinical differential-diagnosis order sets (`masennus,erotusdiagnostiikka`, `verenpainetauti,erotusdiagnostiikka`). Most rows (49 of 61) mapped cleanly: plain `PVK` and `PVK+T` panel orders mapped to `40761511` (`CBC panel - Blood by Automated count`), automated-diff orders to `40760140` (`CBC W Auto Differential panel - Blood`), named POC sub-results (`9569`-`9577`) and unit-separated `b-pvk`/`b-pvk+t` sub-results (`9578`-`9594`) to their individual hematology concepts, and `s-aqp4ab` (`9609`) to `40764191` (`Aquaporin 4 water channel Ab [Units/volume] in Serum or Plasma by Immunoassay`) based on `BELOW 69%`. Twelve rows could not be mapped: ten multi-panel orders combining CBC with neutrophils (`9557`, `9561`, `9562`, `9564`, `9601`), eosinophils (`9559`), or reticulocytes (`9553`, `9554`, `9563`, `9598`) lacked a combined candidate panel, and the two differential-diagnosis bundles (`9599`, `9610`) pulled non-laboratory questionnaires or blood-pressure/drug panels because of the earlier pass's literal guesses. Notably, three unit-bucketed rows (`9580` `b-pvk`+`e9/l`, `9582` `b-pvk`+`g/l`, `9586` `b-pvk+t`+`%`, and `9596` `b-pvk+tkd`+`%`) mix multiple analytes sharing the same unit under a panel code (e.g., Hb and MCHC both in `g/l`, WBC and Platelets both in `e9/l`), which cannot be cleanly resolved at the `TEST_NAME`+`UNIT` level without reference-range or sub-test separation."
+}

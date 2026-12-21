@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,19 +158,72 @@ Here is group 115 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5108 | -cd4-solujensuhdecd8-soluihin |  |  | 950 | 432 | 100% | name+values | 0.32 | [0.27, 0.39, 0.56, 0.72, 0.95, 1.27, 1.7, 2.24, 2.9] |  | N[237] |  |  |  |  |  |
-| 5109 | bl-bal |  |  | 919 | 556 | 100% | name | 100 |  |  | N[17] |  | Bl-Bronkoalveolaarinen lavaationäyte sairaalakohtainen ryhmätutkimus, jonka sisältö vaihtelee |  | Bronchoalveolar lavage |  |
-| 5110 | bl-bal-1 |  |  | 3829 | 2987 | 100% | name | 100 |  |  | N[705];AA[15] |  | Bl-Bronkoalveolaarinen huuhtelunäyte, solututkimus |  | Bronchoalveolar lavage |  |
-| 5111 | cd4/cd8 |  | ratio | 3956 | 1288 | 100% | name+unit+values | 0.23 | [0.3, 0.49, 0.72, 0.95, 1.25, 1.61, 1.97, 2.47, 3.29] |  |  |  |  | Auttaja- ja tappajasolujen suhde, immunofenotyypitys |  |  |
-| 5112 | crp(vo:nyhteydessäotettu),tth | mg/l | mg/l | 1597 | 676 | 94% | name+unit+values | 0 | [5, 5, 5, 7, 8, 9, 13, 21, 42] |  | N[1407];A[120];H[55];HH[6] |  |  |  |  |  |
-| 5113 | f-vibriospp.(vulnificus/parahaemolyticus/cholerae)nukl.haponos |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 97% |  |  | Feces |  |
-| 5114 | hpvnhojarefnestepapa |  |  | 1307 | 1279 | 100% | name | 100 |  |  | N[642] |  |  |  |  |  |
-| 5115 | kappa-lambda-suhde,kevytketju | ratio | ratio | 927 | 384 | 100% | name+unit+values | 0 | [0.12, 0.57, 0.7, 0.81, 0.9, 1, 1.2, 1.74, 6.39] | AF[0.31,1.56] AM[0.31,1.56] | N[565];A[170];L[71];H[121] |  |  |  |  |  |
-| 5116 | leukosyytit,virtsasta,osoitus,osatutk. |  |  | 1832 | 931 | 100% | name+values | 75.55 | [1, 1, 2, 2, 2, 2, 3, 3, 3] |  | A[458] | POS 25%, NEG 73% |  |  |  |  |
-| 5117 | ly-cd4/cd8 |  | ratio | 2752 | 1375 | 100% | name+unit+values | 4.18 | [0.37, 0.55, 0.75, 0.96, 1.18, 1.49, 1.83, 2.28, 3.21] | AF[0.8,3.7] AM[0.8,3.7] MF[0.8,3.7] MM[0.8,3.7] | A[1021] |  | Ly-Auttaja- ja tappajasolujen suhde, immunofenotyypitys |  | Lymphocyte |  |
-| 5118 | ph,seerumista,osatutk |  |  | 1767 | 598 | 100% | name+values | 1.19 | [7.37, 7.39, 7.4, 7.41, 7.42, 7.43, 7.44, 7.45, 7.47] | AF[7.35,7.45] AM[7.35,7.45] | A[368] |  |  |  |  |  |
-| 5119 | pt-brdil |  |  | 1175 | 846 | 100% | name | 100 |  |  | N[186] |  |  | Bronkodilaatiokoe, spirometria tai PEF | Patient |  |
-| 5120 | s-kappa-lambda-suhde,kevytketjut,vapaa | ratio | ratio | 700 | 309 | 94% | name+unit+values | 0 | [0.06, 0.54, 0.72, 0.82, 0.95, 1.12, 1.67, 5.85, 17.11] |  | A[333] |  |  |  | Serum |  |
-| 5121 | veri,virtsasta(osoitus),osatutk. |  |  | 1832 | 931 | 100% | name+values | 71.4 | [1, 1, 1, 1, 1, 2, 2, 2, 3] |  | A[533] | POS 29%, NEG 69% |  |  |  |  |
-| 5122 | vibriospp.(vulnificus/parahaemolyticus/cholerae) |  |  | 2561 | 2017 | 100% | name | 100 |  |  | N[395] | NEG 100% |  |  |  |  |
+| 5164 | -h-ind |  | index | 41191 | 12426 | 100% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.03, 0.05, 0.09, 2, 6] |  | N[9267] |  |  |  |  | Index |
+| 5165 | -i-ind |  | index | 9851 | 2548 | 100% | name+unit+values | 0.02 | [0, 0, 0, 1, 1, 1, 1, 1, 2] |  | N[58] |  |  |  |  | Index |
+| 5166 | -ifkuvio |  |  | 330 | 261 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5167 | -l-ind |  | index | 15091 | 4295 | 100% | name+unit+values | 0.01 | [0.01, 0.09, 0.25, 7, 8, 10, 13, 16, 22] |  | N[4749] |  |  |  |  | Index |
+| 5168 | ab-cl | mmol/l | mmol/l | 1123 | 636 | 100% | name+unit+values | 0 | [97, 100, 102, 104, 105, 106, 108, 109, 111] | AM[96,111] | A[193] |  |  | Kloridi | Arterial blood | Clearance |
+| 5169 | ab-kloridi | mmol/l | mmol/l | 656 | 404 | 99% | name+unit+values | 0 | [95, 99, 101, 103, 105, 106, 107, 109, 111] |  | L[73];H[58] |  |  |  | Arterial blood |  |
+| 5170 | afer-diffi |  |  | 204 | 151 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5171 | akustrhino |  |  | 256 | 254 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5172 | asat/trombosyytit-indeksi |  |  | 203 | 127 | 100% | name+values | 1.48 | [0.17, 0.2, 0.21, 0.25, 0.3, 0.32, 0.4, 0.5, 0.8] |  | N[15];A[12];H[22] |  |  |  |  |  |
+| 5173 | b-cl | mmol/l | mmol/l | 51876 | 8127 | 87% | name+unit+values | 0 | [99, 102, 104, 105, 106, 107, 108, 110, 112] | AF[99,109] AM[99,109] MF[99,109] MM[99,109] | A[15283] |  |  | Kloridi | Blood | Clearance |
+| 5174 | b-cl |  |  | 8069 | 1488 | 13% | name | 100 |  | AF[99,109] AM[99,109] | A[2840] |  |  | Kloridi | Blood | Clearance |
+| 5175 | b-d-dimer | mg/l | mg/l | 538 | 423 | 92% | name+unit+values | 0 | [0.16, 0.2, 0.24, 0.3, 0.35, 0.48, 0.64, 0.89, 1.67] | AF[,0.5] AM[,0.5] | N[18];A[180];H[20] |  |  |  | Blood |  |
+| 5176 | b-kloridi | mmol/l | mmol/l | 11703 | 2776 | 99% | name+unit+values | 0 | [97, 100, 102, 104, 105, 106, 107, 108, 110] | AF[99,109] AM[99,109] | N[2510];A[2206];L[604];H[354] |  |  |  | Blood |  |
+| 5177 | b-mkimer |  |  | 948 | 97 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 5178 | bu-diffi |  |  | 117 | 105 | 100% | name | 100 |  |  |  |  |  | Solut, erittelylaskenta; Leukosyytit, erittelylaskenta |  |  |
+| 5179 | c6-indeksi |  |  | 1795 | 1205 | 100% | name+values | 1.62 | [0.19, 0.33, 0.49, 0.82, 1.63, 3.4, 6.12, 7.96, 9.34] | AF[,1.09] AM[,1.09] | N[7];A[982] | ABOVE <1% |  |  |  |  |
+| 5180 | cb-inr-o |  |  | 711 | 32 | 100% | name | 0 |  |  |  |  |  |  | Capillary blood | Qualitative test (also semi-quantitative) |
+| 5181 | ckd-epi-yhtälö | ml/min/173m2 | ml/min/173m2 | 12952 | 2200 | 100% | name+unit+values | 0 | [38, 50, 59, 66, 72, 79, 85, 91, 99] | AF[59,] AM[59,] | N[134];A[4541] |  |  |  |  |  |
+| 5182 | covid-19aghoi |  |  | 476 | 335 | 100% | name | 100 |  |  |  | NEG 97% |  |  |  |  |
+| 5183 | d-dimer | mg/l | mg/l | 466 | 294 | 74% | name+unit+values | 0.21 | [0.16, 0.21, 0.27, 0.34, 0.42, 0.51, 0.65, 0.97, 1.6] | AF[0,0.5] AM[0,0.5] | N[266];A[161] |  |  |  |  |  |
+| 5184 | d-dimer |  |  | 165 | 140 | 26% | name | 100 |  | AF[0,0.5] AM[0,0.5] | N[27];A[6] | ABOVE 4%, BELOW 12% |  |  |  |  |
+| 5185 | down-riskisuhde,2.-sikiö |  |  | 118 | 118 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5186 | du-cl | mmol | mmol | 423 | 369 | 81% | name+unit+values | 0 | [82, 103, 124, 139, 159, 174, 205, 248, 309] | AF[85,260] AM[85,260] | N[71];A[114];L[16];H[26] |  | dU-Kloridi |  | 24-hour urine | Clearance |
+| 5187 | fibrosis-4-indeksi |  |  | 4511 | 3678 | 100% | name+values | 1.31 | [0.74, 0.93, 1.08, 1.23, 1.4, 1.57, 1.79, 2.07, 2.55] |  | N[225] |  |  |  |  |  |
+| 5188 | fibrosis-4indeksi |  |  | 1024 | 896 | 100% | name+values | 22.56 | [0.54, 0.72, 0.85, 0.99, 1.17, 1.35, 1.6, 1.87, 2.53] |  | N[481];A[66] |  |  |  |  |  |
+| 5189 | fibrosis-4indeksi,klooni |  |  | 258 | 258 | 100% | name+values | 0 | [0.73, 0.87, 1.01, 1.16, 1.32, 1.52, 1.77, 1.97, 2.47] | AF[,2.67] AM[,2.67] | N[237];A[21] |  |  |  |  |  |
+| 5190 | fp-kol-ind |  | mmol/l | 5096 | 3107 | 100% | name+unit+values | 0.55 | [2.3, 2.6, 2.9, 3.1, 3.4, 3.6, 4, 4.4, 5.2] | AF[,4] AM[,4] MF[,4] MM[,4] | N[1887];A[1486] |  |  |  | Fasting plasma | Index |
+| 5191 | fp-pthint | pmol/l | pmol/l | 1198 | 304 | 98% | name+unit+values | 0 | [4.2, 6, 8.2, 10.4, 13.6, 18.8, 25.6, 37.5, 60.4] | AF[1,6.8] AM[1,6.8] | A[819] |  |  |  | Fasting plasma |  |
+| 5192 | hc-diffi |  |  | 158 | 98 | 100% | name | 100 |  |  | N[158] |  |  | Solut, erittelylaskenta; Leukosyytit, erittelylaskenta |  |  |
+| 5193 | hemolyysi-indeksi |  |  | 1432 | 872 | 100% | name+values | 0.98 | [0, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06, 0.07, 0.1] |  | N[1432] |  |  |  |  |  |
+| 5194 | igf1-pitoisuudensd-score |  |  | 130 | 109 | 100% | name+values | 0 | [-2, -0.9, -0.6, -0.3, 0.1, 0.6, 1, 1.5, 2.5] |  | N[27];A[30] |  |  |  |  |  |
+| 5195 | ikäryhmä | mmol/l | mmol/l | 154 | 52 | 40% | name+unit | 0 |  |  | H[40] |  |  |  |  |  |
+| 5196 | koira,hils | u/ml | u/ml | 165 | 163 | 22% | name+unit+values | 0 | [0.37, 0.48, 0.61, 0.88, 1.8, 2.4, 3.8, 9.5, 29] | AF[,0.35] | A[151] |  |  |  |  |  |
+| 5197 | koira,hils |  |  | 596 | 565 | 78% | name+values | 78.86 | [0.39, 0.55, 0.82, 1.2, 2.2, 3, 4.5, 7.5, 16] | AF[,0.35] AM[,0.35] | A[120] | BELOW 79% |  |  |  |  |
+| 5198 | lipemia-indeksi |  |  | 1100 | 797 | 100% | name+values | 1 | [-0.04, -0.02, 0, 0.02, 0.04, 0.06, 0.08, 0.12, 0.17] |  | N[1100] |  |  |  |  |  |
+| 5199 | ntmomk2,2.-sikiö |  |  | 118 | 118 | 100% | name | 86.44 |  |  |  |  |  |  |  |  |
+| 5200 | p-cl | mmol/l | mmol/l | 456928 | 58130 | 100% | name+unit+values | 0.01 | [98, 101, 103, 104, 105, 107, 108, 109, 111] | AF[99,111] AM[99,111] MF[93,113] MM[93,113] | N[228595];A[21642];L[31166];LL[402];H[31980];HH[16] |  | P -Kloridi |  | Plasma | Clearance |
+| 5201 | p-cl |  |  | 2114 | 1693 | 0% | name+values | 75.21 | [97, 100, 102, 104, 105, 106, 107, 108, 110] | AF[96,111] AM[96,111] MF[96,111] MM[96,111] | N[179];A[153];L[21];H[6] | BELOW <1% | P -Kloridi |  | Plasma | Clearance |
+| 5202 | p-einr | inr | inr | 2709 | 90 | 100% | name+unit+values | 0 | [1.8, 2, 2.2, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2] |  | A[844] |  |  |  | Plasma |  |
+| 5203 | p-inr | form | form | 229 | 25 | 0% | name+unit | 0 |  |  |  |  |  |  | Plasma |  |
+| 5204 | p-inr | inr | inr | 1170946 | 50327 | 99% | name+unit+values | 0 | [1.5, 1.9, 2.1, 2.3, 2.4, 2.6, 2.7, 3, 3.3] | AF[2,3] AM[2,3] MF[2,3] MM[2,3.5] | N[39049];A[230470];AA[45];L[107874];H[77827];HH[968] |  |  |  | Plasma |  |
+| 5205 | p-inr | ng | ng | 382 | 38 | 0% | name+unit | 0 |  |  | A[67] |  |  |  | Plasma |  |
+| 5206 | p-inr |  |  | 10278 | 6206 | 1% | name | 100 |  | AF[2,3.5] AM[2,3] | N[126];A[1233];L[249];H[46];HH[185] | ABOVE 5%, BELOW 10% |  |  | Plasma |  |
+| 5207 | p-inr-o |  |  | 1061 | 870 | 100% | name+values | 37.13 | [1, 1, 1.1, 1.1, 1.3, 1.6, 1.8, 2.2, 2.8] |  |  |  |  |  | Plasma | Qualitative test (also semi-quantitative) |
+| 5208 | p-kloridi | mmol/l | mmol/l | 342 | 259 | 97% | name+unit+values | 0 | [94, 98, 100, 102, 103, 104, 106, 107, 108] | AF[96,111] AM[96,111] | N[217];A[10];L[38] |  |  |  | Plasma |  |
+| 5209 | p-tkfiddo | mg/l | mg/l | 192 | 147 | 52% | name+unit+values | 0 | [0.14, 0.19, 0.22, 0.26, 0.33, 0.46, 0.54, 0.74, 1.27] | AF[,0.5] AM[,0.5] | N[108];A[65] |  |  |  | Plasma |  |
+| 5210 | p-tkfiddo |  |  | 180 | 158 | 48% | name+values | 15.56 | [0.18, 0.24, 0.3, 0.34, 0.39, 0.49, 0.7, 1, 1.7] |  | N[100];A[62] | BELOW 4% |  |  | Plasma |  |
+| 5211 | pika-covid-19ag |  |  | 294 | 178 | 100% | name | 100 |  |  |  | POS 2%, NEG 91% |  |  |  |  |
+| 5212 | ps-inr |  |  | 319 | 14 | 100% | name | 5.02 |  |  |  |  |  |  | Pharyngeal secretion |  |
+| 5213 | pt-ada-ind |  |  | 626 | 455 | 100% | name+values | 2.56 | [0.3, 0.5, 0.6, 0.7, 0.9, 1, 1.2, 1.5, 2.3] |  | A[226] |  |  |  | Patient | Index |
+| 5214 | pt-fibrosis-4indeksi | 1 | 1 | 1084 | 941 | 90% | name+unit+values | 0 | [0.65, 0.8, 0.96, 1.1, 1.25, 1.41, 1.62, 1.94, 2.52] | AF[,2.67] AM[,2.67] | N[201];A[220];H[11] |  |  |  | Patient |  |
+| 5215 | pt-obd-his |  |  | 877 | 877 | 100% | name | 100 |  |  | N[316];A[7];AA[60] |  |  |  | Patient |  |
+| 5216 | pt-ureaindeksi |  |  | 208 | 35 | 100% | name | 52.4 |  |  |  |  |  |  | Patient |  |
+| 5217 | s-albind | g/l | g/l | 815 | 754 | 84% | name+unit+values | 0.12 | [34.4, 37.6, 39.4, 40.8, 42.1, 43.1, 44.1, 45.2, 47.1] |  | A[186] |  |  |  | Serum |  |
+| 5218 | s-albind |  |  | 156 | 141 | 16% | name+values | 25.64 | [33.3, 36.6, 39, 39.9, 41, 42, 42.9, 43.4, 46] | AF[34.8,46.1] AM[36.1,47.5] | A[23] |  |  |  | Serum |  |
+| 5219 | s-br | mmol/l | mmol/l | 136 | 9 | 100% | name+unit | 2.21 |  |  | N[58] |  | S -Bromidi |  | Serum |  |
+| 5220 | s-cl | mmol/l | mmol/l | 213 | 128 | 100% | name+unit+values | 0 | [98, 100, 101, 102, 103, 104, 105, 106, 108] | AF[99,111] AM[99,111] | N[68];A[6];L[13] |  | S -Kloridi |  | Serum | Clearance |
+| 5221 | s-eläiner | u/ml | u/ml | 220 | 218 | 63% | name+unit+values | 0 | [0.01, 0.02, 0.02, 0.03, 0.04, 0.07, 0.11, 0.32, 1.97] | AF[,0.35] AM[,0.35] MF[,0.35] | N[25];A[30];H[14] |  |  |  | Serum |  |
+| 5222 | s-eläiner |  |  | 129 | 113 | 37% | name+values | 52.71 | [0.01, 0.01, 0.02, 0.02, 0.02, 0.03, 0.03, 0.07, 0.23] | AF[0,0.35] | N[37] | BELOW 29% |  |  | Serum |  |
+| 5223 | s-heinäer | u/ml | u/ml | 176 | 175 | 83% | name+unit+values | 0 | [0.01, 0.02, 0.02, 0.02, 0.03, 0.04, 0.1, 0.66, 5.15] | AF[,0.35] AM[,0.35] MF[,0.35] | N[34];A[26];H[14] |  |  |  | Serum |  |
+| 5224 | s-kubico |  |  | 571 | 495 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 5225 | saline |  |  | 946 | 621 | 100% | name+values | 3.38 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  |
+| 5226 | tr13riskisuhde,2.-sikiö |  |  | 118 | 118 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5227 | tr18riskisuhde,2.-sikiö |  |  | 118 | 118 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5228 | u-cl | mmol/l | mmol/l | 211 | 131 | 86% | name+unit+values | 1.42 | [30, 50, 63, 74, 86, 96, 113, 132, 174] |  | N[36] |  | U -Kloridi |  | Urine | Clearance |
+| 5229 | u-i | ug/l | ug/l | 322 | 251 | 92% | name+unit+values | 0 | [45, 61, 77, 96, 115, 135, 161, 202, 307] | AF[100,199] | N[251];L[24];H[15] |  | U -Jodidi |  | Urine |  |
+| 5230 | u-kreintp | mmol/l | mmol/l | 913 | 606 | 98% | name+unit+values | 0 | [2.4, 3.3, 4, 4.9, 5.9, 6.9, 8.3, 10.3, 13.5] | AF[2.7,19] | N[443];A[42];L[138];H[56] |  |  |  | Urine |  |
+| 5231 | u-odling |  |  | 238 | 118 | 100% | name | 100 |  |  | N[238] | NEG 27% |  |  | Urine |  |
 

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,113 +142,184 @@ Here is group 57.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3028286 | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 1,860,420 |
-| 3015322 | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,246,980 |
-| 3005229 | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,244,770 |
-| 3043723 | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 486,640 |
-| 3043747 | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 489,520 |
-| 3023465 | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,355,980 |
-| 3021584 | Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 14,170 |
-| 21494890 | Protein electrophoresis panel - 24 hour Urine | LOINC | TRUE |  | 1.000 | 2,370 |
-| 3044927 | Protein electrophoresis panel - Urine | LOINC | TRUE |  | 1.000 | 10,820 |
-| 3004588 | Protein electrophoresis panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 76,920 |
-| 3046681 | Beta 2 globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.955 | 0 |
-| 3051741 | Pregnancy associated plasma protein A [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.947 | 77,660 |
-| 3048248 | Gamma 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.933 | 0 |
-| 1091526 | Gamma globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.933 | 0 |
-| 1091762 | Alpha 1 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.922 | 0 |
-| 3016520 | Beta globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.921 | 1,936,440 |
-| 1092155 | Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.920 | 0 |
-| 1092292 | Alpha 2 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.919 | 0 |
-| 3030664 | Beta 1 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.916 | 12,710 |
-| 3044821 | Beta 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.916 | 146,840 |
-| 3020192 | Gamma globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.914 | 163,820 |
-| 1988791 | Gamma globulin [Mass/volume] in Serum or Plasma by Immunofixation | LOINC | TRUE | g/L | 0.912 | 0 |
-| 3030947 | Beta 1 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.910 | 99,000 |
-| 3028602 | Gamma globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.910 | 53,670 |
-| 40757485 | Beta 2 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.908 | 6,790 |
-| 40757484 | Beta 1 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.907 | 1,400 |
-| 3008512 | Albumin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.907 | 111,620 |
-| 3000516 | Gamma globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.904 | 0 |
-| 3012633 | Alpha 1 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.903 | 270,020 |
-| 3022361 | Alpha 1 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.903 | 21,130 |
-| 3045286 | Beta globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.902 | 0 |
-| 3045561 | Albumin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.899 | 0 |
-| 3037039 | Alpha 2 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.895 | 15,160 |
-| 3030972 | Beta 2 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.895 | 99,000 |
-| 3031190 | Immunoelectrophoresis panel - 24 hour Urine | LOINC | TRUE |  | 0.894 | 2,000 |
-| 43055428 | Alpha 1 globulin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.894 | 49,490 |
-| 3010043 | Alpha 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.893 | 146,640 |
-| 1988608 | Beta 2 globulin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.890 | 0 |
-| 1988171 | Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.889 | 0 |
-| 1989002 | Beta 1 globulin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.888 | 0 |
-| 40759043 | IgG [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.888 | 0 |
-| 3002590 | Prealbumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.888 | 8,740 |
-| 43055424 | Alpha 2 globulin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.886 | 49,490 |
-| 43055432 | Albumin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.886 | 49,490 |
-| 3018997 | Alpha 1 globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.886 | 0 |
-| 3024800 | Alpha 1 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.885 | 455,340 |
-| 3006330 | Alpha 2 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.881 | 433,330 |
-| 3046948 | Albumin/Globulin [Mass Ratio] in Serum or Plasma by Electrophoresis | LOINC | TRUE | 1 | 0.878 | 99,050 |
-| 3008366 | Immunoelectrophoresis panel - Urine | LOINC | TRUE |  | 0.876 | 14,550 |
-| 3000939 | Alpha 2 globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.876 | 0 |
-| 3030511 | Albumin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.874 | 0 |
-| 46235791 | Protein electrophoresis panel in Urine collected for unspecified duration | LOINC | TRUE |  | 0.871 | 0 |
-| 3965752 | Albumin [Mass/volume] in Serum or Plasma by Nephelometry | LOINC | TRUE | g/L | 0.870 | 0 |
-| 3024561 | Albumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.869 | 246,772,240 |
-| 3009581 | Albumin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.868 | 0 |
-| 37173256 | Pregnancy associated plasma protein A mass concentration in plasma | SNOMED | TRUE |  | 0.863 | 0 |
-| 37173297 | Pregnancy associated plasma protein A molar concentration in serum | SNOMED | TRUE |  | 0.862 | 0 |
-| 36305551 | Protein electrophoresis panel - Body fluid | LOINC | TRUE |  | 0.855 | 0 |
-| 3014064 | Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 0.844 | 77,850 |
-| 3966294 | Protein electrophoresis and M protein isotype panel - 24 hour Urine | LOINC | TRUE |  | 0.837 | 0 |
-| 1176181 | Protein electrophoresis and M protein isotype panel - Serum or Plasma | LOINC | TRUE |  | 0.832 | 0 |
-| 46235831 | Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma | LOINC | TRUE | 1 | 0.830 | 35,050 |
-| 3011901 | Tau protein [Mass/volume] in Serum | LOINC | TRUE | ng/L | 0.830 | 0 |
-| 648199 | Tau protein.phosphorylated 217/Amyloid beta 42 peptide [Ratio] in Serum or Plasma | LOINC | FALSE |  | 0.825 | 0 |
-| 3966433 | Protein monoclonal panel 24Hr Urine | LOINC | TRUE |  | 0.824 | 0 |
-| 40760569 | Immunoelectrophoresis for 24 hour Urine | LOINC | TRUE |  | 0.822 | 0 |
-| 3965721 | Protein electrophoresis and M protein isotype panel - Urine | LOINC | TRUE |  | 0.817 | 0 |
-| 4251338 | Urine protein electrophoresis | SNOMED | TRUE |  | 0.816 | 46,330 |
-| 1175452 | Monoclonal gammopathy panel - Serum or Plasma | LOINC | TRUE |  | 0.816 | 0 |
-| 46284961 | Serum pregnancy associated plasma protein A concentration measurement | SNOMED | TRUE |  | 0.812 | 0 |
-| 3031114 | Protein.monoclonal/Protein.total in 24 hour Urine by Electrophoresis | LOINC | TRUE | % | 0.803 | 282,640 |
-| 3004268 | Protein electrophoresis panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.802 | 1,280 |
-| 3014714 | Pregnancy specific protein 1 [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.801 | 0 |
-| 4232703 | Measurement of pregnancy associated plasma protein A concentration | SNOMED | TRUE |  | 0.801 | 0 |
-| 1470010 | Tau protein.phosphorylated 217/Tau protein.unphosphorylated 217 [Mass Ratio] in Plasma by LC/MS/MS | LOINC | TRUE | % | 0.800 | 0 |
-| 40758424 | Protein electrophoresis and Immunoglobulins panel - Serum | LOINC | TRUE |  | 0.798 | 0 |
-| 42529420 | Cytokines panel - Serum or Plasma | LOINC | TRUE |  | 0.787 | 0 |
-| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.786 | 2,660 |
-| 3016782 | Immunoelectrophoresis panel - Serum | LOINC | TRUE |  | 0.768 | 76,720 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.765 | 0 |
-| 3000242 | Tau protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.763 | 0 |
-| 44807245 | Pregnancy associated plasma protein A multiple of median measurement | SNOMED | TRUE |  | 0.756 | 0 |
-| 3965947 | Tau protein [Mass/volume] in Cerebral spinal fluid by Immunoassay | LOINC | TRUE | ng/L | 0.745 | 0 |
-| 3045755 | Tau protein [Presence] in Body fluid | LOINC | TRUE |  | 0.743 | 0 |
-| 1259491 | Phosphorylated tau 181 [Mass/volume] in Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.729 | 0 |
-| 3964616 | Tau protein/Tau protein.phosphorilated 181 [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | % | 0.729 | 0 |
-| 44807681 | Tau protein measurement | SNOMED | TRUE |  | 0.724 | 0 |
+| 3028300 | Cannabinoids [Presence] in Urine | LOINC | TRUE |  | 1.000 | 647,870 |
+| 3016278 | Endomysium IgA Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 434,680 |
+| 3013293 | Extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 76,040 |
+| 3013023 | Jo-1 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 100,380 |
+| 3009628 | Neutrophil cytoplasmic Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 121,560 |
+| 3004616 | Nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 7,356,980 |
+| 3037522 | Nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 1.000 | 280,910 |
+| 3023420 | DNA double strand Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.981 | 1,651,460 |
+| 3045238 | Jo-1 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.973 | 1,540 |
+| 3042164 | Endomysium IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.970 | 0 |
+| 3009677 | Dengue virus Ab [Presence] in Serum | LOINC | TRUE |  | 0.969 | 2,130 |
+| 40766122 | Extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.959 | 47,090 |
+| 3046839 | Endomysium IgA Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.955 | 8,420 |
+| 3018576 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.948 | 14,630 |
+| 3040662 | Nuclear Ab [Titer] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.947 | 3,200 |
+| 40759850 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.946 | 8,580 |
+| 3032077 | Neutrophil cytoplasmic Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.941 | 21,080 |
+| 40760543 | Extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.940 | 0 |
+| 3050002 | Nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.939 | 242,680 |
+| 3022600 | Neutrophil cytoplasmic IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.939 | 186,780 |
+| 3029483 | DNA double strand Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.938 | 72,970 |
+| 3006250 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.935 | 0 |
+| 3023403 | Dengue virus Ab [Presence] in Specimen | LOINC | TRUE |  | 0.935 | 0 |
+| 3014854 | Endomysium Ab [Presence] in Serum | LOINC | TRUE |  | 0.932 | 5,780 |
+| 36305433 | Neutrophil cytoplasmic Ab panel - Serum by Immunofluorescence | LOINC | TRUE |  | 0.932 | 0 |
+| 3029103 | Nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.930 | 1,077,500 |
+| 3002971 | Nuclear Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.928 | 1,058,290 |
+| 3018343 | Dengue virus 2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.928 | 0 |
+| 3036073 | Neutrophil cytoplasmic Ab.classic [Presence] in Serum | LOINC | TRUE |  | 0.927 | 20,170 |
+| 647628 | Cannabinoids synthetic [Presence] in Urine | LOINC | FALSE |  | 0.926 | 0 |
+| 3043496 | Extractable nuclear Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.925 | 0 |
+| 1091389 | Endomysium IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.925 | 0 |
+| 3017494 | Dengue virus 1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.925 | 0 |
+| 3013631 | Dengue virus IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.924 | 0 |
+| 3036761 | Dengue virus Ag [Presence] in Serum | LOINC | TRUE |  | 0.922 | 0 |
+| 3005878 | Neutrophil cytoplasmic IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.920 | 0 |
+| 3022717 | Dengue virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.919 | 0 |
+| 3017916 | Jo-1 extractable nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.918 | 27,120 |
+| 40766262 | Jo-1 extractable nuclear Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.918 | 0 |
+| 3036588 | Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum | LOINC | TRUE |  | 0.917 | 15,340 |
+| 3023428 | Smith extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.916 | 117,310 |
+| 646451 | Extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.916 | 0 |
+| 3004593 | Baker's yeast IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.915 | 43,300 |
+| 647285 | Jo-1 extractable nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.915 | 0 |
+| 3018358 | Nuclear Ab [Titer] in Body fluid | LOINC | TRUE | 1 | 0.914 | 0 |
+| 3027721 | Dengue virus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.912 | 0 |
+| 3018886 | Dengue virus 3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.912 | 0 |
+| 3008092 | Baker's yeast IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.912 | 47,520 |
+| 3021592 | Neutrophil cytoplasmic IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.912 | 0 |
+| 3014193 | Dengue virus 4 Ab [Presence] in Serum | LOINC | TRUE |  | 0.910 | 0 |
+| 649009 | Nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.907 | 0 |
+| 3030077 | Nuclear Ab [Titer] in Serum by Hep2 substrate | LOINC | TRUE | 1 | 0.907 | 211,240 |
+| 3020961 | Endomysium IgA Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.906 | 14,650 |
+| 40758040 | DNA double strand Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[iU]/L | 0.905 | 0 |
+| 3014505 | Jo-1 extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.905 | 1,220 |
+| 3006932 | Cannabinoids [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.905 | 20,704,000 |
+| 3005135 | Extractable nuclear Ab identified in Serum | LOINC | TRUE |  | 0.904 | 2,440 |
+| 3032250 | DNA double strand Ab [Units/volume] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE | 10*3.[iU]/L | 0.903 | 59,620 |
+| 42529053 | Jo-1 extractable nuclear IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.902 | 0 |
+| 40766121 | Extractable nuclear Ab [Presence] in Serum by Immune diffusion (ID) | LOINC | TRUE |  | 0.902 | 0 |
+| 3047184 | DNA double strand IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.901 | 114,160 |
+| 646932 | Endomysium IgA Ab [Measurement] in Serum | LOINC | FALSE |  | 0.901 | 0 |
+| 3010463 | Neutrophil cytoplasmic Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.899 | 0 |
+| 1091466 | Neutrophil cytoplasmic Ab.perinuclear.atypical [Presence] in Serum | LOINC | TRUE |  | 0.898 | 0 |
+| 3001307 | Neutrophil Ab [Presence] in Serum | LOINC | TRUE |  | 0.898 | 7,470 |
+| 3003927 | Nuclear Ab [Titer] in Synovial fluid | LOINC | TRUE | 1 | 0.898 | 0 |
+| 3001775 | Smith extractable nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.896 | 1,116,270 |
+| 3014734 | DNA double strand Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[iU]/L | 0.895 | 0 |
+| 645823 | DNA double strand Ab [Measurement] in Serum | LOINC | FALSE |  | 0.894 | 0 |
+| 3017683 | Nuclear Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.894 | 2,700 |
+| 3014310 | Cannabinoids [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.894 | 576,000 |
+| 1761576 | Dengue virus Ab.IgG Panel - Serum, Plasma or Blood | LOINC | TRUE |  | 0.893 | 0 |
+| 40759849 | Smith extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.891 | 0 |
+| 40762162 | Nuclear Ab [Presence] in Serum by Hep2 substrate | LOINC | TRUE |  | 0.887 | 76,260 |
+| 3018680 | Endomysium Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.887 | 0 |
+| 646979 | Cannabinoids [Measurement] in Urine | LOINC | FALSE |  | 0.886 | 0 |
+| 3052881 | Baker's yeast IgA Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.886 | 22,490 |
+| 3003810 | PM-SCL extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.885 | 2,040 |
+| 3049738 | Baker's yeast IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.884 | 33,730 |
+| 3018904 | Nuclear Ab [Titer] in Pleural fluid | LOINC | TRUE | 1 | 0.883 | 0 |
+| 40761542 | Other elements in Urine sediment | LOINC | TRUE |  | 0.883 | 0 |
+| 3028064 | Tetrahydrocannabinol [Presence] in Urine | LOINC | TRUE |  | 0.882 | 1,599,510 |
+| 1092048 | Dengue virus Ab.IgG and IgM and NS1 Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.882 | 0 |
+| 3008834 | Endomysium IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.880 | 16,090 |
+| 3015458 | Brewer's yeast IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.880 | 0 |
+| 3051935 | DNA double strand Ab [Units/volume] in Serum by Farr method | LOINC | TRUE | 10*3.[iU]/L | 0.880 | 20,430 |
+| 3000414 | Smith extractable nuclear Ab+Ribonucleoprotein extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.876 | 384,390 |
+| 3032773 | Endomysium IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.876 | 1,640 |
+| 3017995 | Smith extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.876 | 60,460 |
+| 3037955 | Cannabinoids [Presence] in Blood | LOINC | TRUE |  | 0.875 | 4,140 |
+| 40761543 | Other elements [Identifier] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.874 | 24,162,130 |
+| 3029158 | Smith extractable nuclear Ab+Ribonucleoprotein extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.873 | 0 |
+| 647743 | Baker's yeast IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.871 | 0 |
+| 40759840 | PM-SCL extractable nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.870 | 0 |
+| 3051553 | Smith extractable nuclear B Ab [Presence] in Serum | LOINC | TRUE |  | 0.870 | 0 |
+| 3003717 | DNA single strand Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.869 | 33,100 |
+| 3027772 | Cannabinoids [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.869 | 55,780 |
+| 3037058 | DNA double strand Ab [Mass/volume] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE | mg/L | 0.869 | 0 |
+| 3037644 | Dengue virus IgG and IgM panel - Serum by Immunoassay | LOINC | TRUE |  | 0.868 | 0 |
+| 43533388 | Cannabinoids [Presence] in Urine by Screen method >50 ng/mL | LOINC | TRUE |  | 0.867 | 371,900 |
+| 40759272 | Candida albicans IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.866 | 0 |
+| 3011339 | Nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.866 | 7,730 |
+| 42868626 | Cannabinoids [Presence] in Urine by Screen method >20 ng/mL | LOINC | TRUE |  | 0.865 | 35,110 |
+| 3037035 | Baker's yeast IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.859 | 4,680 |
+| 3011407 | Baker's yeast IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.858 | 63,790 |
+| 36305540 | Dengue virus IgG and IgM panel - Serum Qualitative | LOINC | TRUE |  | 0.858 | 0 |
+| 3013960 | Nuclear Ab [Presence] in Synovial fluid | LOINC | TRUE |  | 0.857 | 0 |
+| 3002118 | Nuclear IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.856 | 20,650 |
+| 3032065 | Neuronal nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.852 | 2,420 |
+| 40759570 | Baker's yeast IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.852 | 0 |
+| 646463 | Baker's yeast IgA Ab [Measurement] in Serum | LOINC | FALSE |  | 0.849 | 0 |
+| 40759904 | Baker's yeast Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.848 | 0 |
+| 37172344 | Saccharomyces cerevisiae IgA antibody in serum qualitative result | SNOMED | TRUE |  | 0.848 | 0 |
+| 3006212 | Brewer's yeast IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.844 | 3,920 |
+| 3026712 | Neutrophil cytoplasmic Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.844 | 28,420 |
+| 645609 | Neutrophil cytoplasmic Ab [Measurement] in Serum | LOINC | FALSE |  | 0.840 | 0 |
+| 645889 | Dengue virus Ab [Measurement] in Serum | LOINC | FALSE |  | 0.834 | 0 |
+| 3001334 | Neutrophil cytoplasmic Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.827 | 123,400 |
+| 1617093 | Nuclear antibody panel - Serum | LOINC | TRUE |  | 0.822 | 0 |
+| 3040147 | Neutrophil cytoplasmic Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.822 | 13,500 |
+| 3002484 | Dengue virus Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.821 | 0 |
+| 3023392 | Dengue virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.815 | 0 |
+| 3031587 | Crystals [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.786 | 76,000 |
+| 1091733 | Crystals [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.781 | 0 |
+| 3003291 | Casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.773 | 4,190,140 |
+| 1092182 | Bacteria [Presence] in Urine sediment by Microscopy | LOINC | TRUE |  | 0.771 | 0 |
+| 3007350 | Amorphous sediment [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.766 | 4,245,390 |
+| 3032576 | Artifact [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.766 | 477,960 |
+| 21492827 | Other elements in Urine | LOINC | TRUE |  | 0.766 | 35,190 |
+| 3011422 | Epithelial cells [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.763 | 3,506,920 |
+| 3026978 | Unidentified crystals [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.762 | 1,204,480 |
+| 1092248 | Bacteria [#/area] in Urine sediment by Microscopy | LOINC | TRUE | /[HPF] | 0.756 | 0 |
+| 1617335 | Artifact [#/area] in Urine sediment by Light microscopy | LOINC | TRUE | /[HPF] | 0.753 | 0 |
+| 40761539 | Cells [Type] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.746 | 0 |
+| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.743 | 0 |
+| 36305388 | Crystals.amorphous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.741 | 0 |
+| 1092008 | Casts [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.740 | 0 |
+| 3039887 | Crystals [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.738 | 14,710 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2637 | albumiini,proteiinifraktio | g/l | g/l | 1286 | 632 | 100% | name+unit+values | 0 | [32, 34.9, 36.9, 38.1, 39.2, 40.1, 41, 42.1, 43.5] |  |  |  |  |  |  |  | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 2638 | du-prot-fr |  |  | 9283 | 4484 | 100% | name | 100 |  |  | N[1345];A[132] |  | dU-Proteiini, fraktiot |  | 24-hour urine | Fractions | Protein electrophoresis panel - 24 hour Urine |
-| 2639 | p-tau-217 | ng/l | ng/l | 582 | 568 | 41% | name+unit+values | 0 | [0.096, 0.127, 0.167, 0.216, 0.282, 0.347, 0.424, 0.57, 0.811] |  | N[185];H[354] |  | P -Tau-proteiini, 217-fosforyloitu |  | Plasma |  | Tau protein.phosphorylated 217 [Mass/volume] in Plasma |
-| 2640 | p-tau-217 |  |  | 837 | 817 | 59% | name+values | 5.85 | [0.117, 0.155, 0.196, 0.252, 0.297, 0.345, 0.429, 0.515, 0.748] | AF[,0.19] AM[,0.19] | N[113];A[533];H[39] |  | P -Tau-proteiini, 217-fosforyloitu |  | Plasma |  | Tau protein.phosphorylated 217 [Mass/volume] in Plasma |
-| 2641 | s-albumiini-fraktio | g/l | g/l | 3544 | 1631 | 98% | name+unit+values | 0 | [33.3, 37.1, 38.9, 40.3, 41.6, 42.8, 44.1, 45.4, 47.1] | AF[41.9,53.5] AM[41.9,53.5] | N[1952];A[1541] |  |  |  | Serum |  | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 2642 | s-albumiinifraktio | g/l | g/l | 1063 | 459 | 100% | name+unit+values | 0 | [31.8, 34.5, 36.5, 38, 39.5, 40.8, 41.9, 43.1, 44.4] | AF[31,46.5] | N[7];A[120] |  |  |  | Serum |  | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 2643 | s-alfa-1-fraktio | g/l | g/l | 4594 | 2077 | 98% | name+unit+values | 0 | [1.4, 1.6, 1.7, 1.9, 2.1, 2.4, 2.6, 2.9, 3.3] | AF[1,2.1] AM[1,2.1] | N[2686];A[827] |  |  |  | Serum |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 2644 | s-alfa-2-fraktio | g/l | g/l | 4589 | 2075 | 98% | name+unit+values | 0 | [5.5, 6, 6.4, 6.7, 7, 7.3, 7.6, 8.1, 8.9] | AF[5.1,8.1] AM[5.1,8.1] | N[2702];A[813] |  |  |  | Serum |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 2645 | s-beta-1-fraktio | g/l | g/l | 4579 | 2066 | 98% | name+unit+values | 0 | [3.5, 3.7, 3.9, 4.1, 4.2, 4.4, 4.6, 4.8, 5.2] | AF[3.8,5.8] AM[3.8,5.8] | N[2823];A[782] |  |  |  | Serum |  | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 2646 | s-beta-2-fraktio | g/l | g/l | 4550 | 2046 | 98% | name+unit+values | 0 | [1.9, 2.2, 2.4, 2.6, 2.8, 3.1, 3.4, 4, 4.9] | AF[0.9,3.4] AM[0.9,3.4] | N[2749];A[891] |  |  |  | Serum |  | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 2647 | s-gamma-fraktio | g/l | g/l | 3537 | 1622 | 98% | name+unit+values | 0 | [3.7, 5, 6.2, 7.1, 8.1, 9.1, 10.3, 11.8, 15.7] | AF[4.7,12.2] AM[4.7,12.2] | N[2225];A[1229] |  |  |  | Serum |  | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 2648 | s-gammafraktio | g/l | g/l | 1056 | 454 | 100% | name+unit+values | 0 | [3.2, 5.1, 7.2, 8.3, 9, 10.2, 11.5, 13.1, 17.4] |  | A[483] |  |  |  | Serum |  | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 2649 | s-pappa | mu/l | mu/l | 42828 | 27473 | 99% | name+unit+values | 0 | [269.5, 420, 555.7, 698.4, 853, 1035, 1270, 1608, 2215] |  | N[4984] |  | S -Plasmaproteiini A, raskauteen liittyvä |  | Serum |  | Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma |
-| 2650 | s-plasmaproteiinia,raskauteenliittyvä | mu/l | mu/l | 2705 | 2515 | 98% | name+unit+values | 0 | [235.1, 384, 518, 657.1, 809.6, 981.5, 1212, 1530, 2088] |  | N[85] |  |  |  | Serum |  | Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma |
-| 2651 | s-prot-fr |  |  | 73748 | 29952 | 100% | name | 99.99 |  |  | N[11366];A[935] |  | S -Proteiini, fraktiot |  | Serum | Fractions | Protein electrophoresis panel - Serum or Plasma |
-| 2652 | s-proteiini,fraktiot |  |  | 3941 | 1947 | 100% | name | 100 |  |  | N[67] |  |  |  | Serum |  | Protein electrophoresis panel - Serum or Plasma |
-| 2653 | u-prot-fr |  |  | 4807 | 4031 | 100% | name | 100 |  |  | N[283];A[27] |  | U -Proteiini, fraktiot |  | Urine | Fractions | Protein electrophoresis panel - Urine |
+| 2656 | kannab |  |  | 107 | 25 | 100% | name | 100 |  |  |  | POS 34%, NEG 54% |  |  |  |  | Cannabinoids [Presence] in Urine |
+| 2657 | kannabis |  |  | 111 | 50 | 100% | name | 100 |  |  |  |  |  |  |  |  | Cannabinoids [Presence] in Urine |
+| 2658 | kannabis(kval) |  |  | 965 | 445 | 100% | name | 100 |  |  |  | POS 8%, NEG 86% |  |  |  |  | Cannabinoids [Presence] in Urine |
+| 2659 | kannabis,kval |  |  | 407 | 151 | 100% | name | 100 |  |  |  | POS 10%, NEG 87% |  |  |  |  | Cannabinoids [Presence] in Urine |
+| 2660 | p-dnegab |  |  | 165 | 118 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Dengue virus Ab [Presence] in Serum or Plasma |
+| 2661 | s-ana(ait) | titre | titre | 114 | 105 | 44% | name+unit+values | 0 | [200, 200, 200, 200, 400, 400, 400, 1600, 6400] |  | A[25] |  |  |  | Serum |  | Nuclear Ab [Titer] in Serum |
+| 2662 | s-ana(ait) |  |  | 148 | 140 | 56% | name | 100 |  |  |  | NEG 77% |  |  | Serum |  | Nuclear Ab [Presence] in Serum |
+| 2663 | s-ana-ab |  |  | 264 | 246 | 88% | name | 88.26 |  | AF[,320] AM[,320] | N[115];A[16] | NEG 46%, BELOW 33% |  |  | Serum | Antibodies | Nuclear Ab [Titer] in Serum |
+| 2664 | s-ana-ib |  |  | 333 | 303 | 100% | name | 100 |  |  |  | NEG 2% |  |  | Serum |  | Nuclear Ab [Presence] in Serum by Immunoblot |
+| 2665 | s-anaab | titre | titre | 703 | 642 | 13% | name+unit+values | 0 | [80, 80, 80, 320, 320, 320, 320, 640, 1280] | AF[,320] AM[,320] | N[7];A[65];H[79] |  |  |  | Serum |  | Nuclear Ab [Titer] in Serum |
+| 2666 | s-anaab |  |  | 4512 | 4035 | 87% | name+values | 88.72 | [80, 80, 80, 80, 320, 320, 320, 1280, 1280] | AF[,320] AM[,320] MF[,320] | N[92];A[60];H[99] | ABOVE 1%, BELOW 84% |  |  | Serum |  | Nuclear Ab [Titer] in Serum |
+| 2667 | s-anaab-a |  |  | 1886 | 1743 | 100% | name | 100 |  |  | N[869] |  |  |  | Serum |  | Nuclear Ab [Presence] in Serum |
+| 2668 | s-anaabbl |  |  | 2609 | 2218 | 100% | name | 100 |  |  | N[967] | POS 2%, NEG 10% |  |  | Serum |  | Nuclear Ab [Presence] in Serum by Immunoblot |
+| 2669 | s-anca-t |  |  | 5079 | 4224 | 100% | name | 100 |  |  | N[26] |  |  |  | Serum |  | Neutrophil cytoplasmic Ab [Presence] in Serum |
+| 2670 | s-ancaab |  |  | 935 | 620 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Neutrophil cytoplasmic Ab [Presence] in Serum |
+| 2671 | s-ancabk |  |  | 422 | 394 | 100% | name | 100 |  |  | N[172] |  |  |  | Serum |  | Neutrophil cytoplasmic Ab [Presence] in Serum |
+| 2672 | s-ancak |  |  | 258 | 246 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Neutrophil cytoplasmic Ab [Presence] in Serum |
+| 2673 | s-ancatut |  |  | 603 | 510 | 100% | name | 100 |  |  | N[6] |  |  |  | Serum |  | Neutrophil cytoplasmic Ab panel - Serum |
+| 2674 | s-ascaba |  |  | 285 | 260 | 78% | name | 96.49 |  |  | N[79];A[10] | BELOW 94% |  |  | Serum |  | Saccharomyces cerevisiae IgA Ab [Units/volume] in Serum |
+| 2675 | s-ascabg |  |  | 302 | 281 | 83% | name | 97.68 |  |  | N[90];A[8] | BELOW 96% |  |  | Serum |  | Saccharomyces cerevisiae IgG Ab [Units/volume] in Serum |
+| 2676 | s-denagab |  |  | 131 | 118 | 100% | name | 100 |  |  | N[16] |  |  |  | Serum |  | Dengue virus Ag and Ab panel - Serum |
+| 2677 | s-dnaab | iu/ml | iu/ml | 1338 | 347 | 17% | name+unit+values | 0 | [11, 14, 18, 23, 29, 38, 50, 66, 93] | AF[,10] AM[,10] | N[21];A[674];H[589] |  |  |  | Serum |  | DNA double stranded Ab [Units/volume] in Serum |
+| 2678 | s-dnaab |  |  | 6421 | 4632 | 83% | name | 100 |  | AF[,10] AM[,10] MF[,10] MM[,10] | N[3216];H[11] | ABOVE <1%, BELOW 99% |  |  | Serum |  | DNA double stranded Ab [Units/volume] in Serum |
+| 2679 | s-dnan-ab | iu/ml | iu/ml | 120 | 96 | 15% | name+unit+values | 0 | [1, 2, 2, 3, 4, 6, 8, 10, 20] |  | A[23] |  |  |  | Serum | Antibodies | DNA double stranded Ab [Units/volume] in Serum |
+| 2680 | s-dnan-ab |  |  | 612 | 489 | 78% | name | 100 |  |  | A[9] | BELOW 49% |  |  | Serum | Antibodies | DNA double stranded Ab [Units/volume] in Serum |
+| 2681 | s-dnanab. | kiu/l | kiu/l | 3598 | 2057 | 89% | name+unit+values | 0 | [0.6, 0.8, 1, 1.3, 1.8, 2.6, 4.5, 11, 32] | AF[0,10] AM[0,10] | A[754] |  |  |  | Serum |  | DNA double stranded Ab [Units/volume] in Serum |
+| 2682 | s-dnanab. |  |  | 450 | 369 | 11% | name | 100 |  | AF[0,10] AM[0,10] |  | BELOW 70% |  |  | Serum |  | DNA double stranded Ab [Units/volume] in Serum |
+| 2683 | s-ema-aba |  |  | 207 | 195 | 100% | name | 100 |  |  |  | NEG 96% |  |  | Serum | IgA antibodies | Endomysium IgA Ab [Presence] in Serum |
+| 2684 | s-emaaba |  |  | 153 | 151 | 95% | name | 100 |  |  |  | NEG 88% |  |  | Serum |  | Endomysium IgA Ab [Presence] in Serum |
+| 2685 | s-enaabj |  |  | 1078 | 652 | 100% | name | 100 |  |  | N[12] |  |  |  | Serum |  | Jo-1 extractable nuclear Ab [Presence] in Serum |
+| 2686 | s-enaabla |  |  | 3357 | 3031 | 100% | name | 99.79 |  |  | N[1634] | POS 14%, NEG 80% |  |  | Serum |  | SSB extractable nuclear Ab [Presence] in Serum |
+| 2687 | s-enaabse |  |  | 627 | 566 | 100% | name | 100 |  |  | N[27] | POS 13%, NEG 82% |  |  | Serum |  | Extractable nuclear Ab [Presence] in Serum |
+| 2688 | u-annat | u/field | u/field | 104 | 79 | 5% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[104] |  |  |  | Urine |  | Other elements [#/area] in Urine sediment by Microscopy |
+| 2689 | u-annat |  |  | 2048 | 590 | 95% | name | 100 |  |  | N[2048] |  |  |  | Urine |  | Other elements [Presence] in Urine sediment by Microscopy |
+| 2690 | u-canna-o | estimate | estimate | 206 | 140 | 0% | name+unit | 100 |  |  |  |  | U -Kannabis (kval) |  | Urine | Qualitative test (also semi-quantitative) | Cannabinoids [Presence] in Urine |
+| 2691 | u-canna-o |  |  | 55784 | 26226 | 100% | name | 100 |  |  | N[8058];A[842] | POS 5%, NEG 91% | U -Kannabis (kval) |  | Urine | Qualitative test (also semi-quantitative) | Cannabinoids [Presence] in Urine |
+| 2692 | u-kannabis(kval) |  |  | 2227 | 1753 | 100% | name | 100 |  |  | N[1361];A[8] | POS 3%, NEG 91% |  |  | Urine |  | Cannabinoids [Presence] in Urine |
 

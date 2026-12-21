@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,47 +158,42 @@ Here is group 96 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4333 | -epidermophytonfloccosumnho |  |  | 702 | 628 | 100% | name | 100 |  |  | N[70] | NEG 99% |  |  |  |  |
-| 4334 | -gcnho |  |  | 83346 | 37032 | 100% | name | 100 |  |  | N[23749];A[619] | POS <1%, NEG 93% | -Neisseria gonorrhoeae, nukleiinihappo (kval) |  |  |  |
-| 4335 | -gcvi |  |  | 2237 | 1087 | 100% | name | 100 |  |  | N[293];A[151];AA[149] | NEG 3% | -Neisseria gonorrhoeae, viljely |  |  |  |
-| 4336 | -neisseriagonnorrhoeae,nukleiinihappo(kval) |  |  | 1520 | 1005 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 4337 | -neisseriagonorrhoeae(gonokokki),nukleiiihapp |  |  | 841 | 467 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
-| 4338 | -neisseriagonorrhoeae,nukleiinihaponosoittaminen |  |  | 898 | 517 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
-| 4339 | -neisseriagonorrhoeae,nukleiinihappo(kval) |  |  | 3583 | 2308 | 100% | name | 100 |  |  | N[42] | NEG 53% |  |  |  |  |
-| 4340 | -neisseriagonorrhoeae,nukleiinihappo/kauklahti |  |  | 1878 | 964 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 4341 | -neisseriagonorrhoeae,nukleiinihappokotona(kval) |  |  | 4817 | 2703 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 4342 | -trichophytonbenhamiaenho |  |  | 703 | 629 | 100% | name | 100 |  |  | N[71] |  |  |  |  |  |
-| 4343 | -trichophytoninterdigitale/mentagrophytesnho |  |  | 504 | 458 | 100% | name | 100 |  |  | N[30] | POS 3%, NEG 95% |  |  |  |  |
-| 4344 | -trichophytonrubrumnho |  |  | 724 | 628 | 100% | name | 100 |  |  | N[67];A[42] | POS 40%, NEG 57% |  |  |  |  |
-| 4345 | -trichophytonschoenleinii/quinckeanumnho |  |  | 503 | 458 | 100% | name | 100 |  |  | N[34] |  |  |  |  |  |
-| 4346 | -trichophytontonsuransnho |  |  | 696 | 622 | 100% | name | 100 |  |  | N[64] |  |  |  |  |  |
-| 4347 | -trichophytonverrucosumnho |  |  | 666 | 593 | 100% | name | 100 |  |  | N[34] |  |  |  |  |  |
-| 4348 | -trichophytonviolaceumnho |  |  | 703 | 629 | 100% | name | 100 |  |  | N[71] |  |  |  |  |  |
-| 4349 | ehec(enterohemorraaginene.coli) |  |  | 1334 | 1077 | 100% | name | 100 |  |  | N[428] | NEG 99% |  |  |  |  |
-| 4350 | enterohemorraginene.colinho |  |  | 579 | 557 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 4351 | enterotoksigeeninene.colinho |  |  | 579 | 557 | 100% | name | 100 |  |  | A[6] | NEG 97% |  |  |  |  |
-| 4352 | epidermophytonfloccosum |  |  | 761 | 719 | 100% | name | 100 |  |  | N[489] | NEG 99% |  |  |  |  |
-| 4353 | etec(enterotoksigeeninene.coli) |  |  | 1334 | 1077 | 100% | name | 100 |  |  | N[429] | NEG 99% |  |  |  |  |
-| 4354 | f-eaec(enteroaggregatiivinene.coli),nukleiinihappo(kval) |  |  | 1207 | 862 | 100% | name | 100 |  |  | N[69];A[10] | POS <1%, NEG 98% |  |  | Feces |  |
-| 4355 | f-ehec(enterohemorraaginene.coli)nukl.haponos |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 97% |  |  | Feces |  |
-| 4356 | f-epec(enteropatogeeninene.coli),nukleiinihappo(kval) |  |  | 1161 | 822 | 100% | name | 100 |  |  | N[18];A[47] | POS 4%, NEG 93% |  |  | Feces |  |
-| 4357 | f-etec(enterotoksigeeninene.coli)nukl.haponos |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 97% |  |  | Feces |  |
-| 4358 | f-shigellaspp./eiec(enteroinvasiivinene.coli)nukl.haponos |  |  | 617 | 482 | 100% | name | 100 |  |  | N[13] | NEG 97% |  |  | Feces |  |
-| 4359 | gcnho |  |  | 3619 | 2545 | 100% | name | 100 |  |  | A[10] | POS <1%, NEG 96% |  | -Neisseria gonorrhoeae, nukleiinihappo (kval); Neisseria gonorrhoeae, nukleiinihappo (kval) |  |  |
-| 4360 | neisseriagonorrhoeae,nho |  |  | 681 | 489 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
-| 4361 | neisseriagonorrhoeae,nukleiinihappo(kval) |  |  | 1551 | 1192 | 100% | name | 100 |  |  | N[88] | NEG 97% |  |  |  |  |
-| 4362 | pt-eeg-3 |  |  | 1957 | 1434 | 100% | name | 100 |  |  | N[126] |  | Pt-Elektroenkefalografia (EEG), erittäin vaativa |  | Patient |  |
-| 4363 | pt-eeg-tav |  |  | 2823 | 2517 | 100% | name | 100 |  |  | N[13] |  | Pt-Elektroenkefalografia (EEG), valveilla |  | Patient |  |
-| 4364 | pt-eeg-ud |  |  | 546 | 487 | 100% | name | 100 |  |  |  |  | Pt-Elektroenkefalografia (EEG), unideprivaatio tai luonnollinen uni |  | Patient |  |
-| 4365 | pt-eeg-ud2 |  |  | 911 | 493 | 100% | name | 100 |  |  |  |  | Pt-Elektroenkefalografia (EEG), unideprivaatio, vaativa |  | Patient |  |
-| 4366 | pt-eneg-1 |  |  | 4539 | 3509 | 100% | name | 100 |  |  | N[411] |  | Pt-Elektroneurografia (ENG), yhden ongelman tutkimus |  | Patient |  |
-| 4367 | pt-enmg-1 |  |  | 987 | 943 | 100% | name | 100 |  |  | N[152] |  | Pt -Elektroneuromyografia (ENMG), 1-4 lihaksen tai hermosegmentin tutkimus |  | Patient |  |
-| 4368 | pt-enmg-2 |  |  | 13080 | 10748 | 100% | name | 99.95 |  |  | N[495] |  | Pt -Elektroneuromyografia (ENMG), yhden raajan tai ongelman tutkimus |  | Patient |  |
-| 4369 | pt-enmg-3 |  |  | 5225 | 4371 | 100% | name | 100 |  |  | N[128] |  | Pt-Elektroneuromyografia (ENMG), usean raajan tai ongelman tutkimus |  | Patient |  |
-| 4370 | shigella/eiec(enteroinvasiivinene.coli) |  |  | 2046 | 1606 | 100% | name | 100 |  |  | N[430] | NEG 100% |  |  |  |  |
-| 4371 | trichophytontonsurans |  |  | 578 | 549 | 100% | name | 100 |  |  | N[501] |  |  |  |  |  |
-| 4372 | u-gcnho |  |  | 140608 | 62758 | 100% | name | 100 |  |  | N[21398];A[182] | POS <1%, NEG 98% | U -Neisseria gonorrhoeae, nukleiinihappo (kval) |  | Urine |  |
-| 4373 | u-neisseriagonorrhoeae,nho(kval) |  |  | 1103 | 721 | 100% | name | 100 |  |  |  | NEG 99% |  |  | Urine |  |
-| 4374 | u-neisseriagonorrhoeae,nukleiinihappo(kval) |  |  | 6885 | 5024 | 100% | name | 100 |  |  | N[1025] | POS <1%, NEG 93% |  |  | Urine |  |
-| 4375 | u-neisseriagonorrhoeae,nukleiinihappokotona(kval) |  |  | 1890 | 1167 | 100% | name | 100 |  |  |  | NEG 100% |  |  | Urine |  |
+| 4361 | -inaagvt |  |  | 297 | 213 | 100% | name | 100 |  |  |  | NEG 95% |  |  |  |  |
+| 4362 | -inbagvt |  |  | 297 | 213 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 4363 | -inrc-vt |  |  | 8047 | 5734 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4364 | -inrs-vt |  |  | 661 | 611 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4365 | -ircagvt |  |  | 300 | 214 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4366 | b-inr-oma |  |  | 312 | 13 | 100% | name | 2.24 |  |  |  |  |  |  | Blood |  |
+| 4367 | b-inr-pik |  |  | 5531 | 2405 | 100% | name+values | 1.9 | [1, 1, 1.1, 1.4, 1.9, 2.2, 2.4, 2.7, 3.1] |  | N[753];A[11];L[230] | BELOW <1% |  |  | Blood |  |
+| 4368 | b-inr-pika |  |  | 853 | 44 | 100% | name | 0.7 |  |  |  |  |  |  | Blood |  |
+| 4369 | b-inr-pt | inr | inr | 390 | 375 | 89% | name+unit+values | 0 | [1, 1, 1, 1, 1.1, 1.1, 1.1, 1.2, 1.3] |  | A[26] |  |  |  | Blood |  |
+| 4370 | b-inrpika | inr | inr | 3045 | 56 | 100% | name+unit | 0.03 |  |  |  |  |  |  | Blood |  |
+| 4371 | cb-inr-hoi | inr | inr | 799 | 96 | 73% | name+unit+values | 0 | [1.9, 2.1, 2.2, 2.3, 2.5, 2.6, 2.8, 3, 3.4] |  |  |  |  |  | Capillary blood |  |
+| 4372 | cb-inr-hoi |  |  | 292 | 94 | 27% | name+values | 1.37 | [1.9, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.1, 3.5] |  |  |  |  |  | Capillary blood |  |
+| 4373 | cb-inr-oma |  |  | 954 | 132 | 100% | name+values | 0.1 | [1.9, 2.1, 2.3, 2.5, 2.7, 2.8, 3, 3.2, 3.6] | AM[2,3] | N[197];A[225] |  |  |  | Capillary blood |  |
+| 4374 | cb-inrati |  |  | 310 | 19 | 100% | name | 4.52 |  | AM[2,3] | N[204];H[56] |  |  |  | Capillary blood |  |
+| 4375 | cb-inratio |  |  | 111 | 9 | 100% | name | 0 |  |  | H[22] |  |  |  | Capillary blood |  |
+| 4376 | cb-inrc-c |  |  | 4289 | 125 | 100% | name+values | 0.54 | [1.8, 2, 2.1, 2.3, 2.4, 2.5, 2.7, 2.9, 3.2] | AF[2,3] AM[2,3] | N[2979];A[1310] |  |  |  | Capillary blood |  |
+| 4377 | cb-inrpika |  |  | 1321 | 1186 | 100% | name+values | 0.15 | [1, 1, 1, 1, 1, 1.1, 1.1, 1.2, 1.8] | AF[0.8,1.2] AM[0.8,1.2] | A[217] |  |  |  | Capillary blood |  |
+| 4378 | inr-liuska |  |  | 212 | 15 | 100% | name | 0.47 |  |  | N[110];L[72];H[30] |  |  |  |  |  |
+| 4379 | inr-pika |  |  | 4365 | 126 | 100% | name+values | 0.21 | [1.8, 2, 2.1, 2.3, 2.4, 2.6, 2.8, 3, 3.4] |  | N[249] |  |  |  |  |  |
+| 4380 | inr/hoito |  |  | 1132 | 25 | 100% | name | 0.44 |  |  | A[207] |  |  |  |  |  |
+| 4381 | inrpika | inr | inr | 227 | 215 | 29% | name+unit+values | 0 | [1, 1, 1, 1, 1.1, 1.1, 1.1, 1.2, 1.8] |  | A[38] |  |  |  |  |  |
+| 4382 | inrpika |  |  | 563 | 49 | 71% | name | 1.24 |  |  |  |  |  |  |  |  |
+| 4383 | p-fiddosoitus | mg/l | mg/l | 147 | 143 | 82% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.4, 0.4, 0.5, 0.7, 1.1, 1.8] | AF[0,0.5] AM[0,0.5] | N[87];H[54] |  |  |  | Plasma |  |
+| 4384 | p-inr+ttr |  |  | 913 | 413 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 4385 | p-inr-avh |  |  | 257 | 156 | 100% | name+values | 5.06 | [1, 1, 1, 1, 1.1, 2, 2.4, 2.8, 3.2] |  |  |  |  |  | Plasma |  |
+| 4386 | p-inr-hy |  |  | 20586 | 570 | 100% | name+values | 1.7 | [1.9, 2.1, 2.2, 2.4, 2.5, 2.7, 2.9, 3.1, 3.4] |  |  | ABOVE <1% |  |  | Plasma |  |
+| 4387 | p-inr-oma |  |  | 354 | 53 | 100% | name | 2.26 |  |  |  |  |  |  | Plasma |  |
+| 4388 | p-inr-pi |  |  | 2844 | 114 | 100% | name+values | 0.21 | [1.8, 2, 2.2, 2.3, 2.5, 2.6, 2.8, 3, 3.4] |  |  |  |  |  | Plasma |  |
+| 4389 | p-inr-pik |  |  | 1730 | 78 | 100% | name+values | 0.58 | [1.9, 2, 2.2, 2.3, 2.4, 2.6, 2.7, 3, 3.3] |  |  |  |  |  | Plasma |  |
+| 4390 | p-inr-pika | % | % | 3828 | 181 | 100% | name+unit+values | 0 | [1.9, 2.1, 2.3, 2.4, 2.6, 2.7, 2.9, 3.2, 3.5] |  |  |  |  |  | Plasma |  |
+| 4391 | p-inr-poc |  |  | 401 | 53 | 97% | name | 29.93 |  |  | A[31] |  |  |  | Plasma |  |
+| 4392 | p-inr-pt | inr | inr | 333 | 61 | 76% | name+unit+values | 0 | [1.3, 1.8, 2, 2.2, 2.4, 2.5, 2.7, 2.9, 3.4] |  | A[129] |  |  |  | Plasma |  |
+| 4393 | p-inr-pt |  |  | 108 | 28 | 24% | name | 25 |  |  | A[45] |  |  |  | Plasma |  |
+| 4394 | p-inr-ttr |  |  | 279 | 146 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 4395 | p-inrhoit |  |  | 383 | 30 | 100% | name | 0 |  |  | A[100] |  |  |  | Plasma |  |
+| 4396 | p-inrosoitus |  |  | 141 | 107 | 100% | name+values | 2.84 | [1, 1, 1.1, 1.2, 1.3, 1.5, 1.7, 2.1, 2.6] |  |  |  |  |  | Plasma |  |
+| 4397 | p-inrpika |  |  | 2644 | 2038 | 100% | name+values | 5.67 | [0.9, 1, 1, 1.1, 1.1, 1.3, 1.6, 2.1, 2.6] | AF[2,3.5] AM[2,3.5] | A[1900] | BELOW 5% |  |  | Plasma |  |
+| 4398 | p-tnt-poc |  |  | 152 | 86 | 100% | name | 100 |  |  |  | BELOW 92% |  |  | Plasma |  |
 

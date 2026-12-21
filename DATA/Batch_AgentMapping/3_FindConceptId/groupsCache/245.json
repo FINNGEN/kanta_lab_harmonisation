@@ -1,0 +1,434 @@
+{
+  "rows": [
+    {
+      "row_id": 10518,
+      "omop_concept_id": "40758434",
+      "omop_concept_name": "Fungus [Presence] in Specimen by KOH preparation",
+      "reasoning": "Fungus bcs sieni in TEST_NAME ; [Presence] bcs NEG 54% in pos_neg_p and N[211] in test_outcome ; in Specimen bcs leading hyphen with no specimen prefix ; by KOH preparation bcs natiivivalmiste (fungal native wet mount preparation)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091634",
+          "reason": "Method-free Fungus [Presence] in Specimen if natiivivalmiste was unstained wet mount without KOH"
+        }
+      ]
+    },
+    {
+      "row_id": 10519,
+      "omop_concept_id": "40758434",
+      "omop_concept_name": "Fungus [Presence] in Specimen by KOH preparation",
+      "reasoning": "Fungus bcs sienna and LongName -Sieni, natiivivalmiste ; [Presence] bcs NEG 42% in pos_neg_p and N[27];A[52] in test_outcome ; in Specimen bcs leading hyphen with no specimen prefix ; by KOH preparation bcs natiivivalmiste in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091634",
+          "reason": "Method-free Fungus [Presence] in Specimen if natiivivalmiste did not use KOH"
+        }
+      ]
+    },
+    {
+      "row_id": 10520,
+      "omop_concept_id": "4196840",
+      "omop_concept_name": "Red cell transketolase measurement",
+      "reasoning": "Transketolase bcs b1-vitentsyymiaktiivisuus (vitamin B1 dependent enzyme activity) ; measurement bcs value_deciles [0.85..0.98] are dimensionless activation ratios incompatible with available LOINC enzymatic activity/mass (10*3.U/kg) or serum U/L candidates ; in Red cell bcs erythrocyte transketolase is the standard B1 enzyme activity assay",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No LOINC [Ratio] concept for erythrocyte transketolase activation coefficient is in the candidate list, so a property-neutral SNOMED concept was chosen"
+        }
+      ]
+    },
+    {
+      "row_id": 10521,
+      "omop_concept_id": "649524",
+      "omop_concept_name": "Glutathione reductase [Measurement] in Red Blood Cells",
+      "reasoning": "Glutathione reductase bcs b2-vitentsyymiaktiivisuus (vitamin B2 dependent enzyme activity) ; [Measurement] bcs value_deciles [0.69..0.97] are dimensionless activation ratios incompatible with available in_target candidates in 10*3.U/L or 10*3.U/kg (note: chosen concept has in_target=FALSE) ; in Red Blood Cells bcs standard specimen for B2 glutathione reductase activation",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No in_target [Ratio] concept for erythrocyte glutathione reductase activation coefficient exists in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 10522,
+      "omop_concept_id": "3044011",
+      "omop_concept_name": "Niacin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Niacin bcs b3-vitamiini(niasiini) in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and value_deciles [0.06..0.21] ; in Serum or Plasma bcs no specimen stated in code but values 0.06-0.21 umol/l match serum/plasma niacin rather than whole blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006003",
+          "reason": "Nicotinamide [Moles/volume] in Serum or Plasma if the assay specifically measures nicotinamide rather than total niacin"
+        }
+      ]
+    },
+    {
+      "row_id": 10523,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The analyte is erythrocyte aspartate aminotransferase (B6-dependent enzyme activity), but value_deciles [0.43..0.78] show a dimensionless activation ratio whereas the only RBC AST candidate (3005435) has property [Enzymatic activity/volume] with target_unit U/L",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10524,
+      "omop_concept_id": "3045942",
+      "omop_concept_name": "Benzodiazepines [Presence] in Specimen",
+      "reasoning": "Benzodiazepines bcs bentsodiatsepiini in TEST_NAME ; [Presence] bcs POS 38%, NEG 62% in pos_neg_p ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000764",
+          "reason": "Benzodiazepines [Presence] in Urine if this standalone qualitative drug test is known to be performed exclusively on urine"
+        }
+      ]
+    },
+    {
+      "row_id": 10525,
+      "omop_concept_id": "3045942",
+      "omop_concept_name": "Benzodiazepines [Presence] in Specimen",
+      "reasoning": "Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and POS 22%, NEG 71% in pos_neg_p ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000764",
+          "reason": "Benzodiazepines [Presence] in Urine if this qualitative drug screen is exclusively urine"
+        }
+      ]
+    },
+    {
+      "row_id": 10526,
+      "omop_concept_id": "3035732",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine by Confirmatory method",
+      "reasoning": "Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs POS 71%, NEG 21% in pos_neg_p and value_missing_p 100 ; in Urine bcs no specimen stated in code, assumed urine as standard confirmatory specimen (no Specimen by Confirmatory method candidate exists) ; by Confirmatory method bcs varmistus in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045942",
+          "reason": "Specimen-unspecified Benzodiazepines [Presence] in Specimen, though it drops the confirmatory method"
+        }
+      ]
+    },
+    {
+      "row_id": 10527,
+      "omop_concept_id": "3045942",
+      "omop_concept_name": "Benzodiazepines [Presence] in Specimen",
+      "reasoning": "Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs kval in TEST_NAME and POS 29%, NEG 67% in pos_neg_p ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000764",
+          "reason": "Benzodiazepines [Presence] in Urine if this qualitative drug test is exclusively urine"
+        }
+      ]
+    },
+    {
+      "row_id": 10528,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs NEG 77% in pos_neg_p and value_missing_p 100 ; in Urine bcs no specimen stated in code, assumed urine as standard clinical drug test specimen since no method-free in Specimen candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529510",
+          "reason": "Buprenorphine [Presence] in Specimen by Screen method avoids assuming urine but adds an unstated Screen method"
+        }
+      ]
+    },
+    {
+      "row_id": 10529,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and POS 14%, NEG 78% in pos_neg_p ; in Urine bcs no specimen stated in code, assumed urine as standard specimen since no method-free in Specimen candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529510",
+          "reason": "Buprenorphine [Presence] in Specimen by Screen method avoids assuming urine but adds an unstated Screen method"
+        }
+      ]
+    },
+    {
+      "row_id": 10530,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs kval in TEST_NAME and POS 29%, NEG 68% in pos_neg_p ; in Urine bcs no specimen stated in code, assumed urine as standard specimen since no method-free in Specimen candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529510",
+          "reason": "Buprenorphine [Presence] in Specimen by Screen method avoids assuming urine but adds an unstated Screen method"
+        }
+      ]
+    },
+    {
+      "row_id": 10531,
+      "omop_concept_id": "3014603",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine by Confirmatory method",
+      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs POS 94% in pos_neg_p and value_missing_p 100 ; in Urine bcs no specimen stated in code, assumed urine as standard confirmatory drug specimen ; by Confirmatory method bcs varmistus in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235087",
+          "reason": "Buprenorphine [Presence] in Saliva (oral fluid) by Confirmatory method if confirmed in oral fluid rather than urine"
+        }
+      ]
+    },
+    {
+      "row_id": 10532,
+      "omop_concept_id": "3047074",
+      "omop_concept_name": "Bacteria [Presence] in Vaginal fluid by Wet preparation",
+      "reasoning": "Bacteria bcs bakt in fl-baktna and Bakteeri in analyte_meaning ; [Presence] bcs POS 81%, NEG 19% in pos_neg_p ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Wet preparation bcs na suffix and natiivivalmiste in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10533,
+      "omop_concept_id": "3052961",
+      "omop_concept_name": "Cannabinoids [Presence] in Specimen by Confirmatory method",
+      "reasoning": "Cannabinoids bcs kannabis in TEST_NAME ; [Presence] bcs POS 81% in pos_neg_p ; in Specimen bcs no specimen stated in code ; by Confirmatory method bcs varmistus in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014310",
+          "reason": "Cannabinoids [Presence] in Urine by Confirmatory method if this confirmation is performed exclusively on urine"
+        }
+      ]
+    },
+    {
+      "row_id": 10534,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-tc2 and LongName S -B12-vitamiini, transkobalamiini II:een sitoutunut ; [Moles/volume] bcs UNIT pmol/l, deciles [52.2..141], and ref_range [35,] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10535,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-tc2 and LongName S -B12-vitamiini, transkobalamiini II:een sitoutunut ; [Moles/volume] bcs ABOVE 96% in pos_neg_p (censored above upper limit) and ref_range [35,] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10536,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,aktiivinen (active B12) in TEST_NAME ; [Moles/volume] bcs UNIT pmol/l, deciles [58..211], and ref_range AF[50,] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10537,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,aktiivinen in TEST_NAME ; [Moles/volume] bcs value_deciles [64..140], ref_range [50,], and ABOVE 88% in pos_neg_p ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10538,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:eensit. in TEST_NAME ; [Moles/volume] bcs ABOVE 95% in pos_neg_p and ref_range [50,] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10539,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:eensitoutun in TEST_NAME ; [Moles/volume] bcs UNIT pmol/l, deciles [53..136], and ref_range AM[35,] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10540,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:eensitoutun in TEST_NAME ; [Moles/volume] bcs ABOVE 99% in pos_neg_p and ref_range [35,] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10541,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:eensitoutunut in TEST_NAME ; [Moles/volume] bcs value_deciles [58..203] and ref_range [38,] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10542,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:nsitoutunut in TEST_NAME ; [Moles/volume] bcs UNIT pmol/l, deciles [50.4..135], and ref_range AF[35,] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10543,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini,transkobalamiiniii:nsitoutunut in TEST_NAME ; [Moles/volume] bcs ref_range AF[35,] matching pmol/l cutoff for holotranscobalamin II ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10544,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini.aktiivinen in TEST_NAME ; [Moles/volume] bcs UNIT pmol/l, deciles [54..137], and ref_range [35,] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10545,
+      "omop_concept_id": "43054903",
+      "omop_concept_name": "Holo-transcobalamin II [Moles/volume] in Serum",
+      "reasoning": "Holo-transcobalamin II bcs b12-vitamiini.aktiivinen in TEST_NAME ; [Moles/volume] bcs ABOVE 99% in pos_neg_p and ref_range [35,] ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10546,
+      "omop_concept_id": "3004982",
+      "omop_concept_name": "Buprenorphine [Mass/volume] in Serum or Plasma",
+      "reasoning": "Buprenorphine bcs bupre and LongName S -Buprenorfiini ; [Mass/volume] bcs UNIT ug/l ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10547,
+      "omop_concept_id": "3004982",
+      "omop_concept_name": "Buprenorphine [Mass/volume] in Serum or Plasma",
+      "reasoning": "Buprenorphine bcs bupre and LongName S -Buprenorfiini ; [Mass/volume] bcs no -O qualitative suffix in code and 15% of records have numeric values (value_missing_p 84.96) ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Missing unit and value_deciles leaves some uncertainty on property (mass vs molar concentration), though ug/L is standard in Finland for S-Bupre"
+        }
+      ]
+    },
+    {
+      "row_id": 10548,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs bendi and LongName U -Bentsodiatsepiinit (kval) ; [Presence] bcs -o suffix (qualitative), UNIT estimate, and value_missing_p 100 ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10549,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs bendi and LongName U -Bentsodiatsepiinit (kval) ; [Presence] bcs -o suffix and POS 16%, NEG 80% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10550,
+      "omop_concept_id": "3035732",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine by Confirmatory method",
+      "reasoning": "Benzodiazepines bcs bendi and LongName U -Bentsodiatsepiinit, varmistus ; [Presence] bcs value_missing_p 100, N[78];A[129] in test_outcome, and POS 16%, NEG 9% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine ; by Confirmatory method bcs ct suffix and varmistus in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175388",
+          "reason": "Benzodiazepines panel - Urine by Confirmatory method if U-BendiCt acts as an order/panel for individual confirmatory metabolites"
+        }
+      ]
+    },
+    {
+      "row_id": 10551,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and POS 7%, NEG 85% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10552,
+      "omop_concept_id": "3000764",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
+      "reasoning": "Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs kvalitatiivinen in TEST_NAME and POS 8%, NEG 84% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10553,
+      "omop_concept_id": "3035732",
+      "omop_concept_name": "Benzodiazepines [Presence] in Urine by Confirmatory method",
+      "reasoning": "Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs POS 72%, NEG 18% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine ; by Confirmatory method bcs varmistus in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10554,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs bupre and LongName U -Buprenorfiini (kval) ; [Presence] bcs -o suffix, UNIT estimate, and value_missing_p 100 ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10555,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs bupre and LongName U -Buprenorfiini (kval) ; [Presence] bcs -o suffix and POS 16%, NEG 80% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10556,
+      "omop_concept_id": "3014603",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine by Confirmatory method",
+      "reasoning": "Buprenorphine bcs bupre and LongName U -Buprenorfiini, varmistus ; [Presence] bcs value_missing_p 100, N[100];A[82] in test_outcome, and POS 15%, NEG 2% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine ; by Confirmatory method bcs ct suffix and varmistus in LongName",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10557,
+      "omop_concept_id": "3007463",
+      "omop_concept_name": "Buprenorphine [Presence] in Urine",
+      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and POS 3%, NEG 92% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10558,
+      "omop_concept_id": "3014310",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine by Confirmatory method",
+      "reasoning": "Cannabinoids bcs canna and LongName U -Kannabis, varmistus ; [Presence] bcs value_missing_p 100, N[28];A[33] in test_outcome, and POS 15%, NEG 5% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine ; by Confirmatory method bcs ct suffix and varmistus in LongName",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10559,
+      "omop_concept_id": "3013830",
+      "omop_concept_name": "Methadone [Presence] in Urine by Confirmatory method",
+      "reasoning": "Methadone bcs metad and LongName U -Metadoni, varmistus ; [Presence] bcs value_missing_p 100, N[46];A[45] in test_outcome, and POS 17%, NEG 48% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine ; by Confirmatory method bcs ct suffix and varmistus in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092282",
+          "reason": "Methadone Confirmatory panel - Urine if U-MetadCt serves as a panel order for methadone and EDDP"
+        }
+      ]
+    },
+    {
+      "row_id": 10560,
+      "omop_concept_id": "3023562",
+      "omop_concept_name": "Opiates [Presence] in Urine by Confirmatory method",
+      "reasoning": "Opiates bcs opiaa and LongName U -Opiaatit, varmistus ; [Presence] bcs value_missing_p 100, N[17];A[13] in test_outcome, and POS 21%, NEG 20% in pos_neg_p ; in Urine bcs u- prefix and prefix_meaning Urine ; by Confirmatory method bcs ct suffix and varmistus in LongName",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 245, 42 of 43 rows could be mapped: the 12 `s-b12-tc2` / active B12 variants (`10534`–`10545`) mapped cleanly to `43054903` (`Holo-transcobalamin II [Moles/volume] in Serum`), `fl-baktna` (`10532`), `s-bupre` (`10546`–`10547`), `b3-vitamiini(niasiini)` (`10522`), the fungal native prep codes (`10518`–`10519`), and the urine/unspecified drug screens and confirmations (`10524`–`10531`, `10533`, `10548`–`10560`) all had fitting candidates. Two nuances stand out:\n\n1. **Missing `[Ratio]` concepts for B-vitamin erythrocyte enzyme activation assays (`10520`, `10521`, `10523`):** All three report dimensionless basal/stimulated activity ratios (`0.43`–`0.98`), yet the candidate list lacked any LOINC `[Ratio]` or activation coefficient concepts for RBC transketolase, glutathione reductase, or AST. Row `10520` could use a property-neutral `in_target` SNOMED concept (`4196840`), row `10521` fell back to an out-of-target LOINC `[Measurement]` concept (`649524`, `in_target = FALSE`), and row `10523` (`b6-vitentsyymiaktiivisuus`) had to be left unmapped because the only RBC AST candidate (`3005435`) enforces `target_unit = U/L`.\n2. **Earlier pass guesses assuming Urine for specimen-less drug codes:** For `bentsodiatsepiini`/`bentsodiatsepiinit(kval)` (`10524`, `10525`, `10527`) and `kannabis,varmistus` (`10533`), the guess assumed `in Urine` even though the code omitted `u-`; the pooled candidate table actually offered exact `in Specimen` concepts (`3045942`, `3052961`). Conversely, for `bentsodiatsepiinit,varmistus` (`10526`) and the specimen-less `buprenorfiini` rows (`10528`–`10531`), no matching `in Specimen` concept (without an unstated `by Screen method`) was available, requiring a fallback to `in Urine` with `medium` certainty."
+}

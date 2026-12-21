@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,46 +158,38 @@ Here is group 13 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 494 | -hhpvgt |  |  | 2797 | 1716 | 100% | name | 100 |  |  | N[424] |  |  |  |  |  |
-| 495 | -hhpvty |  |  | 2794 | 1716 | 100% | name | 100 |  |  | N[423] |  |  |  |  |  |
-| 496 | -hpv16 |  |  | 1010 | 990 | 100% | name | 100 |  |  |  | POS 2%, NEG 98% |  |  |  |  |
-| 497 | -hpv18 |  |  | 1010 | 990 | 100% | name | 100 |  |  |  | POS <1%, NEG 99% |  |  |  |  |
-| 498 | -hpvohr |  |  | 1008 | 988 | 100% | name | 100 |  |  |  | POS 12%, NEG 88% |  |  |  |  |
-| 499 | -hpvpapa |  |  | 1052 | 1008 | 100% | name | 100 |  |  |  | POS 2%, NEG 10% |  |  |  |  |
-| 500 | -hvag |  |  | 676 | 527 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 501 | b-ghb-a1c | % | % | 87835 | 51513 | 86% | name+unit+values | 0 | [5.2, 5.4, 5.6, 5.7, 5.9, 6.1, 6.5, 7.1, 8.1] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[4553];A[25252];H[7752] |  |  |  | Blood |  |
-| 502 | b-ghb-a1c | mmol/mol | mmol/mol | 2333 | 1030 | 2% | name+unit+values | 0 | [37, 40, 42, 44, 46, 49, 52, 59, 68] | AF[20,42] AM[20,42] | A[1406] |  |  |  | Blood |  |
-| 503 | b-ghb-a1c |  |  | 11369 | 4261 | 11% | name | 100 |  | AF[4,6] AM[4,6] MF[4,6] | N[9] |  |  |  | Blood |  |
-| 504 | b-ghb-a1c,tk |  | % | 5305 | 2244 | 100% | name+unit+values | 0.17 | [5.4, 5.8, 6.2, 6.6, 7, 7.5, 7.9, 8.4, 9.3] |  |  |  |  |  | Blood |  |
-| 505 | b-ghba1c | % | % | 3604 | 2424 | 99% | name+unit+values | 0 | [5.4, 5.6, 5.7, 5.9, 6.1, 6.4, 6.8, 7.4, 8.3] | AF[4,6] AM[4,6] | N[82];A[1926] |  |  |  | Blood |  |
-| 506 | b-ghba1c/ | % | % | 566 | 179 | 98% | name+unit+values | 0.35 | [5.6, 5.8, 6, 6.2, 6.4, 6.6, 6.8, 7.2, 7.7] | AF[4,6] AM[4,6] | N[192];H[374] |  |  |  | Blood |  |
-| 507 | b-ghba1c/p | % | % | 506 | 221 | 70% | name+unit+values | 0 | [5.9, 6.3, 6.6, 6.9, 7.1, 7.4, 7.9, 8.3, 9.4] | AF[4,6] AM[4,6] | N[69];H[437] |  |  |  | Blood |  |
-| 508 | b-ghba1c/pika | % | % | 719 | 356 | 84% | name+unit+values | 0.14 | [5.7, 6, 6.3, 6.5, 6.8, 7.2, 7.5, 8, 8.8] | AF[4,6] AM[4,6] | N[151];H[568] |  |  |  | Blood |  |
-| 509 | b-ghba1cp | % | % | 4865 | 1186 | 100% | name+unit+values | 0 | [6, 6.3, 6.6, 6.9, 7.2, 7.4, 7.8, 8.2, 8.9] | AF[4,6] AM[4,6] | N[92];A[401] |  |  |  | Blood |  |
-| 510 | b-hba1c,t |  |  | 10329 | 2049 | 100% | name+values | 49.2 | [33, 40, 43, 47, 52, 57, 62, 68, 78] |  |  |  |  |  | Blood |  |
-| 511 | b-hba1c,tk |  | mmol/mol | 7907 | 2703 | 100% | name+unit+values | 17.88 | [36, 39, 43, 48, 52, 57, 61, 67, 76] |  |  |  |  |  | Blood |  |
-| 512 | b-hba1c-p | mmol/mol | mmol/mol | 867 | 332 | 81% | name+unit+values | 0.35 | [44, 50, 54, 58, 62, 66, 70, 75, 84] | AF[20,39] AM[20,39] | N[8];A[640];H[156] |  |  |  | Blood | Upright (standing) |
-| 513 | b-hba1c/p | mmol/mol | mmol/mol | 568 | 179 | 35% | name+unit+values | 0.18 | [38, 40, 42, 44, 46, 49, 51, 55, 61] | AF[20,42] AM[20,42] | H[373] |  |  |  | Blood |  |
-| 514 | b-hba1c/p |  |  | 1078 | 392 | 65% | name | 99.07 |  | AM[20,42] | H[10] |  |  |  | Blood |  |
-| 515 | b-hba1c/pi |  |  | 1181 | 425 | 100% | name+values | 16.6 | [40, 44, 47, 51, 53, 57, 61, 66, 76] | AF[20,42] AM[20,42] |  |  |  |  | Blood |  |
-| 516 | b-hba1c/pika |  |  | 1323 | 624 | 73% | name+values | 26.68 | [39, 42, 46, 49, 52, 56, 60, 65, 74] | AF[20,42] AM[20,42] |  |  |  |  | Blood |  |
-| 517 | b-hba1cp | % | % | 1574 | 701 | 10% | name+unit+values | 0.19 | [5.8, 6, 6.2, 6.5, 6.7, 7, 7.3, 7.8, 8.4] | AM[4,6] | N[344];A[1223] |  |  |  | Blood |  |
-| 518 | b-hba1cp | mmol/mol | mmol/mol | 13765 | 2170 | 89% | name+unit+values | 0.02 | [41, 44, 47, 50, 53, 56, 60, 64, 72] | AF[20,42] AM[20,42] | N[996];A[7413];H[27] |  |  |  | Blood |  |
-| 519 | b-hba1cpi | mmol/mol | mmol/mol | 1300 | 307 | 100% | name+unit+values | 0 | [38, 41, 43, 45, 48, 51, 55, 61, 70] |  | H[6] |  |  |  | Blood |  |
-| 520 | b-vthba1c | mmol/mol | mmol/mol | 1184 | 346 | 99% | name+unit+values | 0.08 | [46, 51, 54, 56, 58, 61, 64, 69, 77] | AM[20,42] | A[1107] |  |  |  | Blood |  |
-| 521 | fl-hiivana |  |  | 569 | 447 | 100% | name | 100 |  |  | A[21] | POS 14%, NEG 85% |  |  | Vaginal discharge |  |
-| 522 | fl-hiivavi |  |  | 7555 | 5549 | 100% | name | 100 |  |  | N[1403];A[1091] |  |  |  | Vaginal discharge |  |
-| 523 | hba1c-pika |  | mmol/mol | 1446 | 214 | 100% | name+unit+values | 0.55 | [41, 44, 46, 49, 51, 55, 58, 65, 72] |  | N[106] |  |  |  |  |  |
-| 524 | hba1cpika |  |  | 743 | 424 | 54% | name+values | 9.29 | [33, 42, 45, 49, 52, 56, 61, 65, 74] |  |  |  |  |  |  |  |
-| 525 | hoihba1c |  |  | 652 | 309 | 100% | name+values | 0.15 | [45, 50, 53, 56, 59, 63, 68, 73, 80] |  |  |  |  |  |  |  |
-| 526 | hpvpapa |  |  | 1355 | 1251 | 100% | name | 100 |  |  |  | POS 2%, NEG 9% |  |  |  |  |
-| 527 | li-hhvnh2 |  |  | 845 | 798 | 100% | name | 100 |  |  | N[161] |  |  |  | Cerebrospinal fluid |  |
-| 528 | p-hcvnhjt |  |  | 899 | 672 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Plasma |  |
-| 529 | s-havtot |  |  | 3887 | 3646 | 100% | name | 100 |  |  | N[1394];A[417] | POS 57%, NEG 43% |  |  | Serum |  |
-| 530 | s-hbvpak |  |  | 26061 | 18466 | 100% | name | 100 |  |  | N[10662] |  |  |  | Serum |  |
-| 531 | s-hbvtut |  |  | 509 | 449 | 100% | name | 100 |  |  |  | NEG 39% |  |  | Serum |  |
-| 532 | s-hcvagab |  |  | 2974 | 2471 | 100% | name | 100 |  |  | N[8];A[8] | POS 3%, NEG 95% |  |  | Serum |  |
-| 533 | s-hevabg |  |  | 3728 | 3469 | 99% | name | 99.28 |  |  | N[834];A[33] | POS 9%, NEG 87% |  |  | Serum |  |
-| 534 | s-hevabm |  |  | 3741 | 3482 | 100% | name | 99.79 |  |  | N[822];A[27] | POS 2%, NEG 93%, BELOW <1% |  |  | Serum |  |
-| 535 | s-hivagabt |  |  | 683 | 514 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 584 | pt-nohuume |  |  | 128 | 97 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 585 | u-huum-10 |  |  | 109 | 6 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 586 | u-huum-10,amp |  |  | 413 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 587 | u-huum-10,bup |  |  | 411 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 588 | u-huum-10,bzd |  |  | 409 | 13 | 100% | name | 100 |  |  |  | NEG 64% |  |  | Urine |  |
+| 589 | u-huum-10,coc |  |  | 409 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 590 | u-huum-10,mdma |  |  | 407 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 591 | u-huum-10,met |  |  | 405 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 592 | u-huum-10,mtd |  |  | 404 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 593 | u-huum-10,opi |  |  | 399 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 594 | u-huum-10,ph |  |  | 394 | 13 | 100% | name | 2.54 |  |  |  |  |  |  | Urine |  |
+| 595 | u-huum-10,thc |  |  | 397 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 596 | u-huum-10,tml |  |  | 395 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 597 | u-huum-7,amp |  |  | 325 | 6 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 598 | u-huum-7,bup |  |  | 325 | 6 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 599 | u-huum-7,bzd |  |  | 325 | 6 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 600 | u-huum-7,coc |  |  | 325 | 6 | 100% | name | 100 |  |  |  | NEG 100% |  |  | Urine |  |
+| 601 | u-huum-7,met |  |  | 325 | 6 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 602 | u-huum-7,opi |  |  | 325 | 6 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 603 | u-huum-7,ph |  |  | 325 | 6 | 100% | name | 3.08 |  |  |  |  |  |  | Urine |  |
+| 604 | u-huum-7,thc |  |  | 325 | 6 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 605 | u-huum-ct |  |  | 1657 | 230 | 100% | name | 100 |  |  |  |  |  |  | Urine | Confirmation, confirmatory test |
+| 606 | u-huum-op |  |  | 163 | 107 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 607 | u-huum-ps |  |  | 162 | 148 | 100% | name | 100 |  |  | N[15] |  |  |  | Urine | Basic screening |
+| 608 | u-huum-su |  |  | 1135 | 132 | 100% | name | 100 |  |  | N[381] |  |  |  | Urine |  |
+| 609 | u-huum4a |  |  | 118 | 113 | 100% | name | 100 |  |  |  | NEG 92% |  |  | Urine |  |
+| 610 | u-huum5b |  |  | 128 | 123 | 100% | name | 100 |  |  |  | NEG 90% |  |  | Urine |  |
+| 611 | u-huum6a |  |  | 241 | 235 | 100% | name | 100 |  |  |  | NEG 97% |  |  | Urine |  |
+| 612 | u-huume-5b |  |  | 172 | 163 | 100% | name | 100 |  |  |  | NEG 95% |  |  | Urine |  |
+| 613 | u-huume-6a |  |  | 115 | 106 | 100% | name | 100 |  |  | N[6] | NEG 90% |  |  | Urine |  |
+| 614 | u-huume-o |  |  | 425 | 198 | 100% | name | 100 |  |  | A[259] |  |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 615 | u-huume-vt |  |  | 123 | 53 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 616 | u-huumoct |  |  | 1578 | 862 | 100% | name | 100 |  |  | N[761] |  |  |  | Urine |  |
+| 617 | u-huumtof |  |  | 2561 | 691 | 100% | name | 100 |  |  | N[232] | NEG 23% |  |  | Urine |  |
 

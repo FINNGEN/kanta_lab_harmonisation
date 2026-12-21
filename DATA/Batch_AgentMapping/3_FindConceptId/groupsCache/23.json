@@ -1,498 +1,426 @@
 {
   "rows": [
     {
-      "row_id": 919,
-      "omop_concept_id": "3016502",
-      "omop_concept_name": "Oxygen saturation in Arterial blood",
-      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) and values 94.1-100 with ref range 94-98 ; % bcs UNIT % ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 920,
-      "omop_concept_id": "3002173",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
-      "reasoning": "Hemoglobin bcs hb analyte_meaning Hemoglobiini ; [Mass/volume] bcs UNIT g/l and values 87-140 with ref ranges 117-155 and 134-167 ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 921,
-      "omop_concept_id": "3002173",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
-      "reasoning": "Hemoglobin bcs hb analyte_meaning Hemoglobiini ; [Mass/volume] bcs ref ranges 117-155 and 134-167 indicating g/l despite missing UNIT and values ; in Arterial blood bcs ab- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 922,
-      "omop_concept_id": "3006217",
-      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Arterial blood",
-      "reasoning": "Methemoglobin/Hemoglobin.total bcs hb-met analyte_meaning Methemoglobiini ; % fraction bcs UNIT % and values 0.1-1.1 with ref range 0-2 ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 923,
-      "omop_concept_id": "3006217",
-      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Arterial blood",
-      "reasoning": "Methemoglobin/Hemoglobin.total bcs hb-met analyte_meaning Methemoglobiini ; % fraction bcs ref ranges 0-1.5 and 0-2 with BELOW 13% and positive deciles up to 0.9 (negative deciles are instrument noise near zero) ; in Arterial blood bcs ab- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 924,
-      "omop_concept_id": "42869594",
-      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood",
-      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs hbo2 LongName aB-Oksihemoglobiini ; [Pure mass fraction] bcs UNIT % and values 90.7-98 with ref range 94-98 ; in Arterial blood bcs ab- prefix",
+      "row_id": 1075,
+      "omop_concept_id": "3029984",
+      "omop_concept_name": "BRCA1+BRCA2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "BRCA1+BRCA2 gene targeted mutation analysis bcs brcamut ; nominal/qualitative molecular analysis bcs value_missing_p 100 and N[30] ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs mut (mutation analysis)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Fractional oxyhemoglobin in Arterial blood (analogous to 3019230 for venous blood) is missing from candidates, and 42869594 has an empty target_unit which could expect a 0-1 fraction rather than %"
+          "omop_concept_id": "36660362",
+          "reason": "Could be right if b-brcamut performs full sequencing plus deletion/duplication analysis rather than targeted mutation analysis."
+        },
+        {
+          "omop_concept_id": "40762134",
+          "reason": "Could be right if the code reports the nominal list of mutations tested for rather than the analysis result."
         }
       ]
     },
     {
-      "row_id": 925,
-      "omop_concept_id": "3016502",
-      "omop_concept_name": "Oxygen saturation in Arterial blood",
-      "reasoning": "Oxygen saturation bcs hbo2sat LongName aB-Happikyllästeisyys (hemoglobiini) ; % bcs UNIT % and values 92-99.6 with ref ranges 94-100 ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 926,
-      "omop_concept_id": "3016502",
-      "omop_concept_name": "Oxygen saturation in Arterial blood",
-      "reasoning": "Oxygen saturation bcs hbo2sat LongName aB-Happikyllästeisyys (hemoglobiini) ; % bcs values 79.8-99 with ref range 91.9-98.5 and ABOVE 9% ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 927,
-      "omop_concept_id": "3002173",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini ; [Mass/volume] bcs UNIT g/l and values 88-144 with ref ranges 117-155 and 134-167 ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 928,
-      "omop_concept_id": "3006217",
-      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Arterial blood",
-      "reasoning": "Methemoglobin/Hemoglobin.total bcs methemoglobiini ; % fraction bcs UNIT % and values 0.2-1 with ref range 0-1 ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 929,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb LongName B -Hemoglobiini ; [Mass/volume] bcs values 106-152 matching g/l while UNIT e9/l (0% unit_share) is contradicted by the values and distrusted ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 930,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb LongName B -Hemoglobiini ; [Mass/volume] bcs UNIT g/l and values 99-152 with ref ranges 117-155 and 134-167 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 931,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb LongName B -Hemoglobiini ; [Mass/volume] bcs ref ranges 117-155 and 134-167 indicating g/l despite missing UNIT and values ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 932,
-      "omop_concept_id": "3007930",
-      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
-      "reasoning": "Methemoglobin/Hemoglobin.total bcs hb-met LongName B -Methemoglobiini ; % fraction bcs UNIT % and values 0.4-1.5 with ref range <=3 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 933,
-      "omop_concept_id": "3007930",
-      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
-      "reasoning": "Methemoglobin/Hemoglobin.total bcs hb-met LongName B -Methemoglobiini ; % fraction bcs ref range <=3 and upper deciles 0.5-0.8 (negative deciles are analyzer zero-offset noise) ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 934,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini ; [Mass/volume] bcs UNIT g/l and values 103-153 with ref ranges 117-155 and 134-167 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 935,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini ; [Mass/volume] bcs ref ranges 117-155 and 134-167 indicating g/l despite missing UNIT and values ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 936,
-      "omop_concept_id": "3006184",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
-      "reasoning": "Hemoglobin bcs hb analyte_meaning Hemoglobiini ; [Mass/volume] bcs UNIT g/l and values 97-157 with ref ranges 125-160 and 114-145 ; in Capillary blood bcs cb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 937,
-      "omop_concept_id": "3006184",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
-      "reasoning": "Hemoglobin bcs hb analyte_meaning Hemoglobiini ; [Mass/volume] bcs standard Finnish SI reporting in g/l for Hb (no unit or values in row) ; in Capillary blood bcs cb- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 938,
-      "omop_concept_id": "3021901",
-      "omop_concept_name": "Oxygen saturation in Capillary blood",
-      "reasoning": "Oxygen saturation bcs hbo2sat LongName cB-Happikyllästeisyys (hemoglobiini) ; % bcs UNIT % and values 81.5-96.6 with ref ranges 95-100 ; in Capillary blood bcs cb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 939,
-      "omop_concept_id": "3021901",
-      "omop_concept_name": "Oxygen saturation in Capillary blood",
-      "reasoning": "Oxygen saturation bcs hbo2sat LongName cB-Happikyllästeisyys (hemoglobiini) ; % bcs values 81-95.7 and ref ranges 95-100 ; in Capillary blood bcs cb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 940,
-      "omop_concept_id": "3052615",
-      "omop_concept_name": "Alpha-1-Microglobulin [Mass/time] in 24 hour Urine",
-      "reasoning": "Alpha-1-Microglobulin bcs a1miglo LongName cU-Alfa-1-mikroglobuliini ; [Mass/time] bcs UNIT ug/min and values 9-90 with ref range 0-7 ; in 24 hour Urine bcs cu- Collected urine prefix (closest timed urine concept available in candidates)",
+      "row_id": 1076,
+      "omop_concept_id": "1616323",
+      "omop_concept_name": "Hereditary breast and gynecologic cancer multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Hereditary breast and gynecologic cancer multigene analysis bcs brovmut (breast and ovarian cancer mutations) ; multigene analysis bcs mut panel in germline Blood ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs mut",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "cU denotes a timed urine collection (keräysvirtsa, e.g. overnight) without specifying 24 hours; no generic Alpha-1-Microglobulin [Mass/time] in Urine concept is in the candidate list"
+          "omop_concept_id": "1616537",
+          "reason": "Could be right if the panel covers broader hereditary cancer syndromes beyond breast and gynecologic cancers."
         }
       ]
     },
     {
-      "row_id": 941,
-      "omop_concept_id": "3052615",
-      "omop_concept_name": "Alpha-1-Microglobulin [Mass/time] in 24 hour Urine",
-      "reasoning": "Alpha-1-Microglobulin bcs a1miglo LongName cU-Alfa-1-mikroglobuliini ; [Mass/time] bcs cU collected urine coding for timed excretion rate and BELOW 11% confirming quantitative scale (no unit or values in row) ; in 24 hour Urine bcs cu- Collected urine prefix",
+      "row_id": 1077,
+      "omop_concept_id": "3033236",
+      "omop_concept_name": "Creatine kinase.MB [Mass/volume] in Blood",
+      "reasoning": "Creatine kinase.MB bcs ckmbm ; [Mass/volume] bcs m (mass) and deciles 1.1-4.5 with BELOW 34% matching ug/L ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1078,
+      "omop_concept_id": "1092197",
+      "omop_concept_name": "Hereditary nonpolyposis colorectal cancer multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Hereditary nonpolyposis colorectal cancer multigene analysis bcs crcmut in Blood (colorectal cancer germline panel) ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs mut",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3052318",
-          "reason": "Could be [Mass/volume] in Urine if this source system used cU- for concentration rather than excretion rate"
+          "omop_concept_id": "1616537",
+          "reason": "Could be right if b-crcmut includes polyposis or other hereditary cancer genes beyond nonpolyposis colorectal cancer."
         },
         {
-          "omop_concept_id": "1988513",
-          "reason": "Could be [Mass/volume] in 24 hour Urine if concentration in collected urine was reported"
+          "omop_concept_id": "645830",
+          "reason": "Out-of-target concept covering hereditary gastrointestinal cancer multigene analysis more broadly."
         }
       ]
     },
     {
-      "row_id": 942,
-      "omop_concept_id": "3024928",
-      "omop_concept_name": "Oxygen saturation in Venous blood",
-      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; % bcs UNIT % and values 25.7-88.3 with ref range 65-80 ; in Venous blood bcs laskimoveri in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 943,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb analyte_meaning Hemoglobiini ; [Mass/volume] bcs values 102-149 matching g/l ; in Blood bcs standard clinical specimen for plain Hb values 102-149 g/l (no specimen stated in code)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 944,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini ; [Mass/volume] bcs UNIT g/l and values 122-154 with ref ranges 117-155 and 134-167 ; in Blood bcs standard whole blood Hb ref ranges (no specimen stated in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 945,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c ; in Blood bcs standard HbA1c specimen (no specimen stated in code) ; by IFCC protocol bcs values 46-78 match mmol/mol IFCC units rather than %",
+      "row_id": 1079,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs cya ; [Mass/volume] bcs UNIT ug/l and deciles 88-337 ; in Blood bcs prefix b- ; no method bcs mit meaning is ambiguous (measurement or immunoassay)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3004410",
-          "reason": "Plain Hemoglobin A1c/Hemoglobin.total in Blood without explicit IFCC method qualifier, though 40762352 is the specific LOINC concept for IFCC mmol/mol values"
+          "omop_concept_id": "3013480",
+          "reason": "Could be right if -mit denotes an immunoassay method (such as EMIT) rather than generic measurement."
+        },
+        {
+          "omop_concept_id": "3020219",
+          "reason": "Could be right if -mit indicates an assay measuring cyclosporine plus metabolites, consistent with higher deciles."
         }
       ]
     },
     {
-      "row_id": 946,
-      "omop_concept_id": "3007930",
-      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
-      "reasoning": "Methemoglobin/Hemoglobin.total bcs methemoglobiini ; % fraction bcs UNIT % and values 0.3-1.2 with ref range <=2 ; in Blood bcs veri in TEST_NAME",
+      "row_id": 1080,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs cya ; [Mass/volume] bcs UNIT ug/l and deciles 59-270 ; in Blood bcs prefix b- ; by LC/MS/MS bcs suffix -ms",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 947,
-      "omop_concept_id": "3012336",
-      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Haptoglobin bcs haptog analyte_meaning Haptoglobiini ; [Mass/volume] bcs UNIT g/l and values 0.43-2.67 with ref range 0.29-2 ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 948,
-      "omop_concept_id": "3012336",
-      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Haptoglobin bcs haptog analyte_meaning Haptoglobiini ; [Mass/volume] bcs ref range 0.29-2 matching g/l and ABOVE 10%, BELOW 88% despite missing UNIT and values ; in Serum or Plasma bcs p- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 949,
-      "omop_concept_id": "3012336",
-      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Haptoglobin bcs haptoglobiini ; [Mass/volume] bcs UNIT g/l and values 0.5-2.9 with ref range 0.3-2 ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 950,
-      "omop_concept_id": "3022493",
-      "omop_concept_name": "Free Hemoglobin [Mass/volume] in Plasma",
-      "reasoning": "Free Hemoglobin bcs hb LongName P -Hemoglobiini measured in cell-free plasma ; [Mass/volume] bcs UNIT mg/l and values 31-133 with ref range <=50 ; in Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 951,
-      "omop_concept_id": "3022493",
-      "omop_concept_name": "Free Hemoglobin [Mass/volume] in Plasma",
-      "reasoning": "Free Hemoglobin bcs hb LongName P -Hemoglobiini measured in cell-free plasma ; [Mass/volume] bcs values 58-159 and ref range 10-50 matching mg/l ; in Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 952,
-      "omop_concept_id": "3005895",
-      "omop_concept_name": "Myoglobin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Myoglobin bcs myogl LongName P -Myoglobiini ; [Mass/volume] bcs UNIT ug/l and values 35-1848 with ref ranges 0-50 and 0-70 ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 953,
-      "omop_concept_id": "3005895",
-      "omop_concept_name": "Myoglobin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Myoglobin bcs myogl LongName P -Myoglobiini ; [Mass/volume] bcs values 34-929 and ref ranges 25-58 and 28-72 matching ug/l ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 954,
-      "omop_concept_id": "3005895",
-      "omop_concept_name": "Myoglobin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Myoglobin bcs myoglobiini ; [Mass/volume] bcs UNIT ug/l and values 38-2086 ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 955,
-      "omop_concept_id": "3013201",
-      "omop_concept_name": "Beta-2-Microglobulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Beta-2-Microglobulin bcs b2miglo LongName S -Beeta-2-mikroglobuliini ; [Mass/volume] bcs UNIT mg/l and values 1.6-6.5 with ref range 0.8-2.2 ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 956,
-      "omop_concept_id": "3012336",
-      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Haptoglobin bcs haptog LongName S -Haptoglobiini ; [Mass/volume] bcs UNIT g/l and values 0.48-2.7 with ref range 0.3-2 ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 957,
-      "omop_concept_id": "3012336",
-      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Haptoglobin bcs haptog LongName S -Haptoglobiini ; [Mass/volume] bcs ref range 0.29-2 matching g/l and ABOVE 3%, BELOW 84% despite missing UNIT and values ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 958,
-      "omop_concept_id": "3021322",
-      "omop_concept_name": "Cryoglobulin [Presence] in Serum",
-      "reasoning": "Cryoglobulin bcs kryog LongName S -Kryoglobuliini ; [Presence] bcs pos_neg_p NEG 95% ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 959,
-      "omop_concept_id": "3021322",
-      "omop_concept_name": "Cryoglobulin [Presence] in Serum",
-      "reasoning": "Cryoglobulin bcs kryog LongName S -Kryoglobuliini (kval) ; [Presence] bcs -o qualitative suffix and pos_neg_p POS 2%, NEG 93% ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 960,
-      "omop_concept_id": "3005895",
-      "omop_concept_name": "Myoglobin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Myoglobin bcs myogl LongName S -Myoglobiini ; [Mass/volume] bcs UNIT ug/l and values 43-5510 with ref ranges 19-55 and 23-65 ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 961,
-      "omop_concept_id": "3036535",
-      "omop_concept_name": "Thyroglobulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Thyroglobulin bcs tygl LongName S -Tyreoglobuliini ; [Mass/volume] bcs UNIT ug/l and values 0.3-75.7 with ref range 0-55 ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 962,
-      "omop_concept_id": "3036535",
-      "omop_concept_name": "Thyroglobulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Thyroglobulin bcs tygl LongName S -Tyreoglobuliini ; [Mass/volume] bcs values 0.2-45.4 with ref range 0-55 matching ug/l and BELOW 92% ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 963,
-      "omop_concept_id": "3052318",
-      "omop_concept_name": "Alpha-1-Microglobulin [Mass/volume] in Urine",
-      "reasoning": "Alpha-1-Microglobulin bcs a1miglo LongName U -Alfa-1-mikroglobuliini, kertavirtsa ; [Mass/volume] bcs UNIT mg/l and values 6.9-69.8 with ref range 0-8 ; in Urine bcs u- prefix and kertavirtsa",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 964,
-      "omop_concept_id": "3052318",
-      "omop_concept_name": "Alpha-1-Microglobulin [Mass/volume] in Urine",
-      "reasoning": "Alpha-1-Microglobulin bcs a1miglo LongName U -Alfa-1-mikroglobuliini, kertavirtsa ; [Mass/volume] bcs BELOW 72% confirming quantitative scale and standard Finnish mg/l for spot urine (no unit or values in row) ; in Urine bcs u- prefix and kertavirtsa",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 965,
-      "omop_concept_id": "3024966",
-      "omop_concept_name": "Hemoglobin.gastrointestinal [Mass/mass] in Stool",
-      "reasoning": "Hemoglobin.gastrointestinal bcs hemoglobiini in ulosteenhemoglobiini ; [Mass/mass] bcs ABOVE 2%, BELOW 90% confirming quantitative censored scale and standard FIT ug/g reporting (no unit or values in row) ; in Stool bcs ulosteen (feces) in TEST_NAME",
+      "row_id": 1081,
+      "omop_concept_id": "40758926",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood by LC/MS/MS",
+      "reasoning": "cycloSPORINE bcs cya ; [Mass/volume] bcs BELOW 85% confirms quantitative reporting and ug/L is standard in Finnish labs ; in Blood bcs prefix b- ; by LC/MS/MS bcs suffix -ms",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40761554",
-          "reason": "Could be Hemoglobin.gastrointestinal.lower [Mass/volume] in Stool by Immunoassay (ug/L) if the local lab reported quantitative FIT in ug/L rather than ug/g"
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles are present on this row to directly confirm mass concentration over molar concentration."
         }
       ]
     },
     {
-      "row_id": 966,
-      "omop_concept_id": "3024928",
-      "omop_concept_name": "Oxygen saturation in Venous blood",
-      "reasoning": "Oxygen saturation bcs happikyllästeisyys(hemoglobiini) ; % bcs UNIT % and values 23-87 with ref range 65-80 ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 967,
-      "omop_concept_id": "3004119",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
-      "reasoning": "Hemoglobin bcs hb analyte_meaning Hemoglobiini ; [Mass/volume] bcs UNIT g/l and values 89-152 with ref ranges 117-155 and 134-167 ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 968,
-      "omop_concept_id": "3004119",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
-      "reasoning": "Hemoglobin bcs hb analyte_meaning Hemoglobiini ; [Mass/volume] bcs values 113-154 and ref ranges 117-155 and 134-167 matching g/l ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 969,
-      "omop_concept_id": "3024889",
-      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Venous blood",
-      "reasoning": "Methemoglobin/Hemoglobin.total bcs hb-met analyte_meaning Methemoglobiini ; % fraction bcs UNIT % and values 0.2-1.1 with ref range 0-2 ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 970,
-      "omop_concept_id": "3019230",
-      "omop_concept_name": "Fractional oxyhemoglobin in Venous blood",
-      "reasoning": "Fractional oxyhemoglobin bcs hbo2 LongName vB-Oksihemoglobiini (FO2Hb) ; % fraction bcs UNIT % and values 41-94 with ref range 64-80 ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 971,
-      "omop_concept_id": "3024928",
-      "omop_concept_name": "Oxygen saturation in Venous blood",
-      "reasoning": "Oxygen saturation bcs hbo2sat LongName vB-Happikyllästeisyys (hemoglobiini) ; % bcs UNIT % and values 27.2-89.6 with ref range 65-80 ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 972,
-      "omop_concept_id": "3024928",
-      "omop_concept_name": "Oxygen saturation in Venous blood",
-      "reasoning": "Oxygen saturation bcs hbo2sat LongName vB-Happikyllästeisyys (hemoglobiini) ; % bcs values 32.9-92.5 and ref range 65-80 ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 973,
-      "omop_concept_id": "3004119",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini ; [Mass/volume] bcs UNIT g/l and values 89-150 with ref range 134-167 ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 974,
-      "omop_concept_id": "3024889",
-      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Venous blood",
-      "reasoning": "Methemoglobin/Hemoglobin.total bcs methemoglobiini ; % fraction bcs UNIT % and values 0.3-1 with ref range 0-1 ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 975,
-      "omop_concept_id": "1616373",
-      "omop_concept_name": "Oxygen saturation in Central venous blood",
-      "reasoning": "Oxygen saturation bcs hbo2sat analyte_meaning Happikyllästeisyys (hemoglobiini) ; % bcs UNIT % and values 58-84 with ref range 70-80 ; in Central venous blood bcs zb- prefix (Central blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 976,
-      "omop_concept_id": "1616373",
-      "omop_concept_name": "Oxygen saturation in Central venous blood",
-      "reasoning": "Oxygen saturation bcs hbo2sat analyte_meaning Happikyllästeisyys (hemoglobiini) ; % bcs ABOVE 4% confirming quantitative scale and standard % reporting (no unit or values in row) ; in Central venous blood bcs zb- prefix (Central blood)",
+      "row_id": 1082,
+      "omop_concept_id": "3027924",
+      "omop_concept_name": "HLA-A+B+C (class I) [Type]",
+      "reasoning": "HLA-A+B+C (class I) bcs hla1 ; [Type] bcs HLA typing ; no specimen in LOINC concept name while prefix b- indicates Blood",
       "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007245",
+          "reason": "Could be right if the kidney transplant HLA class I typing (mun) only covers HLA-A and HLA-B without HLA-C."
+        }
+      ]
+    },
+    {
+      "row_id": 1083,
+      "omop_concept_id": "43533999",
+      "omop_concept_name": "Cancer related multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Cancer related multigene analysis bcs myelmut (myeloid neoplasm mutation panel) ; in Blood or Tissue bcs prefix b- (Blood) ; by Molecular genetics method bcs mut",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1989047",
+          "reason": "Specifies myeloproliferative neoplasm, which is narrower than myeloid neoplasms overall."
+        },
+        {
+          "omop_concept_id": "1091097",
+          "reason": "Specifies acute myeloid leukemia, which is narrower than myeloid neoplasms overall."
+        }
+      ]
+    },
+    {
+      "row_id": 1084,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "bm-mrdmut is a minimal residual disease (MRD) gene mutation analysis in bone marrow, but no candidate covers MRD mutation analysis in bone marrow (1552090 is a CPT4 code for cell-free DNA and 43533999 lacks MRD specificity and Bone marrow specimen)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1085,
+      "omop_concept_id": "43533999",
+      "omop_concept_name": "Cancer related multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Cancer related multigene analysis bcs myelmut (myeloid neoplasm mutation panel) ; in Blood or Tissue bcs prefix bm- (Bone marrow, closest available specimen) ; by Molecular genetics method bcs mut",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1989047",
+          "reason": "Specifies myeloproliferative neoplasm, which is narrower than myeloid neoplasms overall."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidates specify Blood or Tissue rather than Bone marrow specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 1086,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombs,suora (direct Coombs with no reagent stated) ; [Presence] bcs POS 8%, NEG 75% (83%) ; on Red Blood Cells bcs inherent system of direct Coombs (no prefix stated)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Could be right if routine direct Coombs screening is performed with polyspecific reagent."
+        }
+      ]
+    },
+    {
+      "row_id": 1087,
+      "omop_concept_id": "40759592",
+      "omop_concept_name": "Direct antiglobulin test.complement C3c specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.complement C3c specific reagent bcs cmbc3c ; [Presence] bcs NEG 99% ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1088,
+      "omop_concept_id": "40758895",
+      "omop_concept_name": "Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.complement C3d specific reagent bcs cmbc3d ; [Presence] bcs POS 2%, NEG 96% (98%) ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1089,
+      "omop_concept_id": "40758896",
+      "omop_concept_name": "Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgA specific reagent bcs cmbiga ; [Presence] bcs NEG 98% ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1090,
+      "omop_concept_id": "40758897",
+      "omop_concept_name": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgG specific reagent bcs cmbigg ; [Presence] bcs POS 9%, NEG 88% (97%) ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1091,
+      "omop_concept_id": "40758898",
+      "omop_concept_name": "Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgM specific reagent bcs cmbigm ; [Presence] bcs NEG 98% ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1092,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombs,suora (no reagent stated) ; [Presence] bcs (kval) and POS 19%, NEG 52% ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Could be right if qualitative direct Coombs screening uses polyspecific reagent."
+        }
+      ]
+    },
+    {
+      "row_id": 1093,
+      "omop_concept_id": "40758895",
+      "omop_concept_name": "Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.complement C3d specific reagent bcs coombs-c3d ; [Presence] bcs POS 12% and qualitative test ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1094,
+      "omop_concept_id": "40758897",
+      "omop_concept_name": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgG specific reagent bcs coombs-igg ; [Presence] bcs POS 20% and qualitative test ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1095,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombso (no specific reagent stated) ; [Presence] bcs suffix o and POS 14%, NEG 81% (95%) ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Could be right if routine qualitative direct Coombs uses polyspecific reagent."
+        }
+      ]
+    },
+    {
+      "row_id": 1096,
+      "omop_concept_id": "40758895",
+      "omop_concept_name": "Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.complement C3d specific reagent bcs coomc3d ; [Presence] bcs POS 11%, NEG 15% and qualitative test ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1097,
+      "omop_concept_id": "40758897",
+      "omop_concept_name": "Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.IgG specific reagent bcs coomigg ; [Presence] bcs POS 32%, NEG 6% and qualitative/ordinal DAT ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021888",
+          "reason": "Could be right if the non-POS/NEG records are narrative interpretations rather than agglutination presence/grades."
+        }
+      ]
+    },
+    {
+      "row_id": 1098,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coomspr (Coombs test at SPR/unspecified reagent) ; [Presence] bcs NEG 59% ; on Red Blood Cells bcs prefix e- (Erythrocyte)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022907",
+          "reason": "Could be right if the test uses polyspecific reagent."
+        }
+      ]
+    },
+    {
+      "row_id": 1099,
+      "omop_concept_id": "3011372",
+      "omop_concept_name": "Choriogonadotropin.beta subunit free [Multiple of the median] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin.beta subunit free bcs hcgbv (hCG beta vapaa/free) ; [Multiple of the median] bcs mom, UNIT ratio, and deciles 0.48-2.19 ; in Serum or Plasma bcs prenatal serum screening analyte (no prefix in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010164",
+          "reason": "Includes adjusted (matching k in kmom) and has higher usage, though omits free from beta subunit."
+        }
+      ]
+    },
+    {
+      "row_id": 1100,
+      "omop_concept_id": "3048559",
+      "omop_concept_name": "Fetal Nuchal fold [Multiple of the median] Thickness US",
+      "reasoning": "Fetal Nuchal fold Thickness US bcs nt (nuchal translucency) ; [Multiple of the median] bcs mom, UNIT ratio, and deciles 0.67-1.35 ; no maternal-weight-only adjustment stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763531",
+          "reason": "Includes adjusted (matching k in kmom), though specifies adjusted for maternal weight while NT MoM is primarily gestational-age/CRL adjusted."
+        }
+      ]
+    },
+    {
+      "row_id": 1101,
+      "omop_concept_id": "3005785",
+      "omop_concept_name": "Creatine kinase.MB [Mass/volume] in Serum or Plasma",
+      "reasoning": "Creatine kinase.MB bcs ckmbm ; [Mass/volume] bcs m (mass), UNIT ug/l, and deciles 1-9 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1102,
+      "omop_concept_id": "3015040",
+      "omop_concept_name": "Creatine kinase.BB/Creatine kinase.total in Serum or Plasma",
+      "reasoning": "Creatine kinase.BB/Creatine kinase.total bcs ck-bb with BELOW 89% indicating quantitative reporting and % fraction as standard methodless LOINC property ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008994",
+          "reason": "Could be right if s-ck-bb is reported as enzymatic activity in U/L by electrophoresis rather than %."
+        },
+        {
+          "omop_concept_id": "3027227",
+          "reason": "Could be right if reported in % and electrophoresis method is intended."
+        }
+      ]
+    },
+    {
+      "row_id": 1103,
+      "omop_concept_id": "3008558",
+      "omop_concept_name": "Creatine kinase.MM/Creatine kinase.total in Serum or Plasma",
+      "reasoning": "Creatine kinase.MM/Creatine kinase.total bcs ck-mm, UNIT %, and deciles 91-100 ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1104,
+      "omop_concept_id": "3016913",
+      "omop_concept_name": "Creatine kinase.MM [Enzymatic activity/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Creatine kinase.MM bcs ck-mm ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 56-641 ; in Serum or Plasma bcs prefix s- (Serum) ; by Electrophoresis bcs only Serum or Plasma [Enzymatic activity/volume] candidate available",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Electrophoresis method is not stated in the code s-ck-mm, though no methodless enzymatic activity candidate is available."
+        }
+      ]
+    },
+    {
+      "row_id": 1105,
+      "omop_concept_id": "3004376",
+      "omop_concept_name": "Choriogonadotropin [Multiple of the median] in Serum or Plasma",
+      "reasoning": "Choriogonadotropin bcs hcgx ; [Multiple of the median] bcs mom, UNIT mom, and deciles 0.45-2.16 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008714",
+          "reason": "Could be right if x in hcgxmom denotes an adjusted MoM."
+        }
+      ]
+    },
+    {
+      "row_id": 1106,
+      "omop_concept_id": "3048559",
+      "omop_concept_name": "Fetal Nuchal fold [Multiple of the median] Thickness US",
+      "reasoning": "Fetal Nuchal fold Thickness US bcs nt (nuchal translucency) ; [Multiple of the median] bcs mom, UNIT mom, and deciles 0.8-1.45 ; prefix s- reflects serum-screening panel grouping rather than specimen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1107,
+      "omop_concept_id": "3029984",
+      "omop_concept_name": "BRCA1+BRCA2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "BRCA1+BRCA2 gene targeted mutation analysis bcs brcamut ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Molecular genetics method bcs mut",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660362",
+          "reason": "Could be right if ts-brcamut performs full sequencing plus deletion/duplication analysis."
+        },
+        {
+          "omop_concept_id": "40762134",
+          "reason": "Could be right if the code reports the nominal list of tested mutations."
+        }
+      ]
+    },
+    {
+      "row_id": 1108,
+      "omop_concept_id": "43533999",
+      "omop_concept_name": "Cancer related multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Cancer related multigene analysis bcs ca1mut (cancer gene mutation panel 1) ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Molecular genetics method bcs mut",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049172",
+          "reason": "Could be right if ca1mut is mapped generically as a sequence variation panel."
+        }
+      ]
+    },
+    {
+      "row_id": 1109,
+      "omop_concept_id": "43533999",
+      "omop_concept_name": "Cancer related multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Cancer related multigene analysis bcs hs1mut (solid tumor hotspot mutation panel 1) ; in Blood or Tissue bcs prefix ts- (Tissue) ; by Molecular genetics method bcs mut",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049172",
+          "reason": "Could be right if a generic sequence variation panel is preferred over inferring cancer from hs1mut."
+        }
+      ]
+    },
+    {
+      "row_id": 1110,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "vt-hcvkomb is a point-of-care combination test for both HCV antibodies and antigen; 43055007 only covers Ab (dropping Ag) and 21494565 is restricted to Serum without Rapid immunoassay and states core Ab+Ag",
+      "certainty": "",
       "alternatives": []
     }
   ],
-  "reflection": "All 58 rows in group 23 could be mapped to standard `in_target` LOINC concepts, covering hemoglobin, methemoglobin, oxyhemoglobin, oxygen saturation across arterial/venous/capillary/central venous/whole blood, plasma free hemoglobin, haptoglobin, myoglobin, cryoglobulin, beta-2-microglobulin, thyroglobulin, alpha-1-microglobulin, HbA1c, and fecal hemoglobin. Key candidate-list gaps and nuances observed: (1) for `ab-hbo2` (row 924), `Fractional oxyhemoglobin in Arterial blood` was absent from the candidates (unlike `3019230` for venous blood), forcing reliance on `42869594` (`[Pure mass fraction]`) whose `target_unit` is blank; (2) for `cu-a1miglo` (rows 940-941), `cU` denotes timed collected urine (`ug/min`) without specifying 24h, while only `in 24 hour Urine` (`3052615`) was available for `[Mass/time]`; (3) for `p-hb` (rows 950-951), the earlier guess `Hemoglobin [Mass/volume] in Plasma` did not exist, and reference ranges `<50 mg/l` confirmed it is `Free Hemoglobin [Mass/volume] in Plasma` (`3022493`); (4) for `b-hb` row 929, `UNIT` `e9/l` was a clear source-system typo contradicted by values 106-152; (5) for `hoitajienhemoglobiini-a1c` (row 945), values 46-78 identified IFCC `mmol/mol` (`40762352`), though OMOP lists `target_unit` as `%`; and (6) `ulosteenhemoglobiini` (row 965) had `ABOVE 2%, BELOW 90%`, showing it is a quantitative stool hemoglobin test (`3024966`) rather than qualitative."
+  "reflection": "Mapped 34 of 36 rows in group 23, with high certainty on the cyclosporine mass-spec (`b-cya-ms`), CK-MB mass (`b-ckmbmv`, `p-ckmbm`), `s-ck-mm` (`%`), `s-ntmom`, and reagent-specific direct Coombs (`e-cmb*`, `e-coom*`) tests. Two rows could not be mapped: `bm-mrdmut` (1084), because the candidate list only contained a CPT4 cell-free DNA MRD concept (`1552090`) rather than a bone marrow LOINC MRD concept, and `vt-hcvkomb` (1110), because no candidate combined HCV Ab+Ag with Blood/POC Rapid immunoassay (`43055007` dropped Ag and `21494565` was Serum-only without rapid method). Candidate gaps also affected `hcgbvkmom` (no `free` + `adjusted` combination concept), `s-ck-mm` in U/L (only `by Electrophoresis` was present), and `b-myelmut`/`bm-myelmut` (only broad `Cancer related multigene analysis` or narrower AML/MPN panels were retrieved). For `coombs,suora`, `e-coombs,suora(kval)`, `e-coombso`, and `e-coomspr`, the unspecified-reagent concept (`3029581`) was chosen over the polyspecific guess (`3022907`) where the code itself did not name polyspecific reagent."
 }

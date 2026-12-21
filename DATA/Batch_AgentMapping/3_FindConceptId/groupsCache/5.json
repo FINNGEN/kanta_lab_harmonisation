@@ -1,378 +1,194 @@
 {
   "rows": [
     {
-      "row_id": 152,
-      "omop_concept_id": "3042234",
-      "omop_concept_name": "Platelet aggregation ADP induced [Units/volume] in Blood",
-      "reasoning": "Platelet aggregation ADP induced bcs mpadp (Multiplate ADP aggregometry) ; [Units/volume] bcs UNIT u and value_deciles 15-80 ; in Blood bcs b- prefix (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 153,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "pak-1 in fs-pak-1 appears to be a specimen storage/aliquot or package code (e.g. pakaste frozen serum) with no identifiable analyte, no unit, no values, and no matching serum analyte in the candidate list",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 154,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "pak-3 in fs-pak-3 appears to be a specimen storage/aliquot or package code (e.g. pakaste frozen serum) with no identifiable analyte, no unit, no values, and no matching serum analyte in the candidate list",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 155,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "pak-4 in fs-pak-4 appears to be a specimen storage/aliquot or package code (e.g. pakaste frozen serum) with no identifiable analyte, no unit, no values, and no matching serum analyte in the candidate list",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 156,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in pad1 ; no unit or values ; no specimen prefix stated in code",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40768804",
-          "reason": "Tier 1 PAD is typically a small tissue biopsy report, though pad1 lacks an explicit ts- or biopsy marker"
-        },
-        {
-          "omop_concept_id": "4154953",
-          "reason": "SNOMED Histopathology interpretation directly names the histopathologic assessment without restricting to biopsy"
-        }
-      ]
-    },
-    {
-      "row_id": 157,
-      "omop_concept_id": "3025378",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervix by Cyto stain",
-      "reasoning": "Microscopic observation [Identifier] bcs papa (gynecologic Pap smear cytology) and test_outcome N[1120] ; in Cervix bcs standard gynecologic Pap smear site (no specimen prefix in code) ; by Cyto stain bcs papa cytology",
+      "row_id": 203,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs 'gluk' in TEST_NAME ; [Moles/volume] bcs value_deciles 4.9-7.2 match mmol/L ; in Serum or Plasma bcs no specimen stated in the code ; --baseline bcs '0min' time point in oral glucose tolerance test",
       "certainty": "medium",
       "alternatives": [
-        {
-          "omop_concept_id": "3025156",
-          "reason": "Finnish Pap smears often sample both cervix and vagina, matching Cervical or vaginal smear or scraping"
-        },
-        {
-          "omop_concept_id": "3018006",
-          "reason": "Thin prep liquid-based cytology is possible locally, though thin prep is not stated in papa"
-        }
-      ]
-    },
-    {
-      "row_id": 158,
-      "omop_concept_id": "46235831",
-      "omop_concept_name": "Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma",
-      "reasoning": "Pregnancy associated plasma protein A bcs pappa in pappakmom ; [Multiple of the median] bcs mom in code, UNIT ratio, and value_deciles 0.5-2.22 (median 1.07) ; adjusted bcs k (korjattu MoM) in pappakmom ; in Serum or Plasma bcs routine prenatal screening specimen (no prefix in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 159,
-      "omop_concept_id": "3025378",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervix by Cyto stain",
-      "reasoning": "Microscopic observation [Identifier] bcs papa (gynecologic Pap smear cytology) in pt-papa ; in Cervix bcs standard Pap smear site (pt- prefix means Patient) ; by Cyto stain bcs papa cytology",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025156",
-          "reason": "Gynecologic Pap smears may include cervical or vaginal scraping, and pt- does not specify Cervix alone"
-        }
-      ]
-    },
-    {
-      "row_id": 160,
-      "omop_concept_id": "3025378",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervix by Cyto stain",
-      "reasoning": "Microscopic observation [Identifier] bcs papa in pt-papa-tk and qualitative flags N/A/AA ; in Cervix bcs standard Pap smear site (pt- prefix means Patient) ; by Cyto stain bcs papa cytology",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025156",
-          "reason": "Cervical or vaginal smear or scraping may match traditional three-site Pap sampling, and -tk (primary care/screening) does not narrow the site"
-        }
-      ]
-    },
-    {
-      "row_id": 161,
-      "omop_concept_id": "3025378",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervix by Cyto stain",
-      "reasoning": "Microscopic observation [Identifier] bcs papa in pt-papa1 ; in Cervix bcs standard Pap smear site (pt- prefix means Patient) ; by Cyto stain bcs papa cytology",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025156",
-          "reason": "Cervical or vaginal smear or scraping is a valid broader alternative when pt-papa1 does not name Cervix explicitly"
-        }
-      ]
-    },
-    {
-      "row_id": 162,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "pakast5 in s-pakast5 indicates a frozen serum storage/aliquot code (pakaste) rather than a specific analyte, with no unit, no values, and no matching serum analyte in the candidate list",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 163,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad-0 and test_outcome N/AA ; specimen implied by ts- (Tissue)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "4154953",
-          "reason": "SNOMED Histopathology interpretation fits tissue pathology without restricting to final diagnosis"
-        },
         {
           "omop_concept_id": "",
-          "reason": "The -0 tier suffix in ts-pad-0 is non-standard and may indicate a minimal/special pathology handling step"
-        }
-      ]
-    },
-    {
-      "row_id": 164,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad-1co ; specimen implied by ts- (Tissue) with -1co (tier 1 colon)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40768804",
-          "reason": "Tier 1 tissue pathology (-1co) typically represents a colon biopsy report"
+          "reason": "No specimen prefix is present in 'gluk0min'; could represent whole blood if not plasma/serum, though no timed blood glucose candidate exists in the pool"
         },
         {
-          "omop_concept_id": "3039150",
-          "reason": "Biopsy [Interpretation] in Specimen Narrative fits a colon biopsy interpretation if -1co is a colon biopsy"
+          "omop_concept_id": "3048522",
+          "reason": "'--pre dose glucose' also describes a 0-minute pre-load sample, though '--baseline' is the standard mapping for -0"
         }
       ]
     },
     {
-      "row_id": 165,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad-1tk and test_outcome N/A ; specimen implied by ts- (Tissue)",
+      "row_id": 204,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs 'gluk' in TEST_NAME ; [Moles/volume] bcs value_deciles 4.2-13.3 match mmol/L ; in Serum or Plasma bcs no specimen stated in the code ; --2 hours post dose glucose bcs '120min' time point in glucose tolerance test",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40768804",
-          "reason": "Tier 1 tissue pathology (-1tk) is typically a small tissue biopsy report"
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in 'gluk120min'; could be whole blood rather than serum/plasma"
         },
         {
-          "omop_concept_id": "4154953",
-          "reason": "Histopathology interpretation fits tissue histopathology generally"
+          "omop_concept_id": "3017538",
+          "reason": "'--2 hours post 75 g glucose PO' if this code specifically denotes a standard 75 g oral glucose tolerance test, though dose and route are not stated in the code"
         }
       ]
     },
     {
-      "row_id": 166,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad-1tu and test_outcome N/AA ; specimen implied by ts- (Tissue)",
+      "row_id": 205,
+      "omop_concept_id": "3008799",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose",
+      "reasoning": "Glucose bcs 'gluk' in TEST_NAME ; [Moles/volume] bcs value_deciles 7-12.5 match mmol/L ; in Serum or Plasma bcs no specimen stated in the code ; --30 minutes post dose glucose bcs '30min' time point in glucose tolerance test",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40768804",
-          "reason": "Tier 1 tissue pathology (-1tu) is typically a small tissue biopsy report"
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in 'gluk30min'; could be whole blood rather than serum/plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 206,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs 'gluk' in TEST_NAME ; [Moles/volume] bcs value_deciles 5.9-14.7 match mmol/L ; in Serum or Plasma bcs no specimen stated in the code ; --1 hour post dose glucose bcs '60min' time point in glucose tolerance test",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in 'gluk60min'; could be whole blood rather than serum/plasma"
         },
         {
-          "omop_concept_id": "4154953",
-          "reason": "Histopathology interpretation fits tissue histopathology generally"
+          "omop_concept_id": "3039422",
+          "reason": "'--1 hour post 75 g glucose PO' if this code specifically denotes a standard 75 g oral glucose tolerance test, though dose and route are not stated in the code"
         }
       ]
     },
     {
-      "row_id": 167,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad-3tu and test_outcome N/AA ; specimen implied by ts- (Tissue)",
+      "row_id": 207,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs 'glukoosi' in TEST_NAME ; [Moles/volume] bcs value_deciles 4.6-6.7 match mmol/L ; in Serum or Plasma bcs no specimen stated in the code ; --baseline bcs '-0min' time point",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "4154953",
-          "reason": "Tier 3 tissue pathology (-3tu) often covers surgical specimens rather than simple biopsies, making Histopathology interpretation a close fit"
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in 'glukoosi-0min'; could be whole blood rather than serum/plasma"
         }
       ]
     },
     {
-      "row_id": 168,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad-4tu and test_outcome N/AA ; specimen implied by ts- (Tissue)",
+      "row_id": 208,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs 'glukoosi' in TEST_NAME ; [Moles/volume] bcs value_deciles 4.6-9.5 match mmol/L ; in Serum or Plasma bcs no specimen stated in the code ; --2 hours post dose glucose bcs '-120min' time point",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "4154953",
-          "reason": "Tier 4 tissue pathology (-4tu) covers larger surgical resections, making Histopathology interpretation a close fit"
-        }
-      ]
-    },
-    {
-      "row_id": 169,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad-5tu and test_outcome N/A/AA ; specimen implied by ts- (Tissue)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4154953",
-          "reason": "Tier 5 tissue pathology (-5tu) covers complex/extensive surgical resections rather than biopsies, fitting Histopathology interpretation"
-        }
-      ]
-    },
-    {
-      "row_id": 170,
-      "omop_concept_id": "40768804",
-      "omop_concept_name": "Tissue Pathology biopsy report",
-      "reasoning": "Tissue bcs ts- prefix (Tissue) ; Pathology bcs pad (Patologisanatominen diagnoosi) ; biopsy report bcs -bio suffix in ts-pad-bio and test_outcome N[2342]",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3039150",
-          "reason": "Biopsy [Interpretation] in Specimen Narrative fits if the record holds only the narrative interpretation rather than a full report"
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in 'glukoosi-120min'; could be whole blood rather than serum/plasma"
         },
         {
-          "omop_concept_id": "3045178",
-          "reason": "Pathology report final diagnosis fits if ts-pad-bio stores only the final diagnostic statement"
+          "omop_concept_id": "3017538",
+          "reason": "'--2 hours post 75 g glucose PO' if the test is known locally to be a 75 g PO OGTT, though not stated in the code"
         }
       ]
     },
     {
-      "row_id": 171,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad-ev and test_outcome N/AA ; specimen implied by ts- (Tissue)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3007033",
-          "reason": "If -ev stands for erikoisvarjays (special stain), Pathology report microscopic observation Narrative Other stain could apply"
-        },
-        {
-          "omop_concept_id": "4154953",
-          "reason": "Histopathology interpretation fits if -ev denotes a general histopathology sub-code"
-        }
-      ]
-    },
-    {
-      "row_id": 172,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) and -lau (lausunto = statement/report) in ts-pad-lau ; specimen implied by ts- (Tissue)",
+      "row_id": 209,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs 'glukoosi' in TEST_NAME ; [Moles/volume] bcs value_deciles 5.8-10.3 match mmol/L ; in Serum or Plasma bcs no specimen stated in the code ; --1 hour post dose glucose bcs '-60min' time point",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40768804",
-          "reason": "Tissue Pathology biopsy report fits if ts-pad-lau specifically represents a tissue biopsy report"
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in 'glukoosi-60min'; could be whole blood rather than serum/plasma"
         },
         {
-          "omop_concept_id": "4154953",
-          "reason": "Histopathology interpretation directly captures a histopathology statement (lausunto)"
+          "omop_concept_id": "3039422",
+          "reason": "'--1 hour post 75 g glucose PO' if the test is known locally to be a 75 g PO OGTT, though not stated in the code"
         }
       ]
     },
     {
-      "row_id": 173,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad-tk and test_outcome N/A/AA ; specimen implied by ts- (Tissue)",
+      "row_id": 210,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs 'glukoosi' in TEST_NAME ; [Moles/volume] bcs UNIT 'mmol/l' and value_deciles 4.6-12.5 ; in Serum or Plasma bcs no specimen stated in the code ; --2 hours post dose glucose bcs '120min' time point",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40768804",
-          "reason": "Tissue Pathology biopsy report fits if -tk represents primary care (terveyskeskus) tissue biopsies"
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is present in 'glukoosi120min'; could be whole blood rather than serum/plasma"
         },
         {
-          "omop_concept_id": "4154953",
-          "reason": "Histopathology interpretation fits general tissue histopathology"
+          "omop_concept_id": "3017538",
+          "reason": "'--2 hours post 75 g glucose PO' if the test is known locally to be a 75 g PO OGTT, though not stated in the code"
         }
       ]
     },
     {
-      "row_id": 174,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad-y ; specimen implied by ts- (Tissue)",
+      "row_id": 211,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs 'gluk' in TEST_NAME ; [Moles/volume] bcs value_deciles 4.5-6.7 match mmol/L ; in Serum or Plasma bcs 'p-' prefix (Plasma) ; --baseline bcs '-0min' time point",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 212,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs 'gluk' in TEST_NAME ; [Moles/volume] bcs value_deciles 4.7-10.3 match mmol/L ; in Serum or Plasma bcs 'p-' prefix (Plasma) ; --2 hours post dose glucose bcs '-120min' time point",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 213,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs 'gluk' in TEST_NAME ; [Moles/volume] bcs value_deciles 5.4-10.3 match mmol/L ; in Serum or Plasma bcs 'p-' prefix (Plasma) ; --1 hour post dose glucose bcs '-60min' time point",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 214,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs 'gluk' in TEST_NAME ; [Moles/volume] bcs value_deciles 4.3-5.3 match mmol/L ; in Serum or Plasma bcs 'p-' prefix (Plasma) ; --baseline bcs '-0min' time point ('-vt-' modifier unclear)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "4154953",
-          "reason": "Histopathology interpretation fits general tissue histopathology when -y suffix is non-specific"
+          "omop_concept_id": "",
+          "reason": "The '-vt-' segment in 'p-gluk-vt-0min' is unexplained and could indicate a specific local protocol or challenge test"
         }
       ]
     },
     {
-      "row_id": 175,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-pad1 ; specimen implied by ts- (Tissue)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40768804",
-          "reason": "Tier 1 tissue pathology (pad1) typically corresponds to a small tissue biopsy report"
-        },
-        {
-          "omop_concept_id": "3039150",
-          "reason": "Biopsy [Interpretation] in Specimen Narrative fits a small biopsy interpretation"
-        }
-      ]
+      "row_id": 215,
+      "omop_concept_id": "3007821",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
+      "reasoning": "Glucose bcs 'gluk.' in TEST_NAME ; [Moles/volume] bcs value_deciles 4.5-6.7 match mmol/L ; in Serum or Plasma bcs 'p-' prefix (Plasma) ; --baseline bcs '-0min' time point",
+      "certainty": "high",
+      "alternatives": []
     },
     {
-      "row_id": 176,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-padgas2 and test_outcome N/AA ; specimen implied by ts- (Tissue) with gas2 (gastric)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40768804",
-          "reason": "ts-padgas2 (gastric/gastroscopy tier 2) typically represents gastric biopsy specimens, fitting Tissue Pathology biopsy report"
-        },
-        {
-          "omop_concept_id": "3039150",
-          "reason": "Biopsy [Interpretation] in Specimen Narrative fits gastric biopsy interpretation"
-        }
-      ]
+      "row_id": 216,
+      "omop_concept_id": "3016701",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
+      "reasoning": "Glucose bcs 'gluk.' in TEST_NAME ; [Moles/volume] bcs value_deciles 4.6-9.5 match mmol/L ; in Serum or Plasma bcs 'p-' prefix (Plasma) ; --2 hours post dose glucose bcs '-120min' time point",
+      "certainty": "high",
+      "alternatives": []
     },
     {
-      "row_id": 177,
-      "omop_concept_id": "3002256",
-      "omop_concept_name": "Pathology report gross observation",
-      "reasoning": "Pathology report bcs pad in ts-padmakr ; gross observation bcs makr (makroskooppinen) in ts-padmakr ; specimen implied by ts- (Tissue)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3007597",
-          "reason": "Pathology report gross observation Narrative is much more widely used in OMOP (2.9M records) if the result is free text"
-        }
-      ]
-    },
-    {
-      "row_id": 178,
-      "omop_concept_id": "3045178",
-      "omop_concept_name": "Pathology report final diagnosis",
-      "reasoning": "Pathology report final diagnosis bcs pad (Patologisanatominen diagnoosi) in ts-padpak2 ; specimen implied by ts- (Tissue)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "42529483",
-          "reason": "If pak2 stands for pakasteleike (frozen section), Pathology report intraoperative observation in Specimen Document could apply"
-        },
-        {
-          "omop_concept_id": "40768804",
-          "reason": "If pak2 denotes a tissue biopsy package, Tissue Pathology biopsy report could apply"
-        }
-      ]
+      "row_id": 217,
+      "omop_concept_id": "3015024",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
+      "reasoning": "Glucose bcs 'gluk.' in TEST_NAME ; [Moles/volume] bcs value_deciles 5.2-9.6 match mmol/L ; in Serum or Plasma bcs 'p-' prefix (Plasma) ; --1 hour post dose glucose bcs '-60min' time point",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "In group 5, 23 of 27 rows were mapped and 4 (`fs-pak-1`, `fs-pak-3`, `fs-pak-4`, `s-pakast5`) were left unmapped. Strongest mappings: `b-mpadp` mapped with high certainty to `3042234` (`Platelet aggregation ADP induced [Units/volume] in Blood`) using the `b-` prefix, `u` unit, and deciles (`15-80`), and `pappakmom` mapped with high certainty to `46235831` (`Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma`) because `k` denotes *korjattu* (adjusted) MoM whereas the earlier pass guess (`3014064`) missed the `k` modifier. The four `papa` / `pt-papa*` rows mapped to `3025378` (`Microscopic observation [Identifier] in Cervix by Cyto stain`) with `3025156` as a close alternative since Finnish Pap smears can sample both cervix and vagina. The 17 `pad1` / `ts-pad*` rows mapped primarily to `3045178` (`Pathology report final diagnosis`), except `ts-pad-bio` (`40768804` `Tissue Pathology biopsy report`) and `ts-padmakr` (`3002256` `Pathology report gross observation`); however, the candidate list lacked a plain LOINC surgical pathology study/interpretation concept covering non-biopsy tissue resections (`ts-pad-3tu`, `4tu`, `5tu`), and `LongName` / `analyte_meaning` were empty across all rows, leaving several local suffixes (`-ev`, `-0`, `-pak2`, `pak-1/3/4`, `s-pakast5`) ambiguous."
+  "reflection": "All 15 rows in group 5 are timed glucose tolerance test measurements (0, 30, 60, and 120 minutes) with value deciles clearly in mmol/L, and all could be mapped to `in_target` LOINC concepts (`3007821`, `3008799`, `3015024`, `3016701`). Rows 211-213 and 215-217 explicitly specify plasma via the `p-` prefix and carry `high` certainty, whereas rows 203-210 lack a specimen prefix (`gluk*` / `glukoosi*`) and row 214 has an unexplained `-vt-` token (`p-gluk-vt-0min` with tight low values 4.3-5.3 mmol/L, possibly a gestational or specific local protocol), so these are graded `medium`. The candidate list was well-aligned with the earlier guesses, though timed glucose concepts in whole blood (if any of rows 203-210 were capillary/blood rather than plasma) were absent from the pool, and 14 of 15 rows lacked `MEASUREMENT_UNIT` in the extract despite clear SI distributions."
 }

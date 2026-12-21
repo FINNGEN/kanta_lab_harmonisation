@@ -1,376 +1,156 @@
 {
   "rows": [
     {
-      "row_id": 5241,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glom.suod.nopeus ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 66-109 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5242,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimo ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 32-105 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; no specific formula bcs TEST_NAME gives no formula",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5243,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimo ; [Volume Rate/Area] /1.73 sq M bcs standard Finnish reporting unit for eGFR and reference_ranges AF[70,] AM[60,] (no unit in row) ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; no specific formula bcs TEST_NAME gives no formula",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Row has evidence_level name with no unit or numeric values, so BSA normalization (/1.73 sq M) is inferred from Finnish practice and reference ranges."
-        }
-      ]
-    },
-    {
-      "row_id": 5244,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 34-101 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; no specific formula bcs TEST_NAME gives no formula",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5245,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs standard Finnish reporting unit for eGFR and reference_ranges AF[60,] AM[60,] (no unit in row) ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; no specific formula bcs TEST_NAME gives no formula",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Row has evidence_level name with no unit or numeric values, so BSA normalization (/1.73 sq M) is inferred from Finnish practice and reference ranges."
-        }
-      ]
-    },
-    {
-      "row_id": 5246,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu(6354pt-gfre) ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 70-110 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (Pt- prefix denotes patient) ; no specific formula bcs TEST_NAME gives no formula",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5247,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu(pt-gfre) ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 70-110 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (Pt- prefix denotes patient) ; no specific formula bcs TEST_NAME gives no formula",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5248,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 39-103 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5249,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs standard Finnish reporting unit for CKD-EPI eGFR and reference_ranges AF[70,] AM[60,] (no unit in row) ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Row has evidence_level name with no unit and 98.18% missing values, though ABOVE 3% and reference ranges indicate quantitative reporting."
-        }
-      ]
-    },
-    {
-      "row_id": 5250,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu and osatutk. (single component result) ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 32-101 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5251,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu and osatutk. ; [Volume Rate/Area] /1.73 sq M bcs pos_neg_p ABOVE 98% (censored quantitative values), reference_ranges AF[69,] AM[69,], and standard Finnish eGFR unit (no unit in row) ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Row has no explicit UNIT, though ABOVE 98% and reference ranges AF[69,] AM[69,] strongly indicate quantitative reporting in mL/min/1.73 m2."
-        }
-      ]
-    },
-    {
-      "row_id": 5252,
-      "omop_concept_id": "36660257",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 14-78 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; by Creatinine and Cystatin C-based formula (CKD-EPI) bcs TEST_NAME kreatiniini-kystatiinic-kaava and no unbranded combined formula candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1619026",
-          "reason": "Could be the 2021 race-free CKD-EPI equation, though TEST_NAME does not specify 2021 and 36660257 has much higher usage."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME states kreatiniini-kystatiinic-kaava without explicitly naming CKD-EPI."
-        }
-      ]
-    },
-    {
-      "row_id": 5253,
-      "omop_concept_id": "3029859",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 14-88 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; by Cystatin C-based formula bcs TEST_NAME kystatiini",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5254,
-      "omop_concept_id": "3029859",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 12-90 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (no specimen prefix in TEST_NAME) ; by Cystatin C-based formula bcs TEST_NAME kystatiinic:stä",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5255,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-gfre and LongName Pt-Glomerulussuodosnopeus, estimoitu ; [Volume Rate/Area] /1.73 sq M bcs deciles 37-94 and reference_ranges AF[60,] (corrupted UNIT form at 0% share ignored) ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; no specific formula bcs TEST_NAME and LongName give no formula",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT is recorded as form (0% unit_share), contradicting the numeric deciles 37-94 and reference range AF[60,]."
-        }
-      ]
-    },
-    {
-      "row_id": 5256,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-gfre and LongName Pt-Glomerulussuodosnopeus, estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 39-107 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; no specific formula bcs TEST_NAME and LongName give no formula",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5257,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-gfre and LongName Pt-Glomerulussuodosnopeus, estimoitu ; [Volume Rate/Area] /1.73 sq M bcs standard Finnish reporting unit for Pt-GFRe and reference_ranges AF[70,] AM[69,] (no unit in row) ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; no specific formula bcs TEST_NAME and LongName give no formula",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Row has evidence_level name with no unit or numeric values, so BSA normalization (/1.73 sq M) is inferred from Finnish practice and reference ranges."
-        }
-      ]
-    },
-    {
-      "row_id": 5258,
+      "row_id": 5542,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Search returned no Cockcroft-Gault concept and no [Volume Rate] (mL/min without /1.73 sq M) concept matching TEST_NAME pt-gfre-cg (LongName Cockcroftin-Gaultin kaava) and UNIT ml/min",
+      "reasoning": "Not a laboratory measurement: '-icsi' refers to intracytoplasmic sperm injection (a fertility procedure) and no candidate represents this.",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5259,
+      "row_id": 5543,
+      "omop_concept_id": "40763795",
+      "omop_concept_name": "7-Aminoclonazepam [Presence] in Specimen",
+      "reasoning": "7-Aminoclonazepam bcs TEST_NAME 'aminoklonatsepaami' ; [Presence] bcs no unit or numeric values and typical qualitative drug test ; in Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "44808563",
+          "reason": "SNOMED measurement concept if the test is quantitative or property-unspecified"
+        },
+        {
+          "omop_concept_id": "40763794",
+          "reason": "If this bare local code represents a urine drug screen"
+        }
+      ]
+    },
+    {
+      "row_id": 5544,
+      "omop_concept_id": "40762814",
+      "omop_concept_name": "Titanium [Mass/volume] in Blood",
+      "reasoning": "Titanium bcs TEST_NAME 'ti' and LongName 'B -Titaani' ; [Mass/volume] bcs UNIT 'ug/l' and values 2.2-6 ; in Blood bcs prefix 'b-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5545,
+      "omop_concept_id": "40762814",
+      "omop_concept_name": "Titanium [Mass/volume] in Blood",
+      "reasoning": "Titanium bcs TEST_NAME 'ti' and LongName 'B -Titaani' ; [Mass/volume] bcs pos_neg_p 'BELOW 97%' indicates quantitative assay below detection limit and Finnish B-Ti is typically reported as mass concentration ; in Blood bcs prefix 'b-'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234780",
+          "reason": "No unit is present on this row, so substance concentration [Moles/volume] (nmol/l) is possible if reported in molar units"
+        }
+      ]
+    },
+    {
+      "row_id": 5546,
+      "omop_concept_id": "3041060",
+      "omop_concept_name": "Methylenedioxymethamphetamine [Presence] in Specimen",
+      "reasoning": "Methylenedioxymethamphetamine bcs TEST_NAME 'ekstaasi' ; [Presence] bcs no unit or numeric values and typical drug of abuse screen ; in Specimen bcs no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022551",
+          "reason": "If this bare local code represents a urine drug screen"
+        },
+        {
+          "omop_concept_id": "4005832",
+          "reason": "SNOMED measurement concept if the test is quantitative or property-unspecified"
+        }
+      ]
+    },
+    {
+      "row_id": 5547,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elast1' and LongName 'F -Elastaasi 1' ; [Mass/mass] bcs UNIT 'ug/g' and reference_ranges '[200,]' ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5548,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elast1' and LongName 'F -Elastaasi 1' ; [Mass/mass] bcs pos_neg_p 'ABOVE 69%, BELOW 22%' and reference_ranges '[200,]' matching ug/g cutoffs ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5549,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elastaasi-1' ; [Mass/mass] bcs UNIT 'ug/g' and reference_ranges '[200,]' ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5550,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elastaasi-1' ; [Mass/mass] bcs pos_neg_p 'ABOVE 47%', 39.75% numeric values, and reference_ranges '[200,]' matching ug/g cutoff ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5551,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elastaasi1' ; [Mass/mass] bcs UNIT 'ug/g' and reference_ranges '[200,]' ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5552,
+      "omop_concept_id": "3000570",
+      "omop_concept_name": "Elastase.pancreatic [Mass/mass] in Stool",
+      "reasoning": "Elastase.pancreatic bcs TEST_NAME 'elastaasi1' ; [Mass/mass] bcs pos_neg_p 'ABOVE 49%' and reference_ranges '[200,]' matching ug/g cutoff ; in Stool bcs prefix 'f-'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5553,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Search returned no Cockcroft-Gault concept matching TEST_NAME pt-gfre-cg (LongName Cockcroftin-Gaultin kaava) and UNIT ml/min/173m2",
+      "reasoning": "Code 'hitachi' appears to be an analyzer or local administrative identifier with no identifiable laboratory analyte, unit, or values.",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5260,
+      "row_id": 5554,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Search returned no Cockcroft-Gault concept and no [Volume Rate] concept matching TEST_NAME pt-gfre-cg (LongName Cockcroftin-Gaultin kaava) with deciles 40.7-106.3 and reference_ranges AF[90,] AM[90,]",
+      "reasoning": "Not a laboratory measurement: 'pt-icsi' refers to intracytoplasmic sperm injection (a fertility procedure) and no candidate represents this.",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5261,
-      "omop_concept_id": "46236952",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-gfre-md and LongName Pt-Glomerulussuodosnopeus, estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2, LongName mittayksikkö ml/min/1.73 m2, and deciles 35-101 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (MDRD) bcs TEST_NAME -md and LongName MDRD-tutkimuksen kaava",
+      "row_id": 5555,
+      "omop_concept_id": "3010415",
+      "omop_concept_name": "cloBAZam [Moles/volume] in Serum or Plasma",
+      "reasoning": "cloBAZam bcs TEST_NAME 'klobat' and LongName 'S -Klobatsaami' ; [Moles/volume] bcs UNIT 'umol/l' and values 0.2-1.3 ; in Serum or Plasma bcs prefix 's-'",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5262,
-      "omop_concept_id": "46236952",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-gfre-md and LongName Pt-Glomerulussuodosnopeus, estimoitu ; [Volume Rate/Area] /1.73 sq M bcs LongName (mittayksikkö: ml/min/1.73 m2), pos_neg_p ABOVE 98%, and reference_ranges AF[60,] AM[60,] ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (MDRD) bcs TEST_NAME -md and LongName MDRD-tutkimuksen kaava",
+      "row_id": 5556,
+      "omop_concept_id": "3017293",
+      "omop_concept_name": "Norclobazam [Moles/volume] in Serum or Plasma",
+      "reasoning": "Norclobazam bcs TEST_NAME 'norklob' and LongName 'S -Norklobatsaami' ; [Moles/volume] bcs UNIT 'umol/l' and values 2-17.15 ; in Serum or Plasma bcs prefix 's-'",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5263,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 36-101 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5264,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 40-101 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; no specific formula bcs TEST_NAME gives no formula",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5265,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 67-108 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-ep (truncated ckd-epi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5266,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 45-97 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaav",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5267,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 35-102 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5268,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs pos_neg_p ABOVE 89%, reference_ranges AF[59,] AM[59,], and standard Finnish eGFR unit (no unit in row) ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Row has no explicit UNIT, though ABOVE 89% and reference ranges AF[59,] AM[59,] indicate quantitative reporting in mL/min/1.73 m2."
-        }
-      ]
-    },
-    {
-      "row_id": 5269,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitu and pt-gfre-3osatutkimus (component test) ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 38-103 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5270,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitu and pt-gfre-3osatutkimus ; [Volume Rate/Area] /1.73 sq M bcs standard Finnish reporting unit for eGFR and reference_ranges AF[70,] AM[60,] (no unit in row) ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Row has evidence_level name with no unit or numeric values."
-        }
-      ]
-    },
-    {
-      "row_id": 5271,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs deciles 42-95 and reference_ranges AF[59,] (no unit in row) ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; no specific formula bcs TEST_NAME kreatiniinista states creatinine-based without naming CKD-EPI or MDRD and no plain Creatinine-based formula candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40764999",
-          "reason": "CKD-EPI is the most common creatinine-based eGFR formula in Finland if that specific equation was used, though not stated in TEST_NAME."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Candidate list lacks a generic Creatinine-based formula concept without (CKD-EPI)/(MDRD)/(Schwartz), and UNIT is missing."
-        }
-      ]
-    },
-    {
-      "row_id": 5272,
-      "omop_concept_id": "3029859",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 14-79 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Cystatin C-based formula bcs TEST_NAME kystatiinic-kaava",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5273,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 61-103 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5274,
-      "omop_concept_id": "40771922",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,estimoitukreatiniinista ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 31-100 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; no specific formula bcs TEST_NAME kreatiniinista states creatinine-based without naming CKD-EPI or MDRD and no plain Creatinine-based formula candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40764999",
-          "reason": "CKD-EPI is the most common creatinine-based eGFR formula in Finland if that specific equation was used, though not stated in TEST_NAME."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Candidate list lacks a generic Creatinine-based formula concept without (CKD-EPI)/(MDRD)/(Schwartz)."
-        }
-      ]
-    },
-    {
-      "row_id": 5275,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodosnopeus,pt-gfreepiestimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 70-110 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5276,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulussuodusnopeus,estimoitu (typo for suodos) ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 40-95 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5277,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glomerulustensuodatusnopeus,estimoitu ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 41-99 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME ckd-epi-kaava",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5278,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate bcs TEST_NAME pt-glumerulussuodosnopeus,estimoitu (typo for glomerulus) ; [Volume Rate/Area] /1.73 sq M bcs UNIT ml/min/173m2 and deciles 40-94 ; in Serum, Plasma or Blood bcs standard LOINC system for eGFR (prefix Pt- denotes patient) ; by Creatinine-based formula (CKD-EPI) bcs TEST_NAME cjd-epikaava (typo for ckd-epikaava)",
+      "row_id": 5557,
+      "omop_concept_id": "3023964",
+      "omop_concept_name": "clonazePAM [Presence] in Urine",
+      "reasoning": "clonazePAM bcs TEST_NAME 'klona' and analyte_meaning 'Klonatsepaami (kval)' ; [Presence] bcs suffix '-o' and pos_neg_p 'POS 27%, NEG 73%' ; in Urine bcs prefix 'u-'",
       "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "### Group 121 Reflection\n\n- **Mapped rows (35/38):** Nearly all rows in this estimated GFR group mapped cleanly to standard LOINC concepts: generic eGFR (`40771922`), Creatinine CKD-EPI (`40764999`), MDRD (`46236952`), Cystatin C (`3029859`), and Creatinine + Cystatin C CKD-EPI (`36660257`). Several rows (`5243`, `5245`, `5249`, `5251`, `5257`, `5268`, `5270`) lacked `UNIT` and numeric values, so certainty was lowered to `medium` (except `5262`, where `LongName` states the unit and `pos_neg_p` has `ABOVE 98%`). Row `5255` had a corrupted unit (`form`, 0% share) that contradicted its numeric values (`37–94`) and reference range (`AF[60,]`), so the unit was disregarded.\n- **Unmapped rows & candidate gaps (3/38):** Rows `5258`, `5259`, and `5260` (`pt-gfre-cg`, Cockcroft-Gault formula) could not be mapped because the candidate list contained no Cockcroft-Gault LOINC concepts at all, and no `[Volume Rate]` (`mL/min` without `/1.73 sq M`) concepts for rows `5258` and `5260`. Even though `loinc_name_guess` explicitly named Cockcroft-Gault and `[Volume Rate]` for `5258`/`5260`, semantic search failed to retrieve them.\n- **Minor candidate gaps:** Rows `5271` and `5274` specify creatinine-based eGFR (`kreatiniinista`) without naming a specific equation, and row `5252` specifies combined creatinine-cystatin C (`kreatiniini-kystatiinic-kaava`) without naming CKD-EPI. The candidate list lacked an unbranded `by Creatinine-based formula/1.73 sq M` concept (so `5271`/`5274` fell back to `40771922`) and an unbranded combined formula concept (so `5252` mapped to `36660257` with `medium` certainty)."
+  "reflection": "Of the 16 rows in group 121, 13 could be mapped and 3 were left unmapped (`-icsi`, `pt-icsi`, and `hitachi`), which are non-laboratory fertility procedure or analyzer/administrative codes rather than Measurement concepts. All 6 stool pancreatic elastase rows (`f-elast1`, `f-elastaasi-1`, `f-elastaasi1`) mapped cleanly to `3000570` (`Elastase.pancreatic [Mass/mass] in Stool`), with the unitless rows clearly confirmed as quantitative by their `ABOVE`/`BELOW` reporting limits and `[200,]` reference ranges. Similarly, `s-klobat`, `s-norklob`, `u-klona-o`, and `b-ti` (with `ug/l`) had exact LOINC matches; the unitless `b-ti` row (`5545`) was confirmed as quantitative by `BELOW 97%` and mapped with medium certainty due to the missing unit. The two bare drug names without specimen prefixes (`aminoklonatsepaami` and `ekstaasi`) were mapped to `[Presence] in Specimen` with low certainty since neither specimen nor scale is explicitly recorded."
 }

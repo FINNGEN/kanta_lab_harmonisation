@@ -1,268 +1,486 @@
 {
   "rows": [
     {
-      "row_id": 5050,
-      "omop_concept_id": "42870588",
-      "omop_concept_name": "Differential panel, method unspecified - Blood",
-      "reasoning": "Differential panel bcs TEST_NAME -diffi denotes a leukocyte differential count with 100% missing numeric values ; method unspecified bcs no method is stated in TEST_NAME ; in Blood bcs no specimen prefix is present in -diffi and blood WBC differential is the most common differential panel",
+      "row_id": 5027,
+      "omop_concept_id": "3039355",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa in -mrsavine ; [Presence] bcs value_missing_p 100 and qualitative test_outcome N[102] ; in Nose bcs ne (nena) in -mrsavine ; by Organism specific culture bcs vi (viljely) in -mrsavine",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5028,
+      "omop_concept_id": "46235760",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa in -mrsavini ; [Presence] bcs value_missing_p 100 and qualitative test_outcome N[103] ; in Pharynx bcs ni (nielu) in -mrsavini ; by Organism specific culture bcs vi (viljely) in -mrsavini",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5029,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrs in -mrsrivi (likely MRSA variant/typo) ; [Presence] bcs NEG 54% and value_missing_p 100 ; in Specimen bcs no anatomical site stated in -mrsrivi ; by Organism specific culture bcs vi (viljely) in -mrsrivi",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3037799",
-          "reason": "Could be a body fluid differential panel if the prefix was stripped from a CSF or synovial fluid sub-order."
+          "omop_concept_id": "",
+          "reason": "mrsrivi has unclear middle characters ri; assumed to be a local MRSA screening culture code"
+        }
+      ]
+    },
+    {
+      "row_id": 5030,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psa-v/t (vapaa/totaali) in -psa-v/t ; percentage ratio property bcs UNIT % and value_deciles [11..34] ; in Serum or Plasma bcs no specimen prefix in -psa-v/t but PSA is measured in serum or plasma",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5031,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psa-v/t in -psa-v/t ; percentage ratio property bcs Finnish laboratories report PSA-V/T in % (target_unit %) ; in Serum or Plasma bcs no specimen prefix in -psa-v/t but PSA is measured in serum or plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055410",
+          "reason": "Pure mass fraction could apply if reported as a unitless ratio rather than %, since no unit or values are present"
+        }
+      ]
+    },
+    {
+      "row_id": 5032,
+      "omop_concept_id": "648992",
+      "omop_concept_name": "SAE-1 Ab [Presence] in Serum or Plasma",
+      "reasoning": "SAE-1 Ab bcs sae1 in -sae1 ; [Presence] bcs NEG 99% and value_missing_p 100 ; in Serum or Plasma bcs no specimen prefix in -sae1 (autoantibodies are tested in serum/plasma) ; note chosen concept has in_target FALSE (gap in target)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5033,
+      "omop_concept_id": "3041230",
+      "omop_concept_name": "Basic metabolic panel - Blood",
+      "reasoning": "Basic metabolic panel bcs i-stat-8 (Abbott i-STAT 8-test chemistry panel) and value_missing_p 100 ; in Blood bcs i-stat point-of-care whole blood analyzer",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964676",
+          "reason": "i-STAT 8-test cartridges (such as EC8+ or CHEM8+) may include hematocrit"
         },
         {
-          "omop_concept_id": "3025662",
-          "reason": "Could be manual blood differential specifically, though no method is stated in the code."
+          "omop_concept_id": "1260092",
+          "reason": "i-STAT 8-test cartridges may include both hemoglobin and hematocrit alongside basic metabolic analytes"
+        }
+      ]
+    },
+    {
+      "row_id": 5034,
+      "omop_concept_id": "3018572",
+      "omop_concept_name": "Chloride [Moles/volume] in Blood",
+      "reasoning": "Chloride bcs cl in i-statcl ; [Moles/volume] bcs value_deciles [96..107] match mmol/L ; in Blood bcs i-stat whole blood point-of-care analyzer",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5035,
+      "omop_concept_id": "40762887",
+      "omop_concept_name": "Creatinine [Moles/volume] in Blood",
+      "reasoning": "Creatinine bcs crea in i-statcrea ; [Moles/volume] bcs UNIT umol/l and value_deciles [55..162] ; in Blood bcs i-stat whole blood point-of-care analyzer",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5036,
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs glu in i-statglu ; [Moles/volume] bcs value_deciles [5.3..10] match mmol/L ; in Blood bcs i-stat whole blood point-of-care analyzer",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5037,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in i-stathb ; [Mass/volume] bcs UNIT g/l and value_deciles [119..160] ; in Blood bcs i-stat whole blood point-of-care analyzer ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5038,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in i-stathb ; [Mass/volume] bcs value_deciles [112..160] match g/L ; in Blood bcs i-stat whole blood point-of-care analyzer ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5039,
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs hct in i-stathct ; [Volume Fraction] bcs value_deciles [0.34..0.52, 40] ; of Blood bcs i-stat whole blood analyzer ; by calculation bcs no methodless LOINC candidate in list and i-STAT derives Hct rather than centrifuging",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37209030",
+          "reason": "SNOMED concept has no method qualifier, though LOINC is preferred and 3009542 is overwhelmingly used"
+        }
+      ]
+    },
+    {
+      "row_id": 5040,
+      "omop_concept_id": "3005456",
+      "omop_concept_name": "Potassium [Moles/volume] in Blood",
+      "reasoning": "Potassium bcs k in i-statk ; [Moles/volume] bcs UNIT mmol/l and value_deciles [3.3..4.5] ; in Blood bcs i-stat whole blood point-of-care analyzer",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5041,
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs na in i-statna ; [Moles/volume] bcs UNIT mmol/l and value_deciles [133..143] ; in Blood bcs i-stat whole blood point-of-care analyzer",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5042,
+      "omop_concept_id": "43534077",
+      "omop_concept_name": "Urea [Moles/volume] in Blood",
+      "reasoning": "Urea bcs urea in i-staturea ; [Moles/volume] bcs value_deciles [3.7..13.5] match mmol/L ; in Blood bcs i-stat whole blood point-of-care analyzer",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5043,
+      "omop_concept_id": "3039355",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa in mrsa-nena ; [Presence] bcs NEG 85% and value_missing_p 100 ; in Nose bcs nena (nose) in mrsa-nena ; by Organism specific culture bcs no methodless candidate in list and routine Finnish MRSA swabs are cultured unless -Nh is stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175793",
+          "reason": "Code does not explicitly state culture vs nucleic acid amplification (-Vi vs -Nh)"
+        }
+      ]
+    },
+    {
+      "row_id": 5044,
+      "omop_concept_id": "46235760",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa in mrsa-nielu ; [Presence] bcs NEG 88% and value_missing_p 100 ; in Pharynx bcs nielu (throat/pharynx) in mrsa-nielu ; by Organism specific culture bcs no methodless candidate in list and routine MRSA screening swabs use culture",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5045,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa in mrsa-perin ; [Presence] bcs NEG 90% and value_missing_p 100 ; in Specimen bcs perin (perineum) in mrsa-perin has no matching Perineum candidate so generic Specimen is used ; by Organism specific culture bcs no methodless candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Perineum-specific MRSA concept is missing from candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5046,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa in mrsa-sevi ; [Presence] bcs value_missing_p 100 and qualitative test_outcome N[18] ; in Specimen bcs se (seulonta/screening) specifies no single site ; by Organism specific culture bcs vi (viljely) in mrsa-sevi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5047,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa in mrsaneni ; [Presence] bcs NEG 31% and value_missing_p 100 ; in Specimen bcs neni (nena + nielu, nose and throat) has no combined Nose and Throat candidate so generic Specimen is used ; by Organism specific culture bcs no methodless candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Combined Nose and Throat MRSA concept is missing from candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5048,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa in mrsaperin ; [Presence] bcs NEG 30% and value_missing_p 100 ; in Specimen bcs perin (perineum) has no Perineum candidate so generic Specimen is used ; by Organism specific culture bcs no methodless candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Perineum-specific MRSA concept is missing from candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 5049,
+      "omop_concept_id": "3019902",
+      "omop_concept_name": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Methicillin resistant Staphylococcus aureus bcs mrsa in mrsasevi ; [Presence] bcs NEG 14% and value_missing_p 100 ; in Specimen bcs se (seulonta/screening) specifies no single site ; by Organism specific culture bcs vi (viljely) in mrsasevi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5050,
+      "omop_concept_id": "3049172",
+      "omop_concept_name": "Sequence variation panel - Blood or Tissue by Molecular genetics method",
+      "reasoning": "Sequence variation panel bcs ngs (next-generation sequencing) and panel in ngspanel with value_missing_p 100 ; Blood or Tissue bcs no specimen stated in ngspanel ; by Molecular genetics method bcs ngs is a molecular sequencing method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049122",
+          "reason": "Could reflect sequencing methodology metadata rather than sequence variation results"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Specific target genes, clinical indication, and specimen are unstated in ngspanel"
         }
       ]
     },
     {
       "row_id": 5051,
-      "omop_concept_id": "3033861",
-      "omop_concept_name": "Mononuclear cells/Leukocytes in Body fluid",
-      "reasoning": "Mononuclear cells/Leukocytes bcs TEST_NAME mononukleaariset names mononuclear cells and value_deciles 9-97 indicate percentage of leukocytes ; in Body fluid bcs no specimen is stated in the code and mononuclear/PMN leukocyte splits are reported for body fluids rather than blood",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3033306",
-          "reason": "Mononuclear cell percentage is frequently reported in CSF differential counts."
-        },
-        {
-          "omop_concept_id": "3012215",
-          "reason": "Could specifically be synovial fluid if the code originates from a synovial fluid differential panel."
-        }
-      ]
-    },
-    {
-      "row_id": 5052,
-      "omop_concept_id": "3012215",
-      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
-      "reasoning": "Mononuclear cells/Leukocytes bcs TEST_NAME mononukleaarisetsolut and UNIT % with value_deciles 6-89 indicate percentage of leukocytes ; in Synovial fluid bcs TEST_NAME specifies nivelneste ; no method bcs none is stated in the code",
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psa-i (PSA-indeksi, free/total PSA ratio) in p-psa-i ; percentage ratio property bcs UNIT %, value_deciles [8.7..28.4], and reference_ranges AM[10,100] ; in Serum or Plasma bcs prefix p- (Plasma)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5053,
-      "omop_concept_id": "3012215",
-      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
-      "reasoning": "Mononuclear cells/Leukocytes bcs TEST_NAME mononukleaarisetsolut is routinely reported as leukocyte percentage in synovial fluid differentials despite missing UNIT and values ; in Synovial fluid bcs TEST_NAME specifies nivelneste ; no method bcs none is stated in the code",
+      "row_id": 5052,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psa-i (PSA-indeksi) in p-psa-i ; percentage ratio property bcs Finnish PSA-indeksi is reported in % (target_unit %) ; in Serum or Plasma bcs prefix p- (Plasma)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3000541",
-          "reason": "UNIT is missing and values are 100% missing, so absolute concentration [#/volume] cannot be ruled out."
+          "omop_concept_id": "43055410",
+          "reason": "Pure mass fraction could apply if reported as a unitless ratio rather than %"
         }
       ]
+    },
+    {
+      "row_id": 5053,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa-t (total PSA) in p-psa-t ; [Mass/volume] bcs UNIT ug/l, value_deciles [0.1..8.7], and reference_ranges AM[,6.5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 5054,
-      "omop_concept_id": "3029037",
-      "omop_concept_name": "Other cells/Leukocytes [Identifier] in Synovial fluid",
-      "reasoning": "Other cells/Leukocytes bcs TEST_NAME specifies muutsolut ; [Identifier] bcs UNIT is empty and value_missing_p is 100 suggesting qualitative or text identification of other cells ; in Synovial fluid bcs TEST_NAME specifies nivelneste",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "46234831",
-          "reason": "If reported as a percentage of leukocytes rather than text, Other cells/Leukocytes in Synovial fluid by Manual count (%) fits."
-        },
-        {
-          "omop_concept_id": "46234827",
-          "reason": "Could be an absolute cell concentration [#/volume] if numeric values were omitted from this extract."
-        }
-      ]
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psa-v/t (vapaa/totaali) in p-psa-v/t ; percentage ratio property bcs UNIT %, value_deciles [11..35], and reference_ranges AM[26,100] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 5055,
-      "omop_concept_id": "3031314",
-      "omop_concept_name": "Other cells/Leukocytes [Identifier] in Cerebral spinal fluid",
-      "reasoning": "Other cells/Leukocytes bcs TEST_NAME specifies muutsolut ; [Identifier] bcs UNIT is empty and value_missing_p is 100 ; in Cerebral spinal fluid bcs TEST_NAME specifies selkäydinneste",
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psa-v/t in p-psa-v/t ; percentage ratio property bcs Finnish P-PSA-V/T is reported in % (target_unit %) ; in Serum or Plasma bcs prefix p- (Plasma)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "46235833",
-          "reason": "Could be a percentage of leukocytes (Other cells/Leukocytes in Body fluid) if numeric values were not carried in this extract."
+          "omop_concept_id": "43055410",
+          "reason": "Pure mass fraction could apply if reported as a unitless fraction rather than %"
         }
       ]
     },
     {
       "row_id": 5056,
-      "omop_concept_id": "3027831",
-      "omop_concept_name": "CD3-CD16+CD56+ (Natural killer) cells/cells in Blood",
-      "reasoning": "CD3-CD16+CD56+ (Natural killer) cells/cells bcs TEST_NAME nk-solujenosuus(määritettynäcd3-/cd16+/cd56+-soluina) names NK cells and UNIT % with value_deciles 4-37 indicate cellular fraction ; in Blood bcs no specimen is stated in the code but lymphocyte subset percentages in this range are routinely measured in peripheral blood",
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in p-psagen ; [Mass/volume] bcs UNIT ug/l and value_deciles [0.013..4.1] ; in Serum or Plasma bcs prefix p- (Plasma)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3034432",
-          "reason": "Specimen is not explicitly stated in TEST_NAME, so the generic Specimen concept is an alternative."
+          "omop_concept_id": "",
+          "reason": "Suffix gen in p-psagen is a non-standard mnemonic (likely assay generation or ultrasensitive total PSA)"
         }
       ]
     },
     {
       "row_id": 5057,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME punasolujenerittelylaskenta means erythrocyte differential count, while value_deciles [12, 12, 12, 13, 13, 13, 13, 14, 14] with A[59] flags match RDW (%) or a local numeric index rather than RBC count, reticulocytes, nucleated RBCs, or qualitative morphology; no matching LOINC concept was returned in the candidate list",
-      "certainty": "",
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in p-psagen ; [Mass/volume] bcs BELOW 100% indicates quantitative values censored at detection limit and Finnish PSA uses ug/L ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 5058,
-      "omop_concept_id": "3001490",
-      "omop_concept_name": "Nucleated erythrocytes [#/volume] in Blood",
-      "reasoning": "Nucleated erythrocytes bcs TEST_NAME punasolujenesiasteet(erytroblastit) names erythroblasts ; [#/volume] bcs UNIT e9/l and value_deciles all 0 with N[1206] ; in Blood bcs no specimen is stated in the code and erythroblasts at 0 x 10*9/L represent peripheral blood ; no method bcs none is stated",
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in p-psamob ; [Mass/volume] bcs UNIT ug/l and value_deciles [0.05..5.84] ; in Serum or Plasma bcs prefix p- (Plasma)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3028129",
-          "reason": "Specimen is not stated in TEST_NAME, so Body fluid cannot be completely excluded."
+          "omop_concept_id": "",
+          "reason": "Suffix mob in p-psamob is a non-standard local mnemonic (likely analyzer/assay code for total PSA)"
         }
       ]
     },
     {
       "row_id": 5059,
-      "omop_concept_id": "3033533",
-      "omop_concept_name": "Heterophile Ab [Presence] in Serum",
-      "reasoning": "Heterophile Ab bcs TEST_NAME s-monab-o and LongName S -Mononukleoosi, vasta-aineet (kval) denote infectious mononucleosis heterophile antibodies ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 9%, NEG 86% ; in Serum bcs s- prefix and prefix_meaning Serum ; no method bcs none is stated",
-      "certainty": "high",
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in p-psamob ; [Mass/volume] bcs BELOW 100% indicates quantitative values censored at detection limit and Finnish PSA uses ug/L ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 5060,
-      "omop_concept_id": "3015187",
-      "omop_concept_name": "Cells [#/volume] in Synovial fluid by Manual count",
-      "reasoning": "Cells bcs TEST_NAME specifies solut ; [#/volume] bcs UNIT e6/l and value_deciles 120-40100 ; in Synovial fluid bcs TEST_NAME specifies nivelneste ; by Manual count bcs it is the only Cells [#/volume] in Synovial fluid candidate available",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3039497",
-          "reason": "Synovial fluid cell counts in Finnish labs often correspond to nucleated cells / leukocytes."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Method (Manual count) is not stated in TEST_NAME, but no method-unspecified Cells [#/volume] in Synovial fluid candidate was offered."
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-psmapet is a whole-body PSMA PET nuclear medicine imaging procedure (Pt-PSMAPET), not a laboratory PSA test, and the candidate list contains no PET/PSMA imaging concepts",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 5061,
-      "omop_concept_id": "40761535",
-      "omop_concept_name": "Cells panel - Urine sediment",
-      "reasoning": "Cells panel bcs TEST_NAME solut,virtsasta with empty UNIT and 100% missing numeric values represents the urine cell panel ; in Urine sediment bcs TEST_NAME specifies virtsasta",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40761539",
-          "reason": "Could be a qualitative report of cell types present in urine sediment rather than a panel."
-        },
-        {
-          "omop_concept_id": "4042254",
-          "reason": "SNOMED concept Urine microscopy for cells has 14,560 records and matches a general urine cell microscopy observation."
-        }
-      ]
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa-t (total PSA) in s-psa-t ; [Mass/volume] bcs UNIT ug/l, value_deciles [0.3..6.8], and reference_ranges AM[,6.5] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 5062,
-      "omop_concept_id": "3012215",
-      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
-      "reasoning": "Mononuclear cells/Leukocytes bcs TEST_NAME mononukleaarisetvalkosolut and UNIT % with value_deciles 6-92 ; in Synovial fluid bcs sy- prefix and prefix_meaning Synovial fluid ; no method bcs none is stated",
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa-t (total PSA) in s-psa-t ; [Mass/volume] bcs BELOW 72%, value_deciles [0.4..9.1], and reference_ranges AM[,6.5] matching ug/L ; in Serum or Plasma bcs prefix s- (Serum)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 5063,
-      "omop_concept_id": "3006571",
-      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
-      "reasoning": "Granulocytes/Leukocytes bcs TEST_NAME polymorfonukleaarisetvalkosolut (polymorphonuclear leukocytes = granulocytes) and UNIT % with value_deciles 8-94 ; in Synovial fluid bcs sy- prefix and prefix_meaning Synovial fluid ; no method bcs none is stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025450",
-          "reason": "Exact component Polymorphonuclear cells/100 leukocytes, but for Body fluid rather than Synovial fluid and in_target is FALSE."
-        },
-        {
-          "omop_concept_id": "3013166",
-          "reason": "Neutrophils/Leukocytes in Synovial fluid is sometimes used when PMNs are equated with neutrophils."
-        }
-      ]
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psa-v/t in s-psa-v/t ; percentage ratio property bcs UNIT %, value_deciles [10..36.66], and reference_ranges AM[15,] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 5064,
-      "omop_concept_id": "3014037",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells/cells bcs TEST_NAME t-auttajasolujenosuus(määritettynäcd3+cd4+soluina) names T-helper CD3+CD4+ cells (leading t- is T-cell, not thrombocyte) and UNIT % with value_deciles 14-59 ; in Blood bcs no specimen is stated in the code but deciles fit peripheral blood lymphocyte subsets",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000739",
-          "reason": "Specimen is not explicitly stated in TEST_NAME, so the generic Specimen concept is an alternative."
-        }
-      ]
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psa-v/t in s-psa-v/t ; percentage ratio property bcs value_deciles [9.4..36] and reference_ranges AM[15,] matching % ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 5065,
-      "omop_concept_id": "3007449",
-      "omop_concept_name": "CD3+CD8+ (T8 suppressor) cells/cells in Blood",
-      "reasoning": "CD3+CD8+ (T8 suppressor) cells/cells bcs TEST_NAME t-estäjäsolujenosuus(määritettynäcd3+cd8+soluina) names T-suppressor CD3+CD8+ cells (leading t- is T-cell, not thrombocyte) and UNIT % with value_deciles 14-65 ; in Blood bcs no specimen is stated in the code but deciles fit peripheral blood lymphocyte subsets",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3033899",
-          "reason": "Specimen is not explicitly stated in TEST_NAME, so the generic Specimen concept is an alternative."
-        }
-      ]
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs psa in s-psa/oma (/oma = in-house total PSA) ; [Mass/volume] bcs UNIT ug/l, value_deciles [0.2..8.5], and reference_ranges AM[0,6.5] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 5066,
-      "omop_concept_id": "40761535",
-      "omop_concept_name": "Cells panel - Urine sediment",
-      "reasoning": "Cells panel bcs TEST_NAME u-diffi and LongName U -Solut, erittelylaskenta denote a differential count panel of urine cells with 100% missing numeric values ; in Urine sediment bcs u- prefix and prefix_meaning Urine",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022113",
-          "reason": "Urinalysis microscopic panel - Urine sediment is widely used (3.1M records) and may cover the full microscopic urine sediment differential."
-        },
-        {
-          "omop_concept_id": "40761539",
-          "reason": "Could represent a single qualitative cell-type result rather than a panel, given N[46] and POS <1%."
-        }
-      ]
+      "omop_concept_id": "3039443",
+      "omop_concept_name": "Prostate specific Ag panel - Serum or Plasma",
+      "reasoning": "Prostate specific Ag panel bcs psatot+v (total + free PSA bundle) in s-psatot+v and value_missing_p 99.93 ; Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 5067,
-      "omop_concept_id": "40761535",
-      "omop_concept_name": "Cells panel - Urine sediment",
-      "reasoning": "Cells panel bcs TEST_NAME u-solut,peruslaskenta denotes basic counting panel of urine cells with 100% missing numeric values ; in Urine sediment bcs u- prefix and prefix_meaning Urine",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022113",
-          "reason": "Could map to Urinalysis microscopic panel - Urine sediment if basic urine cell counts are bundled as microscopic urinalysis."
-        },
-        {
-          "omop_concept_id": "4014489",
-          "reason": "SNOMED Cell count, urine could fit if it represents a single non-panel order."
-        }
-      ]
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psav/t in s-psav/t ; percentage ratio property bcs UNIT %, value_deciles [9..36], and reference_ranges AM[15,] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 5068,
-      "omop_concept_id": "3025662",
-      "omop_concept_name": "Manual Differential panel - Blood",
-      "reasoning": "Manual Differential panel bcs TEST_NAME verenvalkosolujenerittelylaskennanmikrosk.tarkistus specifies microscopic check of leukocyte differential ; in Blood bcs TEST_NAME specifies veren (blood)",
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs psav/t in s-psav/t ; percentage ratio property bcs reference_ranges AM[15,] matching % ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5069,
+      "omop_concept_id": "648992",
+      "omop_concept_name": "SAE-1 Ab [Presence] in Serum or Plasma",
+      "reasoning": "SAE-1 Ab bcs sae1 in s-sae1-o ; [Presence] bcs -o suffix (qualitative) and value_missing_p 100 ; in Serum or Plasma bcs prefix s- (Serum) ; note chosen concept has in_target FALSE (gap in target)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5070,
+      "omop_concept_id": "3041067",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ssa-52 in s-ssa-52 ; [Units/volume] bcs UNIT u/ml and value_deciles [1.3..150] ; in Serum bcs prefix s- (Serum) ; no method or IgG qualifier stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5071,
+      "omop_concept_id": "3041067",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ssa-52 in s-ssa-52 ; [Units/volume] bcs reference_ranges AF[0,7] AM[0,7] and ABOVE 5%, BELOW 21% indicate quantitative U/mL assay ; in Serum bcs prefix s- (Serum) ; no method or IgG qualifier stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5072,
+      "omop_concept_id": "3041423",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 60kD Ab bcs ssa-60 in s-ssa-60 ; [Units/volume] bcs UNIT u/ml and value_deciles [2..173] ; in Serum bcs prefix s- (Serum) ; no method or IgG qualifier stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5073,
+      "omop_concept_id": "3041423",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 60kD Ab [Units/volume] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 60kD Ab bcs ssa-60 in s-ssa-60 ; [Units/volume] bcs reference_ranges AF[0,7] AM[0,7] and ABOVE 6%, BELOW 23% indicate quantitative U/mL assay ; in Serum bcs prefix s- (Serum) ; no method or IgG qualifier stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5074,
+      "omop_concept_id": "3039348",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ssa52 in s-ssa52-o ; [Presence] bcs -o suffix (qualitative), POS 10%, NEG 89%, and value_missing_p 100 ; in Serum bcs prefix s- (Serum) ; no method or IgG qualifier stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5075,
+      "omop_concept_id": "648992",
+      "omop_concept_name": "SAE-1 Ab [Presence] in Serum or Plasma",
+      "reasoning": "SAE-1 Ab bcs sae1 in sae1 ; [Presence] bcs NEG 91% and value_missing_p 100 ; in Serum or Plasma bcs no specimen stated in sae1 (autoantibodies are tested in serum/plasma) ; note chosen concept has in_target FALSE (gap in target)",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3030494",
-          "reason": "With N[840] flags and 100% missing numeric values, this code might report whether a manual microscopic review was performed rather than acting as the panel header."
-        },
-        {
-          "omop_concept_id": "3053331",
-          "reason": "Could indicate the differential cell count method used (microscopic vs automated)."
-        }
-      ]
+      "alternatives": []
+    },
+    {
+      "row_id": 5076,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs o2 in sao2 ; percentage scale bcs UNIT % and value_deciles [94..99] ; in Arterial blood bcs sa (arterial saturation) in sao2 ; no pulse oximetry method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5077,
+      "omop_concept_id": "3016502",
+      "omop_concept_name": "Oxygen saturation in Arterial blood",
+      "reasoning": "Oxygen saturation bcs o2 in sao2 ; percentage scale bcs value_deciles [94..99] ; in Arterial blood bcs sa (arterial saturation) in sao2 ; no pulse oximetry method stated",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "18 of 19 rows in group 112 could be mapped, spanning hematology differentials, synovial/CSF cell counts, lymphocyte subsets, heterophile antibodies, and urine cell panels. Row 5057 (`punasolujenerittelylaskenta`) was left unmapped because its tight numeric values (`[12..14]`) suggest RDW (%) or a local numeric index rather than any erythrocyte concept present in the candidate list. Candidate gaps included a method-unspecified `Cells [#/volume] in Synovial fluid` (forcing fallback to `by Manual count` for row 5060) and `Polymorphonuclear cells/100 leukocytes in Synovial fluid` (using `Granulocytes/Leukocytes in Synovial fluid` for row 5063). Notably, `prefix_meaning` misdecoded the `t-` in `t-auttaja...` and `t-estäjä...` (rows 5064-5065) as `Thrombocyte` when it actually stands for T-lymphocyte (`T-cell`), demonstrating the importance of reading the full Finnish analyte name."
+  "reflection": "In group 112 (51 rows), 50 rows could be mapped and 1 row (`pt-psmapet`, row 5060) was left unmapped because it is a whole-body PSMA PET imaging procedure with no imaging concepts in the candidate list. Three notable candidate/target gaps appeared: (1) `SAE-1 Ab [Presence] in Serum or Plasma` (`648992`, rows 5032, 5069, 5075) is `in_target = FALSE`, leaving no in-target concept for anti-SAE1; (2) MRSA swabs from perineum (`mrsa-perin`, `mrsaperin`) and combined nose+throat (`mrsaneni`) lacked site-specific candidates and had to fall back to generic `Specimen` (`3019902`); and (3) `mrsa-nenä`, `mrsa-nielu`, `mrsa-perin`, `mrsaneni`, `mrsaperin`, and `i-stathct` lacked methodless LOINC candidates, forcing selection of `by Organism specific culture` or `by calculation`. The earlier pass's guesses were largely accurate in analyte identification, though for `i-stathct` and `mrsa-perin`/`mrsaneni` the semantic search failed to surface methodless or exact-site LOINC concepts, and `ngspanel` (row 5050) is too underspecified locally to resolve beyond a generic `Sequence variation panel`."
 }

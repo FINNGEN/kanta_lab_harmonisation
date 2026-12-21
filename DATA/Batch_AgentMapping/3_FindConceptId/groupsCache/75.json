@@ -1,246 +1,247 @@
 {
   "rows": [
     {
-      "row_id": 3484,
-      "omop_concept_id": "3024447",
-      "omop_concept_name": "Bacteria identified in Specimen by Anaerobe+Aerobe culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri ; in Specimen bcs no specimen stated in TEST_NAME ; by Anaerobe+Aerobe culture bcs TEST_NAME anaerobi-sekäaerobiviljely (also mentions sekä värjäys/stain)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3002619",
-          "reason": "Generic culture concept with much higher record_count if Anaerobe+Aerobe specificity is not kept or because the local code also includes stain (sekävärjäys)"
-        }
-      ]
-    },
-    {
-      "row_id": 3485,
-      "omop_concept_id": "3043814",
-      "omop_concept_name": "Bacteria identified in Wound deep by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri ; in Wound deep bcs TEST_NAME syvämärkänäyte (deep pus/wound sample) ; by Culture bcs TEST_NAME viljely1(anaerobi+aerobi) and no Wound deep by Anaerobe+Aerobe culture candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469525",
-          "reason": "Matches Pus (märkänäyte) literally, though it loses the deep (syvä) qualifier"
-        },
-        {
-          "omop_concept_id": "3024447",
-          "reason": "Preserves Anaerobe+Aerobe culture method, though it loses the deep pus/wound specimen"
-        }
-      ]
-    },
-    {
-      "row_id": 3486,
-      "omop_concept_id": "3013867",
-      "omop_concept_name": "Bacteria identified in Specimen by Aerobe culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri ; in Specimen bcs no specimen stated in TEST_NAME ; by Aerobe culture bcs TEST_NAME aerobiviljely",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3487,
-      "omop_concept_id": "3014137",
-      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri ; in Wound shallow bcs TEST_NAME pinnallinenmärkänäyte (superficial pus/wound sample) ; by Aerobe culture bcs TEST_NAME aerobi and viljely2",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469525",
-          "reason": "Matches Pus (märkänäyte) literally, though it loses both shallow and Aerobe qualifiers"
-        }
-      ]
-    },
-    {
-      "row_id": 3488,
-      "omop_concept_id": "3009986",
-      "omop_concept_name": "Bacteria identified in Catheter tip by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakt and LongName Bakteeri and pos_neg_p NEG 20% ; in Catheter tip bcs TEST_NAME ca- and LongName suonikanyylista ; by Culture bcs TEST_NAME vi and LongName viljely",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3489,
-      "omop_concept_id": "1259619",
-      "omop_concept_name": "Campylobacter and Salmonella and Shigella and Yersinia sp identified in Stool by Organism specific culture",
-      "reasoning": "Campylobacter and Salmonella and Shigella and Yersinia sp identified bcs LongName explicitly lists Salmonella, Shigella, Yersinia, Campylobacter and pos_neg_p NEG 21% ; in Stool bcs prefix_meaning Feces and TEST_NAME f- ; by Organism specific culture bcs targeted 4-pathogen LongName viljely 1",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025941",
-          "reason": "General stool culture concept with 307,380 record_count versus 0 for 1259619, if sites map F-BaktVi1 generically"
-        }
-      ]
-    },
-    {
-      "row_id": 3490,
-      "omop_concept_id": "3025941",
-      "omop_concept_name": "Bacteria identified in Stool by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakt and LongName Bakteeri (Clostridium difficile, Staphylococcus aureus, though LongName also includes candida) ; in Stool bcs TEST_NAME f- and prefix_meaning Feces ; by Culture bcs TEST_NAME vi and LongName viljely 2",
+      "row_id": 3313,
+      "omop_concept_id": "40758360",
+      "omop_concept_name": "Electrolytes panel - Blood",
+      "reasoning": "Electrolytes panel bcs veion in TEST_NAME (blood ions/electrolytes without gas) ; in Blood bcs ab- prefix means arterial blood and Blood is the closest broader specimen available in candidates",
       "certainty": "low",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "LongName includes Candida (fungus) and targets specific organisms (C. difficile, S. aureus, Candida), which is not represented by any combined bacteria+fungi organism-specific stool culture candidate"
+          "reason": "No Electrolytes panel - Arterial blood candidate exists in the table; Blood omits the arterial specimen qualifier."
         }
       ]
     },
     {
-      "row_id": 3491,
-      "omop_concept_id": "3025941",
-      "omop_concept_name": "Bacteria identified in Stool by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakt and LongName Bakteeri (viljely 1 + Bacillus cereus, Clostridium perfringens, Staphylococcus aureus) ; in Stool bcs TEST_NAME f- and prefix_meaning Feces ; by Culture bcs TEST_NAME vi and LongName viljely 3",
+      "row_id": 3314,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (verikaasu, blood gas) and asl (extended Astrup panel) in TEST_NAME ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
       "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259511",
+          "reason": "If the l in asl stands for laktaatti (lactate) rather than laaja (extended), Gas and Lactate panel - Arterial blood could fit."
+        },
+        {
+          "omop_concept_id": "3019060",
+          "reason": "Plain Gas panel - Arterial blood if asl does not include electrolytes."
+        }
+      ]
+    },
+    {
+      "row_id": 3315,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs vekaast (verikaasu-Astrup, blood gas) in TEST_NAME ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3316,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (blood gas) and el3 (electrolytes 3) in TEST_NAME ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3317,
+      "omop_concept_id": "1988420",
+      "omop_concept_name": "Gas and electrolytes panel - Arterial blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (blood gas) and ion (ions/electrolytes) in TEST_NAME ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3318,
+      "omop_concept_id": "3019060",
+      "omop_concept_name": "Gas panel - Arterial blood",
+      "reasoning": "Gas panel bcs veka (blood gas) and pkt (pikatesti/paketti) in TEST_NAME with no electrolytes stated ; in Arterial blood bcs ab- prefix and prefix_meaning Arterial blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988420",
+          "reason": "Point-of-care blood gas cartridges (pkt) often bundle electrolytes alongside blood gases."
+        }
+      ]
+    },
+    {
+      "row_id": 3319,
+      "omop_concept_id": "40758360",
+      "omop_concept_name": "Electrolytes panel - Blood",
+      "reasoning": "Electrolytes panel bcs veion in TEST_NAME (blood ions/electrolytes without gas) ; in Blood bcs cb- prefix means capillary blood and Blood is the closest broader specimen available in candidates",
+      "certainty": "low",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "LongName specifies an organism-specific 7-bacterium panel, and no Bacteria identified in Stool by Organism specific culture candidate was returned"
+          "reason": "No Electrolytes panel - Capillary blood candidate exists in the table; Blood omits the capillary specimen qualifier."
         }
       ]
     },
     {
-      "row_id": 3492,
-      "omop_concept_id": "40763091",
-      "omop_concept_name": "Bacteria identified in Peritoneal dialysis fluid by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakt and LongName Bakteeri and pos_neg_p NEG 18% ; in Peritoneal dialysis fluid bcs TEST_NAME pd- and prefix_meaning Peritoneal dialysis fluid and LongName peritoneaalidialyysinesteestä ; by Culture bcs TEST_NAME vi and LongName viljely",
-      "certainty": "high",
+      "row_id": 3320,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs veka (blood gas) in TEST_NAME, though asl (extended Astrup) is truncated by candidate availability ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Gas and electrolytes panel - Capillary blood or Gas and Lactate panel - Capillary blood candidate exists in the table."
+        }
+      ]
+    },
+    {
+      "row_id": 3321,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs veka (blood gas) in TEST_NAME, omitting lactate from cg4 because no capillary gas+lactate candidate is available ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "cg4 indicates i-STAT CG4+ (blood gases and lactate), but no Gas and Lactate panel - Capillary blood candidate exists in the table."
+        }
+      ]
+    },
+    {
+      "row_id": 3322,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs veka (blood gas) and os (partial/subset) in TEST_NAME ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
+      "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 3493,
-      "omop_concept_id": "1469525",
-      "omop_concept_name": "Bacteria identified in Pus by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri ; in Pus bcs TEST_NAME pu- and prefix_meaning Pus ; by Culture bcs TEST_NAME viljely1(anaerobi+aerobiviljely and no Pus by Anaerobe+Aerobe culture candidate exists",
+      "row_id": 3323,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs vekapak (verikaasupaketti, blood gas panel) in TEST_NAME ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "46234833",
-          "reason": "Captures Anaerobe+Aerobe culture method, though narrows Pus (pu-) to Abscess"
-        },
-        {
-          "omop_concept_id": "3024447",
-          "reason": "Captures Anaerobe+Aerobe culture method with 125,120 records, though loses the Pus specimen"
-        }
-      ]
-    },
-    {
-      "row_id": 3494,
-      "omop_concept_id": "1469525",
-      "omop_concept_name": "Bacteria identified in Pus by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri ; in Pus bcs TEST_NAME pu- and prefix_meaning Pus ; by Culture bcs TEST_NAME viljely1(anaerobi-jaaerobiviljelysekävärjäys) and no Pus by Anaerobe+Aerobe culture candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "46234833",
-          "reason": "Captures Anaerobe+Aerobe culture method, though narrows Pus (pu-) to Abscess and still omits stain (värjäys)"
-        },
-        {
-          "omop_concept_id": "3024447",
-          "reason": "Captures Anaerobe+Aerobe culture method with 125,120 records, though loses the Pus specimen"
-        }
-      ]
-    },
-    {
-      "row_id": 3495,
-      "omop_concept_id": "3043814",
-      "omop_concept_name": "Bacteria identified in Wound deep by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri and pos_neg_p NEG 7% ; in Wound deep bcs TEST_NAME syvät in (punk,kudos,ymsyvät) ; by Culture bcs TEST_NAME viljely1",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469525",
-          "reason": "Matches prefix pu- (Pus) literally, though misses deep/punctate/tissue context"
-        },
-        {
-          "omop_concept_id": "3002619",
-          "reason": "Generic Specimen culture if mixed punctate/tissue/deep samples should not be narrowed to Wound deep"
-        }
-      ]
-    },
-    {
-      "row_id": 3496,
-      "omop_concept_id": "1469525",
-      "omop_concept_name": "Bacteria identified in Pus by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri ; in Pus bcs TEST_NAME pu- and prefix_meaning Pus ; by Culture bcs TEST_NAME viljely2(aerobiviljely) and no Pus by Aerobe culture candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011797",
-          "reason": "Captures Aerobe culture method, though narrows Pus (pu-) to Abscess"
-        },
-        {
-          "omop_concept_id": "3013146",
-          "reason": "Captures Aerobe culture method with 91,620 records, though maps pu- to Wound instead of Pus"
-        },
-        {
-          "omop_concept_id": "3013867",
-          "reason": "Captures Aerobe culture method, though generalizes Pus to Specimen"
-        }
-      ]
-    },
-    {
-      "row_id": 3497,
-      "omop_concept_id": "3014137",
-      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri ; in Wound shallow bcs TEST_NAME pintamärkä (superficial pus/wound) ; by Aerobe culture bcs TEST_NAME aerobiviljely",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469525",
-          "reason": "Matches pu- (Pus) literally, though loses both shallow (pintamärkä) and Aerobe culture"
-        }
-      ]
-    },
-    {
-      "row_id": 3498,
-      "omop_concept_id": "3014137",
-      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri ; in Wound shallow bcs TEST_NAME pintamärkä,iho,ym (superficial pus, skin) ; by Aerobe culture bcs TEST_NAME viljely2 (Finnish level 2 pus culture is aerobic) and no Wound shallow by Culture candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3003714",
-          "reason": "Omits Aerobe culture since aerobi is not explicitly written in TEST_NAME, though also loses shallow (pintamärkä)"
-        },
-        {
-          "omop_concept_id": "1469525",
-          "reason": "Matches prefix pu- (Pus) without adding Aerobe, though loses shallow/skin"
-        }
-      ]
-    },
-    {
-      "row_id": 3499,
-      "omop_concept_id": "3043814",
-      "omop_concept_name": "Bacteria identified in Wound deep by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakt and LongName Bakteeri ; in Wound deep bcs LongName syvämärkä (deep pus/wound) ; by Culture bcs TEST_NAME vi1 and LongName viljely 1 (anaerobi + aerobiviljely) and no Wound deep by Anaerobe+Aerobe culture candidate exists",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1469525",
-          "reason": "Matches prefix Pu- (Pus) literally, though loses deep (syvämärkä)"
-        },
-        {
-          "omop_concept_id": "46234833",
-          "reason": "Captures Anaerobe+Aerobe culture, though substitutes Abscess for deep pus/wound"
-        }
-      ]
-    },
-    {
-      "row_id": 3500,
-      "omop_concept_id": "3014137",
-      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakt and LongName Bakteeri ; in Wound shallow bcs LongName pintamärkä (superficial pus/wound) ; by Aerobe culture bcs TEST_NAME vi2 and LongName aerobiviljely",
-      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 3501,
-      "omop_concept_id": "3026008",
-      "omop_concept_name": "Bacteria identified in Urine by Culture",
-      "reasoning": "Bacteria identified bcs TEST_NAME bakteeri and pos_neg_p NEG 8% ; in Urine bcs TEST_NAME u- and prefix_meaning Urine ; by Culture bcs TEST_NAME viljely",
-      "certainty": "high",
+      "row_id": 3324,
+      "omop_concept_id": "3022313",
+      "omop_concept_name": "Gas panel - Capillary blood",
+      "reasoning": "Gas panel bcs veka (blood gas) and pkt (pikatesti/paketti) in TEST_NAME ; in Capillary blood bcs cb- prefix and prefix_meaning Capillary blood",
+      "certainty": "medium",
       "alternatives": []
+    },
+    {
+      "row_id": 3325,
+      "omop_concept_id": "3039402",
+      "omop_concept_name": "Gas panel - Mixed venous blood",
+      "reasoning": "Gas panel bcs veka (blood gas) in TEST_NAME, omitting ion (electrolytes) because no mixed venous gas+electrolytes candidate is available ; in Mixed venous blood bcs mb- prefix in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No Gas and electrolytes panel - Mixed venous blood candidate exists in the table to capture the ion component."
+        }
+      ]
+    },
+    {
+      "row_id": 3326,
+      "omop_concept_id": "3965213",
+      "omop_concept_name": "Electrolytes panel - Venous blood",
+      "reasoning": "Electrolytes panel bcs veion (blood ions/electrolytes without gas) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3327,
+      "omop_concept_id": "3965213",
+      "omop_concept_name": "Electrolytes panel - Venous blood",
+      "reasoning": "Electrolytes panel bcs veionos (partial blood ions/electrolytes) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3328,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (blood gas) and asl (extended Astrup panel) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1259993",
+          "reason": "If the l in asl stands for laktaatti (lactate) rather than laaja (extended), Gas and Lactate panel - Venous blood could fit."
+        },
+        {
+          "omop_concept_id": "3000991",
+          "reason": "Plain Gas panel - Venous blood if asl does not include electrolytes."
+        }
+      ]
+    },
+    {
+      "row_id": 3329,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs vekaast (verikaasu-Astrup, blood gas) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3330,
+      "omop_concept_id": "1259993",
+      "omop_concept_name": "Gas and Lactate panel - Venous blood",
+      "reasoning": "Gas and Lactate panel bcs veka (blood gas) and cg4 (i-STAT CG4+ blood gas and lactate cartridge) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3331,
+      "omop_concept_id": "3966454",
+      "omop_concept_name": "Gas and electrolytes panel - Venous blood",
+      "reasoning": "Gas and electrolytes panel bcs veka (blood gas) and ion (ions/electrolytes) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3332,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs veka (blood gas) and lab (laboratory) in TEST_NAME ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3333,
+      "omop_concept_id": "3000991",
+      "omop_concept_name": "Gas panel - Venous blood",
+      "reasoning": "Gas panel bcs veka (blood gas) and pkt (pikatesti/paketti) in TEST_NAME with no electrolytes stated ; in Venous blood bcs vb- prefix and prefix_meaning Venous blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3964699",
+          "reason": "Point-of-care blood gas cartridges (pkt) often bundle electrolytes, matching Gas and electrolytes point of care panel - Venous blood."
+        }
+      ]
+    },
+    {
+      "row_id": 3334,
+      "omop_concept_id": "3005833",
+      "omop_concept_name": "Gas panel - Blood",
+      "reasoning": "Gas panel bcs vekapak1 (verikaasupaketti 1, blood gas panel) in TEST_NAME ; in Blood bcs ve- (veri, blood) and no vascular specimen prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3335,
+      "omop_concept_id": "3005833",
+      "omop_concept_name": "Gas panel - Blood",
+      "reasoning": "Gas panel bcs vekapak4 (verikaasupaketti 4, blood gas panel) in TEST_NAME ; in Blood bcs ve- (veri, blood) and no vascular specimen prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023227",
+          "reason": "Numbered local blood gas package vekapak4 may include additional analytes such as carbon monoxide or electrolytes compared with vekapak1."
+        }
+      ]
     }
   ],
-  "reflection": "All 18 rows in group 75 represent bacterial culture tests and could be mapped to standard `in_target` LOINC concepts, though several rows required trade-offs between exact specimen and exact culture method. High-confidence exact matches were found for `ca-baktvi` (`3009986`), `pd-baktvi` (`40763091`), `pu-baktvi2` (`3014137`), and `u-bakteeri,viljelytk...` (`3026008`).\n\nNotable gaps in the candidate list (and LOINC granularity):\n- **Fecal organism-specific panels (`f-baktvi1`, `f-baktvi2`, `f-baktvi3`)**: `f-baktvi1` had an exact match (`1259619`, *Campylobacter and Salmonella and Shigella and Yersinia sp identified in Stool by Organism specific culture*), though with 0 OHDSI `record_count`. By contrast, `f-baktvi2` (which targets *C. difficile*, *S. aureus*, and *Candida*) and `f-baktvi3` (7 enteric/food-poisoning bacteria) had no matching multi-organism or combined bacteria+fungi LOINC candidate, forcing a fallback to generic `Bacteria identified in Stool by Culture` (`3025941`).\n- **Pus (`Pu-`) vs. Wound deep/shallow/Abscess (`3493`–`3499`)**: Finnish `Pu-` translates literally to `Pus`, and `Bacteria identified in Pus by Culture` (`1469525`) is available in the candidates, whereas LOINC candidates for `Aerobe culture` or `Anaerobe+Aerobe culture` only appeared on `Abscess`, `Wound`, `Wound shallow`, or `Specimen`, and `Wound deep` lacked an `Anaerobe+Aerobe culture` variant. Furthermore, the earlier pass's guess mapped generic `pu-` codes to `Abscess` rather than `Pus`, pulling `Abscess` concepts to the top of the candidate scores even when no abscess was specified.\n- **Bundled staining (`3484`, `3494`)**: Two local names include `sekävärjäys` (and stain) alongside culture, which cannot be captured in a single bacterial culture LOINC concept."
+  "reflection": "All 23 rows in this group are blood gas and/or electrolyte order panels (`evidence_level` = `name`, `value_missing_p` = 100, and none decoded in `LongName`). Every row could be mapped to a LOINC panel concept, though several rows required falling back to a less specific candidate due to gaps in the candidate list: specifically, there were no `Electrolytes panel` candidates for Arterial (`3313`) or Capillary (`3319`) blood (requiring fallback to `Electrolytes panel - Blood`), no `Gas and electrolytes panel` or `Gas and Lactate panel` for Capillary blood (`3320`, `3321`), and no `Gas and electrolytes panel` for Mixed venous blood (`3325`). Additionally, `prefix_meaning` failed to decode `mb-` (`3325`) and the local abbreviations `asl`, `ast`, `cg4`, `pkt`, `os`, `pak1`, and `pak4` lack `LongName` definitions, making it slightly uncertain whether `asl` denotes extended electrolytes vs. lactate and whether numbered/POC packages (`vekapkt`, `vekapak4`) include electrolytes."
 }

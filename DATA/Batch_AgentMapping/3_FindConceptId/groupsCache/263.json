@@ -1,0 +1,385 @@
+{
+  "rows": [
+    {
+      "row_id": 11376,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs UNIT % and values 0.3-1 ; in Blood bcs b- prefix ; by Automated count bcs act5diffillä (Beckman Coulter AcT 5diff automated analyzer)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11377,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils bcs eosinifiilit (typo for eosinofiilit) ; /Leukocytes bcs UNIT % and values 0.7-7.9 ; in Blood bcs b- prefix ; by Automated count bcs act5diffillä (automated 5-part diff analyzer)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11378,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs -abs, UNIT e9/l and values 2.2-7.5 ; in Blood bcs b- prefix ; by Automated count bcs act5diffillä (automated analyzer)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11379,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs UNIT %, values 0.2-1.3 and AF[0,1] ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi()",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11380,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs -osuus(diffi), UNIT %, values 0.2-1.1 and ref range [0,1] ; in Blood bcs standard leukocyte differential ref range though no prefix in code ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11381,
+      "omop_concept_id": "3010457",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs UNIT %, values 0.2-6.7 and AF[1,6] ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi()",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11382,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs -osuus(diffi), UNIT %, values 0.2-6.4 and AF[1,5] ; in Blood bcs standard leukocyte differential ref range though no prefix in code ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11383,
+      "omop_concept_id": "3028615",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood by Automated count",
+      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs abs, UNIT e9/l, values 0.01-0.45 and ref range [0.01,0.4] ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11384,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs l- (Leukocyte) prefix, UNIT % and values 42.5-72.4 ; in Blood bcs standard L-Neut blood leukocyte differential values ; by Automated count bcs act5diffillä (automated analyzer)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11385,
+      "omop_concept_id": "3042847",
+      "omop_concept_name": "Granulocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Granulocytes bcs neutrofiilitjaeosinofiilit (PMN granulocytes) ; /Leukocytes bcs standard % reporting for Li-NeuEos though no unit/values present ; in Cerebral spinal fluid bcs li- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022356",
+          "reason": "Out-of-target synonym (Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid); Granulocytes/Leukocytes chosen as in_target"
+        },
+        {
+          "omop_concept_id": "3030884",
+          "reason": "Could be [#/volume] if reported as an absolute count, since no unit or values are present"
+        }
+      ]
+    },
+    {
+      "row_id": 11386,
+      "omop_concept_id": "3037511",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs UNIT %, values 14.5-41 and ref range [18,52] ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi()",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11387,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs -osuus(diffi), UNIT %, values 22.4-49.2 and AF[20,45] ; in Blood bcs standard leukocyte differential ref range though no prefix in code ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11388,
+      "omop_concept_id": "3011948",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
+      "reasoning": "Monocytes bcs monosyytit ; /Leukocytes bcs UNIT %, values 6-13.2 and AF[4,12] ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi()",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11389,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes bcs monosyytit ; /Leukocytes bcs -osuus(diffi), UNIT %, values 6.9-13.3 and AF[1,11] ; in Blood bcs standard leukocyte differential ref range though no prefix in code ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11390,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs neutrofiiliensytoplasma-antigeeni,vasta-aineet ; [Presence] bcs no unit or numeric values and standard Finnish S-ANCA screen reporting ; in Serum bcs no specimen stated in code, Serum is standard and only specimen among ANCA candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "Could be [Titer] if reported as an immunofluorescence titer (e.g. <20)"
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "Could be [Units/volume] if reported quantitatively by ELISA"
+        }
+      ]
+    },
+    {
+      "row_id": 11391,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs neutrofiiliensytoplasma-antigeeni,vasta-aineet ; [Presence] bcs no unit or numeric values and standard Finnish S-ANCA screen reporting ; in Serum bcs seerumista",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "Could be [Titer] if reported as an immunofluorescence titer"
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "Could be [Units/volume] if reported quantitatively by ELISA"
+        }
+      ]
+    },
+    {
+      "row_id": 11392,
+      "omop_concept_id": "3008342",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Neutrophils bcs neutrofiiliset ; /Leukocytes bcs UNIT %, values 43.8-74 and ref range [35,72] ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi()",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11393,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes bcs neutrofiilit+eosinofiilit ; /Leukocytes bcs UNIT %, values 13-95 and ref range [0,25] ; in Synovial fluid bcs ,niv (abbreviation of nivelneste) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11394,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes bcs neutrofiilit+eosinofiilit ; /Leukocytes bcs standard % reporting for synovial fluid granulocyte differential though no unit/values present ; in Synovial fluid bcs ,niv (abbreviation of nivelneste) ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11395,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes bcs neutrofiilit+eosinofiilit ; /Leukocytes bcs UNIT %, values 10-94 and ref range [0,25] ; in Synovial fluid bcs ,nivelneste ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11396,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes bcs neutrofiilit+eosinofiilit ; /Leukocytes bcs standard % reporting for synovial fluid granulocyte differential though no unit/values present ; in Synovial fluid bcs ,nivelneste ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11397,
+      "omop_concept_id": "44786798",
+      "omop_concept_name": "Granulocytes/Leukocytes in Peritoneal dialysis fluid",
+      "reasoning": "Granulocytes bcs neutrofiilit+eosinofiilit ; /Leukocytes bcs UNIT % ; in Peritoneal dialysis fluid bcs ,peritoneaalidialyysineste ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11398,
+      "omop_concept_id": "3042847",
+      "omop_concept_name": "Granulocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Granulocytes bcs neutrofiilit+eosinofiilit ; /Leukocytes bcs standard % reporting for body fluid granulocyte differential though no unit/values present ; in Cerebral spinal fluid bcs ,s likely truncates selkäydinneste (CSF) ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006571",
+          "reason": "If truncated ,s stood for synovia (Synovial fluid) rather than selkäydinneste"
+        },
+        {
+          "omop_concept_id": "3022356",
+          "reason": "Out-of-target synonym (Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid)"
+        }
+      ]
+    },
+    {
+      "row_id": 11399,
+      "omop_concept_id": "3042847",
+      "omop_concept_name": "Granulocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Granulocytes bcs neutrofiilit+eosinofiilit ; /Leukocytes bcs standard % reporting for CSF granulocyte differential though no unit/values present ; in Cerebral spinal fluid bcs ,selkäydinneste ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022356",
+          "reason": "Out-of-target synonym (Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid); Granulocytes/Leukocytes chosen as in_target"
+        }
+      ]
+    },
+    {
+      "row_id": 11400,
+      "omop_concept_id": "3018010",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
+      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs -osuus(diffi), UNIT %, values 36.3-65.5 and AF[40,80] ; in Blood bcs standard leukocyte differential ref range though no prefix in code ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11401,
+      "omop_concept_id": "3013650",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
+      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs abs, UNIT e9/l, values 1.9-6.69 and ref range [1.6,6.3] ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11402,
+      "omop_concept_id": "3026712",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anca and analyte_meaning Neutrofiilien sytoplasma-antigeeni, vasta-aineet ; [Titer] bcs BELOW 83% indicates quantitative censored values (e.g. <20 titer) ; in Serum bcs closest available specimen (code has p- prefix for Plasma, but no Plasma ANCA concept in candidates)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043453",
+          "reason": "If p-anca meant perinuclear ANCA (p-ANCA) rather than Plasma-specimen ANCA"
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "If the BELOW 83% cutoff represents [Units/volume] rather than [Titer]"
+        }
+      ]
+    },
+    {
+      "row_id": 11403,
+      "omop_concept_id": "3026051",
+      "omop_concept_name": "Granulocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Granulocytes bcs neutrofiilitjaeosinofiilit ; /Leukocytes bcs UNIT % and values 1-67 ; in Pleural fluid bcs pf- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11404,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs s-anca and LongName S -Neutrofiilien sytoplasma-antigeeni, vasta-aineet ; [Presence] bcs value_missing_p 100 and BELOW <1% across 14,769 records consistent with qualitative/text reporting ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "Could be [Titer] if laboratories report numeric immunofluorescence titers"
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "Could be [Units/volume] if reported quantitatively by ELISA"
+        }
+      ]
+    },
+    {
+      "row_id": 11405,
+      "omop_concept_id": "3026712",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Titer] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs neutrofiiliensytoplasma-antigeeni ; [Titer] bcs BELOW 100% indicates censored numeric results (e.g. <20 titer) ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001334",
+          "reason": "Could be [Units/volume] if the BELOW 100% cutoff is an ELISA concentration"
+        }
+      ]
+    },
+    {
+      "row_id": 11406,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs neutrofiiliensytoplasma-antigeeni,vasta-ainee (truncated vasta-aineet) ; [Presence] bcs no unit or numeric values and standard Finnish S-ANCA screen reporting ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "Could be [Titer] if reported as an immunofluorescence titer"
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "Could be [Units/volume] if reported quantitatively by ELISA"
+        }
+      ]
+    },
+    {
+      "row_id": 11407,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs neutrofiiliensytoplasma-antigeeni,vasta-aineet ; [Presence] bcs no unit/values and NEG 3% without BELOW ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "Could be [Titer] if reported as an immunofluorescence titer"
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "Could be [Units/volume] if reported quantitatively by ELISA"
+        }
+      ]
+    },
+    {
+      "row_id": 11408,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs neutrofiiliensytoplasma-antigeeni,vasta-ainetutkimus ; [Presence] bcs no unit or numeric values and standard Finnish S-ANCA screen reporting ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "Could be [Titer] if reported as an immunofluorescence titer"
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "Could be [Units/volume] if reported quantitatively by ELISA"
+        }
+      ]
+    },
+    {
+      "row_id": 11409,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs neutrofiilisetsytoplasma-antigeeni,vasta-aineet ; [Presence] bcs no unit or numeric values and standard Finnish S-ANCA screen reporting ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "Could be [Titer] if reported as an immunofluorescence titer"
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "Could be [Units/volume] if reported quantitatively by ELISA"
+        }
+      ]
+    },
+    {
+      "row_id": 11410,
+      "omop_concept_id": "3006571",
+      "omop_concept_name": "Granulocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Granulocytes bcs neutrofiilitjaeosinofiilit ; /Leukocytes bcs UNIT % and values 7-94 ; in Synovial fluid bcs sy- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 35 rows in group 263 could be mapped to standard LOINC concepts, splitting into three clean clusters: blood leukocyte differentials (including automated analyzer codes `konediffi` and `act5diffillä`), body fluid granulocyte/PMN fractions (`neutrofiilit+eosinofiilit`), and ANCA (`s-anca`/`p-anca`). For the body fluid `neutrofiilit+eosinofiilit` codes, the earlier pass guessed `Polymorphonuclear cells/100 leukocytes` (which is `in_target = FALSE` for CSF and peritoneal dialysis fluid, and absent for synovial/pleural fluid), whereas the `in_target = TRUE` `Granulocytes/Leukocytes` concepts fit equally well and cover all four specimens (`3042847`, `3006571`, `3026051`, `44786798`). Two data ambiguities remain: `neutrofiilit+eosinofiilit,s` (row 11398) is truncated to `,s` (mapped to CSF `selkäydinneste` with low certainty), and the ANCA rows mostly lack units and values (`evidence_level = name`) except `p-anca` (11402) and `s-neutrofiiliensytoplasma-antigeeni` (11405) where `BELOW` percentages point to `[Titer]` (`3026712`), while `p-anca` also has ambiguity between Plasma-specimen ANCA and perinuclear ANCA (`3043453`)."
+}

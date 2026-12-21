@@ -1,493 +1,676 @@
 {
   "rows": [
     {
-      "row_id": 2864,
-      "omop_concept_id": "40765199",
-      "omop_concept_name": "Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A+B RNA bcs LongName says Influenssa A ja B-virus, nukleiinihappo ; [Presence] bcs (kval) and -O suffix and POS 7%, NEG 27% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs NhO and nukleiinihappo",
-      "certainty": "high",
+      "row_id": 2865,
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs -amyl ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 41 to 7634 ; in Body fluid bcs leading hyphen without specimen prefix indicates unspecified drain or body fluid",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3048504",
-          "reason": "[Identifier] variant if the test distinguishes A vs B in one result string rather than reporting plain presence"
+          "omop_concept_id": "3021162",
+          "reason": "in Specimen is even more general when the leading hyphen gives no specimen at all"
         }
       ]
     },
     {
-      "row_id": 2865,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs LongName says Influenssa A -virus, nukleiinihappo ; [Presence] bcs (kval), -O suffix, and POS 5%, NEG 93% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs NhO and nukleiinihappo",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
       "row_id": 2866,
-      "omop_concept_id": "3038288",
-      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus B RNA bcs LongName says Influenssa B-virus, nukleiinihappo ; [Presence] bcs (kval), -O suffix, and POS <1%, NEG 97% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs NhO and nukleiinihappo",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs -amyl ; [Enzymatic activity/volume] bcs BELOW 65% indicates censored quantitative enzyme measurements ; in Body fluid bcs leading hyphen without specimen prefix indicates unspecified body fluid",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021162",
+          "reason": "in Specimen is slightly broader when no specimen is named"
+        }
+      ]
     },
     {
       "row_id": 2867,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rs-virusjacovid-19-koronavirustauti ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs nukl.ihaponoso.",
+      "omop_concept_id": "42868425",
+      "omop_concept_name": "Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma genitalium DNA bcs mycoplasmagenitalium,nukleiinihappo ; [Presence] bcs (kval) qualitative ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification (reflex susceptibility part is not captured)",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list; Respiratory system specimen is inferred from the respiratory pathogens"
+          "reason": "Code also orders reflex susceptibility testing (refleksinäherkkyysmääritys), which is not represented in this single-analyte presence concept"
         }
       ]
     },
     {
       "row_id": 2868,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rs-virusjacovid-19-koronavirustauti ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs nukleiinihaponosoitus",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list; Respiratory system specimen is inferred from the respiratory pathogens"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte is Mycoplasma genitalium antimicrobial susceptibility (LongName -Mycoplasma genitalium, herkkyysmääritys), and the candidate list contains no susceptibility concepts",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 2869,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rs-virusjacv19 ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs nukleiinihappo(kval) ; note POS 15%, NEG 78% suggests a summary/combined qualitative result may be reported on this code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "POS 15%, NEG 78% indicates results are often recorded directly as POS/NEG rather than purely as panel components"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Analyte is Mycoplasma pneumoniae antimicrobial susceptibility (LongName -Mycoplasma pneumoniae, herkkyysmääritys), and the candidate list contains no susceptibility concepts",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 2870,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rsvjacovid-19 ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs nukleiinihappo(kval) ; note N[35];A[690] and POS 2%, NEG 9%",
+      "omop_concept_id": "3025856",
+      "omop_concept_name": "Turbidity [Presence] of Body fluid Qualitative",
+      "reasoning": "Turbidity bcs sameus ; [Presence] Qualitative bcs sameus without numeric unit ; of Body fluid bcs leading hyphen without specimen prefix indicates body fluid",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list"
+          "omop_concept_id": "4097751",
+          "reason": "SNOMED Turbidity of fluid matches when specimen is completely unspecified"
         }
       ]
     },
     {
       "row_id": 2871,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaa-rna ; [Presence] bcs osoitus and NEG 87% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs rna-osoitus",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1175503",
+      "omop_concept_name": "Arachidonate (C20:4w6)/Eicosapentaenoate (C20:5w3) [Mass Ratio] in Blood",
+      "reasoning": "Arachidonate/Eicosapentaenoate bcs aa/epasuhdeluku and deciles 1.4 to 7.6 (inverted EPA/AA would be <1) ; [Mass Ratio] bcs suhdeluku (mass vs molar ratio cannot be distinguished from code) ; in Blood bcs only AA/EPA candidate available, though specimen is not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code does not specify specimen (could be serum/plasma or whole blood) or whether ratio is mass or molar"
+        }
+      ]
     },
     {
       "row_id": 2872,
-      "omop_concept_id": "40758594",
-      "omop_concept_name": "Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A H1 2009 pandemic RNA bcs TEST_NAME says influenssaa-virus(a/h-2009),variantti ; [Presence] bcs (kval), nho, and NEG 98% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 30 to 97 ; in Serum or Plasma bcs reference_ranges AF[25,120] AM[25,120] match standard serum/plasma amylase",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2873,
-      "omop_concept_id": "3032731",
-      "omop_concept_name": "Influenza virus A H3 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A H3 RNA bcs TEST_NAME says influenssaa-virus(a/h3),variantti ; [Presence] bcs (kval), nho, and NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "3008691",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Peritoneal fluid",
+      "reasoning": "Amylase bcs amyl and LongName As-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 8 to 2228 ; in Peritoneal fluid bcs prefix as- (ascitic fluid)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2874,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaa-virus,nukeliinihapon (typo for nukleiinihapon) ; [Presence] bcs (kval) and POS 5%, NEG 53% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukeliinihapon",
+      "omop_concept_id": "3022475",
+      "omop_concept_name": "Manganese [Moles/volume] in Blood",
+      "reasoning": "Manganese bcs mn and LongName B -Mangaani ; [Moles/volume] bcs UNIT umol/l and deciles 0.1 to 0.23 ; in Blood bcs prefix b-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2875,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaa-virus,nukl.happo ; [Presence] bcs (kval) and POS 4%, NEG 90% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukl.happo",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2876,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaa-virus,nukleiinihappo ; [Presence] bcs (kval) and POS 8%, NEG 87% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2877,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa/b,rsvjacovid-19-koronav ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs poc-nukl",
+      "omop_concept_id": "3030988",
+      "omop_concept_name": "Plasmodium sp Ag [Presence] in Blood",
+      "reasoning": "Plasmodium sp Ag bcs plas-p (-p stands for pikatesti rapid antigen test, decoded suffix Upright (standing) is spurious) ; [Presence] bcs NEG 84% ; in Blood bcs prefix b-",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list"
+          "omop_concept_id": "3047319",
+          "reason": "Same Plasmodium sp Ag [Presence] in Blood if Immunoassay method is assumed"
+        },
+        {
+          "omop_concept_id": "3038458",
+          "reason": "If -p stood for microscopy/thick film instead of pikatesti rapid antigen test"
+        }
+      ]
+    },
+    {
+      "row_id": 2876,
+      "omop_concept_id": "3024522",
+      "omop_concept_name": "Salmonella sp identified in Specimen by Organism specific culture",
+      "reasoning": "Salmonella sp bcs salmonellasp. ; identified bcs organism code with no numeric values or POS/NEG ; in Specimen bcs no in Blood Salmonella sp concept in candidates despite prefix b- ; by Organism specific culture bcs closest standard LOINC concept though method is not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032674",
+          "reason": "If tested by NAA molecular assay rather than culture"
+        },
+        {
+          "omop_concept_id": "1001596",
+          "reason": "If tested by NAA on a positive blood culture"
+        },
+        {
+          "omop_concept_id": "4046244",
+          "reason": "SNOMED Salmonella culture if blood culture is intended without Specimen mismatch"
+        }
+      ]
+    },
+    {
+      "row_id": 2877,
+      "omop_concept_id": "1092267",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs chlampneum ; [Presence] bcs NEG 100% ; in Specimen bcs no specimen stated in code ; no method bcs code states no method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031478",
+          "reason": "Same component and specimen by NAA with probe detection has 170,410 records and fits a respiratory PCR panel"
         }
       ]
     },
     {
       "row_id": 2878,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa/b,rsvjacovid-19-koronavirus ; in Respiratory system specimen bcs no Specimen-level 4-virus panel candidate exists and leading - leaves specimen unspecified ; by NAA with probe detection bcs poc-nukl",
+      "omop_concept_id": "3050655",
+      "omop_concept_name": "Plasmodium sp DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Plasmodium sp DNA bcs plasnh (plas + nh nucleic acid) ; [Presence] bcs suffix o (qualitative) ; in Blood bcs prefix e- (Erythrocyte) has no RBC candidate so Blood is closest ; by NAA with probe detection bcs nh indicates nucleic acid amplification",
       "certainty": "medium",
       "alternatives": [
         {
+          "omop_concept_id": "3966798",
+          "reason": "NAA with non-probe detection if probe detection is not used"
+        },
+        {
           "omop_concept_id": "",
-          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list"
+          "reason": "Prefix e- specifies Erythrocyte/Red Blood Cells rather than whole Blood"
         }
       ]
     },
     {
       "row_id": 2879,
-      "omop_concept_id": "3030120",
-      "omop_concept_name": "Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A H1 RNA bcs TEST_NAME says influenssaah1 ; [Presence] bcs (kval) and nho ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "40771878",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma --fasting",
+      "reasoning": "Amylase bcs amyl and analyte_meaning Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 39 to 101 ; in Serum or Plasma --fasting bcs prefix fp- (Fasting plasma)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2880,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaavirus,nukleiinihappo ; [Presence] bcs (kval) and POS 6%, NEG 94% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1091281",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs reference_ranges AF[0.31,1.56] AM[0.31,1.56] and deciles median 0.90 uniquely match free light chain ratio despite code omitting vapaat ; [Mass Ratio] bcs UNIT ratio ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053209",
+          "reason": "in Serum has 651,890 records and serum is standard for FLC ratio"
+        },
+        {
+          "omop_concept_id": "3007778",
+          "reason": "Total Kappa/Lambda light chains [Mass Ratio] in Serum matches the literal name without vapaat, though the reference range [0.31,1.56] contradicts total light chains"
+        }
+      ]
     },
     {
       "row_id": 2881,
-      "omop_concept_id": "3038288",
-      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssab-virus,nukeliinihapon (typo for nukleiinihapon) ; [Presence] bcs (kval) and NEG 58% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukeliinihapon",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1091281",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs kappa-lambda-suhde,kevytketjut,vapaat ; [Mass Ratio] bcs UNIT ratio and reference_ranges [0.31,1.56] ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053209",
+          "reason": "in Serum has 651,890 records and serum is standard for free light chain assays"
+        }
+      ]
     },
     {
       "row_id": 2882,
-      "omop_concept_id": "3038288",
-      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssab-virus,nukleiinihappo ; [Presence] bcs (kval) and POS <1%, NEG 100% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1091281",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs kappa/lambda-suhde,kevytketjut,vapaat ; [Mass Ratio] bcs UNIT ratio and deciles 0.01 to 1.49 ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053209",
+          "reason": "in Serum has 651,890 records and serum is standard for free light chain assays"
+        }
+      ]
     },
     {
       "row_id": 2883,
-      "omop_concept_id": "3038288",
-      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssabvirus,nukleiinihappo ; [Presence] bcs (kval) and NEG 100% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
+      "omop_concept_id": "1617024",
+      "omop_concept_name": "Amyloid beta 42 peptide/Amyloid beta 40 peptide [Mass Ratio] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 42 peptide/Amyloid beta 40 peptide bcs bam42/bam40suhdeluku ; [Mass Ratio] bcs suhdeluku and deciles 0.037 to 0.1 ; in Cerebral spinal fluid bcs prefix li-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2884,
-      "omop_concept_id": "40758594",
-      "omop_concept_name": "Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A H1 2009 pandemic RNA bcs LongName says Influenssa A-virus, variantti (Finnish -InfVNhO code for pandemic A/H1N1v) ; [Presence] bcs (kval), nho, and POS <1%, NEG 46% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "3005920",
+      "omop_concept_name": "Turbidity [Presence] of Cerebral spinal fluid Qualitative",
+      "reasoning": "Turbidity bcs same ; [Presence] Qualitative bcs sameus without numeric values ; of Cerebral spinal fluid bcs prefix li- (native qualifier nat is not represented)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3044938",
-          "reason": "LongName only states Influenssa A-virus, variantti without explicitly naming H1 or 2009 pandemic"
+          "omop_concept_id": "3029810",
+          "reason": "Clarity of Cerebral spinal fluid is an alternative qualitative clarity concept"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix nat (native/uncentrifuged) is not distinguished from supernatant in this concept"
         }
       ]
     },
     {
       "row_id": 2885,
-      "omop_concept_id": "3025634",
-      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 1 RNA bcs TEST_NAME says parainfluenssa1-virus,nukleiinihappo ; [Presence] bcs NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3005920",
+      "omop_concept_name": "Turbidity [Presence] of Cerebral spinal fluid Qualitative",
+      "reasoning": "Turbidity bcs same ; [Presence] Qualitative bcs sameus without numeric values ; of Cerebral spinal fluid bcs prefix li- (supernatant qualifier sup is not represented)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029810",
+          "reason": "Clarity of Cerebral spinal fluid is an alternative qualitative clarity concept"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Suffix sup (supernatant) is not distinguished from native CSF in this concept"
+        }
+      ]
     },
     {
       "row_id": 2886,
-      "omop_concept_id": "3038297",
-      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 4 RNA bcs TEST_NAME says parainfluenssavirus4,nukleiinihappo ; [Presence] bcs (kval) and NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3005920",
+      "omop_concept_name": "Turbidity [Presence] of Cerebral spinal fluid Qualitative",
+      "reasoning": "Turbidity bcs sameus ; [Presence] Qualitative bcs sameus with 81.37% missing numeric values ; of Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029810",
+          "reason": "Clarity of Cerebral spinal fluid is an alternative qualitative clarity concept"
+        }
+      ]
     },
     {
       "row_id": 2887,
-      "omop_concept_id": "3012158",
-      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 2 RNA bcs TEST_NAME says parinfluenssa2-virus (typo for parainfluenssa2),nukleiinihappo ; [Presence] bcs NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
-      "certainty": "high",
+      "omop_concept_id": "3042194",
+      "omop_concept_name": "Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human metapneumovirus RNA bcs metapneumo (RNA virus) ; [Presence] bcs POS 1%, NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs only standard Specimen-level metapneumovirus concept in candidates",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 2888,
-      "omop_concept_id": "3006262",
-      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 3 RNA bcs TEST_NAME says parinfluenssa3-virus (typo for parainfluenssa3),nukleiinihappo ; [Presence] bcs NEG 98% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "42870504",
+      "omop_concept_name": "Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma hominis DNA bcs mycoplasmahominis ; [Presence] bcs POS 9%, NEG 91% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs highest record count among candidates though code does not specify NAA vs culture",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033621",
+          "reason": "Mycoplasma hominis [Presence] in Specimen by Organism specific culture if performed by culture rather than PCR"
+        },
+        {
+          "omop_concept_id": "37020268",
+          "reason": "If specifically from a genital specimen by NAA"
+        }
+      ]
     },
     {
       "row_id": 2889,
-      "omop_concept_id": "3025634",
-      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 1 RNA bcs LongName says Parainfluenssa 1-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1092354",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by Molecular genetics method",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mycoppneum ; [Presence] bcs NEG 100% ; in Specimen bcs no specimen stated in code ; by Molecular genetics method bcs matches PCR detection though code does not explicitly state method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016009",
+          "reason": "rRNA [Presence] in Specimen by Probe has 19,710 records if tested by rRNA probe"
+        },
+        {
+          "omop_concept_id": "3035653",
+          "reason": "by Organism specific culture if tested by culture"
+        },
+        {
+          "omop_concept_id": "4236093",
+          "reason": "SNOMED Mycoplasma pneumoniae present avoids assuming DNA/method"
+        }
+      ]
     },
     {
       "row_id": 2890,
-      "omop_concept_id": "3012158",
-      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 2 RNA bcs LongName says Parainfluenssa 2-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3053248",
+      "omop_concept_name": "Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) [Molar ratio] in Serum or Plasma",
+      "reasoning": "Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) bcs omega6/omega3suhdeluku ; [Molar ratio] bcs suhdeluku and deciles 4.1 to 9.3 ; in Serum or Plasma bcs default chemistry specimen when no specimen is stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1176498",
+          "reason": "[Mass Ratio] in Blood has 34,660 records and target_unit 1 if measured as mass ratio in whole blood"
+        }
+      ]
     },
     {
       "row_id": 2891,
-      "omop_concept_id": "3006262",
-      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 3 RNA bcs LongName says Parainfluenssa 3-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS 2%, NEG 98% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amyl and LongName P -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 26 to 104, and reference_ranges [25,120] ; in Serum or Plasma bcs prefix p-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2892,
-      "omop_concept_id": "3038297",
-      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 4 RNA bcs LongName says Parainfluenssa 4-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 99% ; in Specimen bcs leading - prefix indicates unspecified specimen ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amyl and LongName P -Amylaasi ; [Enzymatic activity/volume] bcs reference_ranges [25,120], L flags, and BELOW 17% ; in Serum or Plasma bcs prefix p-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2893,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs analyte_meaning says Influenssa A -virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS 3%, NEG 96% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 25 to 103, and reference_ranges [25,120] ; in Serum or Plasma bcs prefix p-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2894,
-      "omop_concept_id": "3038288",
-      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus B RNA bcs analyte_meaning says Influenssa B-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code p-haglund cannot be identified as a known laboratory analyte and no candidate matches haglund",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 2895,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rsv,sars-cov-2, ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs inferred despite truncated method",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36033643",
-          "reason": "Truncated name does not state NAA vs Ag; however 36033643 lacks RSV"
-        }
-      ]
+      "omop_concept_id": "3045209",
+      "omop_concept_name": "Lutropin/Follitropin [Ratio] in Serum or Plasma",
+      "reasoning": "Lutropin/Follitropin bcs lh:njafsh:nsuhde ; [Ratio] bcs suhde and deciles 0.6 to 2.5 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2896,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rsv,sars-cov-2 ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs hoitoyks.vieritesti likely represents a POC molecular multiplex panel though NAA vs Ag is not stated",
-      "certainty": "low",
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs amyl and LongName Pa-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 6 to 15620 ; in Body fluid bcs prefix pa- (Pancreatic juice) has no Pancreatic fluid candidate so Body fluid is closest supertype",
+      "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "TEST_NAME states vieritesti (POC test) without specifying nucleic acid vs antigen detection"
+          "reason": "Specific Pancreatic fluid amylase concept is missing from candidate list"
         }
       ]
     },
     {
       "row_id": 2897,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists influenssaa,b,rsv,sars-cov-2 ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs hoitoyks.vieritesti likely represents a POC molecular multiplex panel though NAA vs Ag is not stated",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME states vieritesti (POC test) without specifying nucleic acid vs antigen detection"
-        }
-      ]
+      "omop_concept_id": "3015401",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Amylase bcs amyl and LongName Pf-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 12 to 64 ; in Pleural fluid bcs prefix pf-",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 2898,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaa-virus,nukleiinihappo ; [Presence] bcs (kval) and POS 6%, NEG 93% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
-      "certainty": "high",
+      "omop_concept_id": "3015401",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Pleural fluid",
+      "reasoning": "Amylase bcs amyl and LongName Pf-Amylaasi ; [Enzymatic activity/volume] bcs BELOW 6% and LongName naming quantitative enzyme ; in Pleural fluid bcs prefix pf-",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 2899,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaavirus,nukleiinih (truncated nukleiinihappo) ; [Presence] bcs POS 12%, NEG 84% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinih",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3025856",
+      "omop_concept_name": "Turbidity [Presence] of Body fluid Qualitative",
+      "reasoning": "Turbidity bcs sameus ; [Presence] Qualitative bcs sameus with ordinal deciles 1 to 3 ; of Body fluid bcs no Pleural fluid turbidity concept in candidates despite prefix pf-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014891",
+          "reason": "Appearance of Pleural fluid matches exact specimen pf- though Appearance is broader than Turbidity"
+        }
+      ]
     },
     {
       "row_id": 2900,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaavirus,nukleiinihappo ; [Presence] bcs POS 9%, NEG 73% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr and deciles 1.2 to 3.5 ; in Platelet poor plasma bcs plasman ; by Coagulation assay bcs standard INR assay",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2901,
-      "omop_concept_id": "3044938",
-      "omop_concept_name": "Influenza virus A RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A RNA bcs TEST_NAME says influenssaavirus,nukleiinihappo ; [Presence] bcs (kval) and POS 4%, NEG 57% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs UNIT mmol/l, deciles 3.4 to 4.5, and reference_ranges [3.3,4.9] ; in Serum or Plasma bcs plasman",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2902,
-      "omop_concept_id": "3038288",
-      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssab-virus,nukleiinihappo ; [Presence] bcs (kval) and POS <1%, NEG 82% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs UNIT mmol/l, deciles 131 to 143, and reference_ranges [137,145] ; in Serum or Plasma bcs plasman",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2903,
-      "omop_concept_id": "3038288",
-      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssabvirus,nukeliinihappo (typo for nukleiinihappo) ; [Presence] bcs (kval) and NEG 81% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukeliinihappo",
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs ph and deciles 7.33 to 7.44 (with UNIT 1) ; of Serum or Plasma bcs plasman",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2904,
-      "omop_concept_id": "3038288",
-      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssabvirus,nukleiinih (truncated nukleiinihappo) ; [Presence] bcs NEG 95% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinih",
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs rauta ; [Moles/volume] bcs UNIT umol/l and deciles 5.2 to 21.2 ; in Serum or Plasma bcs plasman",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2905,
-      "omop_concept_id": "3038288",
-      "omop_concept_name": "Influenza virus B RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Influenza virus B RNA bcs TEST_NAME says influenssabvirus,nukleiinihappo ; [Presence] bcs NEG 83% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "omop_concept_id": "3037839",
+      "omop_concept_name": "Renal function 2000 panel - Serum or Plasma",
+      "reasoning": "Renal function panel bcs pt-munfung (munuaisten funktio) ; Serum or Plasma bcs LOINC panel candidate though pt- indicates whole-patient assessment without specimen restriction",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37393359",
+          "reason": "SNOMED Renal function tests has no Serum or Plasma restriction matching pt-"
+        },
+        {
+          "omop_concept_id": "4182854",
+          "reason": "SNOMED Kidney panel has no specimen restriction"
+        }
+      ]
+    },
+    {
+      "row_id": 2906,
+      "omop_concept_id": "3027953",
+      "omop_concept_name": "Aldolase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aldolase bcs aldol and LongName S -Aldolaasi ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 3 to 10, and reference_ranges [1.5,7.5]/[1.5,7.6] ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2906,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME says korona-rs-influenssa (influenssa implied to cover A and B) ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs pcrpikatesti",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "TEST_NAME writes influenssa without explicitly stating both A and B"
-        }
-      ]
-    },
-    {
       "row_id": 2907,
-      "omop_concept_id": "40764126",
-      "omop_concept_name": "Parainfluenza virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus RNA bcs TEST_NAME says parainfluenssavirus,nukleiini (truncated nukleiinihappo) ; [Presence] bcs POS 1%, NEG 92% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiini",
+      "omop_concept_id": "3027953",
+      "omop_concept_name": "Aldolase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Aldolase bcs aldol and LongName S -Aldolaasi ; [Enzymatic activity/volume] bcs deciles 2.9 to 9.7, reference_ranges [,6]/[,8], and BELOW 57% ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "40763309",
-          "reason": "If the local assay covers Parainfluenza 1+2+3 specifically without type 4"
-        }
-      ]
+      "alternatives": []
     },
     {
       "row_id": 2908,
-      "omop_concept_id": "40764126",
-      "omop_concept_name": "Parainfluenza virus RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus RNA bcs TEST_NAME says parainfluenssavirus,nukleiinihappo ; [Presence] bcs (kval) and POS 3%, NEG 82% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amyl and LongName S -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 33 to 91, and reference_ranges [25,120] ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "40763309",
-          "reason": "If the local assay covers Parainfluenza 1+2+3 specifically without type 4"
-        }
-      ]
+      "alternatives": []
     },
     {
       "row_id": 2909,
-      "omop_concept_id": "3025634",
-      "omop_concept_name": "Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 1 RNA bcs analyte_meaning says Parainfluenssa 1-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amyl and LongName S -Amylaasi ; [Enzymatic activity/volume] bcs deciles 34 to 159 and reference_ranges [25,120] ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2910,
-      "omop_concept_id": "3012158",
-      "omop_concept_name": "Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 2 RNA bcs analyte_meaning says Parainfluenssa 2-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and NEG 100% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "3011912",
+      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/a1-suhde ; [Mass Ratio] bcs suhde and deciles 0.38 to 0.89 ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2911,
-      "omop_concept_id": "3006262",
-      "omop_concept_name": "Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 3 RNA bcs analyte_meaning says Parainfluenssa 3-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS 2%, NEG 98% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "3011912",
+      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/apoa1-suhde ; [Mass Ratio] bcs UNIT ratio and deciles 0.38 to 0.84 ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2912,
-      "omop_concept_id": "3038297",
-      "omop_concept_name": "Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection",
-      "reasoning": "Parainfluenza virus 4 RNA bcs analyte_meaning says Parainfluenssa 4-virus, nukleiinihappo ; [Presence] bcs (kval), nho, and POS <1%, NEG 100% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "omop_concept_id": "3013803",
+      "omop_concept_name": "Aspergillus fumigatus IgG Ab [Mass/volume] in Serum",
+      "reasoning": "Aspergillus fumigatus IgG Ab bcs aspfumg ; [Mass/volume] bcs UNIT mg/l and deciles 8 to 120 ; in Serum bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2913,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists sars-cov-2,influenssaa,bjarsv ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs nukleiinihappo(kval) ; note NEG 16%",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-haglund cannot be identified as a known laboratory analyte and no candidate matches haglund",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2914,
+      "omop_concept_id": "3053209",
+      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
+      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs kappa-lambda-suhde,kevytketjut,vapaa ; [Mass Ratio] bcs UNIT ratio and deciles 0.06 to 17.11 ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2915,
+      "omop_concept_id": "3021082",
+      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Presence] in Serum",
+      "reasoning": "Mycoplasma pneumoniae IgM Ab bcs mycoplasmapnigm ; [Presence] bcs kval and POS 4%, NEG 96% ; in Serum bcs prefix s- ; no method bcs code states no method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2916,
+      "omop_concept_id": "3017950",
+      "omop_concept_name": "Salicylates [Moles/volume] in Serum or Plasma",
+      "reasoning": "Salicylates bcs salis and LongName S -Salisylaatit ; [Moles/volume] bcs Finnish S-Salis is typically reported in mmol/l and L flags indicate quantitative ; in Serum or Plasma bcs prefix s-",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list"
+          "omop_concept_id": "3000787",
+          "reason": "[Mass/volume] (mg/L) has 1,017,310 records and cannot be ruled out without UNIT or values"
+        },
+        {
+          "omop_concept_id": "3005309",
+          "reason": "[Presence] if qualitative, though L[26] flags argue for quantitative"
         }
       ]
     },
     {
-      "row_id": 2914,
-      "omop_concept_id": "36031861",
-      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
-      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs TEST_NAME lists sars-cov-2influenssaa,bjarsv ; in Respiratory system specimen bcs no specimen stated and no generic Specimen 4-virus panel candidate exists ; by NAA with probe detection bcs nukleiinihappo(kval) ; note NEG 10%",
+      "row_id": 2917,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaanjakokonais-psa:nsuhde ; % bcs UNIT %, deciles 12 to 37, and reference_ranges AM[15,] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2918,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaanjakokonais-psa:nsuhde ; % bcs standard Finnish free/total PSA ratio unit ; in Serum or Plasma bcs prefix s-",
       "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2919,
+      "omop_concept_id": "3032674",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs salmonellaspp. ; [Presence] bcs NEG 99% ; in Specimen bcs no specimen stated in code ; by NAA with probe detection bcs only [Presence] in Specimen candidate (typical of multiplex stool PCR)",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "No 4-virus panel concept with generic Specimen is in the candidate list"
+          "omop_concept_id": "3024522",
+          "reason": "identified in Specimen by Organism specific culture if performed by culture"
+        },
+        {
+          "omop_concept_id": "42529407",
+          "reason": "in Stool by Culture if specifically stool culture"
         }
       ]
+    },
+    {
+      "row_id": 2920,
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs amyl and LongName Se-Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l and deciles 8 to 8901 ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2921,
+      "omop_concept_id": "3012133",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Body fluid",
+      "reasoning": "Amylase bcs amyl and LongName Se-Amylaasi ; [Enzymatic activity/volume] bcs ABOVE 20%, BELOW 18% and LongName quantitative enzyme ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2922,
+      "omop_concept_id": "3012215",
+      "omop_concept_name": "Mononuclear cells/Leukocytes in Synovial fluid",
+      "reasoning": "Mononuclear cells/Leukocytes bcs sy-mn (synovial mononuclear cell share, deciles 10 to 95%, contradicting spurious analyte_meaning Mangaani) ; in Synovial fluid bcs prefix sy- ; no method bcs code states no method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2923,
+      "omop_concept_id": "3051427",
+      "omop_concept_name": "Turbidity [Presence] of Synovial fluid Qualitative",
+      "reasoning": "Turbidity bcs sameus ; [Presence] Qualitative bcs sameus with ordinal deciles 1 to 3 ; of Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2924,
+      "omop_concept_id": "3027944",
+      "omop_concept_name": "Amphetamines [Presence] in Urine",
+      "reasoning": "Amphetamines bcs amf ; [Presence] bcs suffix -o (qualitative) ; in Urine bcs prefix u- ; no method bcs code states no method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2925,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code u-amfekir is chiral amphetamine enantiomer determination (kiraalinen, NEG 17%), and the candidate list lacks a chiral D/L-amphetamine presence or panel concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2926,
+      "omop_concept_id": "3017315",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Urine",
+      "reasoning": "Amylase bcs amyl and LongName U -Amylaasi ; [Enzymatic activity/volume] bcs UNIT u/l, deciles 40 to 543, and reference_ranges [17,580] ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2927,
+      "omop_concept_id": "3017315",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Urine",
+      "reasoning": "Amylase bcs amyl and LongName U -Amylaasi ; [Enzymatic activity/volume] bcs deciles 46 to 1056 and reference_ranges [17,580] ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "All 51 rows in group 62 could be mapped to `in_target` LOINC concepts covering Influenza A/B (and H1, H3, H1 2009 pandemic), Parainfluenza 1-4 (and generic Parainfluenza), and the 4-virus respiratory multiplex panel (Influenza A+B, RSV, SARS-CoV-2). Two process/vocabulary observations stood out: (1) for the 12 4-virus panel rows (e.g. `2867`-`2870`, `2877`-`2878`, `2895`-`2897`, `2906`, `2913`-`2914`), the earlier guess wrote `... - Specimen by NAA with probe detection`, which does not exist in LOINC/candidates, so all were mapped to the existing `Respiratory system specimen` panel concept (`36031861`) with `medium` or `low` certainty (`low` for `2896`/`2897`, where `vieritesti` does not distinguish rapid NAA from rapid antigen); and (2) `2884` (`-infvnho`, `Influenssa A-virus, variantti`) and `2869` (`POS 15%, NEG 78%` on a panel code) carry minor ambiguity because `-infvnho` does not explicitly name H1 2009 pandemic in its LongName, and some panel codes appear to carry summary POS/NEG result strings."
+  "reflection": "Most rows in group 62 mapped cleanly (routine amylases, electrolytes, iron, pH, INR, ratios, FLCs, and synovial mononuclear cells `sy-mn` where the values 10–95% saved us from the spurious `Mangaani` analyte decoding). Five rows could not be mapped: `-mygehe` (2868) and `-mypnhe` (2869) lacked any antimicrobial susceptibility concepts in the candidate list; `u-amfekir` (2925) lacked a chiral D/L-amphetamine presence or panel concept; and `p-haglund` (2894) and `s-haglund` (2913) could not be identified. Candidate gaps also forced broader specimens for `pa-amyl` (2896 -> Body fluid), `pf-sameus` (2899 -> Body fluid), `e-plasnho` (2878 -> Blood), and `b-salmonellasp.` (2876 -> Specimen). Finally, `kappa-lambda-suhde,kevytketju` (2880) illustrated the importance of checking `reference_ranges` (`[0.31, 1.56]` points to free light chains even when `vapaat` is omitted from `TEST_NAME`), whereas the earlier guess relied purely on the literal text."
 }

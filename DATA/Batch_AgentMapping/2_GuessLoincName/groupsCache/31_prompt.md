@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,55 +158,44 @@ Here is group 31 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1390 | -niskaturvotus | mm | mm | 824 | 801 | 89% | name+unit+values | 0 | [0.9, 1.04, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.9] |  | N[9] |  |  |  |  |  |
-| 1391 | b-neutr | % | % | 2372 | 414 | 8% | name+unit+values | 0 | [43.1, 47.6, 51.8, 55, 57.9, 61, 64.4, 68.4, 74.4] | AF[40,75] AM[40,75] | N[59];A[308] |  |  |  | Blood |  |
-| 1392 | b-neutr | e9/l | e9/l | 28857 | 11196 | 92% | name+unit+values | 0 | [2.01, 2.51, 2.94, 3.35, 3.76, 4.23, 4.81, 5.62, 7.11] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] | N[107];A[4654] |  |  |  | Blood |  |
-| 1393 | b-neutrof | e9/l | e9/l | 11558 | 6969 | 100% | name+unit+values | 0 | [2.2, 2.7, 3.1, 3.5, 3.9, 4.4, 4.97, 5.8, 7.3] | AF[1.5,6.7] AM[1.5,6.7] MF[1.5,6.7] MM[1.5,6.7] | A[440];L[92];H[1101] |  |  |  | Blood |  |
-| 1394 | l-neut(a) | % | % | 681298 | 85656 | 99% | name+unit+values | 0 | [41, 48, 52, 55, 59, 62, 66, 70, 77] | AF[41,81] AM[41,81] MF[36,76] MM[36,76] | N[274824];A[42948];L[35780];H[22861] |  |  |  | Leukocyte |  |
-| 1395 | l-neut(a) |  |  | 3467 | 1313 | 1% | name | 100 |  | AF[41,81] AM[41,81] MM[36,77] | N[1054];A[19] |  |  |  | Leukocyte |  |
-| 1396 | l-neut-m | % | % | 7328 | 2222 | 91% | name+unit+values | 0 | [20, 31, 39, 46, 52, 58, 65, 73, 82] | AF[35,72] AM[35,72] | N[17];A[3217] |  |  |  | Leukocyte | Supine (lying down) |
-| 1397 | l-neut-m |  |  | 764 | 339 | 9% | name+values | 48.17 | [10, 17, 21.5, 26, 35, 43, 52, 62, 78] | AF[35,72] AM[35,72] | N[31];A[413] |  |  |  | Leukocyte | Supine (lying down) |
-| 1398 | l-neutr | % | % | 109397 | 23559 | 99% | name+unit+values | 0 | [44, 49, 53, 56, 59, 62, 66, 70, 76] | AF[41,81] AM[41,81] MF[41,81] MM[41,81] | N[5230];A[12601] |  |  |  | Leukocyte |  |
-| 1399 | l-neutrof | % | % | 1733 | 461 | 100% | name+unit+values | 0 | [41, 47, 51, 53, 56, 59, 62, 66, 71] | AF[40,76] AM[40,76] | A[246] |  |  |  | Leukocyte |  |
-| 1400 | li-neut+eo | % | % | 622 | 479 | 37% | name+unit+values | 64.15 | [0, 1, 3, 9, 26, 38, 58, 65, 80] | AF[0,6] AM[0,6] | A[137] |  |  |  | Cerebrospinal fluid |  |
-| 1401 | li-neut+eo |  |  | 975 | 841 | 58% | name | 100 |  | AF[0,6] AM[0,6] |  |  |  |  | Cerebrospinal fluid |  |
-| 1402 | neutro | % | % | 7687 | 5978 | 100% | name+unit+values | 0 | [49, 54, 58, 60.2, 64, 66, 69, 73, 78] | AF[40,75] AM[40,75] MF[40,75] MM[40,75] | L[181];H[1135] |  |  |  |  |  |
-| 1403 | neutros | % | % | 18074 | 13208 | 100% | name+unit+values | 0 | [42.9, 47.4, 50.4, 53.1, 55.5, 57.9, 60.6, 63.7, 68.1] | AF[40,75] AM[40,75] MF[40,75] | L[1072];H[493] |  |  |  |  |  |
-| 1404 | nitr-o |  |  | 8367 | 2075 | 100% | name | 100 |  |  | A[758] | POS 9%, NEG 91% |  | Nitriitti (kval) |  | Qualitative test (also semi-quantitative) |
-| 1405 | nitrofur |  |  | 710 | 357 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1406 | nitrofuran |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  |
-| 1407 | notto |  |  | 4008 | 1107 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1408 | notto,neuv |  |  | 634 | 353 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1409 | nottopkl |  |  | 3516 | 1203 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1410 | nottoverikoe |  |  | 2399 | 919 | 100% | name | 100 |  |  | N[2106] |  |  |  |  |  |
-| 1411 | ntkmom |  | ratio | 22336 | 14900 | 100% | name+unit+values | 5.3 | [0.67, 0.75, 0.83, 0.89, 0.95, 1.02, 1.09, 1.19, 1.35] |  | N[4346] |  |  |  |  |  |
-| 1412 | näyt.ot. |  |  | 10009 | 1303 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1413 | näyt.otto |  |  | 5063 | 1490 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1414 | näytt.otto |  |  | 7190 | 2560 | 100% | name | 100 |  |  | N[6543] |  |  |  |  |  |
-| 1415 | näytteenot |  |  | 601 | 273 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1416 | näytteenotto |  |  | 1478 | 401 | 100% | name | 100 |  |  | N[204] |  |  |  |  |  |
-| 1417 | näytteenotto(nordlab) |  |  | 604 | 477 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1418 | näytteenottoislab |  |  | 549 | 400 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1419 | pd-neut+eo | % | % | 588 | 67 | 61% | name+unit+values | 16.67 | [14, 23, 32, 44, 53, 65, 75, 84, 89] |  |  |  |  |  | Peritoneal dialysis fluid |  |
-| 1420 | pt-notto |  |  | 2853 | 832 | 100% | name | 100 |  |  | N[34] |  |  |  | Patient |  |
-| 1421 | pt-notto1 |  |  | 126737 | 12262 | 100% | name | 100 |  |  | N[128] |  |  |  | Patient |  |
-| 1422 | pt-notto3 |  |  | 8766 | 4039 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1423 | pt-notto4 |  |  | 5585 | 2779 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1424 | pt-nottono |  |  | 15734 | 1797 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1425 | pt-nottopä |  |  | 1201 | 663 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1426 | pt-näytott |  |  | 669 | 101 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1427 | pt-näytteenotto,normaali |  |  | 4951 | 1344 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1428 | pt-näytteenottomaksu(oletus) |  |  | 40311 | 8480 | 100% | name | 100 |  |  | N[38546] |  |  |  | Patient |  |
-| 1429 | s-ntmom | mom | mom | 987 | 857 | 100% | name+unit+values | 0 | [0.8, 0.89, 0.96, 1.02, 1.08, 1.16, 1.21, 1.3, 1.45] |  |  |  |  |  | Serum |  |
-| 1430 | s-näytteenotto,veriviljely |  |  | 1279 | 759 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 1431 | sy-neut+eo | % | % | 2019 | 1307 | 62% | name+unit+values | 15.8 | [10, 27, 46, 60, 71, 79, 86, 90, 94] | AF[0,25] AM[0,25] | N[13];A[625] |  |  |  | Synovial fluid |  |
-| 1432 | sy-neut+eo |  |  | 1246 | 980 | 38% | name+values | 90.85 | [18, 39, 50, 62, 73, 77, 84, 89, 92] | AF[0,25] AM[0,25] | N[6];A[64];H[24] |  |  |  | Synovial fluid |  |
-| 1433 | u-nitr |  |  | 3972 | 1796 | 100% | name+values | 94.81 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] |  | POS 12%, NEG 80% |  |  | Urine |  |
-| 1434 | u-nitr-0 |  |  | 2005 | 580 | 100% | name+values | 92.17 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1963] | POS 7%, NEG 7% |  |  | Urine |  |
-| 1435 | u-nitr-hy |  |  | 2684 | 1390 | 100% | name | 100 |  |  | A[361] | NEG 86% |  |  | Urine |  |
-| 1436 | u-nitr-o. |  |  | 25293 | 11288 | 100% | name | 99.96 |  |  | N[6513] | POS 12%, NEG 87% |  |  | Urine |  |
-| 1437 | u-nitr-ov |  |  | 814 | 551 | 100% | name | 100 |  |  |  | POS 19%, NEG 81% |  |  | Urine |  |
-| 1438 | u-nitri-o |  |  | 3787 | 1286 | 100% | name | 100 |  |  | A[292] | NEG 91% |  |  | Urine | Qualitative test (also semi-quantitative) |
-| 1439 | u-nitro-0 |  |  | 992 | 423 | 100% | name | 100 |  |  | A[72] | POS 7%, NEG 93% |  |  | Urine |  |
-| 1440 | u-nitur |  |  | 3781 | 2081 | 100% | name | 100 |  |  |  | POS 12%, NEG 61% |  |  | Urine |  |
+| 1444 | b-ghb-a1c | % | % | 87835 | 51513 | 86% | name+unit+values | 0 | [5.2, 5.4, 5.6, 5.7, 5.9, 6.1, 6.5, 7.1, 8.1] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[4553];A[25252];H[7752] |  |  |  | Blood |  |
+| 1445 | b-ghb-a1c | mmol/mol | mmol/mol | 2333 | 1030 | 2% | name+unit+values | 0 | [37, 40, 42, 44, 46, 49, 52, 59, 68] | AF[20,42] AM[20,42] | A[1406] |  |  |  | Blood |  |
+| 1446 | b-ghb-a1c |  |  | 11369 | 4261 | 11% | name | 100 |  | AF[4,6] AM[4,6] MF[4,6] | N[9] |  |  |  | Blood |  |
+| 1447 | b-ghb-a1c,tk |  | % | 5305 | 2244 | 100% | name+unit+values | 0.17 | [5.4, 5.8, 6.2, 6.6, 7, 7.5, 7.9, 8.4, 9.3] |  |  |  |  |  | Blood |  |
+| 1448 | b-ghb-a1cv | mmol/mol | mmol/mol | 344 | 138 | 98% | name+unit+values | 0 | [41, 44, 47, 50, 53, 56, 59, 65, 73] |  | A[288] |  |  |  | Blood |  |
+| 1449 | b-ghba1c | % | % | 3604 | 2424 | 99% | name+unit+values | 0 | [5.4, 5.6, 5.7, 5.9, 6.1, 6.4, 6.8, 7.4, 8.3] | AF[4,6] AM[4,6] | N[82];A[1926] |  |  |  | Blood |  |
+| 1450 | b-ghba1c- | % | % | 123 | 47 | 100% | name+unit | 0 |  | AF[4,6] AM[4,6] | N[38];H[85] |  |  |  | Blood |  |
+| 1451 | b-ghba1c-oma | % | % | 360 | 85 | 97% | name+unit+values | 0 | [5.7, 5.9, 6, 6.2, 6.4, 6.7, 6.9, 7.4, 8.2] | AF[4,6] AM[4,6] | N[122];H[238] |  |  |  | Blood |  |
+| 1452 | b-ghba1c/ | % | % | 566 | 179 | 98% | name+unit+values | 0.35 | [5.6, 5.8, 6, 6.2, 6.4, 6.6, 6.8, 7.2, 7.7] | AF[4,6] AM[4,6] | N[192];H[374] |  |  |  | Blood |  |
+| 1453 | b-ghba1c/p | % | % | 506 | 221 | 70% | name+unit+values | 0 | [5.9, 6.3, 6.6, 6.9, 7.1, 7.4, 7.9, 8.3, 9.4] | AF[4,6] AM[4,6] | N[69];H[437] |  |  |  | Blood |  |
+| 1454 | b-ghba1c/p |  |  | 214 | 139 | 30% | name+values | 12.62 | [6, 6.3, 6.5, 6.7, 7, 7.3, 7.7, 8.3, 9] | AF[4,6] AM[4,6] |  |  |  |  | Blood |  |
+| 1455 | b-ghba1c/pika | % | % | 719 | 356 | 84% | name+unit+values | 0.14 | [5.7, 6, 6.3, 6.5, 6.8, 7.2, 7.5, 8, 8.8] | AF[4,6] AM[4,6] | N[151];H[568] |  |  |  | Blood |  |
+| 1456 | b-ghba1c/pika |  |  | 133 | 74 | 16% | name | 100 |  | AF[4,6] |  |  |  |  | Blood |  |
+| 1457 | b-ghba1cp | % | % | 4865 | 1186 | 100% | name+unit+values | 0 | [6, 6.3, 6.6, 6.9, 7.2, 7.4, 7.8, 8.2, 8.9] | AF[4,6] AM[4,6] | N[92];A[401] |  |  |  | Blood |  |
+| 1458 | b-ghba1cv |  |  | 423 | 178 | 100% | name | 98.58 |  |  |  |  |  |  | Blood |  |
+| 1459 | b-ghba1cvt |  |  | 135 | 81 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 1460 | b-hba1c,t |  |  | 10329 | 2049 | 100% | name+values | 49.2 | [33, 40, 43, 47, 52, 57, 62, 68, 78] |  |  |  |  |  | Blood |  |
+| 1461 | b-hba1c,tk |  | mmol/mol | 7907 | 2703 | 100% | name+unit+values | 17.88 | [36, 39, 43, 48, 52, 57, 61, 67, 76] |  |  |  |  |  | Blood |  |
+| 1462 | b-hba1c-om |  |  | 127 | 50 | 100% | name | 0.79 |  | AF[20,42] AM[20,42] |  |  |  |  | Blood |  |
+| 1463 | b-hba1c-oma |  |  | 440 | 109 | 100% | name+values | 11.14 | [39, 41, 42, 44, 46, 49, 52, 57, 65] | AF[20,42] AM[20,42] |  |  |  |  | Blood |  |
+| 1464 | b-hba1c-p | % | % | 153 | 103 | 14% | name+unit+values | 3.27 | [6.4, 6.7, 7.1, 7.7, 7.9, 8.2, 8.6, 9, 9.9] | AF[4,6] AM[4,6] | A[62];H[68] |  |  |  | Blood | Upright (standing) |
+| 1465 | b-hba1c-p | mmol/mol | mmol/mol | 867 | 332 | 81% | name+unit+values | 0.35 | [44, 50, 54, 58, 62, 66, 70, 75, 84] | AF[20,39] AM[20,39] | N[8];A[640];H[156] |  |  |  | Blood | Upright (standing) |
+| 1466 | b-hba1c/p | mmol/mol | mmol/mol | 568 | 179 | 35% | name+unit+values | 0.18 | [38, 40, 42, 44, 46, 49, 51, 55, 61] | AF[20,42] AM[20,42] | H[373] |  |  |  | Blood |  |
+| 1467 | b-hba1c/p |  |  | 1078 | 392 | 65% | name | 99.07 |  | AM[20,42] | H[10] |  |  |  | Blood |  |
+| 1468 | b-hba1c/pi |  |  | 1181 | 425 | 100% | name+values | 16.6 | [40, 44, 47, 51, 53, 57, 61, 66, 76] | AF[20,42] AM[20,42] |  |  |  |  | Blood |  |
+| 1469 | b-hba1c/pika | mmol/mol | mmol/mol | 480 | 200 | 27% | name+unit+values | 0 | [39, 42, 44, 46, 50, 52, 55, 60, 67] | AF[20,42] AM[20,42] | N[102];H[341] |  |  |  | Blood |  |
+| 1470 | b-hba1c/pika |  |  | 1323 | 624 | 73% | name+values | 26.68 | [39, 42, 46, 49, 52, 56, 60, 65, 74] | AF[20,42] AM[20,42] |  |  |  |  | Blood |  |
+| 1471 | b-hba1chy | mmol/mol | mmol/mol | 261 | 73 | 100% | name+unit+values | 0 | [41, 47, 51, 54, 57, 61, 65, 72, 82] |  |  |  |  |  | Blood |  |
+| 1472 | b-hba1cp | % | % | 1574 | 701 | 10% | name+unit+values | 0.19 | [5.8, 6, 6.2, 6.5, 6.7, 7, 7.3, 7.8, 8.4] | AM[4,6] | N[344];A[1223] |  |  |  | Blood |  |
+| 1473 | b-hba1cp | mmol/mol | mmol/mol | 13765 | 2170 | 89% | name+unit+values | 0.02 | [41, 44, 47, 50, 53, 56, 60, 64, 72] | AF[20,42] AM[20,42] | N[996];A[7413];H[27] |  |  |  | Blood |  |
+| 1474 | b-hba1cpi | mmol/mol | mmol/mol | 1300 | 307 | 100% | name+unit+values | 0 | [38, 41, 43, 45, 48, 51, 55, 61, 70] |  | H[6] |  |  |  | Blood |  |
+| 1475 | b-vthba1c | mmol/mol | mmol/mol | 1184 | 346 | 99% | name+unit+values | 0.08 | [46, 51, 54, 56, 58, 61, 64, 69, 77] | AM[20,42] | A[1107] |  |  |  | Blood |  |
+| 1476 | cb-hba1cnla | mmol/mol | mmol/mol | 212 | 51 | 68% | name+unit | 0 |  |  | A[153] |  |  |  | Capillary blood |  |
+| 1477 | cb-hba1cnla |  |  | 102 | 26 | 32% | name | 100 |  |  | A[86] |  |  |  | Capillary blood |  |
+| 1478 | hba1c-pika |  | mmol/mol | 1446 | 214 | 100% | name+unit+values | 0.55 | [41, 44, 46, 49, 51, 55, 58, 65, 72] |  | N[106] |  |  |  |  |  |
+| 1479 | hba1cpika | % | % | 278 | 207 | 20% | name+unit+values | 0 | [5.7, 5.9, 6.1, 6.3, 6.6, 6.9, 7.3, 7.7, 8.3] |  |  |  |  |  |  |  |
+| 1480 | hba1cpika | mmol/mol | mmol/mol | 261 | 185 | 19% | name+unit+values | 0 | [41, 43, 46, 49, 53, 56, 61, 65, 70] |  |  |  |  |  |  |  |
+| 1481 | hba1cpika |  |  | 743 | 424 | 54% | name+values | 9.29 | [33, 42, 45, 49, 52, 56, 61, 65, 74] |  |  |  |  |  |  |  |
+| 1482 | hoighb-a1c |  |  | 387 | 163 | 100% | name+values | 0.26 | [40, 44, 49, 54, 58, 64, 69, 76, 84] |  |  |  |  |  |  |  |
+| 1483 | hoihba1c |  |  | 652 | 309 | 100% | name+values | 0.15 | [45, 50, 53, 56, 59, 63, 68, 73, 80] |  |  |  |  |  |  |  |
 

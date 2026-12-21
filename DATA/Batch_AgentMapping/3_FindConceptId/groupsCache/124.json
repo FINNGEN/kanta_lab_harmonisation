@@ -1,452 +1,332 @@
 {
   "rows": [
     {
-      "row_id": 5398,
-      "omop_concept_id": "3028829",
-      "omop_concept_name": "Immunoglobulin light chains panel - 24 hour Urine",
-      "reasoning": "Immunoglobulin light chains panel bcs TEST_NAME du-iglc and LongName dU-Immunoglobuliini, kevyet ketjut name immunoglobulin light chains without specifying kappa or lambda ; in 24 hour Urine bcs du- prefix and prefix_meaning 24-hour urine",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5399,
-      "omop_concept_id": "3004269",
-      "omop_concept_name": "Kappa light chains [Mass/time] in 24 hour Urine",
-      "reasoning": "Kappa light chains bcs TEST_NAME du-iglck and LongName dU-Immunoglobuliini, kevyet ketjut, Kappa ; [Mass/time] bcs deciles 0.017 to 0.989 fit 24-hour excretion in g/24h and BELOW 39% confirms quantitative reporting ; in 24 hour Urine bcs du- prefix and prefix_meaning 24-hour urine",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004677",
-          "reason": "UNIT is missing; if values were mass concentration rather than 24h excretion rate, [Mass/volume] would apply, though 0.017-0.989 fits g/(24.h) far better than mg/L."
-        }
-      ]
-    },
-    {
-      "row_id": 5400,
-      "omop_concept_id": "3002067",
-      "omop_concept_name": "Lambda light chains [Mass/time] in 24 hour Urine",
-      "reasoning": "Lambda light chains bcs TEST_NAME du-iglcl and LongName dU-Immunoglobuliini, kevyet ketjut, Lambda ; [Mass/time] bcs deciles 0.009 to 0.484 fit 24-hour excretion in g/24h and BELOW 48% confirms quantitative reporting ; in 24 hour Urine bcs du- prefix and prefix_meaning 24-hour urine",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3017831",
-          "reason": "UNIT is missing; if values were mass concentration rather than 24h excretion rate, [Mass/volume] would apply, though 0.009-0.484 fits g/(24.h) far better than mg/L."
-        }
-      ]
-    },
-    {
-      "row_id": 5401,
-      "omop_concept_id": "40760888",
-      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
-      "reasoning": "Immunoglobulin light chains.free panel bcs TEST_NAME immunoglobuliini,kevyetketjut,vapaat,seerumista specifies free light chains without kappa or lambda ; in Serum bcs seerumista",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5402,
-      "omop_concept_id": "3007164",
-      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgA bcs TEST_NAME immunoglobuliinia,plasma ; [Mass/volume] bcs UNIT g/l and deciles 1.05 to 4.88 ; in Serum or Plasma bcs plasma in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5403,
-      "omop_concept_id": "3005719",
-      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgG bcs TEST_NAME immunoglobuliinig,plasma ; [Mass/volume] bcs UNIT g/l and deciles 5.6 to 15.3 ; in Serum or Plasma bcs plasma in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5404,
-      "omop_concept_id": "3007368",
-      "omop_concept_name": "IgG [Mass/volume] in Cerebral spinal fluid",
-      "reasoning": "IgG bcs TEST_NAME li-igg and LongName Li-Immunoglobuliini G ; [Mass/volume] bcs UNIT mg/l, deciles 14 to 82, and ref range AF[13,36] ; in Cerebral spinal fluid bcs li- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5405,
-      "omop_concept_id": "3007368",
-      "omop_concept_name": "IgG [Mass/volume] in Cerebral spinal fluid",
-      "reasoning": "IgG bcs TEST_NAME li-igg and LongName Li-Immunoglobuliini G ; [Mass/volume] bcs ref range AF[0,40] and deciles (mixed g/l 0.02-0.134 and mg/l 18-51.4) ; in Cerebral spinal fluid bcs li- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5406,
-      "omop_concept_id": "3020222",
-      "omop_concept_name": "IgG clearance/Albumin clearance [Ratio] in Serum and CSF",
-      "reasoning": "IgG clearance/Albumin clearance (CSF IgG index) bcs TEST_NAME li-igg-ind and LongName Li-Immunoglobuliini G, indeksi ; [Ratio] bcs UNIT ratio (osuus), deciles 0.41 to 0.96, and ref range AF[0.2,0.6] ; in Serum and CSF bcs li- prefix and IgG index calculation",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5407,
-      "omop_concept_id": "3020222",
-      "omop_concept_name": "IgG clearance/Albumin clearance [Ratio] in Serum and CSF",
-      "reasoning": "IgG clearance/Albumin clearance (CSF IgG index) bcs TEST_NAME li-igg-ind and LongName Li-Immunoglobuliini G, indeksi ; [Ratio] bcs indeksi denotes the dimensionless CSF IgG index (no unit/values in extract) ; in Serum and CSF bcs li- prefix and IgG index calculation",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5408,
-      "omop_concept_id": "40759883",
-      "omop_concept_name": "Oligoclonal Bands IgG [Presence] in Cerebral spinal fluid by Isoelectric focusing",
-      "reasoning": "Oligoclonal Bands IgG bcs TEST_NAME li-igg-oc and LongName Li-Immunoglobuliini G, oligoklonaalinen ; [Presence] bcs qualitative -oc test and value_missing_p 100 ; in Cerebral spinal fluid bcs li- prefix ; by Isoelectric focusing bcs only IgG-specific oligoclonal band CSF candidate in table",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3002182",
-          "reason": "Has no method qualifier (code does not state isoelectric focusing), though it drops IgG from the component name."
-        },
-        {
-          "omop_concept_id": "3050740",
-          "reason": "Paired Serum and CSF intrathecal oligoclonal bands interpretation if reported as an intrathecal comparison."
-        }
-      ]
-    },
-    {
-      "row_id": 5409,
-      "omop_concept_id": "3007798",
-      "omop_concept_name": "IgG/Albumin [Mass Ratio] in Cerebral spinal fluid",
-      "reasoning": "IgG/Albumin bcs TEST_NAME li-igg/alb and LongName Li-Immunoglobuliini G:n ja albumiinin suhde ; [Mass Ratio] bcs UNIT osuus, deciles 0.09 to 0.26, and ref range AF[,0.21] ; in Cerebral spinal fluid bcs li- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5410,
-      "omop_concept_id": "3007164",
-      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgA bcs TEST_NAME p-iga and LongName P -Immunoglobuliini A ; [Mass/volume] bcs UNIT g/l, deciles 0.8 to 4.48, and ref range AF[0.52,4.02] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5411,
-      "omop_concept_id": "3007164",
-      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgA bcs TEST_NAME p-iga and LongName P -Immunoglobuliini A ; [Mass/volume] bcs ref range AF[0.52,4.02] g/l and BELOW 81% quantitative detection limit ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5412,
-      "omop_concept_id": "3005322",
-      "omop_concept_name": "IgE [Units/volume] in Serum or Plasma",
-      "reasoning": "IgE bcs TEST_NAME p-ige and LongName P -Immunoglobuliini E ; [Units/volume] bcs UNIT u/ml, deciles 6.2 to 618, and ref range AF[0,100] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5413,
-      "omop_concept_id": "3005719",
-      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgG bcs TEST_NAME p-igg and LongName P -Immunoglobuliini G ; [Mass/volume] bcs UNIT g/l, deciles 5.1 to 16.6, and ref range AF[6.8,15] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5414,
-      "omop_concept_id": "3028026",
-      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgM bcs TEST_NAME p-igm and LongName P -Immunoglobuliini M ; [Mass/volume] bcs UNIT g/l, deciles 0.27 to 3.62, and ref range AF[0.47,2.84] ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5415,
-      "omop_concept_id": "3028026",
-      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgM bcs TEST_NAME p-igm and LongName P -Immunoglobuliini M ; [Mass/volume] bcs ref range AF[0.47,2.84] g/l and ABOVE 1%, BELOW 90% quantitative limits ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5416,
-      "omop_concept_id": "3005719",
-      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgG bcs TEST_NAME p-immunoglobuliinig ; [Mass/volume] bcs UNIT g/l and deciles 5.3 to 15.8 ; in Serum or Plasma bcs p- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5417,
-      "omop_concept_id": "3007164",
-      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgA bcs TEST_NAME s-iga and LongName S -Immunoglobuliini A ; [Mass/volume] bcs UNIT g/l, deciles 1.05 to 3.68, and ref range AF[0.52,4] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5418,
-      "omop_concept_id": "3007164",
-      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgA bcs TEST_NAME s-iga and LongName S -Immunoglobuliini A ; [Mass/volume] bcs ref range AF[0.52,4.02] g/l and BELOW 36% ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5419,
-      "omop_concept_id": "3005322",
-      "omop_concept_name": "IgE [Units/volume] in Serum or Plasma",
-      "reasoning": "IgE bcs TEST_NAME s-ige and LongName S -Immunoglobuliini E ; [Units/volume] bcs UNIT u/ml, deciles 8 to 599, and ref range AF[0,110] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5420,
-      "omop_concept_id": "3005322",
-      "omop_concept_name": "IgE [Units/volume] in Serum or Plasma",
-      "reasoning": "IgE bcs TEST_NAME s-ige and LongName S -Immunoglobuliini E ; [Units/volume] bcs ref range AF[0,110] and ABOVE 3%, BELOW 61% quantitative limits ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5421,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "s-ige-ps (S -Immunoglobuliini E, perusseulonta) is a general allergen-specific IgE basic screening test/panel, but the candidate list only contains narrow allergen panels (e.g. Core respiratory, Food, Nut, US regional) or single-allergen IgE tests and lacks a general allergen-specific IgE screening panel or multi-allergen concept.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 5422,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "s-ige-pse (S -Immunoglobuliini E, perusseulonta ja erittely) is a general allergen-specific IgE basic screening and reflex follow-up panel, and no general allergen-specific IgE panel concept is present in the candidate list.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 5423,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "s-ige-sse (S -Immunoglobuliini E, suunnattu seulonta ja erittely) measures targeted allergen-specific IgE screening (ref range [,0.35] u/ml), but the candidate list lacks a general allergen-specific IgE Ab or targeted allergen mix concept (only specific foods, single allergens, or inhalant/US regional panels).",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 5424,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "s-ige-sse (S -Immunoglobuliini E, suunnattu seulonta ja erittely) is a targeted allergen-specific IgE screening test (ref range [,0.35]), and the candidate list does not contain a general allergen-specific IgE Ab or screening panel concept.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 5425,
-      "omop_concept_id": "3005719",
-      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgG bcs TEST_NAME s-igg and LongName S -Immunoglobuliini G ; [Mass/volume] bcs UNIT g/l, deciles 5.6 to 16, and ref range AF[6.77,15] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5426,
-      "omop_concept_id": "3005719",
-      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgG bcs TEST_NAME s-igg and LongName S -Immunoglobuliini G ; [Mass/volume] bcs ref range AF[6.77,15] g/l and BELOW 2% ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5427,
-      "omop_concept_id": "3005719",
-      "omop_concept_name": "IgG [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgG bcs TEST_NAME s-igg-oc and analyte_meaning Immunoglobuliini G, oligoklonaalinen ; [Mass/volume] bcs UNIT g/l and deciles 6.9 to 13.3 match quantitative serum IgG concentration rather than qualitative bands ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40759881",
-          "reason": "Matches the -oc (oligoclonal) suffix in the code name, though this row carries quantitative g/l values (6.9-13.3) with 0% missing values."
-        }
-      ]
-    },
-    {
-      "row_id": 5428,
-      "omop_concept_id": "3050039",
-      "omop_concept_name": "IgG subclass panel [Mass/volume] - Serum",
-      "reasoning": "IgG subclass panel [Mass/volume] bcs TEST_NAME s-igg-sc and LongName S -Immunoglobuliini G, alaluokat ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5429,
-      "omop_concept_id": "3027135",
-      "omop_concept_name": "IgG subclass 1 [Mass/volume] in Serum",
-      "reasoning": "IgG subclass 1 bcs TEST_NAME s-igg1 and LongName S -Immunoglobuliini G, alaluokka 1 ; [Mass/volume] bcs UNIT g/l, deciles 3.84 to 9.88, and ref range AF[4.9,11.4] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5430,
-      "omop_concept_id": "3028192",
-      "omop_concept_name": "IgG subclass 2 [Mass/volume] in Serum",
-      "reasoning": "IgG subclass 2 bcs TEST_NAME s-igg2 and LongName S -Immunoglobuliini G, alaluokka 2 ; [Mass/volume] bcs UNIT g/l, deciles 1.3 to 4.8, and ref range AF[1.5,6.4] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5431,
-      "omop_concept_id": "3024139",
-      "omop_concept_name": "IgG subclass 3 [Mass/volume] in Serum",
-      "reasoning": "IgG subclass 3 bcs TEST_NAME s-igg3 and LongName S -Immunoglobuliini G, alaluokka 3 ; [Mass/volume] bcs UNIT g/l, deciles 0.13 to 0.69, and ref range AF[0.2,1.1] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5432,
-      "omop_concept_id": "3024980",
-      "omop_concept_name": "IgG subclass 4 [Mass/volume] in Serum",
-      "reasoning": "IgG subclass 4 bcs TEST_NAME s-igg4 and LongName S -Immunoglobuliini G, alaluokka 4 ; [Mass/volume] bcs UNIT g/l, deciles 0.11 to 2.72, and ref range AF[0.08,1.4] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5433,
-      "omop_concept_id": "40760888",
-      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
-      "reasoning": "Immunoglobulin light chains.free panel bcs TEST_NAME s-iglc-v and LongName S -Immunoglobuliini, kevytketjut, vapaat ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5434,
-      "omop_concept_id": "3034860",
-      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
-      "reasoning": "Kappa light chains.free bcs TEST_NAME s-iglck-v and LongName S -Immunoglobuliini, kevytketjut, Kappa, vapaat ; [Mass/volume] bcs UNIT mg/l, deciles 8 to 172, and ref range AF[6.9,25.6] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5435,
-      "omop_concept_id": "3034860",
-      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
-      "reasoning": "Kappa light chains.free bcs TEST_NAME s-iglck-v and LongName S -Immunoglobuliini, kevytketjut, Kappa, vapaat ; [Mass/volume] bcs ref range AF[6.7,22] mg/l and BELOW 52% ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5436,
-      "omop_concept_id": "3047169",
-      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
-      "reasoning": "Lambda light chains.free bcs TEST_NAME s-iglcl-v and LongName S -Immunoglobuliini, kevytketjut, Lambda, vapaat ; [Mass/volume] bcs UNIT mg/l, deciles 6.1 to 117, and ref range AF[8.6,26.5] ; in Serum or Plasma bcs s- prefix (no methodless Serum-only candidate)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5437,
-      "omop_concept_id": "3047169",
-      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
-      "reasoning": "Lambda light chains.free bcs TEST_NAME s-iglcl-v and LongName S -Immunoglobuliini, kevytketjut, Lambda, vapaat ; [Mass/volume] bcs ref range AF[8.6,26.5] mg/l and BELOW 61% ; in Serum or Plasma bcs s- prefix (no methodless Serum-only candidate)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5438,
-      "omop_concept_id": "3028026",
-      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgM bcs TEST_NAME s-igm and LongName S -Immunoglobuliini M ; [Mass/volume] bcs UNIT g/l, deciles 0.31 to 2.54, and ref range AF[0.47,2.84] ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5439,
-      "omop_concept_id": "3028026",
-      "omop_concept_name": "IgM [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgM bcs TEST_NAME s-igm and LongName S -Immunoglobuliini M ; [Mass/volume] bcs deciles 0.31 to 5.5 and ref range AF[0.47,2.84] g/l ; in Serum or Plasma bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5440,
-      "omop_concept_id": "3007778",
-      "omop_concept_name": "Kappa light chains/Lambda light chains [Mass Ratio] in Serum",
-      "reasoning": "Kappa light chains/Lambda light chains bcs TEST_NAME s-immunoglobuliini,kevyetketjut,kappa-lambda-suhde without vapaat/free ; [Mass Ratio] bcs suhde and deciles 0.42 to 6.39 ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3053209",
-          "reason": "Deciles (median 1.2, IQR 0.97-1.67) also fit a free kappa/lambda ratio if the local name omitted the word vapaat."
-        }
-      ]
-    },
-    {
-      "row_id": 5441,
-      "omop_concept_id": "40760888",
-      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
-      "reasoning": "Immunoglobulin light chains.free panel bcs TEST_NAME s-immunoglobuliini,kevyetketjut,vapaat specifies free light chains without kappa or lambda ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5442,
-      "omop_concept_id": "3053209",
-      "omop_concept_name": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum",
-      "reasoning": "Kappa light chains.free/Lambda light chains.free bcs TEST_NAME s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde ; [Mass Ratio] bcs UNIT 1, deciles 0.23 to 9.41, and ref range AF[0.31,1.56] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5443,
-      "omop_concept_id": "3034860",
-      "omop_concept_name": "Kappa light chains.free [Mass/volume] in Serum",
-      "reasoning": "Kappa light chains.free bcs TEST_NAME s-immunoglobuliini,kevytketjut,kappa,vapaat ; [Mass/volume] bcs UNIT mg/l and deciles 5.4 to 120 ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5444,
-      "omop_concept_id": "3007778",
-      "omop_concept_name": "Kappa light chains/Lambda light chains [Mass Ratio] in Serum",
-      "reasoning": "Kappa light chains/Lambda light chains bcs TEST_NAME s-immunoglobuliini,kevytketjut,kappa-lambdasu without vapaat/free ; [Mass Ratio] bcs truncated su[hde] and deciles 0.25 to 9.74 ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3053209",
-          "reason": "Name is truncated at kappa-lambdasu and deciles (median 1.35) also fit free kappa/lambda ratio if vapaat was omitted or truncated."
-        }
-      ]
-    },
-    {
-      "row_id": 5445,
-      "omop_concept_id": "3047169",
-      "omop_concept_name": "Lambda light chains.free [Mass/volume] in Serum or Plasma",
-      "reasoning": "Lambda light chains.free bcs TEST_NAME s-immunoglobuliini,kevytketjut,lambda,vapaat ; [Mass/volume] bcs UNIT mg/l and deciles 4.8 to 87.3 ; in Serum or Plasma bcs s- prefix (no methodless Serum-only candidate)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5446,
-      "omop_concept_id": "40760888",
-      "omop_concept_name": "Immunoglobulin light chains.free panel - Serum",
-      "reasoning": "Immunoglobulin light chains.free panel bcs TEST_NAME s-immunoglobuliini,kevytketjut,vapaat specifies free light chains without kappa or lambda ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5447,
-      "omop_concept_id": "3007164",
-      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgA bcs TEST_NAME s-immunoglobuliinia/osatutkimusaitkeli names immunoglobuliinia ; [Mass/volume] bcs routine Finnish reporting for serum IgA (no unit or values in extract) ; in Serum or Plasma bcs s- prefix",
+      "row_id": 5661,
+      "omop_concept_id": "3046572",
+      "omop_concept_name": "Appearance of Specimen",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) in TEST_NAME ; of Specimen bcs empty specimen prefix before leading hyphen in -unäkö-n",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "The suffix osatutkimusaitkeli (garbled/administrative subtest item) leaves doubt whether this records an IgA concentration or an administrative subtest placeholder."
+          "omop_concept_id": "3014429",
+          "reason": "The -unäkö-n naming pattern mirrors body fluid appearance codes (as-unäkö-n, li-unäkö-n, pf-unäkö-n, sy-unäkö-n), so this may represent an unspecified body fluid."
         }
       ]
     },
     {
-      "row_id": 5448,
-      "omop_concept_id": "3005322",
-      "omop_concept_name": "IgE [Units/volume] in Serum or Plasma",
-      "reasoning": "IgE bcs TEST_NAME s-immunoglobuliinie ; [Units/volume] bcs UNIT u/ml, deciles 7 to 429, and ref range AF[0,100] ; in Serum or Plasma bcs s- prefix",
+      "row_id": 5662,
+      "omop_concept_id": "3029473",
+      "omop_concept_name": "pH of Arterial blood adjusted to patient's actual temperature",
+      "reasoning": "pH bcs happamuusaste (acidity) and values 7.32-7.49 ; of Arterial blood bcs prefix ab- ; adjusted to patient's actual temperature bcs lämpötilakorjattu",
       "certainty": "high",
       "alternatives": []
+    },
+    {
+      "row_id": 5663,
+      "omop_concept_id": "3022803",
+      "omop_concept_name": "Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
+      "reasoning": "Oxygen bcs happi ; [Partial pressure] bcs osapaine, unit kpa, and values 7.4-14.4 ; adjusted to patient's actual temperature bcs lämpötilakorjattu ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5664,
+      "omop_concept_id": "3045156",
+      "omop_concept_name": "Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood",
+      "reasoning": "Carbon dioxide bcs hiilidioksidi ; [Partial pressure] bcs osapaine, unit kpa, and values 3.73-6.65 ; adjusted to patient's actual temperature bcs lämpötilakorjattu ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5665,
+      "omop_concept_id": "21490587",
+      "omop_concept_name": "Arterial blood temperature",
+      "reasoning": "temperature bcs lämpö, unit °c, and values 36.8-37.7 ; Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020891",
+          "reason": "In blood gas analyzers, aB-Lämpö often records the patient's body temperature entered for gas temperature correction (note values clustered at 37 °C)."
+        }
+      ]
+    },
+    {
+      "row_id": 5666,
+      "omop_concept_id": "21490587",
+      "omop_concept_name": "Arterial blood temperature",
+      "reasoning": "temperature bcs lämpöti (lämpötila), unit °c, and values 36.4-37.4 ; Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020891",
+          "reason": "In blood gas analyzers, aB-Lämpöti often records the patient's body temperature entered for gas temperature correction."
+        }
+      ]
+    },
+    {
+      "row_id": 5667,
+      "omop_concept_id": "3006511",
+      "omop_concept_name": "Appearance of Amniotic fluid",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) and test_outcome N[52] ; of Amniotic fluid bcs prefix am-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5668,
+      "omop_concept_id": "3015421",
+      "omop_concept_name": "Appearance of Peritoneal fluid",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) ; of Peritoneal fluid bcs prefix as- (ascitic/peritoneal fluid)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5669,
+      "omop_concept_id": "3015421",
+      "omop_concept_name": "Appearance of Peritoneal fluid",
+      "reasoning": "Appearance bcs unäkö and LongName As-Ulkonäkö (kval) with suffix -o and test_outcome N[626] ; of Peritoneal fluid bcs prefix as- (ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5670,
+      "omop_concept_id": "3034157",
+      "omop_concept_name": "Drugs identified in Blood by Screen method Nominal",
+      "reasoning": "Drugs identified bcs lääk-hu (lääke- ja huumausaineet) and test_outcome N[72] ; in Blood bcs prefix b- ; by Screen method Nominal bcs closest non-panel blood drug screen candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "43533384",
+          "reason": "If b-lääk-hu is used as a screening order bundle rather than a single nominal result, the panel concept could fit, though N[72] suggests a single reported result."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "A generic 'Drugs of abuse [Presence] in Blood' concept is missing from the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 5671,
+      "omop_concept_id": "40760944",
+      "omop_concept_name": "Appearance of Dialysis fluid",
+      "reasoning": "Appearance bcs unäkö, analyte_meaning Ulkonäkö (kval), and suffix -o ; of Dialysis fluid bcs prefix di-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5672,
+      "omop_concept_id": "3023410",
+      "omop_concept_name": "Appearance of Cerebral spinal fluid",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) ; of Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5673,
+      "omop_concept_id": "3023410",
+      "omop_concept_name": "Appearance of Cerebral spinal fluid",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) and test_outcome N[2436] ; of Cerebral spinal fluid bcs prefix li-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5674,
+      "omop_concept_id": "3023410",
+      "omop_concept_name": "Appearance of Cerebral spinal fluid",
+      "reasoning": "Appearance bcs unäkö, LongName Li-Ulkonäkö (kval), suffix -o, and test_outcome N[2294] ; of Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5675,
+      "omop_concept_id": "3033870",
+      "omop_concept_name": "Appearance of Spun Cerebral spinal fluid",
+      "reasoning": "Appearance bcs unäkö ; of Spun bcs suffix -s (supernatantti/sentrifugoitu, as opposed to -n natiivi) ; Cerebral spinal fluid bcs prefix li-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023410",
+          "reason": "If the local suffix -s does not indicate centrifuged supernatant (the suffix table decoded it as stimulated), the plain CSF appearance concept would fit."
+        }
+      ]
+    },
+    {
+      "row_id": 5676,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs lämpöt. (lämpötila), unit °c, and values 37",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5677,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "lääkmää (lääkemäärä) with unit mg/24h and values 150-700 represents a daily medication dose; no candidate has the right analyte and property (40768505 is [Mass/volume] rather than [Mass/time], and 1092036 specifies total daily effective dose)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5678,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "lääkmää (lääkemäärä) represents a medication dose/amount; no candidate matches a generic medication dose (40768505 is [Mass/volume] concentration of dose, and 1092036 adds total daily effective)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5679,
+      "omop_concept_id": "3041209",
+      "omop_concept_name": "Appearance of Peritoneal dialysis fluid",
+      "reasoning": "Appearance bcs unäkö, analyte_meaning Ulkonäkö (kval), and suffix -o ; of Peritoneal dialysis fluid bcs prefix pd-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5680,
+      "omop_concept_id": "3014891",
+      "omop_concept_name": "Appearance of Pleural fluid",
+      "reasoning": "Appearance bcs unäkö (ulkonäkö) ; of Pleural fluid bcs prefix pf-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5681,
+      "omop_concept_id": "3014891",
+      "omop_concept_name": "Appearance of Pleural fluid",
+      "reasoning": "Appearance bcs unäkö, LongName Pf-Ulkonäkö (kval), suffix -o, and test_outcome N[1675] ; of Pleural fluid bcs prefix pf-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5682,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs poikkeavalämpötila (deviant/abnormal body temperature entered for analyzer), unit °c, and values 37",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5683,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs potilaanlämpötila (patient's temperature), unit °c, and values 37",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5684,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs potilaanlämpötila (patient's temperature) ; no unit or values present",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5685,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs prefix pt- (Patient) and lämpöt (lämpötila), unit °c, and values 36.3-37.7",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5686,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs prefix pt- (Patient), lämpöt (lämpötila), and Celsius-range values 36.3-37.2",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5687,
+      "omop_concept_id": "3020891",
+      "omop_concept_name": "Body temperature",
+      "reasoning": "Body temperature bcs prefix pt- (Patient) and lämpötila, unit °c, and values 36.8-37",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5688,
+      "omop_concept_id": "4237318",
+      "omop_concept_name": "Vision screening",
+      "reasoning": "Vision bcs näkö ; screening bcs truncated -s (seulonta) and prefix pt- (Patient)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5689,
+      "omop_concept_id": "3024263",
+      "omop_concept_name": "Appearance of Synovial fluid",
+      "reasoning": "Appearance bcs ulkonäkö(kval) and test_outcome N[6] ; of Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5690,
+      "omop_concept_id": "3024263",
+      "omop_concept_name": "Appearance of Synovial fluid",
+      "reasoning": "Appearance bcs unäkö, suffix -0 (typo for -o qualitative), and test_outcome N[24] ; of Synovial fluid bcs prefix sy-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5691,
+      "omop_concept_id": "3024263",
+      "omop_concept_name": "Appearance of Synovial fluid",
+      "reasoning": "Appearance bcs unäkö and test_outcome N[26] ; of Synovial fluid bcs prefix sy-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5692,
+      "omop_concept_id": "3024263",
+      "omop_concept_name": "Appearance of Synovial fluid",
+      "reasoning": "Appearance bcs unäkö, LongName Sy-Ulkonäkö (kval), suffix -o, and test_outcome N[2719] ; of Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5693,
+      "omop_concept_id": "40761781",
+      "omop_concept_name": "Temperature of Urine",
+      "reasoning": "Temperature bcs lämpötila (and 92.2% numeric values implied by value_missing_p 7.8) ; of Urine bcs prefix u- (urine drug screen huum-10 specimen temperature check)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5694,
+      "omop_concept_id": "3007876",
+      "omop_concept_name": "Appearance of Urine",
+      "reasoning": "Appearance bcs unäkö, LongName U -Ulkonäkö (kval), suffix -o, and test_outcome N[23] ; of Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5695,
+      "omop_concept_id": "3046572",
+      "omop_concept_name": "Appearance of Specimen",
+      "reasoning": "Appearance bcs ulkonäkö ; of Specimen bcs no specimen stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014429",
+          "reason": "If ulkonäkö is only used for body fluid samples in this source system, Appearance of Body fluid could fit."
+        }
+      ]
+    },
+    {
+      "row_id": 5696,
+      "omop_concept_id": "21490769",
+      "omop_concept_name": "Venous blood temperature",
+      "reasoning": "temperature bcs lämpöti (lämpötila), unit °c, and values 37 ; Venous blood bcs prefix vb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020891",
+          "reason": "In blood gas analyzers, vB-Lämpöti often records the patient's body temperature entered for gas temperature correction (values are all 37 °C)."
+        }
+      ]
     }
   ],
-  "reflection": "Mapped 47 of 51 rows in group 124 covering serum/plasma/CSF immunoglobulins (IgA, IgE, IgG, IgM), IgG subclasses, CSF IgG index and IgG/albumin ratio, CSF oligoclonal bands, and serum/24h-urine immunoglobulin light chains (free and total, ratios, and panels).\n\n- **Missing candidates:** Rows 5421–5424 (`s-ige-ps`, `s-ige-pse`, `s-ige-sse`) were left unmapped because the candidate pool lacked a general allergen-specific IgE screening panel or multi-allergen IgE Ab concept, offering only single allergens, specific food/nut panels, or US regional respiratory panels.\n- **Row evidence over code literalism:** Row 5427 (`s-igg-oc`) carries `g/l` units and deciles `[6.9, ..., 13.3]` with 0% missing values, showing it is used in Kanta to report quantitative serum IgG concentration alongside CSF oligoclonal band testing rather than qualitative serum oligoclonal bands (`40759881`).\n- **Candidate pool nuances:** No methodless `Oligoclonal Bands IgG [Presence] in Cerebral spinal fluid` was retrieved for row 5408 (`li-igg-oc`), requiring a trade-off between `40759883` (adds `by Isoelectric focusing` but keeps `IgG` and has high `record_count`) and `3002182` (no method, drops `IgG`). Similarly, no methodless `Lambda light chains.free [Mass/volume] in Serum` was present for rows 5436, 5437, and 5445, so the high-volume `Serum or Plasma` concept (`3047169`) was chosen over the nephelometry-specific `Serum` concept."
+  "reflection": "### Group 124 Summary\n\n- **Mapped (34/36 rows):** Most rows belong to three clear clusters: body/blood/urine temperatures (`3020891`, `21490587`, `21490769`, `40761781`), temperature-adjusted arterial blood gases (`3029473`, `3022803`, `3045156`), and fluid/specimen appearances (`am-`, `as-`, `di-`, `li-`, `pd-`, `pf-`, `sy-`, `u-`, and generic `ulkonäkö`). One vision screening code (`pt-näkös`) mapped to SNOMED `4237318`.\n- **Unmapped (2/36 rows):** `5677` (`lääkmää`, `mg/24h`) and `5678` (`lääkmää`) could not be mapped because no candidate represents a generic medication dose or daily dose (`[Mass/time]`): `40768505` is `Medication [Mass/volume] Dose` (wrong property) and `1092036` is `Medication total daily effective dose [Dosage] Medication` (over-qualified).\n- **Candidate gaps & ambiguities:**\n  - For `5670` (`b-lääk-hu`), the earlier guess (`Drugs of abuse [Presence] in Blood`) was not in the candidate pool, forcing a low-certainty choice of `3034157` (`Drugs identified in Blood by Screen method Nominal`).\n  - For `5675` (`li-unäkö-s`), the suffix parser misread `-s` as `Stimulation, stimulated`, whereas in CSF appearance diagnostics `-s` contrasts with `-n` (`natiivi`) and likely denotes supernatant/centrifuged CSF (`3033870` `Appearance of Spun Cerebral spinal fluid`).\n  - `ab-lämpö`/`ab-lämpöti` (`5665`, `5666`) and `vb-lämpöti` (`5696`) sit between literal blood-specimen temperature concepts (`21490587`, `21490769`) and `Body temperature` (`3020891`), as analyzers often store patient body temperature under these codes."
 }

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,46 +158,47 @@ Here is group 47 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2132 | ab-laaj-he |  |  | 951 | 548 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood | Antibiotic sensitivity |
-| 2133 | b-bas | % | % | 15327 | 10586 | 59% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9, 1, 1] | AF[0,1] AM[0,1] | H[1509] |  |  |  | Blood |  |
-| 2134 | b-bas | e9/l | e9/l | 10542 | 1961 | 41% | name+unit+values | 0 | [0.01, 0.01, 0.02, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06] | AF[0,0.2] AM[0,0.2] MF[0,0.2] | N[9907];A[19];H[46] |  |  |  | Blood |  |
-| 2135 | b-basof | e9/l | e9/l | 25863 | 10127 | 100% | name+unit+values | 0 | [0.02, 0.03, 0.03, 0.04, 0.04, 0.05, 0.06, 0.07, 0.08] | AF[0,0.1] AM[0,0.1] MF[0,0.1] | A[1042] |  |  |  | Blood |  |
-| 2136 | b-hla-bw |  |  | 611 | 603 | 93% | name | 100 |  |  | N[117] |  |  |  | Blood |  |
-| 2137 | basof | % | % | 18762 | 13271 | 100% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.4, 0.5, 0.5, 0.6, 0.8, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[7];H[1524] |  |  |  |  |  |
-| 2138 | bla | % | % | 4769 | 1742 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | N[6];A[390] |  |  |  |  |  |
-| 2139 | blasti | % | % | 1162 | 349 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[66] |  |  |  |  |  |
-| 2140 | bm-blamark |  |  | 998 | 786 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
-| 2141 | bm-blapcr |  |  | 753 | 227 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
-| 2142 | cladosp.he |  |  | 680 | 650 | 89% | name | 93.82 |  | AF[,0.35] AM[,0.35] | N[12];A[14] | BELOW 94% |  |  |  |  |
-| 2143 | gamma | g/l | g/l | 1629 | 743 | 100% | name+unit+values | 0 | [4.3, 6.1, 7.2, 8.2, 9.4, 10.9, 12.7, 15.3, 21.9] |  | A[222] |  |  |  |  |  |
-| 2144 | l-bas | % | % | 9123 | 2482 | 99% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.4, 0.4, 0.5, 0.6, 0.7, 0.9] | AF[0,1] AM[0,1] MF[0,1] | N[5789];A[520] |  |  |  | Leukocyte |  |
-| 2145 | l-baso-m | % | % | 6826 | 2076 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 1, 2] | AF[,1] AM[,1] MF[,1] MM[,1] | N[26];A[1342] |  |  |  | Leukocyte | Supine (lying down) |
-| 2146 | l-baso-m |  |  | 765 | 352 | 10% | name+values | 47.06 | [0, 0, 0, 0, 0, 1, 1, 1, 2] | AF[0,1] AM[,1] MF[,1] | N[71];A[115] |  |  |  | Leukocyte | Supine (lying down) |
-| 2147 | l-basof | % | % | 105413 | 22698 | 100% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | A[5933] |  |  |  | Leukocyte |  |
-| 2148 | l-bla | % | % | 10971 | 3261 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | A[899] |  |  |  | Leukocyte |  |
-| 2149 | l-blast | % | % | 5234 | 1673 | 89% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AF[0,0] AM[0,0] MF[,0] MM[,0] | N[140];A[942];H[200];HH[21] |  |  |  | Leukocyte |  |
-| 2150 | l-blast |  |  | 670 | 360 | 11% | name+values | 75.67 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,0] AM[,0] | N[542];A[17] |  |  |  | Leukocyte |  |
-| 2151 | l-blast-m | % | % | 1522 | 513 | 68% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 1.5, 6] | AF[,0] AM[,0] MF[,0] | N[15];A[586] |  |  |  | Leukocyte | Supine (lying down) |
-| 2152 | l-blast-m |  |  | 711 | 324 | 32% | name+values | 48.8 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | N[80];A[64] |  |  |  | Leukocyte | Supine (lying down) |
-| 2153 | ln-blamark |  |  | 545 | 453 | 100% | name | 100 |  |  |  |  |  |  | Lymph node |  |
-| 2154 | nlaatu |  |  | 36739 | 9338 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2155 | p-alat. | u/l | u/l | 896 | 626 | 99% | name+unit+values | 0 | [12, 15, 18, 20, 22, 25, 29, 36, 47] |  | A[125] |  |  |  | Plasma |  |
-| 2156 | p-la1 | s | s | 1064 | 917 | 94% | name+unit+values | 0 | [30, 32, 33, 35, 36, 38, 40, 45, 55] |  | N[9] |  |  |  | Plasma |  |
-| 2157 | p-la1/la2 |  |  | 1903 | 1514 | 100% | name+values | 73.46 | [1.11, 1.17, 1.22, 1.27, 1.31, 1.35, 1.42, 1.52, 1.74] |  | N[33] |  |  |  | Plasma |  |
-| 2158 | p-la2 |  |  | 1421 | 1205 | 74% | name | 99.44 |  |  | N[31] |  |  |  | Plasma |  |
-| 2159 | p-laaptva |  |  | 508 | 425 | 100% | name | 100 |  |  |  | POS 7%, NEG 13% |  |  | Plasma |  |
-| 2160 | p-lam/m |  |  | 1897 | 1510 | 100% | name+values | 95.99 | [1.02, 1.07, 1.11, 1.14, 1.16, 1.19, 1.21, 1.24, 1.28] |  | N[33] |  |  |  | Plasma |  |
-| 2161 | p-psasäde | ug/l | ug/l | 1491 | 327 | 63% | name+unit+values | 0 | [0.08, 0.11, 0.16, 0.23, 0.31, 0.4, 0.57, 0.88, 1.73] |  | A[27] |  |  |  | Plasma |  |
-| 2162 | p-psasäde |  |  | 876 | 207 | 37% | name | 100 |  |  |  | BELOW 99% |  |  | Plasma |  |
-| 2163 | pt-ttlaite |  |  | 589 | 130 | 100% | name | 100 |  |  | N[208] |  |  |  | Patient |  |
-| 2164 | s-caspähe | u/ml | u/ml | 972 | 892 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 0.01, 0.01, 0.04, 0.12, 1.29] |  | N[590];A[60];H[85] |  |  |  | Serum |  |
-| 2165 | s-gamma | g/l | g/l | 33588 | 14956 | 100% | name+unit+values | 0 | [4.6, 6.3, 7.5, 8.5, 9.5, 10.4, 11.7, 13.5, 17.2] | AF[7.5,15.1] AM[7.5,15.1] MF[7.5,15.1] | N[8817];A[6595];L[5147];H[2586] |  |  |  | Serum |  |
-| 2166 | s-gliadie | u/ml | u/ml | 579 | 538 | 83% | name+unit+values | 0.35 | [0, 0, 0, 0, 0.01, 0.01, 0.02, 0.07, 0.26] |  | N[287];A[18];H[29] |  |  |  | Serum |  |
-| 2167 | s-hladsa |  |  | 913 | 480 | 100% | name | 100 |  |  | N[342] |  |  |  | Serum |  |
-| 2168 | s-parapäe | u/ml | u/ml | 908 | 836 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0.01, 0.01, 0.02, 0.05, 0.28] |  | N[619];A[24];H[54] |  |  |  | Serum |  |
-| 2169 | s-sakspäe | u/ml | u/ml | 961 | 889 | 91% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.02, 0.06, 0.19, 1.39] |  | N[574];A[56];H[93] |  |  |  | Serum |  |
-| 2170 | s-tygl-va | u/ml | u/ml | 1189 | 437 | 11% | name+unit+values | 0.42 | [6.6, 8.5, 20, 24.7, 31.2, 42.3, 68.4, 143, 548] | AF[,40] AM[,40] | N[64];A[389];H[83] |  |  |  | Serum |  |
-| 2171 | s-tygl-va |  |  | 9327 | 1434 | 89% | name | 99.67 |  | AF[,40] AM[,40] | N[2651];A[17] | NEG 1%, BELOW 97% |  |  | Serum |  |
-| 2172 | ts-basave |  |  | 591 | 527 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 2173 | yliannos |  |  | 1059 | 212 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2134 | b-pvk(pi) |  |  | 995 | 596 | 100% | name | 100 |  |  | N[995] |  |  |  | Blood |  |
+| 2135 | b-pvk+eo |  |  | 1366 | 987 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2136 | b-pvk+kd |  |  | 335 | 168 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2137 | b-pvk+ne |  |  | 301722 | 44680 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2138 | b-pvk+ner |  |  | 560 | 233 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2139 | b-pvk+neut |  |  | 343 | 64 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2140 | b-pvk+t+e |  |  | 1492 | 977 | 100% | name | 100 |  |  | N[85] |  |  |  | Blood |  |
+| 2141 | b-pvk+t+n |  |  | 20015 | 2353 | 100% | name | 100 |  |  | N[211] |  |  |  | Blood |  |
+| 2142 | b-pvk+t+ne |  |  | 1150 | 244 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2143 | b-pvk+t+r |  |  | 713 | 521 | 100% | name | 100 |  |  | N[172] |  |  |  | Blood |  |
+| 2144 | b-pvk+tk |  |  | 452 | 145 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2145 | b-pvk+tkd,baso | % | % | 4387 | 573 | 50% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9] | AF[0,1] AM[0,1] MF[0,1] | N[4097];H[290] |  |  |  | Blood |  |
+| 2146 | b-pvk+tkd,baso | e9/l | e9/l | 4346 | 573 | 50% | name+unit+values | 0 | [0.01, 0.02, 0.02, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06] | AF[0,0.09] AM[0,0.09] MF[0,0.09] | N[4219];H[127] |  |  |  | Blood |  |
+| 2147 | b-pvk+tkd,eo | % | % | 4389 | 573 | 50% | name+unit+values | 0 | [0.3, 1, 1.4, 1.9, 2.4, 2.9, 3.5, 4.3, 5.7] | AF[1,6] AM[1,6] MF[1,6] | N[3127];L[873];H[389] |  |  |  | Blood |  |
+| 2148 | b-pvk+tkd,eo | e9/l | e9/l | 4356 | 573 | 50% | name+unit+values | 0 | [0.02, 0.07, 0.1, 0.13, 0.16, 0.2, 0.24, 0.3, 0.39] | AF[0.01,0.4] AM[0.01,0.4] MF[0.01,0.4] | N[3682];L[292];H[382] |  |  |  | Blood |  |
+| 2149 | b-pvk+tkd,eryt | e12/l | e12/l | 4432 | 574 | 99% | name+unit+values | 0 | [3.7, 4, 4.2, 4.3, 4.5, 4.6, 4.7, 4.88, 5.1] | AF[3.9,5.2] AM[4.2,5.7] MF[3.9,5.2] | N[3388];L[917];H[127] |  |  |  | Blood |  |
+| 2150 | b-pvk+tkd,hb | g/l | g/l | 4432 | 574 | 99% | name+unit+values | 0 | [110, 120, 126, 130, 134, 138, 141, 145, 152] | AF[117,155] AM[134,167] MF[117,155] | N[3118];L[1177];H[137] |  |  |  | Blood |  |
+| 2151 | b-pvk+tkd,hkr | osuus | ratio | 4431 | 574 | 99% | name+unit+values | 0 | [0.34, 0.365, 0.38, 0.39, 0.401, 0.41, 0.42, 0.43, 0.445] | AF[0.35,0.46] AM[0.39,0.5] MF[0.35,0.46] | N[3396];L[919];H[116] |  |  |  | Blood |  |
+| 2152 | b-pvk+tkd,ig | % | % | 4380 | 572 | 50% | name+unit+values | 0 | [0, 0.1, 0.2, 0.2, 0.2, 0.2, 0.3, 0.4, 0.7] |  |  |  |  |  | Blood |  |
+| 2153 | b-pvk+tkd,ig | e9/l | e9/l | 4330 | 572 | 50% | name+unit+values | 0 | [0, 0.01, 0.01, 0.01, 0.01, 0.02, 0.02, 0.03, 0.06] |  |  |  |  |  | Blood |  |
+| 2154 | b-pvk+tkd,lymph | % | % | 4402 | 573 | 50% | name+unit+values | 0 | [14.6, 18.8, 22.2, 24.9, 27.9, 30.8, 33.8, 37.6, 42.6] | AF[18,52] AM[18,52] MF[18,52] | N[3535];L[788];H[79] |  |  |  | Blood |  |
+| 2155 | b-pvk+tkd,lymph | e9/l | e9/l | 4367 | 573 | 50% | name+unit+values | 0 | [1.07, 1.3, 1.5, 1.67, 1.87, 2.05, 2.27, 2.58, 3.02] | AF[1.2,3.5] AM[1.2,3.5] MF[1.2,3.5] | N[3502];L[662];H[203] |  |  |  | Blood |  |
+| 2156 | b-pvk+tkd,mch | pg | pg | 4427 | 573 | 99% | name+unit+values | 0 | [27, 29, 29, 30, 30, 31, 31, 32, 32] | AF[27,33] AM[27,33] MF[27,33] | N[4004];L[265];H[158] |  |  |  | Blood |  |
+| 2157 | b-pvk+tkd,mchc | g/l | g/l | 4422 | 573 | 99% | name+unit+values | 0 | [317, 323, 327, 330, 333, 336, 340, 344, 349] | AF[320,355] AM[320,355] MF[320,355] | N[3651];L[608];H[163] |  |  |  | Blood |  |
+| 2158 | b-pvk+tkd,mcv | fl | fl | 4433 | 574 | 99% | name+unit+values | 0 | [84, 86, 88, 89, 90, 92, 93, 94, 96] | AF[82,98] AM[82,98] MF[82,98] | N[4013];L[231];H[189] |  |  |  | Blood |  |
+| 2159 | b-pvk+tkd,mono | % | % | 4397 | 572 | 50% | name+unit+values | 0 | [6.4, 7.5, 8.2, 8.8, 9.4, 10, 10.7, 11.6, 13.1] | AF[4,12] AM[4,12] MF[4,12] | N[3640];L[41];H[716] |  |  |  | Blood |  |
+| 2160 | b-pvk+tkd,mono | e9/l | e9/l | 4365 | 573 | 50% | name+unit+values | 0 | [0.41, 0.48, 0.54, 0.59, 0.65, 0.7, 0.78, 0.87, 1.03] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] | N[3168];L[10];H[1187] |  |  |  | Blood |  |
+| 2161 | b-pvk+tkd,neut | % | % | 4407 | 573 | 50% | name+unit+values | 0 | [43.3, 48, 51.8, 55.3, 58.5, 61.7, 65.4, 69.3, 74.3] | AF[35,72] AM[35,72] MF[35,72] | N[3684];L[112];H[611] |  |  |  | Blood |  |
+| 2162 | b-pvk+tkd,neut | e9/l | e9/l | 4373 | 573 | 50% | name+unit+values | 0 | [2.18, 2.66, 3.1, 3.54, 4, 4.52, 5.12, 5.92, 7.36] | AF[1.6,6.3] AM[1.6,6.3] MF[1.6,6.3] | N[3534];L[106];H[733] |  |  |  | Blood |  |
+| 2163 | b-pvk+tkd,rdw | % | % | 4300 | 568 | 99% | name+unit+values | 0.02 | [12.5, 12.8, 13.2, 13.5, 13.8, 14.1, 14.6, 15.1, 16.5] | AF[0,15] AM[0,14] MF[0,15] | N[2998] |  |  |  | Blood |  |
+| 2164 | b-pvk+tkd,trom | e9/l | e9/l | 4413 | 573 | 99% | name+unit+values | 0 | [164, 191, 210, 228, 247, 268, 293, 327, 371] | AF[150,360] AM[150,360] MF[150,360] | N[3610];L[282];H[521] |  |  |  | Blood |  |
+| 2165 | b-pvk-päi |  |  | 120 | 96 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2166 | b-pvk-t |  |  | 1651 | 579 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2167 | b-pvk-tkd |  |  | 5226 | 1045 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2168 | b-pvkt |  |  | 543141 | 99400 | 100% | name | 100 |  |  | A[46] |  |  |  | Blood |  |
+| 2169 | b-pvkt+re |  |  | 3049 | 2179 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2170 | b-pvktkdr |  |  | 6464 | 1616 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2171 | b-pvktmdl |  |  | 275 | 232 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2172 | b-pvktmdp |  |  | 1012 | 857 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2173 | b-pvktnee |  |  | 9809 | 610 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2174 | b-pvktp |  |  | 5212 | 3895 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2175 | b-tvk+r |  |  | 465 | 318 | 100% | name | 100 |  |  | N[36] |  |  |  | Blood |  |
+| 2176 | pvk+neut |  |  | 535 | 221 | 100% | name | 100 |  |  |  |  |  |  |  |  |
 

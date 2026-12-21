@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,42 +158,20 @@ Here is group 121 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5241 | glom.suod.nopeusckd-epi | ml/min/173m2 | ml/min/173m2 | 39262 | 27048 | 100% | name+unit+values | 0 | [66, 74, 80, 85, 89, 93, 97, 102, 109] | AF[77,] AM[77,] | N[31054];L[8208] |  |  |  |  |  |
-| 5242 | glomerulussuodosnopeus,estimo | ml/min/173m2 | ml/min/173m2 | 90000 | 20500 | 99% | name+unit+values | 0 | [32, 48, 60, 69, 77, 84, 89, 96, 105] | AF[70,] AM[60,] | N[44910];A[6435];L[28545] |  |  |  |  |  |
-| 5243 | glomerulussuodosnopeus,estimo |  |  | 1320 | 977 | 1% | name | 100 |  | AF[70,] AM[60,] | L[10] | ABOVE <1% |  |  |  |  |
-| 5244 | glomerulussuodosnopeus,estimoitu | ml/min/173m2 | ml/min/173m2 | 125911 | 31470 | 99% | name+unit+values | 0 | [34, 48, 58, 67, 75, 81, 87, 93, 101] | AF[60,] AM[60,] | N[28686];A[33173];L[15345] |  |  |  |  |  |
-| 5245 | glomerulussuodosnopeus,estimoitu |  |  | 1046 | 812 | 1% | name | 100 |  | AF[60,] AM[60,] | N[11] |  |  |  |  |  |
-| 5246 | glomerulussuodosnopeus,estimoitu(6354pt-gfre) | ml/min/173m2 | ml/min/173m2 | 2469 | 1321 | 100% | name+unit+values | 0 | [70, 76, 81, 85, 90, 94, 98, 103, 110] |  | N[1816];A[653] |  |  |  |  |  |
-| 5247 | glomerulussuodosnopeus,estimoitu(pt-gfre) | ml/min/173m2 | ml/min/173m2 | 3424 | 1964 | 100% | name+unit+values | 0 | [70, 78, 83, 88, 92, 96, 100, 104, 110] |  | N[2821];A[603] |  |  |  |  |  |
-| 5248 | glomerulussuodosnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 98554 | 17397 | 99% | name+unit+values | 0 | [39, 53, 62, 70, 77, 83, 88, 94, 103] | AF[60,] AM[60,] | N[1204];A[34098] |  |  |  |  |  |
-| 5249 | glomerulussuodosnopeus,estimoitu,ckd-epi-kaava |  |  | 769 | 600 | 1% | name | 98.18 |  | AF[70,] AM[60,] | N[23];A[16] | ABOVE 3% |  |  |  |  |
-| 5250 | glomerulussuodosnopeus,estimoitu,ckd-epi-kaava,osatutk. | ml/min/173m2 | ml/min/173m2 | 7507 | 1963 | 49% | name+unit+values | 0 | [32, 43.5, 51.2, 57.3, 65.7, 74, 82.9, 91, 101] | AF[59,] AM[59,] | A[1033];L[3248] |  |  |  |  |  |
-| 5251 | glomerulussuodosnopeus,estimoitu,ckd-epi-kaava,osatutk. |  |  | 7809 | 2119 | 51% | name | 100 |  | AF[69,] AM[69,] |  | ABOVE 98% |  |  |  |  |
-| 5252 | glomerulussuodosnopeus,estimoitu,kreatiniini-kystatiinic-kaava | ml/min/173m2 | ml/min/173m2 | 1138 | 319 | 97% | name+unit+values | 0 | [14, 19, 23, 28, 35, 42, 48, 60, 78] |  | A[1014] |  |  |  |  |  |
-| 5253 | glomerulussuodosnopeus,estimoitu,kystatiini | ml/min/173m2 | ml/min/173m2 | 2068 | 1414 | 99% | name+unit+values | 0 | [14, 19, 25, 32, 39, 48, 58, 71, 88] |  | N[195];A[729];L[916] |  |  |  |  |  |
-| 5254 | glomerulussuodosnopeus,estimoitukystatiinic:stä | ml/min/173m2 | ml/min/173m2 | 555 | 371 | 91% | name+unit+values | 0 | [12, 14, 19, 24, 30, 37, 49, 63, 90] |  | N[81];A[457] |  |  |  |  |  |
-| 5255 | pt-gfre | form | form | 4147 | 1592 | 0% | name+unit+values | 0 | [37, 46, 55, 63, 70, 77, 83, 87, 94] | AF[60,] | N[2447];A[1689] |  | Pt-Glomerulussuodosnopeus, estimoitu |  | Patient |  |
-| 5256 | pt-gfre | ml/min/173m2 | ml/min/173m2 | 2844821 | 277992 | 100% | name+unit+values | 0.07 | [39, 55, 65, 74, 81, 87, 92, 98, 107] | AF[69,] AM[69,] | N[1120847];A[277794];L[544932];H[526] |  | Pt-Glomerulussuodosnopeus, estimoitu |  | Patient |  |
-| 5257 | pt-gfre |  |  | 8032 | 6138 | 0% | name | 100 |  | AF[70,] AM[69,] | N[470];A[189];L[27] | ABOVE <1% | Pt-Glomerulussuodosnopeus, estimoitu |  | Patient |  |
-| 5258 | pt-gfre-cg | ml/min | ml/min | 596 | 505 | 5% | name+unit+values | 0 | [42.2, 52, 58, 64, 69.6, 76, 84.4, 94, 113] | AF[90,] AM[90,] | N[458];A[74] |  | Pt-Glomerulussuodosnopeus, estimoitu, Cockcroftin-Gaultin kaava |  | Patient |  |
-| 5259 | pt-gfre-cg | ml/min/173m2 | ml/min/173m2 | 9485 | 4159 | 77% | name+unit+values | 0 | [68, 75, 81, 85, 90, 94, 98, 102, 108] | AF[78,] AM[78,] | N[7567] |  | Pt-Glomerulussuodosnopeus, estimoitu, Cockcroftin-Gaultin kaava |  | Patient |  |
-| 5260 | pt-gfre-cg |  |  | 2276 | 983 | 18% | name+values | 57.51 | [40.7, 49.9, 57, 62, 67, 74, 81.7, 90.3, 106.3] | AF[90,] AM[90,] | N[853];A[85];H[6] |  | Pt-Glomerulussuodosnopeus, estimoitu, Cockcroftin-Gaultin kaava |  | Patient |  |
-| 5261 | pt-gfre-md | ml/min/173m2 | ml/min/173m2 | 30705 | 13403 | 40% | name+unit+values | 0 | [35, 46, 52, 57, 63, 73, 81, 90, 101] | AF[60,] AM[60,] | N[2993];A[10731];L[3209];H[528] |  | Pt-Glomerulussuodosnopeus, estimoitu, MDRD-tutkimuksen kaava (mittayksikkö: ml/min/1.73 m2) |  | Patient |  |
-| 5262 | pt-gfre-md |  |  | 46404 | 19585 | 60% | name | 100 |  | AF[60,] AM[60,] | N[405];A[11];L[4589] | ABOVE 98% | Pt-Glomerulussuodosnopeus, estimoitu, MDRD-tutkimuksen kaava (mittayksikkö: ml/min/1.73 m2) |  | Patient |  |
-| 5263 | pt-glomerulussuodosnopeus,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 37880 | 6929 | 99% | name+unit+values | 0 | [36, 49, 59, 67, 75, 81, 87, 93, 101] | AF[59,] AM[59,] | A[1988] |  |  |  | Patient |  |
-| 5264 | pt-glomerulussuodosnopeus,estimoitu | ml/min/173m2 | ml/min/173m2 | 150036 | 34204 | 100% | name+unit+values | 0 | [40, 54, 64, 72, 79, 84, 89, 94, 101] | AF[59,] AM[59,] | N[5916];A[42650];L[1552] |  |  |  | Patient |  |
-| 5265 | pt-glomerulussuodosnopeus,estimoitu,ckd-ep | ml/min/173m2 | ml/min/173m2 | 1487 | 1035 | 100% | name+unit+values | 0 | [67, 74, 80, 84, 89, 93, 97, 101, 108] |  | N[1091];A[396] |  |  |  | Patient |  |
-| 5266 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaav | ml/min/173m2 | ml/min/173m2 | 5341 | 1849 | 100% | name+unit+values | 0 | [45, 56, 63, 69, 75, 80, 85, 90, 97] | AF[60,] AM[59,] | N[70];A[1566];L[29] |  |  |  | Patient |  |
-| 5267 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 309174 | 59962 | 97% | name+unit+values | 0 | [35, 49, 59, 68, 76, 82, 88, 93, 102] | AF[60,] AM[60,] | N[120938];A[94207];L[15532] |  |  |  | Patient |  |
-| 5268 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava |  |  | 8677 | 4227 | 3% | name | 100 |  | AF[59,] AM[59,] | N[5504] | ABOVE 89% |  |  | Patient |  |
-| 5269 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(pt-gfre-3osatutkimus) | ml/min/173m2 | ml/min/173m2 | 77233 | 8746 | 99% | name+unit+values | 0 | [38, 53, 63, 71, 78, 84, 89, 94, 103] | AF[70,] | N[378];A[27585] |  |  |  | Patient |  |
-| 5270 | pt-glomerulussuodosnopeus,estimoitu,ckd-epi-kaava(pt-gfre-3osatutkimus) |  |  | 672 | 503 | 1% | name | 100 |  | AF[70,] AM[60,] |  |  |  |  | Patient |  |
-| 5271 | pt-glomerulussuodosnopeus,estimoitu,kreatiniinista |  |  | 14746 | 11535 | 100% | name+values | 0.05 | [42, 52, 60, 67, 73, 79, 84, 89, 95] | AF[59,] | N[10020] |  |  |  | Patient |  |
-| 5272 | pt-glomerulussuodosnopeus,estimoitu,kystatiinic-kaava | ml/min/173m2 | ml/min/173m2 | 1417 | 442 | 99% | name+unit+values | 0 | [14, 18, 22, 27, 32, 39, 48, 61, 79] |  | A[1250] |  |  |  | Patient |  |
-| 5273 | pt-glomerulussuodosnopeus,estimoituckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 5743 | 4065 | 100% | name+unit+values | 0 | [61, 68, 73, 78, 81, 86, 91, 96, 103] | AF[77,] AM[77,] | N[3801];L[1942] |  |  |  | Patient |  |
-| 5274 | pt-glomerulussuodosnopeus,estimoitukreatiniinista | ml/min/173m2 | ml/min/173m2 | 54678 | 14685 | 100% | name+unit+values | 0 | [31, 46, 56, 66, 74, 81, 86, 92, 100] | AF[59,] AM[59,] | N[34212];A[20466] |  |  |  | Patient |  |
-| 5275 | pt-glomerulussuodosnopeus,pt-gfreepiestimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 8986 | 4380 | 100% | name+unit+values | 0 | [70, 76, 82, 86, 90, 95, 98, 103, 110] | AF[77,] AM[77,] | N[6986];A[2000] |  |  |  | Patient |  |
-| 5276 | pt-glomerulussuodusnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 15418 | 4817 | 100% | name+unit+values | 0 | [40, 50, 58, 65, 72, 78, 84, 88, 95] | AF[60,] AM[60,] | N[6428];A[5520] |  |  |  | Patient |  |
-| 5277 | pt-glomerulustensuodatusnopeus,estimoitu,ckd-epi-kaava | ml/min/173m2 | ml/min/173m2 | 54186 | 18482 | 100% | name+unit+values | 0 | [41, 53, 63, 70, 77, 82, 87, 92, 99] | AF[59,] AM[59,] | N[37364];A[1054];L[15768] |  |  |  | Patient |  |
-| 5278 | pt-glumerulussuodosnopeus,estimoitu,cjd-epikaava | ml/min/173m2 | ml/min/173m2 | 6300 | 2459 | 100% | name+unit+values | 0 | [40, 51, 60, 66, 72, 78, 83, 88, 94] | AF[59,] AM[60,] | N[2586];A[2119] |  |  |  | Patient |  |
+| 5542 | -icsi |  |  | 134 | 115 | 100% | name | 100 |  |  | N[48] |  |  |  |  |  |
+| 5543 | aminoklonatsepaami |  |  | 107 | 53 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5544 | b-ti | ug/l | ug/l | 605 | 312 | 39% | name+unit+values | 0 | [2.2, 2.3, 2.5, 2.7, 2.9, 3.2, 3.6, 4.2, 6] |  | A[432] |  | B -Titaani |  | Blood |  |
+| 5545 | b-ti |  |  | 959 | 447 | 61% | name | 97.91 |  |  | N[151];A[11] | BELOW 97% | B -Titaani |  | Blood |  |
+| 5546 | ekstaasi |  |  | 112 | 57 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5547 | f-elast1 | ug/g | ug/g | 13968 | 9810 | 67% | name+unit+values | 1.45 | [48, 96, 145, 197, 248, 304, 359, 415, 474] | AF[200,] AM[200,] MF[200,] MM[200,] | N[1625];A[3689];L[1389];H[282] |  | F -Elastaasi 1 |  | Feces |  |
+| 5548 | f-elast1 |  |  | 6995 | 5851 | 33% | name | 100 |  | AF[200,] AM[200,] MF[200,] MM[200,] | N[1223];A[1389];L[395] | ABOVE 69%, BELOW 22% | F -Elastaasi 1 |  | Feces |  |
+| 5549 | f-elastaasi-1 | ug/g | ug/g | 150 | 123 | 48% | name+unit+values | 0 | [29, 64, 125, 171, 249, 318, 391, 452, 598] | AF[200,] AM[200,] | N[19];A[40];L[25] |  |  |  | Feces |  |
+| 5550 | f-elastaasi-1 |  |  | 161 | 136 | 52% | name | 60.25 |  | AF[200,] | N[13];L[46] | ABOVE 47% |  |  | Feces |  |
+| 5551 | f-elastaasi1 | ug/g | ug/g | 336 | 259 | 68% | name+unit+values | 1.19 | [60, 103, 124, 154, 182, 216, 259, 309, 402] | AF[200,] | N[33];A[178];L[8] |  |  |  | Feces |  |
+| 5552 | f-elastaasi1 |  |  | 157 | 141 | 32% | name | 100 |  | AF[200,] | N[28];A[14] | ABOVE 49% |  |  | Feces |  |
+| 5553 | hitachi |  |  | 260 | 238 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 5554 | pt-icsi |  |  | 108 | 72 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5555 | s-klobat | umol/l | umol/l | 429 | 93 | 85% | name+unit+values | 0 | [0.2, 0.23, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9, 1.3] | AF[0.1,1] | N[200];A[70];H[18] |  | S -Klobatsaami |  | Serum |  |
+| 5556 | s-norklob | umol/l | umol/l | 447 | 98 | 94% | name+unit+values | 0 | [2, 3.43, 4.7, 7, 8.5, 10.5, 12.1, 14.1, 17.15] | AF[1,10.5] AM[1,10.5] | N[142];A[142];L[14];H[65] |  | S -Norklobatsaami |  | Serum |  |
+| 5557 | u-klona-o |  |  | 103 | 89 | 100% | name | 100 |  |  |  | POS 27%, NEG 73% |  | Klonatsepaami (kval) | Urine | Qualitative test (also semi-quantitative) |
 

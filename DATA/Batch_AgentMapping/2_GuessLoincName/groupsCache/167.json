@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row_id": 7369,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7370,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7371,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7372,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7373,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus DNA [Presence] in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 7374,
+      "loinc_name_guess": "Proteus sp [Presence] in Blood"
+    },
+    {
+      "row_id": 7375,
+      "loinc_name_guess": "Staphylococcus aureus [Presence] in Blood"
+    },
+    {
+      "row_id": 7376,
+      "loinc_name_guess": "Staphylococcus epidermidis [Presence] in Blood"
+    },
+    {
+      "row_id": 7377,
+      "loinc_name_guess": "Staphylococcus lugdunensis [Presence] in Blood"
+    },
+    {
+      "row_id": 7378,
+      "loinc_name_guess": "Staphylococcus sp [Presence] in Blood"
+    },
+    {
+      "row_id": 7379,
+      "loinc_name_guess": "Streptococcus sp [Presence] in Blood"
+    },
+    {
+      "row_id": 7380,
+      "loinc_name_guess": "Mobiluncus sp [Presence] in Specimen"
+    },
+    {
+      "row_id": 7381,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7382,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture"
+    },
+    {
+      "row_id": 7383,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7384,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Skin by Organism specific culture"
+    },
+    {
+      "row_id": 7385,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7386,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7387,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7388,
+      "loinc_name_guess": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7389,
+      "loinc_name_guess": "Staphylococcus aureus [Presence] in Nose by Organism specific culture"
+    },
+    {
+      "row_id": 7390,
+      "loinc_name_guess": "Methicillin resistant Staphylococcus aureus [Presence] in Urine by Organism specific culture"
+    }
+  ],
+  "reflection": "This group consists entirely of microbiology identification, culture, and nucleic acid tests with 100% missing numeric values. Several data issues stood out: (1) Truncated and misspelled Finnish text names such as `-staphylococcusaureus,metilliiniresist.viljely`, `-staphylococcusaureus,metisilliiniresistentti,v`, and `mobiuncusspp.` (for *Mobiluncus* spp.) lacked `LongName` or `analyte_meaning` entries. (2) The `b-` organism codes (`b-proteussp.`, `b-staphylococcusaureus`, `b-staphylococcusepidermidis`, `b-staphylococcuslugdunensis`, `b-staphylococcussp.`, `b-streptococcussp.`) all share nearly identical record and subject counts (n=368-373, n_subjects=308-313), indicating they are individual targets reported from a single blood culture multiplex PCR or MALDI-TOF panel, yet the code strings omit the method (`by NAA with probe detection` vs. `by Culture`); having panel-level metadata or method hints would resolve that ambiguity. (3) Unspecified-specimen MRSA codes (`-mrsavi`, `-mrsajvi`, `mrsavi`) and Finnish specimen-prefixed codes (`ns-` mapped to `Nose`, `ps-` mapped to `Throat`, `sk-` mapped to `Skin`) show that specimen info in Finnish local codes often requires mapping Finnish anatomical abbreviations to LOINC's standard system terms, and `-mrsajvi` (*jatkoviljely*, subculture/follow-up culture) may correspond to `Isolate` rather than `Specimen` in some LIS setups."
+}

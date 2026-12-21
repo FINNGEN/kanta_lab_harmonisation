@@ -1,402 +1,347 @@
 {
   "rows": [
     {
-      "row_id": 81,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pvk (perusverenkuva) ; in Blood bcs b- prefix ; by Automated count bcs only CBC without differential panel in candidates, method not stated in code",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40758558",
-          "reason": "Short blood count panel - Blood could fit if (pi) stands for pieni (short) rather than pikatesti (rapid)"
-        }
-      ]
-    },
-    {
-      "row_id": 82,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pvk (perusverenkuva) ; in Blood bcs b- prefix ; by Automated count bcs only CBC without differential panel in candidates ; +eo (eosinophils) not covered by this panel",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code orders CBC plus eosinophils (+eo), which is broader than a plain CBC panel and narrower than a full differential panel"
-        },
-        {
-          "omop_concept_id": "42870592",
-          "reason": "CBC W Differential panel, method unspecified - Blood if a partial WBC count is grouped under differential panels"
-        }
-      ]
-    },
-    {
-      "row_id": 83,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pvk (perusverenkuva) ; in Blood bcs b- prefix ; by Automated count bcs only CBC without differential panel in candidates ; +ne (neutrophils) not covered by this panel",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code orders CBC plus neutrophils (+ne), for which no exact panel concept exists in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 84,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned no CBC and Reticulocytes panel (code b-pvk+ner orders CBC + neutrophils + reticulocytes)",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 85,
-      "omop_concept_id": "42870592",
-      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
-      "reasoning": "CBC W Differential panel bcs pvk+t+e (perusverenkuva + trombosyytit + erittelylaskenta) ; method unspecified bcs no automated/manual method stated ; in Blood bcs b- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40761511",
-          "reason": "CBC panel - Blood by Automated count if +e stands for eosinophils rather than erittelylaskenta (differential)"
-        }
-      ]
-    },
-    {
-      "row_id": 86,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pvk+t (perusverenkuva + trombosyytit) ; in Blood bcs b- prefix ; by Automated count bcs only CBC without differential panel in candidates ; +n (neutrophils) not covered",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code orders CBC + platelets + neutrophils (+n), for which no exact panel concept exists in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 87,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pvk+t (perusverenkuva + trombosyytit) ; in Blood bcs b- prefix ; by Automated count bcs only CBC without differential panel in candidates ; +ne (neutrophils) not covered",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code orders CBC + platelets + neutrophils (+ne), for which no exact panel concept exists in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 88,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned no CBC and Reticulocytes panel (code b-pvk+t+r orders CBC + platelets + reticulocytes)",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 89,
-      "omop_concept_id": "3013869",
-      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Basophils/Leukocytes bcs ,baso and unit % with values 0.1-0.9 and ref AF[0,1] ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 90,
-      "omop_concept_id": "3013429",
-      "omop_concept_name": "Basophils [#/volume] in Blood by Automated count",
-      "reasoning": "Basophils bcs ,baso ; [#/volume] bcs unit e9/l with values 0.01-0.06 and ref AF[0,0.09] ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 91,
-      "omop_concept_id": "3010457",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Eosinophils/Leukocytes bcs ,eo and unit % with values 0.3-5.7 and ref AF[1,6] ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 92,
-      "omop_concept_id": "3028615",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood by Automated count",
-      "reasoning": "Eosinophils bcs ,eo ; [#/volume] bcs unit e9/l with values 0.02-0.39 and ref AF[0.01,0.4] ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 93,
-      "omop_concept_id": "3026361",
-      "omop_concept_name": "Erythrocytes [#/volume] in Blood",
-      "reasoning": "Erythrocytes bcs ,eryt ; [#/volume] bcs unit e12/l with values 3.7-5.1 and ref AF[3.9,5.2] AM[4.2,5.7] ; in Blood bcs b- prefix ; no method chosen bcs pvk does not state automated count",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020416",
-          "reason": "Erythrocytes [#/volume] in Blood by Automated count if tkd in b-pvk+tkd implies automated count for all panel components"
-        }
-      ]
-    },
-    {
-      "row_id": 94,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs ,hb ; [Mass/volume] bcs unit g/l with values 110-152 and ref AF[117,155] AM[134,167] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 95,
-      "omop_concept_id": "3023314",
-      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by Automated count",
-      "reasoning": "Hematocrit bcs ,hkr ; [Volume Fraction] bcs unit ratio (osuus) with values 0.34-0.445 and ref AF[0.35,0.46] AM[0.39,0.5] ; of Blood bcs b- prefix ; by Automated count bcs no methodless concept in candidates and panel includes tkd",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009542",
-          "reason": "Hematocrit [Volume Fraction] of Blood by calculation, as hematology analyzers commonly derive hematocrit from RBC and MCV"
-        },
-        {
-          "omop_concept_id": "42869588",
-          "reason": "Hematocrit [Pure volume fraction] of Blood by Automated count matches the raw ratio unit without % conversion, though rarely used (1,850 records)"
-        }
-      ]
-    },
-    {
-      "row_id": 96,
-      "omop_concept_id": "42869452",
-      "omop_concept_name": "Immature granulocytes/Leukocytes in Blood by Automated count",
-      "reasoning": "Immature granulocytes/Leukocytes bcs ,ig and unit % with values 0-0.7 ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 97,
-      "omop_concept_id": "3041084",
-      "omop_concept_name": "Immature granulocytes [#/volume] in Blood by Automated count",
-      "reasoning": "Immature granulocytes bcs ,ig ; [#/volume] bcs unit e9/l with values 0-0.06 ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 98,
-      "omop_concept_id": "3010813",
-      "omop_concept_name": "Leukocytes [#/volume] in Blood",
-      "reasoning": "Leukocytes bcs ,leuk ; [#/volume] bcs unit e9/l with values 4.6-10.7 and ref AF[3.4,8.2] ; in Blood bcs b- prefix ; no method chosen bcs pvk does not state automated count",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000905",
-          "reason": "Leukocytes [#/volume] in Blood by Automated count if tkd in b-pvk+tkd implies automated count for all panel components"
-        }
-      ]
-    },
-    {
-      "row_id": 99,
-      "omop_concept_id": "3037511",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
-      "reasoning": "Lymphocytes/Leukocytes bcs ,lymph and unit % with values 14.6-42.6 and ref AF[18,52] ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 100,
-      "omop_concept_id": "3004327",
-      "omop_concept_name": "Lymphocytes [#/volume] in Blood by Automated count",
-      "reasoning": "Lymphocytes bcs ,lymph ; [#/volume] bcs unit e9/l with values 1.07-3.02 and ref AF[1.2,3.5] ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 101,
-      "omop_concept_id": "3035941",
-      "omop_concept_name": "MCH [Entitic mass]",
-      "reasoning": "MCH bcs ,mch ; [Entitic mass] bcs unit pg with values 27-32 and ref AF[27,33] ; no method chosen bcs pvk does not state automated count",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3012030",
-          "reason": "MCH [Entitic mass] by Automated count if tkd in b-pvk+tkd implies automated count for all panel components"
-        }
-      ]
-    },
-    {
-      "row_id": 102,
-      "omop_concept_id": "3003338",
-      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
-      "reasoning": "MCHC bcs ,mchc ; [Entitic Mass/volume] bcs unit g/l with values 317-349 and ref AF[320,355] ; in Red Blood Cells bcs MCHC is an erythrocyte index (b- prefix) ; no method chosen bcs pvk does not state automated count",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3009744",
-          "reason": "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count if tkd in b-pvk+tkd implies automated count for all panel components"
-        }
-      ]
-    },
-    {
-      "row_id": 103,
-      "omop_concept_id": "3024731",
-      "omop_concept_name": "MCV [Entitic mean volume] in Red Blood Cells",
-      "reasoning": "MCV bcs ,mcv ; [Entitic mean volume] bcs unit fl with values 84-96 and ref AF[82,98] ; in Red Blood Cells bcs MCV is an erythrocyte index (b- prefix) ; no method chosen bcs pvk does not state automated count",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3023599",
-          "reason": "MCV [Entitic mean volume] in Red Blood Cells by Automated count if tkd in b-pvk+tkd implies automated count for all panel components"
-        }
-      ]
-    },
-    {
-      "row_id": 104,
-      "omop_concept_id": "3011948",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
-      "reasoning": "Monocytes/Leukocytes bcs ,mono and unit % with values 6.4-13.1 and ref AF[4,12] ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 105,
-      "omop_concept_id": "3033575",
-      "omop_concept_name": "Monocytes [#/volume] in Blood by Automated count",
-      "reasoning": "Monocytes bcs ,mono ; [#/volume] bcs unit e9/l with values 0.41-1.03 and ref AF[0.2,0.8] ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 106,
-      "omop_concept_id": "3008342",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Neutrophils/Leukocytes bcs ,neut and unit % with values 43.3-74.3 and ref AF[35,72] ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 107,
-      "omop_concept_id": "3013650",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
-      "reasoning": "Neutrophils bcs ,neut ; [#/volume] bcs unit e9/l with values 2.18-7.36 and ref AF[1.6,6.3] ; in Blood bcs b- prefix ; by Automated count bcs tkd (tietokonediffi)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 108,
-      "omop_concept_id": "3002385",
-      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
-      "reasoning": "Erythrocyte [DistWidth] bcs ,rdw and unit % with values 12.5-16.5 and ref AF[0,15] AM[0,14] ; in Red Blood Cells bcs RDW is an erythrocyte index (b- prefix) ; no method chosen bcs pvk does not state automated count",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3019897",
-          "reason": "Erythrocyte [DistWidth] in Red Blood Cells by Automated count if tkd in b-pvk+tkd implies automated count for all panel components"
-        }
-      ]
-    },
-    {
-      "row_id": 109,
-      "omop_concept_id": "3007461",
-      "omop_concept_name": "Platelets [#/volume] in Blood",
-      "reasoning": "Platelets bcs ,trom ; [#/volume] bcs unit e9/l with values 164-371 and ref AF[150,360] ; in Blood bcs b- prefix ; no method chosen bcs pvk does not state automated count",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3024929",
-          "reason": "Platelets [#/volume] in Blood by Automated count if tkd in b-pvk+tkd implies automated count for all panel components (higher OHDSI record count)"
-        }
-      ]
-    },
-    {
-      "row_id": 110,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pvk-t (perusverenkuva + trombosyytit) ; in Blood bcs b- prefix ; by Automated count bcs only CBC without differential panel in candidates",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 111,
-      "omop_concept_id": "40760140",
-      "omop_concept_name": "CBC W Auto Differential panel - Blood",
-      "reasoning": "CBC W Auto Differential panel bcs pvk-tkd (perusverenkuva + tietokonediffi) ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 112,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pvkt (perusverenkuva + trombosyytit) ; in Blood bcs b- prefix ; by Automated count bcs only CBC without differential panel in candidates",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 113,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned no CBC and Reticulocytes panel (code b-pvkt+re orders CBC + platelets + reticulocytes)",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 114,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned no CBC W Auto Differential and Reticulocytes panel (code b-pvktkdr orders CBC + platelets + auto diff + reticulocytes)",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
       "row_id": 115,
-      "omop_concept_id": "42870592",
-      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
-      "reasoning": "CBC W Differential panel bcs pvktmdp (pvkt + differential) ; method unspecified bcs mdp abbreviation is ambiguous ; in Blood bcs b- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760892",
-          "reason": "CBC W Ordered Manual Differential panel - Blood if md in pvktmdp stands for manuaalinen diffi"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11736 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 116,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pvkt (perusverenkuva + trombosyytit) ; in Blood bcs b- prefix ; by Automated count bcs only CBC without differential panel in candidates ; +nee (neutrophils + eosinophils) not covered",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code orders CBC + platelets + neutrophils + eosinophils (nee), for which no exact panel concept exists in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 117,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pvktp (perusverenkuva + trombosyytit + pikatesti/paivystys) ; in Blood bcs b- prefix ; by Automated count bcs only CBC without differential panel in candidates",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 11737 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 118,
-      "omop_concept_id": "40761511",
-      "omop_concept_name": "CBC panel - Blood by Automated count",
-      "reasoning": "CBC panel bcs pvk (perusverenkuva) ; in Blood bcs pvk implies whole blood ; by Automated count bcs only CBC without differential panel in candidates ; +neut not covered",
-      "certainty": "low",
+      "row_id": 117,
+      "omop_concept_id": "3026782",
+      "omop_concept_name": "Osmolality of Urine",
+      "reasoning": "Osmolality bcs UNIT mosm/kgh2o and value_deciles [295..670] ; in Urine bcs value_deciles [295, 346, 388, 420, 453, 489, 528, 602, 670] span the urine osmolality range rather than tightly regulated serum/plasma (~275-295), though no specimen is stated in bare numeric TEST_NAME 11821 ; no method stated in row",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code orders CBC plus neutrophils (+neut), for which no exact panel concept exists in the candidate list"
+          "omop_concept_id": "3028160",
+          "reason": "Osmolality of Specimen: TEST_NAME 11821 has no LongName or explicit specimen prefix, so if the specimen cannot be assumed from the value distribution, the specimen-unspecified concept fits."
         }
       ]
+    },
+    {
+      "row_id": 118,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21318 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 119,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21550 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values (only pos_neg_p NEG 2%), so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 120,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21585 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT ug/l and value_deciles [0.09..10.4] cannot identify the specific analyte, and no candidate in the table matches ug/l.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 121,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21585 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 122,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21586 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 123,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21594 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 124,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21595 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 125,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21610 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 126,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21622 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT ug/l and value_deciles [4.8..12.9] cannot identify the specific analyte, and no candidate in the table matches ug/l.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 127,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21622 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values (only pos_neg_p BELOW 86%), so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 128,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21623 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT ug/l alone cannot identify the specific analyte, and no candidate in the table matches ug/l.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 129,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21665 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 130,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21666 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values (only pos_neg_p NEG 93%), so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 131,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21667 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 132,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21668 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 133,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21669 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 134,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21674 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 135,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21736 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 136,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21741 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT u/ml and value_deciles [0..16.9] cannot identify the specific analyte, and no candidate in the table matches u/ml.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 137,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21743 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 138,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21767 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT u/ml and value_deciles [0.02..0.9] cannot identify the specific analyte, and no candidate in the table matches u/ml.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 139,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21773 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 140,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21777 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT mg/l and value_deciles [16..85] cannot identify the specific analyte, and no candidate in the table matches mg/l.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 141,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21792 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT mg and value_deciles [98..3100] cannot identify the specific analyte, and no candidate in the table matches mg.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 142,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21792 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 143,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21794 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 144,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21795 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 145,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21808 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 146,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21816 is an undecoded 5-digit numeric code with no LongName or analyte_meaning; UNIT u/l and value_deciles [0..20] cannot identify the specific analyte, and no candidate in the table matches u/l.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 147,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21819 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 148,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21820 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 149,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21821 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 150,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21822 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 151,
+      "omop_concept_id": "40771922",
+      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+      "reasoning": "Glomerular filtration rate bcs UNIT ml/min/173m2 and value_deciles [19..87] uniquely reflect eGFR normalized to 1.73 sq M ; [Volume Rate/Area] bcs UNIT ml/min/173m2 ; in Serum, Plasma or Blood bcs standard eGFR system (no specimen stated in bare numeric TEST_NAME 21904) ; no specific formula stated in row so generic 1.73 sq M concept chosen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40764999",
+          "reason": "CKD-EPI creatinine-based eGFR formula: if numeric code 21904 represents CKD-EPI in the national code table, this formula-specific concept would be more exact."
+        },
+        {
+          "omop_concept_id": "46236952",
+          "reason": "MDRD creatinine-based eGFR formula: if numeric code 21904 represents MDRD in the national code table, this formula-specific concept would be more exact."
+        }
+      ]
+    },
+    {
+      "row_id": 152,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21905 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 153,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 21909 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values (only pos_neg_p POS <1%, NEG 99%), so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 154,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 23581 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 155,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 23583 is an undecoded 5-digit numeric code with no LongName, analyte_meaning, UNIT, or values, so the analyte cannot be identified and no candidate applies.",
+      "certainty": "",
+      "alternatives": []
     }
   ],
-  "reflection": "### Group 3 Summary\n\n- **Mapped cleanly (`b-pvk+tkd,*` subcomponents, rows 89–109, and `b-pvk-tkd`, row 111):** All 21 individual hematology result rows had strong `name+unit+values` evidence and exact LOINC matches. The `tkd` (*tietokonediffi*, automated differential) qualifier directly supports `by Automated count` for the leukocyte differential and immature granulocyte rows (`baso`, `eo`, `ig`, `lymph`, `mono`, `neut`). For the basic PVK indices (`eryt`, `leuk`, `mch`, `mchc`, `mcv`, `rdw`, `trom`), methodless concepts were preferred over `by Automated count` (which were retained as alternatives) because `pvk` itself does not explicitly state the method, while `hkr` (`osuus` / `ratio`) required a method because no methodless hematocrit concept was present.\n- **CBC panels without differential (rows 81, 110, 112, 117):** Mapped to `40761511` (`CBC panel - Blood by Automated count`), as the candidate list did not include a methodless `CBC panel - Blood` or `CBC WO Differential panel - Blood` (except Cord blood).\n- **CBC + partial WBC subtypes (rows 82, 83, 86, 87, 116, 118):** Finnish codes such as `b-pvk+ne` (301,722 rows) and `b-pvk+eo` order a basic blood count plus 1–2 specific leukocyte subsets rather than a full differential. These were mapped with `low` certainty to `40761511` (`CBC panel - Blood by Automated count`) with a doubt noting the missing `+ne`/`+eo` subset.\n- **Unmapped panels with reticulocytes (rows 84, 88, 113, 114):** `b-pvk+ner`, `b-pvk+t+r`, `b-pvkt+re`, and `b-pvktkdr` were left unmapped because the candidate pool lacked any combined `CBC and Reticulocytes` or `CBC W Auto Differential and Reticulocytes` panel (returning `Reticulocytes panel - Blood` only separately)."
+  "reflection": "Group 3 consists entirely of bare 5-digit numeric `TEST_NAME` strings (115-155) with empty `LongName`, `analyte_meaning`, `prefix_meaning`, and `suffix_meaning`. Only two rows could be mapped: row 117 (`11821`, `mosm/kgh2o`, values `[295..670]`) to `3026782` (`Osmolality of Urine`) and row 151 (`21904`, `ml/min/173m2`, values `[19..87]`) to `40771922` (`Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M`), both at `medium` certainty because the units and value distributions uniquely identify the tests while the undecoded numeric codes withhold explicit specimen or formula qualifiers. The remaining 39 rows had no `loinc_name_guess` and no matching candidates (only GFR and Osmolality concepts were retrieved), and even the 8 unmapped rows with units (`ug/l`, `u/ml`, `mg/l`, `mg`, `u/l`) cannot be mapped without decoding the 5-digit Kuntaliitto/local numeric IDs against the national code table. Joining these 5-digit numeric `TEST_NAME` values to their official Kuntaliitto `LongName` and mnemonic abbreviation upstream is essential before mapping or candidate retrieval can work for this group."
 }

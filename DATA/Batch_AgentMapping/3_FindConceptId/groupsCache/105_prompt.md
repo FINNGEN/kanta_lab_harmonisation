@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,122 +142,137 @@ Here is group 105.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3021347 | Calcium.ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,440,160 |
-| 3014064 | Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma | LOINC | TRUE | 1 | 1.000 | 77,850 |
-| 21493451 | Spirometry panel | LOINC | TRUE |  | 1.000 | 0 |
-| 46235831 | Pregnancy associated plasma protein A [Multiple of the median] adjusted in Serum or Plasma | LOINC | TRUE | 1 | 0.977 | 35,050 |
-| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 0.963 | 361,155,380 |
-| 3020059 | Calcium [Moles/volume] corrected for albumin in Serum or Plasma | LOINC | TRUE | mmol/L | 0.954 | 2,606,180 |
-| 3027694 | Calcium.ionized [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.940 | 1,648,920 |
-| 3015774 | Calcium.ionized [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | mmol/L | 0.934 | 71,120 |
-| 3016431 | Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma | LOINC | TRUE | mmol/L | 0.932 | 288,870 |
-| 3013784 | Calcium.ionized [Moles/volume] in Serum or Plasma by Ion-selective membrane electrode (ISE) | LOINC | TRUE | mmol/L | 0.930 | 42,760 |
-| 44807245 | Pregnancy associated plasma protein A multiple of median measurement | SNOMED | TRUE |  | 0.925 | 0 |
-| 3043524 | Pregnancy associated plasma protein A multiple of the median [Percentile] | LOINC | TRUE |  | 0.923 | 0 |
-| 647174 | Calcium.ionized [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.913 | 0 |
-| 3021119 | Calcium.ionized [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.911 | 5,502,240 |
-| 44807246 | Plasma pregnancy associated plasma protein A multiple of median measurement | SNOMED | TRUE |  | 0.908 | 0 |
-| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.908 | 1,963,280 |
-| 3015377 | Calcium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.904 | 6,801,420 |
-| 44807247 | Serum pregnancy associated plasma protein A multiple of median measurement | SNOMED | TRUE |  | 0.898 | 0 |
-| 3047107 | Calcium [Mass/volume] corrected for albumin in Serum or Plasma | LOINC | TRUE | mg/L | 0.897 | 734,480 |
-| 3004064 | Calcium [Moles/volume] corrected for total protein in Serum or Plasma | LOINC | TRUE | mmol/L | 0.895 | 439,500 |
-| 3035279 | Calcium.ionized [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.894 | 544,330 |
-| 3015205 | Calcium.ionized [Moles/volume] in Serum or Plasma --5th specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.884 | 0 |
-| 3013523 | Calcium.ionized [Moles/volume] in Serum or Plasma --2nd specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.865 | 0 |
-| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.862 | 18,125,380 |
-| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.856 | 0 |
-| 37173297 | Pregnancy associated plasma protein A molar concentration in serum | SNOMED | TRUE |  | 0.850 | 0 |
-| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.848 | 0 |
-| 37172794 | PAPP-A (pregnancy-associated plasma protein A) multiple of median in plasma | SNOMED | TRUE |  | 0.845 | 0 |
-| 3021584 | Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.844 | 14,170 |
-| 3051741 | Pregnancy associated plasma protein A [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.843 | 77,660 |
-| 3049461 | Calcium [Moles/volume] corrected for total protein in Blood | LOINC | TRUE | mmol/L | 0.842 | 0 |
-| 3030597 | Calcium [Mass/volume] corrected for total protein in Serum or Plasma | LOINC | TRUE | mg/L | 0.835 | 0 |
-| 3032782 | Calcium.ionized/Calcium.total corrected for albumin in Serum or Plasma | LOINC | TRUE | % | 0.819 | 0 |
-| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.813 | 11,134,140 |
-| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.811 | 5,390,340 |
-| 40768058 | Magnesium [Moles/volume] corrected for albumin in Serum or Plasma | LOINC | TRUE | mmol/L | 0.801 | 0 |
-| 3007393 | Calcium/Albumin [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.797 | 26,150 |
-| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.797 | 39,847,170 |
-| 3040757 | Calcium [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.783 | 0 |
-| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 0.770 | 0 |
-| 4281085 | Red cell distribution width determination | SNOMED | TRUE |  | 0.766 | 59,584,140 |
-| 4294874 | FEV1 after bronchodilation | SNOMED | TRUE |  | 0.759 | 46,980 |
-| 3050032 | Hemoglobin distribution width [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.758 | 2,795,540 |
-| 40758532 | Asthma tracking panel | LOINC | TRUE |  | 0.753 | 0 |
-| 21494996 | Respiratory assessment panel | LOINC | TRUE |  | 0.751 | 0 |
-| 1617281 | Inspiratory capacity by Spirometry --post bronchodilation | LOINC | TRUE |  | 0.743 | 0 |
-| 44807730 | Percentage of predicted vital capacity after bronchodilation | SNOMED | TRUE |  | 0.731 | 0 |
-| 3023550 | FEV1 --post bronchodilation | LOINC | TRUE |  | 0.730 | 163,210 |
-| 3000492 | Spirometry study | LOINC | TRUE |  | 0.727 | 0 |
-| 3022830 | FEV1 Predicted --post bronchodilation | LOINC | TRUE |  | 0.727 | 8,650 |
-| 42868459 | FEV1/FVC --post bronchodilation | LOINC | TRUE |  | 0.718 | 148,800 |
-| 44811460 | Percentage of predicted forced vital capacity after bronchodilation | SNOMED | TRUE |  | 0.717 | 0 |
-| 37473074 | Post-bronchodilator response evaluation by plethysmography | SNOMED | FALSE |  | 0.715 | 0 |
-| 1617391 | Inspiratory capacity by Spirometry --pre bronchodilation | LOINC | TRUE |  | 0.711 | 0 |
-| 44807392 | Vital capacity after bronchodilation | SNOMED | TRUE |  | 0.711 | 0 |
-| 21493223 | Uroflowmetry panel | LOINC | TRUE |  | 0.708 | 0 |
-| 4158471 | Respiratory function interpretation | SNOMED | TRUE |  | 0.705 | 0 |
-| 3033688 | Peak flow meter device panel | LOINC | TRUE |  | 0.703 | 0 |
-| 738874 | Bronchodilatation test | OMOP Extension | TRUE |  | 0.702 | 0 |
-| 3005025 | FEV1 --pre bronchodilation | LOINC | TRUE |  | 0.696 | 646,720 |
-| 36031657 | Pulmonary vasodilator test panel | LOINC | TRUE |  | 0.691 | 0 |
-| 1002224 | Polysomnography panel | LOINC | TRUE |  | 0.670 | 0 |
-| 21494998 | Respiratory assessment [Interpretation] | LOINC | TRUE |  | 0.667 | 0 |
-| 3034937 | Oxygen saturation device panel | LOINC | TRUE |  | 0.665 | 0 |
-| 44783056 | Spirometric lung age | SNOMED | TRUE |  | 0.637 | 0 |
-| 3024064 | Inspiratory capacity by Spirometry | LOINC | TRUE |  | 0.609 | 0 |
-| 4320469 | Respiratory flow volume loop measurement | SNOMED | TRUE |  | 0.600 | 1,785,320 |
+| 1988744 | Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 3001604 | Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 263,055,230 |
+| 3019069 | Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 276,690,310 |
+| 3022407 | Monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 9,813,340 |
+| 3033306 | Mononuclear cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 1.000 | 85,270 |
+| 3033861 | Mononuclear cells/Leukocytes in Body fluid | LOINC | TRUE | % | 1.000 | 28,650 |
+| 3012215 | Mononuclear cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,420 |
+| 40761896 | Mononuclear cells/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 1.000 | 20,300 |
+| 3022764 | Mononuclear cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 1.000 | 58,800 |
+| 3034459 | Mononuclear cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 1.000 | 36,910 |
+| 21493350 | Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.977 | 14,420 |
+| 3011948 | Monocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.948 | 162,710,420 |
+| 3020853 | Mononuclear cells/Leukocytes in Peritoneal fluid by Manual count | LOINC | TRUE | % | 0.944 | 48,480 |
+| 3037429 | Mononuclear cells/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.943 | 26,140 |
+| 3034152 | Mononuclear cells/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.941 | 16,830 |
+| 3009490 | Mononuclear cells/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.941 | 33,060 |
+| 3004411 | Monocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.939 | 79,190 |
+| 42868524 | Mononuclear cells/Leukocytes in Peritoneal fluid by Automated count | LOINC | TRUE | % | 0.932 | 0 |
+| 42868549 | Mononuclear cells/Leukocytes in Pleural fluid by Automated count | LOINC | TRUE | % | 0.927 | 0 |
+| 42868528 | Mononuclear cells/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.920 | 0 |
+| 3038104 | Monocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.917 | 2,797,130 |
+| 3002521 | Monocytes/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.917 | 0 |
+| 3033575 | Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.915 | 137,788,160 |
+| 40761895 | Polymorphonuclear cells/100 leukocytes in Peritoneal dialysis fluid | LOINC | FALSE |  | 0.914 | 23,920 |
+| 3039367 | Monocytes+Macrophages/Leukocytes in Blood | LOINC | TRUE | % | 0.914 | 0 |
+| 3011429 | Monocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.913 | 10,660 |
+| 3033043 | Mononuclear cells/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.909 | 2,680 |
+| 3003611 | Monocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.907 | 67,380 |
+| 3030357 | Immature monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.907 | 0 |
+| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.904 | 88,370 |
+| 3034107 | Monocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.901 | 2,504,440 |
+| 3033483 | Monocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.899 | 28,960 |
+| 3019402 | Monocytes Abnormal/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.899 | 0 |
+| 3040708 | Monocytes/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.898 | 25,350 |
+| 44786796 | Mononuclear cells [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.895 | 0 |
+| 40764130 | Listeria monocytogenes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.894 | 17,860 |
+| 3039479 | Monocytes/Leukocytes in Dialysis fluid | LOINC | TRUE | % | 0.894 | 4,430 |
+| 3037577 | Monocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.892 | 68,730 |
+| 3009361 | Monocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.892 | 11,070 |
+| 1988894 | Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
+| 36305353 | Listeria monocytogenes DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
+| 3031141 | Monocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.887 | 1,329,820 |
+| 1091287 | Listeria sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
+| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 0.887 | 102,610 |
+| 3020707 | Mononuclear cells/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.885 | 370,630 |
+| 3043387 | Monocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.885 | 78,870 |
+| 3031781 | Immature monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 0 |
+| 44787042 | Monocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
+| 3031467 | Mononuclear cells [#/volume] in Peritoneal fluid | LOINC | TRUE | 10*9/L | 0.880 | 0 |
+| 3013084 | Monocytes Abnormal/Leukocytes in Blood | LOINC | TRUE | % | 0.879 | 0 |
+| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.878 | 48,290 |
+| 3027359 | Monocytes/Leukocytes in Urine | LOINC | TRUE | % | 0.875 | 0 |
+| 42869454 | Mononuclear cells/Leukocytes in Body fluid by Automated count | LOINC | TRUE | % | 0.874 | 1,800 |
+| 1092234 | Monocytes [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*9/L | 0.874 | 0 |
+| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.873 | 8,120 |
+| 3042424 | Monocytoid cells/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.873 | 17,060 |
+| 37020933 | Listeria monocytogenes DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.871 | 2,190 |
+| 21493352 | Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.870 | 14,420 |
+| 1988643 | Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.870 | 0 |
+| 1988730 | Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.869 | 0 |
+| 3031793 | Immature monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.868 | 0 |
+| 3012671 | Monocytes+Macrophages/Leukocytes in Body fluid | LOINC | TRUE | % | 0.866 | 34,270 |
+| 3021855 | Mononuclear cells [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*9/L | 0.865 | 4,680 |
+| 3026260 | Monocytes Abnormal [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.865 | 7,850 |
+| 3026397 | Monocytes+Macrophages/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.865 | 40,970 |
+| 44787043 | Monocytes/Leukocytes in Cord blood | LOINC | TRUE | % | 0.860 | 0 |
+| 3031805 | Promonocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.858 | 66,730 |
+| 3040477 | Monocytes/Leukocytes in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | % | 0.856 | 0 |
+| 37021492 | Other cells/Leukocytes in Dialysis fluid by Manual count | LOINC | TRUE | % | 0.856 | 0 |
+| 3032360 | Lymphocytes+Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.853 | 0 |
+| 3000541 | Mononuclear cells [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.853 | 6,570 |
+| 3035768 | Promonocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.850 | 191,190 |
+| 3042503 | Neutrophils/Leukocytes in Dialysis fluid | LOINC | TRUE | % | 0.849 | 4,430 |
+| 40762526 | Lymphocytes/Leukocytes in Dialysis fluid | LOINC | TRUE | % | 0.846 | 4,430 |
+| 3001870 | Mononuclear cells [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.844 | 18,830 |
+| 44786798 | Granulocytes/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.844 | 0 |
+| 43055312 | Mononuclear cells/Leukocytes [Pure number fraction] in Synovial fluid by Manual count | LOINC | TRUE |  | 0.843 | 0 |
+| 3010095 | Monocytes+Macrophages/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.843 | 4,660 |
+| 3017057 | Lymphocytes+Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.842 | 3,530 |
+| 3040525 | Monocytes+Macrophages/Leukocytes in Bone marrow | LOINC | TRUE | % | 0.841 | 0 |
+| 3010636 | Monocytes+Macrophages/Leukocytes in Specimen | LOINC | TRUE | % | 0.837 | 0 |
+| 3041073 | Monocytes+Macrophages/Leukocytes in Tissue | LOINC | TRUE | % | 0.837 | 0 |
+| 40768816 | Mononuclear cells atypical/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.833 | 0 |
+| 3964927 | Monocytes/Leukocytes in Blood by Flow cytometry (FC) | LOINC | TRUE | % | 0.823 | 0 |
+| 3039369 | Macrophages/Leukocytes in Dialysis fluid by Manual count | LOINC | TRUE | % | 0.821 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4718 | b-rdw | % | % | 848 | 735 | 100% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 13, 14, 14] | AF[0,15] AM[0,14] | N[788];A[22] |  |  | Punasolujen kokojakauma | Blood |  | Erythrocyte distribution width [Ratio] in Blood |
-| 4719 | e-kokojakauma | % | % | 33553 | 8740 | 100% | name+unit+values | 0 | [12.5, 12.9, 13.2, 13.4, 13.7, 14.1, 14.6, 15.4, 16.8] | AF[0,15] AM[0,15] MF[0,15] MM[0,14] | N[13160];A[6307];H[2662] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4720 | e-punasolujenkokojakaum | % | % | 83929 | 47733 | 100% | name+unit+values | 0 | [12.2, 12.6, 12.9, 13.2, 13.6, 14.1, 14.5, 15, 15.7] | AF[,15] AM[,14] | N[6442];H[2848] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4721 | e-punasolujenkokojakauma | % | % | 293622 | 63502 | 99% | name+unit+values | 0 | [12, 13, 13, 13, 14, 14, 14, 15, 17] | AF[0,15] AM[0,14] MF[0,15] MM[0,15] | N[46898];A[68426];H[4161] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4722 | e-punasolujenkokojakauma |  |  | 2195 | 1193 | 1% | name+values | 58.45 | [15, 15, 16, 16, 16, 16, 17, 18, 20] | AF[0,15] AM[0,14] | N[159];A[874] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4723 | e-rdw | % | % | 6598517 | 357832 | 99% | name+unit+values | 0.05 | [12.6, 13, 13, 13.6, 14, 14, 15, 16, 17] | AF[0,15] AM[0,14] MF[0,15] MM[0,14] | N[1507634];A[1136173];H[893620] |  | E -Punasolujen kokojakauma |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4724 | e-rdw |  |  | 85296 | 32476 | 1% | name | 100 |  | AF[0,15] AM[0,14] MF[0,15] MM[0,14] | N[3231];A[20673];H[61] |  | E -Punasolujen kokojakauma |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4725 | e-rdw,punasolujenkokojakauma | % | % | 41163 | 6119 | 100% | name+unit+values | 0 | [12, 13, 13, 13, 14, 14, 15, 16, 17] | AF[,15] AM[,14] | N[239];A[12991] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4726 | fvspido |  |  | 38060 | 24547 | 100% | name | 99.97 |  |  | N[1994] |  | Virtaustilavuus-spirometria ja bronkodilataatiokoe ilman lausuntoa |  |  |  | Spirometry pre and post bronchodilation panel |
-| 4727 | fvspio |  |  | 10055 | 5022 | 100% | name | 100 |  |  | N[255] |  | Virtaustilavuus-spirometria ilman lausuntoa |  |  |  | Spirometry panel |
-| 4728 | fvspird |  |  | 33624 | 25551 | 100% | name | 99.98 |  |  | N[3358];A[21] |  | Virtaustilavuus-spirometria ja bronkodilaatiokoe |  |  |  | Spirometry pre and post bronchodilation Interpretation |
-| 4729 | fvspiro |  |  | 10388 | 8738 | 100% | name | 100 |  |  | N[556] |  | Virtaustilavuus-spirometria, sisältää lausunnon |  |  |  | Spirometry Interpretation |
-| 4730 | kalsium,albumiinikorjattu | mmol/l | mmol/l | 5880 | 4429 | 92% | name+unit+values | 0 | [2.34, 2.38, 2.41, 2.43, 2.46, 2.48, 2.51, 2.55, 2.61] | AF[2.15,2.51] AM[2.15,2.51] | N[770];A[1735] |  |  |  |  |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4731 | kalsium,albumiinikorjattu |  |  | 520 | 461 | 8% | name | 100 |  | AF[2.15,2.51] | N[301] |  |  |  |  |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4732 | kalsium,albumiinikorjattu,plasma | mmol/l | mmol/l | 4253 | 1825 | 90% | name+unit+values | 0 | [2.33, 2.37, 2.4, 2.43, 2.46, 2.48, 2.51, 2.55, 2.62] | AF[2.15,2.51] AM[2.15,2.51] | N[53];A[966];H[313] |  |  |  |  |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4733 | kalsium,albumiinikorjattu,plasmasta | mmol/l | mmol/l | 3664 | 1825 | 100% | name+unit+values | 0 | [2.34, 2.38, 2.41, 2.44, 2.47, 2.5, 2.53, 2.57, 2.63] | AF[2.15,2.51] AM[2.15,2.51] | N[68];A[1240] |  |  |  |  |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4734 | kalsium,albumiinikorjattu,plasmasta␤(huom.alb-pitoisuus) | mmol/l | mmol/l | 2007 | 1156 | 100% | name+unit+values | 0 | [2.22, 2.26, 2.29, 2.32, 2.34, 2.37, 2.4, 2.45, 2.51] | AF[2.15,2.51] AM[2.15,2.51] | A[246] |  |  |  |  |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4735 | p-ca-albk | mmol/l | mmol/l | 184971 | 69034 | 84% | name+unit+values | 0 | [2.33, 2.38, 2.41, 2.44, 2.47, 2.5, 2.53, 2.57, 2.63] | AF[2.15,2.51] AM[2.15,2.51] MF[2.15,2.65] MM[2.15,2.65] | N[32412];A[26508];L[389];H[34840];HH[195] |  | P -Kalsium, albumiinikorjattu |  | Plasma |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4736 | p-ca-albk |  |  | 36341 | 21592 | 16% | name | 100 |  | AF[2.15,2.51] AM[2.15,2.51] | N[364];A[17];H[6] |  | P -Kalsium, albumiinikorjattu |  | Plasma |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4737 | p-kalsium,alb.korjattu | mmol/l | mmol/l | 2188 | 1809 | 100% | name+unit+values | 0 | [2.16, 2.21, 2.24, 2.27, 2.3, 2.32, 2.35, 2.38, 2.44] | AF[2.15,2.51] | N[1943];L[177];H[68] |  |  |  | Plasma |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4738 | p-kalsium,albumiinikorjattu | mmol/l | mmol/l | 9229 | 6809 | 98% | name+unit+values | 0 | [2.32, 2.37, 2.4, 2.43, 2.46, 2.48, 2.52, 2.56, 2.62] | AF[2.15,2.51] AM[2.15,2.51] | N[3163];A[1524];L[15];H[1331] |  |  |  | Plasma |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4739 | p-kalsium-ioni,aktuaali | mmol/l | mmol/l | 21998 | 6794 | 100% | name+unit+values | 0 | [1.04, 1.08, 1.1, 1.12, 1.14, 1.16, 1.18, 1.2, 1.23] |  | N[23] |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 4740 | p-kalsiumioni,aktuaali | mmol/l | mmol/l | 1798 | 678 | 100% | name+unit+values | 0 | [1.06, 1.1, 1.12, 1.15, 1.17, 1.18, 1.2, 1.22, 1.25] |  |  |  |  |  | Plasma |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 4741 | paastoplasmankalsium-ioni,aktuaali | mmol/l | mmol/l | 759 | 389 | 100% | name+unit+values | 0 | [1.12, 1.15, 1.17, 1.19, 1.2, 1.22, 1.23, 1.25, 1.29] |  | N[10] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma --fasting |
-| 4742 | paastoseeruminkalsium-ioni. | mmol/l | mmol/l | 1249 | 786 | 99% | name+unit+values | 0 | [1.14, 1.17, 1.19, 1.2, 1.22, 1.23, 1.25, 1.28, 1.33] | AF[1.16,1.3] AM[1.16,1.3] | N[887];H[168] |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma --fasting |
-| 4743 | paastoseeruminkalsium.ioni.aktuaali | mmol/l | mmol/l | 1937 | 833 | 100% | name+unit+values | 0 | [1.14, 1.17, 1.19, 1.2, 1.21, 1.23, 1.24, 1.27, 1.31] |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma --fasting |
-| 4744 | pt-fvspido |  |  | 18561 | 13545 | 100% | name+values | 98.36 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  | N[500] |  |  | Virtaustilavuus-spirometria ja bronkodilataatiokoe ilman lausuntoa | Patient |  | Spirometry pre and post bronchodilation panel |
-| 4745 | pt-fvspio |  |  | 1419 | 1236 | 100% | name | 100 |  |  |  |  |  | Virtaustilavuus-spirometria ilman lausuntoa | Patient |  | Spirometry panel |
-| 4746 | pt-fvspird |  |  | 8140 | 6584 | 100% | name | 100 |  |  |  |  |  | Virtaustilavuus-spirometria ja bronkodilaatiokoe | Patient |  | Spirometry pre and post bronchodilation Interpretation |
-| 4747 | pt-fvspiro |  |  | 1694 | 1429 | 98% | name+values | 82.94 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  | N[25] |  |  | Virtaustilavuus-spirometria, sisältää lausunnon | Patient |  | Spirometry Interpretation |
-| 4748 | pt-spiromd |  |  | 547 | 436 | 100% | name | 100 |  |  |  |  |  | Aika-tilavuusspirometria ja bronkodilaatiokoe | Patient |  | Spirometry pre and post bronchodilation Interpretation |
-| 4749 | pt-virtaustilavuus-spirometriajabronkod.koeilmanlausuntoa |  |  | 910 | 643 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
-| 4750 | pt-virtaustilavuus-spirometriajabronkodilaatiokoe,eilausuntoa |  |  | 1055 | 967 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
-| 4751 | pt-virtaustilavuus-spirometriajabronkodilataatio |  |  | 1025 | 946 | 100% | name | 100 |  |  | N[164] |  |  |  | Patient |  | Spirometry pre and post bronchodilation Interpretation |
-| 4752 | pt-virtaustilavuus-spirometriajabronkodilataatiokoeilmanlausuntoa |  |  | 2093 | 1907 | 100% | name | 100 |  |  | N[719] |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
-| 4753 | punasolojenkokojakauma | % | % | 1147 | 1091 | 99% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 14, 14, 14] | AF[,15] AM[,14] | N[968];H[179] |  |  |  |  |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4754 | punasolujenkokojakauma | % | % | 302256 | 79052 | 99% | name+unit+values | 0 | [12, 13, 13, 13, 14, 14, 15, 15, 17] | AF[0,15] AM[0,14] MF[0,15] MM[0,15] | N[153988];A[37432];H[45114] |  |  |  |  |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4755 | punasolujenkokojakauma |  |  | 4224 | 2849 | 1% | name | 99.55 |  | AF[0,15] AM[0,14] | N[119] |  |  |  |  |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4756 | punasolujenkokojakautuma | % | % | 683 | 372 | 100% | name+unit+values | 0 | [13, 13, 13, 13, 13, 14, 14, 14, 15] |  | N[622];A[61] |  |  |  |  |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4757 | punasolujenkoonvaihtelu | % | % | 3872 | 2220 | 100% | name+unit+values | 0 | [12.5, 12.9, 13.1, 13.3, 13.6, 13.9, 14.3, 14.9, 16] | AF[0,15] AM[0,14] | N[2944] |  |  |  |  |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4758 | rdw | % | % | 6278 | 2826 | 98% | name+unit+values | 0 | [12, 13, 13, 13, 13, 13, 14, 14, 15] | AF[,14] | N[5750] |  |  | Punasolujen kokojakauma |  |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4759 | s-ca-albk | mmol/l | mmol/l | 11291 | 8750 | 91% | name+unit+values | 0 | [2.24, 2.28, 2.31, 2.34, 2.37, 2.39, 2.42, 2.45, 2.51] | AF[2.15,2.51] AM[2.15,2.51] | N[5992];A[377];L[69];H[637] |  | S -Kalsium, albumiinikorjattu |  | Serum |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4760 | s-ca-albk |  |  | 1063 | 827 | 9% | name | 98.31 |  | AF[2.15,2.51] | N[399];A[15];L[15] |  | S -Kalsium, albumiinikorjattu |  | Serum |  | Calcium corrected for albumin [Moles/volume] in Serum or Plasma |
-| 4761 | s-kalsium-ioni.aktuaali | mmol/l | mmol/l | 13654 | 3901 | 99% | name+unit+values | 0 | [1.13, 1.16, 1.18, 1.2, 1.21, 1.23, 1.24, 1.26, 1.3] |  | N[24] |  |  |  | Serum |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
-| 4762 | s-papmom,korjattumom | mom | mom | 526 | 503 | 100% | name+unit+values | 0 | [0.49, 0.62, 0.75, 0.87, 1.02, 1.2, 1.4, 1.73, 2.16] |  |  |  |  |  | Serum |  | Pregnancy associated plasma protein A [Multiple of the median] in Serum or Plasma |
-| 4763 | seeruminkalsium-ioni.aktuaali | mmol/l | mmol/l | 1233 | 783 | 99% | name+unit+values | 0 | [1.14, 1.17, 1.19, 1.21, 1.22, 1.24, 1.25, 1.28, 1.33] |  |  |  |  |  |  |  | Calcium.ionized [Moles/volume] in Serum or Plasma |
+| 4737 | -mono | % | ratio | 1159 | 333 | 100% | name+unit+values | 0 | [0.069, 0.078, 0.084, 0.089, 0.096, 0.102, 0.11, 0.119, 0.139] |  | A[495] |  |  |  |  |  | Monocytes/Leukocytes in Blood |
+| 4738 | as-mononuk | % | % | 343 | 200 | 56% | name+unit+values | 11.66 | [21, 41, 57, 68, 75, 80, 84, 89, 93] |  |  |  |  |  | Ascitic fluid |  | Mononuclear cells/100 leukocytes in Peritoneal fluid |
+| 4739 | as-mononuk |  |  | 217 | 115 | 35% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  | Mononuclear cells/100 leukocytes in Peritoneal fluid |
+| 4740 | b-mon | e9/l | e9/l | 1247 | 521 | 98% | name+unit+values | 0 | [0.37, 0.42, 0.47, 0.51, 0.56, 0.61, 0.66, 0.77, 0.91] |  | N[600];A[89];H[113] |  |  |  | Blood |  | Monocytes [#/volume] in Blood |
+| 4741 | b-mon,tmd | e3/ul | e3/ul | 146 | 139 | 100% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.4, 0.5, 0.6, 0.7] |  |  |  |  |  | Blood |  | Monocytes [#/volume] in Blood |
+| 4742 | b-mono | % | % | 4619 | 1317 | 6% | name+unit+values | 0 | [6, 7, 8, 9, 9.3, 10, 11, 12, 14] | AF[1,11] AM[1,11] MF[1,11] | A[625] |  |  |  | Blood |  | Monocytes/100 leukocytes in Blood |
+| 4743 | b-mono | e9/l | e9/l | 69738 | 13435 | 94% | name+unit+values | 0 | [0.33, 0.4, 0.49, 0.5, 0.6, 0.62, 0.7, 0.8, 0.94] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] MM[0.2,0.8] | N[12097];A[10880];L[18];H[737] |  |  |  | Blood |  | Monocytes [#/volume] in Blood |
+| 4744 | b-mono |  |  | 184 | 143 | 0% | name | 100 |  | AF[0.1,1] AM[0.16,1] | N[19] |  |  |  | Blood |  | Monocytes [#/volume] in Blood |
+| 4745 | di-ly+mono |  |  | 315 | 16 | 77% | name | 100 |  |  |  |  |  |  | Dialysis fluid |  | Mononuclear cells/100 leukocytes in Dialysis fluid |
+| 4746 | l-lmono | % | % | 124 | 94 | 57% | name+unit+values | 0 | [5.8, 6.5, 6.9, 7.3, 7.9, 8.3, 9.3, 9.7, 10.6] | AF[2,9] AM[2,9] | N[93];A[31] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
+| 4747 | l-mon | % | % | 14839 | 4101 | 90% | name+unit+values | 0 | [5.8, 7, 7.7, 8.1, 9, 9.7, 10.4, 11.4, 13] | AF[1,11] AM[1,11] MF[1,11] | A[1884] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
+| 4748 | l-mon | e9/l | e9/l | 1709 | 614 | 10% | name+unit+values | 0 | [0.4, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.8, 1] | AF[0.2,0.8] AM[0.2,0.8] | A[365] |  |  |  | Leukocyte |  | Monocytes [#/volume] in Blood |
+| 4749 | l-mono | % | % | 65566 | 14530 | 97% | name+unit+values | 0 | [4, 6, 7, 8, 9, 9.2, 10, 11.6, 14] | AF[3,11] AM[3,11] MF[3,10] MM[3,10] | N[7418];A[19187];H[134] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
+| 4750 | l-mono | e9/l | e9/l | 1397 | 432 | 2% | name+unit+values | 0 | [0.38, 0.45, 0.5, 0.55, 0.6, 0.67, 0.76, 0.89, 1.07] | AF[0.2,0.8] AM[0.2,0.8] | A[378] |  |  |  | Leukocyte |  | Monocytes [#/volume] in Blood |
+| 4751 | l-mono |  |  | 348 | 193 | 1% | name | 100 |  | AF[2,11] AM[2,11] | N[33] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
+| 4752 | l-mono+muu | % | % | 1440 | 1221 | 100% | name+unit+values | 0 | [4.6, 5.9, 6.9, 7.9, 8.7, 9.7, 10.7, 11.9, 13.9] | AF[2,12] AM[2,12] MF[2,12] MM[2,12] | L[6];H[279] |  |  |  | Leukocyte |  | Monocytes+Other cells/100 leukocytes in Blood |
+| 4753 | l-mono-hy | % | % | 144 | 121 | 96% | name+unit+values | 1.39 | [3, 4, 5, 5, 5, 6, 7, 7, 8] |  | A[7] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
+| 4754 | l-mono-kd | % | % | 111 | 56 | 100% | name+unit | 0 |  | AM[1,8] | N[34];H[77] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
+| 4755 | l-mono-m | % | % | 297 | 92 | 100% | name+unit+values | 0 | [1, 2.5, 3, 4, 5, 6, 7.5, 9.5, 12] |  | A[130] |  |  |  | Leukocyte | Supine (lying down) | Monocytes/100 leukocytes in Blood by Manual count |
+| 4756 | l-monos-m | % | % | 6557 | 2000 | 89% | name+unit+values | 0 | [1.5, 3, 4, 5, 6, 7, 8, 10, 14] | AF[4,12] AM[4,12] | N[18];A[2701] |  |  |  | Leukocyte | Supine (lying down) | Monocytes/100 leukocytes in Blood by Manual count |
+| 4757 | l-monos-m |  |  | 773 | 354 | 11% | name+values | 47.22 | [1, 2, 3, 4, 5, 6, 8, 10, 15] | AF[4,12] AM[4,12] | N[60];A[363] |  |  |  | Leukocyte | Supine (lying down) | Monocytes/100 leukocytes in Blood by Manual count |
+| 4758 | li-limonho |  |  | 229 | 215 | 100% | name | 100 |  |  |  | NEG 94% |  |  | Cerebrospinal fluid |  | Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
+| 4759 | li-lmonnho |  |  | 685 | 585 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
+| 4760 | li-mononuk | % | % | 632 | 489 | 38% | name+unit+values | 63.13 | [19, 33, 42, 60, 73, 90, 97, 99, 100] | AF[94,100] AM[94,100] | A[139] |  |  |  | Cerebrospinal fluid |  | Mononuclear cells/100 leukocytes in Cerebral spinal fluid |
+| 4761 | li-mononuk |  |  | 1049 | 907 | 62% | name | 100 |  | AF[94,100] AM[94,100] |  |  |  |  | Cerebrospinal fluid |  | Mononuclear cells/100 leukocytes in Cerebral spinal fluid |
+| 4762 | mon | % | % | 685 | 113 | 50% | name+unit+values | 0 | [3.7, 4.3, 4.6, 4.9, 5.2, 5.5, 5.8, 6.2, 6.9] |  | A[92] |  |  |  |  |  | Monocytes/100 leukocytes in Blood |
+| 4763 | mon | e9/l | e9/l | 690 | 113 | 50% | name+unit+values | 0 | [0.2, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.5, 0.5] |  |  |  |  |  |  |  | Monocytes [#/volume] in Blood |
+| 4764 | mono | % | % | 55481 | 16824 | 69% | name+unit+values | 0 | [5.9, 7, 8, 8, 9, 10, 11, 12, 14] | AF[1,11] AM[1,11] MF[1,11] MM[1,11] | N[610];A[13832];L[11];H[43] |  |  |  |  |  | Monocytes/100 leukocytes in Blood |
+| 4765 | mono | e9/l | e9/l | 24494 | 9206 | 31% | name+unit+values | 0 | [0.38, 0.44, 0.5, 0.55, 0.6, 0.67, 0.73, 0.82, 1] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] MM[0.2,0.8] | A[5586] |  |  |  |  |  | Monocytes [#/volume] in Blood |
+| 4766 | mono |  |  | 189 | 122 | 0% | name | 100 |  |  |  |  |  |  |  |  | Monocytes/100 leukocytes in Blood |
+| 4767 | mononuk | osuus | osuus | 181 | 148 | 73% | name+unit+values | 0 | [0.18, 0.37, 0.58, 0.75, 0.83, 0.87, 0.91, 0.95, 0.97] |  |  |  |  |  |  |  | Mononuclear cells/Leukocytes in Body fluid |
+| 4768 | pd-mononuk | % | % | 443 | 48 | 58% | name+unit | 19.86 |  |  |  |  |  |  | Peritoneal dialysis fluid |  | Mononuclear cells/100 leukocytes in Peritoneal dialysis fluid |
+| 4769 | pd-mononuk |  |  | 253 | 59 | 33% | name | 100 |  |  |  |  |  |  | Peritoneal dialysis fluid |  | Mononuclear cells/100 leukocytes in Peritoneal dialysis fluid |
+| 4770 | pf-ly+mono | % | % | 135 | 102 | 87% | name+unit+values | 0 | [27.7, 45.6, 67, 76.6, 85.1, 91, 93.9, 96.4, 97.7] |  |  |  |  |  | Pleural fluid |  | Mononuclear cells/100 leukocytes in Pleural fluid |
+| 4771 | pf-mononuk | % | % | 836 | 618 | 81% | name+unit+values | 5.14 | [23, 45, 63, 74, 82, 89, 93, 96, 98] |  |  |  |  |  | Pleural fluid |  | Mononuclear cells/100 leukocytes in Pleural fluid |
+| 4772 | pf-mononuk |  |  | 202 | 163 | 19% | name | 92.08 |  |  |  |  |  |  | Pleural fluid |  | Mononuclear cells/100 leukocytes in Pleural fluid |
+| 4773 | sy-ly+mono | % | % | 338 | 206 | 74% | name+unit+values | 0 | [6.8, 11.4, 16.5, 24, 33, 42.6, 58.3, 80.4, 91.3] |  | N[7] |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
+| 4774 | sy-ly+mono |  |  | 118 | 86 | 26% | name | 60.17 |  |  |  |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
+| 4775 | sy-monon | % | % | 165 | 128 | 96% | name+unit+values | 0 | [5, 8, 13, 18, 31, 43, 61, 79, 92] |  | A[129] |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
+| 4776 | sy-mononuk | % | % | 2080 | 1359 | 55% | name+unit+values | 15.34 | [6, 10, 14, 20, 28, 39, 53, 72, 89] |  | N[12] |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
+| 4777 | sy-mononuk | osuus | osuus | 274 | 188 | 7% | name+unit+values | 0 | [0.06, 0.09, 0.13, 0.2, 0.27, 0.38, 0.52, 0.65, 0.86] |  |  |  |  |  | Synovial fluid |  | Mononuclear cells/Leukocytes in Synovial fluid |
+| 4778 | sy-mononuk |  |  | 1403 | 1113 | 37% | name+values | 85.82 | [0.18, 0.38, 0.75, 4, 11, 18, 27, 50, 66] |  | N[11] |  |  |  | Synovial fluid |  | Mononuclear cells/100 leukocytes in Synovial fluid |
+| 4779 | xxmono | % | % | 199 | 161 | 100% | name+unit+values | 0 | [6, 6, 7, 7, 8, 8, 9, 10, 11] | AF[1,11] AM[1,11] | N[187];A[12] |  |  |  |  |  | Monocytes/100 leukocytes in Blood |
 

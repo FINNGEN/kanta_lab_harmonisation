@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,15 +158,65 @@ Here is group 2 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 70 | b-gluk/pi | mmol/l | mmol/l | 1414 | 680 | 99% | name+unit+values | 0 | [5.2, 5.7, 6.2, 6.6, 7.2, 7.9, 8.9, 10.3, 12.8] | AF[3.5,5.5] AM[3.5,5.5] MF[3.5,5.5] MM[3.5,5.5] | H[1181] |  |  |  | Blood |  |
-| 71 | b-gluk/pik | mmol/l | mmol/l | 947 | 556 | 100% | name+unit+values | 0 | [5.2, 5.7, 6, 6.4, 6.8, 7.3, 8.1, 9.4, 11.7] | AF[3.5,5.5] AM[3.5,5.5] | H[791] |  |  |  | Blood |  |
-| 72 | b-gluk/pika |  |  | 1779 | 1051 | 100% | name+values | 1.63 | [5.3, 5.7, 6.2, 6.6, 7.1, 7.7, 8.5, 9.8, 11.9] | AF[3.5,5.5] AM[3.5,5.5] | N[279];H[1473] |  |  |  | Blood |  |
-| 73 | gluk-pika | mmol/l | mmol/l | 1868 | 760 | 98% | name+unit+values | 0 | [5.3, 5.8, 6.2, 6.7, 7.3, 7.9, 8.9, 10.2, 12.4] |  | A[103] |  |  |  |  |  |
-| 74 | glukpika | mmol/l | mmol/l | 2279 | 1439 | 84% | name+unit+values | 0 | [5, 5.4, 5.6, 5.9, 6.2, 6.5, 7, 7.7, 9.3] | AF[4,6] AM[4,6] | A[1248] |  |  |  |  |  |
-| 75 | glukvieri | mmol/l | mmol/l | 823 | 431 | 77% | name+unit+values | 0 | [5.3, 5.7, 6.1, 6.4, 6.9, 7.6, 8.6, 10.2, 12.3] |  |  |  |  |  |  |  |
-| 76 | p-gluk-0min |  |  | 17457 | 11482 | 100% | name+values | 0 | [4.5, 4.7, 4.9, 5.1, 5.4, 5.7, 6, 6.3, 6.7] |  | N[199];A[66] |  |  |  | Plasma |  |
-| 77 | p-gluk-120min |  |  | 19838 | 13038 | 100% | name+values | 0 | [4.7, 5.3, 5.7, 6.1, 6.5, 7, 7.7, 8.6, 10.3] |  | N[198];A[44] |  |  |  | Plasma |  |
-| 78 | p-gluk-60min |  |  | 9049 | 5697 | 100% | name+values | 0 | [5.4, 6.1, 6.6, 7.1, 7.6, 8.1, 8.6, 9.3, 10.3] |  | N[126] |  |  |  | Plasma |  |
-| 79 | p-gluk-vt-0min |  |  | 2452 | 1489 | 100% | name+values | 0 | [4.3, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.2, 5.3] |  |  |  |  |  | Plasma |  |
-| 80 | p-gluveka | mmol/l | mmol/l | 1581 | 551 | 98% | name+unit+values | 0 | [4.7, 5.1, 5.4, 5.8, 6.2, 6.9, 7.8, 9.2, 12.1] |  |  |  |  |  | Plasma |  |
+| 54 | 10081 | mmol/l | mmol/l | 240 | 48 | 100% | name+unit | 0 |  |  | A[111] |  |  |  |  |  |
+| 55 | 10299 | mmol/l | mmol/l | 25390 | 6491 | 99% | name+unit+values | 0 | [1.14, 1.19, 1.21, 1.24, 1.25, 1.27, 1.29, 1.31, 1.35] | AF[1.2,1.33] AM[1.2,1.33] MF[1.2,1.33] | A[8918] |  |  |  |  |  |
+| 56 | 10299 |  |  | 159 | 148 | 1% | name | 100 |  | AF[1.2,1.33] AM[1.2,1.33] |  |  |  |  |  |  |
+| 57 | 10503 | mmol/l | mmol/l | 176 | 149 | 100% | name+unit+values | 0 | [2.4, 3.1, 4.4, 5.5, 6.8, 8.1, 9.2, 11.3, 14.2] |  |  |  |  |  |  |  |
+| 58 | 10900 |  |  | 1521 | 1097 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 59 | 11086 | % | % | 802 | 262 | 99% | name+unit+values | 0 | [12.4, 12.7, 12.9, 13.1, 13.4, 13.8, 14.3, 15.3, 17] | AF[,15] AM[,14] | N[794];A[8] |  |  |  |  |  |
+| 60 | 11090 |  |  | 115 | 105 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 61 | 11092 |  |  | 169 | 89 | 81% | name | 100 |  |  |  |  |  |  |  |  |
+| 62 | 11253 |  |  | 199 | 196 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 63 | 11308 | nmol/l | nmol/l | 246 | 184 | 76% | name+unit+values | 0 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3] |  |  |  |  |  |  |  |
+| 64 | 11505 |  |  | 323 | 285 | 100% | name | 100 |  |  |  | NEG 3% |  |  |  |  |
+| 65 | 11554 |  |  | 25524 | 6501 | 100% | name+values | 0.54 | [7.36, 7.38, 7.39, 7.41, 7.42, 7.43, 7.44, 7.46, 7.48] |  |  |  |  |  |  |  |
+| 66 | 11564 | mmol/l | mmol/l | 22675 | 5845 | 99% | name+unit+values | 0 | [1.12, 1.18, 1.21, 1.23, 1.24, 1.26, 1.28, 1.31, 1.35] |  |  |  |  |  |  |  |
+| 67 | 11564 |  |  | 136 | 127 | 1% | name | 100 |  |  |  |  |  |  |  |  |
+| 68 | 11615 | ug/l | ug/l | 1551 | 69 | 97% | name+unit+values | 0 | [61, 74, 86, 101, 118, 137.9, 160, 195, 248.5] |  |  |  |  |  |  |  |
+| 69 | 11616 | ug/l | ug/l | 3186 | 112 | 99% | name+unit+values | 0 | [5.2, 6.1, 6.7, 7.4, 8, 8.7, 9.6, 10.7, 12.6] |  |  |  |  |  |  |  |
+| 70 | 11624 |  |  | 163 | 163 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 71 | 11659 | ug/l | ug/l | 974 | 254 | 94% | name+unit+values | 0 | [0.1, 0.16, 0.24, 0.36, 0.55, 0.82, 1.57, 3.19, 9.43] |  | A[863] |  |  |  |  |  |
+| 72 | 11663 | umol/l | umol/l | 294 | 219 | 37% | name+unit+values | 0 | [0.05, 0.09, 0.13, 0.2, 0.29, 0.45, 0.64, 0.98, 1.54] |  | A[147] |  |  |  |  |  |
+| 73 | 11663 |  |  | 507 | 353 | 63% | name | 100 |  |  |  | BELOW 97% |  |  |  |  |
+| 74 | 11664 |  |  | 764 | 727 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 75 | 11751 |  |  | 143 | 134 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 76 | 11752 |  |  | 143 | 135 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 77 | 11753 |  |  | 143 | 134 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 78 | 11784 | nmol/l | nmol/l | 211 | 181 | 95% | name+unit+values | 0 | [0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 0.7, 1, 3] |  | A[161] |  |  |  |  |  |
+| 79 | 14021 |  |  | 203 | 176 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 80 | 14025 | mg/l | mg/l | 110 | 51 | 100% | name+unit | 3.64 |  |  |  |  |  |  |  |  |
+| 81 | 14078 | ug/l | ug/l | 113 | 31 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 82 | 14125 | e9/l | e9/l | 164 | 95 | 100% | name+unit+values | 0 | [2.22, 5.4, 10.4, 15.26, 19.37, 24.24, 29.03, 38.85, 59.88] |  | A[139] |  |  |  |  |  |
+| 83 | 14175 | ug/l | ug/l | 116 | 7 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 84 | 14228 |  |  | 256 | 140 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 85 | 14272 | e9/l | e9/l | 84724 | 9616 | 100% | name+unit+values | 0 | [1.08, 1.73, 2.24, 2.73, 3.24, 3.83, 4.61, 5.76, 8.02] | AF[1.5,6.7] AM[1.5,6.7] | A[25759] |  |  |  |  |  |
+| 86 | 14272 |  |  | 317 | 221 | 0% | name | 100 |  | AF[1.5,6.7] AM[1.5,6.7] | A[13] |  |  |  |  |  |
+| 87 | 14273 | e9/l | e9/l | 681 | 511 | 91% | name+unit+values | 0 | [0.07, 0.11, 0.15, 0.17, 0.22, 0.26, 0.34, 0.46, 0.66] |  | A[157] |  |  |  |  |  |
+| 88 | 14286 | ng/l | ng/l | 219 | 213 | 100% | name+unit+values | 0 | [3823, 5303, 6056, 6866, 7531, 8384, 9368, 10070, 12390] |  |  |  |  |  |  |  |
+| 89 | 14288 |  |  | 202 | 182 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 90 | 14346 | g/l | g/l | 3889 | 1671 | 100% | name+unit+values | 0 | [35.3, 38.3, 40.1, 41.4, 42.6, 43.6, 44.6, 45.8, 47.5] | AF[41.9,53.5] AM[41.9,53.5] | A[1630] |  |  |  |  |  |
+| 91 | 14347 | g/l | g/l | 3883 | 1667 | 99% | name+unit+values | 0 | [1.3, 1.5, 1.6, 1.6, 1.7, 1.8, 1.9, 2.1, 2.5] | AF[1,2.1] AM[1,2.1] | A[629] |  |  |  |  |  |
+| 92 | 14348 | g/l | g/l | 3880 | 1670 | 99% | name+unit+values | 0 | [5.5, 5.9, 6.3, 6.6, 6.8, 7.2, 7.5, 7.9, 8.7] | AF[5.1,8.1] AM[5.1,8.1] | A[790] |  |  |  |  |  |
+| 93 | 14349 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [3.6, 3.8, 4, 4.2, 4.4, 4.5, 4.7, 5, 5.3] | AF[3.8,5.8] AM[3.8,5.8] | A[730] |  |  |  |  |  |
+| 94 | 14350 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [1.8, 2.1, 2.2, 2.4, 2.6, 2.8, 3.1, 3.6, 4.8] | AF[0.9,3.4] AM[0.9,3.4] | A[826] |  |  |  |  |  |
+| 95 | 14351 | g/l | g/l | 3880 | 1669 | 99% | name+unit+values | 0 | [3.5, 5, 6.2, 7.1, 8, 8.9, 10.2, 12, 16.5] | AF[4.7,12.2] AM[4.7,12.2] | A[1407] |  |  |  |  |  |
+| 96 | 14352 | g/l | g/l | 3664 | 1529 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1.9, 4.3, 7.7, 14.5] | AF[,0] AM[,0] | A[1462] |  |  |  |  |  |
+| 97 | 14353 | g/l | g/l | 627 | 391 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[38] |  |  |  |  |  |
+| 98 | 14354 | g/l | g/l | 524 | 362 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  |
+| 99 | 14355 | g/l | g/l | 216 | 177 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  |  |
+| 100 | 14401 | ug/l | ug/l | 111 | 55 | 100% | name+unit | 0 |  |  | A[15] |  |  |  |  |  |
+| 101 | 14416 |  |  | 103 | 90 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 102 | 14584 |  |  | 108 | 106 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 103 | 14585 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 104 | 14586 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 105 | 14587 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 106 | 14588 |  |  | 201 | 196 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 107 | 14589 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 108 | 14590 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 109 | 14591 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 110 | 14592 |  |  | 202 | 197 | 100% | name | 96.04 |  |  |  |  |  |  |  |  |
+| 111 | 14593 |  |  | 202 | 197 | 100% | name+values | 28.71 | [11, 11, 11, 11, 15, 137, 1415, 1515, 1520] |  |  |  |  |  |  |  |
+| 112 | 14594 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 113 | 14595 |  |  | 202 | 197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 114 | 30431 |  |  | 1294 | 470 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  |
 

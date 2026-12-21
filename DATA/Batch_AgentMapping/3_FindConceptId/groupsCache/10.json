@@ -1,229 +1,648 @@
 {
   "rows": [
     {
-      "row_id": 345,
+      "row_id": 440,
+      "omop_concept_id": "3026402",
+      "omop_concept_name": "Cephalexin [Susceptibility]",
+      "reasoning": "Cephalexin bcs -kefaleksiimi is a slight misspelling of Finnish kefaleksiini ; [Susceptibility] bcs antibiotic names in microbiology without units/values represent susceptibility testing ; no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 441,
+      "omop_concept_id": "3042086",
+      "omop_concept_name": "Cefuroxime [Susceptibility]",
+      "reasoning": "Cefuroxime bcs -kefuroksiimi is the Finnish name for cefuroxime ; [Susceptibility] bcs antibiotic names without units/values represent susceptibility testing ; no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 442,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hemocue is a hemoglobinometer ; [Mass/volume] bcs UNIT g/l and value_deciles 100-150 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 443,
+      "omop_concept_id": "4014134",
+      "omop_concept_name": "Blood chemistry",
+      "reasoning": "Blood chemistry bcs b-kem1-vt combines Blood prefix b- with chemistry panel abbreviation kem1 and vieritesti vt ; no specific analytes stated so generic SNOMED Blood chemistry fits better than a fixed US metabolic panel",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041230",
+          "reason": "LOINC Basic metabolic panel - Blood if kem1 specifically corresponds to the 8-test basic metabolic panel"
+        }
+      ]
+    },
+    {
+      "row_id": 444,
+      "omop_concept_id": "3041426",
+      "omop_concept_name": "Ketones [Moles/volume] in Blood",
+      "reasoning": "Ketones bcs keto ; [Moles/volume] bcs UNIT mmol/l and value_deciles 0-0.4 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 445,
+      "omop_concept_id": "3041426",
+      "omop_concept_name": "Ketones [Moles/volume] in Blood",
+      "reasoning": "Ketones bcs keto ; [Moles/volume] bcs UNIT mmol/l and value_deciles 0-0.6 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 446,
+      "omop_concept_id": "3016750",
+      "omop_concept_name": "Collection duration of Urine",
+      "reasoning": "Collection duration bcs kesto and UNIT min with value_deciles 417-619 ; of Urine bcs cu- prefix (collected urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 447,
+      "omop_concept_id": "3016750",
+      "omop_concept_name": "Collection duration of Urine",
+      "reasoning": "Collection duration bcs kesto and value_deciles 399-614 matching minutes ; of Urine bcs cu- prefix (collected urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 448,
+      "omop_concept_id": "3013139",
+      "omop_concept_name": "Helicobacter pylori Ag [Presence] in Stool",
+      "reasoning": "Helicobacter pylori Ag bcs heli-ag ; [Presence] bcs pos_neg_p NEG 91% ; in Stool bcs f- prefix (feces) ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 449,
+      "omop_concept_id": "3024141",
+      "omop_concept_name": "Cephalothin [Susceptibility]",
+      "reasoning": "Cephalothin bcs kef is the standard Finnish susceptibility abbreviation for kefalotiini ; [Susceptibility] bcs antibiotic code without units/values ; no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "kef is a very short 3-letter abbreviation with no LongName or values"
+        }
+      ]
+    },
+    {
+      "row_id": 450,
+      "omop_concept_id": "3026402",
+      "omop_concept_name": "Cephalexin [Susceptibility]",
+      "reasoning": "Cephalexin bcs kefaleks abbreviates Finnish kefaleksiini ; [Susceptibility] bcs antibiotic code without units/values ; no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 451,
+      "omop_concept_id": "3042086",
+      "omop_concept_name": "Cefuroxime [Susceptibility]",
+      "reasoning": "Cefuroxime bcs kefuksoks appears to be a garbled spelling of kefuroksiimi ordered alongside kefaleks ; [Susceptibility] bcs antibiotic code without units/values ; no specimen stated in the code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "kefuksoks is garbled and could instead refer to another cephalosporin such as cefoxitin"
+        }
+      ]
+    },
+    {
+      "row_id": 452,
+      "omop_concept_id": "3042086",
+      "omop_concept_name": "Cefuroxime [Susceptibility]",
+      "reasoning": "Cefuroxime bcs kefuroks abbreviates Finnish kefuroksiimi ; [Susceptibility] bcs antibiotic code without units/values ; no specimen stated in the code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 453,
+      "omop_concept_id": "3041230",
+      "omop_concept_name": "Basic metabolic panel - Blood",
+      "reasoning": "Basic metabolic panel bcs chem8 in kemiachem8 denotes the Chem-8 basic metabolic panel ; - Blood bcs Chem8 cartridges typically run on whole blood though no prefix is stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022035",
+          "reason": "Basic metabolic 2000 panel - Serum or Plasma if run on serum or plasma instead of whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 454,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k. ; [Moles/volume] bcs UNIT mmol/l, value_deciles 3.5-4.6, and reference_ranges AF[3.3,4.9] ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 455,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k: ; [Moles/volume] bcs UNIT mmol/l and value_deciles 3.5-4.9 ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 456,
+      "omop_concept_id": "3035132",
+      "omop_concept_name": "Ketones [Presence] in Serum or Plasma",
+      "reasoning": "Ketones bcs keto and analyte_meaning Asetoniaineet ; [Presence] bcs -o suffix and pos_neg_p POS 37%, NEG 61% with 100% missing values ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 457,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in p-kp, value_deciles 3.4-4.6, and reference_ranges [3.5,4.8] ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs p- prefix (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 458,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keli-la indicates an extended celiac panel (laaja) ; - Serum bcs Finnish celiac packages typically test serum antibodies though pt- prefix is Patient",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen matches pt- (Patient) without assuming Serum"
+        },
+        {
+          "omop_concept_id": "36660558",
+          "reason": "If the extended pt-keli-la package includes HLA typing in addition to serology"
+        }
+      ]
+    },
+    {
+      "row_id": 459,
+      "omop_concept_id": "4310351",
+      "omop_concept_name": "Celiac disease screen",
+      "reasoning": "Celiac disease screen bcs keli-su is a celiac screening/recommended package and pt- prefix denotes Patient rather than Serum",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660697",
+          "reason": "LOINC Celiac disease serology panel - Serum if the package consists purely of serum serology tests"
+        }
+      ]
+    },
+    {
+      "row_id": 460,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keli-xl indicates an extended celiac panel ; - Serum bcs celiac panels are serum serology packages though pt- prefix is Patient",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen matches pt- (Patient) without assuming Serum"
+        },
+        {
+          "omop_concept_id": "36660558",
+          "reason": "If the XL celiac panel includes HLA typing alongside serology"
+        }
+      ]
+    },
+    {
+      "row_id": 461,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs kelia-m indicates a celiac panel (-m is not supine here) ; - Serum bcs celiac panels are serum serology packages though pt- prefix is Patient",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen avoids assuming Serum when prefix is pt-"
+        }
+      ]
+    },
+    {
+      "row_id": 462,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs kelilaa indicates an extended celiac panel (laaja) ; - Serum bcs celiac panels are serum serology packages though pt- prefix is Patient",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "SNOMED Celiac disease screen avoids assuming Serum when prefix is pt-"
+        },
+        {
+          "omop_concept_id": "36660558",
+          "reason": "If the extended celiac panel includes HLA typing alongside serology"
+        }
+      ]
+    },
+    {
+      "row_id": 463,
+      "omop_concept_id": "4310351",
+      "omop_concept_name": "Celiac disease screen",
+      "reasoning": "Celiac disease screen bcs keliseu stands for keliakiaseulonta (celiac disease screening) and pt- prefix is Patient rather than Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660697",
+          "reason": "LOINC Celiac disease serology panel - Serum if the screening package is strictly serum serology"
+        }
+      ]
+    },
+    {
+      "row_id": 464,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keli-s indicates a celiac serology screening panel (-s is not stimulation here) ; - Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "Celiac disease screen if -s specifically denotes screening rather than a general serology panel"
+        }
+      ]
+    },
+    {
+      "row_id": 465,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keli-t indicates a celiac panel ; - Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034859",
+          "reason": "Tissue transglutaminase Ab panel - Serum if -t specifically denotes transglutaminase"
+        }
+      ]
+    },
+    {
+      "row_id": 466,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keli-tl indicates a celiac panel ; - Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034859",
+          "reason": "Tissue transglutaminase Ab panel - Serum if -tl specifically denotes transglutaminase"
+        }
+      ]
+    },
+    {
+      "row_id": 467,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs kelia-l indicates an extended celiac serology panel (laaja) ; - Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870586",
+          "reason": "Tissue transglutaminase IgA + Gliadin peptides IgA and IgG panel - Serum if the extended panel covers those specific antibodies"
+        }
+      ]
+    },
+    {
+      "row_id": 468,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs kelia-m indicates a celiac serology panel (-m is not supine here) ; - Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "Celiac disease screen as an alternative generic celiac concept"
+        }
+      ]
+    },
+    {
+      "row_id": 469,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs kelia-se indicates a celiac serology screening panel (seulonta) ; - Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "Celiac disease screen if mapped as a screening concept rather than serum serology panel"
+        }
+      ]
+    },
+    {
+      "row_id": 470,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliab stands for celiac antibodies ; - Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "Celiac disease screen as a high-usage SNOMED alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 471,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliat1 indicates a celiac panel ; - Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034859",
+          "reason": "Tissue transglutaminase Ab panel - Serum if t1 refers to transglutaminase"
+        }
+      ]
+    },
+    {
+      "row_id": 472,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs kelila stands for laaja (extended) celiac panel ; - Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870586",
+          "reason": "Tissue transglutaminase IgA + Gliadin peptides IgA and IgG panel - Serum if those specific antibodies compose the extended panel"
+        }
+      ]
+    },
+    {
+      "row_id": 473,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliseu stands for keliakiaseulonta (celiac screening) ; - Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "Celiac disease screen if preferred over the 0-record LOINC panel"
+        }
+      ]
+    },
+    {
+      "row_id": 474,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs keliseul stands for keliakiaseulonta (celiac screening) ; - Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "Celiac disease screen if preferred over the 0-record LOINC panel"
+        }
+      ]
+    },
+    {
+      "row_id": 475,
+      "omop_concept_id": "36660697",
+      "omop_concept_name": "Celiac disease serology panel - Serum",
+      "reasoning": "Celiac disease serology panel bcs kelisu indicates a celiac screening/recommended panel ; - Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4310351",
+          "reason": "Celiac disease screen if preferred over the 0-record LOINC panel"
+        }
+      ]
+    },
+    {
+      "row_id": 476,
+      "omop_concept_id": "4078134",
+      "omop_concept_name": "Serum chemistry test",
+      "reasoning": "Serum bcs s- prefix ; chemistry test bcs kem abbreviates kemia and no specific analytes are named so no LOINC panel fits without inventing composition",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022035",
+          "reason": "Basic metabolic 2000 panel - Serum or Plasma if s-kem represents a standard basic metabolic panel"
+        },
+        {
+          "omop_concept_id": "3661627",
+          "reason": "Serum metabolic panel if s-kem is a local metabolic panel"
+        }
+      ]
+    },
+    {
+      "row_id": 477,
+      "omop_concept_id": "4078134",
+      "omop_concept_name": "Serum chemistry test",
+      "reasoning": "Serum bcs s- prefix ; chemistry test bcs kem10.1 abbreviates local chemistry panel 10.1 without naming specific analytes",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022035",
+          "reason": "Basic metabolic 2000 panel - Serum or Plasma if s-kem10.1 is a standard basic metabolic panel"
+        },
+        {
+          "omop_concept_id": "3661627",
+          "reason": "Serum metabolic panel if s-kem10.1 is a metabolic panel"
+        }
+      ]
+    },
+    {
+      "row_id": 478,
+      "omop_concept_id": "3007268",
+      "omop_concept_name": "Ketones [Moles/volume] in Serum or Plasma by Test strip",
+      "reasoning": "Ketones bcs keto ; [Moles/volume] bcs value_deciles 0.1-0.4 match mmol/l ; in Serum or Plasma bcs s- prefix ; by Test strip bcs ,tk (tikku/test strip) and no methodless Serum or Plasma [Moles/volume] candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004707",
+          "reason": "Ketones [Moles/volume] in Specimen has no test strip method if ,tk does not mean test strip"
+        }
+      ]
+    },
+    {
+      "row_id": 479,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs blo (blood) in urine dipstick ; [Presence] bcs pos_neg_p POS 47%, NEG 24% with no unit or value_deciles ; in Urine bcs u- prefix ; by Test strip bcs kemvt (chemical urine strip test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "value_missing_p is 68.02% though no numeric deciles or unit are present and results are dipstick POS/NEG/ordinal"
+        }
+      ]
+    },
+    {
+      "row_id": 480,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs glu ; [Presence] bcs value_missing_p 92.69% and pos_neg_p POS 8%, NEG 51% ; in Urine bcs u- prefix ; by Test strip bcs kemvt (chemical urine strip test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 481,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ket ; [Presence] bcs value_missing_p 95.56% and pos_neg_p POS 7%, NEG 51% ; in Urine bcs u- prefix ; by Test strip bcs kemvt (chemical urine strip test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 482,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leu in urine dipstick ; [Presence] bcs pos_neg_p POS 39%, NEG 34% with no unit or value_deciles ; in Urine bcs u- prefix ; by Test strip bcs kemvt (chemical urine strip test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "value_missing_p is 74.55% though no numeric deciles or unit are present and results are dipstick POS/NEG/ordinal"
+        }
+      ]
+    },
+    {
+      "row_id": 483,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nit ; [Presence] bcs value_missing_p 100% and pos_neg_p POS 17%, NEG 47% ; in Urine bcs u- prefix ; by Test strip bcs kemvt (chemical urine strip test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 484,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs pro ; [Presence] bcs value_missing_p 83.11% and pos_neg_p POS 24%, NEG 42% ; in Urine bcs u- prefix ; by Test strip bcs kemvt (chemical urine strip test)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 485,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs sg and value_deciles 1.01-1.025 in 0.005 steps ; of Urine bcs u- prefix ; by Test strip bcs kemvt and 0.005 step increments",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 486,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ket ; [Presence] bcs pos_neg_p POS 8%, NEG 90% and value_missing_p 94.4% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 487,
+      "omop_concept_id": "3008116",
+      "omop_concept_name": "Ketones [Moles/volume] in Urine by Test strip",
+      "reasoning": "Ketones bcs ket ; [Moles/volume] bcs value_missing_p 65.09% (<=80%) with numeric values 0 and Finnish SI mmol/l standard ; in Urine bcs u- prefix ; by Test strip bcs no methodless Moles/volume in Urine candidate exists",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Ketones [Presence] in Urine if numeric zeros represent negative dipstick entries (pos_neg_p POS 9%, NEG 56%, A[16])"
+        },
+        {
+          "omop_concept_id": "3032459",
+          "reason": "Ketones [Mass/volume] in Urine has no method, though Finnish labs typically use mmol/l rather than mg/l"
+        }
+      ]
+    },
+    {
+      "row_id": 488,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto ; [Presence] bcs value_missing_p 98.58% and pos_neg_p POS 9%, NEG 63% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 489,
+      "omop_concept_id": "3008116",
+      "omop_concept_name": "Ketones [Moles/volume] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto ; [Moles/volume] bcs value_missing_p 41.21%, value_deciles 0-0.1, and reference_ranges AF[,0] AM[,0] matching mmol/l ; in Urine bcs u- prefix ; by Test strip bcs ,tk (tikku/test strip)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Ketones [Presence] in Urine if mostly reported qualitatively (NEG 31%)"
+        }
+      ]
+    },
+    {
+      "row_id": 490,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto ; [Presence] bcs -0 typo for -o and value_missing_p 97.73% with POS 7%, NEG 44% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 491,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8119 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, values, or loinc_name_guess to identify the analyte, and the candidate table is empty because the search returned nothing",
+      "reasoning": "unidentifiable qualifier -de in u-keto-de and value_deciles 1174-1673 (with 0% missing values) contradict normal urine ketone concentrations in mmol/l or mg/l; no candidate fits both the name and values",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 346,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8316 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 97% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
+      "row_id": 492,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto ; [Presence] bcs pos_neg_p NEG 89% and value_missing_p 100% ; in Urine bcs u- prefix ; no method stated in code (-hy suffix unclear, likely local code)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 347,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8633 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only test_outcome A[66] and pos_neg_p NEG 78%) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
+      "row_id": 493,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto ; [Presence] bcs -o. suffix, value_missing_p 99.96%, and pos_neg_p POS 2%, NEG 97% ; in Urine bcs u- prefix ; no method stated in code",
+      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 348,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8634 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 97% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
+      "row_id": 494,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs keto ; [Presence] bcs pos_neg_p POS 12%, NEG 88% and value_missing_p 99.02% ; in Urine bcs u- prefix ; no method stated in code (-ov suffix unclear)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 349,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8635 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only test_outcome A[53] and pos_neg_p POS 3%, NEG 94% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
+      "row_id": 495,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto ; [Presence] bcs value_missing_p 86.94% and pos_neg_p POS 15%, NEG 83% ; in Urine bcs u- prefix ; by Test strip bcs -pi likely truncates -pika (rapid strip test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Ketones [Presence] in Urine if -pi does not denote test strip"
+        }
+      ]
     },
     {
-      "row_id": 350,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8636 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 97% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
+      "row_id": 496,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto ; [Presence] bcs value_missing_p 86.23% and pos_neg_p POS 17%, NEG 80% ; in Urine bcs u- prefix ; by Test strip bcs -pika (pikatesti/rapid urine strip test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3028893",
+          "reason": "Ketones [Presence] in Urine if pikatesti is not equated with Test strip"
+        }
+      ]
     },
     {
-      "row_id": 351,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8637 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 97% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 352,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8638 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 97% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 353,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8639 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 97% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 354,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8640 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 97% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 355,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8641 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 97% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 356,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8653 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, values, or loinc_name_guess to identify the analyte, and the candidate table is empty because the search returned nothing",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 357,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8656 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only test_outcome A[59] and pos_neg_p POS 4%, NEG 95% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 358,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8657 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only test_outcome A[9] and pos_neg_p POS <1%, NEG 98% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 359,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8658 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 98% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 360,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8659 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only test_outcome A[12] and pos_neg_p POS <1%, NEG 98% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 361,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8679 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, values, or loinc_name_guess to identify the analyte, and the candidate table is empty because the search returned nothing",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 362,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8680 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, values, or loinc_name_guess to identify the analyte, and the candidate table is empty because the search returned nothing",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 363,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8681 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, values, or loinc_name_guess to identify the analyte, and the candidate table is empty because the search returned nothing",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 364,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8682 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, values, or loinc_name_guess to identify the analyte, and the candidate table is empty because the search returned nothing",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 365,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8818 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only test_outcome A[203] and pos_neg_p NEG <1%) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 366,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8819 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only test_outcome A[6] and pos_neg_p POS <1%, NEG 99% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 367,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8821 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 98% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 368,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8822 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 98% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 369,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8824 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only test_outcome A[151] and pos_neg_p POS 9%, NEG 91% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 370,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8826 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only test_outcome A[93] and pos_neg_p POS 5%, NEG 1%) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 371,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8828 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only pos_neg_p NEG 99% indicating a qualitative test) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 372,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "TEST_NAME 8836 is a bare 4-digit numeric code with no LongName, analyte_meaning, unit, or loinc_name_guess (only test_outcome A[1132] and pos_neg_p POS <1%, NEG 2%) so the analyte cannot be identified, and the candidate table is empty",
-      "certainty": "",
+      "row_id": 497,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ketostix ; [Presence] bcs value_missing_p 94.84% and pos_neg_p POS 8%, NEG 72% ; in Urine bcs u- prefix ; by Test strip bcs ketostix is a urine ketone test strip",
+      "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "None of the 28 rows (row_id 345-372) could be mapped because every TEST_NAME is a bare 4-digit numeric code (8119 to 8836) without any mnemonic abbreviation, LongName, analyte_meaning, unit, numeric values, or loinc_name_guess, and the candidate concept table is completely empty. Although pos_neg_p and abnormal flags (A) indicate that many of these (such as 8316, 8633-8641, 8656-8659, 8819-8828) are qualitative tests—and several share identical record counts suggesting bundled subtests (e.g., 8634-8641 all have n=1744, 8657-8659 have n=1762, 8679-8682 have n=534-535)—no analyte or specimen can be determined from the row data alone. To map these codes, the pipeline needs to join the 4-digit numeric codes against the Finnish national laboratory code table (Kuntaliitto/THL) by numeric code ID rather than only by mnemonic TEST_NAME before running the guess and candidate retrieval step."
+  "reflection": "### Group 10 Reflection\n\n- **Mapped cleanly**: Point-of-care hemoglobin (`b-hemocue` -> `3000963`), blood/plasma potassium (`p-k.`, `p-k:`, `p-kp` -> `3023103`), collected urine duration (`cu-kesto` -> `3016750`), stool *H. pylori* antigen (`f-heli-ag` -> `3013139`), blood and plasma ketones (`b-keto/pik`, `p-keto-o`), the urine dipstick chemical panel components (`u-kemvt,*`), and routine qualitative urine ketones (`u-ket`, `u-keto`, `u-keto-0`, `u-keto-o.`, `u-ketostix`, etc.) mapped well.\n- **Unmapped**: `u-keto-de` (row 491) was left unmapped because the `-de` suffix is unclear and its tight value distribution (`1174–1673`) does not match any urine ketone concentration candidate.\n- **Candidate gaps**:\n  - There is no methodless LOINC `Ketones [Moles/volume] in Serum or Plasma` (forcing fallback to `3007268` `by Test strip` for `s-keto,tk`) and no methodless LOINC `Ketones [Moles/volume] in Urine` (forcing fallback to `3008116` `by Test strip` for `u-ket-o`).\n  - Generic chemistry panels (`b-kem1-vt`, `s-kem`, `s-kem10.1`) lack generic LOINC equivalents and had to use SNOMED concepts (`4014134`, `4078134`).\n- **Guess / preprocessing pitfalls**:\n  - Automated suffix decoding misread `-m` in celiac panels (`pt-kelia-m`, `s-kelia-m`) as *Supine* and `-s` in `s-keli-s` as *Stimulated*.\n  - `loinc_name_guess` assigned `Celiac disease panel - Serum` (which retrieved `36660697`) uniformly to `pt-keli*` codes even though `pt-` indicates a Patient-level package rather than Serum, and assigned `Chemistry panel - Blood/Serum or Plasma` (non-existent LOINC names) to `b-kem1-vt`, `s-kem`, and `s-kem10.1`.\n  - `u-keto-de` was guessed as `Ketones [Moles/volume] in Urine` despite deciles `1174–1673`."
 }

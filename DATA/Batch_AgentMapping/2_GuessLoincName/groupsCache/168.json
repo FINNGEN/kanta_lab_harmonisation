@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "row_id": 7391,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7392,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7393,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7394,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7395,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7396,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7397,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7398,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7399,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7400,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7401,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7402,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7403,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7404,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture"
+    },
+    {
+      "row_id": 7405,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7406,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture"
+    },
+    {
+      "row_id": 7407,
+      "loinc_name_guess": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture"
+    }
+  ],
+  "reflection": "This group consists entirely of Streptococcus culture codes (`Ps-StrVi` and `-StrVi`/`StrVi` variants), with several systematic data quirks: source-system string truncation (`(-hemolyyttisetstrepto`, `(beeta-hemolyyttisetstr`, `(hemolyyttisetstreptok)`), a stripped `ß` character in row 7394 (`(-hemolyyttisetstrepto`), and local names that drop `(hemolyyttiset)` altogether (rows 7391, 7393, 7401, 7405, 7406). Two ambiguities stand out: first, rows 7391, 7392, 7404, and 7407 lack an explicit throat/pharyngeal specimen in the code text and were mapped to `in Specimen`, though clinically `-StrVi` without a prefix may still represent unprefixed throat or mixed-site cultures; second, `pos_neg_p` frequently shows moderate-to-high `NEG` shares with little or no `POS` because positive culture results are typically reported as named Lancefield groups or species rather than literal `POS`, which creates minor ambiguity between `[Presence]` and nominal organism-identification terms (`identified`). Having a summary of the most common non-POS/NEG text result tokens (e.g. Group A/C/G vs plain positive) would help confirm whether laboratories report these as presence/absence or organism identification."
+}

@@ -1,238 +1,88 @@
 {
   "rows": [
     {
-      "row_id": 4270,
-      "omop_concept_id": "4232336",
-      "omop_concept_name": "Drug of abuse screen",
-      "reasoning": "Drug of abuse bcs huumeseulonta ; screen bcs seulonta6a indicates a 6-analyte screening panel ; no specimen stated in the code so SNOMED concept without specimen is chosen over Urine-specific LOINC panels",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "42870589",
-          "reason": "Drugs of abuse panel - Urine by Screen method is LOINC with 71,900 records if urine is assumed"
-        }
-      ]
-    },
-    {
-      "row_id": 4271,
-      "omop_concept_id": "43533989",
-      "omop_concept_name": "Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free DNA",
-      "reasoning": "Noninvasive prenatal fetal aneuploidy panel bcs non-invasiivinenprenataalitutkimus,seulonta ; in Plasma cell-free DNA bcs b- prefix indicates maternal blood draw for NIPT cfDNA",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "46235498",
-          "reason": "Fetal Chromosome 13+18+21+X+Y aneuploidy [Presence] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA if reported as a single presence result (POS <1%, N/A flags)"
-        },
-        {
-          "omop_concept_id": "46236732",
-          "reason": "Noninvasive prenatal fetal 13 and 18 and 21 aneuploidy panel - Plasma cell-free DNA by Sequencing if restricted to trisomies 13, 18, 21 by sequencing"
-        }
-      ]
-    },
-    {
-      "row_id": 4272,
-      "omop_concept_id": "4238668",
-      "omop_concept_name": "Drug of abuse, qualitative screen",
-      "reasoning": "Drug of abuse bcs huumeseulonta ; qualitative screen bcs (kval) and seulonta ; no specimen stated in the code",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3012534",
-          "reason": "Drugs identified in Specimen by Screen method is LOINC without fixed specimen if nominal drug names are reported"
-        },
-        {
-          "omop_concept_id": "42870589",
-          "reason": "Drugs of abuse panel - Urine by Screen method if urine specimen is implied"
-        }
-      ]
-    },
-    {
-      "row_id": 4273,
-      "omop_concept_id": "3049207",
-      "omop_concept_name": "Fetal Trisomy 21 risk [Likelihood] Based on maternal age",
-      "reasoning": "Fetal Trisomy 21 risk bcs sikiönkehityshäiriöidenseulonta ; [Likelihood] Based on maternal age bcs ikäriski",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3052868",
-          "reason": "Fetal Trisomy 18 risk [Likelihood] Based on maternal age could also apply since specific trisomy is not named"
-        },
-        {
-          "omop_concept_id": "4087235",
-          "reason": "Antenatal screening is a broader non-trisomy-specific alternative"
-        }
-      ]
-    },
-    {
-      "row_id": 4274,
-      "omop_concept_id": "4310351",
-      "omop_concept_name": "Celiac disease screen",
-      "reasoning": "Celiac disease bcs keliakiatutkimus ; screen bcs seulonta ; no specimen stated in the code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36660697",
-          "reason": "Celiac disease serology panel - Serum is the LOINC serum serology panel if serum is implied"
-        }
-      ]
-    },
-    {
-      "row_id": 4275,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta (standard Finnish term for urine dipstick panel) ; no specimen stated in the code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Specimen (urine) is not explicitly stated in the code string"
-        }
-      ]
-    },
-    {
-      "row_id": 4276,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta ; in Urine bcs virtsasta",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 4277,
-      "omop_concept_id": "3001079",
-      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
-      "reasoning": "Blood group antibody screen bcs Punasoluvasta-aineet, seulonta (vrab) ; [Presence] bcs -o suffix and kval in LongName ; in Serum or Plasma bcs p- prefix and Plasma in prefix_meaning",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "MEASUREMENT_UNIT is 'estimate' (3% share, no values), likely a placeholder unit for a qualitative test"
-        }
-      ]
-    },
-    {
-      "row_id": 4278,
-      "omop_concept_id": "3001079",
-      "omop_concept_name": "Blood group antibody screen [Presence] in Serum or Plasma",
-      "reasoning": "Blood group antibody screen bcs Punasoluvasta-aineet, seulonta (vrab) ; [Presence] bcs -o suffix, kval in LongName, and POS 3%, NEG 65% ; in Serum or Plasma bcs p- prefix and Plasma in prefix_meaning",
+      "row_id": 4279,
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs cya and LongName B -Syklosporiini A ; [Mass/volume] bcs UNIT ug/l and values 61-223 ; in Blood bcs prefix b-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4279,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs keliakia,seulonta ; in Serum bcs s- prefix and Serum in prefix_meaning",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4310351",
-          "reason": "Celiac disease screen has 83,730 records if a non-panel SNOMED screen is preferred"
-        },
-        {
-          "omop_concept_id": "3034859",
-          "reason": "Tissue transglutaminase Ab panel - Serum if the screening panel only tests tTG antibodies"
-        }
-      ]
-    },
-    {
       "row_id": 4280,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs keliakiapakseulonta (pak = paketti/panel) ; in Serum bcs s- prefix and Serum in prefix_meaning",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4310351",
-          "reason": "Celiac disease screen has 83,730 records"
-        },
-        {
-          "omop_concept_id": "3034859",
-          "reason": "Tissue transglutaminase Ab panel - Serum if restricted to tTG antibodies"
-        }
-      ]
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs cya and LongName B -Syklosporiini A ; [Mass/volume] bcs values 62-199 matching ug/l ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4281,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs keliakiaseulonta ; in Serum bcs s- prefix and Serum in prefix_meaning",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "4310351",
-          "reason": "Celiac disease screen has 83,730 records"
-        },
-        {
-          "omop_concept_id": "3034859",
-          "reason": "Tissue transglutaminase Ab panel - Serum if restricted to tTG antibodies"
-        }
-      ]
+      "omop_concept_id": "3010375",
+      "omop_concept_name": "cycloSPORINE [Mass/volume] in Blood",
+      "reasoning": "cycloSPORINE bcs syklosporiinia ; [Mass/volume] bcs UNIT ug/l ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4282,
-      "omop_concept_id": "36660697",
-      "omop_concept_name": "Celiac disease serology panel - Serum",
-      "reasoning": "Celiac disease serology panel bcs keliakia,seulonta ; in Serum bcs s-s- prefix (duplicated s-) and Serum in prefix_meaning",
-      "certainty": "medium",
+      "omop_concept_id": "40759999",
+      "omop_concept_name": "TCRB gene+TCRD gene+TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TCRB+TCRD+TCRG gene rearrangements bcs tcr and LongName B -T-solureseptorigeenit (plural) ; [Presence] bcs qualitative N[26] and no numeric values ; in Blood or Tissue bcs prefix b- ; by Molecular genetics method bcs suffix -d (DNA test)",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "4310351",
-          "reason": "Celiac disease screen has 83,730 records"
+          "omop_concept_id": "3966516",
+          "reason": "Code B-TCR-D does not specify whether TCRD is included alongside TCRB and TCRG, though 3966516 is a panel rather than a [Presence] observation"
         },
         {
-          "omop_concept_id": "3034859",
-          "reason": "Tissue transglutaminase Ab panel - Serum if restricted to tTG antibodies"
+          "omop_concept_id": "",
+          "reason": "Generic T-cell receptor gene rearrangement [Presence] concept without enumerating B/D/G is not in the candidate list"
         }
       ]
     },
     {
       "row_id": 4283,
-      "omop_concept_id": "3050129",
-      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
-      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriäidenseulonta,ensimmäinen (first trimester fetal disorder screening) ; in Serum or Plasma bcs s- prefix and Serum in prefix_meaning",
-      "certainty": "medium",
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt and analyte_meaning Troponiini T ; [Mass/volume] bcs values 42-439, ref range AF[0,50] AM[0,50] and BELOW 91% fitting ng/l ; in Blood bcs prefix b-",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4284,
-      "omop_concept_id": "3050129",
-      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
-      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriöidenseulonta,1.trimesteri ; in Serum or Plasma bcs s- prefix and Serum in prefix_meaning",
-      "certainty": "medium",
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt and analyte_meaning Troponiini T ; [Mass/volume] bcs UNIT ng/l and value_missing_p 0.4 overriding -o suffix ; in Blood bcs prefix b-",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4285,
-      "omop_concept_id": "3050129",
-      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
-      "reasoning": "First trimester maternal screen panel bcs sikiönkehityshäiriöidenseulonta,ensim.trimesteri ; in Serum or Plasma bcs s- prefix and Serum in prefix_meaning",
-      "certainty": "medium",
+      "omop_concept_id": "3048529",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Blood",
+      "reasoning": "Troponin T.cardiac bcs tnt and analyte_meaning Troponiini T ; [Mass/volume] bcs BELOW 86% (>50% censored numeric), deciles 40-161 and ref range AF[0,50] AM[0,50] overriding -o suffix ; in Blood bcs prefix b-",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4286,
-      "omop_concept_id": "3050129",
-      "omop_concept_name": "First trimester maternal screen panel - Serum or Plasma",
-      "reasoning": "First trimester maternal screen panel bcs tr1seul and LongName S -Sikiön kehityshäiriöiden seulonta, ensimmäinen trimesteri ; in Serum or Plasma bcs s- prefix and Serum in prefix_meaning",
-      "certainty": "medium",
+      "omop_concept_id": "3018840",
+      "omop_concept_name": "Calcitonin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcitonin bcs ct and LongName fS-Kalsitoniini ; [Moles/volume] bcs UNIT pmol/l and values 1.5-1121 ; in Serum or Plasma bcs prefix fs- (no --fasting candidate available)",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4287,
-      "omop_concept_id": "3029318",
-      "omop_concept_name": "Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma",
-      "reasoning": "Maternal screen for fetal abnormalities panel bcs tr2seul and LongName S -Sikiön kehityshäiriöiden seulonta, toinen trimesteri without stating triple/quad/penta analyte count ; in Serum or Plasma bcs s- prefix and Serum in prefix_meaning",
-      "certainty": "low",
+      "omop_concept_id": "3018840",
+      "omop_concept_name": "Calcitonin [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcitonin bcs ct and LongName fS-Kalsitoniini ; [Moles/volume] bcs ref range AF[,1.5] fitting pmol/l and BELOW 90% ; in Serum or Plasma bcs prefix fs- (no --fasting candidate available)",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3053322",
-          "reason": "Second trimester quad maternal screen panel - Serum or Plasma explicitly states second trimester if 4 analytes are measured"
-        },
-        {
-          "omop_concept_id": "3032628",
-          "reason": "Second trimester triple maternal screen panel - Serum or Plasma explicitly states second trimester if 3 analytes are measured"
+          "omop_concept_id": "",
+          "reason": "No unit or numeric values are present; pmol/l is inferred from reference range AF[,1.5]"
         }
       ]
     },
@@ -240,239 +90,532 @@
       "row_id": 4288,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code denotes the Finnish maternity clinic serum infection screening panel (HIV, HBsAg, syphilis), and the candidate list lacks a prenatal HIV/HBV/syphilis panel in serum (3966606 is Hep B and C, 3006773 is TORCH, and out-of-target 646145 adds by Immunoassay and is not prenatal)",
+      "reasoning": "troponiini does not specify Troponin I or Troponin T, oma- states no specimen, no unit, values or reference range distinguish I vs T, and no generic Troponin concept is in the candidate table",
       "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4289,
-      "omop_concept_id": "1091200",
-      "omop_concept_name": "Bacteria [#/volume] in Urine",
-      "reasoning": "Bacteria bcs bakteerit ; [#/volume] bcs UNIT e6/l (10*6/L) and numeric deciles [1..16370] ; in Urine bcs u- prefix and virtsatieinfektionseulonta ; no method stated in code",
-      "certainty": "high",
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit (trailing t) ; [Mass/volume] bcs deciles 41-91 and BELOW 86% fitting ng/l ; in Serum or Plasma bcs p in omap- indicating plasma",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3031040",
-          "reason": "Bacteria [#/volume] in Urine by Automated count has 2,363,030 records if automated flow cytometry is assumed"
+          "omop_concept_id": "3048529",
+          "reason": "Deciles 41-91 resemble the <40 ng/l POC whole-blood TnT cutoff if omap- is a local POC code rather than plasma"
+        },
+        {
+          "omop_concept_id": "1469858",
+          "reason": "Local oma- code may represent a bedside rapid immunoassay"
         }
       ]
     },
     {
       "row_id": 4290,
-      "omop_concept_id": "3013184",
-      "omop_concept_name": "Phencyclidine [Presence] in Urine by Screen method",
-      "reasoning": "Phencyclidine bcs fensy and Fensyklidiini in LongName ; [Presence] bcs -o suffix, kval in LongName, and NEG 89% ; in Urine bcs u- prefix ; by Screen method bcs seulonta in LongName",
+      "omop_concept_id": "3035637",
+      "omop_concept_name": "Corticotropin [Mass/volume] in Plasma",
+      "reasoning": "Corticotropin bcs acth and LongName P -Adrenokortikotropiini ; [Mass/volume] bcs UNIT ng/l and ref range [7,46] ; in Plasma bcs prefix p-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4291,
-      "omop_concept_id": "42870589",
-      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
-      "reasoning": "Drugs of abuse panel bcs huum and LongName Huumeseulonta (kval) ; in Urine bcs u- prefix ; by Screen method bcs seulonta in LongName",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011288",
-          "reason": "Drugs identified in Urine by Screen method Nominal (817,190 records) if reported as nominal drug names rather than a panel"
-        },
-        {
-          "omop_concept_id": "4192939",
-          "reason": "Drugs of abuse urine screening test (SNOMED, 295,160 records) if not modeled as a panel"
-        }
-      ]
+      "omop_concept_id": "3035637",
+      "omop_concept_name": "Corticotropin [Mass/volume] in Plasma",
+      "reasoning": "Corticotropin bcs acth and LongName P -Adrenokortikotropiini ; [Mass/volume] bcs values 9.5-59 and ref range [7,46] fitting ng/l ; in Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4292,
-      "omop_concept_id": "3011288",
-      "omop_concept_name": "Drugs identified in Urine by Screen method Nominal",
-      "reasoning": "Drugs identified bcs huum- ja lääkeaine- (covers both drugs of abuse and therapeutic drugs) ; in Urine bcs u- prefix ; by Screen method bcs seulonta in LongName",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "42870589",
-          "reason": "Drugs of abuse panel - Urine by Screen method if modeled as a panel, though it omits therapeutic drugs"
-        }
-      ]
+      "omop_concept_id": "3035637",
+      "omop_concept_name": "Corticotropin [Mass/volume] in Plasma",
+      "reasoning": "Corticotropin bcs adrenokortikotropiini ; [Mass/volume] bcs UNIT ng/l and ref range [0,46] ; in Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4293,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta ; in Urine bcs u- prefix and Urine in prefix_meaning",
-      "certainty": "medium",
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct and LongName P -Prokalsitoniini ; [Mass/volume] bcs UNIT ng/ml and values 0.1-9.2 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4294,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseul and LongName U -Kemiallinen seulonta ; in Urine bcs u- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT is 'form' (0% share) with mixed component numeric values (1.015/1.02 SG, 5-6.5 pH, 0-2 ordinal) reported under the panel code"
-        }
-      ]
-    },
-    {
-      "row_id": 4295,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseul and LongName U -Kemiallinen seulonta ; in Urine bcs u- prefix",
-      "certainty": "medium",
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct and LongName P -Prokalsitoniini ; [Mass/volume] bcs UNIT ug/l and values 0.07-4.91 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4296,
-      "omop_concept_id": "3018095",
-      "omop_concept_name": "Leukocytes [#/volume] in Urine",
-      "reasoning": "Leukocytes bcs leukosyytit ; [#/volume] bcs UNIT e6/l (10*6/L) and numeric deciles [1..818] ; in Urine bcs u- prefix and virtsatieinfektionseulonta ; no method stated in code",
-      "certainty": "high",
+      "row_id": 4295,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct and LongName P -Prokalsitoniini ; [Mass/volume] bcs ref range [0,0.05] fitting ug/l and BELOW 76% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3029315",
-          "reason": "Leukocytes [#/volume] in Urine by Automated count has 2,363,030 records if automated flow cytometry is assumed"
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; ug/l is inferred from reference range [0,0.05]"
         }
       ]
     },
     {
+      "row_id": 4296,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs prokalsitoniini ; [Mass/volume] bcs UNIT ng/ml and values 0.09-25.07 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
       "row_id": 4297,
-      "omop_concept_id": "3028707",
-      "omop_concept_name": "Methadone [Presence] in Urine by Screen method",
-      "reasoning": "Methadone bcs metad and Metadoni in LongName ; [Presence] bcs -o suffix, kval in LongName, and POS 6%, NEG 91% ; in Urine bcs u- prefix ; by Screen method bcs seulonta in LongName",
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs prokalsitoniini ; [Mass/volume] bcs UNIT ug/l and values 0.07-4.48 ; in Serum or Plasma bcs prefix p-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4298,
-      "omop_concept_id": "3015208",
-      "omop_concept_name": "Opiates [Presence] in Urine by Screen method",
-      "reasoning": "Opiates bcs opiaa and Opiaatit in LongName ; [Presence] bcs -o suffix, kval in LongName, and POS 2%, NEG 95% ; in Urine bcs u- prefix ; by Screen method bcs seulonta in LongName",
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs tni and LongName P -Troponiini I ; [Mass/volume] bcs UNIT ng/l and values 4-706 ; in Serum or Plasma bcs prefix p-",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4299,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs seulonta (short for U-KemSeul dipstick panel, confirmed by sibling u-seulonta,<analyte> rows) ; in Urine bcs u- prefix",
-      "certainty": "medium",
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs tni and LongName P -Troponiini I ; [Mass/volume] bcs UNIT ug/l and values 0.01-0.68 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4300,
-      "omop_concept_id": "1092452",
-      "omop_concept_name": "Blood [Presence] in Urine",
-      "reasoning": "Blood bcs bld ; [Presence] bcs POS 35%, NEG 45% (80% POS+NEG, with [1, 2, 3] representing ordinal + grades) ; in Urine bcs u- prefix ; no method stated in code",
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs tni and LongName P -Troponiini I ; [Mass/volume] bcs ref ranges [,25]/[,0.04]/[,45] and BELOW 94% ; in Serum or Plasma bcs prefix p-",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3011397",
-          "reason": "Hemoglobin [Presence] in Urine by Test strip has 39,235,080 records and reflects dipstick peroxidase detection"
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; [Mass/volume] is inferred from reference ranges and BELOW 94%"
         }
       ]
     },
     {
       "row_id": 4301,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs glu ; [Presence] bcs POS 7%, NEG 92% and 92.92% missing values ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "high",
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and LongName P -Troponiini T ; [Mass/volume] bcs UNIT ng/l and values 7-102 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3009261",
-          "reason": "Glucose [Presence] in Urine by Test strip if dipstick method is inferred from u-seulonta"
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,15] ng/l and deciles down to 7 ng/l fit high-sensitivity TnT, though the code does not state high sensitivity"
         }
       ]
     },
     {
       "row_id": 4302,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs ket ; [Presence] bcs POS 15%, NEG 82% (97% POS+NEG) and 85.7% missing values ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "high",
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and LongName P -Troponiini T ; [Mass/volume] bcs ref range [0,15] and BELOW 93% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3035350",
-          "reason": "Ketones [Presence] in Urine by Test strip if dipstick method is inferred from u-seulonta"
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,15] ng/l fits high-sensitivity TnT, though the code does not state high sensitivity and lacks unit/values"
         }
       ]
     },
     {
       "row_id": 4303,
-      "omop_concept_id": "3045414",
-      "omop_concept_name": "Leukocytes [Presence] in Urine",
-      "reasoning": "Leukocytes bcs leu ; [Presence] bcs POS 43%, NEG 52% (95% POS+NEG, with [1..4] representing ordinal + grades) ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3000348",
-          "reason": "Leukocyte esterase [Presence] in Urine by Test strip has 121,712,060 records if dipstick esterase method is inferred"
-        }
-      ]
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs troponiinii ; [Mass/volume] bcs UNIT ng/l and values 4-234 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 4304,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs nit ; [Presence] bcs POS 12%, NEG 87% (99% POS+NEG) ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "high",
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs troponiinii ; [Mass/volume] bcs ref ranges [,45]/[,34] and BELOW 79% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3021601",
-          "reason": "Nitrite [Presence] in Urine by Test strip if dipstick method is inferred"
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; [Mass/volume] is inferred from reference ranges and BELOW 79%"
         }
       ]
     },
     {
       "row_id": 4305,
-      "omop_concept_id": "3015736",
-      "omop_concept_name": "pH of Urine",
-      "reasoning": "pH bcs ph and deciles [5..7] ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "high",
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs UNIT ng/l and values 8-95 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3022621",
-          "reason": "pH of Urine by Test strip has 125,016,930 records and matches the 0.5-unit pH increments [5, 5.5, ..., 7]"
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,14] ng/l and deciles down to 8 ng/l fit high-sensitivity TnT, though the code does not state high sensitivity"
         }
       ]
     },
     {
       "row_id": 4306,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs pro ; [Presence] bcs POS 27%, NEG 65% (92% POS+NEG, with [1..3] representing ordinal + grades) ; in Urine bcs u- prefix ; no method stated in code",
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs ref ranges [0,14]/[0,15] and BELOW 91% ; in Serum or Plasma bcs prefix p-",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3014051",
-          "reason": "Protein [Presence] in Urine by Test strip has 73,560,830 records if dipstick method is inferred"
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,14]/[0,15] ng/l fits high-sensitivity TnT, though the code does not state high sensitivity and lacks unit/values"
         }
       ]
     },
     {
       "row_id": 4307,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs kemiallinenseulonta ; in Urine bcs virtsan",
-      "certainty": "medium",
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName P -Tyreotropiini ; [Units/volume] bcs UNIT miu/l and values 0.71-4.56 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4308,
-      "omop_concept_id": "4087235",
-      "omop_concept_name": "Antenatal screening",
-      "reasoning": "Antenatal screening bcs äitiysneuvoloidenseulontatutkimus (maternity clinic screening test) ; no specific analytes or specimen stated in code",
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName P -Tyreotropiini ; [Units/volume] bcs UNIT miu/l and values 0.58-4.91 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4309,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName P -Tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.52-4.23 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4310,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName P -Tyreotropiini ; [Units/volume] bcs ref range [0.4,4.2] fitting mU/l and BELOW 40% ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; [Units/volume] is inferred from reference range [0.4,4.2]"
+        }
+      ]
+    },
+    {
+      "row_id": 4311,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT miu/l and values 0.62-3.58 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4312,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.61-4.3 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4313,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs values 0.069-9.6 and ref range [0.4,4.2] fitting mU/l ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4314,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.48-3.42 ; in Serum or Plasma bcs prefix p- ; suffix (ko) unexplained local tag",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Qualifier (ko) in p-tyreotropiini(ko) is unexplained, though values and reference range [0.3,4.5] match routine TSH"
+        }
+      ]
+    },
+    {
+      "row_id": 4315,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.64-3.64 ; in Serum or Plasma bcs prefix p- ; suffix (pi) unexplained local tag",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Qualifier (pi) in p-tyreotropiini(pi) is unexplained (possibly rapid test or site code), though values and reference range [0.4,4] match routine TSH"
+        }
+      ]
+    },
+    {
+      "row_id": 4316,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit (trailing t) ; [Mass/volume] bcs BELOW 88% (quantitative) and standard Finnish reporting ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "1761394",
-          "reason": "Routine prenatal assessment panel is the LOINC panel option if a full prenatal panel is intended"
+          "omop_concept_id": "3048529",
+          "reason": "Outpatient clinic test (poliklinikka) could be a whole-blood POC TnT test"
+        },
+        {
+          "omop_concept_id": "1469858",
+          "reason": "Outpatient clinic test could be a rapid immunoassay"
         }
       ]
+    },
+    {
+      "row_id": 4317,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Pt-Adrenokortikotropiini-koe, lyhyt (short ACTH/Synacthen stimulation test) orders a serum/plasma total cortisol panel post corticotropin, and the candidate list does not contain Cortisol post corticotropin panel - Serum or Plasma (only Cortisol.free, 17-Hydroxyprogesterone, Cortisol+17-OHP, or CRH panels)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4318,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct and LongName S -Prokalsitoniini ; [Mass/volume] bcs UNIT ug/l and values 0.06-3.05 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4319,
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct and LongName S -Prokalsitoniini ; [Mass/volume] bcs values 1.4-69.5 and ref range [,0.05] fitting ug/l ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4320,
+      "omop_concept_id": "3021337",
+      "omop_concept_name": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin I.cardiac bcs tni and LongName S -Troponiini I ; [Mass/volume] bcs BELOW 82% (>=50% numeric cutoff) and standard reporting ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit, numeric deciles or reference range are present to verify mass/volume"
+        }
+      ]
+    },
+    {
+      "row_id": 4321,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and LongName S -Troponiini T ; [Mass/volume] bcs UNIT ng/l, values 40-383 and ref range [0,40] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4322,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt and LongName S -Troponiini T ; [Mass/volume] bcs ref range [0,40] fitting ng/l and BELOW 98% ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; [Mass/volume] is inferred from reference range [0,40] and BELOW 98%"
+        }
+      ]
+    },
+    {
+      "row_id": 4323,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT miu/l and values 0.57-3.6 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4324,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.61-3.5 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4325,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.33-2.9 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4326,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs UNIT u/l (values 0.46-3.74 show mU/l was meant) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT is recorded as u/l while deciles 0.46-3.74 indicate mU/l (likely unit typo)"
+        }
+      ]
+    },
+    {
+      "row_id": 4327,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tsh and LongName S -Tyreotropiini ; [Units/volume] bcs ref range [0.4,4] fitting mU/l and BELOW 57% ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No unit or numeric deciles present; [Units/volume] is inferred from reference range [0.4,4]"
+        }
+      ]
+    },
+    {
+      "row_id": 4328,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT miu/l and values 0.62-3.51 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4329,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.7-4 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4330,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "troponiini does not specify Troponin I or Troponin T and states no specimen; although UNIT ng/l, deciles 7-46 and ref range [0,15] strongly resemble high-sensitivity Troponin T, no generic Troponin concept is in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4331,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "troponiini does not specify Troponin I or Troponin T and states no specimen; although ref range [0,15] resembles high-sensitivity Troponin T, no generic Troponin concept is in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 4332,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs UNIT ng/l and values 7-88 ; in Serum or Plasma bcs no specimen stated in code, ref range [0,14] fits serum/plasma rather than whole blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,14] ng/l and deciles down to 7 ng/l fit high-sensitivity TnT, though the code does not state high sensitivity"
+        }
+      ]
+    },
+    {
+      "row_id": 4333,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs troponiinit ; [Mass/volume] bcs ref range [0,14] fitting ng/l and BELOW 80% ; in Serum or Plasma bcs no specimen stated in code, ref range [0,14] fits serum/plasma",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769783",
+          "reason": "Reference range [0,14] ng/l fits high-sensitivity TnT, though the code does not state high sensitivity"
+        }
+      ]
+    },
+    {
+      "row_id": 4334,
+      "omop_concept_id": "40759999",
+      "omop_concept_name": "TCRB gene+TCRD gene+TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TCRB+TCRD+TCRG gene rearrangements bcs tcr and LongName Ts-T-solureseptorigeenit (plural) ; [Presence] bcs qualitative N[25] and no numeric values ; in Blood or Tissue bcs prefix ts- ; by Molecular genetics method bcs suffix -d (DNA test)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966516",
+          "reason": "Code Ts-TCR-D does not specify whether TCRD is included alongside TCRB and TCRG, though 3966516 is a panel rather than a [Presence] observation"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Generic T-cell receptor gene rearrangement [Presence] concept without enumerating B/D/G is not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 4335,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs UNIT mu/l and values 0.47-3.4 ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023399",
+          "reason": "No specimen prefix in code, though Serum or Plasma is overwhelmingly standard over Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4336,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini ; [Units/volume] bcs ref range [0.27,4.2] fitting mU/l ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023399",
+          "reason": "No specimen prefix in code and no unit/values present"
+        }
+      ]
+    },
+    {
+      "row_id": 4337,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs tyreotropiini(tsh) ; [Units/volume] bcs UNIT mu/l and values 0.56-3.6 ; in Serum or Plasma bcs no specimen stated in code, Serum or Plasma is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023399",
+          "reason": "No specimen prefix in code, though Serum or Plasma is standard over Blood"
+        }
+      ]
+    },
+    {
+      "row_id": 4338,
+      "omop_concept_id": "42870560",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Cord blood",
+      "reasoning": "Thyrotropin bcs tsh and LongName uS-Tyreotropiini ; [Units/volume] bcs UNIT mu/l and neonatal values 3.6-17 ; in Cord blood bcs prefix us- (Umbilical blood serum)",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "Mapped 38 of 39 rows in group 94, leaving only `s-äitiysneuvoloideninfektioseulontapaketti` (row 4288) unmapped because the candidate pool lacked a prenatal HIV/HBV/syphilis infection screening panel in serum (offering only Hep B+C, TORCH, or an out-of-target STI immunoassay panel). Several rows lacked a specimen prefix (`(alv)huumeseulonta6a`, `huumeseulonta(kval)`, `keliakiatutkimus,seulonta`, `äitiysneuvoloidenseulontatutkimus`), where SNOMED screening concepts avoided inventing a specimen not stated in the code. For `u-bakteerit,virtsatieinfektionseulonta`, `u-leukosyytit,virtsatieinfektionseulonta`, and the `u-seulonta,<analyte>` series, method-free LOINC concepts were chosen over `by Automated count` and `by Test strip` to avoid adding unstated methods, with `pos_neg_p` (>=80% POS+NEG) confirming `[Presence]` even where ordinal 1-4 dipstick grades produced numeric deciles. One data quirk stood out: `u-kemseul` with `UNIT = form` (row 4294) mixes specific gravity, pH, and ordinal dipstick values under a panel code."
+  "reflection": "Mapped 56 of 60 rows in group 94, covering cyclosporine (`b-cya`, `b-syklosporiinia`), ACTH (`p-acth`, `p-adrenokortikotropiini`), procalcitonin (`p-pct`, `p-prokalsitoniini`, `s-pct`), calcitonin (`fs-ct`), troponin I and T (`b-tnt`, `b-tnt-o`, `p-tni`, `p-tnt`, `s-tni`, `s-tnt`, `troponiinit`, `omap-troponiinit`, `poliklinikkatroponiinit`), TSH (`p-tsh`, `s-tsh`, `tyreotropiini`, `us-tsh`), and TCR gene rearrangements (`b-tcr-d`, `ts-tcr-d`). Four rows were left unmapped due to candidate gaps or underspecified names: `pt-acth-r1` (`4317`, short corticotropin stimulation test measuring total cortisol) because the candidate pool lacked `Cortisol post corticotropin panel - Serum or Plasma` (returning only free cortisol, 17-OHP, Cortisol+17-OHP, and CRH panels), and the three bare `troponiini` rows (`4288`, `4330`, `4331`) because the codes omit I vs T and no generic `Troponin [Mass/volume]` concept was in the candidate pool (even though `[0,15]` ng/l in `4330`-`4331` resembles hs-TnT). Other notable observations: `b-tnt-o` (`4284`-`4285`) was quantitative despite `-O` based on `value_missing_p 0.4` and `BELOW 86%`; `fs-ct` (`4286`-`4287`) had a spurious suffix decode (`Confirmation, confirmatory test` from `-ct`) and lacked a `--fasting` calcitonin candidate; `s-tsh` (`4326`) had `UNIT u/l` contradicted by deciles `0.46-3.74` indicating `mU/l`; and `p-tnt`/`p-troponiinit`/`troponiinit` (`4301`-`4302`, `4305`-`4306`, `4332`-`4333`) had `[0,14]`/`[0,15]` ng/l reference ranges typical of hs-TnT (`40769783`) without stating high sensitivity in the code."
 }

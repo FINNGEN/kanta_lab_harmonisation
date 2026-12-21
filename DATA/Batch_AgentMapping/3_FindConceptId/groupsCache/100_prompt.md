@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,249 +142,46 @@ Here is group 100.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3027923 | C peptide [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 25,620 |
-| 3032836 | C peptide [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | nmol/L | 1.000 | 0 |
-| 40759040 | C peptide [Moles/volume] in Serum or Plasma --post meal | LOINC | TRUE | nmol/L | 1.000 | 0 |
-| 1092199 | Hyaline casts [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 0 |
-| 3965193 | Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 4091134 | Pure tone audiometry | SNOMED | TRUE |  | 1.000 | 459,010 |
-| 3965179 | Scopulariopsis brevicaulis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3017354 | Segmented neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 18,073,290 |
-| 3004248 | Sex hormone binding globulin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 843,460 |
-| 3018851 | Theophylline [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
-| 3001686 | Cold agglutinin [Titer] in Serum or Plasma | LOINC | TRUE | 1 | 0.968 | 14,620 |
-| 1091300 | Yersinia enterocolitica DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.964 | 0 |
-| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 0.963 | 361,155,380 |
-| 40759039 | C peptide [Mass/volume] in Serum or Plasma --post meal | LOINC | TRUE | ug/L | 0.962 | 0 |
-| 3964758 | Microsporum canis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.961 | 0 |
-| 3035364 | C peptide [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | ug/L | 0.956 | 15,970 |
-| 3965981 | Microsporum ferrugineum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 0 |
-| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.948 | 0 |
-| 3050126 | Yersinia sp DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 87,540 |
-| 3010084 | C peptide [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.944 | 510,920 |
-| 3965477 | Pathologic casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.940 | 0 |
-| 3026531 | Cold agglutinin [Titer] in Serum or Plasma by Agglutination | LOINC | TRUE | 1 | 0.936 | 12,240 |
-| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.930 | 0 |
-| 1091454 | Yersinia pseudotuberculosis complex DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
-| 36659861 | C peptide [Mass/volume] in Serum or Plasma --1 hour post meal | LOINC | TRUE | ug/L | 0.928 | 0 |
-| 3049479 | C peptide [Moles/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | nmol/L | 0.928 | 0 |
-| 3048845 | C peptide [Moles/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | nmol/L | 0.926 | 0 |
-| 36660342 | C peptide [Mass/volume] in Serum or Plasma --2 hours post meal | LOINC | TRUE | ug/L | 0.926 | 0 |
-| 3049810 | C peptide [Moles/volume] in Serum or Plasma --1 minute post dose glucose | LOINC | TRUE | nmol/L | 0.923 | 0 |
-| 3053233 | C peptide [Moles/volume] in Serum or Plasma --10 minutes post dose glucose | LOINC | TRUE | nmol/L | 0.921 | 0 |
-| 36660548 | C peptide [Mass/volume] in Serum or Plasma --5 hours post meal | LOINC | TRUE | ug/L | 0.921 | 0 |
-| 3016072 | Theophylline [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.921 | 396,380 |
-| 3010473 | Theophylline [Moles/volume] in Serum or Plasma --trough | LOINC | TRUE | umol/L | 0.921 | 0 |
-| 36659733 | C peptide [Mass/volume] in Serum or Plasma --3 hours post meal | LOINC | TRUE | ug/L | 0.921 | 0 |
-| 3011099 | Sex hormone binding globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.918 | 151,630 |
-| 3022005 | Segmented neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.918 | 680,130 |
-| 1469831 | Hyaline casts [#/volume] in Urine sediment by Automated count | LOINC | TRUE | 10*6/L | 0.917 | 0 |
-| 3050769 | C peptide [Moles/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | nmol/L | 0.913 | 0 |
-| 3012501 | Base excess in Blood by calculation | LOINC | TRUE | mmol/L | 0.909 | 2,510,070 |
-| 37020818 | Yersinia enterocolitica DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.908 | 10,630 |
-| 3030808 | C peptide [Moles/volume] in Serum or Plasma --6th specimen | LOINC | TRUE | nmol/L | 0.907 | 0 |
-| 3009928 | Theophylline [Moles/volume] in Serum or Plasma --peak | LOINC | TRUE | umol/L | 0.906 | 0 |
-| 3030981 | Hyaline casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.905 | 813,770 |
-| 3030298 | C peptide [Moles/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | nmol/L | 0.905 | 0 |
-| 1616423 | Base deficit in Central venous blood | LOINC | TRUE | % | 0.904 | 0 |
-| 3029605 | C peptide [Moles/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | nmol/L | 0.904 | 0 |
-| 3011089 | Cold agglutinin [Titer] in Serum or Plasma by Cord RBC agglutination | LOINC | TRUE | 1 | 0.903 | 0 |
-| 36306016 | Hyaline casts [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.903 | 78,630 |
-| 36305153 | Scedosporium apiospermum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.902 | 0 |
-| 3030208 | C peptide [Moles/volume] in Serum or Plasma --7th specimen | LOINC | TRUE | nmol/L | 0.902 | 0 |
-| 3029593 | C peptide [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | nmol/L | 0.902 | 0 |
-| 4017913 | Cold agglutinin titer | SNOMED | TRUE |  | 0.901 | 93,670 |
-| 3029438 | Yersinia pestis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.900 | 0 |
-| 3010554 | Cold agglutinin [Titer] in Serum or Plasma by Adult RBC Agglutination | LOINC | TRUE | 1 | 0.900 | 0 |
-| 4030916 | Base excess | SNOMED | TRUE |  | 0.896 | 0 |
-| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.895 | 1,963,280 |
-| 21492226 | Cold agglutinin [Titer] in Serum by 4 deg C incubation --1 hour post incubation | LOINC | TRUE | 1 | 0.895 | 0 |
-| 1091218 | Scedosporium sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.894 | 0 |
-| 36304480 | Scedosporium prolificans DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
-| 3012608 | Segmented neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.890 | 7,427,620 |
-| 646220 | Cold agglutinin [Measurement] in Serum | LOINC | FALSE |  | 0.890 | 0 |
-| 1091817 | Yersinia enterocolitica DNA [Presence] in Specimen | LOINC | TRUE |  | 0.888 | 0 |
-| 3052060 | C peptide [Moles/volume] in Serum or Plasma --5 minutes pre dose glucose | LOINC | TRUE | nmol/L | 0.887 | 0 |
-| 21492225 | Cold agglutinin [Titer] in Serum by 22 degree C incubation --1 hour post incubation | LOINC | TRUE | 1 | 0.887 | 0 |
-| 43055193 | Pathologic casts [Presence] in Urine by Automated | LOINC | TRUE |  | 0.885 | 14,660 |
-| 21492227 | Cold agglutinin [Titer] in Serum by 4 deg C incubation --24 hour post incubation | LOINC | TRUE | 1 | 0.880 | 0 |
-| 21492224 | Cold agglutinin [Titer] in Serum by 37 degree C incubation --1 hour post incubation | LOINC | TRUE | 1 | 0.879 | 0 |
-| 36303856 | Scedosporium apiospermum DNA [Presence] in Isolate by NAA with probe detection | LOINC | TRUE |  | 0.878 | 0 |
-| 3964624 | Trichophyton schoenleinii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.876 | 0 |
-| 3965975 | Dermatophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.876 | 0 |
-| 3043759 | Theophylline [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.874 | 0 |
-| 21493470 | Yersinia enterocolitica DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.873 | 69,620 |
-| 3965648 | Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.869 | 0 |
-| 3965696 | Yersinia enterocolitica DNA [Presence] in Wound by NAA with probe detection | LOINC | TRUE |  | 0.868 | 0 |
-| 3021800 | Base deficit in Blood | LOINC | TRUE | mmol/L | 0.868 | 391,650 |
-| 1091162 | Fungus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.868 | 0 |
-| 44813260 | Base excess measurement | SNOMED | TRUE |  | 0.867 | 136,570 |
-| 36304195 | Scedosporium prolificans DNA [Presence] in Isolate by NAA with probe detection | LOINC | TRUE |  | 0.867 | 0 |
-| 1092052 | Cladosporium sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.866 | 0 |
-| 36306190 | Scedosporium apiospermum DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.865 | 0 |
-| 3965492 | Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.865 | 0 |
-| 3966334 | Trichophyton quinckeanum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.864 | 0 |
-| 21494222 | Theophylline free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.864 | 0 |
-| 42529404 | Yersinia enterocolitica [Presence] in Specimen by Culture | LOINC | TRUE |  | 0.864 | 0 |
-| 3966223 | Trichophyton eriotrephon DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.863 | 0 |
-| 3022780 | Almecillin [Susceptibility] | LOINC | TRUE |  | 0.863 | 0 |
-| 3965727 | Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.862 | 0 |
-| 3033218 | Yersinia pestis DNA [Presence] in Isolate by NAA with probe detection | LOINC | TRUE |  | 0.861 | 0 |
-| 1091485 | Nakaseomyces nivariensis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.861 | 0 |
-| 3028108 | Segmented neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.859 | 10,781,090 |
-| 40768055 | Sex hormone binding globulin [Moles/volume] in Serum or Plasma --pre or post XXX challenge | LOINC | TRUE | nmol/L | 0.857 | 0 |
-| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.856 | 18,074,310 |
-| 1091481 | Hyaline casts [Presence] in Urine sediment | LOINC | TRUE |  | 0.856 | 0 |
-| 3016091 | Mezlocillin [Susceptibility] | LOINC | TRUE |  | 0.856 | 9,350 |
-| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.855 | 0 |
-| 1988296 | Hyaline-granular casts [#/volume] in Urine sediment by Computer assisted method | LOINC | TRUE | 10*6/L | 0.854 | 0 |
-| 3042033 | Yersinia sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.853 | 0 |
-| 3003396 | Base excess in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.853 | 25,185,360 |
-| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.853 | 1,178,870 |
-| 4090967 | Low dose dexamethasone suppression test | SNOMED | TRUE |  | 0.849 | 0 |
-| 4091300 | Dexamethasone suppression test | SNOMED | TRUE |  | 0.849 | 1,510 |
-| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.848 | 24,690 |
-| 648453 | Theophylline [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.848 | 0 |
-| 3021421 | Base excess standard in Arterial blood by calculation | LOINC | TRUE | mmol/L | 0.847 | 142,410 |
-| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.847 | 0 |
-| 3037285 | Segmented neutrophils/cells in Bone marrow | LOINC | TRUE | % | 0.846 | 22,720 |
-| 3043722 | Hyaline casts [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.845 | 6,848,910 |
-| 43055507 | Theophylline [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.845 | 0 |
-| 21492663 | Yersinia enterocolitica recN gene [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.845 | 54,340 |
-| 3965977 | Trichophyton equinum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.844 | 0 |
-| 3030913 | Segmented neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.843 | 14,850 |
-| 3030924 | Segmented neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.843 | 0 |
-| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.842 | 0 |
-| 3003129 | Base excess in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.842 | 420,320 |
-| 3012234 | Amdinocillin [Susceptibility] | LOINC | TRUE |  | 0.841 | 0 |
-| 3965391 | Trichophyton erinacei DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.840 | 0 |
-| 3026613 | Base excess standard in Capillary blood by calculation | LOINC | TRUE | mmol/L | 0.839 | 34,070 |
-| 3033834 | Cefmenoxime [Susceptibility] | LOINC | TRUE |  | 0.838 | 0 |
-| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.836 | 275,340 |
-| 3009403 | Ampicillin [Susceptibility] | LOINC | TRUE |  | 0.835 | 1,371,460 |
-| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.835 | 18,125,380 |
-| 3025195 | Pivampicillin [Susceptibility] | LOINC | TRUE |  | 0.834 | 0 |
-| 1260070 | Yersinia enterocolitica biotype [Presence] in Stool | LOINC | TRUE |  | 0.834 | 0 |
-| 3034838 | Amoxicillin [Susceptibility] | LOINC | TRUE |  | 0.833 | 58,660 |
-| 3009072 | Theophylline [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.833 | 23,770 |
-| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.832 | 282,512,310 |
-| 3012622 | Cloxacillin [Susceptibility] | LOINC | TRUE |  | 0.831 | 0 |
-| 3048435 | Yersinia pestis Ab [Presence] in Specimen | LOINC | TRUE |  | 0.831 | 0 |
-| 3036566 | Thyroxine binding globulin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.828 | 0 |
-| 3033954 | Theophylline [Mass/volume] in Serum or Plasma by Screen method | LOINC | TRUE | mg/L | 0.828 | 0 |
-| 3038144 | Cefotiam [Susceptibility] | LOINC | TRUE |  | 0.827 | 0 |
-| 40758862 | Cefotiam hexetil [Susceptibility] | LOINC | TRUE |  | 0.827 | 0 |
-| 3046561 | Hyaline casts [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.825 | 1,335,990 |
-| 4091301 | High dose dexamethasone suppression test | SNOMED | TRUE |  | 0.825 | 0 |
-| 3010329 | Base excess standard in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.824 | 0 |
-| 1091227 | Hyaline casts [#/area] in Urine by Computer assisted method | LOINC | TRUE | /[HPF] | 0.823 | 0 |
-| 3033308 | Hyaline casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.822 | 710,990 |
-| 647683 | Hyaline casts [Measurement] in Urine sediment | LOINC | FALSE |  | 0.822 | 0 |
-| 3001873 | Granular casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.821 | 407,740 |
-| 1092319 | Casts [Presence] in Urine sediment | LOINC | TRUE |  | 0.820 | 0 |
-| 3004559 | Base deficit in Venous blood | LOINC | TRUE | mmol/L | 0.818 | 232,970 |
-| 3038106 | Epithelial casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.817 | 83,140 |
-| 1260126 | Yersinia enterocolitica O:5 Ab [Presence] in Stool | LOINC | TRUE |  | 0.814 | 0 |
-| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.813 | 11,134,140 |
-| 3040917 | Yersinia enterocolitica Ab [Presence] in Serum | LOINC | TRUE |  | 0.813 | 0 |
-| 3025468 | Yersinia sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.811 | 9,020 |
-| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.811 | 5,390,340 |
-| 1259933 | Yersinia enterocolitica O:9 Ab [Presence] in Stool | LOINC | TRUE |  | 0.810 | 0 |
-| 3027073 | Fine Granular Casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.810 | 27,200 |
-| 3045769 | Mixed cellular casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.809 | 32,960 |
-| 3032431 | Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.807 | 66,480 |
-| 3006206 | Coarse Granular Casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.806 | 36,980 |
-| 4079014 | Pure tone audiometry using attention raising techniques | SNOMED | TRUE |  | 0.801 | 0 |
-| 1091602 | Human papilloma virus DNA [Presence] in Specimen | LOINC | TRUE |  | 0.800 | 0 |
-| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.797 | 39,847,170 |
-| 3017446 | Testosterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.797 | 67,010 |
-| 37020875 | Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.794 | 0 |
-| 42868547 | Human papilloma virus 16 and 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.789 | 5,960 |
-| 3017921 | Human papilloma virus 16+18 Ag [Presence] in Specimen | LOINC | TRUE |  | 0.785 | 4,340 |
-| 42868681 | Estrogen [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.784 | 0 |
-| 36305393 | Pure tone threshold audiometry panel | LOINC | TRUE |  | 0.782 | 0 |
-| 46236082 | Human papilloma virus 16 and 18 and 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Interpretation] in Specimen | LOINC | TRUE |  | 0.781 | 14,550 |
-| 1617200 | Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA [Presence] in Genital specimen by Probe with signal amplification | LOINC | TRUE |  | 0.780 | 0 |
-| 46236083 | Human papilloma virus 16 and 18 and 31+33+35+39+45+51+52+56+58+59+66+68 DNA - Specimen | LOINC | TRUE |  | 0.778 | 1,880 |
-| 3025283 | Somatotropin binding protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.778 | 0 |
-| 1091119 | Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+68 DNA [Presence] in Cervix by Molecular genetics method | LOINC | TRUE |  | 0.777 | 0 |
-| 3022608 | Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+68+70 DNA [Presence] in Tissue by Probe | LOINC | TRUE |  | 0.776 | 0 |
-| 37169086 | SHBG (sex hormone binding globulin) molar concentration in serum | SNOMED | TRUE |  | 0.772 | 0 |
-| 3020924 | Thyroxine binding globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.771 | 29,680 |
-| 4281085 | Red cell distribution width determination | SNOMED | TRUE |  | 0.766 | 59,584,140 |
-| 37175322 | SHBG (sex hormone binding globulin) molar concentration in plasma | SNOMED | TRUE |  | 0.761 | 0 |
-| 4091729 | Automated pure tone audiometry | SNOMED | TRUE |  | 0.757 | 0 |
-| 4069408 | Basic pure tone audiometry, air and bone | SNOMED | TRUE |  | 0.754 | 0 |
-| 1761861 | Pure tone bone conduction threshold audiometry panel | LOINC | TRUE |  | 0.751 | 0 |
-| 4091581 | Short tetracosactrin test | SNOMED | TRUE |  | 0.747 | 0 |
-| 3050032 | Hemoglobin distribution width [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.731 | 2,795,540 |
-| 4239190 | Autopsy review, consultation and report | SNOMED | TRUE |  | 0.730 | 0 |
-| 4202350 | Basic comprehensive audiometry testing | SNOMED | TRUE |  | 0.727 | 0 |
-| 4081506 | Ascending/descending threshold audiometry | SNOMED | TRUE |  | 0.722 | 0 |
-| 4071702 | Audiometric test | SNOMED | TRUE |  | 0.721 | 511,750 |
-| 4091727 | Air conduction pure tone audiometry, manual with ear phones | SNOMED | TRUE |  | 0.720 | 0 |
-| 44805651 | Cortisol measurement after overnight dexamethasone | SNOMED | TRUE |  | 0.673 | 0 |
-| 44790248 | Adrenal suppression test | SNOMED | TRUE |  | 0.660 | 0 |
-| 4007168 | Dexamethasone measurement | SNOMED | TRUE |  | 0.659 | 2,320 |
-| 4313003 | Autopsy review for teaching | SNOMED | TRUE |  | 0.656 | 0 |
-| 4263852 | Autopsy review for conference | SNOMED | TRUE |  | 0.654 | 0 |
-| 4091428 | Hydrocortisone suppression test | SNOMED | TRUE |  | 0.640 | 0 |
-| 35610613 | Short synacthen test cortisol level at 30 minutes | SNOMED | TRUE |  | 0.623 | 0 |
-| 4178439 | Suppression test | SNOMED | TRUE |  | 0.621 | 0 |
-| 3045178 | Pathology report final diagnosis | LOINC | TRUE |  | 0.615 | 247,690 |
-| 3002256 | Pathology report gross observation | LOINC | TRUE |  | 0.595 | 57,870 |
-| 3034072 | Total metabolism [Mass] 24 hour | LOINC | TRUE |  | 0.588 | 0 |
-| 21493634 | Activity metabolic rate/Standard resting metabolic rate [Relative Energy/Time] adjusted for age+sex+race+BMI 1 minute mean Estimated | LOINC | TRUE |  | 0.586 | 0 |
-| 3007597 | Pathology report gross observation Narrative | LOINC | TRUE |  | 0.586 | 2,926,940 |
-| 21493637 | Estimated metabolic rate/Predicted RMR [Relative energy/Time] | LOINC | TRUE |  | 0.586 | 0 |
-| 3025891 | Pathology report final diagnosis Narrative | LOINC | TRUE |  | 0.581 | 16,562,420 |
-| 40768792 | Brain Pathology biopsy report | LOINC | TRUE |  | 0.580 | 0 |
-| 21493625 | Estimated activity metabolic rate/Standard RMR [Relative energy/Time] | LOINC | TRUE |  | 0.577 | 0 |
-| 21493628 | Measured Activity metabolic rate/Measured RMR [Relative energy/Time] | LOINC | TRUE |  | 0.573 | 0 |
-| 21493629 | Estimated Activity metabolic rate/Measured RMR [Relative energy/Time] | LOINC | TRUE |  | 0.572 | 0 |
-| 40762528 | Pathologist review of results | LOINC | TRUE |  | 0.570 | 430,610 |
-| 21493639 | Measured Activity metabolic rate/Predicted RMR [Relative energy/Time] | LOINC | TRUE |  | 0.568 | 0 |
-| 647602 | Craniocaudal length by Autopsy | LOINC | FALSE |  | 0.567 | 0 |
-| 21493624 | Measured activity metabolic rate/Standard RMR [Relative energy/Time] | LOINC | TRUE |  | 0.566 | 0 |
-| 21493633 | Measured Activity metabolic rate/Population RMR [Relative energy/Time] | LOINC | TRUE |  | 0.559 | 0 |
-| 21493638 | Reported Activity metabolic rate/Predicted RMR [Relative energy/Time] | LOINC | TRUE |  | 0.559 | 0 |
+| 3011173 | Microscopic observation [Identifier] in Tissue by Hematoxylin and eosin stain | LOINC | TRUE |  | 0.918 | 49,040 |
+| 3036910 | Microscopic observation [Identifier] in Tissue by Trichrome stain | LOINC | TRUE |  | 0.902 | 0 |
+| 3006864 | Microscopic observation [Identifier] in Tissue by Tetrachrome stain | LOINC | TRUE |  | 0.899 | 0 |
+| 3014979 | Microscopic observation [Identifier] in Tissue by Wet preparation | LOINC | TRUE |  | 0.896 | 0 |
+| 3021269 | Microscopic observation [Identifier] in Tissue by Other stain | LOINC | TRUE |  | 0.896 | 0 |
+| 3001977 | Microscopic observation [Identifier] in Tissue by Hematoxylin-eosin-Mayers progressive stain | LOINC | TRUE |  | 0.895 | 0 |
+| 3024198 | Microscopic observation [Identifier] in Tissue by Giemsa stain | LOINC | TRUE |  | 0.891 | 0 |
+| 3017281 | Microscopic observation [Identifier] in Tissue by Electron microscopy thin sectiion | LOINC | TRUE |  | 0.887 | 0 |
+| 1091136 | Microscopic observation [Identifier] in Specimen | LOINC | TRUE |  | 0.887 | 0 |
+| 3026439 | Microscopic observation [Identifier] in Tissue by Cyto stain | LOINC | TRUE |  | 0.887 | 0 |
+| 37399605 | Cytology laboratory test | SNOMED | TRUE |  | 0.769 | 0 |
+| 3043090 | Cervical AndOr vaginal cytology study | LOINC | TRUE |  | 0.714 | 140,080 |
+| 37399125 | Cytogenetic study | SNOMED | TRUE |  | 0.694 | 0 |
+| 4023405 | Cytologic test | SNOMED | TRUE |  | 0.674 | 16,939,250 |
+| 4056556 | Cytology examination - general | SNOMED | TRUE |  | 0.669 | 21,920 |
+| 3010908 | Cytology study comment Cervical or vaginal smear or scraping Cyto stain | LOINC | TRUE |  | 0.664 | 2,174,100 |
+| 4107184 | Cytopathology interpretation | SNOMED | TRUE |  | 0.632 | 0 |
+| 3028736 | Colposcopy study | LOINC | TRUE |  | 0.604 | 0 |
+| 3049361 | Cytology report of Specimen Cyto stain | LOINC | TRUE |  | 0.597 | 154,730 |
+| 4275183 | Examination of cells | SNOMED | TRUE |  | 0.596 | 0 |
+| 3032321 | Pathology report addendum in Specimen Narrative | LOINC | TRUE |  | 0.578 | 4,460 |
+| 36770601 | Appendix | Cancer Modifier | TRUE |  | 0.530 | 0 |
+| 46236269 | Additional documentation | LOINC | TRUE |  | 0.525 | 0 |
+| 4097896 | Correction study | SNOMED | TRUE |  | 0.510 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4505 | -microsporumaudouiniinho |  |  | 697 | 626 | 100% | name | 100 |  |  | N[70] |  |  |  |  |  | Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection |
-| 4506 | -microsporumcanis/ferrugineumnho |  |  | 692 | 621 | 100% | name | 100 |  |  | N[57] |  |  |  |  |  | Microsporum canis and Microsporum ferrugineum DNA [Presence] in Specimen by NAA with probe detection |
-| 4507 | -scopulariopsisbrevicaulisnho |  |  | 502 | 457 | 100% | name | 100 |  |  | N[33] |  |  |  |  |  | Scopulariopsis brevicaulis DNA [Presence] in Specimen by NAA with probe detection |
-| 4508 | b-be | mmol/l | mmol/l | 36182 | 9297 | 98% | name+unit+values | 1.76 | [-5.1, -3, -1.5, -0.4, 0.6, 1.6, 2.8, 4.4, 7.1] | AF[-3,3] AM[-3,3] MF[-3,3] MM[-3,3] | A[16908] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Blood |  | Base excess in Blood |
-| 4509 | b-be |  |  | 657 | 509 | 2% | name | 100 |  | AF[-3,3] AM[-3,3] MM[-3,3] |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Blood |  | Base excess in Blood |
-| 4510 | e-redcelldistributionwidth | % | % | 5372 | 2061 | 100% | name+unit+values | 0 | [12.6, 13, 13, 13.3, 13.9, 14, 14.6, 15, 16.7] | AF[,15] | N[3907];A[1465] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4511 | fp-c-pept | nmol/l | nmol/l | 3321 | 1885 | 82% | name+unit+values | 0.66 | [0.29, 0.46, 0.58, 0.7, 0.83, 0.97, 1.12, 1.37, 1.78] | AF[0.37,1.47] AM[0.37,1.47] | N[442];A[765];L[12];H[26] |  | fP-C-peptidi, proinsuliinin |  | Fasting plasma |  | C peptide [Moles/volume] in Serum or Plasma --fasting |
-| 4512 | fp-c-pept |  |  | 728 | 581 | 18% | name+values | 24.59 | [0.25, 0.4, 0.53, 0.69, 0.83, 1, 1.3, 1.5, 2] | AF[0.37,1.47] AM[0.37,1.47] | N[11];A[296] | BELOW 10% | fP-C-peptidi, proinsuliinin |  | Fasting plasma |  | C peptide [Moles/volume] in Serum or Plasma --fasting |
-| 4513 | fs-c-pept | nmol/l | nmol/l | 15731 | 6715 | 95% | name+unit+values | 0.01 | [0.24, 0.406, 0.54, 0.67, 0.79, 0.93, 1.12, 1.39, 1.905] | AF[0.26,1.72] AM[0.26,1.72] MF[0.26,1.72] MM[0.26,1.72] | N[5158];A[2948];L[693];H[806] |  | fS-C-peptidi, proinsuliinin |  | Fasting serum |  | C peptide [Moles/volume] in Serum or Plasma --fasting |
-| 4514 | fs-c-pept |  |  | 873 | 704 | 5% | name | 100 |  | AF[0.2,1] AM[0.2,1] MF[0.26,1.72] MM[0.26,1.72] | N[315];A[344];L[57] | BELOW 45% | fS-C-peptidi, proinsuliinin |  | Fasting serum |  | C peptide [Moles/volume] in Serum or Plasma --fasting |
-| 4515 | l-liuskatumaisetneutrofiilit | % | % | 1558 | 476 | 100% | name+unit+values | 0 | [12, 25, 35, 42, 47, 54, 61, 69, 78] | AM[40,75] | A[765] |  |  |  | Leukocyte |  | Segmented neutrophils/Leukocytes in Blood |
-| 4516 | mecillinam |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  | Mecillinam [Susceptibility] |
-| 4517 | mesillin |  |  | 709 | 356 | 100% | name | 100 |  |  |  |  |  |  |  |  | Mecillinam [Susceptibility] |
-| 4518 | metabolinenikä |  |  | 4000 | 3943 | 100% | name+values | 3.3 | [35, 40, 45, 50, 53, 57, 61, 64, 69] |  | N[1759];H[2215] | ABOVE <1%, BELOW 2% |  |  |  |  | Metabolic age [Time] |
-| 4519 | muuhpvtyyppikuin16/18 |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[67] | POS 10%, NEG 90% |  |  |  |  | Human papillomavirus high risk other than 16 and 18 DNA [Presence] in Specimen |
-| 4520 | p-c-pept | nmol/l | nmol/l | 1625 | 793 | 77% | name+unit+values | 0 | [0.39, 0.63, 0.83, 1.1, 1.4, 1.7, 2.25, 2.8, 3.8] | AF[0.3,0.8] AM[0.3,0.8] | N[12];A[12] |  |  | C-peptidi, proinsuliinin; C-peptidi | Plasma |  | C peptide [Moles/volume] in Serum or Plasma |
-| 4521 | p-c-pepta | nmol/l | nmol/l | 2173 | 1610 | 93% | name+unit+values | 0.83 | [0.58, 0.8, 1.02, 1.23, 1.43, 1.7, 1.99, 2.4, 3.11] | AF[0.7,1.6] AM[0.7,1.6] | N[144];A[975];L[26];H[102] |  | P -C-peptidi, proinsuliinin, aterianjälkeinen |  | Plasma |  | C peptide [Moles/volume] in Serum or Plasma --post meal |
-| 4522 | p-shbg | nmol/l | nmol/l | 791 | 465 | 51% | name+unit+values | 0 | [18, 23, 27, 30, 34, 38, 43, 51, 64] | AM[18,54] | N[17];A[160] |  |  | Sukupuolihormoneja sitova globuliini | Plasma |  | Sex hormone binding globulin [Moles/volume] in Serum or Plasma |
-| 4523 | p-shbg |  |  | 771 | 423 | 49% | name+values | 4.15 | [17, 22, 26, 31, 35, 41, 47, 56, 71] | AF[32,128] AM[21,77] | A[245] |  |  | Sukupuolihormoneja sitova globuliini | Plasma |  | Sex hormone binding globulin [Moles/volume] in Serum or Plasma |
-| 4524 | patologisetlieriöt |  |  | 508 | 307 | 100% | name | 100 |  |  | N[96] | POS 95% |  |  |  |  | Pathologic casts [Presence] in Urine sediment |
-| 4525 | pt-dxm-r1 |  |  | 6485 | 5002 | 99% | name | 99.8 |  |  | N[158] |  | Pt-Deksametasoni-koe, lyhyt |  | Patient |  | Short dexamethasone suppression test |
-| 4526 | pt-obd-1 |  |  | 1721 | 1663 | 100% | name | 100 |  |  | N[332];A[16];AA[55] |  | Pt-Obduktio, aikuinen |  | Patient |  | Autopsy report |
-| 4527 | redcelldistributionwidth | % | % | 3647 | 3268 | 99% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 13, 14, 14] | AF[,15] AM[,14] | N[3311] |  |  |  |  |  | Erythrocyte distribution width [Ratio] in Red Blood Cells |
-| 4528 | s-kyhemag |  |  | 877 | 724 | 83% | name | 100 |  | AF[,16] | N[160];A[71];H[68] | NEG 44%, ABOVE 16%, BELOW 33% | S -Kylmähemagglutiniinit |  | Serum |  | Cold agglutinin [Titer] in Serum |
-| 4529 | s-shbg | nmol/l | nmol/l | 33706 | 18032 | 98% | name+unit+values | 0 | [17, 21, 25, 29, 33, 38, 44, 52, 65] | AF[26,128] AM[18,71] | N[10671];A[2163];L[1893];LL[16];H[1414] |  | S -Sukupuolihormoneja sitova globuliini |  | Serum |  | Sex hormone binding globulin [Moles/volume] in Serum or Plasma |
-| 4530 | s-shbg |  |  | 755 | 542 | 2% | name | 100 |  | AM[11,48] | N[12];L[7] |  | S -Sukupuolihormoneja sitova globuliini |  | Serum |  | Sex hormone binding globulin [Moles/volume] in Serum or Plasma |
-| 4531 | s-sukupuolihormonejasitovaglobuliini | nmol/l | nmol/l | 569 | 377 | 90% | name+unit+values | 0 | [16, 21, 26, 30, 33, 37, 43, 50, 65] | AF[26,110] AM[15,48] | N[280];A[37];L[18];H[55] |  |  |  | Serum |  | Sex hormone binding globulin [Moles/volume] in Serum or Plasma |
-| 4532 | s-teofy | umol/l | umol/l | 621 | 346 | 77% | name+unit+values | 0 | [20, 28, 34, 40, 45, 52, 58, 69, 84] | AF[25,100] AM[25,100] | N[96];A[200];L[30];H[6] |  | S -Teofylliini |  | Serum |  | Theophylline [Moles/volume] in Serum or Plasma |
-| 4533 | u-hyaliinilieriöt | e6/l | e6/l | 742 | 437 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.1, 0.1, 0.3, 0.7] |  | N[361];A[18];H[27] |  |  |  | Urine |  | Hyaline casts [#/volume] in Urine |
-| 4534 | yersinia |  |  | 1278 | 1026 | 100% | name | 100 |  |  | N[391];A[7] | NEG 99% |  |  |  |  | Yersinia sp [Presence] in Specimen |
-| 4535 | yersiniabakteerinho |  |  | 579 | 557 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  | Yersinia sp DNA [Presence] in Specimen by NAA with probe detection |
-| 4536 | zb-be | mmol/l | mmol/l | 4875 | 687 | 88% | name+unit+values | 0 | [-4.1, -2.6, -1.6, -0.8, -0.1, 0.8, 1.7, 2.9, 4.9] | AF[-2.5,2.5] AM[-2.5,2.5] | A[1795] |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Central blood |  | Base excess in Central venous blood |
-| 4537 | zb-be |  |  | 695 | 120 | 12% | name | 100 |  |  |  |  |  | Beryllium; aBE-emäsylimäärä; vBE-emäsylimäärä; cBE-emäsylimäärä | Central blood |  | Base excess in Central venous blood |
-| 4538 | äänesaudio |  |  | 2795 | 2573 | 100% | name | 100 |  |  |  |  |  |  |  |  | Pure tone audiometry |
+| 4531 | -lisäma1 |  |  | 427 | 417 | 100% | name | 100 |  |  | N[246] |  |  |  |  |  |  |
+| 4532 | lisälaus |  |  | 148 | 129 | 100% | name | 100 |  |  |  |  |  |  |  |  | Addendum Note |
+| 4533 | lisäpyyntö |  |  | 1898 | 1615 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4534 | lisätutkim |  |  | 179 | 166 | 100% | name | 100 |  |  | N[6];A[58] |  |  |  |  |  |  |
+| 4535 | lisäv2 |  |  | 168 | 147 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4536 | lisävast |  |  | 15264 | 11276 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4537 | lisävast2 |  |  | 542 | 517 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4538 | lisävast3 |  |  | 105 | 102 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4539 | pt-lisäla2 |  |  | 1136 | 1062 | 100% | name | 100 |  |  | N[194];A[37];AA[719] |  |  |  | Patient |  | Addendum Note |
+| 4540 | pt-lisäla3 |  |  | 162 | 162 | 100% | name | 100 |  |  | N[20];A[6];AA[114] |  |  |  | Patient |  | Addendum Note |
+| 4541 | pt-lisälau |  |  | 13570 | 10648 | 100% | name | 100 |  |  | N[2565];A[245];AA[5071] |  |  |  | Patient |  | Addendum Note |
+| 4542 | pt-lisäsyt |  |  | 2729 | 2228 | 100% | name | 100 |  |  | N[105];AA[30] |  |  |  | Patient |  | Cytology study |
+| 4543 | ts-lisähis |  |  | 608 | 589 | 100% | name | 100 |  |  | N[134];AA[195] |  |  |  | Tissue |  | Microscopic observation [Identifier] in Tissue by Histology |
 

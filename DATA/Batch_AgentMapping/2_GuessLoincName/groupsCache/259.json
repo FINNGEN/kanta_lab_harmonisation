@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "row_id": 11136,
+      "loinc_name_guess": "Kappa and Lambda light chains panel - 24 hour Urine"
+    },
+    {
+      "row_id": 11137,
+      "loinc_name_guess": "Kappa light chains [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 11138,
+      "loinc_name_guess": "Kappa light chains [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 11139,
+      "loinc_name_guess": "Kappa light chains [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 11140,
+      "loinc_name_guess": "Lambda light chains [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 11141,
+      "loinc_name_guess": "Lambda light chains [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 11142,
+      "loinc_name_guess": "Lambda light chains [Mass/time] in 24 hour Urine"
+    },
+    {
+      "row_id": 11143,
+      "loinc_name_guess": "Kappa light chains/Lambda light chains [Mass Ratio]"
+    },
+    {
+      "row_id": 11144,
+      "loinc_name_guess": "Kappa and Lambda light chains.free panel - Serum"
+    },
+    {
+      "row_id": 11145,
+      "loinc_name_guess": "Kappa and Lambda light chains.free panel - Serum"
+    },
+    {
+      "row_id": 11146,
+      "loinc_name_guess": "Kappa light chains.free index [Ratio] in Cerebral spinal fluid and Serum"
+    },
+    {
+      "row_id": 11147,
+      "loinc_name_guess": "Kappa and Lambda light chains.free panel - Serum"
+    },
+    {
+      "row_id": 11148,
+      "loinc_name_guess": "Kappa light chains.free [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 11149,
+      "loinc_name_guess": "Kappa light chains.free [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 11150,
+      "loinc_name_guess": "Lambda light chains.free [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 11151,
+      "loinc_name_guess": "Lambda light chains.free [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 11152,
+      "loinc_name_guess": "Kappa light chains.free [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 11153,
+      "loinc_name_guess": "Lambda light chains.free [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 11154,
+      "loinc_name_guess": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum"
+    },
+    {
+      "row_id": 11155,
+      "loinc_name_guess": "Kappa light chains [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 11156,
+      "loinc_name_guess": "Kappa light chains/Lambda light chains [Mass Ratio] in Serum"
+    },
+    {
+      "row_id": 11157,
+      "loinc_name_guess": "Kappa light chains/Lambda light chains [Mass Ratio] in Serum"
+    },
+    {
+      "row_id": 11158,
+      "loinc_name_guess": "Lambda light chains [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 11159,
+      "loinc_name_guess": "Kappa and Lambda light chains.free panel - Serum"
+    },
+    {
+      "row_id": 11160,
+      "loinc_name_guess": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum"
+    },
+    {
+      "row_id": 11161,
+      "loinc_name_guess": "Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum"
+    },
+    {
+      "row_id": 11162,
+      "loinc_name_guess": "Kappa and Lambda light chains.free panel - Serum"
+    },
+    {
+      "row_id": 11163,
+      "loinc_name_guess": "Kappa light chains.free [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 11164,
+      "loinc_name_guess": "Kappa light chains/Lambda light chains [Mass Ratio] in Serum"
+    },
+    {
+      "row_id": 11165,
+      "loinc_name_guess": "Lambda light chains.free [Mass/volume] in Serum"
+    },
+    {
+      "row_id": 11166,
+      "loinc_name_guess": "Kappa and Lambda light chains.free panel - Serum"
+    },
+    {
+      "row_id": 11167,
+      "loinc_name_guess": "Kappa and Lambda light chains.free panel - Serum"
+    },
+    {
+      "row_id": 11168,
+      "loinc_name_guess": "Kappa light chains [Mass/volume] in Urine"
+    },
+    {
+      "row_id": 11169,
+      "loinc_name_guess": "Lambda light chains [Mass/volume] in Urine"
+    }
+  ],
+  "reflection": "This group covers immunoglobulin light chain (kappa, lambda, and kappa/lambda ratio) assays in 24-hour urine, spot urine, CSF, and serum. Key gotchas and ambiguities: (1) Several local long names omit 'vapaat' (free), e.g., `s-immunoglobuliini,kevyetketjut,k`, `k/l`, and `kappa-lambda-suhde` (rows 11155-11158, 11164), even though their deciles and `n` match serum free light chain assays; following the rule to only state qualifiers present in the code yields total light chain LOINC names, whereas clinically these are very likely free light chains. (2) Truncated names (`s-immunoglobuliini,kevyetketjut,vapaat,kappa-` in row 11160 and `kappa-lambdasu` in row 11164) required careful reading alongside `UNIT` (`ratio`) and deciles. (3) Row 11143 lacks both a specimen and 'vapaat', and row 11146 (`Li-IgLcK-I`) represents the CSF/serum free kappa index, where exact LOINC phrasing varies. (4) For `du-iglck`/`du-iglcl` (rows 11139, 11142) and `u-iglck`/`u-iglcl` (rows 11168, 11169), high `BELOW` percentages with missing units confirm censored quantitative concentration/rate results rather than qualitative tests."
+}

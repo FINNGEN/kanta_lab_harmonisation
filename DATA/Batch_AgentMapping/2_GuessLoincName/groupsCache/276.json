@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "row_id": 11919,
+      "loinc_name_guess": "Bacteria identified in Blood by NAA with probe detection"
+    },
+    {
+      "row_id": 11920,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 11921,
+      "loinc_name_guess": "Microscopic observation [Identifier] in Specimen by Gram stain"
+    },
+    {
+      "row_id": 11922,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 11923,
+      "loinc_name_guess": "C reactive protein [Mass/volume] in Blood"
+    },
+    {
+      "row_id": 11924,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 11925,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11926,
+      "loinc_name_guess": "Potassium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 11927,
+      "loinc_name_guess": "Calcium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11928,
+      "loinc_name_guess": "Lactate [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 11929,
+      "loinc_name_guess": "Lactate [Moles/volume] in Cerebral spinal fluid"
+    },
+    {
+      "row_id": 11930,
+      "loinc_name_guess": ""
+    },
+    {
+      "row_id": 11931,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11932,
+      "loinc_name_guess": "Sodium [Moles/volume] in Blood"
+    },
+    {
+      "row_id": 11933,
+      "loinc_name_guess": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose"
+    },
+    {
+      "row_id": 11934,
+      "loinc_name_guess": "Potassium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11935,
+      "loinc_name_guess": "Sodium [Moles/volume] in Serum or Plasma"
+    },
+    {
+      "row_id": 11936,
+      "loinc_name_guess": "Lactate [Moles/volume] in Pleural fluid"
+    },
+    {
+      "row_id": 11937,
+      "loinc_name_guess": "Bacteria [Presence] in Urine by Automated count"
+    },
+    {
+      "row_id": 11938,
+      "loinc_name_guess": "Casts [#/volume] in Urine by Automated count"
+    }
+  ],
+  "reflection": "This group consists mainly of locally named subtests (`osatutk`), stat/POC tests (`päivystystutkimus`, `pikatutkimus`), and analyzer-specific urine flow cytometry codes (`uf1000`), none of which matched the national LongName table. Key ambiguities: (1) `kalium,pikatutkimus` (11925) and `natrium,pikatutkimus` (11931) lack both a specimen prefix and a unit, making it uncertain whether the POC analyzer ran on whole blood (`Blood`) or plasma (`Serum or Plasma`); similarly `crp,pikaquikread` (11922) and `crppikatutkimusoma` (11923) lack a specimen prefix (though POC QuikRead CRP in Finland is typically capillary/whole blood, and `crppikatutkimusoma` shows censoring at 5 mg/l). (2) `fp-gluk0,osatutk.` (11924) combines fasting plasma (`fp-`) with an OGTT baseline timepoint (`0`), creating ambiguity between `--fasting` and `--pre dose glucose` / `--baseline`. (3) `likvorivaraputki` (11930) is an administrative/spare-tube collection label with no analyte and was left empty. (4) `bakteeri,värjäys(sisältyytutkimukseen3491)` (11921) has no specimen in its name and references an internal national code number (3491, bacterial culture), so resolving referenced numeric codes in `TEST_NAME` would help narrow the specimen."
+}

@@ -2,637 +2,433 @@
   "rows": [
     {
       "row_id": 1,
-      "omop_concept_id": "3044242",
-      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
-      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 5.3-13 ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (23392) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 2,
-      "omop_concept_id": "3044242",
-      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
-      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 5.1-13 ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (48390) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 3,
-      "omop_concept_id": "3023044",
-      "omop_concept_name": "Glucose [Moles/volume] in Peritoneal fluid",
-      "reasoning": "Glucose bcs gluk and LongName As-Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 4.7-11.5 ; in Peritoneal fluid bcs as- prefix (ascitic fluid)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8119) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4,
-      "omop_concept_id": "3020491",
-      "omop_concept_name": "Glucose [Moles/volume] in Blood",
-      "reasoning": "Glucose bcs gluk and LongName B -Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 4.9-11.8 ; in Blood bcs b- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8316) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 97%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 5,
-      "omop_concept_id": "3020491",
-      "omop_concept_name": "Glucose [Moles/volume] in Blood",
-      "reasoning": "Glucose bcs gluk and LongName B -Glukoosi ; [Moles/volume] bcs values 5.1-13.4 in mmol/l range ; in Blood bcs b- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8595) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 6,
-      "omop_concept_id": "3020491",
-      "omop_concept_name": "Glucose [Moles/volume] in Blood",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.3-11.9 ; in Blood bcs b- prefix ; no method chosen bcs -vt (vieritutkimus/POCT) does not specify automated test strip or capillary blood",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "43055143",
-          "reason": "-vt indicates point-of-care testing, which may be by automated test strip"
-        },
-        {
-          "omop_concept_id": "3001501",
-          "reason": "-vt point-of-care glucose is often measured on capillary blood by glucometer, though code states b- (Blood)"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8627) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 98%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 7,
-      "omop_concept_id": "3040151",
-      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
-      "reasoning": "Glucose bcs gluk and LongName cB-Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 4.8-12.7 ; in Capillary blood bcs cb- prefix ; no method stated in code",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8628) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 8,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs fp- prefix (fasting) and gluk / LongName fP-Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 5-7.9 ; in Serum or Plasma bcs fp- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8633) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite pos_neg_p (NEG 78%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 9,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs fp- prefix and gluk / LongName fP-Glukoosi ; [Moles/volume] bcs values 5.1-9 and ref range AM[4,6] contradicting erroneous nmol/l unit at 0% share ; in Serum or Plasma bcs fp- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8634) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 97%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 10,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs fp- prefix and gluk / LongName fP-Glukoosi ; [Moles/volume] bcs ref ranges 4.2-6 fitting mmol/l ; in Serum or Plasma bcs fp- prefix (plasma)",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8635) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (POS 3%, NEG 94%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 11,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs fp- prefix and gluk ; [Moles/volume] bcs values 5.6-10.4 and ref range [,6.1] in mmol/l ; in Serum or Plasma bcs fp- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8636) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 97%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 12,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs fp- prefix and gluk ; [Moles/volume] bcs values 4.8-9.3 and ref range [,6.1] in mmol/l ; in Serum or Plasma bcs fp- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8637) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 97%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 13,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs fp- prefix and gluk ; [Moles/volume] bcs UNIT mmol/l and values 5-10.8 ; in Serum or Plasma bcs fp- prefix (plasma)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "The local suffix -sn is not decoded in the national table"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8638) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 97%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 14,
-      "omop_concept_id": "3007821",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.6-6.5 ; in Serum or Plasma bcs fp- prefix (plasma) ; --baseline bcs trailing 0 in fp-gluk0",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3018251",
-          "reason": "fp-gluk0 could be plain fasting plasma glucose if 0 is not an OGTT baseline timepoint"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8639) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 97%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 15,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs fp- prefix and glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 5.1-8.3 ; in Serum or Plasma bcs fp- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8640) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 97%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 16,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs fp- prefix and glukos ; [Moles/volume] bcs UNIT mmol/l and values 4.8-8 ; in Serum or Plasma bcs fp- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8641) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 97%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 17,
-      "omop_concept_id": "3007821",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.4-7.2 ; in Serum or Plasma bcs fp- prefix (plasma) ; --baseline bcs r0h (rasitus 0h)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8653) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 18,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs fs- prefix and gluk / LongName fS-Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 4.8-6.7 ; in Serum or Plasma bcs fs- prefix (serum)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8656) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (POS 4%, NEG 95%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 19,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs fs- prefix and glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 4.9-6.5 ; in Serum or Plasma bcs fs- prefix (serum)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8657) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (POS <1%, NEG 98%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 20,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs glukbel (glukosbelastning) ; [Moles/volume] bcs UNIT mmol/l and values 4.8-10.2 ; in Serum or Plasma bcs -vp (venous plasma) and routine OGTT ; --2 hours post dose glucose bcs ref ranges AF[0,8.6] AM[0,7.7] matching 2h OGTT cutoffs",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013826",
-          "reason": "Code glukbel-vp does not explicitly write 2h in the string"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8658) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 98%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 21,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 5-7.1 ; in Serum or Plasma bcs no specimen stated in code, ref range [4,6.1] fits routine plasma/serum glucose",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3006893",
-          "reason": "No specimen prefix is stated in glukoosi"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8659) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (POS <1%, NEG 98%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 22,
-      "omop_concept_id": "3007821",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.7-6.7 ; in Serum or Plasma bcs no specimen stated in code, routine OGTT specimen ; --baseline bcs r0-n (rasitus 0)",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8665) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (POS 13%, NEG 85%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 23,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.8-9.8 ; in Serum or Plasma bcs no specimen stated in code, routine OGTT specimen ; --2 hours post dose glucose bcs r2h (rasitus 2h)",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8666) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 95%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 24,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "glukrvalm (glukoosirasituksen valmistelu) appears to be a patient preparation or administrative code rather than a reported result, and no untimed Glucose tolerance panel exists in the candidates",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8667) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (POS 26%, NEG 72%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
       "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 25,
-      "omop_concept_id": "3020044",
-      "omop_concept_name": "Glucose [Moles/volume] in Cerebral spinal fluid",
-      "reasoning": "Glucose bcs gluk and LongName Li-Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 2.9-4.8 ; in Cerebral spinal fluid bcs li- prefix (likvori)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8668) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 96%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 26,
-      "omop_concept_id": "3020044",
-      "omop_concept_name": "Glucose [Moles/volume] in Cerebral spinal fluid",
-      "reasoning": "Glucose bcs gluk and LongName Li-Glukoosi ; [Moles/volume] bcs values 3-4.9 and ref range [2.2,4.2] in mmol/l ; in Cerebral spinal fluid bcs li- prefix (likvori)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8669) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite pos_neg_p (NEG 67%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 27,
-      "omop_concept_id": "3007821",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
-      "reasoning": "Glucose bcs glu ; [Moles/volume] bcs UNIT mmol/l and values 4.4-6.7 ; in Serum or Plasma bcs p- prefix (plasma) ; --baseline bcs /0",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8670) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 93%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 28,
-      "omop_concept_id": "3015024",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
-      "reasoning": "Glucose bcs glu ; [Moles/volume] bcs UNIT mmol/l and values 5.2-9.7 ; in Serum or Plasma bcs p- prefix (plasma) ; --1 hour post dose glucose bcs /1h and ref range AF[,10]",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8671) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 29,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs glu ; [Moles/volume] bcs UNIT mmol/l and values 4.5-11 ; in Serum or Plasma bcs p- prefix (plasma) ; --2 hours post dose glucose bcs /2h and ref ranges AF[,8.6] AM[,7.8]",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8672) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 30,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluc ; [Moles/volume] bcs UNIT mmol/l and values 5.7-10.5 ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8673) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 31,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluc ; [Moles/volume] bcs ref range [4,6] in mmol/l ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8674) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 32,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk and LongName P -Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 5.1-10.8 ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8675) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 33,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk and LongName P -Glukoosi ; [Moles/volume] bcs ref range [4.2,6] in mmol/l ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "medium",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8676) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 34,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.6-14.5 ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8677) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 35,
-      "omop_concept_id": "3007821",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.5-6.7 ; in Serum or Plasma bcs p- prefix (plasma) ; --baseline bcs -0h",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8678) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 36,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.8-10 ; in Serum or Plasma bcs p- prefix (plasma) ; --2 hours post dose glucose bcs -2h and ref range [,7.8]",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8679) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 37,
-      "omop_concept_id": "3012413",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post meal",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 6.1-19.4 ; in Serum or Plasma bcs p- prefix (plasma) ; --2 hours post meal bcs -a2 (aterianjalkeinen 2h)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013826",
-          "reason": "If -a2 does not denote 2 hours post meal"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8680) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 38,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 3.8-6.6 with 99.92% numeric values overriding -o suffix ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8681) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 39,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.7-13.5 ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Suffix -po (e.g. point-of-care, poliklinikka, or per os) is not decoded in the national table"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8682) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 40,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.6-16.4 ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Local suffix -sn is not decoded in the national table"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8692) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (POS 1%, NEG 97%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 41,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs Finnish routine plasma chemistry uses mmol/l ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "No unit, values, or reference range, and local suffix -sn is unknown"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8693) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 42,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs values 5-15.9 and ref ranges [4.2,6.3] contradicting placeholder UNIT 1 ; in Serum or Plasma bcs p- prefix (plasma) ; no Serum or Plasma glucometer concept in candidates for -vt",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001501",
-          "reason": "-vt indicates point-of-care testing, often performed on capillary blood by glucometer though code states p-"
-        },
-        {
-          "omop_concept_id": "43055143",
-          "reason": "-vt indicates point-of-care testing, possibly by automated test strip on blood"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8818) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 43,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.5-9.7 ; in Serum or Plasma bcs p- prefix (plasma) ; no Serum or Plasma glucometer concept in candidates for -vt",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001501",
-          "reason": "-vt indicates point-of-care testing, often performed on capillary blood by glucometer though code states p-"
-        },
-        {
-          "omop_concept_id": "43055143",
-          "reason": "-vt indicates point-of-care testing, possibly by automated test strip on blood"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8819) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (POS <1%, NEG 99%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 44,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.6-8.6 ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8821) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 98%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 45,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.8-10 ; in Serum or Plasma bcs p- prefix (plasma) ; --2 hours post dose glucose bcs 120 (minutes)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8822) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 98%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 46,
-      "omop_concept_id": "3015024",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.6-10.2 ; in Serum or Plasma bcs p- prefix (plasma) ; --1 hour post dose glucose bcs 60 (minutes)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8824) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (POS 9%, NEG 91%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 47,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.4-11.8 ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8826) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 48,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 5.1-10.9 ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8828) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 99%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 49,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.9-13.1 ; in Serum or Plasma bcs p- prefix (plasma) ; no Serum or Plasma glucometer concept in candidates for poc",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001501",
-          "reason": "poc indicates point-of-care testing, often on capillary blood by glucometer though code states p-"
-        },
-        {
-          "omop_concept_id": "43055143",
-          "reason": "poc indicates point-of-care testing, possibly by automated test strip on blood"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8830) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 50,
-      "omop_concept_id": "3007821",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.5-6.2 ; in Serum or Plasma bcs p- prefix (plasma) ; --baseline bcs r0h (rasitus 0h)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8831) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 100%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 51,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.6-10.5 ; in Serum or Plasma bcs p- prefix (plasma) ; --2 hours post dose glucose bcs r2h (rasitus 2h)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8832) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified despite qualitative pos_neg_p (NEG 100%); candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 52,
-      "omop_concept_id": "3036257",
-      "omop_concept_name": "Glucose [Moles/volume] in Peritoneal dialysis fluid",
-      "reasoning": "Glucose bcs gluk and LongName Pd-Glukoosi ; [Moles/volume] bcs UNIT mmol/l and dialysate values 9.4-74.5 ; in Peritoneal dialysis fluid bcs pd- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME is an undecoded numeric code (8836) with no LongName, analyte_meaning, UNIT, values, or loinc_name_guess, so the analyte cannot be identified; candidate list only contains PL-7, PL-12, LW, B, and I antibodies.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 53,
-      "omop_concept_id": "3036782",
-      "omop_concept_name": "Glucose [Moles/volume] in Pleural fluid",
-      "reasoning": "Glucose bcs gluk and LongName Pf-Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 3.5-9.4 ; in Pleural fluid bcs pf- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 54,
-      "omop_concept_id": "3036782",
-      "omop_concept_name": "Glucose [Moles/volume] in Pleural fluid",
-      "reasoning": "Glucose bcs gluk and LongName Pf-Glukoosi ; [Moles/volume] bcs values 3.1-9.5 in mmol/l range ; in Pleural fluid bcs pf- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 55,
-      "omop_concept_id": "3007821",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.4-6.5 ; in Serum or Plasma bcs pt- prefix used for OGTT timepoint measured in plasma/serum ; --baseline bcs -0h",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 56,
-      "omop_concept_id": "3015024",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 5.2-10.4 ; in Serum or Plasma bcs pt- prefix used for OGTT timepoint measured in plasma/serum ; --1 hour post dose glucose bcs -1h",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 57,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs gluk ; [Moles/volume] bcs UNIT mmol/l and values 4.5-9.8 ; in Serum or Plasma bcs pt- prefix used for OGTT timepoint measured in plasma/serum ; --2 hours post dose glucose bcs -2h",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 58,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "pt-gluk-sd has an undecodable suffix -sd and no untimed Glucose tolerance panel exists in the candidates",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 59,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "pt-glukr1p has an ambiguous suffix r1p (duration/gestational status unclear) and no untimed or 1-hour Glucose tolerance panel exists in the candidates",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 60,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "pt-glukr1v has an ambiguous suffix r1v (duration/gestational status unclear) and no untimed or 1-hour Glucose tolerance panel exists in the candidates",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 61,
-      "omop_concept_id": "43054914",
-      "omop_concept_name": "Glucose tolerance 2 hours panel - Serum or Plasma",
-      "reasoning": "Glucose tolerance 2 hours panel bcs pt-glukr2h (glukoosirasitus 2h) with 100% missing values ; in Serum or Plasma bcs standard OGTT specimen",
+      "omop_concept_id": "3030635",
+      "omop_concept_name": "PL-7 Ab [Presence] in Serum",
+      "reasoning": "PL-7 Ab bcs TEST_NAME is pl-7 (autoantibody anti-PL-7, ignoring spurious prefix_meaning Placenta) ; [Presence] bcs pos_neg_p is POS 2%, NEG 87% (89% qualitative) and value_missing_p is 100 ; in Serum bcs no specimen stated in code and Serum is standard for PL-7 Ab candidates ; no method bcs TEST_NAME does not state a method",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "21492888",
-          "reason": "Could be gestational 2-hour OGTT panel if ordered specifically for pregnancy screening"
+          "omop_concept_id": "40759863",
+          "reason": "Anti-PL-7 autoantibodies are often tested as part of a myositis immunoblot panel, though TEST_NAME pl-7 does not state the method."
         }
       ]
-    },
-    {
-      "row_id": 62,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs gluk and LongName U -Glukoosi ; [Presence] bcs value_missing_p 92.98, pos_neg_p POS 5% NEG 71%, and ordinal 0-4 values ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 63,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs gluk ; [Presence] bcs -0 (-O qualitative), POS 9% NEG 27%, and ordinal dipstick values 0-3 (no molar urine glucose candidate exists) ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 64,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs gluk ; [Presence] bcs NEG 89% and 100% missing numeric values ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 65,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs gluk ; [Presence] bcs -o suffix, POS 9% NEG 90%, and 99.96% missing numeric values ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 66,
-      "omop_concept_id": "3020650",
-      "omop_concept_name": "Glucose [Presence] in Urine",
-      "reasoning": "Glucose bcs gluk ; [Presence] bcs -ov (-O qualitative), POS 6% NEG 94%, and 100% missing numeric values ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 67,
-      "omop_concept_id": "3043821",
-      "omop_concept_name": "Protein and Glucose panel - Urine by Test strip",
-      "reasoning": "Protein and Glucose panel bcs gluprot and 100% missing values ; in Urine bcs u- prefix ; by Test strip bcs only LOINC urine glucose+protein panel candidate",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 68,
-      "omop_concept_id": "3038515",
-      "omop_concept_name": "Glucose [Moles/volume] in Venous blood",
-      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs UNIT mmol/l and values 5.1-12 ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 69,
-      "omop_concept_id": "3038515",
-      "omop_concept_name": "Glucose [Moles/volume] in Venous blood",
-      "reasoning": "Glucose bcs gluk and analyte_meaning Glukoosi ; [Moles/volume] bcs values 5.3-11.8 and ref ranges AF[4,6] AM[4,6] in mmol/l ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
     }
   ],
-  "reflection": "Most of the 69 glucose rows mapped cleanly (65 mapped, 4 unmapped) using Finnish specimen prefixes (`ab-`, `as-`, `b-`, `cb-`, `fp-`, `fs-`, `li-`, `p-`, `pd-`, `pf-`, `u-`, `vb-`), OGTT timepoint suffixes (`0`/`0h`, `1h`/`60`, `2h`/`120`, `a2`), and molar values/reference ranges. Several data anomalies were resolved by the value distributions: `fp-gluk` with `nmol/l` (row 9) and `p-gluk-vt` with `1` (row 42) clearly represent `mmol/l` errors, while `p-gluk-o` (row 38) carries a `-o` qualitative suffix despite 99.92% quantitative `mmol/l` values. Two candidate gaps emerged: (1) there is no `Glucose [Moles/volume] in Serum or Plasma by Glucometer` or `Glucose [Moles/volume] in Blood by Glucometer` for the `-vt`/`poc` point-of-care codes (`b-gluk-vt`, `p-gluk-vt`, `p-glukpoc`), forcing fallback to the un-methoded specimen concepts; and (2) there is no generic untimed `Glucose tolerance panel - Serum or Plasma` (nor a 1-hour panel), leaving `glukrvalm` (likely a preparation code), `pt-gluk-sd`, `pt-glukr1p`, and `pt-glukr1v` unmapped."
+  "reflection": "Only row 53 (`pl-7`) could be mapped in this group (`3030635`, `PL-7 Ab [Presence] in Serum`), supported by `TEST_NAME` and `pos_neg_p` (`POS 2%, NEG 87%`), while ignoring the spurious `prefix_meaning` (`Placenta`) parsed from `pl-`. Rows 1 through 52 could not be mapped because their `TEST_NAME` values are bare 4- and 5-digit numeric codes (`23392`, `48390`, `8119`, `8316`, `8595`, `8627`–`8836`) with empty `LongName`, `analyte_meaning`, and `loinc_name_guess` columns; without a code-to-name lookup from Kuntaliitto or local laboratory catalogs, neither the earlier pass nor this step can identify their analytes, and the candidate pool contains only `pl-7`'s antibody neighbours. Upstream enrichment of numeric-only test codes with their national or local `LongName` is needed before semantic search or mapping can succeed on rows 1–52."
 }

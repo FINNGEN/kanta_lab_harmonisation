@@ -1,459 +1,495 @@
 {
   "rows": [
     {
-      "row_id": 1557,
-      "omop_concept_id": "3046519",
-      "omop_concept_name": "Ej Ab [Presence] in Serum",
-      "reasoning": "Ej Ab bcs ej-ab ; [Presence] bcs pos_neg_p NEG 100% ; in Serum bcs no specimen stated in code, Serum assumed as standard for autoantibodies",
+      "row_id": 1558,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code -eiaikaa (literally no time or garbled local entry) cannot be identified as a laboratory test and has no unit, values, or LongName.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1559,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb in b-ghbpika ; percentage/fraction implied bcs no mmol/mol HbA1c candidate exists and no unit is given ; in Blood bcs b- prefix",
       "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 1558,
-      "omop_concept_id": "3046209",
-      "omop_concept_name": "OJ Ab [Presence] in Serum",
-      "reasoning": "OJ Ab bcs oj-ab ; [Presence] bcs myositis autoantibodies are typically qualitative (no unit or values present) ; in Serum bcs no specimen stated in code, Serum assumed",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091390",
-          "reason": "No pos_neg_p or -O suffix is present, so a quantitative arbitrary-unit assay cannot be excluded"
-        }
-      ]
-    },
-    {
-      "row_id": 1559,
-      "omop_concept_id": "3022313",
-      "omop_concept_name": "Gas panel - Capillary blood",
-      "reasoning": "Gas panel bcs poc (point of care) + abr (acid-base/blood gas) and value_missing_p 100 with N[23517] ; Capillary blood bcs trailing c in pocabrc",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3019060",
-          "reason": "If ab in pocabrc denotes arterial blood rather than acid-base and c denotes something else"
-        },
-        {
-          "omop_concept_id": "4081838",
-          "reason": "SNOMED blood gas analysis avoids committing to capillary vs arterial blood when the abbreviation is uncertain"
-        }
-      ]
-    },
-    {
       "row_id": 1560,
-      "omop_concept_id": "3010493",
-      "omop_concept_name": "Viscosity of Serum",
-      "reasoning": "Viscosity bcs viskos. ; in Serum bcs no specimen stated in code, Serum is the most common clinical viscosity test",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3024316",
-          "reason": "Specimen is not stated in -viskos., so this could be plasma viscosity"
-        },
-        {
-          "omop_concept_id": "3028652",
-          "reason": "Specimen is not stated in -viskos., so this could be whole blood viscosity"
-        }
-      ]
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in b-hb-pika ; [Mass/volume] bcs value_deciles [96..150] fit g/L ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1561,
-      "omop_concept_id": "3006315",
-      "omop_concept_name": "Basophils [#/volume] in Blood",
-      "reasoning": "Basophils bcs ba ; [#/volume] bcs abs and UNIT e9/l and deciles 0.02-0.07 ; in Blood bcs b- prefix",
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in b-hb/pika ; [Mass/volume] bcs UNIT g/l and value_deciles [102..152] ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1562,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eos ; [#/volume] bcs abs and UNIT e9/l and ref range AF[0,0.5] ; in Blood bcs b- prefix",
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in b-hbpika ; [Mass/volume] bcs UNIT g/l and value_deciles [104..154] ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1563,
-      "omop_concept_id": "3019198",
-      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
-      "reasoning": "Lymphocytes bcs ly ; [#/volume] bcs abs and UNIT e9/l and deciles 1.01-2.99 ; in Blood bcs b- prefix",
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in b-leuk-pika ; [#/volume] bcs UNIT e9/l and value_deciles [4.9..13.7] ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1564,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs mo ; [#/volume] bcs abs and UNIT e9/l and deciles 0.37-0.91 ; in Blood bcs b- prefix",
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leu in b-leupika ; [#/volume] bcs UNIT e9/l and value_deciles [5.3..12.8] ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1565,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neu ; [#/volume] bcs abs and UNIT e9/l and deciles 1.9-6.2 ; in Blood bcs b- prefix",
+      "omop_concept_id": "3000285",
+      "omop_concept_name": "Sodium [Moles/volume] in Blood",
+      "reasoning": "Sodium bcs na in b-napika ; [Moles/volume] bcs UNIT mmol/l and value_deciles [130..143] ; in Blood bcs b- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1566,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neut ; [#/volume] bcs abs and UNIT e9/l and ref range [1.7,7] ; in Blood bcs b- prefix",
+      "omop_concept_id": "3036073",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.classic [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.classic bcs c-anca (cytoplasmic/classic ANCA) in c-ancapika ; [Presence] bcs pos_neg_p NEG 85% ; in Serum bcs no specimen stated in code, Serum is standard",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009628",
+          "reason": "General Neutrophil cytoplasmic Ab [Presence] in Serum if the rapid assay does not distinguish classic c-ANCA specificity."
+        }
+      ]
+    },
+    {
+      "row_id": 1567,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs be in cb-bepika ; [Moles/volume] bcs value_deciles [-4..12] and reference_ranges [-2.5,2.5] fit mmol/L ; in Capillary blood bcs cb- prefix ; by calculation bcs only calculated BE concepts exist in Capillary blood",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 1567,
-      "omop_concept_id": "3046519",
-      "omop_concept_name": "Ej Ab [Presence] in Serum",
-      "reasoning": "Ej Ab bcs ej-ab ; [Presence] bcs pos_neg_p NEG 91% ; in Serum bcs no specimen stated in code, Serum assumed",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
       "row_id": 1568,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code iga/prealb measures the IgA-to-prealbumin ratio (deciles 5-39, ref range <50); no candidate in the table represents an IgA/Prealbumin ratio",
-      "certainty": "",
+      "omop_concept_id": "3009343",
+      "omop_concept_name": "pH of Capillary blood",
+      "reasoning": "pH bcs ph in cb-phpika ; [pH] bcs value_deciles [7.36..7.48] and reference_ranges [7.35,7.45] ; of Capillary blood bcs cb- prefix",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1569,
-      "omop_concept_id": "3013247",
-      "omop_concept_name": "Albumin in CSF/Albumin in Serum or Plasma",
-      "reasoning": "Albumin in CSF/Albumin in Serum or Plasma bcs li-/s-alb ; mass ratio bcs UNIT mg/g and deciles 2.91-11.29",
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb in ghbpika ; IFCC protocol bcs UNIT mmol/mol is the IFCC HbA1c unit ; in Blood bcs no specimen stated in code, Blood is standard for HbA1c",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1570,
-      "omop_concept_id": "3046209",
-      "omop_concept_name": "OJ Ab [Presence] in Serum",
-      "reasoning": "OJ Ab bcs oj-ab ; [Presence] bcs pos_neg_p NEG 91% ; in Serum bcs no specimen stated in code, Serum assumed",
-      "certainty": "medium",
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hb-pika (prefix_meaning Hemoglobin is a misparse of the analyte) ; [Mass/volume] bcs UNIT g/l and value_deciles [98..153] ; in Blood bcs standard specimen for Hemoglobin though unstated in code",
+      "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1571,
-      "omop_concept_id": "1002224",
-      "omop_concept_name": "Polysomnography panel",
-      "reasoning": "Polysomnography panel bcs pt- (patient investigation) + polambs (ambulatory sleep polygraphy/polysomnography) and value_missing_p 100 with N[43]",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "pt-polambs likely refers to a limited ambulatory cardiorespiratory polygraphy rather than a full polysomnography panel"
-        }
-      ]
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hb-pika ; [Mass/volume] bcs value_deciles [95..155] fit g/L ; in Blood bcs standard specimen for Hemoglobin though unstated in code",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1572,
-      "omop_concept_id": "44786774",
-      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
-      "reasoning": "Adalimumab bcs adali and LongName S -Adalimumabi ; [Mass/volume] bcs UNIT mg/l and deciles 4.32-17.9 ; in Serum or Plasma bcs s- prefix",
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hbpika ; [Mass/volume] bcs UNIT g/l and value_deciles [105..157] ; in Blood bcs standard specimen for Hemoglobin though unstated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1573,
-      "omop_concept_id": "44786774",
-      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
-      "reasoning": "Adalimumab bcs adali and LongName S -Adalimumabi ; [Mass/volume] bcs deciles 3.3-17.84 match mg/L mass concentration ; in Serum or Plasma bcs s- prefix",
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hbpika ; [Mass/volume] bcs value_deciles [91..152] and reference_ranges [121,160]/[139,173] fit g/L ; in Blood bcs standard specimen for Hemoglobin though unstated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1574,
-      "omop_concept_id": "3046519",
-      "omop_concept_name": "Ej Ab [Presence] in Serum",
-      "reasoning": "Ej Ab bcs ejab ; [Presence] bcs -o suffix and value_missing_p 100 ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1575,
-      "omop_concept_id": "36304617",
-      "omop_concept_name": "Golimumab [Mass/volume] in Serum or Plasma by Immunoassay",
-      "reasoning": "Golimumab bcs golim and LongName S -Golimumabi ; [Mass/volume] bcs UNIT mg/l and deciles 0.5-4.2 ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs only LOINC candidate available",
+      "omop_concept_id": "3009542",
+      "omop_concept_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+      "reasoning": "Hematocrit bcs hema in hema-pika ; [Volume Fraction] bcs standard hematocrit property (no unit or values given) ; of Blood bcs unstated in code, Blood is standard ; by calculation bcs standard LOINC hematocrit method when rapid/POC vs centrifugation is unstated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Immunoassay method is not explicitly stated in s-golim, though no methodless LOINC candidate exists"
+          "omop_concept_id": "3019909",
+          "reason": "Hematocrit [Volume Fraction] of Blood by Centrifugation if hema-pika refers to a microhematocrit centrifuge rather than an automated/POC calculation."
+        }
+      ]
+    },
+    {
+      "row_id": 1575,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in k-pika ; [Moles/volume] bcs UNIT mmol/l and value_deciles [3.5..4.5] ; in Serum or Plasma bcs no specimen stated in code and reference_ranges AM[3.3,4.8] matches Finnish P-K",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235078",
+          "reason": "Potassium [Moles/volume] in Serum, Plasma or Blood if rapid test samples include both whole blood and plasma."
         },
         {
-          "omop_concept_id": "37161076",
-          "reason": "SNOMED concept has no method qualifier, though LOINC is preferred"
+          "omop_concept_id": "3005456",
+          "reason": "Potassium [Moles/volume] in Blood if k-pika is a whole-blood POC measurement."
         }
       ]
     },
     {
       "row_id": 1576,
-      "omop_concept_id": "40769532",
-      "omop_concept_name": "Skin Ab [Titer] in Serum",
-      "reasoning": "Skin Ab bcs ihoab (iho = skin, ab = antibodies) ; [Titer] bcs Finnish S-IhoAb IIF is typically reported as titer (no unit or values in extract) ; in Serum bcs s- prefix",
-      "certainty": "low",
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in kpika ; [Moles/volume] bcs UNIT mmol/l and value_deciles [3.5..4.5] ; in Serum or Plasma bcs no specimen stated in code and reference_ranges AF[3.3,4.8] matches Finnish P-K",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3046961",
-          "reason": "If S-IhoAb is reported qualitatively as positive/negative for epidermis antibodies"
+          "omop_concept_id": "46235078",
+          "reason": "Potassium [Moles/volume] in Serum, Plasma or Blood if rapid test samples include both whole blood and plasma."
         },
         {
-          "omop_concept_id": "40769531",
-          "reason": "If S-IhoAb reports the immunofluorescence staining pattern"
+          "omop_concept_id": "3005456",
+          "reason": "Potassium [Moles/volume] in Blood if kpika is a whole-blood POC measurement."
         }
       ]
     },
     {
       "row_id": 1577,
-      "omop_concept_id": "3046209",
-      "omop_concept_name": "OJ Ab [Presence] in Serum",
-      "reasoning": "OJ Ab bcs ojab ; [Presence] bcs -o suffix and value_missing_p 100 ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3047181",
+      "omop_concept_name": "Lactate [Moles/volume] in Blood",
+      "reasoning": "Lactate bcs lakt in laktpika ; [Moles/volume] bcs UNIT mmol/l and value_deciles [0.6..3] ; in Blood bcs pika indicates a rapid/POC test typically run on whole blood though specimen is unstated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014111",
+          "reason": "Lactate [Moles/volume] in Serum or Plasma if laktpika is performed on plasma rather than whole blood."
+        }
+      ]
     },
     {
       "row_id": 1578,
-      "omop_concept_id": "3030635",
-      "omop_concept_name": "PL-7 Ab [Presence] in Serum",
-      "reasoning": "PL-7 Ab bcs pl7ab ; [Presence] bcs -o suffix and pos_neg_p POS 3%, NEG 96% ; in Serum bcs s- prefix",
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in leuk-pika ; [#/volume] bcs UNIT e9/l and value_deciles [4.5..11.1] ; in Blood bcs e9/l and reference_ranges [3.4,8.2] identify blood leukocytes though specimen is unstated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1579,
-      "omop_concept_id": "21494115",
-      "omop_concept_name": "PM-SCL-75 Ab [Presence] in Serum by Line blot",
-      "reasoning": "PM-SCL-75 Ab bcs pm75ab ; [Presence] bcs trailing o and pos_neg_p POS 2%, NEG 97% ; in Serum bcs s- prefix ; by Line blot bcs only PM-SCL-75 Ab candidate without IgG specificity",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "43055558",
-          "reason": "Alternative immunoassay concept if IgG-specific"
-        },
-        {
-          "omop_concept_id": "3003810",
-          "reason": "No method qualifier, though lacks PM-SCL-75 subunit specificity"
-        }
-      ]
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in leuk-pika ; [#/volume] bcs value_deciles [4.8..12.2] fit 10*9/L ; in Blood bcs decile magnitude identifies blood leukocytes though specimen is unstated in code",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1580,
-      "omop_concept_id": "3052912",
-      "omop_concept_name": "Proteinase 3 IgG Ab [Units/volume] in Serum",
-      "reasoning": "Proteinase 3 IgG Ab bcs pr3abg ; [Units/volume] bcs ref range AF[,2] AM[,2] and pos_neg_p BELOW 98% ; in Serum bcs s- prefix",
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in leukpika ; [#/volume] bcs UNIT e9/l and value_deciles [4.9..12] ; in Blood bcs e9/l and reference_ranges [3.4,8.2] identify blood leukocytes though specimen is unstated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1581,
-      "omop_concept_id": "40760887",
-      "omop_concept_name": "Myeloperoxidase Ab and Proteinase 3 panel - Serum",
-      "reasoning": "Myeloperoxidase Ab and Proteinase 3 panel bcs vaskuab (vasculitis antibodies panel) and value_missing_p 100 with N[515] ; Serum bcs s- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "1175673",
-          "reason": "If the vasculitis panel specifically measures IgG class antibodies"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Finnish S-VaskuAb often also includes glomerular basement membrane Ab, which is absent from this panel candidate"
-        }
-      ]
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs leuk in leukpika ; [#/volume] bcs value_deciles [4.6..13.4] fit 10*9/L ; in Blood bcs decile magnitude identifies blood leukocytes though specimen is unstated in code",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1582,
-      "omop_concept_id": "36305075",
-      "omop_concept_name": "Vedolizumab [Mass/volume] in Serum or Plasma by Immunoassay",
-      "reasoning": "Vedolizumab bcs vedol and LongName S -Vedolitsumabi ; [Mass/volume] bcs UNIT mg/l and deciles 11-44 ; in Serum or Plasma bcs s- prefix ; by Immunoassay bcs only non-trough LOINC candidate available",
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in na-pika (prefix_meaning Nail is a misparse of the analyte) ; [Moles/volume] bcs UNIT mmol/l and value_deciles [134..144] ; in Serum or Plasma bcs no specimen stated in code and reference_ranges AF[137,144] matches Finnish P-Na",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Immunoassay method is not explicitly stated in s-vedol, though no methodless LOINC candidate exists"
+          "omop_concept_id": "46235784",
+          "reason": "Sodium [Moles/volume] in Serum, Plasma or Blood if rapid test samples include both whole blood and plasma."
+        },
+        {
+          "omop_concept_id": "3000285",
+          "reason": "Sodium [Moles/volume] in Blood if na-pika is a whole-blood POC measurement."
         }
       ]
     },
     {
       "row_id": 1583,
-      "omop_concept_id": "3016888",
-      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgG Ab bcs viseabg (transcription variant of vlseabg, Borrelia VlsE IgG Ab) ; [Units/volume] bcs deciles 13-175 and ref range <10 and value_missing_p 73.19 ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001463",
-          "reason": "Has target_unit 10*3.[arb'U]/L rather than 1, though adds unstated Immunoassay method"
-        },
-        {
-          "omop_concept_id": "1761598",
-          "reason": "Includes VlsE1 antigen specificity, though is not IgG-specific"
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code nakglupika is a rapid panel ordering Sodium, Potassium, and Glucose together; no candidate panel in the table includes Glucose alongside Sodium and Potassium (only Na+K or Electrolytes panels are present).",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 1584,
-      "omop_concept_id": "3008230",
-      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgM Ab bcs viseabm (transcription variant of vlseabm, Borrelia VlsE IgM Ab) ; [Units/volume] bcs deciles 8-73 and ref range <18 and value_missing_p 63.66 ; in Serum bcs s- prefix",
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in napika ; [Moles/volume] bcs UNIT mmol/l and value_deciles [133..143] ; in Serum or Plasma bcs no specimen stated in code and reference_ranges AF[137,144] matches Finnish P-Na",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3035695",
-          "reason": "Much higher record_count, though adds unstated Immunoassay method and has target_unit 1"
+          "omop_concept_id": "46235784",
+          "reason": "Sodium [Moles/volume] in Serum, Plasma or Blood if rapid test samples include both whole blood and plasma."
         },
         {
-          "omop_concept_id": "1761598",
-          "reason": "Includes VlsE1 antigen specificity, though is not IgM-specific"
+          "omop_concept_id": "3000285",
+          "reason": "Sodium [Moles/volume] in Blood if napika is a whole-blood POC measurement."
         }
       ]
     },
     {
       "row_id": 1585,
-      "omop_concept_id": "3016888",
-      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgG Ab bcs vlseabg ; [Units/volume] bcs UNIT au/ml and deciles 8-173 and ref range <10 ; in Serum bcs s- prefix",
+      "omop_concept_id": "3036588",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab.perinuclear bcs p-anca in p-ancapika (prefix_meaning Plasma is a misparse of perinuclear p-ANCA) ; [Presence] bcs pos_neg_p NEG 88% ; in Serum bcs no specimen stated in code, Serum is standard",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001463",
-          "reason": "Has target_unit 10*3.[arb'U]/L matching au/ml, though adds unstated Immunoassay method"
-        },
-        {
-          "omop_concept_id": "1761598",
-          "reason": "Includes VlsE1 antigen specificity, though is not IgG-specific"
-        }
-      ]
+      "alternatives": []
     },
     {
       "row_id": 1586,
-      "omop_concept_id": "3016888",
-      "omop_concept_name": "Borrelia burgdorferi IgG Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgG Ab bcs vlseabg ; [Units/volume] bcs deciles 8-156 and ref range <10 and ABOVE/BELOW cutoffs ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001463",
-          "reason": "Has target_unit 10*3.[arb'U]/L, though adds unstated Immunoassay method"
-        },
-        {
-          "omop_concept_id": "1761598",
-          "reason": "Includes VlsE1 antigen specificity, though is not IgG-specific"
-        }
-      ]
+      "omop_concept_id": "3018677",
+      "omop_concept_name": "aPTT in Platelet poor plasma by Coagulation assay",
+      "reasoning": "aPTT bcs aptaika (APTT time) in p-aptaika ; in Platelet poor plasma by Coagulation assay bcs p- prefix (Plasma) and UNIT s with value_deciles [32..47]",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1587,
-      "omop_concept_id": "3008230",
-      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgM Ab bcs vlseabm ; [Units/volume] bcs UNIT au/ml and deciles 7-66 and ref range <18 ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3035695",
-          "reason": "Much higher record_count, though adds unstated Immunoassay method"
-        },
-        {
-          "omop_concept_id": "1761598",
-          "reason": "Includes VlsE1 antigen specificity, though is not IgM-specific"
-        }
-      ]
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs k in p-kpika ; [Moles/volume] bcs UNIT mmol/l and value_deciles [3.4..4.6] ; in Serum or Plasma bcs p- prefix (Plasma) plus UNIT mmol/l",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1588,
-      "omop_concept_id": "3008230",
-      "omop_concept_name": "Borrelia burgdorferi IgM Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi IgM Ab bcs vlseabm ; [Units/volume] bcs deciles 7-76 and ref range <18 and ABOVE/BELOW cutoffs ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3035695",
-          "reason": "Much higher record_count, though adds unstated Immunoassay method"
-        },
-        {
-          "omop_concept_id": "1761598",
-          "reason": "Includes VlsE1 antigen specificity, though is not IgM-specific"
-        }
-      ]
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs na in p-napika ; [Moles/volume] bcs UNIT mmol/l and value_deciles [134..144] ; in Serum or Plasma bcs p- prefix (Plasma) plus UNIT mmol/l",
+      "certainty": "high",
+      "alternatives": []
     },
     {
       "row_id": 1589,
-      "omop_concept_id": "3024614",
-      "omop_concept_name": "Yersinia enterocolitica O:3 Ab [Titer] in Serum",
-      "reasoning": "Yersinia enterocolitica O:3 Ab bcs yer3ab ; [Titer] bcs ref range AF[,320] AM[,320] and pos_neg_p BELOW 98% ; in Serum bcs s- prefix",
+      "omop_concept_id": "3046279",
+      "omop_concept_name": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Procalcitonin bcs pct in p-pctpika ; [Mass/volume] bcs UNIT ug/l and value_deciles [0.06..2.1] ; in Serum or Plasma bcs p- prefix (Plasma) plus UNIT ug/l",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 1590,
-      "omop_concept_id": "3028504",
-      "omop_concept_name": "Yersinia enterocolitica O:9 Ab [Titer] in Serum",
-      "reasoning": "Yersinia enterocolitica O:9 Ab bcs yer9ab ; [Titer] bcs ref range AF[,160] AM[,160] and pos_neg_p BELOW 99% ; in Serum bcs s- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code p-proaika with UNIT s is Prothrombin time (PT) in Plasma, but plain Prothrombin time (PT) in Platelet poor plasma by Coagulation assay is missing from the candidate table; all PPP PT candidates carry wrong qualifiers (1:1 saline, Control, baseline, Fetus) and 3002417 is in Blood.",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1591,
-      "omop_concept_id": "3040926",
-      "omop_concept_name": "Yersinia pseudotuberculosis 1 Ab [Titer] in Serum",
-      "reasoning": "Yersinia pseudotuberculosis 1 Ab bcs yerp1ab ; [Titer] bcs ref range AF[,160] AM[,160] and pos_neg_p BELOW 99% ; in Serum bcs s- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code p-traika with UNIT s is Thrombin time in Plasma, but plain Thrombin time in Platelet poor plasma by Coagulation assay is missing from the candidate table; all available Thrombin time candidates carry wrong qualifiers (Control, high dose, after addition of heparinase, factor substitution).",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1592,
-      "omop_concept_id": "3040944",
-      "omop_concept_name": "Yersinia pseudotuberculosis 3 Ab [Titer] in Serum",
-      "reasoning": "Yersinia pseudotuberculosis 3 Ab bcs yerp3ab ; [Titer] bcs ref range AF[,160] AM[,160] and pos_neg_p BELOW 99% ; in Serum bcs s- prefix",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code p-traika is Thrombin time in Plasma, but plain Thrombin time in Platelet poor plasma by Coagulation assay is missing from the candidate table; all available Thrombin time candidates carry wrong qualifiers (Control, high dose, after addition of heparinase, factor substitution).",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 1593,
-      "omop_concept_id": "3021257",
-      "omop_concept_name": "Drugs of abuse 5 panel - Urine",
-      "reasoning": "Drugs of abuse 5 panel bcs ds5b (drug screen 5) and value_missing_p 100 ; Urine bcs u- prefix",
+      "omop_concept_id": "3019631",
+      "omop_concept_name": "Plasmodium sp identified in Blood by Thick film",
+      "reasoning": "Plasmodium sp identified bcs paksupisar (thick blood film, used in Finland for malaria) and pos_neg_p NEG 75% ; in Blood by Thick film bcs paksupisar literally means thick film",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40768439",
-          "reason": "Explicitly includes Screen method matching ds in u-ds5b"
+          "omop_concept_id": "3041622",
+          "reason": "Parasite identified in Blood by Thick film if paksupisar covers blood parasites more broadly than Plasmodium."
         }
       ]
     },
     {
       "row_id": 1594,
-      "omop_concept_id": "42870589",
-      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
-      "reasoning": "Drugs of abuse panel bcs ds6a (drug screen 6) and value_missing_p 100 ; Urine bcs u- prefix ; by Screen method bcs ds (drug screen) and no 6-drug panel candidate exists",
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs pt-ekg-pika (Patient rapid EKG); 12 lead is not stated in the code so the plain EKG study concept avoids inventing 12 lead",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "4192939",
-          "reason": "SNOMED urine drug screening test with high record_count, though LOINC is preferred"
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel if pt-ekg-pika locally denotes a rapid 12-lead ECG."
         }
       ]
     },
     {
       "row_id": 1595,
-      "omop_concept_id": "21492993",
-      "omop_concept_name": "HIV 1+2 Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "HIV 1+2 Ab bcs hivab ; [Presence] bcs rapid qualitative screening test and value_missing_p 100 ; in Serum, Plasma or Blood bcs vt- (POC) ; by Rapid immunoassay bcs vt- (POC) and p (pika/rapid)",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code ras.aika (rasitusaika, stress or challenge test time) is ambiguous between exercise duration and tolerance-test timing, and no matching challenge or exercise time concept is present in the candidate table.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1596,
+      "omop_concept_id": "3964760",
+      "omop_concept_name": "Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Line blot",
+      "reasoning": "Hantavirus puumala IgM Ab bcs puum in s-puumpik (Finnish Puumala rapid test detects acute IgM antibodies) ; [Presence] bcs pos_neg_p POS 12%, NEG 84% ; in Serum or Plasma bcs s- prefix (Serum) ; by Line blot bcs closest strip-based qualitative IgM candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868544",
+          "reason": "Hantavirus puumala IgM Ab [Presence] in Serum or Plasma by Immunofluorescence if the local rapid test uses immunofluorescence rather than lateral-flow/line strip."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Plain Hantavirus puumala IgM Ab [Presence] in Serum (without Line blot or Immunofluorescence) or Hantavirus puumala Ab [Presence] in Serum is missing from the candidate table."
+        }
+      ]
+    },
+    {
+      "row_id": 1597,
+      "omop_concept_id": "3035293",
+      "omop_concept_name": "Fc epsilon RI Ab [Presence] in Serum",
+      "reasoning": "Fc epsilon RI Ab bcs urtikar in s-urtikar (urticaria IgE-receptor autoantibody / functional urticaria test) ; [Presence] bcs pos_neg_p POS 18%, NEG 78% ; in Serum bcs s- prefix (Serum) plus pos_neg_p",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "If s-urtikar specifically reports Basophil histamine release [Presence] in Serum rather than Fc epsilon RI Ab, that concept is missing from the candidate table."
+        }
+      ]
+    },
+    {
+      "row_id": 1598,
+      "omop_concept_id": "3021269",
+      "omop_concept_name": "Microscopic observation [Identifier] in Tissue by Other stain",
+      "reasoning": "Microscopic observation [Identifier] bcs ih (immunohistochemistry) in ts-ihpika ; in Tissue bcs ts- prefix (Tissue) ; by Other stain bcs closest non-specific stain candidate available since by Immune stain is absent",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Microscopic observation [Identifier] in Tissue by Immune stain is the exact method for immunohistochemistry (ih) but is missing from the candidate table."
+        }
+      ]
+    },
+    {
+      "row_id": 1599,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huum in u-huumpika ; Urine bcs u- prefix ; by Screen method bcs pika (rapid screening test) without inventing a 5-drug count",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1600,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs huu in u-huupika ; Urine bcs u- prefix ; by Screen method bcs pika (rapid screening test) without inventing a 5-drug count",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1601,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase [Presence] bcs leuk in u-leuk-pik with pos_neg_p NEG 57% and ordinal grade deciles [1..4] ; in Urine bcs u- prefix ; by Test strip bcs pik (rapid strip test) and ordinal dipstick values",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3032965",
-          "reason": "Uses generic Specimen rather than Serum, Plasma or Blood"
-        },
-        {
-          "omop_concept_id": "40760007",
-          "reason": "If the POC test is a 4th-generation HIV 1+2 Ab + p24 Ag assay"
+          "omop_concept_id": "3045414",
+          "reason": "Leukocytes [Presence] in Urine if a methodless Leukocytes [Presence] concept is preferred."
         }
       ]
+    },
+    {
+      "row_id": 1602,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase [Presence] bcs leuk in u-leuk-pika with pos_neg_p NEG 55% and ordinal grade deciles [1..4] ; in Urine bcs u- prefix ; by Test strip bcs pika (rapid strip test) and ordinal dipstick values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045414",
+          "reason": "Leukocytes [Presence] in Urine if a methodless Leukocytes [Presence] concept is preferred."
+        }
+      ]
+    },
+    {
+      "row_id": 1603,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs liuska-pika (rapid test strip) in u-liuska-pika ; Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1604,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph in u-ph-pika ; of Urine bcs u- prefix ; by Test strip bcs pika plus 0.5-step value_deciles [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] characteristic of dipsticks",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1605,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in vb-bepika ; [Moles/volume] bcs UNIT mmol/l and value_deciles [0..6] ; in Venous blood bcs vb- prefix ; by calculation bcs only calculated BE concepts exist in Venous blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1606,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in vb-bepika ; [Moles/volume] bcs value_deciles [-9..-1] fit mmol/L ; in Venous blood bcs vb- prefix ; by calculation bcs only calculated BE concepts exist in Venous blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1607,
+      "omop_concept_id": "3012544",
+      "omop_concept_name": "pH of Venous blood",
+      "reasoning": "pH bcs ph in vb-phpika ; [pH] bcs value_deciles [7.31..7.45] ; of Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "38 of 39 rows in group 34 were mapped. The blood count differentials (`b-ba/abs`, `b-eosabs`, `b-ly/abs`, `b-mo/abs`, `b-neu/abs`, `b-neutabs`), `li-/s-alb`, `s-adali`, `s-pr3abg`, `s-ejab-o`, `s-ojab-o`, `s-pl7ab-o`, and the four `Yersinia` antibody titers mapped cleanly with high certainty. Only row 1568 (`iga/prealb`) was left unmapped because no IgA/Prealbumin ratio concept exists in the candidate list. Several gaps and ambiguities limited certainty: Borrelia VlsE IgG/IgM codes (`s-vlseabg`, `s-vlseabm`, and the likely OCR/spelling variants `s-viseabg`, `s-viseabm`) lacked a LOINC candidate combining VlsE specificity with IgG/IgM class; `s-golim`, `s-vedol`, and `s-pm75abo` lacked methodless LOINC concepts; `u-ds6a` lacked a 6-drug panel concept; `s-vaskuab` (Finnish vasculitis screen often including GBM) only had ANCA (MPO+PR3) panel candidates; and unprefixed/abbreviated codes (`-oj-ab`, `-pocabrc`, `-viskos.`, `pt-polambs`, `s-ihoab`) could not be narrowed with full confidence without LongNames or units."
+  "reflection": "Most routine rapid/POC tests (`b-hb`, `b-leuk`, `b-na`, `cb-be`, `cb-ph`, `ghb` in `mmol/mol`, `p-apt`, `p-k`, `p-na`, `p-pct`, `u-huum`, `u-liuska`, `u-ph`, `vb-be`, `vb-ph`) mapped cleanly with high certainty. Six rows could not be mapped: `-eiaikaa` (1558) and `ras.aika` (1595) are non-standard or ambiguous timing entries with no matching concept; `nakglupika` (1583) requires a Sodium+Potassium+Glucose panel not present in the candidates; and remarkably `p-proaika` (1590) and `p-traika` (1591, 1592) could not be mapped because the plain concepts `Prothrombin time (PT) in Platelet poor plasma by Coagulation assay` and `Thrombin time in Platelet poor plasma by Coagulation assay` were absent from the candidate table (despite matching the exact guess strings), leaving only Control/saline/baseline/heparinase-qualified or whole-blood variants. Candidate gaps also lowered certainty for `s-puumpik` (missing methodless `Hantavirus puumala IgM Ab [Presence] in Serum`), `s-urtikar` (missing `Basophil histamine release [Presence] in Serum`), and `ts-ihpika` (missing `by Immune stain`). Additionally, the prefix parser misdecoded `hb-`, `na-`, `p-anca`, and `c-anca` (`Hemoglobin`, `Nail`, `Plasma`), confirming that `TEST_NAME` itself must take precedence over `prefix_meaning`."
 }

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,109 +142,203 @@ Here is group 68.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3025149 | Bordetella pertussis IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 1,000 |
-| 3026048 | Bordetella pertussis IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 11,090 |
-| 3026883 | Bordetella pertussis IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 0 |
-| 3016888 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 1.000 | 5,430 |
-| 3008230 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 5,430 |
-| 3044883 | Borrelia burgdorferi IgG+IgM Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 0.974 | 362,220 |
-| 3037988 | Bordetella pertussis IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [arb'U] | 0.966 | 9,080 |
-| 3001463 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.966 | 6,430 |
-| 3031664 | Bordetella pertussis IgA Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [arb'U] | 0.965 | 4,030 |
-| 3025090 | Borrelia burgdorferi Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.964 | 2,360 |
-| 3037670 | Bordetella pertussis IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.962 | 9,480 |
-| 3035695 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.962 | 250,920 |
-| 3011050 | Borrelia burgdorferi IgM Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.958 | 0 |
-| 3012952 | Borrelia burgdorferi IgG Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.954 | 0 |
-| 3011166 | Borrelia burgdorferi Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.949 | 1,690 |
-| 3041972 | Borrelia burgdorferi 49736 IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 0 |
-| 3020616 | Bordetella pertussis Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 0 |
-| 3039868 | Borrelia burgdorferi 49736 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.947 | 0 |
-| 3045020 | Borrelia burgdorferi IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.947 | 0 |
-| 3021623 | Borrelia burgdorferi IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.943 | 315,360 |
-| 3005939 | Borrelia burgdorferi IgG Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.938 | 0 |
-| 3004072 | Borrelia burgdorferi Ab [Presence] in Serum | LOINC | TRUE |  | 0.938 | 2,297,670 |
-| 3026555 | Bordetella pertussis.pertussis toxin IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.935 | 7,000 |
-| 3013136 | Bordetella pertussis.pertussis toxin IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.935 | 1,280 |
-| 3020518 | Borrelia burgdorferi IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.934 | 163,120 |
-| 3026011 | Bordetella pertussis.pertussis toxin IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.934 | 2,980 |
-| 3026994 | Bordetella pertussis filamentous hemagglutinin IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.933 | 1,720 |
-| 3003645 | Borrelia burgdorferi Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.933 | 249,450 |
-| 648561 | Borrelia burgdorferi IgG Ab [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.931 | 0 |
-| 645509 | Borrelia burgdorferi IgM Ab [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.930 | 0 |
-| 3023593 | Bordetella pertussis Ab [Presence] in Serum | LOINC | TRUE |  | 0.930 | 0 |
-| 3031815 | Borrelia burgdorferi IgM Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.928 | 0 |
-| 3010398 | Bordetella pertussis filamentous hemagglutinin IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
-| 3044859 | Borrelia burgdorferi Ab [Titer] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.925 | 0 |
-| 3032587 | Borrelia burgdorferi Ab [Units/volume] in Specimen | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 0 |
-| 3027961 | Borrelia burgdorferi IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.924 | 0 |
-| 3021103 | Borrelia burgdorferi IgM Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.924 | 0 |
-| 3013859 | Borrelia burgdorferi IgG+IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.922 | 68,920 |
-| 647442 | Bordetella pertussis IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.922 | 0 |
-| 3012971 | Bordetella pertussis filamentous hemagglutinin IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.921 | 7,420 |
-| 645325 | Bordetella pertussis IgA Ab [Measurement] in Serum | LOINC | FALSE |  | 0.920 | 0 |
-| 3025932 | Borrelia burgdorferi Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.917 | 0 |
-| 646022 | Bordetella pertussis IgM Ab [Measurement] in Serum | LOINC | FALSE |  | 0.916 | 0 |
-| 645824 | Borrelia burgdorferi Ab [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.916 | 0 |
-| 1616427 | Borrelia burgdorferi IgM Ab [Presence] in Cerebral spinal fluid by Immunoassay | LOINC | TRUE |  | 0.916 | 0 |
-| 21491429 | Borrelia burgdorferi IgG Ab [Presence] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE |  | 0.916 | 0 |
-| 42529197 | Borrelia burgdorferi IgG Ab [Presence] in Cerebral spinal fluid by Immunoassay | LOINC | TRUE |  | 0.915 | 0 |
-| 3015707 | Borrelia burgdorferi IgM Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.914 | 1,720 |
-| 3012459 | Borrelia burgdorferi IgA Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.913 | 0 |
-| 3000174 | Borrelia burgdorferi IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.911 | 0 |
-| 648063 | Borrelia burgdorferi IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.906 | 0 |
-| 3014356 | Borrelia burgdorferi Ab [Presence] in Cerebral spinal fluid by Immunoassay | LOINC | TRUE |  | 0.904 | 3,690 |
-| 3043807 | Borrelia burgdorferi Ab [Presence] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE |  | 0.904 | 0 |
-| 3031704 | Borrelia burgdorferi IgG and IgM [Interpretation] in Cerebral spinal fluid | LOINC | TRUE |  | 0.904 | 0 |
-| 647356 | Borrelia burgdorferi IgM Ab [Measurement] in Serum | LOINC | FALSE |  | 0.903 | 0 |
-| 3005265 | Borrelia burgdorferi IgM Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.901 | 0 |
-| 646918 | Borrelia burgdorferi Ab [Measurement] in Serum | LOINC | FALSE |  | 0.900 | 0 |
-| 42529198 | Borrelia burgdorferi IgG+IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.899 | 79,990 |
-| 3037859 | Borrelia burgdorferi IgM Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.898 | 555,580 |
-| 646044 | Bordetella pertussis Ab [Measurement] in Serum | LOINC | FALSE |  | 0.895 | 0 |
-| 3025018 | Bordetella pertussis Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.895 | 0 |
-| 3039288 | Borrelia burgdorferi IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.894 | 4,940 |
-| 3021877 | Borrelia burgdorferi Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.893 | 138,650 |
-| 3024784 | Borrelia burgdorferi Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.893 | 16,930 |
-| 36031725 | Borrelia burgdorferi IgM Ab [Presence] in Specimen | LOINC | TRUE |  | 0.890 | 0 |
-| 40761025 | Borrelia burgdorferi C6 Ab [Presence] in Serum | LOINC | TRUE |  | 0.889 | 21,440 |
-| 3018553 | Bordetella parapertussis Ab [Presence] in Serum | LOINC | TRUE |  | 0.888 | 0 |
-| 3011745 | Borrelia burgdorferi Ab [Presence] in Serum by Hemagglutination | LOINC | TRUE |  | 0.883 | 0 |
-| 3007732 | Bordetella pertussis IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.872 | 2,640 |
-| 1989618 | Bordetella pertussis Ab.IgG panel - Serum | LOINC | TRUE |  | 0.870 | 0 |
-| 3015099 | Bordetella pertussis IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.868 | 0 |
-| 3008640 | Bordetella pertussis IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.865 | 0 |
-| 3031270 | Borrelia burgdorferi C6 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.861 | 0 |
-| 3008427 | Bordetella pertussis IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.860 | 7,820 |
-| 3033987 | Borrelia burgdorferi C6 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | [arb'U] | 0.832 | 19,200 |
-| 3965948 | Borrelia burgdorferi.VlsE1+pepC10 IgG+IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.807 | 0 |
+| 1988730 | Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 1988643 | Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 42868766 | Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,340 |
+| 37020937 | Giardia lamblia DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 21492659 | Gastrointestinal pathogens panel - Stool by NAA with probe detection | LOINC | TRUE |  | 1.000 | 72,560 |
+| 3965193 | Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 3964758 | Microsporum canis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 3965648 | Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 3965321 | Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 42870504 | Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 60,580 |
+| 3040684 | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 721,700 |
+| 706170 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 4,132,310 |
+| 3965812 | Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 3966760 | Trichophyton verrucosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 3964786 | Trichophyton violaceum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
+| 1989339 | Meningitis+Encephalitis pathogens panel - Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.985 | 0 |
+| 1175392 | Giardia sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.978 | 0 |
+| 649026 | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.976 | 0 |
+| 21493351 | Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.975 | 14,420 |
+| 21493348 | Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.975 | 8,850 |
+| 3966285 | Trichophyton benhamiae (Afr.) DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
+| 21493476 | Giardia lamblia DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.971 | 69,620 |
+| 37020268 | Mycoplasma hominis DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.969 | 5,030 |
+| 37019683 | Rhinovirus+Enterovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
+| 21493346 | Meningitis+Encephalitis pathogens panel - Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.967 | 0 |
+| 37019628 | Gastrointestinal bacterial pathogens panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.967 | 0 |
+| 649402 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.962 | 0 |
+| 37021229 | Gastrointestinal viral pathogens panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
+| 1617314 | Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
+| 40763598 | Giardia lamblia DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.951 | 87,490 |
+| 1617136 | Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
+| 1617673 | Vibrio cholerae DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
+| 645848 | Vibrio sp DNA [Identifier] in Stool by NAA with probe detection | LOINC | FALSE |  | 0.945 | 0 |
+| 1091234 | Mycoplasma hominis DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
+| 1616605 | Rhinovirus+Enterovirus A+B+C RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
+| 36304423 | Rhinovirus+Enterovirus RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.943 | 14,450 |
+| 3025023 | Rhinovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.938 | 139,720 |
+| 1091288 | Mycoplasma hominis DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.937 | 0 |
+| 3034672 | Mycoplasma hominis DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.937 | 34,810 |
+| 37021149 | Gastrointestinal parasitic pathogens panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 16,821,960 |
+| 21493564 | Giardia lamblia 18S rRNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.936 | 28,780 |
+| 3031357 | Vibrio parahaemolyticus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 40764132 | Vibrio cholerae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 78,290 |
+| 37020792 | Rhinovirus+Enterovirus RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.934 | 10,940 |
+| 37020146 | Rhinovirus+Enterovirus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
+| 21493361 | Gastrointestinal pathogens DNA and RNA panel - Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.934 | 2,480 |
+| 3031852 | SARS coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 109,410 |
+| 1469541 | Mycoplasma hominis DNA [Presence] in Anal by NAA with probe detection | LOINC | TRUE |  | 0.932 | 0 |
+| 3029521 | Vibrio sp DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.931 | 78,350 |
+| 3965727 | Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.931 | 0 |
+| 3042515 | Neisseria meningitidis DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.928 | 6,820 |
+| 37020464 | Mycoplasma hominis DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
+| 3964938 | Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.927 | 0 |
+| 586526 | SARS-CoV-2 (COVID-19) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.926 | 134,970 |
+| 1091545 | Mycoplasma hominis DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
+| 3965981 | Microsporum ferrugineum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
+| 3964624 | Trichophyton schoenleinii DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.925 | 0 |
+| 647875 | Respiratory pathogens DNA and RNA panel - Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.925 | 0 |
+| 21493469 | Vibrio cholerae DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.924 | 69,620 |
+| 3966223 | Trichophyton eriotrephon DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
+| 21493341 | Rhinovirus+Enterovirus RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.924 | 228,640 |
+| 1092337 | Mycoplasma hominis DNA [Presence] in Semen by NAA with probe detection | LOINC | TRUE |  | 0.923 | 0 |
+| 37021212 | Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.922 | 0 |
+| 3030388 | Neisseria meningitidis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 4,010 |
+| 46235394 | Respiratory pathogens RNA 8 panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 0 |
+| 3966334 | Trichophyton quinckeanum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
+| 706175 | SARS-CoV-2 (COVID-19) N gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.918 | 10,470 |
+| 37021202 | Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.918 | 0 |
+| 40763620 | Respiratory pathogens DNA and RNA 12b panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.917 | 3,990 |
+| 706173 | SARS-CoV-2 (COVID-19) RdRp gene [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
+| 1092311 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen | LOINC | TRUE |  | 0.916 | 0 |
+| 3965975 | Dermatophytes DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
+| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.916 | 127,870 |
+| 723472 | SARS-related coronavirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
+| 37019747 | Rhinovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.916 | 0 |
+| 3029826 | Respiratory pathogens DNA and RNA 12a panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.915 | 40,080 |
+| 3966496 | Trichophyton concentricum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.915 | 0 |
+| 3965357 | Trichophyton bullosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 3965977 | Trichophyton equinum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 21493468 | Vibrio cholerae+parahaemolyticus+vulnificus DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.914 | 69,620 |
+| 36659876 | Respiratory viral pathogens DNA and RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.913 | 0 |
+| 706162 | Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection | LOINC | TRUE |  | 0.911 | 15,350 |
+| 1092191 | Enteric pathogen panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.910 | 0 |
+| 3027467 | Mycoplasma sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.910 | 43,790 |
+| 36660039 | Respiratory pathogens DNA and RNA panel - Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 0 |
+| 21492668 | Gastrointestinal pathogens identified in Stool by NAA with probe detection | LOINC | TRUE |  | 0.905 | 0 |
+| 21491816 | Respiratory pathogens DNA and RNA panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.905 | 1,550 |
+| 3966671 | Aeromonas sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.903 | 0 |
+| 1002168 | Neisseria meningitidis DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.903 | 0 |
+| 1470026 | Neisseria meningitidis DNA [Presence] in Body fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.900 | 0 |
+| 3016881 | Enterovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.897 | 28,480 |
+| 1092029 | Giardia lamblia DNA [Presence] in Stool | LOINC | TRUE |  | 0.897 | 0 |
+| 1988899 | Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.895 | 0 |
+| 37019786 | Giardia sp DNA [Presence] in Duodenal fluid by NAA with probe detection | LOINC | TRUE |  | 0.893 | 0 |
+| 40763579 | Parechovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.892 | 0 |
+| 1259748 | Fungal pathogens panel - Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
+| 37021437 | Respiratory pathogens DNA and RNA panel - Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.891 | 0 |
+| 1617620 | Staphylococcus aureus DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.891 | 0 |
+| 37020949 | Neisseria meningitidis DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
+| 3041258 | Parechovirus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
+| 1617148 | Escherichia coli DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.888 | 0 |
+| 1988894 | Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
+| 1091245 | Enteric bacteria panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.886 | 0 |
+| 42868767 | Plesiomonas shigelloides DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.886 | 80,210 |
+| 36203226 | Neisseria meningitidis DNA [Presence] by NAA with non-probe detection in Positive blood culture | LOINC | TRUE |  | 0.885 | 18,730 |
+| 3001391 | Mycobacterium sp DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
+| 1988744 | Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
+| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.883 | 0 |
+| 44817210 | Neisseria meningitidis serogroup C DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.882 | 0 |
+| 1259863 | Entamoeba hartmanni DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.881 | 0 |
+| 1002451 | Enterovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.881 | 0 |
+| 3027858 | Mycobacterium tuberculosis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.881 | 1,540 |
+| 1616993 | Bacteroides fragilis DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.880 | 0 |
+| 37020300 | Entamoeba histolytica DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.878 | 0 |
+| 36303484 | Enterovirus G RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.878 | 0 |
+| 1259851 | Entamoeba coli DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.877 | 0 |
+| 40766195 | Brucella sp DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.875 | 0 |
+| 3031996 | Naegleria fowleri DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.875 | 0 |
+| 1989596 | Streptococcus pyogenes DNA [Presence] in Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.875 | 0 |
+| 36305771 | Cryptosporidium sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.874 | 3,220 |
+| 1617258 | Pseudomonas aeruginosa DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.874 | 0 |
+| 42869862 | Sapovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.874 | 87,490 |
+| 40759867 | Norovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.872 | 4,160 |
+| 1616482 | Peptostreptococcus anaerobius DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.871 | 0 |
+| 36303358 | Gastrointestinal pathogens identified in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.871 | 0 |
+| 1616599 | Cyclospora cayetanensis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.870 | 0 |
+| 36305767 | Norovirus genogroups I and II RNA panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.869 | 0 |
+| 1617029 | Streptococcus sp DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.869 | 0 |
+| 3044874 | Borrelia burgdorferi DNA [Presence] in Synovial fluid by NAA with probe detection | LOINC | TRUE |  | 0.867 | 0 |
+| 42868763 | Blastocystis hominis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.866 | 0 |
+| 1092116 | Bacteria DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.866 | 0 |
+| 3965492 | Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.865 | 0 |
+| 21493352 | Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.865 | 14,420 |
+| 1091951 | Staphylococcus sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.864 | 0 |
+| 1616471 | Proteus sp DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.863 | 0 |
+| 1092353 | Enteric parasite panel - Stool by NAA with probe detection | LOINC | TRUE |  | 0.862 | 0 |
+| 21493350 | Listeria monocytogenes DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.860 | 14,420 |
+| 645166 | Meningitis+Encephalitis pathogens [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | FALSE |  | 0.860 | 0 |
+| 3966081 | Proteus vulgaris DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.860 | 0 |
+| 36305477 | Microsporidia DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.858 | 0 |
+| 1616546 | Streptococcus agalactiae DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.856 | 0 |
+| 21493475 | Entamoeba histolytica DNA [Presence] in Stool by NAA with non-probe detection | LOINC | TRUE |  | 0.856 | 69,620 |
+| 1617213 | Serratia marcescens DNA [Presence] in Synovial fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.856 | 0 |
+| 3965391 | Trichophyton erinacei DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.852 | 0 |
+| 21493353 | Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.849 | 14,420 |
+| 648982 | Meningitis+Encephalitis pathogens [Identifier] in Cerebral spinal fluid by NAA with non-probe detection | LOINC | FALSE |  | 0.849 | 0 |
+| 1176198 | Influenza virus types A and B panel - Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.836 | 0 |
+| 37020460 | Herpes simplex virus 1 and 2 DNA panel - Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.808 | 0 |
+| 1175825 | Sexually transmitted pathogens panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.806 | 7,900 |
+| 1176256 | Atypical pneumonia pathogens panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.805 | 0 |
+| 1469686 | Infectious pathogens panel - Body fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.799 | 0 |
+| 36659934 | Herpes simplex virus 1 and 2 DNA panel - Cerebral spinal fluid by NAA with non-probe detection | LOINC | TRUE |  | 0.795 | 0 |
+| 37019978 | Herpes simplex virus 1 and 2 and Varicella zoster virus DNA panel - Cerebral spinal fluid by NAA with probe detection | LOINC | TRUE |  | 0.792 | 0 |
+| 46235796 | Respiratory pathogens DNA and RNA 4 panel - Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.786 | 0 |
+| 1091671 | Poxvirus DNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.781 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3165 | li-borrab |  |  | 5126 | 4812 | 100% | name | 100 |  |  | N[703];A[9] |  | Li-Borrelia, vasta-aineet |  | Cerebrospinal fluid |  | Borrelia burgdorferi Ab in Cerebral spinal fluid |
-| 3166 | li-borrabg |  |  | 5488 | 5083 | 92% | name | 99.87 |  | AF[,3] AM[,3] MF[,3] MM[,3] | N[935];A[28] | POS 1%, NEG 49%, ABOVE <1%, BELOW 45% | Li-Borrelia, IgG-vasta-aineet |  | Cerebrospinal fluid |  | Borrelia burgdorferi IgG Ab in Cerebral spinal fluid |
-| 3167 | li-borrabm |  |  | 5689 | 5290 | 96% | name | 99.81 |  | AF[,3] AM[,3] MF[,3] MM[,3] | N[1086];A[17] | POS <1%, NEG 58%, BELOW 37% | Li-Borrelia, IgM-vasta-aineet |  | Cerebrospinal fluid |  | Borrelia burgdorferi IgM Ab in Cerebral spinal fluid |
-| 3168 | s-bopeab |  |  | 4312 | 3658 | 100% | name | 100 |  |  | N[619] | POS <1%, NEG <1% | S -Bordetella pertussis, vasta-aineet |  | Serum |  | Bordetella pertussis Ab in Serum |
-| 3169 | s-bopeaba | iu/ml | iu/ml | 1117 | 1037 | 27% | name+unit+values | 0 | [1.3, 1.8, 2.1, 2.8, 3.5, 4.7, 7.2, 13.3, 23] | AF[,10] AM[,10] | N[263];A[87];H[155] |  | S -Bordetella pertussis, IgA-vasta-aineet |  | Serum |  | Bordetella pertussis IgA Ab [Units/volume] in Serum |
-| 3170 | s-bopeaba |  |  | 3015 | 2845 | 73% | name+values | 95.72 | [3, 5, 7, 11, 15, 20, 25, 29, 44] | AF[0,12] AM[0,12] MF[,12] MM[,12] | N[678];A[80];H[39] | POS 2%, NEG 34%, ABOVE 1%, BELOW 56% | S -Bordetella pertussis, IgA-vasta-aineet |  | Serum |  | Bordetella pertussis IgA Ab [Units/volume] in Serum |
-| 3171 | s-bopeabg | iu/ml | iu/ml | 1233 | 1145 | 35% | name+unit+values | 0 | [1.3, 3.6, 6.1, 8.4, 11.3, 16, 27, 51, 91] | AF[,40] AM[,40] MF[,40] | N[269];A[101];H[193] |  | S -Bordetella pertussis, IgG-vasta-aineet |  | Serum |  | Bordetella pertussis IgG Ab [Units/volume] in Serum |
-| 3172 | s-bopeabg |  |  | 2147 | 2039 | 62% | name+values | 93.99 | [10, 20.1, 32, 62, 130, 1700, 3200, 4900, 5900] | AF[0,40] AM[0,40] | N[539];A[45];H[31] | POS 2%, NEG 11%, ABOVE 4%, BELOW 75% | S -Bordetella pertussis, IgG-vasta-aineet |  | Serum |  | Bordetella pertussis IgG Ab [Units/volume] in Serum |
-| 3173 | s-bopeabm |  |  | 2130 | 2010 | 92% | name+values | 95.96 | [1, 2, 410, 550, 670, 860, 1000, 1200, 1900] | AF[,1.1] AM[,1.1] MF[,1.1] MM[,1.1] | N[553];A[25];H[6] | POS 2%, NEG 30%, BELOW 62% | S -Bordetella pertussis, IgM-vasta-aineet |  | Serum |  | Bordetella pertussis IgM Ab [Units/volume] in Serum |
-| 3174 | s-borrab |  |  | 43907 | 32560 | 100% | name | 99.92 |  | AF[0,2.1] AM[0,2.1] | N[6536];A[80] | POS <1%, NEG <1%, BELOW <1% | S -Borrelia, vasta-aineet |  | Serum |  | Borrelia burgdorferi Ab in Serum |
-| 3175 | s-borrabg | au/ml | au/ml | 2248 | 1780 | 5% | name+unit+values | 0 | [8.4, 12, 15.6, 20.1, 28, 38.4, 58, 89, 140] | AF[0,10] AM[0,10] | N[239];A[126];H[1128] |  | S -Borrelia, IgG-vasta-aineet |  | Serum |  | Borrelia burgdorferi IgG Ab [Units/volume] in Serum |
-| 3176 | s-borrabg | responseequivalent/ml | responseequivalent/ml | 2439 | 1845 | 6% | name+unit+values | 0 | [10, 11, 12, 13, 16, 20, 25, 32, 39] | AF[,9] AM[,9] MF[,9] MM[,9] | N[18];A[1167];H[1133] |  | S -Borrelia, IgG-vasta-aineet |  | Serum |  | Borrelia burgdorferi IgG Ab [Units/volume] in Serum |
-| 3177 | s-borrabg | ru/ml | ru/ml | 524 | 429 | 1% | name+unit+values | 0 | [6, 8.1, 10.5, 13.8, 18.2, 25.2, 39.1, 61.4, 118.3] | AF[,10] AM[,10] | H[368] |  | S -Borrelia, IgG-vasta-aineet |  | Serum |  | Borrelia burgdorferi IgG Ab [Units/volume] in Serum |
-| 3178 | s-borrabg |  |  | 36893 | 29791 | 88% | name+values | 98.94 | [10, 11, 12, 15, 18, 23, 31, 39, 47] | AF[0,9] AM[0,10] MF[0,9] MM[0,9] | N[6936];A[523];H[363] | POS 4%, NEG 40%, ABOVE 1%, BELOW 50% | S -Borrelia, IgG-vasta-aineet |  | Serum |  | Borrelia burgdorferi IgG Ab [Units/volume] in Serum |
-| 3179 | s-borrabm | au/ml | au/ml | 3953 | 3309 | 9% | name+unit+values | 0 | [3.2, 4.6, 6.3, 8.3, 12, 19, 24.6, 36, 57.2] | AF[0,18] AM[0,18] MF[,18] MM[,18] | N[1308];A[117];H[1310] |  | S -Borrelia, IgM-vasta-aineet |  | Serum |  | Borrelia burgdorferi IgM Ab [Units/volume] in Serum |
-| 3180 | s-borrabm | responseequivalent/ml | responseequivalent/ml | 4021 | 3139 | 10% | name+unit+values | 0 | [10, 10, 11, 12, 13, 14, 16, 19, 24] | AF[,9] AM[,9] MF[,9] MM[,9] | N[30];A[1991];H[1777] |  | S -Borrelia, IgM-vasta-aineet |  | Serum |  | Borrelia burgdorferi IgM Ab [Units/volume] in Serum |
-| 3181 | s-borrabm | ru/ml | ru/ml | 2257 | 1926 | 5% | name+unit+values | 0 | [3.3, 4.6, 6, 7.6, 9.3, 12.3, 16.3, 22.5, 34.8] | AF[,18] AM[,18] | N[46];A[12];H[591] |  | S -Borrelia, IgM-vasta-aineet |  | Serum |  | Borrelia burgdorferi IgM Ab [Units/volume] in Serum |
-| 3182 | s-borrabm |  |  | 31812 | 26011 | 76% | name+values | 97.95 | [10, 11, 12, 13, 14, 16, 19, 23, 31] | AF[0,9] AM[0,9] MF[0,9] MM[0,9] | N[5461];A[321];H[423] | POS 5%, NEG 55%, ABOVE 1%, BELOW 32% | S -Borrelia, IgM-vasta-aineet |  | Serum |  | Borrelia burgdorferi IgM Ab [Units/volume] in Serum |
-| 3183 | s-borrelia,iggvasta-aineet |  |  | 1082 | 976 | 85% | name | 100 |  | AF[0,4] AM[0,4] | N[123];A[34] | NEG 17%, ABOVE 3%, BELOW 40% |  |  | Serum |  | Borrelia burgdorferi IgG Ab in Serum |
-| 3184 | s-borrelia,igmvasta-aineet |  |  | 1060 | 949 | 89% | name | 100 |  | AF[0,18] | N[30];A[9] | POS 4%, NEG 35%, ABOVE 1%, BELOW 15% |  |  | Serum |  | Borrelia burgdorferi IgM Ab in Serum |
-| 3185 | s-borrelia,vasta-aineet |  |  | 638 | 552 | 99% | name | 100 |  |  | N[68] |  |  |  | Serum |  | Borrelia burgdorferi Ab in Serum |
-| 3186 | s-borreliaburgdorferi,c6vasta-aineet |  |  | 682 | 640 | 100% | name | 100 |  |  | A[78] | POS 12%, NEG 8% |  |  | Serum |  | Borrelia burgdorferi C6 peptide Ab in Serum |
-| 3187 | s-borreliaburgdorferi,jatkotutkimus |  |  | 509 | 475 | 100% | name | 100 |  |  |  | POS 2% |  |  | Serum |  | Borrelia burgdorferi Ab in Serum |
-| 3188 | s-borreliaburgdorferi,vasta-aineet |  |  | 625 | 564 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Borrelia burgdorferi Ab in Serum |
+| 3075 | -maudnho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  | Microsporum audouinii DNA [Presence] in Specimen by NAA with probe detection |
+| 3076 | -mcannho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  | Microsporum canis DNA [Presence] in Specimen by NAA with probe detection |
+| 3077 | -micanho |  |  | 498 | 485 | 100% | name | 100 |  |  | N[7] |  |  |  |  |  | Microsporum canis DNA [Presence] in Specimen by NAA with probe detection |
+| 3078 | -myhonho |  |  | 496 | 386 | 100% | name | 100 |  |  | N[12];A[13] | POS 11%, NEG 76% |  |  |  |  | Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection |
+| 3079 | -ncovnhj |  |  | 168 | 164 | 100% | name | 100 |  |  | N[148] |  |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
+| 3080 | -ncovnho |  |  | 12235 | 7551 | 100% | name | 100 |  |  | N[245];A[212] | POS 4%, NEG 44% |  |  |  |  | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen by NAA with probe detection |
+| 3081 | -nivenho |  |  | 138 | 127 | 100% | name | 100 |  |  | N[16];A[31] |  |  |  |  |  | Bacteria DNA [Presence] in Synovial fluid by NAA with probe detection |
+| 3082 | -piconh0 |  |  | 1477 | 802 | 100% | name | 100 |  |  | N[6] | POS 13%, NEG 86% |  |  |  |  | Picornavirus RNA [Presence] in Specimen by NAA with probe detection |
+| 3083 | -rcomnho |  |  | 3844 | 2891 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory viral pathogens panel - Specimen by NAA with probe detection |
+| 3084 | -riennho |  |  | 818 | 610 | 100% | name | 100 |  |  | N[10];A[29] | NEG 92% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection |
+| 3085 | -rievnho |  |  | 2192 | 1714 | 100% | name | 100 |  |  | N[350];A[172] | POS 8%, NEG 90% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection |
+| 3086 | -rmiknho |  |  | 1328 | 939 | 100% | name | 100 |  |  | N[12] | POS <1%, NEG 5% |  |  |  |  | Respiratory pathogens panel - Specimen by NAA with probe detection |
+| 3087 | -rvirnho |  |  | 8825 | 5718 | 100% | name | 100 |  |  | N[149];A[22] | NEG <1% |  |  |  |  | Respiratory viral pathogens panel - Specimen by NAA with probe detection |
+| 3088 | -tbennho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  | Trichophyton benhamiae DNA [Presence] in Specimen by NAA with probe detection |
+| 3089 | -tmennho |  |  | 558 | 487 | 100% | name | 100 |  |  | N[76] | NEG 98% |  |  |  |  | Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection |
+| 3090 | -ttonnho |  |  | 561 | 487 | 100% | name | 100 |  |  | N[61] | NEG 98% |  |  |  |  | Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection |
+| 3091 | -tvernho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  | Trichophyton verrucosum DNA [Presence] in Specimen by NAA with probe detection |
+| 3092 | -tvionho |  |  | 583 | 507 | 100% | name | 100 |  |  | N[83] | NEG 98% |  |  |  |  | Trichophyton violaceum DNA [Presence] in Specimen by NAA with probe detection |
+| 3093 | -zoonnho |  |  | 1616 | 1514 | 100% | name | 100 |  |  | N[631];A[20] | POS 13%, NEG 85% |  |  |  |  | Zoonotic pathogens panel - Specimen by NAA with probe detection |
+| 3094 | f-dienho |  |  | 246 | 222 | 100% | name | 100 |  |  |  | NEG 85% |  |  | Feces |  | Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection |
+| 3095 | f-diennho |  |  | 1880 | 1526 | 100% | name | 100 |  |  | N[29];A[96] | POS 10%, NEG 82% |  |  | Feces |  | Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection |
+| 3096 | f-difrnho |  |  | 431 | 371 | 100% | name | 100 |  |  | N[14];A[23];AA[13] | POS 12%, NEG 85% |  |  | Feces |  | Dientamoeba fragilis DNA [Presence] in Stool by NAA with probe detection |
+| 3097 | f-giarnho |  |  | 4304 | 3484 | 100% | name | 100 |  |  | N[112];A[15] | POS <1%, NEG 95% |  |  | Feces |  | Giardia lamblia DNA [Presence] in Stool by NAA with probe detection |
+| 3098 | f-mikrnho |  |  | 596 | 483 | 100% | name | 100 |  |  |  | NEG 2% |  |  | Feces |  | Gastrointestinal pathogens panel - Stool by NAA with probe detection |
+| 3099 | f-vibrnho |  |  | 1293 | 1056 | 100% | name | 100 |  |  | N[110] | NEG 97% |  |  | Feces |  | Vibrio sp DNA [Presence] in Stool by NAA with probe detection |
+| 3100 | f-virnho |  |  | 4753 | 3483 | 100% | name | 100 |  |  | N[49];A[189] | POS 2%, NEG 15% |  |  | Feces |  | Gastrointestinal viruses panel - Stool by NAA with probe detection |
+| 3101 | li-eck1nho |  |  | 229 | 215 | 100% | name | 100 |  |  |  | NEG 95% |  |  | Cerebrospinal fluid |  | Escherichia coli K1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
+| 3102 | li-ecolnho |  |  | 614 | 519 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Escherichia coli DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
+| 3103 | li-mennho |  |  | 155 | 138 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Meningitis and encephalitis pathogens panel - Cerebral spinal fluid by NAA with probe detection |
+| 3104 | li-mibnho |  |  | 647 | 469 | 100% | name | 100 |  |  | A[10] |  |  |  | Cerebrospinal fluid |  | Bacteria DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
+| 3105 | li-mikrnho |  |  | 269 | 253 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Meningitis and encephalitis pathogens panel - Cerebral spinal fluid by NAA with probe detection |
+| 3106 | li-mikrobinho |  |  | 176 | 147 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Meningitis and encephalitis pathogens panel - Cerebral spinal fluid by NAA with probe detection |
+| 3107 | li-nmennho |  |  | 685 | 585 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Neisseria meningitidis DNA [Presence] in Cerebral spinal fluid by NAA with probe detection |
+| 3108 | myhonho |  |  | 192 | 175 | 100% | name | 100 |  |  | A[8] | NEG 91% |  |  |  |  | Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection |
+| 3109 | resvirnho |  |  | 3262 | 1634 | 100% | name | 100 |  |  | A[590] |  |  |  |  |  | Respiratory viral pathogens panel - Specimen by NAA with probe detection |
+| 3110 | rin/entnho |  |  | 537 | 438 | 100% | name | 100 |  |  | A[9] | NEG 90% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection |
+| 3111 | rinoentero |  |  | 619 | 441 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  |  |  | Rhinovirus+Enterovirus RNA [Presence] in Specimen by NAA with probe detection |
+| 3112 | vibrnho |  |  | 7901 | 5585 | 100% | name | 100 |  |  | N[248] | POS <1%, NEG 99% |  |  |  |  | Vibrio sp DNA [Presence] in Specimen by NAA with probe detection |
 

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,185 +142,216 @@ Here is group 93.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3001079 | Blood group antibody screen [Presence] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 2,520,530 |
-| 3008230 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.980 | 5,430 |
-| 3016888 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 0.976 | 5,430 |
-| 36660697 | Celiac disease serology panel - Serum | LOINC | TRUE |  | 0.966 | 0 |
-| 3025090 | Borrelia burgdorferi Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.966 | 2,360 |
-| 3000423 | Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.964 | 63,960 |
-| 3044883 | Borrelia burgdorferi IgG+IgM Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 0.960 | 362,220 |
-| 40760109 | Toxoplasma gondii IgG Ab avidity [Ratio] in Serum by Immunoassay | LOINC | TRUE | % | 0.951 | 0 |
-| 3035695 | Borrelia burgdorferi IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.948 | 250,920 |
-| 3041972 | Borrelia burgdorferi 49736 IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.945 | 0 |
-| 3042733 | HLA Ab [Presence] in Serum | LOINC | TRUE |  | 0.944 | 12,760 |
-| 3037431 | Blood group antibody screen.cell II [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.942 | 10,280 |
-| 647872 | Neutrophil cytoplasmic Ab.perinuclear.IgG [Presence] in Serum by Immunofluorescence | LOINC | FALSE |  | 0.941 | 0 |
-| 3001463 | Borrelia burgdorferi IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.940 | 6,430 |
-| 3020614 | Blood group antibody screen.cell I [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.938 | 0 |
-| 3039868 | Borrelia burgdorferi 49736 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.938 | 0 |
-| 3016351 | Blood group antibody screen [Presence] in Serum or Plasma from Blood product unit | LOINC | TRUE |  | 0.934 | 1,444,220 |
-| 3045020 | Borrelia burgdorferi IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.932 | 0 |
-| 3003284 | Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.931 | 193,180 |
-| 3003645 | Borrelia burgdorferi Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.930 | 249,450 |
-| 3041690 | Neutrophil cytoplasmic Ab.perinuclear.atypical [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.928 | 14,460 |
-| 3032077 | Neutrophil cytoplasmic Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.928 | 21,080 |
-| 3016576 | Blood group antibody screen [Presence] in Serum or Plasma from Donor | LOINC | TRUE |  | 0.928 | 3,570 |
-| 3041375 | Cytomegalovirus IgG Ab avidity [Ratio] in Serum or Plasma by Immunoassay | LOINC | TRUE | % | 0.926 | 3,850 |
-| 646007 | Neutrophil cytoplasmic Ab.perinuclear.IgA [Presence] in Serum by Immunofluorescence | LOINC | FALSE |  | 0.924 | 0 |
-| 44817152 | Blood group antibody screen [Presence] in Serum or Plasma by GEL | LOINC | TRUE |  | 0.922 | 2,990 |
-| 3032587 | Borrelia burgdorferi Ab [Units/volume] in Specimen | LOINC | TRUE | 10*3.[arb'U]/L | 0.921 | 0 |
-| 3016836 | Blood group antibody screen [Presence] in Serum or Plasma by Prewarmed | LOINC | TRUE |  | 0.920 | 0 |
-| 3021103 | Borrelia burgdorferi IgM Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.916 | 0 |
-| 40762648 | HLA IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.913 | 0 |
-| 3008953 | Blood group antibody screen [Presence] in Serum or Plasma by Warm absorption | LOINC | TRUE |  | 0.913 | 0 |
-| 3046011 | Blood group antibody screen [Presence] in Serum or Plasma by Saline method | LOINC | TRUE |  | 0.913 | 0 |
-| 3036588 | Neutrophil cytoplasmic Ab.perinuclear [Presence] in Serum | LOINC | TRUE |  | 0.913 | 15,340 |
-| 3014715 | Blood group antibody screen [Presence] in Serum or Plasma by Elution | LOINC | TRUE |  | 0.912 | 1,610 |
-| 645653 | Toxoplasma gondii IgG Ab avidity [Measurement] in Serum | LOINC | FALSE |  | 0.905 | 0 |
-| 3028967 | Neutrophil cytoplasmic Ab.perinuclear.atypical [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.903 | 188,700 |
-| 3964735 | Blood group antibody screen [Presence] in Blood from Newborn | LOINC | TRUE |  | 0.901 | 0 |
-| 3044630 | ABO and Rh group panel - Blood | LOINC | TRUE |  | 0.900 | 519,720 |
-| 40771890 | Blood group antibody screen [Presence] in Cord blood | LOINC | TRUE |  | 0.899 | 1,410 |
-| 3016193 | Neutrophil cytoplasmic Ab.classic [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.898 | 54,260 |
-| 36305433 | Neutrophil cytoplasmic Ab panel - Serum by Immunofluorescence | LOINC | TRUE |  | 0.896 | 0 |
-| 3052599 | HLA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.893 | 26,800 |
-| 3040147 | Neutrophil cytoplasmic Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.891 | 13,500 |
-| 42868438 | Epstein Barr virus capsid IgG Ab avidity [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.886 | 0 |
-| 3011265 | Neutrophil cytoplasmic Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[arb'U]/L | 0.882 | 0 |
-| 3003398 | Neutrophil Cytoplasmic Ab atypical [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.880 | 31,030 |
-| 3035516 | HLA Ab [Presence] | LOINC | TRUE |  | 0.880 | 3,710 |
-| 3043453 | Neutrophil cytoplasmic Ab.perinuclear [Titer] in Serum | LOINC | TRUE | 1 | 0.878 | 18,110 |
-| 21494568 | Epstein Barr virus capsid IgG Ab avidity [Ratio] in Serum by Immunoassay | LOINC | TRUE | % | 0.875 | 0 |
-| 649568 | Cytomegalovirus IgG Ab avidity [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.872 | 0 |
-| 43055286 | HLA-A+B+C (class I) IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.871 | 276,990 |
-| 3043889 | HLA Ab in Serum | LOINC | TRUE | % | 0.870 | 35,540 |
-| 1091466 | Neutrophil cytoplasmic Ab.perinuclear.atypical [Presence] in Serum | LOINC | TRUE |  | 0.869 | 0 |
-| 40760110 | Toxoplasma gondii IgG Ab avidity [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.868 | 1,790 |
-| 3036472 | Blood group antibodies identified in Serum or Plasma | LOINC | TRUE |  | 0.867 | 50,730 |
-| 21492711 | Cytomegalovirus IgG Ab avidity [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.860 | 0 |
-| 3023105 | Blood group antibodies identified in Blood product unit | LOINC | TRUE |  | 0.859 | 0 |
-| 43055285 | HLA-DP+DQ+DR (class II) IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.856 | 277,130 |
-| 46284247 | Serum toxoplasma IgG avidity test | SNOMED | TRUE |  | 0.850 | 0 |
-| 3029285 | HLA Ab [Type] in Serum | LOINC | TRUE |  | 0.850 | 9,140 |
-| 40760886 | Gliadin peptide IgA and IgG panel - Serum | LOINC | TRUE |  | 0.846 | 2,060 |
-| 3049859 | H2a-H2b DNA IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.842 | 0 |
-| 44790027 | Cytomegalovirus IgG (immunoglobulin G) avidity test | SNOMED | TRUE |  | 0.840 | 0 |
-| 3049683 | HLA Ab panel - Serum | LOINC | TRUE |  | 0.837 | 18,220 |
-| 3048411 | HLA-DP+DQ+DR (class II) Ab in Serum | LOINC | TRUE | % | 0.837 | 50,150 |
-| 3011198 | Toxoplasma gondii IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.834 | 0 |
-| 36660377 | HLA-A+B+C (class I) Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.834 | 26,780 |
-| 3039361 | Rubella virus IgG Ab avidity [Ratio] in Serum by Immunoassay | LOINC | TRUE | % | 0.831 | 4,730 |
-| 3032265 | Toxoplasma gondii Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.825 | 0 |
-| 3012997 | Blood group antibodies identified in Serum or Plasma from Blood product unit | LOINC | TRUE |  | 0.825 | 0 |
-| 3013758 | Toxoplasma gondii IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.824 | 4,450 |
-| 1259794 | Measles virus IgG Ab avidity [Ratio] in Serum by Immunoassay | LOINC | TRUE |  | 0.823 | 0 |
-| 3011653 | Blood group antibodies identified in Serum or Plasma from Donor | LOINC | TRUE |  | 0.822 | 0 |
-| 42870586 | Tissue transglutaminase IgA + Gliadin peptides IgA and IgG panel - Serum | LOINC | TRUE |  | 0.822 | 3,540 |
-| 3007241 | Epstein Barr virus early IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.822 | 1,890 |
-| 4016792 | I blood group antibody identification | SNOMED | TRUE |  | 0.820 | 0 |
-| 3044649 | Blood type and Indirect antibody screen panel - Blood | LOINC | TRUE |  | 0.819 | 591,100 |
-| 40758856 | Tissue transglutaminase IgA and IgG panel - Serum | LOINC | TRUE |  | 0.818 | 0 |
-| 37173653 | Puumala virus IgG antibody in serum immunoassay qualitative result | SNOMED | TRUE |  | 0.817 | 0 |
-| 40763483 | Toxoplasma gondii IgA Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.817 | 0 |
-| 647715 | Toxoplasma gondii Ab [Measurement] in Serum | LOINC | FALSE |  | 0.816 | 0 |
-| 646734 | Epstein Barr virus early IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.813 | 0 |
-| 645786 | HLA-A and B and C (class I) Ab.IgG present [Identifier] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.810 | 0 |
-| 46236307 | HLA-A IgG Ab [Identifier] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.809 | 0 |
-| 3020766 | Epstein Barr virus early IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.806 | 0 |
-| 3044287 | Blood group antibodies identified in Blood by Chromogenic method | LOINC | TRUE |  | 0.806 | 0 |
-| 3014661 | Parvovirus B19 IgM Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.804 | 0 |
-| 3002861 | Epstein Barr virus early IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.803 | 47,160 |
-| 3031463 | HLA Ab [Identifier] in Serum or Plasma | LOINC | TRUE |  | 0.803 | 30,600 |
-| 3012828 | Epstein Barr virus early IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.802 | 0 |
-| 4201774 | Parvovirus B19 IgG level | SNOMED | TRUE |  | 0.801 | 6,740 |
-| 43054957 | HLA-DP+DQ+DR (class II) IgG Ab [Presence] in Serum by Flow cytometry (FC) | LOINC | TRUE |  | 0.801 | 0 |
-| 3034859 | Tissue transglutaminase Ab panel - Serum | LOINC | TRUE |  | 0.801 | 10,660 |
-| 3009550 | Parvovirus B19 IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.800 | 0 |
-| 3006627 | Epstein Barr virus early IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.800 | 178,240 |
-| 3008321 | Parvovirus B19 IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.799 | 5,800 |
-| 3006410 | Parvovirus B19 IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.799 | 2,410 |
-| 3053307 | Epstein Barr virus Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.799 | 13,700 |
-| 3040735 | Parvovirus B19 IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.799 | 0 |
-| 1001763 | ABO and Rh group panel - Cord blood | LOINC | TRUE |  | 0.797 | 0 |
-| 46236308 | HLA-B IgG Ab [Identifier] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.797 | 0 |
-| 3048757 | HLA-A+B+C (class I) Ab in Serum | LOINC | TRUE | % | 0.797 | 50,170 |
-| 37172273 | Parvovirus B19 IgG antibody in serum qualitative result | SNOMED | TRUE |  | 0.796 | 0 |
-| 36304490 | Epstein Barr virus Ab panel - Serum | LOINC | TRUE |  | 0.796 | 0 |
-| 1001606 | ABO and Rh group post transfusion reaction panel - Blood | LOINC | TRUE |  | 0.793 | 0 |
-| 3015064 | Parvovirus B19 IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.792 | 0 |
-| 46236312 | HLA-DR IgG Ab [Identifier] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.792 | 0 |
-| 3038866 | Parvovirus B19 IgM Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.791 | 0 |
-| 645257 | HLA-A and B and C (class I) Ab.IgG absent [Identifier] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.790 | 0 |
-| 3046902 | Cytomegalovirus IgG Ab [Ratio] in Serum or Plasma --1st specimen/2nd specimen | LOINC | TRUE |  | 0.790 | 0 |
-| 40761831 | Parvovirus B19 IgG and IgM [Interpretation] in Serum | LOINC | TRUE |  | 0.789 | 0 |
-| 1002448 | ABO and Rh group panel - Blood from Blood product unit | LOINC | TRUE |  | 0.787 | 0 |
-| 1002387 | ABO and Rh group during infancy panel - Blood | LOINC | TRUE |  | 0.786 | 0 |
-| 649469 | Hantavirus puumala IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.785 | 0 |
-| 36660558 | Celiac disease IgA and HLA typing and serology panel - Blood or Tissue | LOINC | TRUE |  | 0.783 | 0 |
-| 3015789 | Blood group antigens present [Identifier] in Blood | LOINC | TRUE |  | 0.783 | 3,460 |
-| 4013279 | D blood group antibody identification | SNOMED | TRUE |  | 0.780 | 0 |
-| 4007479 | Measurement of Puumala virus antibody | SNOMED | TRUE |  | 0.779 | 0 |
-| 4310351 | Celiac disease screen | SNOMED | TRUE |  | 0.778 | 83,730 |
-| 645971 | Hantavirus puumala IgM Ab [Measurement] in Serum | LOINC | FALSE |  | 0.777 | 0 |
-| 3002371 | HLA-DQ2 [Presence] | LOINC | TRUE |  | 0.776 | 27,220 |
-| 4016101 | H blood group antibody identification | SNOMED | TRUE |  | 0.774 | 0 |
-| 4016659 | S blood group antibody identification | SNOMED | TRUE |  | 0.773 | 0 |
-| 3012447 | Hantavirus puumala IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.768 | 0 |
-| 1001526 | Blood group antigens panel - Red Blood Cells | LOINC | TRUE |  | 0.768 | 0 |
-| 3039510 | HLA-DQ8 [Presence] | LOINC | TRUE |  | 0.767 | 27,590 |
-| 3046992 | HLA-DQ2 and HLA-DQ8 [Interpretation] | LOINC | TRUE |  | 0.764 | 1,750 |
-| 3016012 | Hantavirus puumala IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.762 | 0 |
-| 42868545 | Hantavirus puumala IgG Ab [Presence] in Serum or Plasma by Immunofluorescence | LOINC | TRUE |  | 0.761 | 0 |
-| 3025003 | Hantavirus puumala IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.761 | 0 |
-| 3021990 | Hantavirus puumala IgG+IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.756 | 0 |
-| 3050153 | Food allergen panel - Serum | LOINC | TRUE |  | 0.754 | 31,430 |
-| 1002100 | ABO and Rh group post hematopoietic stem cell transplant panel - Blood | LOINC | TRUE |  | 0.753 | 0 |
-| 3006454 | Hantavirus puumala IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.752 | 0 |
-| 36660223 | HLA-DQA1 and HLA-DQB1 typing panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.751 | 0 |
-| 1259758 | HLA-B gene.g.31431780T>G [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.747 | 0 |
-| 3023062 | HLA-DQ8(3) [Presence] | LOINC | TRUE |  | 0.747 | 0 |
-| 1001651 | Rh antigens and K Ag panel - Blood | LOINC | TRUE |  | 0.744 | 0 |
-| 46236305 | HLA class I and II IgG panel - Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.743 | 0 |
-| 4098070 | Blood group antibody screening | SNOMED | TRUE |  | 0.743 | 0 |
-| 37397947 | Coeliac disease screen | SNOMED | TRUE |  | 0.735 | 0 |
-| 3035338 | HLA-DQ4 [Presence] | LOINC | TRUE |  | 0.735 | 0 |
-| 46236303 | HLA-A and B and C (class I) IgG panel [Identifier] - Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.733 | 0 |
-| 3042240 | HLA-DQB1*2 [Presence] | LOINC | TRUE |  | 0.730 | 33,160 |
-| 40767130 | KIR gene allele 2DL5 [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.728 | 0 |
-| 40767131 | KIR gene allele 2DS1 [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.727 | 0 |
-| 40771561 | Enterocyte Ab panel - Serum | LOINC | TRUE |  | 0.726 | 0 |
+| 3048469 | 10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 3027159 | OXcarbazepine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3018980 | carBAMazepine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,570 |
+| 3006442 | Creatine [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 3,020 |
+| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,797,280 |
+| 3014724 | Creatinine [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 73,970 |
+| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 1.000 | 192,550 |
+| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 880,220 |
+| 3037459 | Creatinine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 1.000 | 1,900 |
+| 3007196 | Creatinine [Moles/volume] in Dialysis fluid | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 3037441 | Creatinine [Moles/volume] in Peritoneal dialysis fluid | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 3038385 | Creatinine [Moles/volume] in Peritoneal fluid | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 40771922 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M | LOINC | TRUE | mL/min | 1.000 | 407,178,970 |
+| 40763013 | Perphenazine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3021387 | Prolactin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 79,800 |
+| 21491863 | Macroprolactin/Prolactin in Serum or Plasma | LOINC | TRUE | % | 0.979 | 0 |
+| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.967 | 40,030 |
+| 3013539 | Creatinine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.961 | 6,710 |
+| 3041045 | Creatinine [Moles/volume] in 24 hour Peritoneal dialysis fluid | LOINC | TRUE | umol/L | 0.958 | 0 |
+| 3041197 | Creatinine [Moles/volume] in 24 hour Dialysis fluid | LOINC | TRUE | umol/L | 0.957 | 0 |
+| 3001139 | carBAMazepine free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.953 | 0 |
+| 3028639 | carBAMazepine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.952 | 585,630 |
+| 1617628 | carBAMazepine [Moles/volume] in Serum or Plasma --trough | LOINC | TRUE | umol/L | 0.942 | 0 |
+| 3048925 | Creatinine [Mass/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.937 | 18,680 |
+| 3005839 | 10-Hydroxycarbazepine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.936 | 13,990 |
+| 3022673 | Creatinine [Mass/volume] in Dialysis fluid | LOINC | TRUE | mg/L | 0.934 | 20,650 |
+| 3009079 | Perphenazine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.934 | 0 |
+| 3015160 | Creatine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.934 | 204,570 |
+| 36303754 | OXcarbazepine [Moles/volume] in Serum or Plasma --trough | LOINC | TRUE | umol/L | 0.933 | 0 |
+| 21491979 | Prolactin monomeric [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.933 | 0 |
+| 3042112 | Creatinine [Moles/time] in 12 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.932 | 0 |
+| 21492443 | Creatinine [Moles/volume] in Peritoneal dialysis fluid --overnight dwell | LOINC | TRUE | umol/L | 0.932 | 0 |
+| 40764999 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.932 | 12,293,620 |
+| 1617081 | carBAMazepine [Moles/volume] in Serum or Plasma --peak | LOINC | TRUE | umol/L | 0.931 | 0 |
+| 3016647 | Creatinine [Mass/volume] in Peritoneal fluid | LOINC | TRUE | ug/L | 0.931 | 38,440 |
+| 3004722 | Prolactin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.930 | 1,509,540 |
+| 46236952 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M | LOINC | TRUE | mL/min | 0.930 | 185,449,030 |
+| 43055514 | Macroprolactin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.929 | 0 |
+| 3040071 | Creatinine [Moles/time] in 24 hour Body fluid | LOINC | TRUE | umol/(24.h) | 0.926 | 0 |
+| 3036148 | OXcarbazepine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.926 | 18,580 |
+| 3042571 | Creatinine [Moles/time] in 24 hour Dialysis fluid | LOINC | TRUE | umol/(24.h) | 0.926 | 0 |
+| 3052562 | Creatinine [Moles/volume] in Dialysis fluid --overnight | LOINC | TRUE | umol/L | 0.925 | 0 |
+| 40758717 | OXcarbazepine + 10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.924 | 0 |
+| 21491015 | Creatinine [Moles/volume] in Peritoneal dialysis fluid --2 hour dwell specimen | LOINC | TRUE | umol/L | 0.923 | 0 |
+| 3032932 | Creatinine [Mass or Moles] in 24 hour Urine | LOINC | TRUE |  | 0.922 | 0 |
+| 21491016 | Creatinine [Moles/volume] in Peritoneal dialysis fluid --4 hour dwell specimen | LOINC | TRUE | umol/L | 0.922 | 0 |
+| 36660257 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine and Cystatin C-based formula (CKD-EPI)/1.73 sq M | LOINC | TRUE | mL/min | 0.922 | 5,620,990 |
+| 42529228 | Prolactin [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*-3.[iU]/L | 0.922 | 0 |
+| 3040510 | Creatinine [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.921 | 0 |
+| 40760977 | Perphenazine [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.920 | 0 |
+| 1616777 | Creatinine [Moles/volume] in Dialysis fluid --1 hour specimen | LOINC | TRUE | umol/L | 0.919 | 0 |
+| 648759 | Macroprolactin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.918 | 0 |
+| 1988208 | Creatinine [Moles/time] in 6 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.918 | 0 |
+| 3030104 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (Schwartz)/1.73 sq M | LOINC | TRUE | mL/min | 0.917 | 300,519,620 |
+| 3045443 | Creatinine [Moles/time] in 2 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.915 | 0 |
+| 40763381 | OXcarbazepine [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.912 | 0 |
+| 3964702 | Creatinine [Moles/volume] in Venous blood | LOINC | TRUE | umol/L | 0.910 | 0 |
+| 3027569 | carBAMazepine.bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.909 | 40,380 |
+| 3029859 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Cystatin C-based formula/1.73 sq M | LOINC | TRUE | mL/min | 0.909 | 1,502,770 |
+| 3004239 | Creatinine [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.908 | 1,359,250 |
+| 37162432 | Creatinine molar concentration in dialysis fluid | SNOMED | TRUE |  | 0.908 | 0 |
+| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.908 | 409,586,930 |
+| 21491864 | Prolactin.dimeric [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.906 | 0 |
+| 3043636 | Macroprolactin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.906 | 7,020 |
+| 1260102 | Creatinine [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | umol/L | 0.906 | 0 |
+| 646897 | carBAMazepine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.905 | 0 |
+| 3016662 | Creatinine [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.903 | 17,918,990 |
+| 647047 | Creatinine [Measurement] in Peritoneal dialysis fluid | LOINC | FALSE |  | 0.903 | 0 |
+| 3045558 | Creatinine [Moles/volume] in Dialysis fluid --2 hour specimen | LOINC | TRUE | umol/L | 0.903 | 0 |
+| 40763014 | Perphenazine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.901 | 0 |
+| 648312 | Creatinine [Measurement] in Dialysis fluid | LOINC | FALSE |  | 0.900 | 0 |
+| 3965919 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine, Cystatin C and Urea-based formula (CKiD)/1.73 sq M | LOINC | TRUE | mL/min | 0.899 | 0 |
+| 44816844 | Macroprolactin [Units/volume] in Serum or Plasma | LOINC | TRUE | [arb'U]/L | 0.899 | 0 |
+| 3050975 | Creatinine [Moles/volume] in Dialysis fluid --4 hour specimen | LOINC | TRUE | umol/L | 0.898 | 0 |
+| 1002191 | Creatinine [Moles/time] in 5 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.898 | 0 |
+| 40760837 | Creatinine [Mass/volume] in 24 hour Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.897 | 0 |
+| 44816864 | carBAMazepine [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.897 | 0 |
+| 3023985 | carBAMazepine free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.897 | 7,440 |
+| 3028415 | carBAMazepine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.896 | 0 |
+| 1619025 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M | LOINC | TRUE | mL/min | 0.895 | 19,297,660 |
+| 3041735 | Creatinine [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.894 | 0 |
+| 3030244 | Macroprolactin/Prolactin [Mass] in Serum or Plasma | LOINC | TRUE | % | 0.893 | 174,910 |
+| 42869913 | Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)/1.73 sq M among male population | LOINC | TRUE | mL/min | 0.893 | 16,400 |
+| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.893 | 17,660 |
+| 40763007 | OXcarbazepine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.891 | 0 |
+| 1091942 | Creatine/Creatinine [Molar ratio] in Serum or Plasma | LOINC | TRUE | /10*3 | 0.891 | 0 |
+| 44816840 | Perphenazine [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.889 | 0 |
+| 3048276 | Creatinine [Mass/volume] in Peritoneal fluid --pre dialysis | LOINC | TRUE | ug/L | 0.887 | 0 |
+| 3040006 | Creatinine [Moles/volume] in 12 hour Urine | LOINC | TRUE | umol/L | 0.885 | 0 |
+| 3017250 | Creatinine [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.884 | 35,760,710 |
+| 3051825 | Creatinine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.884 | 5,017,720 |
+| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.883 | 0 |
+| 3022976 | Prolactin [Units/volume] in Serum or Plasma by 3rd IS | LOINC | TRUE |  | 0.882 | 0 |
+| 646651 | Prolactin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.880 | 0 |
+| 3038830 | Creatinine [Moles/volume] in Urine --baseline | LOINC | TRUE | mmol/L | 0.878 | 0 |
+| 3022689 | Creatine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.876 | 0 |
+| 43055493 | OXcarbazepine [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.876 | 0 |
+| 3034933 | Prolactin monomeric [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.875 | 9,380 |
+| 3015481 | Prolactin [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.874 | 97,750 |
+| 648565 | Perphenazine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.871 | 0 |
+| 1092280 | Pregabalin [Presence] in Urine | LOINC | TRUE |  | 0.870 | 0 |
+| 3051050 | Macroprolactin/Prolactin [Moles] in Serum or Plasma | LOINC | TRUE | % | 0.870 | 2,870 |
+| 40763094 | 10-Hydroxycarbazepine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.870 | 0 |
+| 40763015 | Perphenazine [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.869 | 0 |
+| 3042611 | fluPHENAZine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.865 | 0 |
+| 3041578 | Trifluoperazine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.865 | 0 |
+| 40763219 | Perphenazine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.863 | 0 |
+| 3027012 | Platinum [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.857 | 0 |
+| 40757506 | Creatinine [Moles/volume] in Pleural fluid | LOINC | TRUE | umol/L | 0.856 | 0 |
+| 43055409 | Macroprolactin/Prolactin [Pure mass fraction] in Serum or Plasma | LOINC | TRUE |  | 0.855 | 0 |
+| 1259476 | Pregabalin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.851 | 0 |
+| 37172807 | Creatine molar concentration in plasma | SNOMED | TRUE |  | 0.851 | 0 |
+| 40763008 | OXcarbazepine [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.850 | 0 |
+| 3014435 | Carbamazepine 10,11-Epoxide [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.843 | 0 |
+| 3012731 | Oxazepam [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.843 | 0 |
+| 1259775 | Creatine [Moles/volume] in DBS | LOINC | TRUE | mmol/L | 0.843 | 0 |
+| 3048406 | Carbamazepine 10,11-epoxide free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.841 | 0 |
+| 37170469 | Macroprolactin mass concentration in plasma | SNOMED | TRUE |  | 0.841 | 0 |
+| 40765162 | Creatinine [Moles/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | umol/L | 0.838 | 0 |
+| 3044558 | Creatinine [Moles/volume] in Serum or Plasma --pre XXX challenge | LOINC | TRUE | umol/L | 0.835 | 0 |
+| 3039552 | Creatinine [Moles/volume] in Serum or Plasma --1 hour pre XXX challenge | LOINC | TRUE | umol/L | 0.835 | 0 |
+| 3045185 | Creatine [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.835 | 0 |
+| 3041320 | Creatinine [Moles/volume] in Serum or Plasma --1 hour post XXX challenge | LOINC | TRUE | umol/L | 0.829 | 0 |
+| 44789223 | Macroprolactin measurement | SNOMED | TRUE |  | 0.823 | 0 |
+| 46257491 | Pregabalin | CPT4 | TRUE |  | 0.822 | 4,050,120 |
+| 3034426 | Prothrombin time (PT) | LOINC | TRUE | s | 0.817 | 241,198,140 |
+| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.815 | 7,019,740 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.809 | 3,020 |
+| 3016754 | Carbamazepine 10,11-Epoxide [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.798 | 7,620 |
+| 645718 | Pregabalin [Presence] in Saliva (oral fluid) | LOINC | FALSE |  | 0.792 | 0 |
+| 43055077 | 3-Hydroxysuberate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.792 | 0 |
+| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.790 | 795,060 |
+| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.783 | 192,170 |
+| 3041133 | Prothrombin time (PT) in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.778 | 0 |
+| 37020221 | Pregabalin [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.777 | 16,400 |
+| 40766851 | Pregabalin [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.764 | 10,420 |
+| 3043450 | Prothrombin time (PT) factor substitution in Platelet poor plasma by Coagulation assay --1H post incubation with 1:4 normal plasma | LOINC | TRUE | s | 0.764 | 0 |
+| 3046608 | Prothrombin time (PT) factor substitution in Platelet poor plasma by Coagulation assay --1H post incubation with normal plasma | LOINC | TRUE | s | 0.763 | 5,340 |
+| 3046589 | Prothrombin time (PT) factor substitution in Platelet poor plasma by Coagulation assay --2H post incubation with 1:4 normal plasma | LOINC | TRUE | s | 0.762 | 0 |
+| 4245261 | Prothrombin time | SNOMED | TRUE |  | 0.762 | 110,208,370 |
+| 44789246 | Pregabalin level | SNOMED | TRUE |  | 0.760 | 0 |
+| 3021574 | Platinum [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.758 | 0 |
+| 3012916 | Platinum [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.747 | 0 |
+| 3029590 | Platinum [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.745 | 0 |
+| 646336 | Platinum [Measurement] in Urine | LOINC | FALSE |  | 0.744 | 0 |
+| 3040810 | Platinum [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 0.739 | 0 |
+| 3039605 | Platinum [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.726 | 0 |
+| 40763178 | Palladium [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.726 | 0 |
+| 3001091 | Platinum [Mass/volume] in Specimen | LOINC | TRUE | ug/L | 0.717 | 0 |
+| 3033635 | Gold [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.702 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4241 | b-hlakeli |  |  | 3115 | 3043 | 100% | name | 100 |  |  | N[119];A[316] | POS 15%, NEG 16% | B -Keliakia, HLA-tautiassosiaatio, DNA-tutkimus |  | Blood |  | HLA-DQ2 and HLA-DQ8 [Presence] in Blood by Molecular genetics method |
-| 4242 | b-veriryhmäjavasta-aineseulonta |  |  | 2389 | 2318 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | ABO and Rh group and Antibody screen panel - Blood |
-| 4243 | b-veriryhmävasta-aineet,raskaudenaikaiset |  |  | 4165 | 2576 | 100% | name | 100 |  |  | N[73] |  |  |  | Blood |  | Blood group antibody screen [Presence] in Blood |
-| 4244 | b-veriryhmävasta-aineet,raskaudenaikaiset(äidinnäyte) |  |  | 1729 | 1167 | 100% | name | 100 |  |  | N[182] |  |  |  | Blood |  | Blood group antibody screen [Presence] in Blood |
-| 4245 | b-vrab-gr |  |  | 67678 | 30437 | 100% | name | 100 |  |  | N[7508] | NEG <1% | B -Veriryhmävasta-aineet, raskaudenaikaiset |  | Blood |  | Blood group antibody screen [Presence] in Blood |
-| 4246 | b-vrabgrs |  |  | 2423 | 1075 | 100% | name | 100 |  |  | N[355] |  | B -Veriryhmävasta-aineet, raskaudenaikaiset, seurantatutkimus |  | Blood |  | Blood group antibody screen [Presence] in Blood |
-| 4247 | b-vrabtu1 |  |  | 7914 | 4281 | 100% | name | 100 |  |  | N[2384] |  | B -Veriryhmä, vasta-aineet, tunnistus |  | Blood |  | Blood group antibodies identified in Blood |
-| 4248 | p-veriryhmävasta-aine,seulonta |  |  | 2218 | 1009 | 100% | name | 100 |  |  | A[155] | POS 7%, NEG 92% |  |  | Plasma |  | Blood group antibody screen [Presence] in Serum or Plasma |
-| 4249 | p-veriryhmävasta-aineet,seulonta |  |  | 9842 | 7189 | 100% | name | 100 |  |  | N[491] | POS 4%, NEG 79% |  |  | Plasma |  | Blood group antibody screen [Presence] in Serum or Plasma |
-| 4250 | s-borrelia,vasta-aineetiggvarmistustutkimus |  |  | 507 | 433 | 65% | name | 95.66 |  |  | N[322];A[82];H[17] | ABOVE 18%, BELOW 77% |  |  | Serum |  | Borrelia burgdorferi Ab.IgG [Units/volume] in Serum |
-| 4251 | s-borrelia,vasta-aineetigmvarmistustutkimus | au/ml | au/ml | 558 | 453 | 67% | name+unit+values | 0 | [4, 7, 8, 11, 14, 19, 25, 30, 52] | AF[,18] AM[,18] | N[305];A[150];H[86] |  |  |  | Serum |  | Borrelia burgdorferi Ab.IgM [Units/volume] in Serum |
-| 4252 | s-c-anca-vasta-aineet,immunofluoresenssi |  |  | 1114 | 1030 | 98% | name | 100 |  |  | N[265] | NEG 4% |  |  | Serum |  | Neutrophil cytoplasmic Ab.cytoplasmic in Serum by Immunofluorescence |
-| 4253 | s-cmvavi |  |  | 5319 | 4058 | 98% | name+values | 85.34 | [0.584, 3, 65, 79.9, 84, 87, 89, 91, 94] |  | N[2713] | ABOVE <1%, BELOW <1% | S -Cytomegalovirus, vasta-aineet, aviditeetti |  | Serum |  | Cytomegalovirus Ab.IgG avidity [Ratio] in Serum |
-| 4254 | s-ebvavi |  |  | 3882 | 3185 | 94% | name | 100 |  |  | N[2391] |  | S -Epstein-Barrin virus, vasta-aineet, aviditeetti |  | Serum |  | Epstein Barr virus Ab.IgG avidity in Serum |
-| 4255 | s-keliakia,vasta-ainetutkimus |  |  | 1276 | 1239 | 100% | name | 100 |  |  | N[19] |  |  |  | Serum |  | Celiac disease panel - Serum |
-| 4256 | s-leuabi |  |  | 4273 | 1204 | 100% | name | 100 |  |  | N[1247] |  | S -Leukosyyttivasta-aineet, luokka I, IgG, tunnistus |  | Serum |  | HLA Class I Ab.IgG identified in Serum |
-| 4257 | s-leuabii |  |  | 3193 | 827 | 100% | name | 100 |  |  | N[911] |  | S -Leukosyyttivasta-aineet, luokka II, IgG, tunnistus |  | Serum |  | HLA Class II Ab.IgG identified in Serum |
-| 4258 | s-leuabpr |  |  | 9130 | 2095 | 96% | name | 100 |  |  | N[2635] |  | S- Leukosyyttivasta-aineet, paneelireaktiiviset, IgG |  | Serum |  | HLA Ab.IgG panel reactive in Serum |
-| 4259 | s-leukabo |  |  | 7949 | 1831 | 100% | name | 100 |  |  | N[2143];A[434] |  | S -Leukosyyttivasta-aineet, IgG, seulonta |  | Serum |  | HLA Ab.IgG [Presence] in Serum |
-| 4260 | s-p-anca-vasta-aineet,immunofluoresenssi |  |  | 1137 | 1038 | 99% | name | 100 |  |  | N[271] | NEG 5% |  |  | Serum |  | Neutrophil cytoplasmic Ab.perinuclear in Serum by Immunofluorescence |
-| 4261 | s-parvavi |  |  | 638 | 500 | 98% | name | 95.77 |  |  | N[278] |  | S -Parvovirus, vasta-aineet, aviditeetti |  | Serum |  | Parvovirus B19 Ab.IgG avidity in Serum |
-| 4262 | s-puumavi |  |  | 1922 | 1745 | 100% | name | 99.17 |  |  | N[703] |  | S -Puumala-virus, vasta-aineet, aviditeetti |  | Serum |  | Puumala virus Ab.IgG avidity in Serum |
-| 4263 | s-toxoavi |  |  | 2879 | 2448 | 98% | name+values | 96.98 | [0.4, 0.46, 0.53, 0.56, 0.64, 7, 51, 76, 84] |  | N[1385] |  | S -Toxoplasma, vasta-aineet, aviditeetti |  | Serum |  | Toxoplasma gondii Ab.IgG avidity [Ratio] in Serum |
-| 4264 | s-vrab-o |  |  | 320052 | 124804 | 100% | name | 100 |  |  | N[104229] | POS 4%, NEG 93% | S -Veriryhmävasta-aineet, seulonta (kval) |  | Serum | Qualitative test (also semi-quantitative) | Blood group antibody screen [Presence] in Serum or Plasma |
-| 4265 | veriryhmävasta-aineet,raskaudenaikaiset,verestä |  |  | 613 | 354 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood group antibody screen [Presence] in Blood |
-| 4266 | veriryhmävasta-aineet,raskaudenaikaiset,veri |  |  | 541 | 284 | 100% | name | 100 |  |  | N[11] |  |  |  |  |  | Blood group antibody screen [Presence] in Blood |
-| 4267 | veriryhmävasta-aineet,seulonta |  |  | 11856 | 8139 | 100% | name | 100 |  |  | N[12];A[74] | POS 3%, NEG 82% |  |  |  |  | Blood group antibody screen [Presence] in Serum or Plasma |
-| 4268 | veriryhmävasta-aineet,seulonta,plasmasta |  |  | 8823 | 3570 | 100% | name | 100 |  |  | A[188] | POS 3%, NEG 96% |  |  |  |  | Blood group antibody screen [Presence] in Serum or Plasma |
-| 4269 | veriryhmävasta-aineet,seulonta,spr |  |  | 1823 | 1209 | 100% | name | 100 |  |  | N[74] | POS 11%, NEG 86% |  |  |  |  | Blood group antibody screen [Presence] in Serum or Plasma |
+| 4222 | -krea | umol/l | umol/l | 810 | 558 | 98% | name+unit+values | 0 | [48, 57, 65, 75, 86, 102, 126, 175, 440] |  | N[270] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4223 | as-krea | umol/l | umol/l | 167 | 112 | 86% | name+unit+values | 0.6 | [53, 62, 76, 86, 116, 256, 431, 493, 621] |  | N[12] |  | As-Kreatiniini |  | Ascitic fluid |  | Creatinine [Moles/volume] in Peritoneal fluid |
+| 4224 | b-krea |  |  | 529 | 369 | 100% | name+values | 0.38 | [57, 64, 71, 77, 83, 91, 99, 115, 160] | AF[50,90] AM[60,100] | A[195] |  |  | Kreatiniini | Blood |  | Creatinine [Moles/volume] in Blood |
+| 4225 | b-kreatiniini |  |  | 128 | 110 | 72% | name+values | 0 | [66, 72, 76, 83, 89, 97, 104, 125, 162] | AF[50,90] AM[60,100] | N[75];A[53] |  |  |  | Blood |  | Creatinine [Moles/volume] in Blood |
+| 4226 | di-krea | umol/l | umol/l | 448 | 61 | 100% | name+unit+values | 0 | [144, 232, 292, 348, 413, 476, 558, 658, 800] |  |  |  | Di-Kreatiniini |  | Dialysis fluid |  | Creatinine [Moles/volume] in Dialysis fluid |
+| 4227 | du-krea | mmol | mmol | 1712 | 1226 | 77% | name+unit+values | 0.18 | [3, 5, 6.8, 8, 9, 10, 11.5, 13.3, 16] | AF[6,13] AM[9,19] | N[241];A[736];L[31];H[38] |  | dU-Kreatiniini |  | 24-hour urine |  | Creatinine [Moles/time] in 24 hour Urine |
+| 4228 | du-krea |  |  | 493 | 350 | 22% | name+values | 44.02 | [5.7, 7.2, 8, 8.7, 9.1, 9.8, 10.7, 11.9, 14.5] | AF[10,18] AM[10,18] | A[174] |  | dU-Kreatiniini |  | 24-hour urine |  | Creatinine [Moles/time] in 24 hour Urine |
+| 4229 | fp-krea | umol/l | umol/l | 784895 | 115485 | 100% | name+unit+values | 0 | [56, 62, 68, 73, 78, 84, 92, 105, 139] | AF[50,90] AM[60,100] MF[50,90] MM[,95] | N[60868];A[230259];L[927];H[11137] |  | fP-Kreatiniini |  | Fasting plasma |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
+| 4230 | fp-krea |  |  | 2724 | 1508 | 0% | name | 100 |  | AF[50,90] AM[60,100] | N[419];A[91] |  | fP-Kreatiniini |  | Fasting plasma |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
+| 4231 | fp-kreatiniini | umol/l | umol/l | 977 | 521 | 100% | name+unit+values | 0 | [55, 62, 67, 71, 76, 82, 88, 98, 113] | AF[50,90] AM[60,100] | N[702];A[59];L[60];H[156] |  |  |  | Fasting plasma |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
+| 4232 | fs-krea | umol/l | umol/l | 310896 | 130801 | 99% | name+unit+values | 0 | [58, 62, 66, 70, 73, 77, 81, 87, 95] | AF[50,90] AM[60,100] MF[50,90] MM[60,100] | N[100268];A[1553];L[8383];H[22197] |  | fS-Kreatiniini |  | Fasting serum |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
+| 4233 | fs-krea |  |  | 1807 | 1469 | 1% | name+values | 71.78 | [63, 66, 70, 73, 76, 80, 84, 90, 98] | AF[50,90] AM[60,100] | N[259];A[23];L[428] |  | fS-Kreatiniini |  | Fasting serum |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
+| 4234 | fs-kreatiniini | umol/l | umol/l | 1124 | 823 | 99% | name+unit+values | 0 | [59, 63, 67, 71, 74, 78, 83, 89, 98] | AF[50,90] AM[60,100] | N[978];A[130] |  |  |  | Fasting serum |  | Creatinine [Moles/volume] in Serum or Plasma --fasting |
+| 4235 | fs-pt |  |  | 238 | 201 | 100% | name | 100 |  |  |  |  |  | Platina | Fasting serum |  | Platinum in Serum or Plasma --fasting |
+| 4236 | kreatiniini | mmol/l | mmol/l | 501 | 368 | 1% | name+unit+values | 0 | [3.8, 5.3, 6.24, 7.2, 8.3, 9.6, 11.2, 13.4, 18.1] |  | N[407] |  |  |  |  |  | Creatinine [Moles/volume] in Urine |
+| 4237 | kreatiniini | umol/l | umol/l | 60566 | 14450 | 95% | name+unit+values | 0 | [56, 63, 69, 75, 81, 90, 100, 117, 154] | AF[50,90] AM[60,100] | N[652];A[23793] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4238 | kreatiniini |  |  | 2799 | 1837 | 4% | name | 100 |  | AF[50,90] AM[60,100] | N[392] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4239 | p-krea | ml/min/173m2 | ml/min/173m2 | 185 | 124 | 0% | name+unit+values | 0 | [61.1, 63.5, 65.5, 68.6, 72, 74.1, 76.4, 79.7, 83.7] |  | N[14];A[171] |  | P -Kreatiniini |  | Plasma |  | Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood |
+| 4240 | p-krea | umol | umol | 1295 | 373 | 0% | name+unit+values | 0 | [57, 63, 67, 71, 76, 82, 88, 98, 120] | AF[50,90] AM[60,105] | A[314] |  | P -Kreatiniini |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4241 | p-krea | umol/l | umol/l | 8353154 | 426647 | 98% | name+unit+values | 0.02 | [54, 60, 66, 71, 76, 83, 91, 104, 135] | AF[50,90] AM[60,100] MF[10,76] MM[10,76] | N[1667513];A[1724765];AA[35];L[281417];H[746279];HH[13970] |  | P -Kreatiniini |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4242 | p-krea |  |  | 132904 | 61330 | 2% | name | 100 |  | AF[50,90] AM[60,100] MF[50,90] MM[35,95] | N[2226];A[14674];AA[8];L[415];H[57] | ABOVE <1%, BELOW <1% | P -Kreatiniini |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4243 | p-kreatiniini | umol/l | umol/l | 173230 | 44585 | 100% | name+unit+values | 0 | [55, 61, 67, 72, 77, 83, 91, 104, 131] | AF[50,90] AM[60,100] | N[46206];A[39547];L[2783];H[13365] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4244 | p-kreatiniini |  |  | 471 | 410 | 0% | name | 100 |  | AF[50,90] AM[60,100] | N[8] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4245 | p-kreatiniini-vt |  |  | 292 | 202 | 98% | name+values | 0 | [54, 62, 67, 72, 80, 89, 105, 129, 188] |  |  |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4246 | p-prl | mu/l | mu/l | 10969 | 6514 | 98% | name+unit+values | 0 | [139, 185, 223, 260, 305, 361, 435, 568, 902] | AF[102,496] AM[86,324] MF[102,496] | N[872];A[3035];L[63];H[441];HH[29] |  | P -Prolaktiini |  | Plasma |  | Prolactin [Units/volume] in Serum or Plasma |
+| 4247 | p-prl |  |  | 173 | 132 | 2% | name | 100 |  | AF[102,496] | A[52] | BELOW 39% | P -Prolaktiini |  | Plasma |  | Prolactin [Units/volume] in Serum or Plasma |
+| 4248 | p-prolaktiini | mu/l | mu/l | 462 | 377 | 100% | name+unit+values | 0 | [130, 166, 214, 245, 281, 326, 399, 519, 826] | AF[102,496] AM[86,324] | N[150];A[104];L[8];H[39] |  |  |  | Plasma |  | Prolactin [Units/volume] in Serum or Plasma |
+| 4249 | p-pt | s | s | 184 | 25 | 100% | name+unit | 0 |  |  | A[32] |  |  | Platina | Plasma |  | Prothrombin time (PT) in Plasma |
+| 4250 | pd-krea | umol/l | umol/l | 1008 | 168 | 97% | name+unit+values | 0.4 | [184, 257, 317, 370, 416, 474, 550, 651, 796] |  | N[96] |  | Pd-Kreatiniini |  | Peritoneal dialysis fluid |  | Creatinine [Moles/volume] in Peritoneal dialysis fluid |
+| 4251 | pika-kreatiniini | umol/l | umol/l | 183 | 103 | 100% | name+unit+values | 0 | [52, 58, 64, 70, 76, 84, 91, 103, 130] |  |  |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4252 | plasmankreatiniini(k) | umol/l | umol/l | 3139 | 848 | 100% | name+unit+values | 0 | [47, 55, 61, 68, 76, 85, 97, 116, 152] | AF[50,90] AM[60,100] | N[1602];H[980] |  |  |  |  |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4253 | pregabaliini |  |  | 127 | 72 | 100% | name | 100 |  |  |  | NEG 84% |  |  |  |  | Pregabalin [Presence] |
+| 4254 | prolaktiini | mu/l | mu/l | 158 | 129 | 100% | name+unit+values | 0 | [155, 210, 241, 276, 315, 380, 521, 725, 1235] | AF[102,496] AM[86,324] | N[35];A[47];H[12] |  |  |  |  |  | Prolactin [Units/volume] in Serum or Plasma |
+| 4255 | provtagnin |  |  | 476 | 225 | 100% | name | 100 |  |  | N[476] |  |  |  |  |  |  |
+| 4256 | s-karba | umol/l | umol/l | 3581 | 1194 | 76% | name+unit+values | 0.06 | [18, 22, 25, 28, 30, 33, 35, 39, 44] | AF[20,50] AM[20,50] | N[524];A[620];L[113];H[114] |  | S -Karbamatsepiini |  | Serum |  | Carbamazepine [Moles/volume] in Serum or Plasma |
+| 4257 | s-karba |  |  | 1125 | 643 | 24% | name+values | 59.64 | [18, 22, 26, 28, 30, 32, 34, 38, 42] | AF[20,40] AM[20,40] | N[27];A[343];L[136];H[12] | BELOW 33% | S -Karbamatsepiini |  | Serum |  | Carbamazepine [Moles/volume] in Serum or Plasma |
+| 4258 | s-krea | umol/l | umol/l | 17889 | 11078 | 95% | name+unit+values | 0 | [58, 64, 68, 72, 76, 81, 86, 93, 107] | AF[50,90] AM[60,100] MF[15,90] | N[12939];A[75];L[337];H[2797] |  | S -Kreatiniini |  | Serum |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4259 | s-krea |  |  | 973 | 830 | 5% | name | 95.27 |  | AF[40,90] AM[60,100] | L[10];H[43] |  | S -Kreatiniini |  | Serum |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4260 | s-kreatiniini | umol/l | umol/l | 927 | 830 | 98% | name+unit+values | 0 | [57, 63, 67, 71, 75, 79, 84, 90, 99] | AF[50,90] AM[60,100] | N[804];H[78] |  |  |  | Serum |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 4261 | s-krtiin | umol/l | umol/l | 337 | 253 | 100% | name+unit+values | 0.59 | [53, 58, 63, 66, 70, 74, 79, 86, 91] | AF[50,90] | N[18];A[15];L[9];H[11] |  | S -Kreatiini |  | Serum |  | Creatine [Moles/volume] in Serum or Plasma |
+| 4262 | s-ohkarba | umol/l | umol/l | 4339 | 1740 | 84% | name+unit+values | 0.02 | [27, 36, 42, 48, 55, 62, 69, 81, 100] | AF[30,160] AM[30,160] | N[1045];A[453];L[231];H[19] |  | S -Hydroksikarbatsepiini (10-) |  | Serum |  | 10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma |
+| 4263 | s-ohkarba |  |  | 823 | 460 | 16% | name+values | 53.95 | [25, 34, 41, 48, 54, 60, 70, 85, 105] | AF[30,120] AM[30,120] | N[7];A[226];L[39] | BELOW 25% | S -Hydroksikarbatsepiini (10-) |  | Serum |  | 10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma |
+| 4264 | s-okarba | umol/l | umol/l | 190 | 98 | 52% | name+unit+values | 8.95 | [0.4, 0.4, 0.8, 0.8, 0.8, 1, 1.2, 2, 2] |  | N[11] |  | S -Okskarbatsepiini |  | Serum |  | Oxcarbazepine [Moles/volume] in Serum or Plasma |
+| 4265 | s-okarba |  |  | 174 | 101 | 48% | name | 91.38 |  |  |  | BELOW 91% | S -Okskarbatsepiini |  | Serum |  | Oxcarbazepine [Moles/volume] in Serum or Plasma |
+| 4266 | s-perfen | nmol/l | nmol/l | 321 | 161 | 77% | name+unit+values | 0.31 | [0.5, 0.8, 1.1, 1.5, 2, 2.6, 3.6, 4.9, 6.9] | AF[1.5,6] AM[1.5,6] | N[68];A[91];L[60];H[9] |  | S -Perfenatsiini |  | Serum |  | Perphenazine [Moles/volume] in Serum or Plasma |
+| 4267 | s-prl | miu/l | miu/l | 1647 | 1529 | 5% | name+unit+values | 0 | [99, 123, 142, 161, 182, 206, 242, 295, 454] | AF[96,770] AM[53,360] | N[169];A[21];L[90];H[74] |  | S -Prolaktiini |  | Serum |  | Prolactin [Units/volume] in Serum or Plasma |
+| 4268 | s-prl | mu/l | mu/l | 33340 | 19561 | 93% | name+unit+values | 0.12 | [116, 154, 188, 223, 266, 318, 394, 527, 841] | AF[102,496] AM[86,324] MF[50,496] MM[86,324] | N[7521];A[5394];L[647];H[3647] |  | S -Prolaktiini |  | Serum |  | Prolactin [Units/volume] in Serum or Plasma |
+| 4269 | s-prl |  |  | 816 | 561 | 2% | name | 100 |  | AF[102,496] AM[86,324] | N[13];A[165];L[130] | BELOW 28% | S -Prolaktiini |  | Serum |  | Prolactin [Units/volume] in Serum or Plasma |
+| 4270 | s-prlmakr |  |  | 2058 | 1497 | 100% | name | 100 |  |  | N[114] |  | S -Prolaktiini, makro |  | Serum |  | Macroprolactin in Serum or Plasma |
+| 4271 | s-prolaktiini | mu/l | mu/l | 1477 | 1189 | 95% | name+unit+values | 0 | [109, 142, 177, 210, 244, 289, 356, 433, 703] | AF[102,496] AM[,324] | N[46];A[330];H[22] |  |  |  | Serum |  | Prolactin [Units/volume] in Serum or Plasma |
+| 4272 | se-krea | umol/l | umol/l | 827 | 352 | 97% | name+unit+values | 0.36 | [49, 68, 90, 140, 255, 331, 414, 523, 775] |  | N[7] |  | Se-Kreatiniini |  | Secretion |  | Creatinine [Moles/volume] in Body fluid |
+| 4273 | se-kreatiniini | umol/l | umol/l | 112 | 54 | 100% | name+unit | 0 |  |  | N[19] |  |  |  | Secretion |  | Creatinine [Moles/volume] in Body fluid |
+| 4274 | u-krea | mmol/l | mmol/l | 548673 | 155475 | 98% | name+unit+values | 0.02 | [3.1, 4.1, 5, 5.9, 6.9, 8, 9.4, 11.4, 14.7] | AF[1.7,19.4] AM[2.3,23.5] | N[94459];A[3250];L[3168];H[2208] |  | U -Kreatiniini |  | Urine |  | Creatinine [Moles/volume] in Urine |
+| 4275 | u-krea | umol/l | umol/l | 4279 | 2778 | 1% | name+unit+values | 0 | [3114, 4108, 4962, 5881, 6826, 7935, 9290, 11120, 14040] |  | N[325] |  | U -Kreatiniini |  | Urine |  | Creatinine [Moles/volume] in Urine |
+| 4276 | u-krea |  |  | 5815 | 4800 | 1% | name | 100 |  | AF[1.7,19.4] AM[2.3,23.5] | N[287];A[18];L[14] | BELOW 1% | U -Kreatiniini |  | Urine |  | Creatinine [Moles/volume] in Urine |
+| 4277 | u-kreatiniini | mmol/l | mmol/l | 44285 | 26174 | 98% | name+unit+values | 0 | [3.3, 4.2, 5, 5.9, 6.7, 7.7, 9, 10.7, 13.4] | AF[1.7,19.4] AM[2.3,23.5] | N[4559];A[163] |  |  |  | Urine |  | Creatinine [Moles/volume] in Urine |
+| 4278 | u-kreatiniini |  |  | 691 | 183 | 2% | name | 100 |  |  | N[7] |  |  |  | Urine |  | Creatinine [Moles/volume] in Urine |
 

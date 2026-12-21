@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,15 +158,42 @@ Here is group 111 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5039 | ekg,12kytkentäälevossa |  |  | 7968 | 3974 | 100% | name | 100 |  |  | N[222] |  |  |  |  |  |
-| 5040 | ekg,12kytkentäälevossa(asi |  |  | 11280 | 6178 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 5041 | ekg,12kytkentäälevossa(asiakkaanottama) |  |  | 7138 | 4272 | 100% | name | 100 |  |  | N[17] |  |  |  |  |  |
-| 5042 | ekg,12kytkentäälevossa(asiakkanottama) |  |  | 1288 | 726 | 100% | name | 100 |  |  | N[285] |  |  |  |  |  |
-| 5043 | ekg-12 |  |  | 745615 | 251737 | 100% | name+values | 99.99 | [1, 1, 1, 1, 1, 10220, 21020, 60620, 71020] |  | N[35372];A[10];IND[45] |  | EKG, 12 kytkentää levossa |  |  |  |
-| 5044 | ekg-12kytkentäälevossa |  |  | 2236 | 1497 | 100% | name | 100 |  |  | N[458] |  |  |  |  |  |
-| 5045 | ekg-15 |  |  | 1283 | 1028 | 100% | name | 100 |  |  | N[7] |  | EKG, 15 kytkentää |  |  |  |
-| 5046 | pl-12 |  |  | 1164 | 1043 | 100% | name | 100 |  |  |  | POS <1%, NEG 89% |  | EKG, 12 kytkentää levossa | Placenta |  |
-| 5047 | pt-ekg,12kytkentäälevossa |  |  | 91606 | 56620 | 100% | name | 99.95 |  |  | N[2359] |  |  |  | Patient |  |
-| 5048 | pt-ekg,12kytkentäälevossa,omarekisteröintimuseen |  |  | 3654 | 1652 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 5049 | pt-ekg,tavallinen12kytkentää |  |  | 1847 | 720 | 100% | name | 100 |  |  | N[39] |  |  |  | Patient |  |
+| 4989 | -cand-vi |  |  | 285 | 184 | 100% | name | 100 |  |  | A[32] | POS 9%, NEG 27% |  |  |  | Culture |
+| 4990 | -kat-vi |  |  | 205 | 163 | 100% | name | 100 |  |  | A[45] |  |  |  |  | Culture |
+| 4991 | -palovvi |  |  | 715 | 174 | 100% | name | 100 |  |  | N[199];A[89] |  |  |  |  |  |
+| 4992 | -sien-vi |  |  | 164 | 144 | 100% | name | 100 |  |  |  |  |  |  |  | Culture |
+| 4993 | -sien-vr |  |  | 181 | 161 | 100% | name | 100 |  |  | N[6] |  |  |  |  | Staining |
+| 4994 | -staupvl |  |  | 159 | 88 | 100% | name | 100 |  |  | N[43];A[6] |  |  |  |  |  |
+| 4995 | -stauvi |  |  | 681 | 635 | 100% | name | 100 |  |  | A[123] | NEG 9% |  |  |  |  |
+| 4996 | b-zn | umol/l | umol/l | 488 | 408 | 99% | name+unit+values | 0.61 | [74, 80, 84, 87, 89, 92, 95, 100, 105] | AF[61,115] AM[61,115] | N[338] |  | B -Sinkki |  | Blood |  |
+| 4997 | ex-kolonvi |  |  | 2250 | 997 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  |
+| 4998 | f-camp-vi |  |  | 167 | 145 | 100% | name | 100 |  |  |  |  |  |  | Feces | Culture |
+| 4999 | f-cereuvi |  |  | 206 | 152 | 100% | name | 100 |  |  |  |  |  |  | Feces |  |
+| 5000 | f-clpevi |  |  | 118 | 115 | 100% | name | 100 |  |  | A[12] |  |  |  | Feces |  |
+| 5001 | f-salm-vi |  |  | 607 | 410 | 100% | name | 100 |  |  |  | NEG 18% |  |  | Feces | Culture |
+| 5002 | f-stafvi |  |  | 107 | 105 | 100% | name | 100 |  |  | A[6] |  |  |  | Feces |  |
+| 5003 | fl-natiivi |  |  | 146 | 133 | 100% | name | 100 |  |  |  |  |  |  | Vaginal discharge |  |
+| 5004 | fl-str-bvi |  |  | 130 | 117 | 100% | name | 100 |  |  |  |  |  |  | Vaginal discharge |  |
+| 5005 | fl-strb-vi |  |  | 112 | 96 | 100% | name | 100 |  |  |  | NEG 6% |  |  | Vaginal discharge | Culture |
+| 5006 | fl-trhi-vi |  |  | 264 | 150 | 100% | name | 100 |  |  |  | NEG 59% |  |  | Vaginal discharge | Culture |
+| 5007 | fp-zn | umol/l | umol/l | 173 | 150 | 84% | name+unit+values | 0 | [8.7, 9.7, 10.4, 11, 11.9, 12.4, 13, 14.1, 15.9] |  | N[98];L[36] |  | fP-Sinkki |  | Fasting plasma |  |
+| 5008 | l-sauv | % | % | 4062 | 1063 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 3, 6] | AF[0,5] AM[0,5] | A[464] |  |  |  | Leukocyte |  |
+| 5009 | l-sauva | % | % | 4828 | 1346 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 3.5, 6] | AF[1,6] AM[1,6] MM[1,5] | N[63];A[1648] |  |  |  | Leukocyte |  |
+| 5010 | l-sauva |  |  | 244 | 141 | 5% | name+values | 43.03 | [0, 0, 0, 0, 1, 1, 2, 2.5, 4] | AF[1,6] AM[1,6] | N[136];A[62] |  |  |  | Leukocyte |  |
+| 5011 | l-sauvat | % | % | 3143 | 1179 | 93% | name+unit+values | 0.03 | [0, 0, 0, 0, 1, 1, 2, 3, 4] | AF[1,6] AM[1,6] | A[1334] |  |  |  | Leukocyte |  |
+| 5012 | l-sauvat |  |  | 224 | 180 | 7% | name | 100 |  | AF[1,6] AM[1,6] |  |  |  |  | Leukocyte |  |
+| 5013 | ns-staurvi |  |  | 1641 | 1211 | 100% | name | 100 |  |  | A[73] |  |  |  | Nasal secretion |  |
+| 5014 | p-zn | umol/l | umol/l | 4140 | 2587 | 93% | name+unit+values | 0.19 | [8.6, 9.6, 10.3, 11, 11.7, 12.1, 13, 14, 15.8] | AF[9,22] AM[12,26] | N[1306];A[718];L[167];H[66] |  | P -Sinkki |  | Plasma |  |
+| 5015 | p-zn |  |  | 296 | 244 | 7% | name+values | 32.43 | [7.5, 9, 10, 11, 11.6, 12, 12.5, 13, 14.1] | AF[9,22] AM[12,26] | N[35];A[52];L[6] |  | P -Sinkki |  | Plasma |  |
+| 5016 | ps-str-vi |  |  | 2795 | 1824 | 100% | name | 100 |  |  | A[84] | POS <1%, NEG 3% |  |  | Pharyngeal secretion | Culture |
+| 5017 | s-sindhi |  |  | 255 | 220 | 100% | name | 100 |  |  | N[47] |  |  |  | Serum |  |
+| 5018 | s-sinkki | umol/l | umol/l | 152 | 137 | 96% | name+unit+values | 0 | [9.5, 10.3, 10.8, 11.4, 12.1, 12.8, 13.5, 14, 15.1] | AF[9,18] AM[9,18] | N[106];L[8] |  |  |  | Serum |  |
+| 5019 | s-zn | umol/l | umol/l | 586 | 461 | 84% | name+unit+values | 0 | [10, 10.6, 11, 11.9, 12, 13, 13, 14, 15] | AF[9,18] AM[9,18] | N[29];A[43] |  |  | Sinkki | Serum |  |
+| 5020 | s-zn |  |  | 113 | 108 | 16% | name+values | 43.36 | [10, 10, 11, 12, 12, 12, 13, 13, 15] | AF[9,18] | N[8] |  |  | Sinkki | Serum |  |
+| 5021 | sc-hygvi |  |  | 251 | 174 | 100% | name | 100 |  |  |  |  |  | -Hygienianäyte, viljely; Hygienianäyte, viljely (äidinmaito) |  |  |
+| 5022 | sien-vi |  |  | 281 | 250 | 100% | name | 100 |  |  |  |  |  |  |  | Culture |
+| 5023 | sk-sien-vi |  |  | 381 | 318 | 100% | name | 100 |  |  | A[45] |  |  |  | Skin | Culture |
+| 5024 | sk-sienivi |  |  | 168 | 145 | 100% | name | 100 |  |  | N[145] | NEG 6% |  |  | Skin |  |
+| 5025 | u-stix-vt |  |  | 170 | 107 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 5026 | vre-vi |  |  | 1349 | 498 | 100% | name | 100 |  |  |  | NEG 1% |  |  |  | Culture |
 

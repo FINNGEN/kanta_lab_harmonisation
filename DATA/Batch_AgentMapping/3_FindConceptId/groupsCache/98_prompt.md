@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,152 +142,210 @@ Here is group 98.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3048469 | 10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
-| 3023530 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 3,310 |
-| 3030136 | 5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
-| 3022756 | Ceruloplasmin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 426,670 |
-| 3016616 | Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 8,290 |
-| 3017115 | Methotrexate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 34,460 |
-| 3001490 | Nucleated erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 33,315,770 |
-| 3007238 | Nucleated erythrocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 20,005,040 |
-| 3034708 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood | LOINC | TRUE | % | 1.000 | 9,465,980 |
-| 3024172 | Erythropoietin (EPO) [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.980 | 359,580 |
-| 3021106 | 5-Hydroxyindoleacetate [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.951 | 2,670 |
-| 40761514 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Automated count | LOINC | TRUE | % | 0.947 | 71,043,200 |
-| 3027880 | Dehydroepiandrosterone (DHEA) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.943 | 1,830 |
-| 3053291 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid | LOINC | TRUE | % | 0.938 | 2,380,050 |
-| 3003311 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Manual count | LOINC | TRUE | % | 0.936 | 16,986,780 |
-| 3005839 | 10-Hydroxycarbazepine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.936 | 13,990 |
-| 3004187 | Methotrexate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.931 | 4,050 |
-| 3006135 | Nucleated erythrocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.930 | 9,040,580 |
-| 40769422 | Nucleated erythrocytes/Leukocytes [Ratio] in Cord blood | LOINC | TRUE | % | 0.930 | 0 |
-| 40765176 | Nucleated erythrocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.928 | 0 |
-| 3015884 | Dehydroepiandrosterone sulfate (DHEA-S) [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.927 | 1,153,640 |
-| 3003985 | Beta hydroxybutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.927 | 208,010 |
-| 42868350 | 3-Hydroxyisobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.926 | 0 |
-| 3028129 | Nucleated erythrocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.923 | 12,080 |
-| 3028718 | 17-Hydroxyprogesterone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.922 | 174,990 |
-| 1616424 | Nucleated erythrocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.918 | 0 |
-| 40765009 | Nucleated erythrocytes [#/volume] in Blood from Fetus by Automated count | LOINC | TRUE | 10*9/L | 0.916 | 0 |
-| 3038737 | Methotrexate [Moles/volume] in Serum or Plasma --12 hours post dose | LOINC | TRUE | mmol/L | 0.913 | 0 |
-| 3042373 | Methotrexate [Moles/volume] in Serum or Plasma --24 hours post dose | LOINC | TRUE | mmol/L | 0.913 | 0 |
-| 40765177 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid by Automated count | LOINC | TRUE | % | 0.913 | 0 |
-| 3036309 | 5-Hydroxyindoleacetate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.913 | 6,910 |
-| 3052662 | Ceruloplasmin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.910 | 0 |
-| 3020337 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | nmol/L | 0.909 | 0 |
-| 3009695 | 17-Hydroxypregnenolone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.909 | 0 |
-| 1988128 | Methotrexate [Moles/volume] in Serum or Plasma --5 minutes post dose | LOINC | TRUE | umol/L | 0.907 | 0 |
-| 1989560 | Methotrexate [Moles/volume] in Serum or Plasma --18 hour post dose | LOINC | TRUE | umol/L | 0.906 | 0 |
-| 3015504 | Ceruloplasmin [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.906 | 0 |
-| 3011525 | 17-Hydroxyprogesterone [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.905 | 0 |
-| 42868589 | Methotrexate [Moles/volume] in Serum or Plasma --9th specimen | LOINC | TRUE | umol/L | 0.905 | 0 |
-| 3039945 | Methotrexate [Moles/volume] in Serum or Plasma --48 hours post dose | LOINC | TRUE | mmol/L | 0.905 | 0 |
-| 42868581 | Methotrexate [Moles/volume] in Serum or Plasma --10th specimen | LOINC | TRUE | umol/L | 0.905 | 0 |
-| 3040260 | Methotrexate [Moles/volume] in Serum or Plasma --4 hours post dose | LOINC | TRUE | mmol/L | 0.903 | 0 |
-| 3039835 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid by Manual count | LOINC | TRUE | % | 0.901 | 64,540 |
-| 40771130 | Nucleated erythrocytes/Leukocytes [Ratio] in Synovial fluid | LOINC | TRUE | % | 0.898 | 0 |
-| 3020416 | Erythrocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*12/L | 0.898 | 220,404,730 |
-| 3031042 | Nucleated cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.893 | 43,730 |
-| 21491052 | 3,4-Dihydroxybutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.893 | 0 |
-| 40758717 | OXcarbazepine + 10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.889 | 0 |
-| 3044334 | Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.888 | 0 |
-| 3010801 | 5-Hydroxyindoleacetate [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.885 | 0 |
-| 3051403 | 5-Hydroxyindoleacetate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | nmol/L | 0.885 | 0 |
-| 3021385 | 5-Hydroxyindoleacetate [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.880 | 23,250 |
-| 40765175 | Nucleated erythrocytes [#/volume] in Synovial fluid by Automated count | LOINC | TRUE | 10*6/L | 0.879 | 0 |
-| 40765174 | Nucleated erythrocytes [#/volume] in Cerebral spinal fluid by Automated count | LOINC | TRUE | 10*6/L | 0.878 | 0 |
-| 42868348 | 3-Hydroxyglutarate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.876 | 0 |
-| 40758603 | Dehydroepiandrosterone (DHEA) [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.875 | 0 |
-| 3022000 | Dehydroepiandrosterone (DHEA) [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.875 | 155,610 |
-| 42868344 | 2-Hydroxyisobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.874 | 0 |
-| 3965153 | 2-Ketobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.871 | 0 |
-| 40763094 | 10-Hydroxycarbazepine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.870 | 0 |
-| 42868340 | Alpha hydroxybutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.869 | 0 |
-| 3006032 | Nucleated erythrocytes [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.869 | 49,780 |
-| 44786993 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma --20M post dose corticotropin | LOINC | TRUE | nmol/L | 0.868 | 0 |
-| 40760658 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma --pre dose dexamethasone | LOINC | TRUE | nmol/L | 0.868 | 0 |
-| 40758599 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma --1 hour post dose corticotropin | LOINC | TRUE | nmol/L | 0.868 | 0 |
-| 44816667 | 5-Hydroxyindoleacetate [Moles/volume] in Platelet rich plasma | LOINC | TRUE | nmol/L | 0.866 | 0 |
-| 40759672 | Dehydroepiandrosterone sulfate (DHEA-S) [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ug/L | 0.866 | 0 |
-| 3042324 | Beta hydroxybutyrate + Gamma aminobutyrate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.866 | 0 |
-| 646177 | 17-Hydroxyprogesterone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.865 | 0 |
-| 3028955 | 5-Hydroxytryptophan [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.865 | 0 |
-| 3026361 | Erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*12/L | 0.865 | 362,010,460 |
-| 3006944 | 17-Hydroxyprogesterone [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.864 | 7,000 |
-| 647414 | Erythropoietin (EPO) [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.862 | 0 |
-| 3014670 | 5-Hydroxyindoleacetate [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | g/L | 0.861 | 0 |
-| 3018747 | Beta hydroxybutyrate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.860 | 132,520 |
-| 648351 | Dehydroepiandrosterone sulfate (DHEA-S) [Mass/volume] in Serum or Plasma by LC/MS/MS | LOINC | FALSE |  | 0.860 | 0 |
-| 42868331 | 3-Hydroxy,3-Methylglutarate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.857 | 0 |
-| 3023028 | 5-Hydroxyindoleacetate [Mass/volume] in 24 hour Urine | LOINC | TRUE | g/L | 0.855 | 19,900 |
-| 3044342 | Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.854 | 0 |
-| 3001122 | Ferritin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.851 | 17,170,840 |
-| 648240 | Dehydroepiandrosterone sulfate (DHEA-S) [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.851 | 0 |
-| 3965241 | Ceruloplasmin [Mass/volume] in 24 hour Urine | LOINC | TRUE | g/L | 0.850 | 0 |
-| 3014435 | Carbamazepine 10,11-Epoxide [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.843 | 0 |
-| 3004789 | Transferrin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.842 | 7,008,090 |
-| 3027159 | OXcarbazepine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.842 | 0 |
-| 3048406 | Carbamazepine 10,11-epoxide free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.841 | 0 |
-| 3051957 | Ceruloplasmin [Mass/volume] in DBS | LOINC | TRUE | ng/L | 0.840 | 0 |
-| 3027126 | Copper [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.838 | 302,810 |
-| 3040880 | Ceruloplasmin actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.835 | 0 |
-| 3002400 | Iron [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.831 | 16,730,830 |
-| 37169081 | Erythropoietin mass concentration in plasma | SNOMED | TRUE |  | 0.806 | 0 |
-| 3016754 | Carbamazepine 10,11-Epoxide [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.798 | 7,620 |
-| 37168460 | Erythropoietin mass concentration in serum | SNOMED | TRUE |  | 0.797 | 0 |
-| 3035485 | Oxytocin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.797 | 0 |
-| 3018980 | carBAMazepine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.793 | 6,570 |
-| 43055077 | 3-Hydroxysuberate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.792 | 0 |
-| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 0.786 | 349,550 |
-| 3036969 | Erythropoietin (EPO) given [Units/volume] of Dose | LOINC | TRUE | [iU]/L | 0.779 | 0 |
-| 3021387 | Prolactin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.773 | 79,800 |
-| 3018171 | Choriogonadotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.773 | 8,059,370 |
-| 3016244 | Insulin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.765 | 993,040 |
-| 3009201 | Thyrotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.755 | 78,070,970 |
-| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.728 | 0 |
-| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.720 | 0 |
-| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.708 | 0 |
-| 3029132 | Heart rate device panel | LOINC | TRUE |  | 0.694 | 0 |
-| 3001473 | Type of EKG device | LOINC | TRUE |  | 0.693 | 0 |
-| 3044933 | Cardiac 2D echo panel | LOINC | TRUE |  | 0.690 | 2,810 |
-| 3013512 | EKG study | LOINC | TRUE |  | 0.689 | 19,566,170 |
-| 1259654 | Diagnostic multisection transesophageal and cardioversion panel Heart | LOINC | TRUE |  | 0.682 | 0 |
-| 40758534 | Heart failure tracking panel | LOINC | TRUE |  | 0.671 | 0 |
-| 3010479 | Ambulatory cardiac rhythm monitor (Holter) study | LOINC | TRUE |  | 0.671 | 19,190 |
-| 3035644 | Style Pacemaker lead by EKG | LOINC | TRUE |  | 0.666 | 0 |
-| 3021659 | Heart rate 24 hour | LOINC | TRUE |  | 0.666 | 0 |
-| 3004182 | Recording duration by EKG | LOINC | TRUE |  | 0.665 | 0 |
-| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.653 | 0 |
+| 3025662 | Manual Differential panel - Blood | LOINC | TRUE |  | 1.000 | 3,594,510 |
+| 3004809 | Band form neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 19,107,730 |
+| 3013429 | Basophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 140,363,950 |
+| 3013869 | Basophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 164,852,120 |
+| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 143,776,910 |
+| 3028615 | Eosinophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 153,493,630 |
+| 3022096 | Basophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 262,177,290 |
+| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 169,163,810 |
+| 3006504 | Eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 267,035,210 |
+| 3004327 | Lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 158,057,640 |
+| 3037511 | Lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 184,384,600 |
+| 3002030 | Lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 280,827,340 |
+| 3008342 | Neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 142,440,150 |
+| 3033575 | Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 137,788,160 |
+| 3011948 | Monocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 162,710,420 |
+| 3019069 | Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 276,690,310 |
+| 3017354 | Segmented neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 18,073,290 |
+| 648729 | TIF1-gamma Ab [Presence] in Serum or Plasma | LOINC | FALSE |  | 0.976 | 0 |
+| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.955 | 4,637,190 |
+| 3009797 | Basophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.952 | 16,728,500 |
+| 3035839 | Band form neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.951 | 325,230 |
+| 3022407 | Monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.948 | 9,813,340 |
+| 3009932 | Eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.940 | 1,283,810 |
+| 646529 | TIF1-gamma IgG Ab [Presence] in Serum by Immunoassay | LOINC | FALSE |  | 0.939 | 0 |
+| 3027651 | Basophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.938 | 5,629,740 |
+| 3017161 | Band form neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.935 | 614,200 |
+| 3012608 | Segmented neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.934 | 7,427,620 |
+| 3034107 | Monocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.933 | 2,504,440 |
+| 3022005 | Segmented neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.933 | 680,130 |
+| 3007591 | Band form neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.930 | 6,906,650 |
+| 3027368 | Neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.927 | 1,878,280 |
+| 3021453 | Eosinophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.926 | 1,803,510 |
+| 42528593 | TIF1-gamma Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.925 | 4,730 |
+| 3003215 | Lymphocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.925 | 1,990,990 |
+| 3021302 | Basophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.924 | 1,744,760 |
+| 646881 | TIF1-gamma Ab [Measurement] in Serum | LOINC | FALSE |  | 0.924 | 0 |
+| 3028022 | Lymphocytes [#/volume] in Specimen by Automated count | LOINC | TRUE | 10*9/L | 0.923 | 13,629,720 |
+| 3028108 | Segmented neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.922 | 10,781,090 |
+| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.921 | 252,239,060 |
+| 3033622 | Lymphocytes/Leukocytes in Specimen by Automated count | LOINC | TRUE | % | 0.920 | 353,140 |
+| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.919 | 3,885,950 |
+| 3038104 | Monocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.917 | 2,797,130 |
+| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.917 | 255,264,390 |
+| 3038058 | Lymphocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.917 | 5,701,050 |
+| 3001604 | Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.915 | 263,055,230 |
+| 3039367 | Monocytes+Macrophages/Leukocytes in Blood | LOINC | TRUE | % | 0.914 | 0 |
+| 3002272 | Eosinophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.912 | 1,650 |
+| 3022055 | Basophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.908 | 9,500 |
+| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.907 | 213,920,280 |
+| 3024574 | Basophils/Leukocytes in Specimen by Manual count | LOINC | TRUE | % | 0.906 | 1,900 |
+| 42529123 | TIF1-gamma IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.906 | 0 |
+| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.906 | 278,180,760 |
+| 3008839 | Basophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.904 | 17,330 |
+| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.903 | 267,765,170 |
+| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.902 | 80,500 |
+| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.901 | 282,512,310 |
+| 3034531 | Granulocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.899 | 26,001,190 |
+| 3046553 | Variant lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.895 | 4,030 |
+| 1091380 | TIF1-gamma Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.894 | 0 |
+| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.892 | 684,850 |
+| 3004411 | Monocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.892 | 79,190 |
+| 3028079 | Lymphocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.890 | 1,809,660 |
+| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.889 | 0 |
+| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.888 | 5,898,250 |
+| 3009923 | Basophils/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.887 | 8,390 |
+| 3014886 | Neutrophils [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.887 | 0 |
+| 3037285 | Segmented neutrophils/cells in Bone marrow | LOINC | TRUE | % | 0.886 | 22,720 |
+| 3030913 | Segmented neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.885 | 14,850 |
+| 3021940 | Eosinophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.882 | 36,630 |
+| 3011136 | Eosinophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.882 | 7,070 |
+| 3019947 | Neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.878 | 108,200 |
+| 3042845 | Band form neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.876 | 0 |
+| 40768826 | Monocytes [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.876 | 0 |
+| 3000121 | Eosinophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.876 | 9,610 |
+| 3021056 | Basophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.876 | 0 |
+| 3027359 | Monocytes/Leukocytes in Urine | LOINC | TRUE | % | 0.875 | 0 |
+| 43055373 | Basophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.875 | 2,740 |
+| 40768825 | Basophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.874 | 0 |
+| 3011185 | Granulocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.874 | 19,828,660 |
+| 3034226 | Lambda lymphocytes/Lymphocytes in Blood | LOINC | TRUE | % | 0.874 | 11,540 |
+| 3016970 | Eosinophils/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.872 | 221,780 |
+| 3013084 | Monocytes Abnormal/Leukocytes in Blood | LOINC | TRUE | % | 0.872 | 0 |
+| 3023500 | Segmented neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.872 | 71,460 |
+| 3009361 | Monocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.871 | 11,070 |
+| 3030924 | Segmented neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.870 | 0 |
+| 43055371 | Lymphocytes/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.870 | 1,670 |
+| 3005940 | Basophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.870 | 2,500 |
+| 3002521 | Monocytes/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.869 | 0 |
+| 3030345 | Segmented neutrophils/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.869 | 0 |
+| 3019402 | Monocytes Abnormal/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.869 | 0 |
+| 3030332 | Immature monocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.868 | 0 |
+| 3013942 | Lymphocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.868 | 11,050 |
+| 3031793 | Immature monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.868 | 0 |
+| 40761510 | Other cells/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.867 | 4,060 |
+| 3014725 | Band form neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.867 | 141,640 |
+| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.866 | 18,074,310 |
+| 3026710 | Lymphocytes [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*6/L | 0.866 | 14,860 |
+| 3030357 | Immature monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.866 | 0 |
+| 1092234 | Monocytes [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*9/L | 0.865 | 0 |
+| 3001893 | Eosinophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.865 | 64,780 |
+| 43055372 | Eosinophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.864 | 1,670 |
+| 3010332 | Basophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.864 | 0 |
+| 3001465 | Band form neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.863 | 325,080 |
+| 3011429 | Monocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.863 | 10,660 |
+| 3032929 | Immature eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 0.862 | 0 |
+| 3031368 | Variant lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.862 | 287,160 |
+| 3028920 | Lymphocytes Immunoblastic [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.861 | 0 |
+| 3013950 | Basophils+Eosinophils+Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.860 | 55,330 |
+| 44787043 | Monocytes/Leukocytes in Cord blood | LOINC | TRUE | % | 0.860 | 0 |
+| 3043107 | Immature eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.860 | 0 |
+| 3003611 | Monocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.859 | 67,380 |
+| 3037799 | Differential panel - Body fluid | LOINC | TRUE |  | 0.858 | 33,030 |
+| 3031759 | Lymphoblasts/Leukocytes in Blood | LOINC | TRUE | % | 0.858 | 0 |
+| 40768824 | Eosinophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.858 | 0 |
+| 3041717 | Basophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.858 | 211,920 |
+| 3014390 | Basophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.857 | 9,610 |
+| 3003540 | Lymphocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.856 | 88,370 |
+| 3038720 | Eosinophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.855 | 25,700 |
+| 36031500 | TIF1-gamma Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.854 | 2,710 |
+| 43055369 | Neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.854 | 5,500 |
+| 3030571 | Basophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.853 | 57,750 |
+| 3014528 | Neutrophils [#/volume] in Pleural fluid by Automated count | LOINC | TRUE | 10*9/L | 0.851 | 0 |
+| 1091122 | Band form neutrophils [Presence] in Blood | LOINC | TRUE |  | 0.850 | 0 |
+| 1989444 | Band form neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.849 | 0 |
+| 3015233 | Abnormal lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.848 | 5,924,150 |
+| 3029798 | Monocytes [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.847 | 25,760 |
+| 43055370 | Monocytes/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.846 | 1,670 |
+| 36305608 | TIF1-gamma Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | [arb'U]/L | 0.845 | 11,060 |
+| 3023468 | Monocytes Abnormal [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.845 | 0 |
+| 40759893 | Lymphocytes/Leukocytes in Tissue | LOINC | TRUE | % | 0.841 | 0 |
+| 3026462 | Lymphocytes clefted/Leukocytes in Blood | LOINC | TRUE | % | 0.840 | 0 |
+| 44787056 | Differential panel - Cord blood | LOINC | TRUE |  | 0.831 | 0 |
+| 3017057 | Lymphocytes+Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.830 | 3,530 |
+| 3028895 | Lymphoblasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.830 | 1,750 |
+| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.826 | 613,875,770 |
+| 3024117 | Large unstained cells/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.823 | 6,674,520 |
+| 3051861 | Differential panel - Bone marrow | LOINC | TRUE |  | 0.821 | 3,040 |
+| 3041543 | Other cells/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.818 | 4,215,980 |
+| 3016819 | Reticulin IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.792 | 2,490 |
+| 3044775 | Unidentified cells/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.786 | 0 |
+| 3029569 | Fibrillarin Ab [Presence] in Serum | LOINC | TRUE |  | 0.784 | 7,990 |
+| 3016018 | Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.769 | 15,140 |
+| 3012441 | Differential panel - Pleural fluid | LOINC | TRUE |  | 0.767 | 0 |
+| 3045285 | Unidentified cells/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.767 | 0 |
+| 3033799 | Differential panel - Peritoneal fluid | LOINC | TRUE |  | 0.760 | 0 |
+| 3042177 | Leukocytes other/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.758 | 3,010 |
+| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.753 | 2,670 |
+| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.753 | 237,200 |
+| 3044481 | Immunodeficiency panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.750 | 0 |
+| 1091096 | Monocyte and dendritic cell panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.749 | 0 |
+| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.749 | 1,890 |
+| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.730 | 0 |
+| 3030494 | Manual differential performed [Presence] in Blood | LOINC | TRUE |  | 0.719 | 765,700 |
+| 3021223 | Hemogram without Platelets and with Manual Differential panel - Blood | LOINC | TRUE |  | 0.707 | 142,340 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4427 | b-erblas | e9/l | e9/l | 2891 | 1624 | 47% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 4428 | b-erblas |  |  | 3289 | 1666 | 53% | name | 100 |  |  |  |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 4429 | b-erblast | e9/l | e9/l | 677775 | 92811 | 88% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[224260] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 4430 | b-erblast |  |  | 96432 | 27628 | 12% | name | 100 |  |  | N[7517] | BELOW 97% |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 4431 | b-erytroblasti | e9/l | e9/l | 1459 | 814 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] |  |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 4432 | b-erytroblastit | e9/l | e9/l | 230510 | 33938 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] MF[,0.02] MM[,0.02] | N[961];A[4580];H[1113] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 4433 | b-erytroblastit |  |  | 1776 | 1273 | 1% | name | 100 |  | AF[,0.02] AM[,0.02] | N[9] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
-| 4434 | b-erytroblastit,absoluuttiset,automaattidiffi | e9/l | e9/l | 11113 | 6063 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[808] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood by Automated count |
-| 4435 | b-erytroblastit,absoluuttiset,automaattidiffi |  |  | 525 | 424 | 5% | name+values | 50.48 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[182] | BELOW 49% |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood by Automated count |
-| 4436 | ekg,24hrekisteröinti |  |  | 949 | 913 | 100% | name | 100 |  |  |  |  |  |  |  |  | 24 hour EKG panel |
-| 4437 | ekg-te |  |  | 629 | 319 | 100% | name | 100 |  |  |  |  | EKG, telemetria |  |  |  | Telemetry EKG panel |
-| 4438 | erblast |  |  | 974 | 657 | 100% | name+values | 23.61 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | BELOW 24% |  |  |  |  | Nucleated erythrocytes [#/volume] in Blood |
-| 4439 | erytroblastit | e9/l | e9/l | 256126 | 46318 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] MF[,0.02] MM[,0.02] | N[136684];A[3537];H[4751] |  |  |  |  |  | Nucleated erythrocytes [#/volume] in Blood |
-| 4440 | erytroblastit |  |  | 5798 | 4004 | 2% | name | 100 |  | AF[,0.02] AM[,0.02] | N[461] | BELOW 7% |  |  |  |  | Nucleated erythrocytes [#/volume] in Blood |
-| 4441 | l-erblast | u/100leuk | u/100leuk | 1314 | 418 | 85% | name+unit+values | 0 | [1, 1, 1, 1, 2, 2, 3, 5, 9] |  |  |  |  |  | Leukocyte |  | Nucleated erythrocytes/100 leukocytes [Ratio] in Blood |
-| 4442 | p-ohbutyr | mmol/l | mmol/l | 1116 | 413 | 74% | name+unit+values | 2.78 | [0.13, 0.2, 0.33, 0.5, 0.79, 1.15, 1.81, 2.6, 3.8] | AF[0,0.3] AM[0,0.3] | N[50];A[537];H[248];HH[21] |  | P -Beeta-hydroksibutyraatti |  | Plasma |  | 3-Hydroxybutyrate [Moles/volume] in Serum or Plasma |
-| 4443 | s-17hprog | nmol/l | nmol/l | 681 | 344 | 92% | name+unit+values | 0 | [0.6, 1, 1.4, 1.9, 2.6, 3.8, 5.4, 13.3, 81] |  | N[87];A[148];H[71] |  | S -Hydroksiprogesteroni (17-) |  | Serum |  | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma |
-| 4444 | s-5hiaa | nmol/l | nmol/l | 11195 | 3181 | 99% | name+unit+values | 0.06 | [45, 54, 62, 72, 83, 99, 127, 204, 554] | AF[0,123] AM[0,123] | N[2085];A[2559];H[915] |  | S-Hydroksi-indolyyliasetaatti (5-) |  | Serum |  | 5-Hydroxyindoleacetate [Moles/volume] in Serum or Plasma |
-| 4445 | s-dheas | umol/l | umol/l | 4087 | 3163 | 92% | name+unit+values | 0.02 | [1.1, 1.9, 2.8, 3.7, 4.5, 5.4, 6.6, 7.9, 10] | AF[1.7,9.2] AM[3.5,11.6] | N[1066];A[385];L[125];H[125] |  | S -Dehydroepiandrosteroni, sulfaatti |  | Serum |  | Dehydroepiandrosterone sulfate (DHEA-S) [Moles/volume] in Serum or Plasma |
-| 4446 | s-epo | iu/l | iu/l | 2562 | 2029 | 26% | name+unit+values | 0.43 | [4.9, 6.9, 8.8, 10.7, 13, 15.4, 19.6, 28.8, 50.1] | AF[4.3,29] AM[4.3,29] | N[356];A[662];L[24];H[24] |  | S -Erytropoietiini |  | Serum |  | Erythropoietin [Units/volume] in Serum or Plasma |
-| 4447 | s-epo | u/l | u/l | 6837 | 5459 | 70% | name+unit+values | 0 | [4.4, 6.4, 8, 9.8, 11.8, 14.3, 18.3, 27.3, 55.9] | AF[5.4,21.8] AM[5.4,21.8] | N[1292];A[1398];L[427];H[604] |  | S -Erytropoietiini |  | Serum |  | Erythropoietin [Units/volume] in Serum or Plasma |
-| 4448 | s-kerulo | g/l | g/l | 1618 | 1533 | 37% | name+unit+values | 0.31 | [0.2, 0.23, 0.24, 0.26, 0.27, 0.29, 0.3, 0.32, 0.35] | AF[0.16,0.45] AM[0.22,0.48] | N[239];A[418] |  | S -Keruloplasmiini |  | Serum |  | Ceruloplasmin [Mass/volume] in Serum or Plasma |
-| 4449 | s-kerulo | mg/l | mg/l | 2336 | 2202 | 54% | name+unit+values | 0.17 | [205, 235, 253, 272, 292, 310, 329, 354, 392] | AF[200,600] AM[200,600] MF[200,600] MM[200,600] | N[862];A[100];L[38];H[9] |  | S -Keruloplasmiini |  | Serum |  | Ceruloplasmin [Mass/volume] in Serum or Plasma |
-| 4450 | s-mtx | umol/l | umol/l | 4974 | 528 | 88% | name+unit+values | 0.72 | [0.09, 0.12, 0.16, 0.24, 0.4, 0.72, 1.13, 2, 6.8] |  | N[846];A[26] |  | S -Metotreksaatti |  | Serum |  | Methotrexate [Moles/volume] in Serum or Plasma |
-| 4451 | s-mtx |  |  | 684 | 241 | 12% | name | 82.46 |  |  | N[12] | BELOW 53% | S -Metotreksaatti |  | Serum |  | Methotrexate [Moles/volume] in Serum or Plasma |
-| 4452 | s-ohkarba | umol/l | umol/l | 4339 | 1740 | 84% | name+unit+values | 0.02 | [27, 36, 42, 48, 55, 62, 69, 81, 100] | AF[30,160] AM[30,160] | N[1045];A[453];L[231];H[19] |  | S -Hydroksikarbatsepiini (10-) |  | Serum |  | 10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma |
-| 4453 | s-ohkarba |  |  | 823 | 460 | 16% | name+values | 53.95 | [25, 34, 41, 48, 54, 60, 70, 85, 105] | AF[30,120] AM[30,120] | N[7];A[226];L[39] | BELOW 25% | S -Hydroksikarbatsepiini (10-) |  | Serum |  | 10-Hydroxycarbazepine [Moles/volume] in Serum or Plasma |
+| 4433 | -tif1y |  |  | 874 | 765 | 100% | name | 100 |  |  | A[14] | NEG 98% |  |  |  |  | TIF1-gamma Ab [Presence] in Serum |
+| 4434 | b-diff |  |  | 144 | 49 | 100% | name | 100 |  |  | N[144] |  |  |  | Blood |  | Differential panel - Blood |
+| 4435 | b-diff-mik |  |  | 5213 | 1828 | 100% | name | 100 |  |  | N[28] |  |  |  | Blood |  | Manual Differential panel - Blood |
+| 4436 | b-diffi,bas | % | % | 125 | 76 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 1, 2] | AF[0,1] | N[107] |  |  |  | Blood |  | Basophils/100 leukocytes in Blood |
+| 4437 | b-diffi,eos | % | % | 127 | 77 | 100% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 5, 7] | AF[1,6] | N[97];L[15] |  |  |  | Blood |  | Eosinophils/100 leukocytes in Blood |
+| 4438 | b-diffi,l-mon | % | % | 105 | 64 | 100% | name+unit+values | 0 | [2, 4, 5, 5, 7, 8, 10, 11, 15] | AM[2,10] | N[72] |  |  |  | Blood |  | Monocytes/100 leukocytes in Blood |
+| 4439 | b-diffi,lymf | % | % | 131 | 78 | 100% | name+unit+values | 0 | [15, 22, 25, 29, 33, 36, 40, 46, 57] | AF[15,45] | N[91];H[26] |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood |
+| 4440 | b-diffi,mon | % | % | 129 | 77 | 100% | name+unit+values | 0 | [3, 4, 4, 5, 6, 7, 8, 10, 13] | AF[2,10] | N[101] |  |  |  | Blood |  | Monocytes/100 leukocytes in Blood |
+| 4441 | b-diffi,nlt | % | % | 129 | 78 | 100% | name+unit+values | 0 | [23, 37, 43, 48, 53, 57, 61, 67, 72] | AF[40,75] | N[91];L[30] |  |  |  | Blood |  | Segmented neutrophils/100 leukocytes in Blood |
+| 4442 | b-diffi,nst | % | % | 130 | 78 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 2, 2, 4, 8] | AF[0,5] | N[108] |  |  |  | Blood |  | Band form neutrophils/100 leukocytes in Blood |
+| 4443 | b-diffi-k |  |  | 136 | 89 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Automated Differential panel - Blood |
+| 4444 | b-diffi-kd |  |  | 16103 | 3750 | 100% | name | 100 |  |  | N[113] |  |  |  | Blood |  | Automated Differential panel - Blood |
+| 4445 | b-diffi-m |  |  | 8771 | 2642 | 100% | name | 100 |  |  | N[184] |  |  |  | Blood | Supine (lying down) | Manual Differential panel - Blood |
+| 4446 | b-diffihy |  |  | 105 | 93 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Differential panel - Blood |
+| 4447 | b-diffik |  |  | 141 | 45 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Automated Differential panel - Blood |
+| 4448 | b-diffim |  |  | 1623 | 597 | 100% | name | 100 |  |  | N[292] |  |  |  | Blood |  | Manual Differential panel - Blood |
+| 4449 | b-diffmik |  |  | 10901 | 3222 | 100% | name | 100 |  |  | N[176] |  |  |  | Blood |  | Manual Differential panel - Blood |
+| 4450 | b-difftark |  |  | 1574 | 822 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Manual Differential panel - Blood |
+| 4451 | b-difmorf |  |  | 650 | 274 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Manual Differential panel - Blood |
+| 4452 | b-kdiffi,b-baso | e9/l | e9/l | 465 | 59 | 98% | name+unit | 0 |  | AF[0,0.09] AM[0,0.09] |  |  |  |  | Blood |  | Basophils [#/volume] in Blood by Automated count |
+| 4453 | b-kdiffi,b-eos | e9/l | e9/l | 466 | 59 | 98% | name+unit | 0 |  | AF[0.01,0.4] AM[0.01,0.4] | N[253];L[184];H[29] |  |  |  | Blood |  | Eosinophils [#/volume] in Blood by Automated count |
+| 4454 | b-kdiffi,b-lymf | e9/l | e9/l | 466 | 59 | 98% | name+unit | 0 |  | AF[1.2,3.5] AM[1.2,3.5] | N[401] |  |  |  | Blood |  | Lymphocytes [#/volume] in Blood by Automated count |
+| 4455 | b-kdiffi,b-monos | e9/l | e9/l | 466 | 59 | 98% | name+unit | 0 |  | AF[0.2,0.8] AM[0.2,0.8] | N[387] |  |  |  | Blood |  | Monocytes [#/volume] in Blood by Automated count |
+| 4456 | b-kdiffi,b-neut | e9/l | e9/l | 468 | 59 | 98% | name+unit | 0 |  | AF[1.6,6.3] AM[1.6,6.3] | N[408] |  |  |  | Blood |  | Neutrophils [#/volume] in Blood by Automated count |
+| 4457 | b-kdiffi,baso | % | % | 469 | 60 | 98% | name+unit+values | 0 | [0.1, 0.2, 0.3, 0.3, 0.4, 0.4, 0.5, 0.6, 0.8] | AF[0,1] AM[0,1] | N[453];H[16] |  |  |  | Blood |  | Basophils/100 leukocytes in Blood by Automated count |
+| 4458 | b-kdiffi,eos | % | % | 469 | 60 | 98% | name+unit+values | 0 | [0, 0, 0, 0.1, 1.3, 2.1, 2.5, 3.4, 4.6] | AF[1,6] AM[1,6] | N[233];L[227];H[9] |  |  |  | Blood |  | Eosinophils/100 leukocytes in Blood by Automated count |
+| 4459 | b-kdiffi,lymf | % | % | 473 | 60 | 98% | name+unit+values | 0 | [18.3, 21.1, 22.8, 24, 25.9, 27.2, 29.7, 32.9, 40.4] | AF[18,52] AM[18,52] | N[423] |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood by Automated count |
+| 4460 | b-kdiffi,mono | % | % | 472 | 60 | 98% | name+unit+values | 0 | [6.2, 7.2, 7.9, 8.4, 9, 9.7, 10.3, 10.8, 11.6] | AF[4,12] AM[4,12] | N[439] |  |  |  | Blood |  | Monocytes/100 leukocytes in Blood by Automated count |
+| 4461 | b-kdiffi,neut | % | % | 467 | 59 | 96% | name+unit | 0 |  | AF[35,72] AM[35,72] | N[421] |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood by Automated count |
+| 4462 | b-konedif,baso |  |  | 410 | 106 | 100% | name+values | 0 | [0.1, 0.2, 0.2, 0.3, 0.3, 0.4, 0.4, 0.5, 0.6] |  |  |  |  |  | Blood |  | Basophils/100 leukocytes in Blood by Automated count |
+| 4463 | b-konedif,eos |  |  | 410 | 106 | 100% | name+values | 0 | [0.2, 1, 1.5, 2.1, 2.6, 3.2, 3.6, 4.5, 5.4] |  |  |  |  |  | Blood |  | Eosinophils/100 leukocytes in Blood by Automated count |
+| 4464 | b-konedif,lymf |  |  | 410 | 106 | 100% | name+values | 0 | [16.2, 18.5, 20.7, 23, 25.5, 27.5, 29.6, 33, 37.5] |  |  |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood by Automated count |
+| 4465 | b-konedif,lymph | % | % | 1312 | 591 | 100% | name+unit+values | 0 | [18, 23, 26, 29, 31, 34, 36, 39, 43] |  |  |  |  |  | Blood |  | Lymphocytes/100 leukocytes in Blood by Automated count |
+| 4466 | b-konedif,monos |  |  | 410 | 106 | 100% | name+values | 0 | [6, 7, 7.8, 8.4, 9, 9.7, 10.2, 11, 12.4] |  |  |  |  |  | Blood |  | Monocytes/100 leukocytes in Blood by Automated count |
+| 4467 | b-konedif,mxd | % | % | 1306 | 588 | 100% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 11, 12, 14] |  |  |  |  |  | Blood |  | Mid-sized cells/100 leukocytes in Blood by Automated count |
+| 4468 | b-konedif,neut | % | % | 1304 | 587 | 100% | name+unit+values | 0 | [47, 51, 55, 57, 60, 63, 66, 69, 74] |  |  |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood by Automated count |
+| 4469 | b-konedif,neutro |  |  | 412 | 106 | 100% | name+values | 0 | [48.6, 54.1, 57, 59.4, 61.9, 64.1, 67.1, 70, 73.6] |  |  |  |  |  | Blood |  | Neutrophils/100 leukocytes in Blood by Automated count |
+| 4470 | b-konedif,neuttot | e9/l | e9/l | 1301 | 586 | 100% | name+unit+values | 0 | [2.4, 2.8, 3, 3.3, 3.7, 4.1, 4.6, 5.2, 6.3] |  |  |  |  |  | Blood |  | Neutrophils [#/volume] in Blood by Automated count |
+| 4471 | b-tdif-fc |  |  | 302 | 233 | 100% | name | 100 |  |  | N[38] |  |  |  | Blood | Flow cytometry | Differential panel - Blood by Flow cytometry |
+| 4472 | konediffi,baso | % | % | 2384 | 778 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] |  |  |  |  |  |  |  | Basophils/100 leukocytes in Blood by Automated count |
+| 4473 | konediffi,eos | % | % | 2392 | 779 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] |  |  |  |  |  |  |  | Eosinophils/100 leukocytes in Blood by Automated count |
+| 4474 | konediffi,lym | % | % | 2407 | 780 | 100% | name+unit+values | 0 | [16, 20, 24, 27, 29, 32, 34, 37, 42] |  |  |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood by Automated count |
+| 4475 | konediffi,mono | % | % | 2404 | 780 | 100% | name+unit+values | 0 | [6, 7, 8, 9, 9, 10, 10, 11, 12] |  |  |  |  |  |  |  | Monocytes/100 leukocytes in Blood by Automated count |
+| 4476 | konediffi,neut | % | % | 2399 | 779 | 100% | name+unit+values | 0 | [43, 48, 52, 54, 57, 60, 63, 67, 73] |  |  |  |  |  |  |  | Neutrophils/100 leukocytes in Blood by Automated count |
+| 4477 | konediffi,neuttot | e9/l | e9/l | 2378 | 778 | 100% | name+unit+values | 0 | [2.1, 2.5, 2.9, 3.3, 3.6, 4, 4.6, 5.5, 7.1] |  |  |  |  |  |  |  | Neutrophils [#/volume] in Blood by Automated count |
+| 4478 | s-tif1g-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | POS <1%, NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) | TIF1-gamma Ab [Presence] in Serum |
+| 4479 | tif1y |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | POS <1%, NEG 90% |  |  |  |  | TIF1-gamma Ab [Presence] in Serum |
 

@@ -1,0 +1,526 @@
+{
+  "rows": [
+    {
+      "row_id": 8795,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifantigeeni in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.07-4.8 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8796,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifantigeeni in TEST_NAME ; [Mass/volume] bcs BELOW 100% indicates quantitative censored assay and Finnish PSA uses ug/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8797,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifinenantigeeni in TEST_NAME ; [Mass/volume] bcs UNIT ug/l, deciles 0.21-7.98, and ref range AM[0,6.5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8798,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifinenantigeeni in TEST_NAME ; [Mass/volume] bcs BELOW 93% and ref range AM[0,6.5] fit ug/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8799,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifinenantigeeni,kokonais (total PSA) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0-6.8 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8800,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifinenantigeeni in TEST_NAME ; [Mass/volume] bcs UNIT ug/l, deciles 0.24-5.1, and ref range AM[0,6.5] ; in Serum or Plasma bcs prefix p- and plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8801,
+      "omop_concept_id": "3039443",
+      "omop_concept_name": "Prostate specific Ag panel - Serum or Plasma",
+      "reasoning": "Prostate specific Ag panel bcs prostataspesifinenantigeeni,suh.sis.paketin (panel including ratio) in TEST_NAME and 100% missing values with no unit (order row) ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The Finnish name specifies a panel including the free/total ratio (Prostate specific Ag and Prostate specific Ag.free panel), which is not present in the candidate list; 3039443 is the closest available PSA panel."
+        }
+      ]
+    },
+    {
+      "row_id": 8802,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeeni,suhde (ratio) in TEST_NAME ; % ratio bcs UNIT %, deciles 10.1-38.3, and ref range AM[26,100] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8803,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeeni,suhde (ratio) in TEST_NAME ; % ratio bcs ref range AM[26,100] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8804,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeeni,suhde in TEST_NAME ; % ratio bcs UNIT % and deciles 12-44 ; in Serum or Plasma bcs prefix p- and plasmasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8805,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeeni,suhde in TEST_NAME ; % ratio bcs standard reporting of PSA ratio when unit is missing ; in Serum or Plasma bcs prefix p- and plasmasta in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8806,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free bcs prostataspesifinenantigeeni,vapaa (free) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.4-1.7 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8807,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free bcs prostataspesifinenantigeeni,vapaa (free) in TEST_NAME ; [Mass/volume] bcs deciles 0.38-1.6 matching ug/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8808,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeeni,vapaa,osuus (free proportion) in TEST_NAME ; % ratio bcs UNIT % and deciles 13-42 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8809,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeeni,vapaa,osuus (free proportion) in TEST_NAME ; % ratio bcs standard reporting of PSA free fraction when unit is missing ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8810,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs deciles 0.3-6.4 and ref range AM[,6.5] match total PSA reported under the bundle-like code vapaajakokonais ; [Mass/volume] bcs deciles 0.3-6.4 and AM[,6.5] matching ug/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039443",
+          "reason": "TEST_NAME says vapaajakokonais (free and total), which reads like a panel name, though 97.4% of records carry total PSA numeric values and AM[,6.5]."
+        }
+      ]
+    },
+    {
+      "row_id": 8811,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaa/kokonais-suh in TEST_NAME ; % ratio bcs standard reporting of PSA ratio when unit is missing ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8812,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeenivapaanjakok.psa: in TEST_NAME ; % ratio bcs UNIT % and deciles 9-34 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8813,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs p-psa and LongName P -Prostataspesifinen antigeeni ; [Mass/volume] bcs UNIT ug/l, deciles 0.26-9.64, and ref range AM[0,6.5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8814,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs p-psa and LongName P -Prostataspesifinen antigeeni ; [Mass/volume] bcs BELOW 68% and ref range AM[0,6.5] matching ug/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8815,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs p-psa-suh and LongName P -Prostataspesifinen antigeeni, suhde ; % ratio bcs UNIT %, deciles 8-35, and ref range AM[15,] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8816,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs p-psa-suh and LongName P -Prostataspesifinen antigeeni, suhde ; % ratio bcs deciles 10-35 and ref range AM[18,] overriding erroneous UNIT form (0% unit_share) ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8817,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs UNIT ug/l, deciles 0.19-2.72, and H[11] flags indicate a PSA mass concentration reported under code p-psa-suh ; [Mass/volume] bcs UNIT ug/l and deciles 0.19-2.72 ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005013",
+          "reason": "Median 0.69 ug/l also matches Free PSA (3005013), though P90 2.72 and H[11] flags lean toward total PSA."
+        },
+        {
+          "omop_concept_id": "3001784",
+          "reason": "TEST_NAME p-psa-suh and LongName specify the free/total ratio, but values up to 2.72 and UNIT ug/l are incompatible with a percentage or 0-1 ratio."
+        }
+      ]
+    },
+    {
+      "row_id": 8818,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs p-psa-suh and LongName P -Prostataspesifinen antigeeni, suhde ; % ratio bcs ref range AM[15,] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8819,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free bcs p-psa-v, suffix -v (Free), and LongName P -Prostataspesifinen antigeeni, vapaa ; [Mass/volume] bcs UNIT ug/l, deciles 0.23-1.7, and ref range AM[0,4.5] ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8820,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free bcs p-psa-v, suffix -v (Free), and LongName P -Prostataspesifinen antigeeni, vapaa ; [Mass/volume] bcs BELOW 34% and Finnish routine PSA reporting in ug/l ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8821,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifinenantigeeni in TEST_NAME ; [Mass/volume] bcs UNIT ug/l, deciles 0.33-5.4, and ref range AM[,6.5] ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8822,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifinenantigeeni in TEST_NAME ; [Mass/volume] bcs BELOW 68% and ref range AM[0,6.5] fitting ug/l ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8823,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifinenantigeeni,kokonais (total) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.5-4.5 ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8824,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifinenantigeeni,osatutkimus (sub-test) with deciles 0.2-6.0 matching total PSA rather than free PSA ; [Mass/volume] bcs UNIT ug/l and deciles 0.2-6 ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005013",
+          "reason": "osatutkimus only states sub-test without specifying total vs free, though deciles 0.2-6.0 (median 1.3) strongly fit total PSA."
+        }
+      ]
+    },
+    {
+      "row_id": 8825,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeeni,osuus (proportion) in TEST_NAME ; % ratio bcs UNIT % ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8826,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeeni,suhde in TEST_NAME ; % ratio bcs UNIT %, deciles 11.3-37.8, and ref range AM[26,100] ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8827,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeeni,suhde in TEST_NAME ; % ratio bcs standard reporting of PSA ratio when unit is missing ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8828,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs prostataspesifinenantigeeni,totaali (total) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.5-3.3 ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8829,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free bcs prostataspesifinenantigeeni,vapaa (free) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.23-1.2 ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8830,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free bcs prostataspesifinenantigeeni,vapaa(4900p-psa-v) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.4-1.3 ; in Serum or Plasma bcs p-psa-v (Plasma) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8831,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free bcs prostataspesifinenantigeeni,vapaa(p-psa-v) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.4-1.3 ; in Serum or Plasma bcs p-psa-v (Plasma) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8832,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs prostataspesifinenantigeeni,vapaa,osuus in TEST_NAME ; % ratio bcs standard reporting of PSA free fraction when unit is missing ; in Serum or Plasma bcs seerumista (from serum) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8833,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaa/kokonais-suhde in TEST_NAME ; % ratio bcs UNIT % and deciles 9-38 ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8834,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaanosuus (free proportion) in TEST_NAME ; % ratio bcs UNIT % and deciles 10-35 ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8835,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaa/kokonaispitois in TEST_NAME ; % ratio bcs UNIT % and deciles 10.6-37.9 ; in Serum or Plasma bcs no specimen stated in code, inferred from routine PSA testing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8836,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs s-prostataspesifinenantigeeni in TEST_NAME ; [Mass/volume] bcs UNIT ug/l, deciles 0.5-3.3, and ref range AM[0,3.8] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8837,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs s-prostataspesifinenantigeeni in TEST_NAME ; [Mass/volume] bcs deciles 0.3-5.3 and ref range AM[,6.5] fitting ug/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8838,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs s-prostataspesifinenantigeeni,kokonais (total) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l, deciles 0.3-8, and ref range AM[,6.5] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8839,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs s-prostataspesifinenantigeeni,kokonais (total) in TEST_NAME ; [Mass/volume] bcs deciles 0.3-5.3, ref range AM[,6.5], and BELOW 94% fitting ug/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8840,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free bcs s-prostataspesifinenantigeeni,vapaa (free) in TEST_NAME ; [Mass/volume] bcs UNIT ug/l and deciles 0.39-1.8 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8841,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs s-prostataspesifinenantigeeni,vapaa,osuus (free proportion) in TEST_NAME ; % ratio bcs standard reporting of PSA free fraction when unit is missing ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8842,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs s-prostataspesifinenantigeeni,vapaa,osuus(ko) in TEST_NAME ; % ratio bcs standard reporting of PSA free fraction when unit is missing ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8843,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaa/kokonais-su in TEST_NAME ; % ratio bcs UNIT % and deciles 13-42 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8844,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaa/kokonais-suhde in TEST_NAME ; % ratio bcs UNIT %, deciles 10-37, and ref range AM[15,] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8845,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaa/totaali in TEST_NAME ; % ratio bcs UNIT % and deciles 7.9-34 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8846,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaa/totaali in TEST_NAME ; % ratio bcs deciles 10.8-32.6 matching % ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8847,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vapaansuhde (free ratio) in TEST_NAME ; % ratio bcs standard reporting of PSA ratio when unit is missing ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8848,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs vap/tot-suhde in TEST_NAME ; % ratio bcs UNIT % and deciles 10-36 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8849,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs s-psa and LongName S -Prostataspesifinen antigeeni ; [Mass/volume] bcs UNIT ug/l, deciles 0.39-5.4, and ref range AM[,4.5] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8850,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs s-psa and LongName S -Prostataspesifinen antigeeni ; [Mass/volume] bcs BELOW 51% and ref range AM[,6.5] fitting ug/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8851,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs s-psa-suh and LongName S -Prostataspesifinen antigeeni, vapaa, osuus / suhde ; % ratio bcs UNIT %, deciles 11.19-37, and ref range AM[15,] ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8852,
+      "omop_concept_id": "3013603",
+      "omop_concept_name": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate specific Ag bcs UNIT ug/l and deciles 0.39-2.9 (median 1.1) indicate a PSA mass concentration reported under code s-psa-suh ; [Mass/volume] bcs UNIT ug/l and deciles 0.39-2.9 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005013",
+          "reason": "Values could alternatively represent Free PSA in ug/l, though median 1.1 is closer to total PSA."
+        },
+        {
+          "omop_concept_id": "3001784",
+          "reason": "TEST_NAME s-psa-suh and LongName specify the free/total ratio, but values up to 2.9 and UNIT ug/l are incompatible with a percentage or 0-1 ratio."
+        }
+      ]
+    },
+    {
+      "row_id": 8853,
+      "omop_concept_id": "3001784",
+      "omop_concept_name": "Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free/Prostate specific Ag.total bcs s-psa-suh and LongName S -Prostataspesifinen antigeeni, vapaa, osuus / suhde ; % ratio bcs deciles 8-28 (P20-P90) and ref range AM[15,] fitting % ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8854,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free bcs s-psa-v, suffix -v (Free), and LongName S -Prostataspesifinen antigeeni, vapaa ; [Mass/volume] bcs UNIT ug/l and deciles 0.4-1.59 ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8855,
+      "omop_concept_id": "3005013",
+      "omop_concept_name": "Prostate Specific Ag Free [Mass/volume] in Serum or Plasma",
+      "reasoning": "Prostate Specific Ag Free bcs s-psa-v, suffix -v (Free), and LongName S -Prostataspesifinen antigeeni, vapaa ; [Mass/volume] bcs deciles 0.2-1.67 fitting ug/l ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 61 rows in Group 200 (8795–8855) represent Prostate Specific Antigen (PSA) measurements and could be mapped using four in-target LOINC concepts: total PSA (`3013603`), free PSA (`3005013`), free/total PSA ratio (`3001784`), and PSA panel (`3039443`).\n\nNotable edge cases and process observations:\n- **Panel vs. component ambiguity:** Row 8801 (`p-prostataspesifinenantigeeni,suh.sis.paketin`) is a panel order including the ratio; the candidate pool lacked the more specific `Prostate specific Ag and Prostate specific Ag.free panel`, so it was mapped to the broader `3039443`. Conversely, row 8810 (`p-prostataspesifinenantigeeni,vapaajakokonais`) has a bundle-like name (\"free and total\") but 97.4% populated numeric values `[0.3–6.4]` and reference range `AM[,6.5]` clearly representing total PSA (`3013603`).\n- **Unit vs. code conflicts:** Row 8816 (`p-psa-suh` with `UNIT` = `form`, 0% `unit_share`) had valid ratio deciles `[10–35]` and `AM[18,]`, clearly resolving to `3001784`. By contrast, rows 8817 (`p-psa-suh`) and 8852 (`s-psa-suh`) carried `UNIT` = `ug/l` with deciles `[0.19–2.72]` and `[0.39–2.9]`, which are incompatible with a percentage or 0–1 ratio and likely reflect source-system misrouting of total (or free) PSA mass concentrations under the ratio code; these were mapped to `3013603` with `low` certainty and `3005013`/`3001784` noted as alternatives."
+}

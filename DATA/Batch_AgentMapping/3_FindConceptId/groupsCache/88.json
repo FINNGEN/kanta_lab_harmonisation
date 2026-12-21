@@ -1,412 +1,470 @@
 {
   "rows": [
     {
-      "row_id": 4019,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kol and fP-Kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3.2-6.2, and ref range [,5] ; in Serum or Plasma bcs fp (Fasting plasma) ; fasting qualifier omitted bcs no --fasting Cholesterol candidate in table",
+      "row_id": 3969,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs UNIT is g/l and value_deciles [87..140] with reference_ranges AF[117,155] AM[134,167] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3970,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs reference_ranges AF[117,155] AM[134,167] fit g/L ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3971,
+      "omop_concept_id": "3006217",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Arterial blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs analyte_meaning is Methemoglobiini and TEST_NAME has hb-met ; fraction (%) bcs UNIT is % and value_deciles [0.1..1.1] with reference_ranges [0,2] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3972,
+      "omop_concept_id": "3006217",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Arterial blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs analyte_meaning is Methemoglobiini and TEST_NAME has hb-met ; fraction (%) bcs reference_ranges AF[0,1.5] AM[0,2] and deciles [-1..0.9] fit % (with analyzer negative baseline noise) ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "fp prefix specifies fasting, but no --fasting Cholesterol candidate is present in the candidate list"
+          "reason": "82.71% missing values and negative lower deciles [-1..-0.1], though reference ranges [0,1.5] and [0,2] confirm %"
         }
       ]
     },
     {
-      "row_id": 4020,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kol and fP-Kolesteroli ; [Moles/volume] bcs Finnish chemistry convention and ref range [,5] despite missing unit ; in Serum or Plasma bcs fp (Fasting plasma) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "row_id": 3973,
+      "omop_concept_id": "42869594",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs LongName is aB-Oksihemoglobiini and TEST_NAME has hbo2 ; [Pure mass fraction] bcs UNIT is % and value_deciles [90.7..98] with reference_ranges [94,98] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "evidence_level is name with no unit or values, and fp fasting qualifier is not represented in the candidate list"
+          "reason": "plain Oxyhemoglobin/Hemoglobin.total in Arterial blood (without [Pure mass fraction]) was not in the candidate list"
         }
       ]
     },
     {
-      "row_id": 4021,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 2.9-5.9, and ref range [,5] ; in Serum or Plasma bcs fp (Fasting plasma) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "row_id": 3974,
+      "omop_concept_id": "42869594",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Arterial blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs LongName is aB-Oksihemoglobiini and TEST_NAME has hbo2 ; [Pure mass fraction] bcs reference_ranges AF[94,98] fits % ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "fp prefix specifies fasting, but no --fasting Cholesterol candidate is present in the candidate list"
+          "reason": "plain Oxyhemoglobin/Hemoglobin.total in Arterial blood (without [Pure mass fraction]) was not in the candidate list and UNIT/values are absent"
         }
       ]
     },
     {
-      "row_id": 4022,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl and fP-non-HDL-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.6-4.1, and ref range [,3.8] ; in Serum or Plasma bcs fp (Fasting plasma) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "row_id": 3975,
+      "omop_concept_id": "3002173",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
+      "reasoning": "Hemoglobin bcs TEST_NAME has hemoglobiini ; [Mass/volume] bcs UNIT is g/l and value_deciles [88..144] with reference_ranges AF[117,155] AM[134,167] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3976,
+      "omop_concept_id": "3006217",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Arterial blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs TEST_NAME has methemoglobiini ; fraction (%) bcs UNIT is % and value_deciles [0.2..1] with reference_ranges [0,1] ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3977,
+      "omop_concept_id": "3006217",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Arterial blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs TEST_NAME has methemoglobiini ; fraction (%) bcs reference_ranges [0,1] and pos_neg_p BELOW 47% fit quantitative % ; in Arterial blood bcs prefix ab- (Arterial blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3978,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs LongName is B -Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs value_deciles [106..152] fit g/L (contradicting unit e9/l at 0% unit_share, which is a source typo) ; in Blood bcs prefix b- (Blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3979,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs LongName is B -Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs UNIT is g/l and value_deciles [99..152] with reference_ranges AF[117,155] AM[134,167] ; in Blood bcs prefix b- (Blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3980,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs LongName is B -Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs reference_ranges AF[117,155] AM[134,167] fit g/L ; in Blood bcs prefix b- (Blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3981,
+      "omop_concept_id": "3007930",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs LongName is B -Methemoglobiini and TEST_NAME has hb-met ; fraction (%) bcs UNIT is % and value_deciles [0.4..1.5] with reference_ranges [,3] and [,2] ; in Blood bcs prefix b- (Blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3982,
+      "omop_concept_id": "3007930",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs LongName is B -Methemoglobiini and TEST_NAME has hb-met ; fraction (%) bcs reference_ranges [,3] and value_deciles [-0.9..0.8] fit % (with analyzer negative baseline noise) ; in Blood bcs prefix b- (Blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3983,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs analyte_meaning has Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs 97.83% of records have numeric value_deciles [95..149] matching g/L despite -o suffix ; in Blood bcs prefix b- (Blood) ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "fp prefix specifies fasting, but no --fasting non-HDL Cholesterol candidate is present in the candidate list"
+          "omop_concept_id": "3005872",
+          "reason": "TEST_NAME b-hb-o carries qualitative suffix -o, though 97.83% of records report quantitative g/L values [95..149]"
         }
       ]
     },
     {
-      "row_id": 4023,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.6-4.3, and ref range [,3.8] ; in Serum or Plasma bcs fp (Fasting plasma) ; fasting and by calculation omitted bcs no matching non-HDL candidate in table",
+      "row_id": 3984,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs TEST_NAME has hemoglobiini ; [Mass/volume] bcs UNIT is g/l and value_deciles [103..153] with reference_ranges AF[117,155] AM[134,167] ; in Blood bcs prefix b- (Blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3985,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs TEST_NAME has hemoglobiini ; [Mass/volume] bcs reference_ranges AF[117,155] AM[134,167] fit g/L ; in Blood bcs prefix b- (Blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3986,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs TEST_NAME hemoglopiini is a spelling variant of hemoglobiini ; [Mass/volume] bcs UNIT is g/l and value_deciles [108..153] ; in Blood bcs prefix b- (Blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3987,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs UNIT is g/l and value_deciles [97..157] with reference_ranges AF[125,160] MF[114,145] ; in Capillary blood bcs prefix cb- (Capillary blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3988,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs standard Finnish reporting unit g/L for hemoglobin ; in Capillary blood bcs prefix cb- (Capillary blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3989,
+      "omop_concept_id": "3006184",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
+      "reasoning": "Hemoglobin bcs TEST_NAME has hemoglobiini ; [Mass/volume] bcs UNIT is g/l and value_deciles [117..156] ; in Capillary blood bcs prefix cb- (Capillary blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3990,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME is hb ; [Mass/volume] bcs value_deciles [102..149] fit g/L ; in Blood bcs no specimen stated in code and [102..149] fits routine blood Hb",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "fp (fasting) and laskennallinen (by calculation) are stated in the code, but neither qualifier is available among non-HDL candidates"
+          "omop_concept_id": "3006184",
+          "reason": "no specimen stated in code hb; point-of-care capillary blood is possible if performed outside main lab"
         }
       ]
     },
     {
-      "row_id": 4024,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kol and fS-Kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3.7-6.4, and ref range [,5] ; in Serum or Plasma bcs fs (Fasting serum) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "row_id": 3991,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs TEST_NAME is hemoglobiini ; [Mass/volume] bcs UNIT is g/l and value_deciles [122..154] ; in Blood bcs no specimen stated in code but reference_ranges AF[117,155] AM[134,167] match routine blood Hb",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3992,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search did not return the IFCC molar-ratio HbA1c concept (Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood) needed for UNIT mmol/mol and value_deciles [47..87]; available HbA1c candidates use mass fraction (target_unit %) or mass/volume (g/L), which have the wrong property",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3993,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search did not return the IFCC molar-ratio HbA1c concept (Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood) needed for value_deciles [46..78] mmol/mol; available HbA1c candidates use mass fraction (target_unit %) or mass/volume (g/L), which have the wrong property",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3994,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs TEST_NAME has hemoglobiini (nurses hemoglobin test) ; [Mass/volume] bcs value_deciles [93..154] fit g/L ; in Blood bcs no specimen stated in code ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "fs prefix specifies fasting, but no --fasting Cholesterol candidate is present in the candidate list"
+          "omop_concept_id": "3006184",
+          "reason": "no specimen stated in code; nurse-performed hemoglobin tests are frequently capillary fingerstick samples"
         }
       ]
     },
     {
-      "row_id": 4025,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kol and fS-Kolesteroli ; [Moles/volume] bcs Finnish chemistry convention and ref range [,5] despite missing unit ; in Serum or Plasma bcs fs (Fasting serum) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "row_id": 3995,
+      "omop_concept_id": "3007930",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs TEST_NAME has methemoglobiini ; fraction (%) bcs UNIT is % and value_deciles [0.3..1.2] with reference_ranges [,2] ; in Blood bcs veri in TEST_NAME ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3996,
+      "omop_concept_id": "3007930",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs TEST_NAME has methemoglobiini ; fraction (%) bcs reference_ranges AF[,2] AM[,2] fit % ; in Blood bcs veri in TEST_NAME ; no method stated",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "evidence_level is name with no unit or values, and fs fasting qualifier is not represented in the candidate list"
-        }
-      ]
+      "alternatives": []
     },
     {
-      "row_id": 4026,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3.8-6.5, and ref range [0,5] ; in Serum or Plasma bcs fs (Fasting serum) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "row_id": 3997,
+      "omop_concept_id": "3012336",
+      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Haptoglobin bcs analyte_meaning is Haptoglobiini and TEST_NAME has haptog ; [Mass/volume] bcs UNIT is g/l and value_deciles [0.43..2.67] with reference_ranges [0.29,2] ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3998,
+      "omop_concept_id": "3012336",
+      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Haptoglobin bcs analyte_meaning is Haptoglobiini and TEST_NAME has haptog ; [Mass/volume] bcs reference_ranges [0.29,2] and pos_neg_p ABOVE 10%, BELOW 88% fit quantitative g/L ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "fs prefix specifies fasting, but no --fasting Cholesterol candidate is present in the candidate list"
-        }
-      ]
+      "alternatives": []
     },
     {
-      "row_id": 4027,
-      "omop_concept_id": "3052202",
-      "omop_concept_name": "Cholesterol non HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL/Cholesterol.total bcs non-hdl combined with UNIT % and deciles 22-46 ; [Mass Ratio] bcs UNIT % and deciles 22-46 with no [Molar ratio] non-HDL/total candidate in table ; in Serum or Plasma bcs fs (Fasting serum) with no --fasting candidate in table",
+      "row_id": 3999,
+      "omop_concept_id": "3012336",
+      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Haptoglobin bcs TEST_NAME has haptoglobiini ; [Mass/volume] bcs UNIT is g/l and value_deciles [0.5..2.9] with reference_ranges [0.3,2] ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4000,
+      "omop_concept_id": "3012336",
+      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Haptoglobin bcs TEST_NAME has haptoglobiini ; [Mass/volume] bcs value_deciles [0.47..2.5] and reference_ranges [0.3,2] with pos_neg_p BELOW 72% fit g/L ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4001,
+      "omop_concept_id": "3022493",
+      "omop_concept_name": "Free Hemoglobin [Mass/volume] in Plasma",
+      "reasoning": "Free Hemoglobin bcs LongName P -Hemoglobiini with reference_ranges [,50] mg/l measures plasma free hemoglobin ; [Mass/volume] bcs UNIT is mg/l and value_deciles [31..133] ; in Plasma bcs prefix p- (Plasma) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4002,
+      "omop_concept_id": "3022493",
+      "omop_concept_name": "Free Hemoglobin [Mass/volume] in Plasma",
+      "reasoning": "Free Hemoglobin bcs LongName P -Hemoglobiini with reference_ranges [10,50] measures plasma free hemoglobin ; [Mass/volume] bcs value_deciles [58..159] and reference_ranges [10,50] fit mg/L ; in Plasma bcs prefix p- (Plasma) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4003,
+      "omop_concept_id": "3005895",
+      "omop_concept_name": "Myoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Myoglobin bcs LongName is P -Myoglobiini and TEST_NAME has myogl ; [Mass/volume] bcs UNIT is ug/l and value_deciles [35..1848] with reference_ranges AF[0,50] AM[0,70] ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4004,
+      "omop_concept_id": "3005895",
+      "omop_concept_name": "Myoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Myoglobin bcs LongName is P -Myoglobiini and TEST_NAME has myogl ; [Mass/volume] bcs value_deciles [34..929] and reference_ranges AF[25,58] AM[28,72] fit ug/L ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4005,
+      "omop_concept_id": "3005895",
+      "omop_concept_name": "Myoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Myoglobin bcs TEST_NAME has myoglobiini ; [Mass/volume] bcs UNIT is ug/l and value_deciles [38..2086] ; in Serum or Plasma bcs prefix p- (Plasma) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4006,
+      "omop_concept_id": "3012336",
+      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Haptoglobin bcs LongName is S -Haptoglobiini and TEST_NAME has haptog ; [Mass/volume] bcs UNIT is g/l and value_deciles [0.48..2.7] with reference_ranges [0.3,2] ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4007,
+      "omop_concept_id": "3012336",
+      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Haptoglobin bcs LongName is S -Haptoglobiini and TEST_NAME has haptog ; [Mass/volume] bcs reference_ranges [0.29,2] and pos_neg_p ABOVE 3%, BELOW 84% fit quantitative g/L ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4008,
+      "omop_concept_id": "3012336",
+      "omop_concept_name": "Haptoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Haptoglobin bcs TEST_NAME has haptoglobiini ; [Mass/volume] bcs UNIT is g/l and value_deciles [0.72..3.12] with reference_ranges AM[0.29,2] ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4009,
+      "omop_concept_id": "3005895",
+      "omop_concept_name": "Myoglobin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Myoglobin bcs LongName is S -Myoglobiini and TEST_NAME has myogl ; [Mass/volume] bcs UNIT is ug/l and value_deciles [43..5510] with reference_ranges AF[19,55] AM[23,65] ; in Serum or Plasma bcs prefix s- (Serum) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4010,
+      "omop_concept_id": "3003344",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine",
+      "reasoning": "Hemoglobin bcs LongName is U -Hemoglobiini and TEST_NAME has hb ; [Presence] bcs 92.31% missing numeric values and pos_neg_p NEG 46% with no unit ; in Urine bcs prefix u- (Urine) ; no method stated",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code fs-non-hdl does not explicitly state /total, values 22-46% are unusually low for non-HDL/total (typically ~70%), and neither [Molar ratio] nor --fasting is in the candidate list"
+          "omop_concept_id": "3002719",
+          "reason": "TEST_NAME u-hb has no -o qualitative suffix and 38% of records are BELOW detection limits, which could reflect quantitative mg/L reporting"
         }
       ]
     },
     {
-      "row_id": 4028,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl and fS-non-HDL-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 2-4.6, and ref range [,3.8] ; in Serum or Plasma bcs fs (Fasting serum) ; fasting qualifier omitted bcs no --fasting candidate in table",
+      "row_id": 4011,
+      "omop_concept_id": "3027901",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial cord blood",
+      "reasoning": "Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs UNIT is g/l and value_deciles [140..187] ; in Arterial cord blood bcs prefix ua- (Umbilical artery blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4012,
+      "omop_concept_id": "3024966",
+      "omop_concept_name": "Hemoglobin.gastrointestinal [Mass/mass] in Stool",
+      "reasoning": "Hemoglobin.gastrointestinal bcs TEST_NAME ulosteenhemoglobiini (fecal hemoglobin) ; [Mass/mass] bcs pos_neg_p ABOVE 2%, BELOW 90% and test_outcome H[14] show quantitative censored values, standardly ug/g in Finland ; in Stool bcs ulosteen (of stool) in TEST_NAME ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761554",
+          "reason": "without UNIT or numeric values, quantitative FIT could be reported in ug/L ([Mass/volume]) rather than ug/g ([Mass/mass])"
+        },
+        {
+          "omop_concept_id": "3016251",
+          "reason": "could be qualitative if BELOW 90% reflects a cutoff text, though test_outcome H[14] and ABOVE 2% strongly favor quantitative"
+        }
+      ]
+    },
+    {
+      "row_id": 4013,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs UNIT is g/l and value_deciles [89..152] with reference_ranges AF[117,155] AM[134,167] ; in Venous blood bcs prefix vb- (Venous blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4014,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs analyte_meaning is Hemoglobiini and TEST_NAME has hb ; [Mass/volume] bcs value_deciles [113..154] and reference_ranges AF[117,155] AM[134,167] fit g/L ; in Venous blood bcs prefix vb- (Venous blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4015,
+      "omop_concept_id": "3024889",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs analyte_meaning is Methemoglobiini and TEST_NAME has hb-met ; fraction (%) bcs UNIT is % and value_deciles [0.2..1.1] with reference_ranges [0,2] ; in Venous blood bcs prefix vb- (Venous blood) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4016,
+      "omop_concept_id": "3024889",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs analyte_meaning is Methemoglobiini and TEST_NAME has hb-met ; fraction (%) bcs reference_ranges AM[0,2] and pos_neg_p BELOW 3% fit % ; in Venous blood bcs prefix vb- (Venous blood) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4017,
+      "omop_concept_id": "42869591",
+      "omop_concept_name": "Oxyhemoglobin/Hemoglobin.total [Pure mass fraction] in Venous blood",
+      "reasoning": "Oxyhemoglobin/Hemoglobin.total bcs LongName is vB-Oksihemoglobiini and TEST_NAME has hbo2 ; [Pure mass fraction] bcs UNIT is % and value_deciles [41..94] with reference_ranges [64,80] ; in Venous blood bcs prefix vb- (Venous blood) ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "fs prefix specifies fasting, but no --fasting non-HDL Cholesterol candidate is present in the candidate list"
+          "reason": "plain Oxyhemoglobin/Hemoglobin.total in Venous blood (without [Pure mass fraction]) was not in the candidate list"
         }
       ]
     },
     {
-      "row_id": 4029,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.01-2.08, and ref ranges [1.2,] / [1,] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "row_id": 4018,
+      "omop_concept_id": "3004119",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
+      "reasoning": "Hemoglobin bcs TEST_NAME has hemoglobiini ; [Mass/volume] bcs UNIT is g/l and value_deciles [89..150] with reference_ranges AM[134,167] ; in Venous blood bcs prefix vb- (Venous blood) ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4030,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3-5.9, and ref range [,5] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "row_id": 4019,
+      "omop_concept_id": "3024889",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs TEST_NAME has methemoglobiini ; fraction (%) bcs UNIT is % and value_deciles [0.3..1] with reference_ranges [0,1] ; in Venous blood bcs prefix vb- (Venous blood) ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4031,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensity ; [Moles/volume] bcs UNIT mmol/l, deciles 1.7-4.2, and ref range [,3] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code ; no method bcs none stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4032,
-      "omop_concept_id": "3016087",
-      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
-      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesteroli/hdl-kolesteroli-suhde ; [Molar ratio] bcs suhde (ratio), deciles 2.2-4.6, and Finnish molar cholesterol convention ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
+      "row_id": 4020,
+      "omop_concept_id": "3024889",
+      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Venous blood",
+      "reasoning": "Methemoglobin/Hemoglobin.total bcs TEST_NAME has methemoglobiini ; fraction (%) bcs reference_ranges [0,1] and pos_neg_p BELOW 53% fit quantitative % ; in Venous blood bcs prefix vb- (Venous blood) ; no method stated",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011163",
-          "reason": "[Mass Ratio] is numerically identical to [Molar ratio] for Cholesterol/HDL and has no unit in the row to distinguish them"
-        }
-      ]
-    },
-    {
-      "row_id": 4033,
-      "omop_concept_id": "3016087",
-      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
-      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesteroli/hdl-suhde ; [Molar ratio] bcs UNIT ratio, deciles 2.3-4.9, and Finnish molar cholesterol convention ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011163",
-          "reason": "UNIT ratio and deciles 2.3-4.9 are numerically identical for [Mass Ratio] and [Molar ratio]"
-        }
-      ]
-    },
-    {
-      "row_id": 4034,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kolesteroli/lipidit (category prefix, not a ratio) ; [Moles/volume] bcs UNIT mmol/l, deciles 3.7-6.2, and ref range [,5] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4035,
-      "omop_concept_id": "3016087",
-      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
-      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesterolinjahdl-kolesterolinsuhde ; [Molar ratio] bcs suhde (ratio), deciles 2.5-5.08, ref range [0,4], and Finnish molar convention ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011163",
-          "reason": "No unit is given and [Mass Ratio] is numerically identical to [Molar ratio]"
-        }
-      ]
-    },
-    {
-      "row_id": 4036,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kolesteroliplasmasta ; [Moles/volume] bcs UNIT mmol/l and deciles 3.7-6.1 ; in Serum or Plasma bcs plasmasta",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4037,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs ldl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.1-3.5, and ref range [,3] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code ; no method bcs none stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4038,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl ; [Moles/volume] bcs UNIT mmol/l, deciles 2.2-4.9, and ref range [,3.8] ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4039,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l and deciles 2-4.6 ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4040,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli(-non-hdl) ; [Moles/volume] bcs UNIT mmol/l and deciles 2-4.4 ; in Serum or Plasma bcs routine chemistry assumption with no specimen stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4041,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.6-4.1, and ref range [,3.8] ; in Serum or Plasma bcs paastoplasma ; fasting qualifier omitted bcs no --fasting candidate in table",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "paastoplasma specifies fasting, but no --fasting non-HDL Cholesterol candidate is present in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 4042,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.6-4.2, and ref range [,3.8] ; in Serum or Plasma bcs plasma",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4043,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 2-4.3, and ref range [,3.8] ; in Serum or Plasma bcs plasmasta ; by calculation omitted bcs no calculated non-HDL candidate in table",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "laskennallinen specifies by calculation, but no calculated non-HDL Cholesterol candidate is present in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 4044,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kol and P -Kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3-5.9, and ref range [,5] ; in Serum or Plasma bcs p- (Plasma) prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4045,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kol and P -Kolesteroli ; [Moles/volume] bcs Finnish chemistry convention and ref range [0,5] despite missing unit ; in Serum or Plasma bcs p- (Plasma) prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "evidence_level is name with no unit or numeric values, though ref range [0,5] strongly supports mmol/l"
-        }
-      ]
-    },
-    {
-      "row_id": 4046,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 2.9-5.9, and ref range [,5] ; in Serum or Plasma bcs p- (Plasma) prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4047,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolesteroli,hdl ; [Moles/volume] bcs UNIT mmol/l, deciles 0.91-1.97, and ref ranges [1.2,] / [1,] ; in Serum or Plasma bcs p- (Plasma) prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4048,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,ldl ; [Moles/volume] bcs UNIT mmol/l, deciles 1-3, and ref range [,3] ; in Serum or Plasma bcs p- (Plasma) prefix ; no method bcs none stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4049,
-      "omop_concept_id": "3038988",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by calculation",
-      "reasoning": "Cholesterol in LDL bcs ldl ; [Moles/volume] bcs UNIT mmol/l, deciles 1.9-4.1, and ref range [,3] ; in Serum or Plasma bcs p- (Plasma) prefix ; by calculation bcs laskennallinen",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4050,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl and P -non-HDL-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.7-4.2, and ref range [,3.8] ; in Serum or Plasma bcs p- (Plasma) prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4051,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl ; [Moles/volume] bcs UNIT mmol/l and deciles 1.5-4 ; in Serum or Plasma bcs p- (Plasma) prefix ; by calculation omitted bcs no calculated non-HDL candidate in table",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "laskennallinen specifies by calculation, but no calculated non-HDL Cholesterol candidate is present in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 4052,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 1.6-4.1, and ref range [,3.8] ; in Serum or Plasma bcs p- (Plasma) prefix ; by calculation omitted bcs no calculated non-HDL candidate in table",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "laskennallinen specifies by calculation, but no calculated non-HDL Cholesterol candidate is present in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 4053,
-      "omop_concept_id": "3041918",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Pleural fluid",
-      "reasoning": "Cholesterol bcs kol and Pf-Kolesteroli ; [Moles/volume] bcs UNIT mmol/l and deciles 0.67-2.8 ; in Pleural fluid bcs pf (Pleural fluid) prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4054,
-      "omop_concept_id": "3019900",
-      "omop_concept_name": "Cholesterol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol bcs kol and S -Kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 3.5-6.1, and ref range [,5] ; in Serum or Plasma bcs s- (Serum) prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4055,
-      "omop_concept_id": "3016087",
-      "omop_concept_name": "Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma",
-      "reasoning": "Cholesterol.total/Cholesterol in HDL bcs kolesteroli/hdl-kolesterolisuhde ; [Molar ratio] bcs suhde (ratio), deciles 2.1-4.3, and Finnish molar convention ; in Serum or Plasma bcs s- (Serum) prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3011163",
-          "reason": "No unit is given and [Mass Ratio] is numerically identical to [Molar ratio]"
-        }
-      ]
-    },
-    {
-      "row_id": 4056,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl and S -non-HDL-kolesteroli ; [Moles/volume] bcs UNIT mmol/l, deciles 2-4.6, and ref range [,3.8] ; in Serum or Plasma bcs s- (Serum) prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4057,
-      "omop_concept_id": "42868678",
-      "omop_concept_name": "Cholesterol non HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol non HDL bcs non-hdl and S -non-HDL-kolesteroli ; [Moles/volume] bcs deciles 2.3-5.2 matching mmol/l despite missing unit ; in Serum or Plasma bcs s- (Serum) prefix",
-      "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "All 39 rows in group 88 (total, HDL, LDL, non-HDL, total/HDL ratio, and pleural fluid cholesterol) were mapped to in-target LOINC concepts, though several qualifier gaps existed in the candidate pool: (1) no `--fasting` candidates exist in the candidate table for total cholesterol (rows 4019-4021, 4024-4026) or non-HDL cholesterol (rows 4022-4023, 4027-4028, 4041), forcing fallback to plain concepts; (2) no `by calculation` candidate exists for non-HDL cholesterol (rows 4023, 4043, 4051-4052), unlike LDL cholesterol (`3038988`, used for row 4049); (3) row 4027 (`fs-non-hdl` with unit `%` and deciles 22-46) had to be mapped at low certainty to `3052202` (`Cholesterol non HDL/Cholesterol.total [Mass Ratio]`), since no `[Molar ratio]` non-HDL/total concept was in the candidates and values of 22-46% are unusually low for non-HDL/total; and (4) `42868678` (`Cholesterol non HDL [Moles/volume] in Serum or Plasma`) has `target_unit` listed as `nmol/L` in the candidate metadata even though Finnish and clinical reporting is `mmol/L`."
+  "reflection": "Group 88 covers hemoglobin, methemoglobin, oxyhemoglobin, haptoglobin, myoglobin, and HbA1c across blood, arterial/venous/capillary/umbilical cord blood, plasma/serum, urine, and stool. Of 52 rows, 50 could be mapped using the candidate list. Two rows (`3992` and `3993`, `hoitajienhemoglobiini-a1c` in `mmol/mol` with deciles 46–87) were left unmapped because the candidate pool lacked the IFCC molar-ratio concept (`Hemoglobin A1c/Hemoglobin.total [Molar ratio] in Blood`) and offered only NGSP mass-fraction (`target_unit: %`) or `[Mass/volume]` (`g/L`) concepts, even though the earlier pass guessed the exact molar-ratio name. For `ab-hbo2` (`3973`, `3974`) and `vb-hbo2` (`4017`), the plain concepts (`Oxyhemoglobin/Hemoglobin.total in Arterial/Venous blood`) were missing from the candidates, so the `[Pure mass fraction]` variants (`42869594`, `42869591`) were chosen at medium certainty. Several data quirks required overriding naive readings: `3978` (`b-hb` with unit `e9/l` at 0% share) had clear `g/L` hemoglobin deciles `[106..152]`, and `3983` (`b-hb-o`, qualitative suffix `-o`) carried numeric `g/L` values on 97.8% of records. Finally, `4012` (`ulosteenhemoglobiini`) had no unit or uncensored values, but `ABOVE 2%, BELOW 90%` and `H[14]` flags indicated quantitative FIT rather than `[Presence]`, leaving uncertainty between `[Mass/mass]` (`3024966`, whose `target_unit` `/10*9` looks unusual) and `[Mass/volume]` (`40761554`)."
 }

@@ -1,699 +1,519 @@
 {
   "rows": [
     {
-      "row_id": 430,
-      "omop_concept_id": "42529125",
-      "omop_concept_name": "Mi-2 alpha IgG Ab [Presence] in Serum by Line blot",
-      "reasoning": "Mi-2 alpha Ab bcs mi-2a in TEST_NAME ; [Presence] bcs value_missing_p 100 and qualitative sibling -mi-2b/mi-2a POS/NEG reporting ; in Serum bcs standard autoantibody specimen though no prefix in code ; IgG and by Line blot bcs only Mi-2 alpha presence candidate in table",
-      "certainty": "low",
+      "row_id": 537,
+      "omop_concept_id": "3008855",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Peritoneal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (muut leukosyytit = other leukocytes) ; [%] bcs UNIT is '%' and values 4-70 ; in Peritoneal fluid bcs 'as-' prefix (ascitic fluid)",
+      "certainty": "high",
       "alternatives": [
         {
-          "omop_concept_id": "3013637",
-          "reason": "Drops unstated IgG and Line blot qualifiers and has 15,100 records, but loses the alpha subunit distinction."
+          "omop_concept_id": "46234826",
+          "reason": "Other cells/Leukocytes in Peritoneal fluid by Manual count is slightly more frequent in OHDSI, though 'leukmuu' specifically names other leukocytes and no manual method is stated"
         }
       ]
     },
     {
-      "row_id": 431,
-      "omop_concept_id": "42529124",
-      "omop_concept_name": "Mi-2 beta IgG Ab [Presence] in Serum by Line blot",
-      "reasoning": "Mi-2 beta Ab bcs mi-2b in TEST_NAME ; [Presence] bcs NEG 98% in pos_neg_p ; in Serum bcs standard autoantibody specimen though no prefix in code ; IgG and by Line blot bcs only Mi-2 beta presence candidate in table",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013637",
-          "reason": "Drops unstated IgG and Line blot qualifiers and has 15,100 records, but loses the beta subunit distinction."
-        }
-      ]
+      "row_id": 538,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuc' ; [#/volume] bcs UNIT 'e9/l', values 4.6-11.2 and ref AF/AM/MF [3.4,8.2] ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
     },
     {
-      "row_id": 432,
-      "omop_concept_id": "43055688",
-      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
-      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae panel bcs ctgc in -omactgc ; - Specimen bcs no specimen stated in code (oma denotes self-collected test)",
+      "row_id": 539,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuc' ; [#/volume] bcs values 4.4-14.6 matching 10*9/L ; in Blood bcs 'b-' prefix ; '-v' suffix unclear (decoded free/unconjugated is implausible for leukocytes)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40766734",
-          "reason": "rRNA panel by NAA with probe detection has higher record count (354,370), if the local assay targets rRNA by TMA."
+          "omop_concept_id": "",
+          "reason": "Unit is missing and local '-v' suffix meaning (possibly venous) is unconfirmed"
         }
       ]
     },
     {
-      "row_id": 433,
-      "omop_concept_id": "3016502",
-      "omop_concept_name": "Oxygen saturation in Arterial blood",
-      "reasoning": "Oxygen saturation bcs hb02sat in TEST_NAME, UNIT % and deciles 90-99.7 ; in Arterial blood bcs ab- prefix",
+      "row_id": 540,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs values 5.2-13.5 matching 10*9/L ; in Blood bcs 'b-' prefix ; '-hoi' local suffix unexplained",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and local '-hoi' suffix meaning is unconfirmed"
+        }
+      ]
+    },
+    {
+      "row_id": 541,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e9/l', values 4.8-11.9 and ref [3.4,8.2] ; in Blood bcs 'b-' prefix ; '-pt' likely rapid/POCT test",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 434,
-      "omop_concept_id": "3016502",
-      "omop_concept_name": "Oxygen saturation in Arterial blood",
-      "reasoning": "Oxygen saturation bcs o2sat in TEST_NAME, UNIT %, deciles 92.2-99.7 and ref range 95-98.5 ; in Arterial blood bcs ab- prefix",
-      "certainty": "high",
-      "alternatives": []
+      "row_id": 542,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs values 4.9-12.3 and ref [3.4,8.2] matching 10*9/L ; in Blood bcs 'b-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and '-pt' suffix is unconfirmed, though values and reference range match 10*9/L"
+        }
+      ]
     },
     {
-      "row_id": 435,
-      "omop_concept_id": "3023081",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hb-co in TEST_NAME, UNIT % and deciles 1-2.9 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
+      "row_id": 543,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs values 4.5-13.4 matching 10*9/L ; in Blood bcs 'b-' prefix ; '/pi' likely pikatesti (rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and '/pi' suffix meaning is unconfirmed"
+        }
+      ]
     },
     {
-      "row_id": 436,
-      "omop_concept_id": "3007930",
-      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Blood",
-      "reasoning": "Methemoglobin/Hemoglobin.total bcs hb-met in TEST_NAME, UNIT % and deciles 0.6-1.6 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 437,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb in b-hb-pt ; [Mass/volume] bcs UNIT g/l, deciles 100-155 and ref ranges 117-167 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 438,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb in b-hb: ; [Mass/volume] bcs UNIT g/l and deciles 92-148 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 439,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hbp in b-hbp ; [Mass/volume] bcs UNIT g/l, deciles 122-158 and ref ranges 117-167 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 440,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hbpoc in b-hbpoc ; [Mass/volume] bcs UNIT g/l and deciles 98-147 ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 441,
-      "omop_concept_id": "42742321",
-      "omop_concept_name": "Chimerism (engraftment) analysis, post transplantation specimen (eg, hematopoietic stem cell), includes comparison to previously performed baseline analyses; with cell selection (eg, CD3, CD33), each cell type",
-      "reasoning": "Chimerism analysis bcs kim (kimerismi) in b-kim-fd ; with cell selection bcs f (fraktioitu) and only chimerism candidate in table ; CPT4 vocabulary used bcs no LOINC chimerism concept in candidates",
+      "row_id": 544,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leukos' ; [#/volume] bcs UNIT 'e9/l' ; in Blood bcs 'b-' prefix",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3053279",
-          "reason": "LOINC concept if fd denotes FISH donor X/Y chromosome analysis, though no sex-chromosome FISH is stated."
+          "omop_concept_id": "",
+          "reason": "Observed deciles (14.8-63.3) are unusually high for Blood leukocytes in e9/l and 'os' could indicate a fraction (%) or a selected hematology/leukocytosis cohort"
+        }
+      ]
+    },
+    {
+      "row_id": 545,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e9/l', values 4.7-11.1 and ref [3.3,8.2] ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 546,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e9/l', values 4.2-14.6 and ref [3.4,8.2] ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 547,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e9/l', values 4.6-12.7 and ref [3.4,8.2] ; in Blood bcs 'b-' prefix ; 'vt' denotes vieritesti (POC)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 548,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs 'neu/abs' (absolute neutrophils) ; [#/volume] bcs UNIT 'e9/l' and values 1.9-6.2 ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 549,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs 'neutab' (neutrophils absolute) ; [#/volume] bcs UNIT 'e9/l' and values 2.34-6.63 ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 550,
+      "omop_concept_id": "3017732",
+      "omop_concept_name": "Neutrophils [#/volume] in Blood",
+      "reasoning": "Neutrophils bcs 'neutabs' (neutrophils absolute) ; [#/volume] bcs UNIT 'e9/l', values 1.9-6.7 and ref [1.7,7] ; in Blood bcs 'b-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 551,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e9/l' and values 5-14 ; in Blood bcs 'cb-' denotes capillary blood and no Capillary blood concept is in the candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Prefix 'cb-' specifies Capillary blood, which is missing from the candidate list; general Blood is the closest available specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 552,
+      "omop_concept_id": "3010813",
+      "omop_concept_name": "Leukocytes [#/volume] in Blood",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs values 5-15.2 matching 10*9/L ; in Blood bcs 'cb-' denotes capillary blood and no Capillary blood concept is in the candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and 'cb-' specifies Capillary blood, which is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 553,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuc' ; [Presence] bcs value_missing_p 100 and pos_neg_p 'NEG 3%' ; in Urine bcs no specimen stated in code, inferred from qualitative non-numeric leukocyte dipstick pattern",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen prefix is stated in 'leuc', so Urine is inferred rather than explicit"
+        }
+      ]
+    },
+    {
+      "row_id": 554,
+      "omop_concept_id": "3044435",
+      "omop_concept_name": "Leukocytes [#/volume] in Cerebral spinal fluid --3rd tube",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l' and values 0-7 ; in Cerebral spinal fluid bcs 'li-' prefix ; --3rd tube bcs '-3' suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 555,
+      "omop_concept_id": "3022840",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (muut leukosyytit = other leukocytes) ; [%] bcs UNIT '%' and values 0-11 ; in Cerebral spinal fluid bcs 'li-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 556,
+      "omop_concept_id": "3029856",
+      "omop_concept_name": "Leukocytes [#/volume] in Peritoneal dialysis fluid",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l' ; in Peritoneal dialysis fluid bcs 'pd-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 557,
+      "omop_concept_id": "3038692",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Peritoneal dialysis fluid by Manual count",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (other leukocytes) ; [%] bcs UNIT '%' ; in Peritoneal dialysis fluid bcs 'pd-' prefix ; by Manual count bcs only available candidate for this analyte and specimen",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code 'pd-leukmuu' does not state Manual count, but no methodless candidate exists in the candidate table"
+        }
+      ]
+    },
+    {
+      "row_id": 558,
+      "omop_concept_id": "3015094",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Pleural fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (other leukocytes) ; [%] bcs UNIT '%' and values 2-54 ; in Pleural fluid bcs 'pf-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 559,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 's-leu-eo' is too abbreviated/ambiguous to identify the analyte: lacks 'ab' (antibody) or 'hla' marker, '-eo' suffix is opaque, and there is no LongName, unit, or numeric values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 560,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code 's-leu-es' is too abbreviated/ambiguous to identify the analyte: lacks 'ab' (antibody) or 'hla' marker, '-es' suffix is opaque, and there is no LongName, unit, or numeric values",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 561,
+      "omop_concept_id": "36660377",
+      "omop_concept_name": "HLA-A+B+C (class I) Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "HLA-A+B+C (class I) Ab bcs 'leuab1' (Finnish S-LeukAb1 = HLA class I antibodies) ; [Presence] bcs value_missing_p 100 and test_outcome 'A[119]' ; in Serum or Plasma bcs 's-' prefix ; by Immunoassay bcs only non-IgG class I presence candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055286",
+          "reason": "HLA-A+B+C (class I) IgG Ab [Presence] in Serum or Plasma by Immunoassay has higher record_count, though code does not specify IgG"
+        },
+        {
+          "omop_concept_id": "3048757",
+          "reason": "HLA-A+B+C (class I) Ab in Serum (%) if quantitative PRA were intended, though value_missing_p is 100"
+        }
+      ]
+    },
+    {
+      "row_id": 562,
+      "omop_concept_id": "43055285",
+      "omop_concept_name": "HLA-DP+DQ+DR (class II) IgG Ab [Presence] in Serum by Immunoassay",
+      "reasoning": "HLA-DP+DQ+DR (class II) Ab bcs 'leuab2' (Finnish S-LeukAb2 = HLA class II antibodies) ; [Presence] bcs value_missing_p 100 and test_outcome 'A[51]' ; in Serum bcs 's-' prefix ; IgG and by Immunoassay bcs only class II presence candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048411",
+          "reason": "HLA-DP+DQ+DR (class II) Ab in Serum (%) if quantitative PRA were intended, though value_missing_p is 100"
         },
         {
           "omop_concept_id": "",
-          "reason": "CPT4 billing code with post-transplant and CD3/CD33 wording is more specific than b-kim-fd; a generic LOINC chimerism concept was not retrieved."
+          "reason": "Code 's-leuab2' does not specify IgG or Immunoassay, though no plainer class II [Presence] candidate exists in the table"
         }
       ]
     },
     {
-      "row_id": 442,
-      "omop_concept_id": "3049056",
-      "omop_concept_name": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript [# Ratio] in Blood or Tissue by Molecular genetics method",
-      "reasoning": "t(9;22)(q34.1;q11)(ABL1,BCR) fusion transcript/control transcript bcs kml (chronic myeloid leukemia) in b-kml-qr ; [# Ratio] bcs qr (quantitative ratio) ; in Blood or Tissue bcs b- prefix ; by Molecular genetics method bcs qr RT-PCR",
+      "row_id": 563,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs 'leuk-ab' (Finnish S-LeukAb typically denotes HLA antibodies) ; [Presence] bcs '-o' suffix and value_missing_p 100 ; in Serum bcs 's-' prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40758277",
-          "reason": "Specifically b2a2+b3a2 transcripts in % if reported as major-BCR % ratio."
-        },
-        {
-          "omop_concept_id": "3028956",
-          "reason": "Qualitative fusion transcript detection if qr does not report a ratio."
+          "omop_concept_id": "3001307",
+          "reason": "Neutrophil Ab [Presence] in Serum if S-Leuk-AbO tests granulocyte/neutrophil antibodies rather than HLA"
         }
       ]
     },
     {
-      "row_id": 443,
-      "omop_concept_id": "37020002",
-      "omop_concept_name": "Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC)",
-      "reasoning": "Multiple myeloma panel bcs mm in bm-mm-ift ; - Bone marrow bcs bm- prefix ; by Flow cytometry (FC) bcs ift (immunofenotyypitys)",
-      "certainty": "low",
+      "row_id": 564,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs 'leukab' (Finnish S-LeukAb typically denotes HLA antibodies) ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "1002183",
-          "reason": "Single plasma cells monotypic population identifier if only one result is reported rather than a panel."
+          "omop_concept_id": "3001307",
+          "reason": "Neutrophil Ab [Presence] in Serum if granulocyte antibodies are included"
+        },
+        {
+          "omop_concept_id": "3049683",
+          "reason": "HLA Ab panel - Serum if S-LeukAb is an order bundle"
+        }
+      ]
+    },
+    {
+      "row_id": 565,
+      "omop_concept_id": "36660377",
+      "omop_concept_name": "HLA-A+B+C (class I) Ab [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "HLA-A+B+C (class I) Ab bcs 'leukab1' (Finnish S-LeukAb1 = HLA class I antibodies) ; [Presence] bcs value_missing_p 100 and no unit ; in Serum or Plasma bcs 's-' prefix ; by Immunoassay bcs only non-IgG class I presence candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43055286",
+          "reason": "HLA-A+B+C (class I) IgG Ab [Presence] in Serum or Plasma by Immunoassay has higher record_count, though IgG is not stated"
+        },
+        {
+          "omop_concept_id": "3048757",
+          "reason": "HLA-A+B+C (class I) Ab in Serum (%) if quantitative"
+        }
+      ]
+    },
+    {
+      "row_id": 566,
+      "omop_concept_id": "43055285",
+      "omop_concept_name": "HLA-DP+DQ+DR (class II) IgG Ab [Presence] in Serum by Immunoassay",
+      "reasoning": "HLA-DP+DQ+DR (class II) Ab bcs 'leukab2' (Finnish S-LeukAb2 = HLA class II antibodies) ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs 's-' prefix ; IgG and by Immunoassay bcs only class II presence candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048411",
+          "reason": "HLA-DP+DQ+DR (class II) Ab in Serum (%) if quantitative"
         },
         {
           "omop_concept_id": "",
-          "reason": "minimal residual disease is narrower than general immunophenotyping (ift), and no general myeloma immunophenotyping panel exists in candidates."
+          "reason": "Code 's-leukab2' does not state IgG or Immunoassay"
         }
       ]
     },
     {
-      "row_id": 444,
-      "omop_concept_id": "3006184",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
-      "reasoning": "Hemoglobin bcs hb in cb-hb-hy ; [Mass/volume] bcs UNIT g/l and deciles 99-153 ; in Capillary blood bcs cb- prefix",
+      "row_id": 567,
+      "omop_concept_id": "3042733",
+      "omop_concept_name": "HLA Ab [Presence] in Serum",
+      "reasoning": "HLA Ab bcs 'leukab' (Finnish S-LeukAb typically denotes HLA antibodies) ; [Presence] bcs value_missing_p 100 and no unit ; in Serum bcs 's-' prefix ; 'w' local suffix unexplained",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001307",
+          "reason": "Neutrophil Ab [Presence] in Serum if granulocyte antibodies"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Meaning of trailing 'w' in 's-leukabw' is unclear"
+        }
+      ]
+    },
+    {
+      "row_id": 568,
+      "omop_concept_id": "3049683",
+      "omop_concept_name": "HLA Ab panel - Serum",
+      "reasoning": "HLA Ab panel bcs 'leukpra' (Finnish S-LeukPRA = HLA panel reactive antibodies) and value_missing_p 100 with N[57] ; in Serum bcs 's-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3043889",
+          "reason": "HLA Ab in Serum (%) if quantitative PRA% were reported, though value_missing_p is 100"
+        },
+        {
+          "omop_concept_id": "3042733",
+          "reason": "HLA Ab [Presence] in Serum if qualitative presence result"
+        }
+      ]
+    },
+    {
+      "row_id": 569,
+      "omop_concept_id": "3013794",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (other leukocytes) ; [%] bcs UNIT '%' and values 2-47 ; in Synovial fluid bcs 'sy-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 445,
-      "omop_concept_id": "3021901",
-      "omop_concept_name": "Oxygen saturation in Capillary blood",
-      "reasoning": "Oxygen saturation bcs o2sat in cb-o2sat, UNIT % and deciles 85-97 ; in Capillary blood bcs cb- prefix",
+      "row_id": 570,
+      "omop_concept_id": "3013794",
+      "omop_concept_name": "Leukocytes other/Leukocytes in Synovial fluid",
+      "reasoning": "Leukocytes other/Leukocytes bcs 'leukmuu' (other leukocytes) ; [%] bcs values 0-47 matching percentage ; in Synovial fluid bcs 'sy-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit is missing and value_missing_p is 46.36%, though values 0-47 match %"
+        }
+      ]
+    },
+    {
+      "row_id": 571,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs '-0' (typo for '-O' qualitative), value_missing_p 90.49%, pos_neg_p 'POS 19%, NEG 32%' and ordinal 0-4 values ; in Urine bcs 'u-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 446,
-      "omop_concept_id": "3021901",
-      "omop_concept_name": "Oxygen saturation in Capillary blood",
-      "reasoning": "Oxygen saturation bcs hbo2sat in cbhbo2satp, UNIT %, deciles 78-95 and ref range 95-98 ; in Capillary blood bcs cb prefix",
+      "row_id": 572,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l', values 0.9-598.2 and ref [,10] ; in Urine bcs 'u-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 447,
+      "row_id": 573,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs ref AF/AM/MF [,10] matching 10*6/L ; in Urine bcs 'u-' prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Unit and numeric values are missing, though reference range [,10] matches 10*6/L"
+        }
+      ]
+    },
+    {
+      "row_id": 574,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "f-mm-touk is helminth ova and larvae (madonmunat ja toukat) in feces (f- prefix, NEG <1%), but the candidate list lacks any LOINC stool ova and larvae concept, offering only specific organisms (Taenia, Echinococcus, Toxoplasma) and a specimen-less SNOMED finding (4275185) for ova cysts and parasites.",
+      "reasoning": "Suffix '-de' in 'u-leuk-de' is unidentified and observed values [984-1269] form a tight distribution incompatible with urine leukocyte counts in 10*6/L or qualitative presence; quantity/analyte cannot be settled",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 448,
-      "omop_concept_id": "3023001",
-      "omop_concept_name": "Base excess in Mixed venous blood by calculation",
-      "reasoning": "Base excess bcs be in mb-be, analyte_meaning aBE/vBE/cBE-emasylimaara, UNIT mmol/l and deciles -4.6 to 3.6 ; in Mixed venous blood bcs mb- prefix ; by calculation bcs blood gas base excess is calculated",
+      "row_id": 575,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs value_missing_p 100, pos_neg_p 'NEG 56%' and test_outcome 'A[1201]' ; in Urine bcs 'u-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 449,
-      "omop_concept_id": "3023001",
-      "omop_concept_name": "Base excess in Mixed venous blood by calculation",
-      "reasoning": "Base excess bcs be in mb-be, analyte_meaning aBE/vBE/cBE-emasylimaara and deciles -5.1 to -0.4 (mmol/l range) ; in Mixed venous blood bcs mb- prefix ; by calculation bcs blood gas base excess is calculated",
+      "row_id": 576,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs '-o' suffix, value_missing_p 99.96 and pos_neg_p 'POS 36%, NEG 62%' ; in Urine bcs 'u-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 450,
-      "omop_concept_id": "1761323",
-      "omop_concept_name": "Chloride [Moles/volume] in Mixed venous blood",
-      "reasoning": "Chloride bcs cl in mb-cl and analyte_meaning Kloridi ; [Moles/volume] bcs UNIT mmol/l ; in Mixed venous blood bcs mb- prefix",
+      "row_id": 577,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs '-ov' ('-o' qualitative), value_missing_p 97.56 and pos_neg_p 'POS 48%, NEG 52%' ; in Urine bcs 'u-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 451,
-      "omop_concept_id": "3007302",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Mixed venous blood",
-      "reasoning": "Hemoglobin bcs hb in mb-hb and analyte_meaning Hemoglobiini ; [Mass/volume] bcs UNIT g/l and deciles 90-127 ; in Mixed venous blood bcs mb- prefix",
+      "row_id": 578,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs pos_neg_p 'POS 29%, NEG 69%' (98% POS+NEG) and value_missing_p 99.79 ; in Urine bcs 'u-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 452,
-      "omop_concept_id": "3034030",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Mixed venous blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hb-co in mb-hb-co, analyte_meaning Hemoglobiini, hiilimonoksidi, UNIT % and deciles 0.8-1.8 ; in Mixed venous blood bcs mb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 453,
-      "omop_concept_id": "3031282",
-      "omop_concept_name": "Methemoglobin/Hemoglobin.total in Mixed venous blood",
-      "reasoning": "Methemoglobin/Hemoglobin.total bcs hb-met in mb-hb-met, analyte_meaning Methemoglobiini, UNIT % and deciles 0.5-1.3 ; in Mixed venous blood bcs mb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 454,
-      "omop_concept_id": "3032663",
-      "omop_concept_name": "Fractional oxyhemoglobin in Mixed venous blood",
-      "reasoning": "Fractional oxyhemoglobin bcs hbo2 in mb-hbo2, analyte_meaning Oksihemoglobiini, UNIT % and deciles 52.5-75.6 ; in Mixed venous blood bcs mb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 455,
-      "omop_concept_id": "3018465",
-      "omop_concept_name": "Oxygen saturation in Mixed venous blood",
-      "reasoning": "Oxygen saturation bcs hbo2sat in mb-hbo2sat, analyte_meaning Happikyllasteisyys (hemoglobiini) and UNIT % ; in Mixed venous blood bcs mb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 456,
-      "omop_concept_id": "3018465",
-      "omop_concept_name": "Oxygen saturation in Mixed venous blood",
-      "reasoning": "Oxygen saturation bcs o2sat in mb-o2sat, UNIT % and deciles 54-78.1 ; in Mixed venous blood bcs mb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 457,
-      "omop_concept_id": "3021513",
-      "omop_concept_name": "Carbon dioxide [Partial pressure] in Mixed venous blood",
-      "reasoning": "Carbon dioxide bcs pco2 in mb-pco2 and analyte_meaning Hiilidioksidiosapaine ; [Partial pressure] bcs UNIT kpa and deciles 4.7-6.74 ; in Mixed venous blood bcs mb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 458,
-      "omop_concept_id": "3012388",
-      "omop_concept_name": "pH of Mixed venous blood",
-      "reasoning": "pH bcs ph in mb-ph, analyte_meaning Happamuusaste, UNIT ph and deciles 7.29-7.437 ; in Mixed venous blood bcs mb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 459,
-      "omop_concept_id": "3038071",
-      "omop_concept_name": "Oxygen [Partial pressure] in Mixed venous blood",
-      "reasoning": "Oxygen bcs po2 in mb-po2 and analyte_meaning Happiosapaine ; [Partial pressure] bcs UNIT kpa and deciles 4.4-13.8 ; in Mixed venous blood bcs mb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 460,
-      "omop_concept_id": "42529125",
-      "omop_concept_name": "Mi-2 alpha IgG Ab [Presence] in Serum by Line blot",
-      "reasoning": "Mi-2 alpha Ab bcs mi-2a in TEST_NAME ; [Presence] bcs POS <1%, NEG 91% in pos_neg_p ; in Serum bcs standard autoantibody specimen though no prefix in code ; IgG and by Line blot bcs only Mi-2 alpha presence candidate in table",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013637",
-          "reason": "Drops unstated IgG and Line blot qualifiers and has 15,100 records, but loses the alpha subunit distinction."
-        }
-      ]
-    },
-    {
-      "row_id": 461,
-      "omop_concept_id": "42529124",
-      "omop_concept_name": "Mi-2 beta IgG Ab [Presence] in Serum by Line blot",
-      "reasoning": "Mi-2 beta Ab bcs mi-2b in TEST_NAME ; [Presence] bcs POS 1%, NEG 89% in pos_neg_p ; in Serum bcs standard autoantibody specimen though no prefix in code ; IgG and by Line blot bcs only Mi-2 beta presence candidate in table",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013637",
-          "reason": "Drops unstated IgG and Line blot qualifiers and has 15,100 records, but loses the beta subunit distinction."
-        }
-      ]
-    },
-    {
-      "row_id": 462,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb in oma-b-hb ; [Mass/volume] bcs UNIT g/l and deciles 91-147 ; in Blood bcs b- in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 463,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp in oma-crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs UNIT mg/l, deciles 6-96 and ref range 8-10 (floor argues against high sensitivity) ; in Serum or Plasma bcs routine chemistry default (no specimen stated in code)",
+      "row_id": 579,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs values 0.5-387.7 matching 10*6/L (value_missing_p 4.29) ; in Urine bcs 'u-' prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "1091617",
-          "reason": "Serum, Plasma or Blood fits unspecified specimen in oma-crp, though record_count is 0."
-        },
-        {
-          "omop_concept_id": "3051387",
-          "reason": "Capillary blood if oma-crp represents capillary POCT measurement."
+          "omop_concept_id": "",
+          "reason": "Unit is missing and trailing 'b' in 'u-leukb' is unexplained"
         }
       ]
     },
     {
-      "row_id": 464,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp in oma-crp and analyte_meaning C-reaktiivinen proteiini ; [Mass/volume] bcs ABOVE 2%, BELOW 93% (quantitative cut at limit) and ref range 8-10 mg/l ; in Serum or Plasma bcs routine chemistry default (no specimen stated in code)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091617",
-          "reason": "Serum, Plasma or Blood fits unspecified specimen in oma-crp, though record_count is 0."
-        },
-        {
-          "omop_concept_id": "3051387",
-          "reason": "Capillary blood if oma-crp represents capillary POCT measurement."
-        }
-      ]
-    },
-    {
-      "row_id": 465,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs ekg in oma-ekg without 12-lead qualifier (oma indicates self/local EKG)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "12 lead EKG panel if all oma-ekg records represent standard 12-lead ECGs."
-        }
-      ]
-    },
-    {
-      "row_id": 466,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1 (10-char truncation of ghb-a1c) and deciles 50-87 ; in Blood bcs standard HbA1c specimen (no prefix in code) ; by IFCC protocol bcs UNIT mmol/mol",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004410",
-          "reason": "Unmethoded HbA1c concept (107M records) if IFCC and NGSP HbA1c are collapsed."
-        }
-      ]
-    },
-    {
-      "row_id": 467,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1 (10-char truncation of ghb-a1c) ; in Blood bcs standard HbA1c specimen (no prefix in code) ; by IFCC protocol bcs deciles 40-79 unambiguously represent IFCC mmol/mol",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004410",
-          "reason": "Unmethoded HbA1c concept (107M records) if IFCC and NGSP HbA1c are collapsed."
-        }
-      ]
-    },
-    {
-      "row_id": 468,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in oma-ghb-a1c and deciles 46-82 ; in Blood bcs standard HbA1c specimen (no prefix in code) ; by IFCC protocol bcs UNIT mmol/mol",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004410",
-          "reason": "Unmethoded HbA1c concept (107M records) if IFCC and NGSP HbA1c are collapsed."
-        }
-      ]
-    },
-    {
-      "row_id": 469,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in oma-ghb-a1c ; in Blood bcs standard HbA1c specimen (no prefix in code) ; by IFCC protocol bcs deciles 39-71 unambiguously represent IFCC mmol/mol",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004410",
-          "reason": "Unmethoded HbA1c concept (107M records) if IFCC and NGSP HbA1c are collapsed."
-        }
-      ]
-    },
-    {
-      "row_id": 470,
-      "omop_concept_id": "3004410",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghba1c in oma-ghba1c, UNIT % and deciles 6.3-9.8 ; in Blood bcs standard HbA1c specimen (no prefix in code)",
+      "row_id": 580,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l' and values 1-958 ; in Urine bcs 'u-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 471,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghba1c in oma-ghba1c and deciles 48-87 ; in Blood bcs standard HbA1c specimen (no prefix in code) ; by IFCC protocol bcs UNIT mmol/mol",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004410",
-          "reason": "Unmethoded HbA1c concept (107M records) if IFCC and NGSP HbA1c are collapsed."
-        }
-      ]
-    },
-    {
-      "row_id": 472,
-      "omop_concept_id": "3004410",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghba1c in oma-ghba1c ; in Blood bcs standard HbA1c specimen (no prefix in code) ; no method bcs no unit or values",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40762352",
-          "reason": "by IFCC protocol if these missing-unit values were reported in mmol/mol as standard in Finland."
-        }
-      ]
-    },
-    {
-      "row_id": 473,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb in oma-hb and analyte_meaning Hemoglobiini ; [Mass/volume] bcs deciles 104-154 and ref ranges 120-180 (g/l) ; in Blood bcs standard hemoglobin specimen (no prefix in code)",
+      "row_id": 581,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs UNIT 'e6/l', values 1-550 and ref [,10] ; in Urine bcs 'u-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 474,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in oma-hba1c, analyte_meaning Hemoglobiini-A1c and deciles 43-76 ; in Blood bcs standard HbA1c specimen (no prefix in code) ; by IFCC protocol bcs UNIT mmol/mol",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004410",
-          "reason": "Unmethoded HbA1c concept (107M records) if IFCC and NGSP HbA1c are collapsed."
-        }
-      ]
-    },
-    {
-      "row_id": 475,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in oma-hba1c and analyte_meaning Hemoglobiini-A1c ; in Blood bcs standard HbA1c specimen (no prefix in code) ; by IFCC protocol bcs deciles 43-83 unambiguously represent IFCC mmol/mol",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004410",
-          "reason": "Unmethoded HbA1c concept (107M records) if IFCC and NGSP HbA1c are collapsed."
-        }
-      ]
-    },
-    {
-      "row_id": 476,
-      "omop_concept_id": "3032080",
-      "omop_concept_name": "INR in Blood by Coagulation assay",
-      "reasoning": "INR bcs inr in oma-inr and deciles 1.8-3.3 ; in Blood bcs plain whole-blood INR default (no specimen stated in code) ; by Coagulation assay bcs INR is a coagulation assay",
+      "row_id": 582,
+      "omop_concept_id": "3018095",
+      "omop_concept_name": "Leukocytes [#/volume] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [#/volume] bcs ref AF/AM [,10] and pos_neg_p 'ABOVE 37%' (limit-censored numbers) ; in Urine bcs 'u-' prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3051593",
-          "reason": "Capillary blood if oma-inr represents fingerstick self-testing (e.g. CoaguChek)."
+          "omop_concept_id": "",
+          "reason": "Unit and un-censored values are missing, though ref [,10] and ABOVE 37% indicate quantitative 10*6/L"
         }
       ]
     },
     {
-      "row_id": 477,
-      "omop_concept_id": "3032080",
-      "omop_concept_name": "INR in Blood by Coagulation assay",
-      "reasoning": "INR bcs inr in oma-inr-pi (pi = pikatesti) and deciles 1.8-3.2 ; in Blood bcs plain whole-blood INR default (no specimen stated in code) ; by Coagulation assay bcs INR is a coagulation assay",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3051593",
-          "reason": "Capillary blood if rapid self/POCT INR (pi) uses capillary fingerstick blood."
-        }
-      ]
-    },
-    {
-      "row_id": 478,
-      "omop_concept_id": "3020460",
-      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
-      "reasoning": "C reactive protein bcs crp in oma-p-crp ; [Mass/volume] bcs UNIT mg/l and deciles 6-96 ; in Serum or Plasma bcs p- (plasma) in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 479,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs tnt in oma-p-tnt ; [Mass/volume] bcs deciles 41-272 (ng/l) and BELOW 77% (censored around ~40 ng/l, arguing against high sensitivity) ; in Serum or Plasma bcs p- (plasma) in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40769783",
-          "reason": "by High sensitivity method (target_unit ng/L) if the test is hs-TnT in ng/l despite the ~40 ng/l reporting floor."
-        }
-      ]
-    },
-    {
-      "row_id": 480,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs ekg in oma-pt-ekg without 12-lead qualifier ; patient-level investigation bcs pt- in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "12 lead EKG panel if all oma-pt-ekg records represent standard 12-lead ECGs."
-        }
-      ]
-    },
-    {
-      "row_id": 481,
-      "omop_concept_id": "3008051",
-      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen",
-      "reasoning": "Streptococcus pyogenes Ag bcs strag in oma-strag and analyte_meaning -Streptococcus, antigeeni ; [Presence] bcs POS 9%, NEG 82% ; in Specimen bcs no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3033319",
-          "reason": "in Throat (993,040 records) as Finnish StrAg testing is typically performed on throat swabs."
-        },
-        {
-          "omop_concept_id": "21491660",
-          "reason": "in Throat by Rapid immunoassay if oma-strag is specifically a rapid throat antigen test."
-        }
-      ]
-    },
-    {
-      "row_id": 482,
-      "omop_concept_id": "3019800",
-      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
-      "reasoning": "Troponin T.cardiac bcs tnt in oma-tnt and analyte_meaning Troponiini T ; [Mass/volume] bcs deciles 42-235 and BELOW 72% (floor ~40 ng/l, arguing against high sensitivity) ; in Serum or Plasma bcs routine chemistry default (no specimen stated in code)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3048529",
-          "reason": "in Blood (11.4M records) if oma-tnt is measured on whole blood POCT."
-        },
-        {
-          "omop_concept_id": "40769783",
-          "reason": "by High sensitivity method (target_unit ng/L) if the test is hs-TnT in ng/l."
-        }
-      ]
-    },
-    {
-      "row_id": 483,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "oma-trop-2 identifies quantitative cardiac troponin (BELOW 79%, deciles 0.05-209), but the code does not state Troponin T vs Troponin I and no unspecified Troponin [Mass/volume] concept is in the candidate table (only Troponin T.cardiac and Troponin I.cardiac).",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 484,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs kems (kemiallinen seulonta) in oma-u-kems without automated qualifier ; - Urine bcs u- in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3029361",
-          "reason": "by Automated test strip (2.37M records) if the dipstick is read automatically."
-        }
-      ]
-    },
-    {
-      "row_id": 485,
-      "omop_concept_id": "3036941",
-      "omop_concept_name": "Urinalysis complete panel - Urine",
-      "reasoning": "Urinalysis panel bcs tutk (tutkimus) in oma-u-tutk (complete panel is closest general urinalysis panel in candidates) ; - Urine bcs u- in code",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3037467",
-          "reason": "Urinalysis macro (dipstick) panel if oma-u-tutk is only a dipstick screen without microscopy."
-        },
-        {
-          "omop_concept_id": "3029361",
-          "reason": "Urinalysis dipstick panel by Automated test strip if performed by automated reader."
-        }
-      ]
-    },
-    {
-      "row_id": 486,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs omaekg in pt-omaekg without 12-lead qualifier ; patient-level investigation bcs pt- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "12 lead EKG panel if pt-omaekg represents standard 12-lead ECGs."
-        }
-      ]
-    },
-    {
-      "row_id": 487,
-      "omop_concept_id": "3019284",
-      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
-      "reasoning": "Hepatitis B virus surface Ag bcs hbs-ag in s-hbs-ag ; [Presence] bcs NEG 96% in pos_neg_p ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 488,
-      "omop_concept_id": "42529125",
-      "omop_concept_name": "Mi-2 alpha IgG Ab [Presence] in Serum by Line blot",
-      "reasoning": "Mi-2 alpha Ab bcs mi-2a in s-mi-2a-o ; [Presence] bcs -o suffix and value_missing_p 100 ; in Serum bcs s- prefix ; IgG and by Line blot bcs only Mi-2 alpha presence candidate in table",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013637",
-          "reason": "Drops unstated IgG and Line blot qualifiers and has 15,100 records, but loses the alpha subunit distinction."
-        }
-      ]
-    },
-    {
-      "row_id": 489,
-      "omop_concept_id": "42529124",
-      "omop_concept_name": "Mi-2 beta IgG Ab [Presence] in Serum by Line blot",
-      "reasoning": "Mi-2 beta Ab bcs mi-2b in s-mi-2b-o ; [Presence] bcs -o suffix and NEG 98% ; in Serum bcs s- prefix ; IgG and by Line blot bcs only Mi-2 beta presence candidate in table",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013637",
-          "reason": "Drops unstated IgG and Line blot qualifiers and has 15,100 records, but loses the beta subunit distinction."
-        }
-      ]
-    },
-    {
-      "row_id": 490,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "sms-1mak is an unidentifiable local code with no LongName, decoded meanings, unit, values, or guess, and no candidate matches it.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 491,
-      "omop_concept_id": "3003344",
-      "omop_concept_name": "Hemoglobin [Presence] in Urine",
-      "reasoning": "Hemoglobin bcs hb in u-hb-o. ; [Presence] bcs -o suffix, value_missing_p 99.96 and POS 32%, NEG 67% ; in Urine bcs u- prefix ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 492,
-      "omop_concept_id": "3024928",
-      "omop_concept_name": "Oxygen saturation in Venous blood",
-      "reasoning": "Oxygen saturation bcs o2sat in vb-o2sat, UNIT %, deciles 39.5-94.5 and ref range 65-80 ; in Venous blood bcs vb- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 493,
-      "omop_concept_id": "3024928",
-      "omop_concept_name": "Oxygen saturation in Venous blood",
-      "reasoning": "Oxygen saturation bcs o2sat in vb-o2sat, deciles 35.7-91 and ref range 65-80 ; in Venous blood bcs vb- prefix",
+      "row_id": 583,
+      "omop_concept_id": "3045414",
+      "omop_concept_name": "Leukocytes [Presence] in Urine",
+      "reasoning": "Leukocytes bcs 'leuk' ; [Presence] bcs '-o' suffix, value_missing_p 100 and pos_neg_p 'POS 29%, NEG 71%' ; in Urine bcs 'u-' prefix",
       "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "## Reflection on Group 12\n\n- **Mapped cleanly (high certainty):** Blood gas parameters in arterial (`ab-`), capillary (`cb-`), venous (`vb-`), and mixed venous (`mb-`) blood, along with hemoglobin fractions (`b-hb-co.`, `b-hb-met.`, `mb-hb-co`, `mb-hb-met`, `mb-hbo2`), hemoglobin mass concentrations, `s-hbs-ag`, `u-hb-o.`, `oma-p-crp`, and the `oma-` HbA1c rows with explicit `mmol/mol` / `%` units or clear IFCC-range values (note `oma-ghb-a1` is a 10-character truncation of `oma-ghb-a1c` confirmed by `mmol/mol` values 40–87).\n- **Unmapped rows (3):**\n  - `447` (`f-mm-touk`, helminth ova and larvae in stool): the candidate list missed LOINC stool ova/larvae concepts, returning only specific species and a specimen-less SNOMED finding (`4275185`).\n  - `483` (`oma-trop-2`): lacks T vs I specificity, and no generic `Troponin [Mass/volume]` concept was in the candidate table.\n  - `490` (`sms-1mak`): completely opaque local code with no metadata or values.\n- **Candidate gaps & over-specific guesses:**\n  - `441` (`b-kim-fd`) had no generic LOINC chimerism concept in the candidate pool, leaving only a specific CPT4 cell-selection procedure code (`42742321`).\n  - `465`/`480`/`486` (`oma-ekg`, `oma-pt-ekg`, `pt-omaekg`) had `loinc_name_guess` = `12 lead EKG panel`, which was over-specific for codes that do not state `12 lead`; mapped to `EKG study` (`3013512`) instead.\n  - `479`/`482` (`oma-p-tnt`, `oma-tnt`) had values censored around ~40 ng/L (`BELOW 72-77%`), which points against high-sensitivity TnT despite ng/L magnitudes.\n  - `430`/`431`/`460`/`461`/`488`/`489` (`Mi-2 alpha/beta`) only had `IgG ... by Line blot` concepts for the alpha/beta subunits in the candidate list, forcing a trade-off between unstated qualifiers and dropping the alpha/beta distinction.\n- **Metadata note:** `prefix_meaning` / `suffix_meaning` mis-decoded `mb-cl` as `Clearance`, while `analyte_meaning` (`Kloridi`) and `UNIT` (`mmol/l`) properly identified it as Chloride."
+  "reflection": "In group 12, 44 of 47 rows could be mapped, mostly covering leukocytes in blood, urine, and body fluids, plus HLA/leukocyte antibodies in serum. Three rows were left unmapped: `s-leu-eo` (559) and `s-leu-es` (560) lack an antibody (`ab`) marker and have opaque `-eo`/`-es` suffixes with no numeric values or `LongName`, and `u-leuk-de` (574) has an unexplained `-de` suffix and tightly clustered values `[984..1269]` inconsistent with urine leukocyte counts or qualitative presence. Candidate gaps were seen in four places: `Leukocytes [#/volume] in Capillary blood` was absent despite being requested for `cb-leuk-hy` (551-552, mapped to general `Blood`), a methodless `Leukocytes other/Leukocytes in Peritoneal dialysis fluid` was missing for `pd-leukmuu` (557, forcing `by Manual count`), a non-IgG/methodless `HLA-DP+DQ+DR (class II) Ab [Presence] in Serum` was missing for `s-leuab2`/`s-leukab2` (562, 566), and no `Leukocyte Ab [Presence] in Serum` concept exists (Finnish `S-LeukAb` was mapped to `HLA Ab`). Note also that `li-leuk-3` (554) specifically denotes the 3rd CSF tube (`3044435`), which the earlier pass's plain CSF guess missed, and `u-leuk.` (578) was settled as `[Presence]` by `POS 29%, NEG 69%` despite having a few numeric deciles."
 }

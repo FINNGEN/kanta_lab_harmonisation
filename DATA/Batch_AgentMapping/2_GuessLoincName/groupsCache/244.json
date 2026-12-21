@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "row_id": 10500,
+      "loinc_name_guess": "24 hour Holter EKG study"
+    },
+    {
+      "row_id": 10501,
+      "loinc_name_guess": "Holter EKG study"
+    },
+    {
+      "row_id": 10502,
+      "loinc_name_guess": "Ambulatory Holter EKG study"
+    },
+    {
+      "row_id": 10503,
+      "loinc_name_guess": "24 hour Holter EKG study"
+    },
+    {
+      "row_id": 10504,
+      "loinc_name_guess": "24 hour Holter EKG study"
+    },
+    {
+      "row_id": 10505,
+      "loinc_name_guess": "24 hour Holter EKG study"
+    },
+    {
+      "row_id": 10506,
+      "loinc_name_guess": "48 hour Holter EKG study"
+    },
+    {
+      "row_id": 10507,
+      "loinc_name_guess": "48 hour Holter EKG study"
+    },
+    {
+      "row_id": 10508,
+      "loinc_name_guess": "Ambulatory cardiac event monitor EKG study"
+    },
+    {
+      "row_id": 10509,
+      "loinc_name_guess": "Esophageal pH and impedance monitoring study"
+    },
+    {
+      "row_id": 10510,
+      "loinc_name_guess": "Holter EKG study"
+    },
+    {
+      "row_id": 10511,
+      "loinc_name_guess": "24 hour Holter EKG study"
+    },
+    {
+      "row_id": 10512,
+      "loinc_name_guess": "24 hour Holter EKG study"
+    },
+    {
+      "row_id": 10513,
+      "loinc_name_guess": "24 hour Holter EKG study"
+    },
+    {
+      "row_id": 10514,
+      "loinc_name_guess": "48 hour Holter EKG study"
+    },
+    {
+      "row_id": 10515,
+      "loinc_name_guess": "24 hour Ambulatory blood pressure monitoring panel"
+    },
+    {
+      "row_id": 10516,
+      "loinc_name_guess": "24 hour Ambulatory blood pressure monitoring panel"
+    },
+    {
+      "row_id": 10517,
+      "loinc_name_guess": "Sleep impedance pneumography study"
+    }
+  ],
+  "reflection": "All 18 rows in group 244 represent physiological long-term monitoring procedures (`value_missing_p` = 100, `evidence_level` = `name`) rather than single specimen-based lab assays, including 24/48h Holter and event-triggered EKG (`ekg-*`, `pt-ekg*`), 24h ambulatory blood pressure (`pt-verenpaine`, `rr-pa`), esophageal pH/impedance monitoring (`esozpa`), and sleep impedance pneumography (`sp-pak`). Two data gotchas stood out: first, `sp-pak` had a misleading `prefix_meaning` of `Sperm / semen` because the national specimen prefix `Sp-` collided with an older clinical physiology code for sleep pneumography (`Unenaikainen impedanssipneumografia`); second, several Holter codes (`ekg-24a`, `ekg-24o`, `ekg-48l`) split procedural/billing sub-steps (hookup, analysis, with or without physician report), which LOINC typically does not distinguish as separate diagnostic study concepts. Having Finnish clinical physiology / radiology code table metadata alongside the lab code table would make procedure-level mappings more precise."
+}

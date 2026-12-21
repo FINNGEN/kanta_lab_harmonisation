@@ -1,0 +1,172 @@
+{
+  "rows": [
+    {
+      "row_id": 9291,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'ekg,12kytkentää' (12-lead ECG at rest) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9292,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'ekg,12kytkentää' (12-lead ECG at rest, truncated only in trailing parenthetical '(asi') ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9293,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'ekg,12kytkentää' (12-lead ECG at rest, taken by client) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9294,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'ekg,12kytkentää' (12-lead ECG at rest, taken by client) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9295,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME 'ekg-12' and LongName 'EKG, 12 kytkentää levossa' explicitly name 12-lead resting ECG ; panel bcs 99.99% missing numeric values and N/A/IND outcomes fit the bundled ECG order/report",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9296,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'ekg-12kytkentää' (12-lead ECG at rest) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9297,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG bcs TEST_NAME 'ekg-15' and LongName 'EKG, 15 kytkentää' name a 15-lead ECG ; study bcs no 15-lead EKG concept exists in the candidate list so the broader EKG study concept fits without misstating lead count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "A specific 15 lead EKG panel concept is missing from the candidate list; EKG study omits the 15-lead qualifier stated in TEST_NAME and LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 9298,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Blocked because TEST_NAME 'pl-12' is too truncated/ambiguous to identify the analyte (pos_neg_p shows POS <1%, NEG 89% indicating a qualitative test, and analyte_meaning 'EKG, 12 kytkentää levossa' is a false string match on '-12'), and the candidate list contains only cardiac/electrophysiology concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 9299,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'pt-ekg,12kytkentä' (patient 12-lead ECG at rest) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9300,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'pt-ekg,12kytkentää' (patient 12-lead ECG, local suffix '6tk') ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9301,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'pt-ekg,12kytkentää' (patient 12-lead ECG, local suffix 'ep-terveyskeskus') ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9302,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'pt-ekg,12kytkentäälevossa' (patient 12-lead resting ECG) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9303,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'pt-ekg,12kytkentäälevossa' (patient 12-lead resting ECG with local site tags) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9304,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'pt-ekg,12kytkentäälevossa' (patient 12-lead resting ECG taken at health center) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9305,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'pt-ekg,12kytkentäälevossa' (patient 12-lead resting ECG self-registered to MUSE) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9306,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'pt-ekg,12kytkentäälevossa' (patient 12-lead resting ECG on ward) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9307,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG bcs TEST_NAME 'pt-ekg,15kytkentäälevossa' names a 15-lead resting ECG ; study bcs no 15-lead EKG concept is among the candidates so EKG study avoids an inaccurate 12-lead mapping",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "A specific 15 lead EKG panel concept is missing from the candidate list; EKG study omits the 15-lead qualifier stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 9308,
+      "omop_concept_id": "3044889",
+      "omop_concept_name": "12 lead EKG panel",
+      "reasoning": "12 lead EKG bcs TEST_NAME specifies 'pt-ekg,tavallinen12kytkentää' (standard 12-lead ECG) ; panel bcs standard Finnish 12-lead ECG code represents the full investigation",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 9309,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG bcs TEST_NAME 'pt-ekg-kipu,12+1-3lisäkytkentää' names a chest-pain ECG with 12 plus 1-3 additional leads ; study bcs neither a 15-lead nor an extended-lead EKG panel is in the candidate list",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Represents the base 12-lead EKG, though it misses the 1-3 additional chest-pain leads stated in TEST_NAME."
+        }
+      ]
+    }
+  ],
+  "reflection": "Group 209 consists mainly of 12-lead resting ECG codes (15 rows), all of which mapped cleanly with high certainty to `3044889` (`12 lead EKG panel`). Three extended/15-lead ECG codes (`9297` `ekg-15`, `9307` `pt-ekg,15kytkentäälevossa`, and `9309` `pt-ekg-kipu,12+1-3lisäkytkentää`) lacked a `15 lead EKG panel` candidate in the retrieved table and were mapped with medium certainty to the broader `3013512` (`EKG study`) to avoid misstating the lead count. One row (`9298` `pl-12`) was left unmapped: its `analyte_meaning` (`EKG, 12 kytkentää levossa`) is a spurious string-splitting collision with `ekg-12`, whereas `pos_neg_p` (`POS <1%, NEG 89%`) shows it is a qualitative test unrelated to ECG, and no matching concept was present in the candidate list."
+}

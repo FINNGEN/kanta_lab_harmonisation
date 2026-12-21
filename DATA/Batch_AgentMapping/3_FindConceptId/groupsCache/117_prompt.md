@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,96 +142,208 @@ Here is group 117.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 4087260 | Peak expiratory flow rate | SNOMED | TRUE |  | 0.854 | 1,465,220 |
-| 44787012 | Nitric oxide [Moles/volume] in Exhaled gas | LOINC | TRUE | umol/L | 0.843 | 63,810 |
-| 40492338 | Cardiopulmonary exercise test | SNOMED | TRUE |  | 0.821 | 156,240 |
-| 4106714 | Peak expiratory flow measurement | SNOMED | TRUE |  | 0.814 | 3,370,090 |
-| 3033688 | Peak flow meter device panel | LOINC | TRUE |  | 0.813 | 0 |
-| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 0.807 | 0 |
-| 37162939 | Fractional concentration of nitric oxide in exhaled breath | SNOMED | TRUE |  | 0.793 | 0 |
-| 618886 | Peak expiratory flow rate after exercise | SNOMED | TRUE |  | 0.792 | 0 |
-| 40480257 | Measurement of expired nitric oxide | SNOMED | TRUE |  | 0.783 | 9,518,850 |
-| 21494970 | Cardiovascular physiologic assessment panel | LOINC | TRUE |  | 0.776 | 0 |
-| 4208965 | Expected peak expiratory flow rate | SNOMED | TRUE |  | 0.773 | 644,840 |
-| 4066034 | Peak expiratory pressure | SNOMED | TRUE |  | 0.771 | 0 |
-| 21493451 | Spirometry panel | LOINC | TRUE |  | 0.763 | 0 |
-| 4261794 | Electrocardiogram with exercise test | SNOMED | TRUE |  | 0.751 | 220,900 |
-| 44509509 | Measurement of peak expiratory flow rate | OPCS4 | TRUE |  | 0.751 | 0 |
-| 4090330 | Single peak expiratory flow rate | SNOMED | TRUE |  | 0.749 | 0 |
-| 4090327 | Maximum expiratory flow rate | SNOMED | TRUE |  | 0.747 | 0 |
-| 4193576 | Peak expiratory flow rate after bronchodilation | SNOMED | TRUE |  | 0.735 | 163,440 |
-| 40768440 | Muscle Pathology biopsy report | LOINC | TRUE |  | 0.730 | 0 |
-| 3661854 | Cough peak expiratory flow measurement | SNOMED | TRUE |  | 0.728 | 0 |
-| 4092631 | Maximum mid-expiratory flow rate | SNOMED | TRUE |  | 0.727 | 0 |
-| 4065416 | Exercise tolerance test | SNOMED | TRUE |  | 0.725 | 15,870 |
-| 646837 | Histopathological diagnosis Colon Endoscopy | LOINC | FALSE |  | 0.721 | 0 |
-| 4213739 | Cardiovascular stress test using treadmill | SNOMED | TRUE |  | 0.721 | 270,820 |
-| 4091303 | Exercise stress test - endocrine | SNOMED | TRUE |  | 0.717 | 0 |
-| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.714 | 0 |
-| 36031807 | Fractional concentration of exhaled nitric oxide | LOINC | TRUE |  | 0.712 | 0 |
-| 37312777 | Cardiopulmonary exercise test using bicycle ergometer | SNOMED | TRUE |  | 0.711 | 28,060 |
-| 40762373 | Cardiac stress echo study | LOINC | TRUE |  | 0.710 | 0 |
-| 36031657 | Pulmonary vasodilator test panel | LOINC | TRUE |  | 0.709 | 0 |
-| 37312776 | Cardiopulmonary exercise test using arm ergometer | SNOMED | TRUE |  | 0.706 | 0 |
-| 3037766 | Nitrogen [Mass/volume] in Exhaled gas | LOINC | TRUE |  | 0.705 | 0 |
-| 21490812 | Nitric oxide [VFr/PPres] Gas delivery system.expiratory limb --during expiration | LOINC | TRUE |  | 0.701 | 0 |
-| 600692 | Electrocardiogram with exercise test using Bruce protocol | SNOMED | TRUE |  | 0.699 | 0 |
-| 3028257 | Colonoscopy study | LOINC | TRUE |  | 0.699 | 219,480 |
-| 4053165 | Electrocardiogram with maximal exercise test | SNOMED | TRUE |  | 0.697 | 0 |
-| 4181448 | Pharmacologic and exercise stress test | SNOMED | TRUE |  | 0.691 | 0 |
-| 46235184 | Cardiac stress test EKG study Type | LOINC | TRUE |  | 0.689 | 17,430 |
-| 21490824 | Nitric oxide [VFr/PPres] Gas delivery system | LOINC | TRUE |  | 0.688 | 0 |
-| 21494996 | Respiratory assessment panel | LOINC | TRUE |  | 0.686 | 0 |
-| 40768804 | Tissue Pathology biopsy report | LOINC | TRUE |  | 0.685 | 17,650 |
-| 4150682 | Electrocardiogram with sub-maximal exercise test | SNOMED | TRUE |  | 0.684 | 0 |
-| 21490828 | Nitric oxide [VFr/PPres] Airway adaptor --at end expiration | LOINC | TRUE |  | 0.678 | 0 |
-| 21490806 | Nitric oxide [VFr/PPres] Airway adaptor | LOINC | TRUE |  | 0.677 | 0 |
-| 37312752 | Preoperative cardiopulmonary exercise test using bicycle ergometer | SNOMED | TRUE |  | 0.674 | 0 |
-| 21490830 | Nitric oxide [VFr/PPres] Airway adaptor --during expiration | LOINC | TRUE |  | 0.670 | 0 |
-| 1616452 | Colonoscopy+US Study | LOINC | TRUE |  | 0.669 | 0 |
-| 3022145 | Colonoscopy Study observation | LOINC | TRUE |  | 0.667 | 0 |
-| 44808357 | QKidney disease risk calculator | SNOMED | TRUE |  | 0.662 | 0 |
-| 3964745 | Pathology report microscopic observation in Specimen | LOINC | TRUE |  | 0.651 | 0 |
-| 3018856 | Colonoscopy.thru stoma Study observation | LOINC | TRUE |  | 0.650 | 0 |
-| 42527793 | Cancer pathology panel - Colorectal cancer specimen | LOINC | TRUE |  | 0.649 | 0 |
-| 3026279 | Fetal Colon Study observation US | LOINC | TRUE |  | 0.645 | 0 |
-| 40756845 | Macroscopic examination, dissection, and preparation of tissue for non-microscopic analytical studies (eg, nucleic acid-based molecular studies); in conjunction with a touch imprint, intraoperative consultation, or frozen section, each tis... (Deprecated) | CPT4 | TRUE |  | 0.640 | 2,720 |
-| 3002256 | Pathology report gross observation | LOINC | TRUE |  | 0.638 | 57,870 |
-| 42529483 | Pathology report intraoperative observation in Specimen Document | LOINC | TRUE |  | 0.638 | 0 |
-| 36203454 | Kidney failure 5-year risk [Likelihood] by KFRE | LOINC | TRUE | % | 0.633 | 0 |
-| 36203453 | Kidney failure 2-year risk [Likelihood] by KFRE | LOINC | TRUE | % | 0.633 | 0 |
-| 3034079 | Colonoscopy Study observation Narrative | LOINC | TRUE |  | 0.629 | 1,260 |
-| 2213280 | Level I - Surgical pathology, gross examination only | CPT4 | TRUE |  | 0.628 | 5,702,030 |
-| 645928 | Diagnosis and macroscopic findings Colon Endoscopy | LOINC | FALSE |  | 0.626 | 0 |
-| 3012808 | Fetal Colon Narrative Study observation US | LOINC | TRUE |  | 0.624 | 0 |
-| 4098214 | Histopathology test | SNOMED | TRUE |  | 0.624 | 2,719,960 |
-| 36304968 | Acute kidney injury risk [Likelihood] by Calculated by NephroCheck | LOINC | TRUE | 1 | 0.622 | 0 |
-| 3007081 | Creatinine [Interpretation] in Urine | LOINC | TRUE |  | 0.621 | 3,260 |
-| 36306168 | Chronic kidney disease education panel | LOINC | TRUE |  | 0.615 | 0 |
-| 42869893 | Pathology report.section heading | LOINC | TRUE |  | 0.612 | 0 |
-| 4154953 | Histopathology interpretation | SNOMED | TRUE |  | 0.612 | 0 |
-| 36203455 | Kidney failure 2-year and 5-year risk panel by KFRE | LOINC | TRUE |  | 0.611 | 0 |
-| 3032885 | Biopsy [Interpretation] in Muscle Narrative | LOINC | TRUE |  | 0.607 | 0 |
-| 608557 | Kidney Failure Risk Equation (4 Variable) | SNOMED | TRUE |  | 0.605 | 0 |
-| 1259860 | Renal calculus risk assessment [Likelihood] in 24 hour Urine Narrative | LOINC | TRUE |  | 0.596 | 0 |
-| 3028879 | Pathologic findings | LOINC | TRUE |  | 0.582 | 0 |
-| 36659912 | Diabetes risk [Score] Calculated | LOINC | TRUE |  | 0.579 | 0 |
-| 35226189 | Metastasis to muscle | Cancer Modifier | TRUE |  | 0.553 | 0 |
-| 3015588 | Electromyogram study | LOINC | TRUE |  | 0.548 | 0 |
+| 3020485 | Acetaminophen [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,340 |
+| 3001526 | Acetaminophen [Presence] in Urine | LOINC | TRUE |  | 1.000 | 337,490 |
+| 3031203 | Blood pressure panel | LOINC | TRUE |  | 1.000 | 0 |
+| 3025577 | Chromium [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 8,720 |
+| 3035256 | Chromium [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3027318 | Ethylene glycol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3002869 | Propylene glycol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3015616 | Isopropanol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3045284 | traMADol [Presence] in Urine | LOINC | TRUE |  | 1.000 | 23,580 |
+| 3026493 | Urate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 1,228,620 |
+| 3050218 | Voriconazole [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 19,710 |
+| 3048733 | Chromium [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.943 | 0 |
+| 3039429 | Cortisol [Moles/volume] in Saliva (oral fluid) | LOINC | TRUE | nmol/L | 0.937 | 1,310 |
+| 3023078 | Propylene glycol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.933 | 3,180 |
+| 43533701 | Voriconazole [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.930 | 0 |
+| 3013542 | traMADol [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.930 | 223,770 |
+| 3009710 | Isopropanol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.928 | 22,650 |
+| 21493536 | Voriconazole N-oxide [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.927 | 0 |
+| 3020475 | Ethylene glycol [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.926 | 13,640 |
+| 3002617 | Acetaminophen [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.926 | 3,430,940 |
+| 3009272 | traMADol [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.925 | 728,920 |
+| 4077508 | Acetaminophen in urine | SNOMED | TRUE |  | 0.922 | 0 |
+| 3037556 | Urate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.921 | 38,093,470 |
+| 1260020 | traMADol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.920 | 0 |
+| 3005962 | Chromium [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.914 | 0 |
+| 3007171 | Chromium [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.913 | 0 |
+| 42528737 | Food Allergen Mix 75 (Cow milk+Egg white+Cod+Wheat) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.907 | 0 |
+| 3024418 | Acetaminophen [Presence] in Specimen | LOINC | TRUE |  | 0.906 | 22,730 |
+| 40758546 | Short blood pressure panel | LOINC | TRUE |  | 0.902 | 0 |
+| 40758658 | Clopenthixol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.902 | 0 |
+| 40762475 | Acetaminophen [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.898 | 460,700 |
+| 3008076 | Acetaminophen [Presence] in Body fluid | LOINC | TRUE |  | 0.896 | 0 |
+| 42868672 | Acetaminophen [Moles/volume] in Serum or Plasma by Screen method | LOINC | TRUE | umol/L | 0.896 | 0 |
+| 3040481 | Chromium [Moles/time] in 24 hour Urine | LOINC | TRUE | nmol/(24.h) | 0.895 | 0 |
+| 3008269 | Chromium [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.893 | 13,290 |
+| 3033517 | Chromium [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.892 | 0 |
+| 645740 | traMADol [Measurement] in Urine | LOINC | FALSE |  | 0.890 | 0 |
+| 1470014 | Isavuconazole [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.888 | 0 |
+| 3028566 | Urate [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.886 | 0 |
+| 3020846 | Acetaminophen [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.886 | 0 |
+| 3039753 | Posaconazole [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.885 | 10,160 |
+| 37169124 | Voriconazole mass concentration in serum | SNOMED | TRUE |  | 0.884 | 0 |
+| 3010709 | Ethylene glycol [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.881 | 0 |
+| 648390 | Acetaminophen [Measurement] in Urine | LOINC | FALSE |  | 0.879 | 0 |
+| 21492215 | traMADol [Presence] in Blood by Confirmatory method | LOINC | TRUE |  | 0.879 | 2,480 |
+| 645164 | Isopropanol [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.878 | 0 |
+| 3016306 | Chromium [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.878 | 0 |
+| 21492784 | Miscellaneous allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.878 | 8,190 |
+| 37169094 | Chromium molar concentration in urine | SNOMED | TRUE |  | 0.877 | 0 |
+| 3027874 | Urate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.874 | 27,490 |
+| 3002050 | Chromium [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.873 | 0 |
+| 44787003 | Cortisone [Moles/volume] in Saliva (oral fluid) | LOINC | TRUE | nmol/L | 0.873 | 0 |
+| 3034172 | Ethylene glycol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.873 | 0 |
+| 40758667 | Flupenthixol [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 0.873 | 0 |
+| 3000157 | Propranolol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.872 | 0 |
+| 645788 | Propylene glycol [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.872 | 0 |
+| 3050025 | Chromium [Moles/volume] in Body fluid | LOINC | TRUE | nmol/L | 0.872 | 0 |
+| 3019314 | Propylene glycol [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.871 | 0 |
+| 647936 | Urate [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.870 | 0 |
+| 21492216 | traMADol [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.868 | 21,860 |
+| 3003709 | Acetaminophen [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.868 | 10,750 |
+| 3038463 | Food Allergen Mix 74 (Herring+Cod+Plaice+Mackerel) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.867 | 0 |
+| 3045225 | Diethylene glycol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.867 | 0 |
+| 3019885 | Itraconazole [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.867 | 5,080 |
+| 648931 | Acetaminophen [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.866 | 0 |
+| 37169328 | Ethylene glycol mass concentration in serum | SNOMED | TRUE |  | 0.865 | 0 |
+| 3010366 | Acetaminophen [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.865 | 20,510 |
+| 645942 | Chromium [Measurement] in Urine | LOINC | FALSE |  | 0.863 | 0 |
+| 40758694 | Phenacetin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.862 | 0 |
+| 3030011 | Isopropanol [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.861 | 0 |
+| 3009736 | Fluconazole [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.861 | 0 |
+| 3017500 | Isopropanol [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
+| 3008520 | Urate [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.858 | 1,860 |
+| 3019273 | Chromium [Mass/volume] in Specimen | LOINC | TRUE | mg/L | 0.858 | 0 |
+| 3008896 | Cortisol [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.857 | 2,960 |
+| 3034783 | Ethylene glycol [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.857 | 0 |
+| 3040624 | Acetaminophen [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.857 | 0 |
+| 37151755 | Ethylene glycol mass concentration in plasma | SNOMED | TRUE |  | 0.857 | 0 |
+| 3037781 | Chromium [Mass/volume] in Water | LOINC | TRUE | /10*6 | 0.856 | 0 |
+| 37169088 | Voriconazole mass concentration in plasma | SNOMED | TRUE |  | 0.856 | 0 |
+| 3036481 | Cortisol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.856 | 59,840 |
+| 3021819 | Acetaminophen [Units/volume] in Urine | LOINC | TRUE |  | 0.854 | 0 |
+| 1001608 | traMADol [Presence] in Meconium by Screen method | LOINC | TRUE |  | 0.853 | 2,330 |
+| 3035845 | Cortisol [Mass/volume] in Saliva (oral fluid) | LOINC | TRUE | ug/L | 0.852 | 26,230 |
+| 3004817 | Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.850 | 0 |
+| 3019212 | Propylene glycol [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.850 | 0 |
+| 3030225 | Food Allergen Mix 26 (Peanut+Cow milk+Egg white+Mustard) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.850 | 0 |
+| 42868413 | Food Allergen Mix fx73 (Beef+Chicken+Pork) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.849 | 0 |
+| 37163369 | Cortisol molar concentration in saliva | SNOMED | TRUE |  | 0.849 | 0 |
+| 3009803 | traMADol [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.849 | 630,690 |
+| 44786767 | traMADol [Presence] in Saliva (oral fluid) by Screen method | LOINC | TRUE |  | 0.849 | 44,600 |
+| 3000321 | Chromium [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.848 | 0 |
+| 3005319 | Miconazole [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.848 | 0 |
+| 3002670 | Multiple inhalant allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.848 | 42,560 |
+| 3018349 | Isopropanol [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 3028489 | Clopenthixol [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.847 | 0 |
+| 3044175 | Glycerol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.847 | 0 |
+| 3039094 | Chromium [Mass/volume] in Air | LOINC | TRUE | ng/L | 0.847 | 0 |
+| 3042856 | Acetaminophen+Phenacetin [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.846 | 0 |
+| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.845 | 0 |
+| 3020710 | Acetone [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.844 | 7,400 |
+| 3010923 | Cortisol [Units/volume] in Saliva (oral fluid) | LOINC | TRUE |  | 0.844 | 0 |
+| 40762959 | Ethylene glycol [Moles/volume] in Gastric fluid | LOINC | TRUE | mmol/L | 0.843 | 0 |
+| 3051075 | Chlorprothixene [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.842 | 0 |
+| 3036203 | Isopropanol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.842 | 6,080 |
+| 21494219 | Acetaminophen free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.841 | 0 |
+| 44816894 | Food Allergen Mix 7A (Peanut+Cow milk+Egg white+Soybean+Wheat+Rice) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.840 | 0 |
+| 3006619 | Chromium [Mass/volume] in Saliva (oral fluid) | LOINC | TRUE | ug/L | 0.839 | 0 |
+| 43533736 | Food Allergen Mix 18 (Peanut+Soybean+Peas) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.839 | 0 |
+| 3030714 | Food Allergen Mix 27 (Hazelnut+Codfish+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.839 | 0 |
+| 3000596 | Propylene glycol [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.838 | 0 |
+| 3030823 | Cortisol [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.836 | 0 |
+| 3008402 | Methanol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.836 | 0 |
+| 3012713 | Urate [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.833 | 0 |
+| 40758651 | Acetazolamide [Moles/volume] in Serum or Plasma | LOINC | TRUE | mol/L | 0.832 | 0 |
+| 40761745 | Cortisol [Moles/volume] in Saliva (oral fluid) --12 PM specimen | LOINC | TRUE | nmol/L | 0.830 | 0 |
+| 3052052 | Ethanol+Methanol+Isopropyl alcohol+Acetone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.829 | 0 |
+| 3042301 | Urate [Moles/volume] in Synovial fluid | LOINC | TRUE | umol/L | 0.828 | 0 |
+| 21491327 | Allopurinol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.828 | 0 |
+| 3040232 | Cortisol [Mass/volume] in Saliva (oral fluid) --baseline | LOINC | TRUE | ug/L | 0.827 | 11,250 |
+| 3028846 | Blood pressure device panel | LOINC | TRUE |  | 0.826 | 0 |
+| 3044016 | Orthostatic blood pressure panel | LOINC | TRUE |  | 0.825 | 0 |
+| 3000081 | cloZAPine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.824 | 0 |
+| 3041578 | Trifluoperazine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.822 | 0 |
+| 3051701 | Zopiclone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.822 | 0 |
+| 3044887 | Flupenthixol [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.820 | 0 |
+| 3000670 | Propranolol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.813 | 0 |
+| 21490942 | Phenylpropionylglycine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.813 | 0 |
+| 3052355 | Methotrimeprazine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.809 | 0 |
+| 3007392 | Haloperidol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.807 | 0 |
+| 3015966 | Propanol [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.802 | 0 |
+| 1616739 | Blood pressure panel 24 hour mean | LOINC | TRUE |  | 0.799 | 0 |
+| 43533953 | Propanol [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.789 | 0 |
+| 36203185 | Blood pressure panel with all children optional | LOINC | TRUE |  | 0.787 | 0 |
+| 36031928 | Blood pressure panel mean systolic and mean diastolic | LOINC | TRUE |  | 0.775 | 0 |
+| 36306151 | Blood pressure with exercise and post exercise panel | LOINC | TRUE |  | 0.749 | 0 |
+| 40759010 | 3-Hydroxyanthranilate [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.740 | 0 |
+| 36204142 | O-nortramadol [Presence] in Urine | LOINC | TRUE |  | 0.731 | 6,520 |
+| 3013643 | Uroporphyrin [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.718 | 0 |
+| 3031588 | 3-Methoxy-4-Hydroxyphenylglycol [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.716 | 0 |
+| 3017374 | Hydroxyproline [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.714 | 0 |
+| 3026316 | Pyrroles [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.712 | 2,070 |
+| 1616619 | Hexacarboxylporphyrins [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.711 | 0 |
+| 43055059 | 4-Hydroxyphenylpyruvate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.708 | 0 |
+| 3045522 | Heptacarboxylporphyrin [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.708 | 0 |
+| 3024702 | Uroporphyrin 1 isomer [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.706 | 0 |
+| 4326744 | Blood pressure | SNOMED | TRUE |  | 0.705 | 108,936,140 |
+| 3032707 | 5-Hydroxytryptophan [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.705 | 0 |
+| 1469476 | Anti-hypertensive drug panel - Urine | LOINC | TRUE |  | 0.694 | 0 |
+| 1259549 | Tapentadol [Presence] in Meconium | LOINC | TRUE |  | 0.692 | 0 |
+| 3016750 | Collection duration of Urine | LOINC | TRUE | h | 0.631 | 1,005,460 |
+| 4090343 | Urinary times | SNOMED | TRUE |  | 0.583 | 0 |
+| 3012900 | Fluid intake urinary bladder irrigation 1 hour | LOINC | TRUE |  | 0.576 | 0 |
+| 3004775 | Volume in Urine collected for unspecified duration | LOINC | TRUE | mL | 0.562 | 540,620 |
+| 4088671 | Time since previous micturition | SNOMED | TRUE |  | 0.559 | 0 |
+| 3036289 | Fluid intake urinary bladder irrigation 12 hour | LOINC | TRUE |  | 0.558 | 0 |
+| 3034620 | Urease [Presence] in Tissue --3 hours post incubation | LOINC | TRUE |  | 0.555 | 0 |
+| 3046157 | Urease [Presence] in Tissue --2 hours post incubation | LOINC | TRUE |  | 0.555 | 0 |
+| 3037423 | Fluid intake urinary bladder irrigation 24 hour | LOINC | TRUE |  | 0.553 | 0 |
+| 3044968 | Urease [Presence] in Tissue --30 minutes post incubation | LOINC | TRUE |  | 0.552 | 0 |
+| 3008117 | Fluid intake urinary bladder irrigation 10 hour | LOINC | TRUE |  | 0.550 | 0 |
+| 4092644 | Rate of urinary bladder filling | SNOMED | TRUE |  | 0.543 | 0 |
+| 3018421 | Fluid intake urinary bladder irrigation 8 hour | LOINC | TRUE |  | 0.542 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5133 | klr-spie |  |  | 2210 | 1738 | 100% | name | 100 |  |  | N[8] |  | Kliininen rasituskoe, spiroergometria |  |  |  | Cardiopulmonary exercise test panel |
-| 5134 | klr-tje |  |  | 10809 | 9688 | 100% | name | 99.92 |  |  | N[112] |  | Kliininen rasituskoe, työjohteinen, pyöräergometri |  |  |  | Exercise stress test |
-| 5135 | krooninenmunuaistenvajaatoimintariski |  |  | 19123 | 17704 | 100% | name | 100 |  |  | N[5181];A[616] |  |  |  |  |  | Chronic kidney disease risk [Interpretation] |
-| 5136 | krooninenmunuaistenvajaatoimintariski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[1417];A[2557] |  |  |  |  |  | Chronic kidney disease risk [Interpretation] |
-| 5137 | kudosnäyte1-3biopsiaa |  |  | 2145 | 1732 | 100% | name | 100 |  |  | A[15] |  |  |  |  |  | Surgical pathology study in Tissue |
-| 5138 | no-ex |  |  | 3488 | 2256 | 91% | name | 99.63 |  |  | N[122] |  | Uloshengityskaasun typpioksidi |  |  |  | Nitric oxide in Exhaled gas |
-| 5139 | pef |  |  | 862 | 659 | 98% | name | 96.75 |  |  | N[601] |  | Uloshengityksen huippuvirtaus |  |  |  | Peak expiratory flow [Volume/time] |
-| 5140 | pef-pa |  |  | 8539 | 7142 | 100% | name | 100 |  |  | N[216];IND[13] |  | Uloshengityksen huippuvirtaus, sarjamittaus, pitkäaikaisseuranta |  |  | Long-term / prolonged | Peak expiratory flow panel |
-| 5141 | pt-biops-l |  |  | 1533 | 1266 | 100% | name | 100 |  |  |  | NEG 92% | Pt-Lihasbiopsia |  | Patient |  | Pathology study in Muscle |
-| 5142 | ts-colseul |  |  | 1635 | 1620 | 100% | name | 100 |  |  | N[533];A[14];AA[237] |  | Ts-Kolonoskopianäyte, suolistosyöpäseulonta |  | Tissue |  | Pathology study in Colon |
-| 5143 | ts-kolonoskopianäyte,suolisto-syöpäseulonta |  |  | 699 | 656 | 100% | name | 100 |  |  | N[80];A[8] |  |  |  | Tissue |  | Pathology study in Colon |
+| 5305 | b-cr | ug/l | ug/l | 3879 | 1887 | 79% | name+unit+values | 0.03 | [0.7, 1, 1.2, 1.4, 1.7, 2.1, 2.8, 3.7, 5.6] | AF[,0.8] AM[,0.8] | N[274];A[1806];H[248] |  | B -Kromi |  | Blood |  | Chromium [Mass/volume] in Blood |
+| 5306 | b-cr |  |  | 1047 | 746 | 21% | name+values | 91.69 | [1, 1, 1, 1.1, 1.5, 2, 2.1, 2.9, 3.6] | AF[,3.7] AM[,3.7] | N[182];A[57];H[24] | BELOW 84% | B -Kromi |  | Blood |  | Chromium [Mass/volume] in Blood |
+| 5307 | b-kromi | ug/l | ug/l | 323 | 270 | 78% | name+unit+values | 0 | [0.7, 1, 1.3, 1.4, 1.7, 2.1, 2.6, 3.6, 5.3] |  | N[36];A[251] |  |  |  | Blood |  | Chromium [Mass/volume] in Blood |
+| 5308 | p-etgly | mmol/l | mmol/l | 298 | 227 | 48% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  | Etyleeniglykoli | Plasma |  | Ethylene glycol [Moles/volume] in Serum or Plasma |
+| 5309 | p-etgly |  |  | 318 | 250 | 52% | name | 100 |  |  |  |  |  | Etyleeniglykoli | Plasma |  | Ethylene glycol [Moles/volume] in Serum or Plasma |
+| 5310 | p-ipro | mmol/l | mmol/l | 297 | 228 | 49% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[22] |  |  | Isopropanoli | Plasma |  | Isopropanol [Moles/volume] in Serum or Plasma |
+| 5311 | p-ipro |  |  | 309 | 250 | 51% | name | 100 |  |  |  | BELOW 2% |  | Isopropanoli | Plasma |  | Isopropanol [Moles/volume] in Serum or Plasma |
+| 5312 | p-progly | mmol/l | mmol/l | 285 | 220 | 46% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  | Propyleeniglykoli | Plasma |  | Propylene glycol [Moles/volume] in Serum or Plasma |
+| 5313 | p-progly |  |  | 330 | 257 | 54% | name | 100 |  |  |  | BELOW 5% |  | Propyleeniglykoli | Plasma |  | Propylene glycol [Moles/volume] in Serum or Plasma |
+| 5314 | p-proh |  |  | 243 | 186 | 100% | name | 100 |  |  |  |  |  | Propanoli | Plasma |  | Propanol [Moles/volume] in Serum or Plasma |
+| 5315 | p-urat | umol/l | umol/l | 177 | 95 | 100% | name+unit+values | 0 | [244, 291, 326, 349, 389, 411, 451, 504, 589] | AF[155,400] AM[230,480] | N[111];A[66] |  |  |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
+| 5316 | pt-punktio |  |  | 213 | 139 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 5317 | pt-rrkoti |  |  | 209 | 124 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Blood pressure panel |
+| 5318 | rakkoaika | h | h | 61377 | 21514 | 97% | name+unit+values | 0.55 | [2, 3, 4, 4, 4, 5, 6, 7, 8] |  | N[3627] |  |  |  |  |  | Bladder incubation time [Time] |
+| 5319 | rakkoaika |  |  | 1603 | 1319 | 3% | name | 98.07 |  |  | N[8] | ABOVE <1% |  |  |  |  | Bladder incubation time [Time] |
+| 5320 | s-etgly |  |  | 487 | 402 | 87% | name | 100 |  |  | N[118] | BELOW 97% | S -Etyleeniglykoli |  | Serum |  | Ethylene glycol [Moles/volume] in Serum or Plasma |
+| 5321 | s-ipro |  |  | 686 | 530 | 93% | name | 100 |  |  | N[156] | NEG 21%, BELOW 77% | S -Isopropanoli |  | Serum |  | Isopropanol [Moles/volume] in Serum or Plasma |
+| 5322 | s-nproh |  |  | 420 | 281 | 100% | name | 100 |  |  | N[152] |  |  | Propanoli-N | Serum |  | Propanol [Moles/volume] in Serum or Plasma |
+| 5323 | s-paras | umol/l | umol/l | 2942 | 1337 | 52% | name+unit+values | 2.82 | [16, 28, 44, 66, 102, 159, 269, 485, 858] | AF[65,165] AM[65,165] | N[552];A[344];L[11];H[22] |  | S -Parasetamoli |  | Serum |  | Acetaminophen [Moles/volume] in Serum or Plasma |
+| 5324 | s-paras |  |  | 2723 | 1786 | 48% | name | 99.3 |  |  | N[342];A[363];L[71] | BELOW 96% | S -Parasetamoli |  | Serum |  | Acetaminophen [Moles/volume] in Serum or Plasma |
+| 5325 | s-ruoat | u/ml | u/ml | 123 | 122 | 36% | name+unit+values | 0 | [0.11, 0.12, 0.13, 0.16, 0.19, 0.24, 0.33, 0.41, 0.75] |  | A[6];H[29] |  |  |  | Serum |  | Food allergen mix IgE Ab [Units/volume] in Serum |
+| 5326 | s-ruoat |  |  | 223 | 222 | 64% | name | 100 |  |  |  |  |  |  | Serum |  | Food allergen mix IgE Ab [Units/volume] in Serum |
+| 5327 | s-ruokaer | u/ml | u/ml | 1309 | 1256 | 60% | name+unit+values | 0 | [0.03, 0.03, 0.04, 0.06, 0.08, 0.11, 0.17, 0.29, 0.69] | AF[,0.35] AM[0,0.35] MF[,0.35] MM[,0.35] | N[111];A[155];H[80] |  |  |  | Serum |  | Food allergen mix IgE Ab [Units/volume] in Serum |
+| 5328 | s-ruokaer |  |  | 870 | 825 | 40% | name+values | 72.87 | [0.02, 0.03, 0.04, 0.07, 0.09, 0.14, 0.2, 0.42, 1.26] | AF[0,0.35] AM[0,0.35] MF[0,0.35] | N[35];A[17];H[47] | ABOVE 1%, BELOW 64% |  |  | Serum |  | Food allergen mix IgE Ab [Units/volume] in Serum |
+| 5329 | s-ruokryh | u/ml | u/ml | 102 | 100 | 59% | name+unit+values | 0 | [0.02, 0.03, 0.04, 0.05, 0.07, 0.13, 0.15, 0.23, 0.42] | AF[,0.35] AM[,0.35] | H[8] |  |  |  | Serum |  | Food allergen mix IgE Ab [Units/volume] in Serum |
+| 5330 | s-vorikon | mg/l | mg/l | 508 | 109 | 88% | name+unit+values | 0.59 | [0.6, 0.9, 1.3, 1.7, 2.1, 2.6, 3.3, 4.2, 5.5] |  | N[93];A[145];L[70];H[13] |  | S -Vorikonatsoli |  | Serum |  | Voriconazole [Mass/volume] in Serum or Plasma |
+| 5331 | s-zuklop | nmol/l | nmol/l | 114 | 57 | 83% | name+unit | 0 |  |  | N[53];A[13] |  | S -Zuklopentiksoli |  | Serum |  | Zuclopenthixol [Moles/volume] in Serum or Plasma |
+| 5332 | sa-korsol | nmol/l | nmol/l | 3322 | 2075 | 80% | name+unit+values | 0.72 | [0.5, 0.7, 0.9, 1.1, 1.5, 2, 2.8, 4.4, 8.6] | AF[,3] AM[,3] MF[,3] MM[,3] | N[464];A[690];H[211] |  | Sa-Syljen kortisoli |  | Saliva |  | Cortisol [Moles/volume] in Saliva |
+| 5333 | sa-korsol |  |  | 778 | 614 | 19% | name+values | 82.65 | [0.5, 0.7, 0.8, 1, 1.2, 1.5, 2, 2.9, 5.6] | AF[,3] AM[,3] MM[,3] | N[150];A[63] | BELOW 44% | Sa-Syljen kortisoli |  | Saliva |  | Cortisol [Moles/volume] in Saliva |
+| 5334 | tramadoli |  |  | 191 | 66 | 100% | name | 100 |  |  |  | NEG 91% |  |  |  |  | Tramadol [Presence] |
+| 5335 | u-cr | umol/l | umol/l | 221 | 137 | 39% | name+unit+values | 1.36 | [0.01, 0.01, 0.01, 0.02, 0.02, 0.03, 0.05, 0.06, 0.1] | AM[0,0.01] | N[42];A[15];H[39] |  | U -Kromi |  | Urine |  | Chromium [Moles/volume] in Urine |
+| 5336 | u-cr |  |  | 304 | 224 | 53% | name | 95.72 |  |  | N[51] | BELOW 36% | U -Kromi |  | Urine |  | Chromium [Moles/volume] in Urine |
+| 5337 | u-paras-o |  |  | 629 | 242 | 100% | name | 100 |  |  |  | POS 8%, NEG 72% | U -Parasetamoli (kval) |  | Urine | Qualitative test (also semi-quantitative) | Acetaminophen [Presence] in Urine |
+| 5338 | u-pyr |  |  | 110 | 65 | 91% | name | 100 |  |  | N[18] | BELOW 55% | U -Pyrenoli (1) |  | Urine |  | 1-Hydroxypyrene [Moles/volume] in Urine |
+| 5339 | u-rakkoai | h | h | 373 | 242 | 100% | name+unit+values | 0 | [3, 4, 4, 4, 5, 6, 7, 8, 8] |  |  |  |  |  | Urine |  | Bladder incubation time [Time] in Urine |
+| 5340 | u-trama-o |  |  | 5275 | 2257 | 100% | name | 100 |  |  | N[1475];A[113] | POS 6%, NEG 91% | U -Tramadoli (kval) |  | Urine | Qualitative test (also semi-quantitative) | Tramadol [Presence] in Urine |
 

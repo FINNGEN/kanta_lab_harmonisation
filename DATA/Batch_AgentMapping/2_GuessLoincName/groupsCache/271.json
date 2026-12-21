@@ -1,0 +1,169 @@
+{
+  "rows": [
+    {
+      "row_id": 11755,
+      "loinc_name_guess": "Pathology study"
+    },
+    {
+      "row_id": 11756,
+      "loinc_name_guess": "Pathology study in Bone marrow by Histology"
+    },
+    {
+      "row_id": 11757,
+      "loinc_name_guess": "Pathology study in Bone marrow by Histology"
+    },
+    {
+      "row_id": 11758,
+      "loinc_name_guess": "Pathology study in Bone by Histology"
+    },
+    {
+      "row_id": 11759,
+      "loinc_name_guess": "Pathology study in Stomach by Histology"
+    },
+    {
+      "row_id": 11760,
+      "loinc_name_guess": "Pathology study in Stomach by Histology"
+    },
+    {
+      "row_id": 11761,
+      "loinc_name_guess": "Pathology study in Heart by Histology"
+    },
+    {
+      "row_id": 11762,
+      "loinc_name_guess": "Pathology study in Kidney by Histology"
+    },
+    {
+      "row_id": 11763,
+      "loinc_name_guess": "Pathology study in Colon by Histology"
+    },
+    {
+      "row_id": 11764,
+      "loinc_name_guess": "Pathology study in Colon by Histology"
+    },
+    {
+      "row_id": 11765,
+      "loinc_name_guess": "Pathology study in Cervix by Histology"
+    },
+    {
+      "row_id": 11766,
+      "loinc_name_guess": "Pathology study in Lymph node by Histology"
+    },
+    {
+      "row_id": 11767,
+      "loinc_name_guess": "Pathology study in Liver by Histology"
+    },
+    {
+      "row_id": 11768,
+      "loinc_name_guess": "Pathology study in Liver by Histology"
+    },
+    {
+      "row_id": 11769,
+      "loinc_name_guess": "Pathology study in Bone marrow by Histology"
+    },
+    {
+      "row_id": 11770,
+      "loinc_name_guess": "Pathology study in Muscle by Histology"
+    },
+    {
+      "row_id": 11771,
+      "loinc_name_guess": "Pathology study"
+    },
+    {
+      "row_id": 11772,
+      "loinc_name_guess": "Pathology study in Tissue by Core needle biopsy"
+    },
+    {
+      "row_id": 11773,
+      "loinc_name_guess": "Pathology study in Pituitary by Histology"
+    },
+    {
+      "row_id": 11774,
+      "loinc_name_guess": "Pathology study in Placenta by Histology"
+    },
+    {
+      "row_id": 11775,
+      "loinc_name_guess": "Pathology study in Prostate by Histology"
+    },
+    {
+      "row_id": 11776,
+      "loinc_name_guess": "Pathology study in Prostate by Histology"
+    },
+    {
+      "row_id": 11777,
+      "loinc_name_guess": "Pathology study in Breast by Core needle biopsy"
+    },
+    {
+      "row_id": 11778,
+      "loinc_name_guess": "Pathology study in Colon by Histology"
+    },
+    {
+      "row_id": 11779,
+      "loinc_name_guess": "Pathology study in Stomach by Histology"
+    },
+    {
+      "row_id": 11780,
+      "loinc_name_guess": "Pathology study in Stomach by Histology"
+    },
+    {
+      "row_id": 11781,
+      "loinc_name_guess": "Pathology study in Colon by Histology"
+    },
+    {
+      "row_id": 11782,
+      "loinc_name_guess": "Pathology study in Cervix by Histology"
+    },
+    {
+      "row_id": 11783,
+      "loinc_name_guess": "Pathology study in Tissue by Histology"
+    },
+    {
+      "row_id": 11784,
+      "loinc_name_guess": "Pathology study in Tissue by Core needle biopsy"
+    },
+    {
+      "row_id": 11785,
+      "loinc_name_guess": "Pathology study in Breast by Core needle biopsy"
+    },
+    {
+      "row_id": 11786,
+      "loinc_name_guess": "Pathology study in Colon by Histology"
+    },
+    {
+      "row_id": 11787,
+      "loinc_name_guess": "Pathology study in Stomach by Histology"
+    },
+    {
+      "row_id": 11788,
+      "loinc_name_guess": "Pathology report in Cervix by Histology"
+    },
+    {
+      "row_id": 11789,
+      "loinc_name_guess": "Pathology study in Cervix by Histology"
+    },
+    {
+      "row_id": 11790,
+      "loinc_name_guess": "Pathology study in Prostate by Histology"
+    },
+    {
+      "row_id": 11791,
+      "loinc_name_guess": "Pathology study in Tissue by Core needle biopsy"
+    },
+    {
+      "row_id": 11792,
+      "loinc_name_guess": "Pathology study in Prostate by Histology"
+    },
+    {
+      "row_id": 11793,
+      "loinc_name_guess": "Pathology study in Breast by Core needle biopsy"
+    },
+    {
+      "row_id": 11794,
+      "loinc_name_guess": "Pathology study in Tissue by Histology"
+    },
+    {
+      "row_id": 11795,
+      "loinc_name_guess": "Pathology study in Tissue by Histology"
+    }
+  ],
+  "reflection": "Group 271 consists entirely of surgical pathology / histological examination codes (`pad` and `*histologinentutkimus`) with 100% missing numeric values. Main ambiguities: (1) LOINC covers anatomical pathology across multiple patterns (`Pathology study`, `Surgical pathology report`, organ-specific `Pathology biopsy report`, or `Microscopic observation [Identifier] in <System> by Light microscopy/H and E stain`), and Finnish codes distinguish procedure-based sources (e.g. gastroscopy, colonoscopy, colposcopy, core needle biopsy) and complexity (`yksinkertainen`) that LOINC often collapses into generic specimen or `Pathology study` terms; (2) `pad` and `ts-pad` are generic and map in `analyte_meaning` to many different organs; (3) row 11788 (`ts-padkolp`) carries the pseudo-unit `form` (7% unit_share), reflecting a structured report/form artifact rather than a quantitative unit."
+}

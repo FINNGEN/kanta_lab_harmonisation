@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,232 +142,289 @@ Here is group 130.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3006315 | Basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 252,239,060 |
-| 3013115 | Eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 255,264,390 |
-| 3013869 | Basophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 164,852,120 |
-| 3009797 | Basophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 16,728,500 |
-| 3028615 | Eosinophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 153,493,630 |
-| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 169,163,810 |
-| 3013650 | Neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 1.000 | 143,776,910 |
-| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 4,637,190 |
-| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 267,765,170 |
-| 3037511 | Lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 184,384,600 |
-| 3038058 | Lymphocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 5,701,050 |
-| 3000666 | Metamyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 2,192,280 |
-| 3018229 | Myelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 1,870,090 |
-| 3001604 | Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 263,055,230 |
-| 3011948 | Monocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 162,710,420 |
-| 3022407 | Monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 9,813,340 |
-| 3017732 | Neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 278,180,760 |
-| 3008342 | Neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 1.000 | 142,440,150 |
-| 3027368 | Neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 1,878,280 |
-| 3045129 | Metamyelocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.964 | 227,620 |
-| 3042053 | Myelocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.955 | 235,110 |
-| 3008839 | Basophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.947 | 17,330 |
-| 3022545 | Myelocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.945 | 12,600 |
-| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.944 | 80,500 |
-| 3024574 | Basophils/Leukocytes in Specimen by Manual count | LOINC | TRUE | % | 0.940 | 1,900 |
-| 3009932 | Eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.940 | 1,283,810 |
-| 3004411 | Monocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.939 | 79,190 |
-| 3003540 | Lymphocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.939 | 88,370 |
-| 3019947 | Neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.937 | 108,200 |
-| 3016901 | Lambda lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.936 | 0 |
-| 3002179 | Metamyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.935 | 8,706,620 |
-| 3011454 | Metamyelocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.935 | 12,060 |
-| 3009923 | Basophils/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.931 | 8,390 |
-| 3017181 | Myelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.929 | 7,261,480 |
-| 3006504 | Eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 0.923 | 267,035,210 |
-| 3013429 | Basophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.921 | 140,363,950 |
-| 3033622 | Lymphocytes/Leukocytes in Specimen by Automated count | LOINC | TRUE | % | 0.920 | 353,140 |
-| 3017501 | Neutrophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.919 | 3,885,950 |
-| 3011136 | Eosinophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.917 | 7,070 |
-| 3016970 | Eosinophils/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.917 | 221,780 |
-| 3002521 | Monocytes/Leukocytes in Urine by Manual count | LOINC | TRUE | % | 0.917 | 0 |
-| 3033575 | Monocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.915 | 137,788,160 |
-| 40763641 | Cell count and Differential panel - Peritoneal dialysis fluid | LOINC | TRUE |  | 0.914 | 0 |
-| 3044298 | Cell count and Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.914 | 30,610 |
-| 3019069 | Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.913 | 276,690,310 |
-| 44787071 | Metamyelocytes.neutrophilic/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.913 | 0 |
-| 3011429 | Monocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.913 | 10,660 |
-| 3024408 | Eosinophils/Leukocytes in Urine sediment by Manual count | LOINC | TRUE | % | 0.912 | 122,460 |
-| 3022096 | Basophils/Leukocytes in Blood | LOINC | TRUE | % | 0.911 | 262,177,290 |
-| 44787068 | Myelocytes.neutrophilic/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.910 | 0 |
-| 3027651 | Basophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.909 | 5,629,740 |
-| 3003611 | Monocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.907 | 67,380 |
-| 3011587 | Promyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.907 | 888,630 |
-| 3030357 | Immature monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.907 | 0 |
-| 3020688 | Eosinophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.906 | 2,130 |
-| 3024936 | Metamyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.906 | 1,470 |
-| 3044320 | Cell count and Differential panel - Peritoneal fluid | LOINC | TRUE |  | 0.906 | 0 |
-| 3006803 | Eosinophils/Leukocytes in Nose by Manual count | LOINC | TRUE | % | 0.906 | 3,710 |
-| 3030548 | Basophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.903 | 1,330,220 |
-| 3020175 | Myelocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.903 | 0 |
-| 3004327 | Lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.903 | 158,057,640 |
-| 3018010 | Neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 0.902 | 282,512,310 |
-| 3034107 | Monocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.901 | 2,504,440 |
-| 3005940 | Basophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.900 | 2,500 |
-| 3010332 | Basophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.900 | 0 |
-| 3044282 | Cell count and Differential panel - Pleural fluid | LOINC | TRUE |  | 0.900 | 0 |
-| 3019402 | Monocytes Abnormal/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.899 | 0 |
-| 3034531 | Granulocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.899 | 26,001,190 |
-| 3040708 | Monocytes/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.898 | 25,350 |
-| 3032360 | Lymphocytes+Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.897 | 0 |
-| 3040949 | Neutrophils/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.894 | 30,900 |
-| 3026119 | Basophils/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.893 | 8,670 |
-| 3021753 | Lymphocytes clefted/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.893 | 0 |
-| 3024394 | Myelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.893 | 754,790 |
-| 3045777 | Cell count and Differential panel - Synovial fluid | LOINC | TRUE |  | 0.892 | 0 |
-| 3032084 | Eosinophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 1,335,220 |
-| 3003467 | Lymphocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 2,008,570 |
-| 36031714 | Neutrophils/Leukocytes in Sputum by Manual count | LOINC | TRUE | % | 0.891 | 0 |
-| 1002289 | Metamyelocytes.neutrophilic/Leukocytes in Bone marrow by Manual count | LOINC | TRUE | % | 0.891 | 0 |
-| 3022340 | Neutrophils/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.890 | 19,950 |
-| 3003215 | Lymphocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.890 | 1,990,990 |
-| 3028108 | Segmented neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.889 | 10,781,090 |
-| 3000518 | Abnormal lymphocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.888 | 49,270 |
-| 3020927 | Lymphocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.888 | 113,720 |
-| 3032917 | Immature eosinophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.887 | 0 |
-| 3031141 | Monocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.887 | 1,329,820 |
-| 3021876 | Lymphocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.887 | 45,070 |
-| 3014886 | Neutrophils [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.887 | 0 |
-| 3028895 | Lymphoblasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.886 | 1,750 |
-| 3000060 | B lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.885 | 412,020 |
-| 1091665 | Lymphocytes [#/volume] in Specimen | LOINC | TRUE | 10*9/L | 0.885 | 0 |
-| 3000905 | Leukocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.885 | 213,920,280 |
-| 3012608 | Segmented neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.885 | 7,427,620 |
-| 3031781 | Immature monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 0 |
-| 3015586 | Segmented neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.884 | 18,074,310 |
-| 3023570 | Neutrophils/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.884 | 2,970 |
-| 3030945 | Neutrophils/Leukocytes in Bronchial specimen by Manual count | LOINC | TRUE | % | 0.882 | 38,530 |
-| 3002272 | Eosinophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.881 | 1,650 |
-| 44787042 | Monocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
-| 3032946 | Lymphoblasts [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
-| 3031729 | Lymphocytes Immunoblastic [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
-| 44787049 | Basophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
-| 3046321 | Neutrophils [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.878 | 1,329,480 |
-| 44816740 | Lymphocytes/cells in Lymph node by Manual count | LOINC | TRUE | % | 0.877 | 0 |
-| 3002030 | Lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.877 | 280,827,340 |
-| 3035715 | Granulocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.876 | 2,932,900 |
-| 3011185 | Granulocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.874 | 19,828,660 |
-| 1092234 | Monocytes [#/volume] in Blood by Flow cytometry (FC) | LOINC | TRUE | 10*9/L | 0.874 | 0 |
-| 3022055 | Basophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.873 | 9,500 |
-| 44787047 | Eosinophils [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.871 | 0 |
-| 3021453 | Eosinophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.871 | 1,803,510 |
-| 3030905 | Polymorphonuclear cells [#/volume] in Blood | LOINC | FALSE |  | 0.871 | 474,580 |
-| 3013942 | Lymphocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.868 | 11,050 |
-| 3026260 | Monocytes Abnormal [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.865 | 7,850 |
-| 43055372 | Eosinophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.864 | 1,670 |
-| 3001465 | Band form neutrophils [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.863 | 325,080 |
-| 3031368 | Variant lymphocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.862 | 287,160 |
-| 3010813 | Leukocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.861 | 375,926,800 |
-| 3032890 | Immature basophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.860 | 0 |
-| 3043107 | Immature eosinophils [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.860 | 0 |
-| 40768824 | Eosinophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.858 | 0 |
-| 3031805 | Promonocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.858 | 66,730 |
-| 3005176 | Neutrophils [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.857 | 0 |
-| 3038720 | Eosinophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.855 | 25,700 |
-| 43055369 | Neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.854 | 5,500 |
-| 3044290 | Cell count panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.851 | 15,300 |
-| 3014528 | Neutrophils [#/volume] in Pleural fluid by Automated count | LOINC | TRUE | 10*9/L | 0.851 | 0 |
-| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.848 | 5,898,250 |
-| 3041717 | Basophils [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.846 | 211,920 |
-| 3030902 | Basophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.846 | 0 |
-| 3045788 | Cell count panel - Pleural fluid | LOINC | TRUE |  | 0.845 | 0 |
-| 40768825 | Basophils [#/volume] in Blood from Fetus by Manual count | LOINC | TRUE | 10*9/L | 0.845 | 0 |
-| 3012441 | Differential panel - Pleural fluid | LOINC | TRUE |  | 0.845 | 0 |
-| 3044941 | Cell count panel - Synovial fluid | LOINC | TRUE |  | 0.841 | 2,680 |
-| 3044007 | Cell count panel - Peritoneal fluid | LOINC | TRUE |  | 0.838 | 10,420 |
-| 3032072 | Eosinophils [#/volume] in Pleural fluid | LOINC | TRUE | 10*9/L | 0.836 | 1,110 |
-| 3035839 | Band form neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.835 | 325,230 |
-| 40757361 | Cell count and Diff panel with Gluc and Prot - Cerebral spinal fluid | LOINC | TRUE |  | 0.834 | 0 |
-| 3021788 | Differential panel - Synovial fluid | LOINC | TRUE |  | 0.830 | 7,630 |
-| 36032270 | Cell count and Differential panel - Sputum by Manual count | LOINC | TRUE |  | 0.826 | 0 |
-| 3033799 | Differential panel - Peritoneal fluid | LOINC | TRUE |  | 0.824 | 0 |
-| 4220540 | Cell count and differential, pleural fluid | SNOMED | TRUE |  | 0.818 | 0 |
-| 4281824 | Cell count and differential, peritoneal fluid | SNOMED | TRUE |  | 0.816 | 0 |
-| 37174417 | Differential count of white blood cells by manual method | SNOMED | TRUE |  | 0.814 | 0 |
-| 37174416 | Differential count of white blood cells by automated method | SNOMED | TRUE |  | 0.814 | 0 |
-| 4261983 | Complete blood count with white cell differential, manual | SNOMED | TRUE |  | 0.807 | 42,801,540 |
-| 4286658 | Cell count and differential, cerebrospinal fluid | SNOMED | TRUE |  | 0.806 | 135,040 |
-| 3016018 | Differential panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.805 | 15,140 |
-| 4319466 | Complete blood count with white cell differential, automated | SNOMED | TRUE |  | 0.804 | 241,509,740 |
-| 3050452 | Leukogram panel - Blood | LOINC | TRUE |  | 0.804 | 0 |
-| 40762348 | Cell count and Differential panel - Pericardial fluid | LOINC | TRUE |  | 0.803 | 0 |
-| 40761896 | Mononuclear cells/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.796 | 20,300 |
-| 21495030 | Cell count and Differential panel - Dialysis fluid | LOINC | TRUE |  | 0.795 | 0 |
-| 44786798 | Granulocytes/Leukocytes in Peritoneal dialysis fluid | LOINC | TRUE | % | 0.791 | 0 |
-| 3044045 | Cell count and Differential panel - Body fluid | LOINC | TRUE |  | 0.789 | 130,020 |
-| 3965374 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.788 | 0 |
-| 21492677 | Synovial fluid analysis panel - Synovial fluid | LOINC | TRUE |  | 0.785 | 0 |
-| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.777 | 237,200 |
-| 3028788 | Bacterial Ag panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.775 | 0 |
-| 3029856 | Leukocytes [#/volume] in Peritoneal dialysis fluid | LOINC | TRUE | 10*9/L | 0.775 | 6,270 |
-| 3004268 | Protein electrophoresis panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.773 | 1,280 |
-| 40761508 | Leukocyte morphology panel - Blood | LOINC | TRUE |  | 0.773 | 0 |
-| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.772 | 613,875,770 |
-| 3041920 | Lymphocytes/Leukocytes in Peritoneal dialysis fluid by Manual count | LOINC | TRUE | % | 0.767 | 6,270 |
-| 3050583 | Platelets panel - Blood by Automated count | LOINC | TRUE |  | 0.762 | 0 |
-| 4016236 | White blood cell count, automated, synovial fluid | SNOMED | TRUE |  | 0.760 | 0 |
-| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.760 | 0 |
-| 4016931 | White blood cell count, automated, pleural fluid | SNOMED | TRUE |  | 0.760 | 0 |
-| 3022764 | Mononuclear cells/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.757 | 58,800 |
-| 3053331 | Differential cell count method - Blood | LOINC | TRUE |  | 0.756 | 2,691,310 |
-| 4016930 | White blood cell count, automated, peritoneal fluid | SNOMED | TRUE |  | 0.755 | 0 |
-| 4087714 | Cell count of synovial fluid with differential count | SNOMED | TRUE |  | 0.752 | 0 |
-| 1761756 | Cell count and Differential panel - Amniotic fluid by Manual count | LOINC | TRUE |  | 0.751 | 0 |
-| 3032083 | Borrelia burgdorferi IgG and IgM panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.750 | 3,000 |
-| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.748 | 684,850 |
-| 40760141 | CBC W Reflex Manual Differential panel - Blood | LOINC | TRUE |  | 0.748 | 0 |
-| 37393316 | Differential white cell count | SNOMED | TRUE |  | 0.747 | 0 |
-| 37397907 | Pleural fluid cell count | SNOMED | TRUE |  | 0.743 | 0 |
-| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.742 | 2,670 |
-| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.738 | 1,890 |
+| 3011912 | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 1.000 | 42,660 |
+| 3022096 | Basophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 262,177,290 |
+| 3023430 | Cat dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 487,440 |
+| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 1.000 | 13,290 |
+| 3006504 | Eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 267,035,210 |
+| 4101715 | General health panel | SNOMED | TRUE |  | 1.000 | 61,285,320 |
+| 1091526 | Gamma globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 0 |
+| 3020148 | Glutamate decarboxylase 65 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 187,330 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
+| 3019069 | Monocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 276,690,310 |
+| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
+| 3003557 | Cat dander IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.970 | 90,660 |
+| 3028348 | Apolipoprotein A-I/Apolipoprotein B [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.968 | 15,930 |
+| 40759660 | Glutamate decarboxylase 65 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.963 | 62,960 |
+| 3011371 | Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.961 | 565,760 |
+| 3023884 | Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.960 | 5,105,590 |
+| 40761552 | Glutamate decarboxylase 65 Ab [Mass/volume] in Serum | LOINC | TRUE | ng/L | 0.953 | 0 |
+| 3026156 | Glutamate decarboxylase 65 Ab [Moles/volume] in Serum | LOINC | TRUE | nmol/L | 0.950 | 8,160 |
+| 3050361 | Neisseria gonorrhoeae DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 50,650 |
+| 649563 | Glutamate decarboxylase 65 Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.947 | 0 |
+| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.941 | 71,900 |
+| 42868674 | Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma | LOINC | TRUE | /10*3 | 0.941 | 0 |
+| 645430 | Glutamate decarboxylase 65 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.935 | 0 |
+| 3023465 | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.933 | 2,355,980 |
+| 36660332 | Glutamate decarboxylase 65 Ab [Moles/volume] in Serum by Immunoassay | LOINC | TRUE | nmol/L | 0.932 | 0 |
+| 40765808 | Cat dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.930 | 0 |
+| 3021453 | Eosinophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.926 | 1,803,510 |
+| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.925 | 83,690 |
+| 40759331 | Cat dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.925 | 0 |
+| 3021302 | Basophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.924 | 1,744,760 |
+| 36031325 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
+| 3015956 | Eosinophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.923 | 4,637,190 |
+| 3035514 | Cat dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.920 | 0 |
+| 3010457 | Eosinophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.920 | 169,163,810 |
+| 3000866 | Neisseria gonorrhoeae DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.919 | 42,370 |
+| 3022948 | Iron [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.919 | 324,020 |
+| 3038104 | Monocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.917 | 2,797,130 |
+| 40759157 | Apolipoprotein B/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.914 | 0 |
+| 3014133 | Dog dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.914 | 483,290 |
+| 3039367 | Monocytes+Macrophages/Leukocytes in Blood | LOINC | TRUE | % | 0.914 | 0 |
+| 3011948 | Monocytes/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.913 | 162,710,420 |
+| 3022407 | Monocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.913 | 9,813,340 |
+| 3002272 | Eosinophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.912 | 1,650 |
+| 3003510 | Neisseria gonorrhoeae DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.912 | 1,186,050 |
+| 3009797 | Basophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.911 | 16,728,500 |
+| 3011163 | Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.910 | 75,064,970 |
+| 3013869 | Basophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.910 | 164,852,120 |
+| 3022055 | Basophils/Leukocytes in Specimen | LOINC | TRUE | % | 0.908 | 9,500 |
+| 37021472 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.908 | 0 |
+| 21492476 | Cat dander native (nFel d) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.903 | 1,600 |
+| 3037941 | Glutamate decarboxylase 65 Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.901 | 0 |
+| 36660219 | Glutamate decarboxylase 65 IgG+IgM Ab [Moles/volume] in Serum by Immunoassay | LOINC | TRUE | nmol/L | 0.900 | 3,010 |
+| 40760299 | Neisseria gonorrhoeae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.899 | 0 |
+| 46236265 | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Urethra by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
+| 1469653 | Neisseria gonorrhoeae DNA [Presence] in Anal by NAA with probe detection | LOINC | TRUE |  | 0.897 | 0 |
+| 3036119 | Neisseria gonorrhoeae DNA [Presence] in Conjunctival specimen by NAA with probe detection | LOINC | TRUE |  | 0.896 | 0 |
+| 3033270 | Neisseria gonorrhoeae DNA [Presence] in Specimen from Donor by NAA with probe detection | LOINC | TRUE |  | 0.895 | 0 |
+| 3042761 | Neisseria gonorrhoeae DNA [Presence] in Specimen by Probe with signal amplification | LOINC | TRUE |  | 0.893 | 44,690 |
+| 3046574 | Neisseria gonorrhoeae DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.893 | 166,990 |
+| 1091804 | Beta globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.892 | 0 |
+| 37019810 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis DNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.890 | 0 |
+| 3019999 | Cat serum albumin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.889 | 1,620 |
+| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
+| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
+| 1988791 | Gamma globulin [Mass/volume] in Serum or Plasma by Immunofixation | LOINC | TRUE | g/L | 0.887 | 0 |
+| 3005719 | IgG [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.886 | 2,866,830 |
+| 3016087 | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.886 | 1,334,960 |
+| 3010132 | Cholesterol in LDL/Cholesterol.total [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.883 | 111,830 |
+| 649184 | Glutamate decarboxylase 65 Ab [Units/volume] in Cerebral spinal fluid by Immunoassay | LOINC | FALSE |  | 0.883 | 0 |
+| 40766734 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.882 | 354,370 |
+| 3021940 | Eosinophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.882 | 36,630 |
+| 3045368 | Cholesterol in LDL/Apolipoprotein B [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.880 | 0 |
+| 3016848 | Dog dander IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.880 | 0 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
+| 3048248 | Gamma 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.880 | 0 |
+| 40759156 | Apolipoprotein A-I/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.879 | 0 |
+| 37170500 | Cat dander specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.877 | 0 |
+| 3000121 | Eosinophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.876 | 9,610 |
+| 3021056 | Basophils/Leukocytes in Sputum | LOINC | TRUE | % | 0.876 | 0 |
+| 3027359 | Monocytes/Leukocytes in Urine | LOINC | TRUE | % | 0.875 | 0 |
+| 3027939 | Cholesterol in HDL/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.874 | 142,360 |
+| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.873 | 0 |
+| 3013084 | Monocytes Abnormal/Leukocytes in Blood | LOINC | TRUE | % | 0.872 | 0 |
+| 3009361 | Monocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.871 | 11,070 |
+| 3008839 | Basophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.871 | 17,330 |
+| 3965719 | Chlamydia trachomatis and Neisseria gonorrhoeae and Trichomonas vaginalis rRNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.869 | 0 |
+| 3002400 | Iron [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.869 | 16,730,830 |
+| 3031793 | Immature monocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.868 | 0 |
+| 3022231 | Eosinophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.868 | 80,500 |
+| 3024574 | Basophils/Leukocytes in Specimen by Manual count | LOINC | TRUE | % | 0.866 | 1,900 |
+| 3021886 | Globulin [Mass/volume] in Serum | LOINC | TRUE | g/L | 0.866 | 12,450,240 |
+| 3001893 | Eosinophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.865 | 64,780 |
+| 3032929 | Immature eosinophils/Leukocytes in Blood | LOINC | TRUE | % | 0.862 | 0 |
+| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
+| 43055688 | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen | LOINC | TRUE |  | 0.861 | 109,370 |
+| 44787043 | Monocytes/Leukocytes in Cord blood | LOINC | TRUE | % | 0.860 | 0 |
+| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
+| 3036736 | Chlamydia trachomatis+Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.857 | 32,420 |
+| 3014390 | Basophils/Leukocytes in Bronchial specimen | LOINC | TRUE | % | 0.857 | 9,610 |
+| 3049783 | Cholesterol in HDL/Cholesterol in HDL+VLDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.856 | 0 |
+| 3013104 | Cholesterol.total/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.856 | 9,710 |
+| 42868635 | Chlamydia trachomatis and Neisseria gonorrhoeae rRNA panel - Urine by NAA with probe detection | LOINC | TRUE |  | 0.855 | 0 |
+| 3052202 | Cholesterol non HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.855 | 882,520 |
+| 3010568 | Globulin [Mass/volume] in Plasma | LOINC | TRUE | g/L | 0.854 | 5,787,200 |
+| 3045800 | Lipoprotein.beta/Lipoprotein.alpha [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.854 | 13,400 |
+| 3030571 | Basophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.853 | 57,750 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
+| 3020192 | Gamma globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.851 | 163,820 |
+| 3045789 | Chlamydia trachomatis+Neisseria gonorrhoeae DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.848 | 6,070 |
+| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
+| 3016520 | Beta globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.845 | 1,936,440 |
+| 1175184 | Apolipoprotein CIII-0/Apolipoprotein CIII-2 [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.842 | 0 |
+| 3002109 | Cholesterol in LDL/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.842 | 11,690,630 |
+| 3052634 | Cholesterol/Apolipoprotein B [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.840 | 0 |
+| 1176197 | Apolipoprotein CIII-1/Apolipoprotein CIII-2 [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.839 | 0 |
+| 3014791 | Apolipoprotein B [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.831 | 559,670 |
+| 3032491 | Iron [Mass/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | ug/L | 0.829 | 0 |
+| 645187 | Iron [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.829 | 0 |
+| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.824 | 295,160 |
+| 3039059 | Drugs of abuse 7 and Alcohol and Tricyclics panel - Urine by Screen method | LOINC | TRUE |  | 0.821 | 0 |
+| 3032794 | Iron [Mass/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | ug/L | 0.816 | 0 |
+| 3046728 | Iron [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.814 | 2,930 |
+| 3031053 | Iron [Mass/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | ug/L | 0.811 | 0 |
+| 1988185 | Stimulants drug panel - Urine by Screen method | LOINC | TRUE |  | 0.807 | 0 |
+| 3028973 | Iron [Mass/volume] in Serum or Plasma --7th specimen | LOINC | TRUE | ug/L | 0.807 | 0 |
+| 3033067 | Iron [Mass/volume] in Serum or Plasma --8th specimen | LOINC | TRUE | ug/L | 0.806 | 0 |
+| 3039348 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum | LOINC | TRUE |  | 0.805 | 1,380 |
+| 3030122 | Iron [Mass/volume] in Serum or Plasma --6th specimen | LOINC | TRUE | ug/L | 0.805 | 0 |
+| 40758548 | Home drug screening panel - Urine | LOINC | TRUE |  | 0.804 | 0 |
+| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
+| 36032057 | Opioids panel - Urine by Screen method | LOINC | TRUE |  | 0.796 | 0 |
+| 4089620 | Nasal resistance | SNOMED | TRUE |  | 0.796 | 0 |
+| 3966100 | ESR1 gene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.794 | 0 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
+| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.792 | 0 |
+| 1469937 | Drugs tested for in Urine by Screen method | LOINC | TRUE |  | 0.791 | 0 |
+| 40766074 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.784 | 0 |
+| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
+| 40766175 | Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.777 | 0 |
+| 46284203 | Serum SSA 52 (Sjogren's syndrome A 52 kiloDalton) antibody (Ro) concentration measurement | SNOMED | TRUE |  | 0.775 | 0 |
+| 745570 | Oncology (solid tumor), next-generation targeted sequencing analysis, formalin-fixed paraffin-embedded (FFPE) tumor tissue, DNA analysis of 600 genes, interrogation for single-nucleotide variants, insertions/deletions, gene rearrangements, and copy num... | CPT4 | FALSE |  | 0.774 | 0 |
+| 37208932 | Kt/V (clearance multiplied by time divided by volume) for haemodialysis | SNOMED | TRUE |  | 0.774 | 0 |
+| 745519 | Oncology (solid tumor), cell-free circulating DNA, targeted genomic sequence analysis panel of 84 genes, interrogation for sequence variants, aneuploidy-corrected gene copy number amplifications and losses, gene rearrangements, and microsatellite insta... | CPT4 | TRUE |  | 0.774 | 0 |
+| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.773 | 0 |
+| 3051588 | U1 small nuclear ribonucleoprotein A Ab [Presence] in Serum | LOINC | TRUE |  | 0.771 | 0 |
+| 3040499 | Sjogrens syndrome-A extractable nuclear 60kD Ab [Presence] in Serum | LOINC | TRUE |  | 0.771 | 9,190 |
+| 4089852 | Adequacy of dialysis | SNOMED | TRUE |  | 0.771 | 0 |
+| 3017651 | SCL-70 extractable nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.768 | 8,090 |
+| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
+| 1552116 | Oncology (solid organ), targeted genomic sequence analysis, formalin-fixed paraffin-embedded (FFPE) tumor tissue, DNA analysis, 84 or more genes, interrogation for sequence variants, gene copy number amplifications, gene rearrangements, microsatellite... | CPT4 | TRUE |  | 0.763 | 0 |
+| 37172237 | SSA52 (Sjögren's syndrome A 52 kiloDalton) antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.761 | 0 |
+| 745476 | Oncology (solid organ neoplasia), targeted genomic sequence analysis panel of 361 genes, interrogation for gene fusions, translocations, or other rearrangements, using DNA from formalin-fixed paraffin-embedded (FFPE) tumor tissue, report of clinically... | CPT4 | TRUE |  | 0.761 | 0 |
+| 3965879 | Gastrointestinal stromal tumor multigene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.761 | 0 |
+| 3041131 | U1 small nuclear ribonucleoprotein 70kD Ab [Presence] in Serum | LOINC | TRUE |  | 0.761 | 0 |
+| 3004775 | Volume in Urine collected for unspecified duration | LOINC | TRUE | mL | 0.758 | 540,620 |
+| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
+| 3014568 | SCL-70 extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.757 | 109,190 |
+| 1733782 | Oncology (solid tumor), targeted genomic sequence analysis, 33 genes, detection of single-nucleotide variants (SNVs), insertions and deletions, copy-number amplifications, and translocations in human genomic circulating cell-free DNA, plasma, reported... | CPT4 | FALSE |  | 0.757 | 0 |
+| 3965170 | Lung cancer targeted gene fusion transcript analysis in Tissue by Sequencing | LOINC | TRUE |  | 0.755 | 0 |
+| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
+| 745555 | Oncology (solid tumor), DNA, qualitative, next-generation sequencing (NGS) of single-nucleotide variants (SNV) and insertion/deletions in 22 genes utilizing formalin-fixed paraffin-embedded tissue, reported as presence or absence of mutation(s), locati... | CPT4 | FALSE |  | 0.752 | 0 |
+| 724549 | Targeted genomic sequence analysis panel, solid organ neoplasm, DNA (523 genes) and RNA (55 genes) by next-generation sequencing, interrogation for sequence variants, gene copy number amplifications, gene rearrangements, microsatellite instability, and... | CPT4 | TRUE |  | 0.750 | 0 |
+| 1733791 | Oncology (solid tumor), DNA (80 genes) and RNA (10 genes), by next-generation sequencing, plasma, including single-nucleotide variants, insertions/deletions, copy-number alterations, microsatellite instability, and fusions, reported as clinically actio... | CPT4 | FALSE |  | 0.750 | 0 |
+| 1552109 | Targeted genomic sequence analysis panel, solid organ neoplasm, cell-free circulating DNA analysis of 83 or more genes, interrogation for sequence variants, gene copy number amplifications, gene rearrangements, microsatellite instability and tumor muta... | CPT4 | TRUE |  | 0.747 | 5,290 |
+| 1733805 | Targeted genomic sequence analysis panel, solid organ neoplasm, circulating cell-free DNA (cfDNA) analysis from plasma of 521 genes, interrogation for sequence variants, gene copy number amplifications, gene rearrangements, and microsatellite instabili... | CPT4 | FALSE |  | 0.746 | 0 |
+| 1389540 | Targeted genomic sequence analysis panel, solid organ neoplasm, cell-free circulating DNA analysis of 55-74 genes, interrogation for sequence variants, gene copy number amplifications, and gene rearrangements | CPT4 | TRUE |  | 0.743 | 11,470 |
+| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
+| 37208931 | Kt/V (clearance multiplied by time divided by volume) by combined peritoneal dialysate and urine method | SNOMED | TRUE |  | 0.725 | 0 |
+| 3016750 | Collection duration of Urine | LOINC | TRUE | h | 0.708 | 1,005,460 |
+| 4271754 | Measure of dialysis | SNOMED | TRUE |  | 0.708 | 0 |
+| 3015749 | Type of Urine collection method | LOINC | TRUE |  | 0.704 | 153,390 |
+| 3031203 | Blood pressure panel | LOINC | TRUE |  | 0.698 | 0 |
+| 4182854 | Kidney panel | SNOMED | TRUE |  | 0.693 | 0 |
+| 21492887 | Urine collection associated observations panel - 24 hour Urine | LOINC | TRUE |  | 0.689 | 0 |
+| 36303453 | Omega-3 (EPA+DHA) index in Serum or Plasma | LOINC | TRUE | % | 0.688 | 12,350 |
+| 36304949 | Omega-3 (EPA+DHA) index risk in Serum or Plasma | LOINC | TRUE |  | 0.686 | 10,250 |
+| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
+| 40758546 | Short blood pressure panel | LOINC | TRUE |  | 0.684 | 0 |
+| 3032665 | History and physical panel | LOINC | TRUE |  | 0.681 | 0 |
+| 4092503 | Adequacy of peritoneal dialysis | SNOMED | TRUE |  | 0.677 | 0 |
+| 1002455 | Nonalcoholic steatohepatitis score in Serum or Plasma | LOINC | TRUE | 1 | 0.673 | 3,920 |
+| 3017817 | Protein [Mass] in Urine collected for unspecified duration | LOINC | TRUE | g | 0.673 | 7,700 |
+| 4261836 | Thyroid panel | SNOMED | TRUE |  | 0.672 | 3,008,070 |
+| 1761394 | Routine prenatal assessment panel | LOINC | TRUE |  | 0.671 | 0 |
+| 40765016 | Lipoprotein insulin resistance score in Serum or Plasma | LOINC | TRUE | 1 | 0.669 | 446,620 |
+| 21491692 | Cardiovascular disease history panel | LOINC | TRUE |  | 0.669 | 0 |
+| 4339534 | Obstetric panel | SNOMED | TRUE |  | 0.668 | 0 |
+| 3037052 | Creatinine [Mass/volume] in Urine collected for unspecified duration | LOINC | TRUE | mg/L | 0.667 | 299,840 |
+| 3041241 | Referral lab test panel | LOINC | TRUE |  | 0.666 | 2,470 |
+| 3015872 | Creatinine [Molar amount] in Urine collected for unspecified duration | LOINC | TRUE | mmol | 0.662 | 4,320 |
+| 3035511 | Protein [Mass/volume] in Urine collected for unspecified duration | LOINC | TRUE | mg/L | 0.661 | 154,850 |
+| 4065542 | Measurement of urine volume over 6 hours | SNOMED | TRUE |  | 0.657 | 0 |
+| 3024240 | Urea [Molar amount] in Urine collected for unspecified duration | LOINC | TRUE | mmol | 0.656 | 0 |
+| 40759590 | Cardiac heart disease risk [Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.656 | 447,790 |
+| 3052851 | Hemolysis interference index of Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.656 | 1,095,980 |
+| 21491594 | Liver fibrosis score in Serum or Plasma Calculated by HepaScore | LOINC | TRUE | 1 | 0.655 | 0 |
+| 1002231 | Liver steatosis score in Serum or Plasma | LOINC | TRUE | 1 | 0.654 | 3,890 |
+| 21491254 | Liver fibrosis score panel - Serum or Plasma Calculated by HepaScore | LOINC | TRUE |  | 0.653 | 0 |
+| 3029316 | Horowitz index in Venous blood | LOINC | TRUE | mm[Hg] | 0.651 | 3,840 |
+| 4088664 | Nasal pressure | SNOMED | TRUE |  | 0.649 | 0 |
+| 4260880 | Dialysis fluid creatinine measurement | SNOMED | TRUE |  | 0.645 | 0 |
+| 44802820 | Haemodialysis ultrafiltration rate | SNOMED | TRUE |  | 0.638 | 0 |
+| 3000295 | Airway resistance mean Calculated | LOINC | TRUE |  | 0.636 | 0 |
+| 4088663 | Nasal air flow | SNOMED | TRUE |  | 0.636 | 0 |
+| 37165677 | Measurement of airway resistance using impulse oscillometry | SNOMED | TRUE |  | 0.635 | 0 |
+| 45757790 | Hemodialysis residual renal function | SNOMED | TRUE |  | 0.631 | 0 |
+| 4271325 | Airway resistance | SNOMED | TRUE |  | 0.630 | 0 |
+| 44802821 | Haemodialysis ultrafiltration volume | SNOMED | TRUE |  | 0.628 | 0 |
+| 4058849 | Total airway resistance | SNOMED | TRUE |  | 0.619 | 0 |
+| 37019516 | Specific airway resistance by Plethysmograph body box | LOINC | TRUE |  | 0.618 | 0 |
+| 4133655 | Dialysis fluid urea measurement | SNOMED | TRUE |  | 0.617 | 0 |
+| 4290689 | Laryngeal airflow resistance | SNOMED | TRUE |  | 0.616 | 0 |
+| 4092175 | Transnasal pressure | SNOMED | TRUE |  | 0.612 | 0 |
+| 40480572 | Fatigue impact scale | SNOMED | TRUE |  | 0.607 | 0 |
+| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 0.603 | 0 |
+| 21494674 | Spasm stress test panel | LOINC | TRUE |  | 0.603 | 0 |
+| 21494970 | Cardiovascular physiologic assessment panel | LOINC | TRUE |  | 0.603 | 0 |
+| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.600 | 0 |
+| 1989577 | Hemolytic anemia panel | LOINC | TRUE |  | 0.589 | 0 |
+| 4159696 | Fagerstrom test for nicotine dependence | SNOMED | TRUE |  | 0.586 | 0 |
+| 21490868 | Fatty acid oxidation panel - Fibroblast | LOINC | TRUE |  | 0.580 | 0 |
+| 4164962 | Fagerstrom tolerance questionnaire | SNOMED | TRUE |  | 0.541 | 0 |
+| 37208712 | Adapted ASSIST-Lite (Alcohol, Smoking and Substance Involvement Screening Test Lite) - Tobacco total score | SNOMED | TRUE |  | 0.515 | 0 |
+| 36659805 | PhenX - age of initiation of first cigarette use - adult protocol 030703 | LOINC | TRUE |  | 0.513 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5695 | as-diffi |  |  | 2712 | 1405 | 100% | name | 100 |  |  | N[631] |  | As-Leukosyytit, erittelylaskenta |  | Ascitic fluid |  | WBC Differential panel - Peritoneal fluid |
-| 5696 | b-diffi |  |  | 1074788 | 158295 | 100% | name | 100 |  | AF[0.01,0.06] AM[0.01,0.06] | N[258750];A[62];L[23] |  | B -Leukosyytit, erittelylaskenta |  | Blood |  | WBC Differential panel - Blood |
-| 5697 | b-leukosyytit,erittelylaskenta |  |  | 17256 | 6833 | 100% | name | 100 |  |  | N[2300] |  |  |  | Blood |  | WBC Differential panel - Blood |
-| 5698 | b-leukosyytit,erittelylaskenta(mikrosk.) |  |  | 17887 | 6827 | 100% | name | 100 |  |  | N[2230] |  |  |  | Blood |  | WBC Differential panel - Blood by Manual count |
-| 5699 | b-leukosyytit,erittelylaskenta,mikroskopointi |  |  | 2304 | 881 | 100% | name | 100 |  |  | N[21] |  |  |  | Blood |  | WBC Differential panel - Blood by Manual count |
-| 5700 | b-leukosyytit,erittelylaskenta,osa |  |  | 1823 | 1532 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | WBC Differential panel - Blood |
-| 5701 | b-leukosyytit,erittelylaskenta,osuudet |  |  | 1081 | 701 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | WBC Differential panel - Blood |
-| 5702 | b-leukosyytit,erittelylaskenta,veri |  |  | 2213 | 510 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | WBC Differential panel - Blood |
-| 5703 | b-leukosyytiterittelylaskenta,koneellinen |  |  | 617 | 357 | 100% | name | 100 |  |  | N[84] |  |  |  | Blood |  | WBC Differential panel - Blood by Automated count |
-| 5704 | b-leukosyyttienerittelylaskenta,tarkistettumikroskoopissa |  |  | 1081 | 567 | 100% | name | 100 |  |  | N[189] |  |  |  | Blood |  | WBC Differential panel - Blood by Manual count |
-| 5705 | basofiilit,absol.arvot | e9/l | e9/l | 28314 | 9691 | 93% | name+unit+values | 0 | [0.02, 0.02, 0.03, 0.04, 0.04, 0.05, 0.05, 0.06, 0.08] | AF[0.01,0.09] AM[0.01,0.09] MM[0,0.1] | N[25325];A[279];L[362];H[1147] |  |  |  |  |  | Basophils [#/volume] in Blood |
-| 5706 | basofiilit,absol.arvot |  |  | 2070 | 807 | 7% | name | 100 |  | AF[0.01,0.09] AM[0.01,0.09] | N[20] |  |  |  |  |  | Basophils [#/volume] in Blood |
-| 5707 | basofiilit,konediffi(),osatutk.b-diffi | % | % | 1539 | 402 | 100% | name+unit+values | 0 | [0.2, 0.3, 0.5, 0.6, 0.7, 0.9, 1, 1, 1.3] | AF[0,1] | H[284] |  |  |  |  |  | Basophils/100 leukocytes in Blood by Automated count |
-| 5708 | eosinofiilit,absol.arvot | e9/l | e9/l | 28914 | 9984 | 93% | name+unit+values | 0 | [0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.22, 0.28, 0.39] | AF[0.01,0.45] AM[0.01,0.45] MM[0,0.3] | N[24341];A[610];L[1112];H[1718] |  |  |  |  |  | Eosinophils [#/volume] in Blood |
-| 5709 | eosinofiilit,absol.arvot |  |  | 2060 | 805 | 7% | name | 100 |  | AF[0.01,0.45] AM[0.01,0.45] | N[20] |  |  |  |  |  | Eosinophils [#/volume] in Blood |
-| 5710 | eosinofiilit,konediffi(),osatutk.b-diffi | % | % | 1540 | 402 | 100% | name+unit+values | 0 | [0.2, 1.2, 1.9, 2.4, 3, 3.5, 4.1, 5, 6.7] | AF[1,6] | L[240];H[182] |  |  |  |  |  | Eosinophils/100 leukocytes in Blood by Automated count |
-| 5711 | eosinofiilitabs,konediffi,osatutk.b-diffi | e9/l | e9/l | 1540 | 402 | 100% | name+unit+values | 0 | [0.01, 0.07, 0.11, 0.14, 0.17, 0.21, 0.27, 0.32, 0.45] | AF[0.01,0.4] AM[0.01,0.4] | L[124];H[186] |  |  |  |  |  | Eosinophils [#/volume] in Blood by Automated count |
-| 5712 | l-basofiilit,automaatio | % | % | 15896 | 5750 | 98% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[495];A[2206];H[124] |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood by Automated count |
-| 5713 | l-eosinofiilit,automaatio | % | % | 15896 | 5750 | 100% | name+unit+values | 0 | [1, 1, 2, 2, 3, 3, 4, 5, 6] | AF[1,6] AM[1,6] | N[454];A[4243];L[122];H[145] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood by Automated count |
-| 5714 | l-leukosyytit,basofiiliset,mikroskopointi | % | % | 2222 | 846 | 99% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 2, 2] | AF[,1] AM[,1] | N[555];A[324];H[161] |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood by Manual count |
-| 5715 | l-leukosyytit,eosinofiiliset,mikroskopointi | % | % | 2220 | 848 | 99% | name+unit+values | 0 | [0, 0, 1, 1, 1, 2, 3, 4, 5] | AF[1,6] AM[1,6] | N[503];A[480];L[161];H[50] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood by Manual count |
-| 5716 | l-lymfosyytit,automaatio | % | % | 27348 | 10057 | 100% | name+unit+values | 0 | [15, 20, 24, 27, 29, 32, 35, 39, 44] | AF[20,45] AM[20,45] MF[20,45] | N[3954];A[7488];L[89];H[39] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood by Automated count |
-| 5717 | l-lymfosyytit,mikroskopointi | % | % | 2222 | 853 | 98% | name+unit+values | 0 | [9, 16, 23, 30, 36, 41.5, 48, 57, 69] | AF[18,52] AM[18,52] | N[415];A[717];L[160];H[148] |  |  |  | Leukocyte |  | Lymphocytes/100 leukocytes in Blood by Manual count |
-| 5718 | l-metamyelosyytit,mikroskopointi | % | % | 579 | 252 | 90% | name+unit+values | 0.17 | [0, 1, 1, 1, 1, 2, 2, 3, 4] |  | N[38];A[303];H[192] |  |  |  | Leukocyte |  | Metamyelocytes/100 leukocytes in Blood by Manual count |
-| 5719 | l-monosyytit,automaatio | % | % | 27343 | 10057 | 99% | name+unit+values | 0 | [6, 7, 7, 8, 9, 9, 10, 11, 13] | AF[1,11] AM[1,11] MF[1,11] | N[4148];A[5265];H[159] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood by Automated count |
-| 5720 | l-monosyytit,mikroskopointi | % | % | 2231 | 862 | 98% | name+unit+values | 0 | [2, 3, 4, 5, 6, 7, 8, 11, 16] | AF[4,12] AM[4,12] | N[439];A[680];L[154];H[130] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood by Manual count |
-| 5721 | l-myelosyytit,mikroskopointi | % | % | 653 | 284 | 91% | name+unit+values | 0.15 | [1, 1, 1, 1, 1, 2, 2, 3, 4] |  | N[33];A[355];H[224] |  |  |  | Leukocyte |  | Myelocytes/100 leukocytes in Blood by Manual count |
-| 5722 | l-neutrofiilit,automaatio | % | % | 27346 | 10057 | 99% | name+unit+values | 0 | [41, 47, 51, 54, 57, 60, 63, 67, 73] | AF[41,81] AM[41,81] MF[41,81] | N[4204];A[3259];L[41];H[13] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood by Automated count |
-| 5723 | l-neutrofiilit,mikroskopointi | % | % | 2294 | 900 | 99% | name+unit+values | 0 | [20, 31, 39, 45, 51, 56, 62, 69, 80] | AF[35,72] AM[35,72] | N[546];A[685];L[134];H[108] |  |  |  | Leukocyte |  | Neutrophils/100 leukocytes in Blood by Manual count |
-| 5724 | li-diffi |  |  | 8918 | 5978 | 100% | name | 100 |  |  | N[2418] |  | Li-Leukosyytit, erittelylaskenta |  | Cerebrospinal fluid |  | WBC Differential panel - Cerebral spinal fluid |
-| 5725 | lymfosyytit,absol.arvot | e9/l | e9/l | 30936 | 10117 | 99% | name+unit+values | 0 | [0.84, 1.12, 1.35, 1.54, 1.74, 1.95, 2.2, 2.53, 3.06] | AF[1.2,3.5] AM[1.2,3.5] MM[1,4.5] | N[21096];A[1229];L[6157];H[1437] |  |  |  |  |  | Lymphocytes [#/volume] in Blood |
-| 5726 | lymfosyytit,konediffi(),osatutk.b-diffi | % | % | 1540 | 402 | 100% | name+unit+values | 0 | [14.5, 18.4, 21.2, 24, 27, 30, 33, 36.6, 41] | AF[18,52] AM[18,52] | L[278];H[12] |  |  |  |  |  | Lymphocytes/100 leukocytes in Blood by Automated count |
-| 5727 | monosyytit,absol.arvot | e9/l | e9/l | 27352 | 9105 | 93% | name+unit+values | 0 | [0.35, 0.42, 0.48, 0.53, 0.58, 0.63, 0.7, 0.79, 0.93] | AF[0.2,0.8] AM[0.2,0.8] MM[0,0.5] | N[20729];A[694];L[417];H[4476] |  |  |  |  |  | Monocytes [#/volume] in Blood |
-| 5728 | monosyytit,absol.arvot |  |  | 2072 | 808 | 7% | name | 100 |  | AF[0.2,0.8] AM[0.2,0.8] | N[20] |  |  |  |  |  | Monocytes [#/volume] in Blood |
-| 5729 | monosyytit,konediffi(),osatutk.b-diffi | % | % | 1540 | 402 | 100% | name+unit+values | 0 | [6, 7, 7.6, 8.2, 9, 9.6, 10.6, 11.7, 13.2] | AF[4,12] | L[26];H[250] |  |  |  |  |  | Monocytes/100 leukocytes in Blood by Automated count |
-| 5730 | monosyytitabsol.arvot | e9/l | e9/l | 1582 | 1111 | 100% | name+unit+values | 0 | [0.33, 0.38, 0.43, 0.46, 0.51, 0.55, 0.6, 0.66, 0.77] | AF[0.2,0.8] AM[0.2,0.8] | N[1449];A[133] |  |  |  |  |  | Monocytes [#/volume] in Blood |
-| 5731 | neutrofiiliset,konediffi(),osatutk.b-diffi | % | % | 1540 | 402 | 100% | name+unit+values | 0 | [43.8, 48.4, 52.4, 56, 59, 61.8, 65, 69.5, 74] | AF[35,72] AM[35,72] | L[42];H[217] |  |  |  |  |  | Neutrophils/100 leukocytes in Blood by Automated count |
-| 5732 | neutrofiilit,absol.arvot | e9/l | e9/l | 41605 | 13635 | 99% | name+unit+values | 0 | [1.97, 2.54, 2.99, 3.39, 3.82, 4.31, 4.92, 5.83, 7.41] | AF[1.6,6.2] AM[1.6,6.2] MF[1.6,7.5] MM[1.6,7.5] | N[21497];A[3585];L[1565];H[4362] |  |  |  |  |  | Neutrophils [#/volume] in Blood |
-| 5733 | neutrofiilit.absol.arvot | e9/l | e9/l | 1613 | 1115 | 100% | name+unit+values | 0 | [2.07, 2.56, 2.9, 3.26, 3.58, 4, 4.47, 5.05, 6.07] | AF[1.6,6.2] AM[1.6,6.2] | N[1411];A[202] |  |  |  |  |  | Neutrophils [#/volume] in Blood |
-| 5734 | neutrofiilitabs,konediffi,osatutk.b-diffi | e9/l | e9/l | 1540 | 402 | 100% | name+unit+values | 0 | [1.9, 2.39, 2.8, 3.23, 3.61, 4.1, 4.66, 5.4, 6.69] | AF[1.6,6.3] AM[1.6,6.3] | L[84];H[192] |  |  |  |  |  | Neutrophils [#/volume] in Blood by Automated count |
-| 5735 | pd-diffi |  |  | 1160 | 137 | 100% | name | 100 |  |  | N[13] |  | Pd-Leukosyytit, erittelylaskenta |  | Peritoneal dialysis fluid |  | WBC Differential panel - Peritoneal dialysis fluid |
-| 5736 | pf-diffi |  |  | 6714 | 4550 | 100% | name | 99.91 |  |  | N[1705] |  | Pf-Leukosyytit, erittelylaskenta |  | Pleural fluid |  | WBC Differential panel - Pleural fluid |
-| 5737 | sy-diffi |  |  | 14003 | 8892 | 99% | name | 99.72 |  |  | N[2828] |  | Sy-Leukosyytit, erittelylaskenta |  | Synovial fluid |  | WBC Differential panel - Synovial fluid |
+| 5955 | -ctgcnho(nro:1738) |  |  | 159 | 119 | 100% | name | 100 |  |  |  |  |  |  |  |  | Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Unspecified specimen by NAA with probe detection |
+| 5956 | -gcnho/kau |  |  | 1193 | 776 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Neisseria gonorrhoeae DNA [Presence] in Unspecified specimen by NAA with probe detection |
+| 5957 | -ro52(ssa) |  |  | 251 | 233 | 100% | name | 100 |  |  | N[54] | NEG 93% |  |  |  |  | SSA-52 (Ro52) Ab [Presence] in Serum |
+| 5958 | -ro52ssa |  |  | 289 | 256 | 100% | name | 100 |  |  | A[10] | NEG 91% |  |  |  |  | SSA-52 (Ro52) Ab [Presence] in Serum |
+| 5959 | 1.savuke(min) |  |  | 114 | 112 | 100% | name+values | 31.58 | [0, 0, 0, 0, 0, 0, 0, 0, 10] |  |  |  |  |  |  |  | How soon after you wake up do you smoke your first cigarette [FTND] |
+| 5960 | cu-aika(s) | s | s | 1457 | 669 | 93% | name+unit+values | 0 | [25080, 27060, 28320, 29460, 30420, 31440, 32490, 33780, 36000] |  |  |  |  |  | Collected urine |  | Collection duration of Urine |
+| 5961 | cu-aika(s) |  |  | 102 | 98 | 7% | name+values | 32.35 | [27660, 28500, 29340, 30360, 31380, 33000, 34020, 35400, 37200] |  |  |  |  |  | Collected urine |  | Collection duration of Urine |
+| 5962 | fp-rauta(osat.) | umol/l | umol/l | 398 | 300 | 100% | name+unit+values | 0 | [9, 12, 14, 15, 17, 18, 19, 22, 25] | AF[9,34] AM[9,34] | N[348];A[50] |  |  |  | Fasting plasma |  | Iron [Moles/volume] in Serum or Plasma --fasting |
+| 5963 | fs-apob/a1 |  |  | 367 | 347 | 85% | name+values | 0 | [0.38, 0.45, 0.53, 0.6, 0.64, 0.71, 0.78, 0.9, 1.06] |  | N[9];A[102];H[53] |  |  |  | Fasting serum |  | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma --fasting |
+| 5964 | gamma | g/l | g/l | 1629 | 743 | 100% | name+unit+values | 0 | [4.3, 6.1, 7.2, 8.2, 9.4, 10.9, 12.7, 15.3, 21.9] |  | A[222] |  |  |  |  |  | Gamma globulin [Mass/volume] in Serum or Plasma |
+| 5965 | hb(nla) | g/l | g/l | 1062 | 149 | 100% | name+unit+values | 0 | [110, 115, 118, 121, 124, 127, 130, 135, 140] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
+| 5966 | hdl/kol.(ilmanpaastoa) | % | % | 104 | 102 | 100% | name+unit+values | 0 | [23, 26, 28, 30, 33, 35, 37, 40, 46] |  | N[104] |  |  |  |  |  | Cholesterol in HDL/Cholesterol.total [Ratio] in Serum or Plasma |
+| 5967 | igekissa | u/ml | u/ml | 229 | 217 | 89% | name+unit+values | 0 | [0.18, 0.32, 0.64, 1.04, 1.7, 2.6, 4.4, 8.9, 17] |  | H[145] |  |  |  |  |  | Cat dander IgE Ab [Units/volume] in Serum |
+| 5968 | kissa | u/ml | u/ml | 151 | 147 | 18% | name+unit+values | 0.66 | [0.41, 0.77, 1.3, 1.6, 2.2, 3.9, 6.5, 9.5, 20] |  | A[139] |  |  |  |  |  | Cat dander IgE Ab [Units/volume] in Serum |
+| 5969 | kissa |  |  | 638 | 608 | 77% | name+values | 77.27 | [0.16, 0.44, 0.8, 1.2, 2.1, 3, 4.8, 6.8, 15] | AF[,0.35] AM[,0.35] | N[11];A[135] | ABOVE 2%, BELOW 75% |  |  |  |  | Cat dander IgE Ab [Units/volume] in Serum |
+| 5970 | kissae | u/ml | u/ml | 216 | 197 | 69% | name+unit+values | 0 | [0, 0, 0.03, 0.13, 0.26, 0.7, 1.3, 2.58, 8.1] | AF[,0.35] | A[105] |  |  |  |  |  | Cat dander IgE Ab [Units/volume] in Serum |
+| 5971 | l-baso(a) | % | % | 142479 | 38369 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 1, 1, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[8727];A[5710];H[4751] |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood |
+| 5972 | l-baso(a) |  |  | 496 | 393 | 0% | name | 100 |  | AF[0,1] AM[0,1] |  |  |  |  | Leukocyte |  | Basophils/100 leukocytes in Blood |
+| 5973 | l-eos(a) | % | % | 142543 | 38375 | 100% | name+unit+values | 0 | [0, 1, 2, 2, 2, 3, 4, 4, 6] | AF[1,6] AM[1,6] MF[0,6] MM[0,6] | N[7867];A[14038];L[9616];H[6780] |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
+| 5974 | l-eos(a) |  |  | 495 | 392 | 0% | name | 100 |  | AF[1,6] AM[1,6] |  |  |  |  | Leukocyte |  | Eosinophils/100 leukocytes in Blood |
+| 5975 | l-mono(a) | % | % | 680666 | 85641 | 99% | name+unit+values | 0 | [6, 7, 8, 8, 9, 10, 11, 12, 13] | AF[1,11] AM[1,11] MF[4,9] MM[4,9] | N[243017];A[68175];L[1401];H[94283] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
+| 5976 | l-mono(a) |  |  | 3490 | 1314 | 1% | name | 100 |  | AF[1,11] AM[1,11] MM[4,9] | N[1062];A[19];H[11] |  |  |  | Leukocyte |  | Monocytes/100 leukocytes in Blood |
+| 5977 | lmono(a) | % | % | 256 | 118 | 100% | name+unit+values | 0 | [5, 7, 7, 8, 9, 9, 10, 12, 14] |  | N[195] |  |  |  |  |  | Monocytes/100 leukocytes in Blood |
+| 5978 | no/an |  |  | 164 | 52 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 5979 | p-apob/a1 |  |  | 122 | 119 | 100% | name+values | 0.82 | [0.35, 0.4, 0.43, 0.46, 0.5, 0.54, 0.59, 0.66, 0.71] |  | N[6];A[19] |  |  |  | Plasma |  | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma |
+| 5980 | pot.syönyt(pvm,klo) |  |  | 183 | 59 | 100% | name | 79.23 |  |  |  |  |  |  |  |  |  |
+| 5981 | pt-hemodialyysinteho(daugirdas) |  |  | 117 | 13 | 100% | name | 23.08 |  |  |  |  |  |  | Patient |  | Dialysis adequacy Kt/V |
+| 5982 | pt-näysaap |  |  | 6879 | 1553 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 5983 | pt-rinoman |  |  | 283 | 281 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Nasal airway resistance by Rhinomanometry |
+| 5984 | ro52(ssa) |  |  | 2384 | 2060 | 100% | name | 100 |  |  | A[64] | POS 8%, NEG 86% |  |  |  |  | SSA-52 (Ro52) Ab [Presence] in Serum |
+| 5985 | s-apob/a1 |  | ratio | 2607 | 2051 | 100% | name+unit+values | 0.08 | [0.39, 0.44, 0.5, 0.55, 0.6, 0.65, 0.71, 0.79, 0.92] | AF[,0.6] | H[957] |  |  |  | Serum |  | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma |
+| 5986 | s-gad65ab |  |  | 142 | 133 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Glutamate decarboxylase 65 Ab [Units/volume] in Serum |
+| 5987 | s-gamma | g/l | g/l | 33588 | 14956 | 100% | name+unit+values | 0 | [4.6, 6.3, 7.5, 8.5, 9.5, 10.4, 11.7, 13.5, 17.2] | AF[7.5,15.1] AM[7.5,15.1] MF[7.5,15.1] | N[8817];A[6595];L[5147];H[2586] |  |  |  | Serum |  | Gamma globulin [Mass/volume] in Serum or Plasma |
+| 5988 | s-healthindex(nhi) |  |  | 267 | 245 | 100% | name+values | 0 | [61, 68, 70, 74, 77, 79, 81, 84, 87] |  |  |  |  |  | Serum |  | Health index [Score] in Serum or Plasma |
+| 5989 | s-jgadab |  |  | 162 | 159 | 95% | name | 100 |  |  |  | BELOW 96% |  |  | Serum |  | Glutamate decarboxylase Ab [Units/volume] in Serum |
+| 5990 | s-kissae | u/ml | u/ml | 2265 | 2140 | 62% | name+unit+values | 0 | [0, 0.01, 0.03, 0.08, 0.27, 0.71, 1.7, 4.22, 13.2] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[213];A[701];H[382] |  |  |  | Serum |  | Cat dander IgE Ab [Units/volume] in Serum |
+| 5991 | s-kissae |  |  | 1410 | 1311 | 38% | name+values | 80.92 | [0.01, 0.02, 0.08, 0.41, 0.92, 1.77, 3.28, 7.07, 18.4] | AF[0,0.35] AM[0,0.35] MF[,0.35] MM[,0.35] | N[229];A[94];H[109] | ABOVE 3%, BELOW 43% |  |  | Serum |  | Cat dander IgE Ab [Units/volume] in Serum |
+| 5992 | s-käsmak |  |  | 316 | 117 | 100% | name | 100 |  |  | N[25] |  |  |  | Serum |  |  |
+| 5993 | s-ngab/a1 |  |  | 157 | 154 | 100% | name+values | 1.91 | [0.37, 0.42, 0.48, 0.51, 0.56, 0.61, 0.66, 0.76, 0.92] |  | H[41] |  |  |  | Serum |  | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma |
+| 5994 | tark1(eipaasto) |  |  | 842 | 665 | 100% | name | 100 |  |  |  |  |  |  |  |  | General health panel |
+| 5995 | tark2(paasto) |  |  | 1510 | 1417 | 100% | name | 100 |  |  |  |  |  |  |  |  | General health panel |
+| 5996 | tark2b(eipaasto) |  |  | 12862 | 11903 | 100% | name | 100 |  |  |  |  |  |  |  |  | General health panel |
+| 5997 | tark4(paasto) |  |  | 192 | 160 | 100% | name | 100 |  |  |  |  |  |  |  |  | General health panel |
+| 5998 | ts-ngssca1 |  |  | 457 | 447 | 100% | name | 100 |  |  | A[20] |  |  |  | Tissue |  | Cancer gene mutation panel - Tissue by Sequencing |
+| 5999 | ts-ngsshs1 |  |  | 190 | 169 | 100% | name | 100 |  |  | N[152] |  |  |  | Tissue |  | Oncology hotspot gene mutation panel - Tissue by Sequencing |
+| 6000 | tth-pakettia(ilmanpaastoa) |  |  | 1845 | 1753 | 100% | name | 100 |  |  |  |  |  |  |  |  | General health panel |
+| 6001 | u-ds4a |  |  | 461 | 437 | 100% | name | 100 |  |  |  | NEG 2% |  |  | Urine |  | Drugs of abuse 4 panel - Urine by Screen method |
+| 6002 | u-ds5 |  |  | 133 | 128 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Drugs of abuse 5 panel - Urine by Screen method |
+| 6003 | u-ds5b |  |  | 1156 | 1103 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Urine |  | Drugs of abuse 5 panel - Urine by Screen method |
+| 6004 | u-ds6 |  |  | 387 | 356 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Drugs of abuse 6 panel - Urine by Screen method |
+| 6005 | u-ds6a |  |  | 1325 | 1235 | 100% | name | 100 |  |  |  | NEG 3% |  |  | Urine |  | Drugs of abuse 6 panel - Urine by Screen method |
+| 6006 | u-käsma |  |  | 954 | 496 | 100% | name | 100 |  |  | N[252] |  |  |  | Urine |  |  |
+| 6007 | uristix(nla) |  |  | 1053 | 137 | 100% | name | 100 |  |  |  | NEG 86% |  |  |  |  | Urinalysis macro (dipstick) panel - Urine |
+| 6008 | väsymyslaaja |  |  | 780 | 761 | 100% | name | 100 |  |  |  |  |  |  |  |  | Fatigue workup panel |
 

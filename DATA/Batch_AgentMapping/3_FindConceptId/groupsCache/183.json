@@ -1,0 +1,430 @@
+{
+  "rows": [
+    {
+      "row_id": 7896,
+      "omop_concept_id": "3011298",
+      "omop_concept_name": "Bacteria identified in Specimen by Anaerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Specimen bcs leading hyphen with no specimen prefix ; by Anaerobe culture bcs anaerobi and viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7897,
+      "omop_concept_id": "3037167",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs bakteeri,värjäys denotes bacterial stain microscopy ; in Specimen bcs leading hyphen with no specimen prefix ; by Gram stain bcs värjäys indicates staining and Gram stain is standard for bacterial staining in Finland though not literally spelled out",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024226",
+          "reason": "Gram is not literally stated in TEST_NAME, though Other stain is less accurate for routine bacterial staining"
+        }
+      ]
+    },
+    {
+      "row_id": 7898,
+      "omop_concept_id": "3037167",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs baktvr and LongName -Bakteeri, värjäys ; in Specimen bcs leading hyphen with no specimen prefix ; by Gram stain bcs vr (värjäys) denotes bacterial staining and Gram stain is standard though not literally spelled out",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024226",
+          "reason": "Gram is not literally stated in TEST_NAME or LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 7899,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME -sieni,värjäys denotes fungal staining microscopy in an unspecified specimen, but no fungus or fungal-stain concept (such as KOH preparation or Calcofluor white stain) is present in the candidate list; Microscopic observation [Identifier] in Specimen by Other stain omits the fungal analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7900,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME -sienvr and LongName -Sieni, värjäys denote fungal staining microscopy in an unspecified specimen, but no fungus or fungal-stain concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7901,
+      "omop_concept_id": "3005702",
+      "omop_concept_name": "Mycobacterium sp identified in Specimen by Organism specific culture",
+      "reasoning": "Mycobacterium sp identified bcs tuberkuloosibakteeri in TEST_NAME ; in Specimen bcs leading hyphen with no specimen prefix ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36659777",
+          "reason": "Truncated parenthetical (sisältääainamyös likely states that it always also includes staining, making it a stain and culture panel"
+        }
+      ]
+    },
+    {
+      "row_id": 7902,
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tuberkuloosibakteeri,värjäysjaviljely in TEST_NAME ; Specimen bcs leading hyphen with no specimen prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7903,
+      "omop_concept_id": "3023601",
+      "omop_concept_name": "Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Vancomycin resistant enterococcus bcs vre and LongName Enterokokki, vankomysiiniresistentti ; [Presence] bcs screening for a specific resistant organism with NEG 12% and N/A flags ; in Specimen bcs leading hyphen with no specimen prefix ; by Organism specific culture bcs vi and viljely in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7904,
+      "omop_concept_id": "3033336",
+      "omop_concept_name": "Microscopic observation [Identifier] in Peritoneal fluid by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs baktvr and analyte_meaning Bakteeri, värjäys ; in Peritoneal fluid bcs as- prefix meaning Ascitic fluid ; by Gram stain bcs vr (värjäys) for bacteria implies Gram stain though not literally stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7905,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Blood bcs b- prefix ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7906,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Blood bcs b- prefix and veriviljely ; by Culture bcs veriviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7907,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs bakt and LongName Bakteeri ; in Blood bcs b- prefix ; by Culture bcs jvi and LongName jatkoviljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7908,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7909,
+      "omop_concept_id": "3002619",
+      "omop_concept_name": "Bacteria identified in Specimen by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by Culture bcs viljely in TEST_NAME (seulontajaviljely also mentions screening)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042736",
+          "reason": "seulonta (screening) could imply a presence screen rather than full culture identification, though viljely indicates culture"
+        }
+      ]
+    },
+    {
+      "row_id": 7910,
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakteeri in TEST_NAME ; [Presence] bcs seulonta (screening), N[187] flags, and NEG 53% ; in Urine bcs virtsasta in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7911,
+      "omop_concept_id": "3037167",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs bakteeri,värjäys ; in Specimen bcs no specimen stated in TEST_NAME ; by Gram stain bcs värjäys for bacteria implies Gram stain in Finnish practice though not literally stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024226",
+          "reason": "Gram is not literally stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 7912,
+      "omop_concept_id": "3001886",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cerebral spinal fluid by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs bakteeri,värjäys ; in Cerebral spinal fluid bcs likvorista in TEST_NAME ; by Gram stain bcs värjäys for bacteria in CSF implies Gram stain though not literally stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7913,
+      "omop_concept_id": "3037167",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs baktvr and analyte_meaning Bakteeri, värjäys ; in Specimen bcs no specimen stated in TEST_NAME ; by Gram stain bcs vr (värjäys) for bacteria implies Gram stain though not literally stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024226",
+          "reason": "Gram is not literally stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 7914,
+      "omop_concept_id": "3002516",
+      "omop_concept_name": "Microscopic observation [Identifier] in Sputum by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs baktvr and analyte_meaning Bakteeri, värjäys ; in Sputum bcs ex- prefix meaning Expectorate (sputum) ; by Gram stain bcs vr (värjäys) for bacteria implies Gram stain though not literally stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7915,
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tuberkuloosibakteeri,värjäysjaviljely in TEST_NAME ; Specimen bcs no sputum-specific stain+culture panel candidate is available though ex- states Expectorate (sputum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027544",
+          "reason": "Matches Sputum specimen (ex-) if results are reported as culture identification, though it omits the stain"
+        },
+        {
+          "omop_concept_id": "3011588",
+          "reason": "Matches Sputum specimen (ex-) for the acid fast stain part, though it omits the culture"
+        }
+      ]
+    },
+    {
+      "row_id": 7916,
+      "omop_concept_id": "3025941",
+      "omop_concept_name": "Bacteria identified in Stool by Culture",
+      "reasoning": "Bacteria identified bcs bakt and analyte_meaning Bakteeri ; in Stool bcs f- prefix meaning Feces ; by Culture bcs jvi and analyte_meaning jatkoviljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7917,
+      "omop_concept_id": "3000855",
+      "omop_concept_name": "Microscopic observation [Identifier] in Vaginal fluid by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs bakteeri,värjäys ; in Vaginal fluid bcs fl- prefix meaning Vaginal discharge ; by Gram stain bcs värjäys for bacteria implies Gram stain though not literally stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036272",
+          "reason": "Genital fluid is a broader specimen term, though fl- specifically denotes vaginal discharge"
+        }
+      ]
+    },
+    {
+      "row_id": 7918,
+      "omop_concept_id": "3000855",
+      "omop_concept_name": "Microscopic observation [Identifier] in Vaginal fluid by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs bakteeri,värjäys ; in Vaginal fluid bcs fl- prefix meaning Vaginal discharge ; by Gram stain bcs värjäys for bacteria implies Gram stain though not literally stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7919,
+      "omop_concept_id": "3000855",
+      "omop_concept_name": "Microscopic observation [Identifier] in Vaginal fluid by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs bakteerivärjäys ; in Vaginal fluid bcs fl- prefix meaning Vaginal discharge ; by Gram stain bcs värjäys for bacteria implies Gram stain though not literally stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7920,
+      "omop_concept_id": "3000855",
+      "omop_concept_name": "Microscopic observation [Identifier] in Vaginal fluid by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs baktvr and LongName Fl-Bakteeri, värjäys ; in Vaginal fluid bcs fl- prefix meaning Vaginal discharge ; by Gram stain bcs vr (värjäys) for bacteria implies Gram stain though not literally stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7921,
+      "omop_concept_id": "3001886",
+      "omop_concept_name": "Microscopic observation [Identifier] in Cerebral spinal fluid by Gram stain",
+      "reasoning": "Microscopic observation [Identifier] bcs baktvr and LongName Li-Bakteeri, värjäys ; in Cerebral spinal fluid bcs li- prefix ; by Gram stain bcs vr (värjäys) for bacteria implies Gram stain though not literally stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7922,
+      "omop_concept_id": "3032566",
+      "omop_concept_name": "Bacteria [Presence] in Pleural fluid by Light microscopy",
+      "reasoning": "Bacteria bcs bakt and analyte_meaning Bakteeri ; [Presence] bcs pos_neg_p NEG 95% ; in Pleural fluid bcs pf- prefix ; by Light microscopy bcs vr (värjäys, stained microscopy)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3005384",
+          "reason": "Matches Gram stain microscopy of pleural fluid, though NEG 95% supports a [Presence] scale"
+        }
+      ]
+    },
+    {
+      "row_id": 7923,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME sieni,värjäys denotes fungal staining microscopy in an unspecified specimen, but no fungus or fungal-stain concept is present in the candidate list; Microscopic observation [Identifier] in Specimen by Other stain omits the fungal analyte",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7924,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME sienvr and analyte_meaning -Sieni, värjäys denote fungal staining microscopy in an unspecified specimen, but no fungus or fungal-stain concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7925,
+      "omop_concept_id": "3031505",
+      "omop_concept_name": "Bacteria [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Bacteria bcs bakteeri in TEST_NAME ; [Presence] bcs pos_neg_p NEG 87% ; in Synovial fluid bcs sy- prefix ; by Light microscopy bcs värjäys (stained microscopy)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002389",
+          "reason": "Matches Gram stain microscopy of synovial fluid, though NEG 87% supports a [Presence] scale"
+        }
+      ]
+    },
+    {
+      "row_id": 7926,
+      "omop_concept_id": "3031505",
+      "omop_concept_name": "Bacteria [Presence] in Synovial fluid by Light microscopy",
+      "reasoning": "Bacteria bcs bakt and analyte_meaning Bakteeri ; [Presence] bcs pos_neg_p NEG 87% ; in Synovial fluid bcs sy- prefix ; by Light microscopy bcs vr (värjäys, stained microscopy)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002389",
+          "reason": "Matches Gram stain microscopy of synovial fluid, though NEG 87% supports a [Presence] scale"
+        }
+      ]
+    },
+    {
+      "row_id": 7927,
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tuberkuloosibakteeri,värjäysjaviljely in TEST_NAME ; Specimen bcs muunäyte (other specimen)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7928,
+      "omop_concept_id": "36659777",
+      "omop_concept_name": "Mycobacterial stain and culture panel - Specimen",
+      "reasoning": "Mycobacterial stain and culture panel bcs tuberkuloosibakteeri,värjäysjaviljely in TEST_NAME ; Specimen bcs no sputum-specific stain+culture panel candidate is available though ysköksestä specifies Sputum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027544",
+          "reason": "Matches Sputum specimen (ysköksestä) for culture identification, though it omits the stain"
+        },
+        {
+          "omop_concept_id": "3011588",
+          "reason": "Matches Sputum specimen (ysköksestä) for acid fast stain, though it omits the culture"
+        }
+      ]
+    },
+    {
+      "row_id": 7929,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt and LongName Bakteeri ; in Urine bcs u- prefix ; by Culture bcs alv and LongName aluslasiviljely (dipslide culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7930,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs u- prefix ; by Culture bcs erikoisviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7931,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs u- prefix ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7932,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs u- prefix ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7933,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt and LongName Bakteeri ; in Urine bcs u- prefix ; by Culture bcs evi and LongName erikoisviljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7934,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt and LongName Bakteeri ; in Urine bcs u- prefix ; by Culture bcs jvi and LongName jatkoviljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7935,
+      "omop_concept_id": "3023601",
+      "omop_concept_name": "Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Vancomycin resistant enterococcus bcs vankomysiiniresistenttienterokokki in TEST_NAME ; [Presence] bcs targeted resistance organism screen with NEG 44% ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7936,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs virtsan in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7937,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs virtsan in TEST_NAME ; by Culture bcs viljely,erikoisviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7938,
+      "omop_concept_id": "3023601",
+      "omop_concept_name": "Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Vancomycin resistant enterococcus bcs vre and analyte_meaning Enterokokki, vankomysiiniresistentti ; [Presence] bcs targeted resistance organism screen ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs vi and analyte_meaning viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7939,
+      "omop_concept_id": "3023419",
+      "omop_concept_name": "Bacteria identified in Sputum by Culture",
+      "reasoning": "Bacteria identified bcs kolonisaatioviljely (bacterial colonization culture) ; in Sputum bcs ysköksen in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025099",
+          "reason": "by Respiratory culture is plausible for sputum colonization screening, though TEST_NAME does not specify respiratory culture method"
+        }
+      ]
+    }
+  ],
+  "reflection": "Mapped 40 of 44 rows in group 183, covering bacterial cultures (Blood, Urine, Sputum, Stool, Specimen, Anaerobe), VRE cultures, mycobacterial stain/culture tests, and bacterial stain microscopy across Specimen, CSF, Ascitic/Peritoneal fluid, Vaginal fluid, Sputum, Pleural fluid, and Synovial fluid. Four fungal stain rows (`7899`, `7900`, `7923`, `7924`) were left unmapped because the earlier guess `Microscopic observation [Identifier] in Specimen by Fungal stain` does not correspond to a LOINC concept and the candidate pool lacked any fungus-specific microscopy concept (such as KOH preparation or calcofluor white stain in Specimen). For `7915` (`ex-tuberkuloosibakteeri,värjäysjaviljely`) and `7928` (`tuberkuloosibakteeri,värjäysjaviljely,ysköksestä`), no sputum-specific mycobacterial stain-and-culture panel was in the candidate list, so they were mapped to the specimen-level panel `36659777` with sputum culture/stain concepts noted as alternatives. Finally, `pos_neg_p` >= 80% (`NEG 95%` in `7922` and `NEG 87%` in `7925`–`7926`) directly settled `[Presence]` vs `[Identifier]` for pleural and synovial fluid microscopy."
+}

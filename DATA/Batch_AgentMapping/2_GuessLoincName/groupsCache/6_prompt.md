@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,55 +158,57 @@ Here is group 6 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 179 | -unäkö-n |  |  | 789 | 675 | 100% | name | 100 |  |  | N[364] |  |  |  |  |  |
-| 180 | as-unäkö-o |  |  | 1894 | 1014 | 100% | name | 100 |  |  | N[626] |  | As-Ulkonäkö (kval) |  | Ascitic fluid | Qualitative test (also semi-quantitative) |
-| 181 | b-nakkrea |  |  | 501 | 341 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 182 | bm-lmark-h |  |  | 584 | 459 | 100% | name | 100 |  |  | N[256] |  |  |  | Bone marrow |  |
-| 183 | digiekgmak |  |  | 1216 | 837 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 184 | ekg |  |  | 2586 | 1456 | 100% | name+values | 94.74 | [4062000, 7092000, 9092000, 11110000, 14010000, 16090000, 20050000, 23120000, 27110000] |  | N[1140] |  |  |  |  |  |
-| 185 | hoiekg |  |  | 747 | 626 | 100% | name | 100 |  |  |  | POS 3% |  |  |  |  |
-| 186 | jäku |  |  | 849 | 836 | 100% | name | 100 |  |  | N[680] |  |  |  |  |  |
-| 187 | laktpika | mmol/l | mmol/l | 1191 | 889 | 99% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1.1, 1.3, 1.5, 1.8, 2.2, 3] | AM[0.6,2.4] | A[280] |  |  |  |  |  |
-| 188 | li-lmark-h |  |  | 675 | 301 | 100% | name | 100 |  |  | N[268] |  |  |  | Cerebrospinal fluid |  |
-| 189 | li-unäkö-n |  |  | 7696 | 4807 | 100% | name | 100 |  |  | N[2436] |  |  |  | Cerebrospinal fluid |  |
-| 190 | li-unäkö-o |  |  | 9608 | 6075 | 100% | name | 100 |  |  | N[2294] |  | Li-Ulkonäkö (kval) |  | Cerebrospinal fluid | Qualitative test (also semi-quantitative) |
-| 191 | lääkmää |  |  | 1015 | 286 | 67% | name | 100 |  |  |  |  |  |  |  |  |
-| 192 | maksa-1-is | u/l | u/l | 1048 | 923 | 94% | name+unit+values | 0 | [35, 46, 53, 61, 70, 78, 89, 109, 158] | AF[,68] AM[,67] | A[547] |  |  |  |  | Isoenzymes |
-| 193 | maksa-2-is | u/l | u/l | 1051 | 927 | 94% | name+unit+values | 0 | [4, 5, 6, 7, 9, 12, 18, 28, 56] | AF[,12] AM[,12] | A[432] |  |  |  |  | Isoenzymes |
-| 194 | mb-k-veka | mmol/l | mmol/l | 2503 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 195 | mb-na-veka | mmol/l | mmol/l | 2502 | 51 | 96% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 196 | p-k-veka | mmol/l | mmol/l | 22018 | 7621 | 96% | name+unit+values | 0 | [3.5, 3.7, 3.8, 4, 4.1, 4.2, 4.3, 4.5, 4.8] | AF[3.3,4.8] AM[3.3,4.8] MF[3.3,4.8] MM[3.3,4.8] | A[3153] |  |  |  | Plasma |  |
-| 197 | p-k-veka |  |  | 968 | 809 | 4% | name+values | 88.12 | [3.5, 3.8, 3.8, 3.9, 4, 4.1, 4.3, 4.5, 4.7] | AF[3.3,4.8] AM[3.3,4.8] | A[10] |  |  |  | Plasma |  |
-| 198 | p-k. | mmol/l | mmol/l | 1513 | 743 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.6] | AF[3.3,4.9] | A[87] |  |  |  | Plasma |  |
-| 199 | p-k: | mmol/l | mmol/l | 625 | 280 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.9, 4, 4.1, 4.3, 4.5, 4.6, 4.9] |  | A[85] |  |  |  | Plasma |  |
-| 200 | p-lakveka | mmol/l | mmol/l | 1581 | 550 | 98% | name+unit+values | 0 | [0.9, 1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.1, 2.8] |  | A[290] |  |  |  | Plasma |  |
-| 201 | p-na-veka | mmol/l | mmol/l | 22020 | 7618 | 96% | name+unit+values | 0 | [133, 136, 137, 138, 139, 140, 141, 142, 144] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | A[7174] |  |  |  | Plasma |  |
-| 202 | p-na-veka |  |  | 964 | 808 | 4% | name+values | 87.97 | [132, 136, 138, 139, 140, 141, 142, 142, 144] | AF[137,144] AM[137,144] MM[137,144] | A[35] |  |  |  | Plasma |  |
-| 203 | pf-unäkö-o |  |  | 5106 | 3352 | 100% | name | 100 |  |  | N[1675] |  | Pf-Ulkonäkö (kval) |  | Pleural fluid | Qualitative test (also semi-quantitative) |
-| 204 | pika-ekg |  |  | 954 | 652 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 205 | pt-ekg |  |  | 14773 | 6114 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 206 | pt-tk-ekg |  |  | 522 | 354 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 207 | pt-tko-ekg |  |  | 1342 | 726 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 208 | rakkoaika | h | h | 61377 | 21514 | 97% | name+unit+values | 0.55 | [2, 3, 4, 4, 4, 5, 6, 7, 8] |  | N[3627] |  |  |  |  |  |
-| 209 | rakkoaika |  |  | 1603 | 1319 | 3% | name | 98.07 |  |  | N[8] | ABOVE <1% |  |  |  |  |
-| 210 | ras.aika |  |  | 28318 | 7898 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 211 | s-maksaab |  |  | 1129 | 712 | 100% | name | 100 |  |  | N[171] | NEG <1% |  |  | Serum |  |
-| 212 | s-makspak |  |  | 778 | 587 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 213 | s-pakkas |  |  | 1479 | 749 | 100% | name | 100 |  |  | N[386] |  |  |  | Serum |  |
-| 214 | s-pakkask |  |  | 1070 | 147 | 100% | name | 100 |  |  | N[113] |  |  |  | Serum |  |
-| 215 | s-pakkasl |  |  | 927 | 241 | 100% | name | 100 |  |  | N[124] |  |  |  | Serum |  |
-| 216 | s-pakkasn |  |  | 563 | 204 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 217 | s-tk-äpkl |  |  | 523 | 404 | 100% | name | 100 |  |  | N[100] |  |  |  | Serum |  |
-| 218 | satks,haj |  |  | 1150 | 341 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 219 | sjukhus |  |  | 698 | 230 | 100% | name | 100 |  |  | N[698] |  |  |  |  |  |
-| 220 | sy-unäkö-n |  |  | 923 | 762 | 100% | name | 100 |  |  | N[26] |  |  |  | Synovial fluid |  |
-| 221 | sy-unäkö-o |  |  | 9388 | 5793 | 100% | name | 100 |  |  | N[2719] |  | Sy-Ulkonäkö (kval) |  | Synovial fluid | Qualitative test (also semi-quantitative) |
-| 222 | tark1 |  |  | 1833 | 1538 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 223 | tark2 |  |  | 4298 | 3638 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 224 | tark2b |  |  | 16335 | 14114 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 225 | ts-lmarkfc |  |  | 980 | 776 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 226 | u-sakka |  |  | 2747 | 1892 | 100% | name | 100 |  |  | N[875] |  |  | Sakka | Urine |  |
-| 227 | u-sakka,epit |  |  | 1253 | 611 | 100% | name+values | 71.35 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  |  | NEG 1% |  |  | Urine |  |
-| 228 | u-sakka,eryt | u/field | u/field | 1249 | 652 | 91% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 3, 7] | AF[0,2] AM[0,2] | N[59];H[27] |  |  |  | Urine |  |
-| 229 | u-sakka,leuk | u/field | u/field | 1089 | 623 | 81% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 2, 5, 10] | AF[0,4] AM[0,4] | N[75];H[10] |  |  |  | Urine |  |
+| 218 | cb-glukr | mmol/l | mmol/l | 107 | 96 | 100% | name+unit+values | 0 | [4.4, 4.6, 4.8, 5.1, 5.4, 5.8, 6.2, 6.5, 6.7] |  |  |  |  |  | Capillary blood |  |
+| 219 | fb-gluc | mmol/l | mmol/l | 220 | 27 | 100% | name+unit | 0 |  | AF[3.3,5.6] AM[3.3,5.6] |  |  |  |  | Fasting blood; Foreign body / implant |  |
+| 220 | fp-gluk-2h | mmol/l | mmol/l | 109 | 96 | 71% | name+unit+values | 0 | [4.3, 5.4, 5.7, 6.2, 6.7, 7.5, 8.2, 9.1, 10.8] |  | A[37] |  |  |  | Fasting plasma |  |
+| 221 | fp-gluk/0 | mmol/l | mmol/l | 296 | 265 | 87% | name+unit+values | 0 | [4.5, 4.7, 4.9, 5.2, 5.5, 5.9, 6.2, 6.5, 6.9] |  | N[131];A[15] |  |  |  | Fasting plasma |  |
+| 222 | fp-gluk0 | mmol/l | mmol/l | 1777 | 1283 | 91% | name+unit+values | 0 | [4.6, 4.7, 4.9, 5, 5.2, 5.4, 5.7, 6, 6.5] | AF[4,6] AM[4,6] | N[14];A[174] |  |  |  | Fasting plasma |  |
+| 223 | fp-gluk0 |  |  | 179 | 163 | 9% | name+values | 2.23 | [5, 5.6, 6, 6.2, 6.3, 6.5, 6.7, 6.8, 7.1] | AF[4,6] AM[4,6] | A[112] |  |  |  | Fasting plasma |  |
+| 224 | fp-glukr0 | mmol/l | mmol/l | 173 | 153 | 89% | name+unit+values | 0 | [4.6, 4.9, 5.2, 5.5, 5.9, 6.1, 6.4, 6.6, 7.1] |  |  |  |  |  | Fasting plasma |  |
+| 225 | fp-glukr0h | mmol/l | mmol/l | 961 | 889 | 97% | name+unit+values | 0 | [5.4, 5.7, 5.9, 6, 6.2, 6.3, 6.5, 6.8, 7.2] |  | N[13];A[7];H[35] |  |  |  | Fasting plasma |  |
+| 226 | gluk0 | mmol/l | mmol/l | 143 | 100 | 93% | name+unit+values | 0 | [4.6, 4.8, 5, 5, 5.2, 5.5, 5.8, 6.2, 6.7] |  |  |  |  |  |  |  |
+| 227 | gluk1h | mmol/l | mmol/l | 282 | 200 | 100% | name+unit+values | 0 | [5.4, 6.3, 6.9, 7.4, 7.9, 8.7, 9.1, 9.7, 11.4] | AF[0,9.9] | N[123];H[20] |  |  |  |  |  |
+| 228 | gluk2h | mmol/l | mmol/l | 280 | 199 | 98% | name+unit+values | 0 | [4.5, 5.3, 5.7, 6.1, 6.6, 7, 7.4, 8.2, 9.4] | AF[0,8.5] | N[126];H[15] |  |  |  |  |  |
+| 229 | glukr-0 | mmol/l | mmol/l | 144 | 113 | 100% | name+unit+values | 0 | [4.8, 5.2, 5.5, 5.6, 5.9, 6.2, 6.4, 6.6, 7.2] |  |  |  |  |  |  |  |
+| 230 | glukr-1h | mmol/l | mmol/l | 125 | 98 | 100% | name+unit+values | 0 | [6.7, 7.1, 7.9, 8.7, 9.2, 10.2, 11.4, 12.7, 14.5] |  |  |  |  |  |  |  |
+| 231 | glukr-2h | mmol/l | mmol/l | 144 | 113 | 100% | name+unit+values | 0 | [5.3, 5.8, 6.3, 6.9, 7.5, 8.2, 8.8, 10.2, 11.7] |  |  |  |  |  |  |  |
+| 232 | glukr0 | mmol/l | mmol/l | 204 | 127 | 100% | name+unit+values | 0 | [4.5, 4.8, 4.9, 5.1, 5.2, 5.5, 5.8, 6.3, 6.9] |  | A[52] |  |  |  |  |  |
+| 233 | glukr0-n | mmol/l | mmol/l | 618 | 413 | 100% | name+unit+values | 0 | [4.7, 4.9, 5.1, 5.3, 5.6, 5.8, 6, 6.3, 6.7] |  | A[184] |  |  |  |  |  |
+| 234 | glukr1h | mmol/l | mmol/l | 381 | 218 | 100% | name+unit+values | 0 | [5.7, 6.2, 6.9, 7.4, 7.9, 8.3, 8.8, 9.4, 10.3] |  | A[10] |  |  |  |  |  |
+| 235 | glukr2h | mmol/l | mmol/l | 780 | 506 | 100% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.2, 6.6, 7, 7.5, 8.2, 9.8] |  | A[205] |  |  |  |  |  |
+| 236 | glukras120 | mmol/l | mmol/l | 153 | 119 | 100% | name+unit+values | 0 | [5.1, 5.5, 5.7, 6.1, 6.5, 7, 7.6, 8.1, 9.2] |  |  |  |  |  |  |  |
+| 237 | p-glu/0 | mmol/l | mmol/l | 1832 | 1314 | 99% | name+unit+values | 0 | [4.4, 4.6, 4.9, 5.1, 5.3, 5.6, 5.9, 6.2, 6.7] | AF[,5.3] AM[,6.1] | N[337];A[440] |  |  |  | Plasma |  |
+| 238 | p-glu/1h | mmol/l | mmol/l | 684 | 451 | 98% | name+unit+values | 0 | [5.2, 5.9, 6.4, 7, 7.4, 7.8, 8.3, 8.8, 9.7] | AF[,10] | N[184];A[57] |  |  |  | Plasma |  |
+| 239 | p-glu/2h | mmol/l | mmol/l | 1814 | 1307 | 98% | name+unit+values | 0 | [4.5, 5.1, 5.5, 5.9, 6.39, 6.9, 7.7, 8.86, 11] | AF[,8.6] AM[,7.8] | N[328];A[456] |  |  |  | Plasma |  |
+| 240 | p-glu/30m | mmol/l | mmol/l | 228 | 213 | 100% | name+unit+values | 0 | [6.53, 7.13, 7.55, 7.98, 8.36, 8.71, 9.23, 9.84, 10.96] |  |  |  |  |  | Plasma |  |
+| 241 | p-gluc | mmol/l | mmol/l | 904 | 448 | 38% | name+unit+values | 0 | [5.7, 6.1, 6.5, 6.9, 7.2, 7.6, 8.2, 8.9, 10.5] | AF[4,6] AM[4,6] | N[162];A[742] |  |  |  | Plasma |  |
+| 242 | p-gluc |  |  | 1464 | 464 | 62% | name | 100 |  | AF[4,6] AM[4,6] | N[142];A[1322] |  |  |  | Plasma |  |
+| 243 | p-gluk-1h | mmol/l | mmol/l | 404 | 263 | 71% | name+unit+values | 0 | [5.6, 6.2, 6.8, 7.2, 7.6, 8.1, 8.5, 9, 9.9] |  | A[114] |  |  |  | Plasma |  |
+| 244 | p-gluk-1h |  |  | 165 | 93 | 29% | name+values | 6.06 | [5.8, 6.5, 7, 7.5, 7.8, 8.1, 8.5, 9, 10.1] |  |  |  |  |  | Plasma |  |
+| 245 | p-gluk-2h | mmol/l | mmol/l | 888 | 652 | 77% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.2, 6.5, 7.1, 7.7, 8.5, 10] | AF[,7.8] AM[,7.8] | N[16];A[200];H[6] |  |  |  | Plasma |  |
+| 246 | p-gluk-2h |  |  | 259 | 159 | 23% | name+values | 13.13 | [4.8, 5.4, 5.8, 6.2, 6.5, 6.9, 7.2, 7.8, 8.9] |  |  |  |  |  | Plasma |  |
+| 247 | p-gluk. | mmol/l | mmol/l | 752 | 269 | 92% | name+unit+values | 0 | [4.6, 4.9, 5.2, 5.6, 5.9, 6.4, 6.8, 7.4, 8.6] |  |  |  |  |  | Plasma |  |
+| 248 | p-gluk/2h | mmol/l | mmol/l | 204 | 186 | 92% | name+unit+values | 0 | [4.6, 5.2, 5.5, 6, 6.5, 7.1, 7.9, 9.7, 11.9] |  | N[50];A[14] |  |  |  | Plasma |  |
+| 249 | p-gluk0 | mmol/l | mmol/l | 205 | 181 | 60% | name+unit+values | 0 | [4.7, 5, 5.2, 5.3, 5.5, 5.7, 5.8, 6, 6.4] | AF[4,6] | A[14] |  |  |  | Plasma |  |
+| 250 | p-gluk0 |  |  | 136 | 112 | 40% | name+values | 5.15 | [4.9, 5.3, 6, 6.1, 6.2, 6.4, 6.7, 6.9, 7.2] |  | A[70] |  |  |  | Plasma |  |
+| 251 | p-gluk120 | mmol/l | mmol/l | 1796 | 1221 | 96% | name+unit+values | 0 | [4.8, 5.3, 5.7, 6.1, 6.5, 7, 7.6, 8.4, 10] |  | N[30] |  |  |  | Plasma |  |
+| 252 | p-gluk1h | mmol/l | mmol/l | 181 | 129 | 83% | name+unit+values | 0 | [5.5, 5.9, 6.6, 7.3, 7.7, 8.4, 9.4, 10.7, 12.6] | AF[0,11.1] | N[87];H[9] |  |  |  | Plasma |  |
+| 253 | p-gluk2h | mmol/l | mmol/l | 261 | 192 | 66% | name+unit+values | 0 | [4.6, 5, 5.7, 6, 6.5, 7, 7.6, 8.4, 10] | AF[0,7.8] AM[0,7.8] | N[129];A[27];H[41] |  |  |  | Plasma |  |
+| 254 | p-gluk2h |  |  | 132 | 112 | 34% | name+values | 0.76 | [5.4, 6, 6.8, 7.1, 7.8, 8.5, 9.1, 10.1, 11.9] |  |  |  |  |  | Plasma |  |
+| 255 | p-gluk60 | mmol/l | mmol/l | 1023 | 649 | 96% | name+unit+values | 0.2 | [5.6, 6.2, 6.7, 7.2, 7.6, 8.1, 8.7, 9.3, 10.2] |  |  |  |  |  | Plasma |  |
+| 256 | p-gluk: | mmol/l | mmol/l | 627 | 281 | 100% | name+unit+values | 0 | [5.4, 6, 6.3, 6.7, 7.1, 7.7, 8.5, 9.6, 11.8] |  | A[118] |  |  |  | Plasma |  |
+| 257 | p-glukp | mmol/l | mmol/l | 175 | 171 | 100% | name+unit+values | 0.57 | [4.6, 4.9, 5.2, 5.5, 5.9, 6.4, 6.8, 7.6, 13.1] |  | H[78] |  |  |  | Plasma |  |
+| 258 | p-glukr0h | mmol/l | mmol/l | 535 | 344 | 100% | name+unit+values | 0 | [4.5, 4.7, 4.9, 5, 5.1, 5.3, 5.4, 5.7, 6.2] |  |  |  |  |  | Plasma |  |
+| 259 | p-glukr1h | mmol/l | mmol/l | 468 | 283 | 98% | name+unit+values | 0.43 | [5.5, 6.1, 6.7, 7.1, 7.5, 7.9, 8.5, 9.1, 9.9] |  |  |  |  |  | Plasma |  |
+| 260 | p-glukr2h | mmol/l | mmol/l | 1610 | 1289 | 96% | name+unit+values | 0 | [4.6, 5.2, 5.7, 6.1, 6.6, 7.2, 7.9, 9, 10.5] |  | N[8];H[7] |  |  |  | Plasma |  |
+| 261 | pt-gluk,0 |  |  | 130 | 109 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 262 | pt-gluk-1h | mmol/l | mmol/l | 773 | 513 | 99% | name+unit+values | 0 | [5.2, 5.9, 6.4, 6.9, 7.4, 8, 8.6, 9.3, 10.4] |  |  |  |  |  | Patient |  |
+| 263 | pt-gluk-2h | mmol/l | mmol/l | 1500 | 1089 | 91% | name+unit+values | 0 | [4.5, 5, 5.4, 5.8, 6.3, 6.7, 7.4, 8.2, 9.8] |  | A[18] |  |  |  | Patient |  |
+| 264 | pt-gluk-2h |  |  | 156 | 145 | 9% | name+values | 12.18 | [4, 4.7, 5.1, 5.5, 5.9, 6.4, 6.9, 7.6, 9.4] |  |  |  |  |  | Patient |  |
+| 265 | pt-glukr-0 | mmol/l | mmol/l | 296 | 247 | 100% | name+unit+values | 0 | [5.4, 5.6, 5.8, 6, 6.1, 6.3, 6.5, 6.7, 7.2] |  |  |  |  |  | Patient |  |
+| 266 | pt-glukr1p |  |  | 902 | 831 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 267 | pt-glukr1v |  |  | 1247 | 990 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 268 | pt-glukr2h |  |  | 5359 | 3639 | 100% | name | 100 |  |  | N[12] |  |  |  | Patient |  |
+| 269 | pt-glur3-g |  |  | 118 | 57 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 270 | pt-glur3-i |  |  | 118 | 57 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
 

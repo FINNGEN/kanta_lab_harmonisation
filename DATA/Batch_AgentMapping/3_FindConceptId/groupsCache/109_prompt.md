@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,258 +142,323 @@ Here is group 109.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 1.000 | 192,550 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 7,525,580 |
-| 3021614 | Rheumatoid factor [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 3,621,630 |
-| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
-| 3030625 | Rheumatoid factor IgG [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.968 | 37,100 |
-| 648961 | Respiratory pathogens DNA and RNA [Presence] in Respiratory specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.967 | 0 |
-| 3022632 | Rheumatoid factor IgM [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.962 | 53,760 |
-| 646572 | Respiratory pathogens DNA and RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.961 | 0 |
-| 3015688 | Rheumatoid factor [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.942 | 38,810 |
-| 3017762 | Acid phosphatase tartrate resistant [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.940 | 0 |
-| 43055143 | Glucose [Moles/volume] in Blood by Automated test strip | LOINC | TRUE | mmol/L | 0.937 | 14,810 |
-| 1091917 | Rheumatoid factor [Units/volume] in Specimen | LOINC | TRUE | 10*3.[iU]/L | 0.934 | 0 |
-| 3030930 | Rheumatoid factor IgA [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.933 | 43,860 |
-| 3024763 | Rheumatoid factor [Units/volume] in Serum by Nephelometry | LOINC | TRUE | 10*3.[iU]/L | 0.931 | 199,410 |
-| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.931 | 0 |
-| 36660394 | Lipid and glucose panel - Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
-| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.930 | 40,030 |
-| 3003095 | Rheumatoid factor [Units/volume] in Synovial fluid | LOINC | TRUE | 10*3.[iU]/L | 0.923 | 0 |
-| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.920 | 35,200 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.919 | 3,040,140 |
-| 21493881 | Respiratory pathogens DNA and RNA [Identifier] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.915 | 0 |
-| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.914 | 2,453,870 |
-| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.914 | 19,578,100 |
-| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.913 | 2,660 |
-| 3016102 | Rheumatoid factor IgM [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.912 | 58,790 |
-| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
-| 21493195 | Respiratory pathogens DNA and RNA tested for in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.910 | 0 |
-| 3964702 | Creatinine [Moles/volume] in Venous blood | LOINC | TRUE | umol/L | 0.910 | 0 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.909 | 4,817,960 |
-| 3023800 | Rheumatoid factor [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[iU]/L | 0.909 | 3,200 |
-| 648718 | Respiratory pathogens DNA and RNA [Identifier] in Respiratory specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.907 | 0 |
-| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.907 | 880,220 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.906 | 164,060 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.906 | 4,832,210 |
-| 647900 | Respiratory pathogens DNA and RNA [Identifier] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.904 | 0 |
-| 40760809 | Lipid panel with direct LDL - Serum or Plasma | LOINC | TRUE |  | 0.904 | 919,580 |
-| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.902 | 4,910 |
-| 3013894 | Acid phosphatase tartrate resistant [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.902 | 0 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
-| 3010946 | Lipid 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.899 | 483,130 |
-| 3966166 | Staphylococcus aureus DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
-| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
-| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.894 | 6,797,280 |
-| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
-| 1616739 | Blood pressure panel 24 hour mean | LOINC | TRUE |  | 0.893 | 0 |
-| 3037459 | Creatinine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.893 | 1,900 |
-| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.893 | 0 |
-| 1092116 | Bacteria DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
-| 3001684 | Respiratory syncytial virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.891 | 15,420 |
-| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.890 | 2,422,920 |
-| 37021212 | Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
-| 37020998 | Streptococcus pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.886 | 0 |
-| 40763620 | Respiratory pathogens DNA and RNA 12b panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.885 | 3,990 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.885 | 421,865,550 |
-| 3051825 | Creatinine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.884 | 5,017,720 |
-| 36659989 | Staphylococcus aureus DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
-| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 9,793,470 |
-| 3014053 | Glucose [Mass/volume] in Blood by Test strip manual | LOINC | TRUE | mg/L | 0.880 | 7,230,540 |
-| 647875 | Respiratory pathogens DNA and RNA panel - Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.879 | 0 |
-| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.878 | 410,617,930 |
-| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.877 | 544,310 |
-| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.876 | 17,660 |
-| 37020160 | Bordetella pertussis DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.872 | 0 |
-| 40762249 | Glucose [Moles/volume] in Urine by Automated test strip | LOINC | TRUE | mmol/L | 0.870 | 251,660 |
-| 36659735 | Pseudomonas aeruginosa DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.870 | 0 |
-| 1470022 | Streptococcus pneumoniae DNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.869 | 0 |
-| 36660155 | Escherichia coli DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.869 | 0 |
-| 3011424 | Glucose [Mass/volume] in Blood by Automated test strip | LOINC | TRUE | mg/L | 0.863 | 51,329,370 |
-| 40757371 | Influenza virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.862 | 0 |
-| 21490733 | Potassium [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.860 | 365,070 |
-| 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.858 | 3,340 |
-| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
-| 3044254 | Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.853 | 666,060 |
-| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.851 | 2,477,530 |
-| 3031203 | Blood pressure panel | LOINC | TRUE |  | 0.849 | 0 |
-| 37020003 | Rhinovirus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.846 | 0 |
-| 3013823 | Potassium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.845 | 2,130 |
-| 36203323 | Respiratory syncytial virus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.844 | 263,600 |
-| 3016038 | Potassium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 589,080 |
-| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.843 | 34,440 |
-| 3001501 | Glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.842 | 15,729,290 |
-| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.840 | 130,388,900 |
-| 40487877 | 24 hour esophageal pH study | SNOMED | TRUE |  | 0.836 | 0 |
-| 3005444 | Respiratory syncytial virus Ag [Presence] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.834 | 459,470 |
-| 3013539 | Creatinine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.834 | 6,710 |
-| 3002523 | Influenza virus A Ag [Presence] in Specimen | LOINC | TRUE |  | 0.833 | 48,790 |
-| 3000425 | Parainfluenza virus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.833 | 0 |
-| 3020426 | Respiratory syncytial virus Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.832 | 59,180 |
-| 40757376 | Respiratory virus Ag [Identifier] in Specimen by Immunofluorescence | LOINC | TRUE |  | 0.832 | 0 |
-| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.829 | 0 |
-| 3020233 | Acid phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.829 | 8,620 |
-| 3047276 | Influenza virus A Ag [Presence] in Bronchial specimen | LOINC | TRUE |  | 0.828 | 0 |
-| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.827 | 0 |
-| 40769111 | Beta hydroxybutyrate [Moles/volume] in Blood by Test strip | LOINC | TRUE | mmol/L | 0.824 | 58,060 |
-| 36304759 | Respiratory syncytial virus Ag [Presence] in Lower respiratory specimen by Immunofluorescence | LOINC | TRUE |  | 0.823 | 0 |
-| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
-| 3024891 | Influenza virus A+B Ag [Presence] in Specimen | LOINC | TRUE |  | 0.822 | 1,801,930 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.822 | 6,953,000 |
-| 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.816 | 3,902,940 |
-| 3965527 | Cardiovascular risk panel - Serum or Plasma | LOINC | TRUE |  | 0.815 | 0 |
-| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
-| 3040006 | Creatinine [Moles/volume] in 12 hour Urine | LOINC | TRUE | umol/L | 0.813 | 0 |
-| 3027992 | Acid phosphatase [Enzymatic activity/volume] in Blood by Tartrate inhibited | LOINC | TRUE | U/L | 0.805 | 0 |
-| 3001197 | Acid phosphatase [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.798 | 10,700 |
-| 3035029 | Prostatic acid phosphatase [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.798 | 5,740 |
-| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.791 | 0 |
-| 3044990 | Acid phosphatase tartrate resistant [Presence] in Blood | LOINC | TRUE |  | 0.791 | 0 |
-| 40758546 | Short blood pressure panel | LOINC | TRUE |  | 0.791 | 0 |
-| 3034022 | Lactate dehydrogenase panel - Serum or Plasma | LOINC | TRUE |  | 0.790 | 871,840 |
-| 4194579 | 24 hour blood pressure | SNOMED | TRUE |  | 0.786 | 0 |
-| 37019495 | Oxysterols panel - Serum or Plasma | LOINC | TRUE |  | 0.782 | 0 |
-| 3027261 | Acid phosphatase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.778 | 0 |
-| 1259611 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen | LOINC | TRUE |  | 0.766 | 0 |
-| 4198875 | Tartrate resistant serum acid phosphatase measurement | SNOMED | TRUE |  | 0.764 | 124,390 |
-| 1450301 | Ambulatory blood pressure | SNOMED | TRUE |  | 0.764 | 0 |
-| 3044016 | Orthostatic blood pressure panel | LOINC | TRUE |  | 0.762 | 0 |
-| 3033385 | SARS coronavirus [Presence] in Specimen | LOINC | TRUE |  | 0.761 | 15,930 |
-| 3009383 | Non prostatic acid phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.761 | 0 |
-| 3024581 | Systolic blood pressure 24 hour mean | LOINC | TRUE |  | 0.760 | 0 |
-| 1450303 | Average 24 hour blood pressure | SNOMED | TRUE |  | 0.759 | 0 |
-| 1988260 | Cardiovascular disease 10Y risk [Likelihood] | LOINC | TRUE |  | 0.758 | 0 |
-| 4065263 | Ambulatory blood pressure recording | SNOMED | TRUE |  | 0.753 | 981,970 |
-| 3028846 | Blood pressure device panel | LOINC | TRUE |  | 0.751 | 0 |
-| 3042736 | Bacteria [Presence] in Specimen | LOINC | TRUE |  | 0.744 | 0 |
-| 646017 | Liver fibrosis progression [Interpretation] in Serum or Blood by Calculated by FIB4 Narrative | LOINC | FALSE |  | 0.743 | 0 |
-| 40758230 | Respiratory syncytial virus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.742 | 2,590 |
-| 3027997 | Triglyceride [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | mg/L | 0.740 | 2,326,960 |
-| 21494138 | Phytanate and pristanate panel - Serum or Plasma | LOINC | TRUE |  | 0.738 | 0 |
-| 36304928 | Liver fibrosis interpretation in Serum Qualitative | LOINC | TRUE |  | 0.723 | 43,080 |
-| 4321858 | Esophagus acid reflux test with intraluminal pH electrode | SNOMED | TRUE |  | 0.723 | 6,930 |
-| 40768546 | Cardiovascular disease 10Y risk [#] SCORE.PC.Conroy 2003 | LOINC | TRUE |  | 0.709 | 0 |
-| 40768547 | Cardiovascular disease 10Y risk [#] SCORE.Quick.Conroy 2003 | LOINC | TRUE |  | 0.701 | 0 |
-| 3037088 | Myocardial ischemia [Interpretation] by EKG | LOINC | TRUE |  | 0.693 | 0 |
-| 21492787 | Cardiovascular disease 10Y risk [Likelihood] ACC-AHA Pooled Cohort by Goff 2013 | LOINC | TRUE |  | 0.692 | 1,430 |
-| 36659912 | Diabetes risk [Score] Calculated | LOINC | TRUE |  | 0.686 | 0 |
-| 4091267 | Point pH monitoring | SNOMED | TRUE |  | 0.685 | 0 |
-| 4064928 | Chronic obstructive pulmonary disease screening | SNOMED | TRUE |  | 0.680 | 42,230 |
-| 4049641 | Esophageal manometry | SNOMED | TRUE |  | 0.677 | 28,870 |
-| 3009073 | Myocardial ischemia [Interpretation] Narrative by EKG | LOINC | TRUE |  | 0.675 | 0 |
-| 40759590 | Cardiac heart disease risk [Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.672 | 447,790 |
-| 36032156 | Cardiovascular disease lifetime risk [Likelihood] ACC-AHA Pooled Cohort by Goff 2013 | LOINC | TRUE |  | 0.668 | 0 |
-| 4201940 | Coronary heart disease risk | SNOMED | TRUE |  | 0.667 | 63,200 |
-| 44808352 | QCancer lung cancer risk | SNOMED | TRUE |  | 0.666 | 0 |
-| 3030793 | Esophageal manometry study | LOINC | TRUE |  | 0.662 | 0 |
-| 4091268 | pH reflux test | SNOMED | TRUE |  | 0.647 | 0 |
-| 4093122 | Period pH monitoring | SNOMED | TRUE |  | 0.646 | 0 |
-| 1091995 | Prostate cancer risk [Likelihood] | LOINC | TRUE | 1 | 0.638 | 0 |
-| 609162 | Atherosclerotic cardiovascular disease risk assessment score | SNOMED | TRUE |  | 0.635 | 0 |
-| 36770053 | Cirrhosis / fibrosis | Cancer Modifier | TRUE |  | 0.634 | 0 |
-| 602833 | Framingham cardiovascular disease 30 year risk score | SNOMED | TRUE |  | 0.633 | 0 |
-| 3050430 | Myocardium Ab pattern [Interpretation] in Serum Narrative | LOINC | TRUE |  | 0.632 | 0 |
-| 36305063 | Lung cancer antibody [Interpretation] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.631 | 0 |
-| 36031274 | Cardiovascular disease 10Y risk goal based on ACC-AHA Pooled Cohort by Goff 2013 | LOINC | TRUE |  | 0.630 | 0 |
-| 36032200 | Hepatotocellular carcinoma risk [Score] GALAD | LOINC | TRUE | 1 | 0.626 | 0 |
-| 1616617 | Liver fibrosis score panel by Calculated by FIB4 | LOINC | TRUE |  | 0.622 | 0 |
-| 36032381 | Probability of developing hepatocellular carcinoma [Likelihood] | LOINC | TRUE |  | 0.622 | 0 |
-| 21494998 | Respiratory assessment [Interpretation] | LOINC | TRUE |  | 0.621 | 0 |
-| 759437 | Liver disease, analysis of 3 biomarkers (hyaluronic acid [HA], procollagen III amino terminal peptide [PIIINP], tissue inhibitor of metalloproteinase 1 [TIMP-1]), using immunoassays, utilizing serum, prognostic algorithm reported as a risk... (Deprecated) | CPT4 | TRUE |  | 0.620 | 1,660 |
-| 3019313 | Myocardium Ab pattern [Interpretation] in Serum | LOINC | TRUE |  | 0.619 | 0 |
-| 1616554 | Liver fibrosis score in Serum Calculated by FIB4 | LOINC | TRUE | 1 | 0.618 | 10,600 |
-| 37155033 | PLCOm2012 (Prostate, Lung, Colorectal, and Ovarian modified 2012) 6-year lung cancer risk calculator for smokers | SNOMED | TRUE |  | 0.618 | 0 |
-| 3964661 | Solitary lung nod malignancy risk [Scale] Qualitative by Calculated.Nodify XL2 | LOINC | TRUE |  | 0.615 | 0 |
-| 1761575 | Hepatocellular carcinoma risk [Score] by GAAD | LOINC | TRUE | 1 | 0.614 | 0 |
-| 36031264 | Diabetes 8Y risk [Likelihood] Calculation | LOINC | TRUE |  | 0.614 | 0 |
-| 36769529 | Fibrosis Score 5-6: Severe Fibrosis or Cirrhosis | Cancer Modifier | TRUE |  | 0.614 | 0 |
-| 3965967 | Solitary lung nod malignancy risk [Scale] Qualitative by Calculated.Nodify CDT | LOINC | TRUE |  | 0.612 | 0 |
-| 44808252 | QCancer lung cancer risk calculator | SNOMED | TRUE |  | 0.611 | 0 |
-| 724763 | Liver disease, analysis of 3 biomarkers (hyaluronic acid [HA], procollagen III amino terminal peptide [PIIINP], tissue inhibitor of metalloproteinase 1 [TIMP-1]), using immunoassays, utilizing serum, prognostic algorithm reported as a risk score and ri... | CPT4 | TRUE |  | 0.607 | 0 |
-| 1002226 | Nonalcoholic steatohepatitis interpretation in Serum or Plasma Qualitative | LOINC | TRUE |  | 0.605 | 4,050 |
-| 1091477 | Lung cancer screening [Presence] based on Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.604 | 0 |
-| 1001921 | Liver steatosis interpretation in Serum or Plasma Qualitative | LOINC | TRUE |  | 0.601 | 0 |
-| 36676223 | NAFLD (Non-Alcoholic Fatty Liver Disease) fibrosis score | SNOMED | TRUE |  | 0.601 | 0 |
-| 36684442 | Chronic Obstructive Pulmonary Disease Assessment Test scale | SNOMED | TRUE |  | 0.595 | 0 |
-| 44807217 | Diabetes UK diabetes risk score | SNOMED | TRUE |  | 0.594 | 0 |
-| 4234466 | Cardiovascular stress test interpretation | SNOMED | TRUE |  | 0.593 | 0 |
-| 3030177 | Glucose tolerance [Interpretation] in Serum or Plasma Narrative | LOINC | TRUE |  | 0.590 | 1,220 |
-| 4064918 | Diabetes mellitus screening | SNOMED | TRUE |  | 0.588 | 5,901,020 |
-| 1552126 | Hepatology (nonalcoholic fatty liver disease [NAFLD]), semiquantitative evaluation of 28 lipid markers by liquid chromatography with tandem mass spectrometry (LC-MS/MS), serum, reported as at-risk for nonalcoholic steatohepatitis (NASH) or not NASH | CPT4 | TRUE |  | 0.587 | 0 |
-| 44786676 | Probability of developing disease assessed [Likelihood] | LOINC | TRUE |  | 0.586 | 0 |
-| 1552100 | Oncology (lung cancer), four-probe FISH (3q29, 3p22.1, 10q22.3, 10cen) assay, whole blood, predictive algorithm-generated evaluation reported as decreased or increased risk for lung cancer | CPT4 | TRUE |  | 0.586 | 0 |
-| 3048228 | Prostate cancer risk [Likelihood] by Estimated | LOINC | TRUE |  | 0.586 | 19,080 |
-| 3002083 | Esophagoscopy study | LOINC | TRUE |  | 0.585 | 0 |
-| 3007090 | Glucose tolerance [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.585 | 4,730 |
-| 4152671 | Hemoglobin A1C - diabetic control interpretation | SNOMED | TRUE |  | 0.575 | 0 |
-| 3032988 | Glucose tolerance [Interpretation] in Serum or Plasma Narrative--post 100 g glucose PO | LOINC | TRUE |  | 0.574 | 2,030 |
-| 3032451 | Glucose tolerance [Interpretation] in Serum or Plasma Narrative--post 75 g glucose PO | LOINC | TRUE |  | 0.574 | 0 |
-| 4236249 | Stress echocardiography test interpretation | SNOMED | TRUE |  | 0.573 | 0 |
-| 3965464 | SMA residual risk [Interpretation] in Blood by Molecular genetics method Narrative | LOINC | TRUE |  | 0.573 | 0 |
-| 3035542 | Esophagoscopy Study observation | LOINC | TRUE |  | 0.571 | 0 |
-| 3046992 | HLA-DQ2 and HLA-DQ8 [Interpretation] | LOINC | TRUE |  | 0.571 | 1,750 |
-| 40488922 | Revised cardiac risk index | SNOMED | TRUE |  | 0.565 | 0 |
-| 4158471 | Respiratory function interpretation | SNOMED | TRUE |  | 0.562 | 0 |
-| 44811212 | QDiabetes risk calculator | SNOMED | TRUE |  | 0.561 | 0 |
-| 21494480 | Alcohol intake panel | LOINC | TRUE |  | 0.555 | 0 |
-| 21490588 | Esophageal temperature | LOINC | TRUE |  | 0.554 | 6,600,210 |
-| 40482942 | Clinical chronic obstructive pulmonary disease questionnaire | SNOMED | TRUE |  | 0.552 | 0 |
-| 43021671 | Chronic respiratory disease questionnaire observable | SNOMED | TRUE |  | 0.533 | 0 |
-| 608513 | QCovid risk calculator COVID associated death relative risk score | SNOMED | TRUE |  | 0.529 | 0 |
-| 43527958 | Endocrinology (type 2 diabetes), biochemical assays of seven analytes (glucose, HbA1c, insulin, hs-CRP, adiponectin, ferritin, interleukin 2-receptor alpha), utilizing serum or plasma, algorithm reporting a risk score | CPT4 | TRUE |  | 0.529 | 0 |
-| 4250005 | Forced expiratory volume 1 (FEV1)/ forced vital capacity (FVC) ratio after bronchodilator | SNOMED | TRUE |  | 0.527 | 0 |
-| 36685447 | GOLD (Global Initiative for Chronic Obstructive Lung Disease) 2017 ABCD assessment tool | SNOMED | TRUE |  | 0.527 | 0 |
-| 1077524 | Self-reported Chronic Respiratory Questionnaire dyspnoea subscale mean score | SNOMED | TRUE |  | 0.527 | 0 |
-| 36685449 | GOLD (Global Initiative for Chronic Obstructive Lung Disease) 2017 spirometric grade | SNOMED | TRUE |  | 0.526 | 0 |
+| 3023143 | Ciprofloxacin [Susceptibility] | LOINC | TRUE |  | 1.000 | 1,740,340 |
+| 46236100 | Human papilloma virus 16 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,887,370 |
+| 46236101 | Human papilloma virus 18 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 1.000 | 1,887,060 |
+| 42870370 | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 1.000 | 412,320 |
+| 1092199 | Hyaline casts [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 0 |
+| 3025986 | Microscopic observation [Identifier] in Specimen by Cyto stain | LOINC | TRUE |  | 1.000 | 43,000 |
+| 3026439 | Microscopic observation [Identifier] in Tissue by Cyto stain | LOINC | TRUE |  | 1.000 | 0 |
+| 3012512 | Microscopic observation [Identifier] in Sputum by Cyto stain | LOINC | TRUE |  | 1.000 | 0 |
+| 3035004 | Microscopic observation [Identifier] in Urine by Cyto stain | LOINC | TRUE |  | 1.000 | 12,620 |
+| 3028432 | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3017181 | Myelocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 7,261,480 |
+| 3018229 | Myelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 1,870,090 |
+| 3051245 | Myoglobin [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 9,000 |
+| 21493451 | Spirometry panel | LOINC | TRUE |  | 1.000 | 0 |
+| 3025547 | Thyroglobulin Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 1,417,220 |
+| 42528835 | Human papilloma virus 16+18+31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.971 | 49,900 |
+| 1091437 | Human papilloma virus 35+39+51+56+59+66+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
+| 1259531 | Human papilloma virus 31+33+52+58 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.963 | 0 |
+| 46236080 | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 48,200 |
+| 36306016 | Hyaline casts [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.958 | 78,630 |
+| 3042053 | Myelocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.955 | 235,110 |
+| 40759656 | Thyroglobulin Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.954 | 85,080 |
+| 37020529 | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
+| 36204253 | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
+| 40764133 | Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 332,100 |
+| 40764134 | Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 331,840 |
+| 36032027 | Human papilloma virus 56+59+66 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
+| 40759754 | Thyroglobulin IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 7,580 |
+| 3022545 | Myelocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.945 | 12,600 |
+| 42529565 | Thyroglobulin IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.943 | 2,700 |
+| 3024394 | Myelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.943 | 754,790 |
+| 36204250 | Human papilloma virus 16 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.941 | 0 |
+| 37020511 | Human papilloma virus 18 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
+| 3039869 | Mycoplasma pneumoniae Ab [Units/volume] in Serum by Complement fixation | LOINC | TRUE | 10*3.[arb'U]/L | 0.939 | 0 |
+| 36204252 | Human papilloma virus 18 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.939 | 0 |
+| 37020661 | Human papilloma virus 16 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.938 | 0 |
+| 36031212 | Human papilloma virus 31 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 36031556 | Human papilloma virus 35+39+68 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.935 | 0 |
+| 36031448 | Human papilloma virus 33+58 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
+| 42528601 | Human papilloma virus 16 E6+E7 mRNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.932 | 131,370 |
+| 46235748 | Erythrocytes.hypochromic/Erythrocytes in Blood by Automated count | LOINC | TRUE | % | 0.932 | 114,510 |
+| 40762355 | Human papilloma virus 18 DNA [Presence] in Cervix by Probe with signal amplification | LOINC | TRUE |  | 0.927 | 48,200 |
+| 42868547 | Human papilloma virus 16 and 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 5,960 |
+| 3021200 | Thyroglobulin Ab [Units/volume] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE | 10*3.[iU]/L | 0.921 | 234,560 |
+| 3043722 | Hyaline casts [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.920 | 6,848,910 |
+| 3019701 | Microscopic observation [Identifier] in Lymph node fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.918 | 0 |
+| 1469831 | Hyaline casts [#/volume] in Urine sediment by Automated count | LOINC | TRUE | 10*6/L | 0.917 | 0 |
+| 3966568 | Human papilloma virus 18 DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.917 | 0 |
+| 3006219 | Thyroglobulin IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.914 | 0 |
+| 3024198 | Microscopic observation [Identifier] in Tissue by Giemsa stain | LOINC | TRUE |  | 0.914 | 0 |
+| 36031312 | Human papilloma virus 45 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 46236096 | Human papilloma virus 18 DNA [Presence] in Anorectal by NAA with probe detection | LOINC | TRUE |  | 0.914 | 0 |
+| 3031677 | Microscopic observation [Identifier] in Bronchial specimen by Cyto stain | LOINC | TRUE |  | 0.913 | 0 |
+| 44787068 | Myelocytes.neutrophilic/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.910 | 0 |
+| 3000666 | Metamyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.909 | 2,192,280 |
+| 3021269 | Microscopic observation [Identifier] in Tissue by Other stain | LOINC | TRUE |  | 0.909 | 0 |
+| 3011587 | Promyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.907 | 888,630 |
+| 3046561 | Hyaline casts [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.907 | 1,335,990 |
+| 3010986 | Microscopic observation [Identifier] in Sputum by Silver stain | LOINC | TRUE |  | 0.907 | 0 |
+| 3026395 | Mycoplasma pneumoniae Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.906 | 18,210 |
+| 3004240 | Microscopic observation [Identifier] in Tissue by Supravital stain | LOINC | TRUE |  | 0.906 | 0 |
+| 3022509 | Hyaline casts [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.905 | 15,340,670 |
+| 37020636 | Mycoplasma pneumoniae Ab [Titer] in Serum by Agglutination | LOINC | TRUE | 1 | 0.905 | 0 |
+| 3030981 | Hyaline casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.905 | 813,770 |
+| 3002516 | Microscopic observation [Identifier] in Sputum by Gram stain | LOINC | TRUE |  | 0.904 | 3,097,840 |
+| 3009486 | Mycoplasma pneumoniae Ab [Titer] in Cerebral spinal fluid by Complement fixation | LOINC | TRUE | 1 | 0.904 | 0 |
+| 3020963 | Microscopic observation [Identifier] in Specimen by Giemsa stain | LOINC | TRUE |  | 0.903 | 0 |
+| 3020175 | Myelocytes/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.903 | 0 |
+| 3036480 | Mycoplasma pneumoniae Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.902 | 0 |
+| 3006864 | Microscopic observation [Identifier] in Tissue by Tetrachrome stain | LOINC | TRUE |  | 0.902 | 0 |
+| 3035973 | Thyroperoxidase IgG Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.900 | 17,990 |
+| 3016825 | Microscopic observation [Identifier] in Body fluid by Cyto stain | LOINC | TRUE |  | 0.900 | 2,530 |
+| 3021339 | Microscopic observation [Identifier] in Tissue by Wright Giemsa stain | LOINC | TRUE |  | 0.900 | 0 |
+| 3005895 | Myoglobin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.898 | 972,310 |
+| 3036910 | Microscopic observation [Identifier] in Tissue by Trichrome stain | LOINC | TRUE |  | 0.898 | 0 |
+| 3005730 | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation --1st specimen | LOINC | TRUE | 1 | 0.897 | 0 |
+| 3011066 | Myoglobin [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.895 | 42,840 |
+| 3006770 | Pefloxacin [Susceptibility] | LOINC | TRUE |  | 0.893 | 0 |
+| 3011588 | Microscopic observation [Identifier] in Sputum by Acid fast stain | LOINC | TRUE |  | 0.893 | 417,360 |
+| 3002179 | Metamyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.892 | 8,706,620 |
+| 3036843 | Microscopic observation [Identifier] in Soft tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.892 | 0 |
+| 3046246 | Microscopic observation [Identifier] in Tissue by Rapid stain | LOINC | TRUE |  | 0.891 | 0 |
+| 3023921 | Ofloxacin [Susceptibility] | LOINC | TRUE |  | 0.891 | 66,940 |
+| 1091227 | Hyaline casts [#/area] in Urine by Computer assisted method | LOINC | TRUE | /[HPF] | 0.889 | 0 |
+| 3018156 | Microscopic observation [Identifier] in Specimen by Trichrome stain | LOINC | TRUE |  | 0.888 | 0 |
+| 1988906 | Fluoroquinolone [Susceptibility] | LOINC | TRUE |  | 0.886 | 0 |
+| 648243 | Thyroglobulin Ab [Measurement] in Serum | LOINC | FALSE |  | 0.885 | 0 |
+| 3027379 | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation --2nd specimen | LOINC | TRUE | 1 | 0.882 | 0 |
+| 3021440 | Promyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.882 | 7,261,480 |
+| 3016735 | Thyrotropin Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.881 | 2,990 |
+| 3025378 | Microscopic observation [Identifier] in Cervix by Cyto stain | LOINC | TRUE |  | 0.881 | 2,280,550 |
+| 3021345 | Myelocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.881 | 0 |
+| 40758548 | Home drug screening panel - Urine | LOINC | TRUE |  | 0.880 | 0 |
+| 3018042 | Microscopic observation [Identifier] in Specimen by Wright Giemsa stain | LOINC | TRUE |  | 0.879 | 0 |
+| 40766091 | Thyroglobulin Ab [Units/volume] in Body fluid by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.879 | 0 |
+| 40763587 | Mycoplasma pneumoniae Ab [Titer] in Serum by Latex agglutination | LOINC | TRUE | 1 | 0.878 | 0 |
+| 3024226 | Microscopic observation [Identifier] in Specimen by Other stain | LOINC | TRUE |  | 0.878 | 2,881,070 |
+| 3021778 | Mycoplasma pneumoniae IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.876 | 1,950 |
+| 3033308 | Hyaline casts [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.875 | 710,990 |
+| 3018559 | Microscopic observation [Identifier] in Buccal smear by Cyto stain | LOINC | TRUE |  | 0.872 | 0 |
+| 3038328 | Microscopic observation [Identifier] in Sputum by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.871 | 0 |
+| 3033320 | Enrofloxacin [Susceptibility] | LOINC | TRUE |  | 0.871 | 0 |
+| 4150222 | Blood coagulation panel | SNOMED | TRUE |  | 0.870 | 520,380 |
+| 3000600 | Renal tubular casts [#/area] in Urine by Light microscopy | LOINC | TRUE | /[LPF] | 0.864 | 24,490 |
+| 3006899 | Norfloxacin [Susceptibility] | LOINC | TRUE |  | 0.863 | 76,070 |
+| 1988325 | Hyaline-granular casts [#/area] in Urine sediment by Computer assisted method | LOINC | TRUE | /[HPF] | 0.862 | 0 |
+| 3014695 | Myeloblasts/Leukocytes in Blood | LOINC | TRUE | % | 0.860 | 0 |
+| 46235795 | Erythrocytes.hyperchromic/Erythrocytes in Blood by Automated count | LOINC | TRUE | % | 0.860 | 0 |
+| 3040034 | Microscopic observation [Identifier] in Urine by Wright stain | LOINC | TRUE |  | 0.860 | 0 |
+| 3024936 | Metamyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.860 | 1,470 |
+| 3036628 | Sparfloxacin [Susceptibility] | LOINC | TRUE |  | 0.858 | 0 |
+| 3009401 | levoFLOXacin [Susceptibility] | LOINC | TRUE |  | 0.857 | 1,671,670 |
+| 3037474 | Gatifloxacin [Susceptibility] | LOINC | TRUE |  | 0.855 | 5,200 |
+| 3038224 | Microscopic observation [Identifier] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.854 | 15,257,480 |
+| 1988296 | Hyaline-granular casts [#/volume] in Urine sediment by Computer assisted method | LOINC | TRUE | 10*6/L | 0.854 | 0 |
+| 3019095 | Fleroxacin [Susceptibility] | LOINC | TRUE |  | 0.854 | 0 |
+| 3003745 | Microscopic observation [Identifier] in Urine by Gram stain | LOINC | TRUE |  | 0.847 | 545,280 |
+| 4106876 | Coagulation panel for thrombosis | SNOMED | TRUE |  | 0.846 | 0 |
+| 3020837 | Myoglobin [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.842 | 0 |
+| 3014500 | Microscopic observation [Identifier] in Deep tissue fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.838 | 0 |
+| 40758729 | Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain | LOINC | TRUE |  | 0.835 | 0 |
+| 1091481 | Hyaline casts [Presence] in Urine sediment | LOINC | TRUE |  | 0.834 | 0 |
+| 40758731 | Microscopic observation [Identifier] in Pleural fluid by Cyto stain | LOINC | TRUE |  | 0.832 | 0 |
+| 3039152 | Microscopic observation [Identifier] in Blood by Giemsa stain | LOINC | TRUE |  | 0.832 | 0 |
+| 36305564 | Microscopic observation [Identifier] in Body fluid by Giemsa stain | LOINC | TRUE |  | 0.829 | 0 |
+| 37171080 | Myoglobin mass concentration in serum | SNOMED | TRUE |  | 0.824 | 0 |
+| 647683 | Hyaline casts [Measurement] in Urine sediment | LOINC | FALSE |  | 0.822 | 0 |
+| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 0.820 | 71,900 |
+| 40760006 | Myoglobin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.817 | 0 |
+| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.815 | 0 |
+| 4014032 | Coagulation factor assay | SNOMED | TRUE |  | 0.807 | 0 |
+| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.801 | 13,290 |
+| 42529223 | Myoglobin [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.800 | 0 |
+| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.800 | 83,690 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.798 | 404,041,080 |
+| 43055496 | Extrinsic coagulation factor activity 4 panel - Platelet poor plasma | LOINC | TRUE |  | 0.791 | 0 |
+| 43055495 | Intrinsic coagulation factor activity 4 panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.790 | 0 |
+| 4202372 | Blood coagulation panel, DIC | SNOMED | TRUE |  | 0.789 | 0 |
+| 37171097 | Myoglobin mass concentration in urine | SNOMED | TRUE |  | 0.789 | 0 |
+| 46235810 | Reticulocytes.hypochromic/Erythrocytes in Blood by Automated count | LOINC | TRUE | % | 0.784 | 0 |
+| 3017324 | Toxicology panel - Blood | LOINC | TRUE |  | 0.782 | 4,180 |
+| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.781 | 48,240 |
+| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.781 | 100,680 |
+| 1176129 | Coagulation factor VII activity and inhibitor panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.779 | 0 |
+| 3023757 | Gas and Carbon monoxide panel - Venous blood | LOINC | TRUE |  | 0.776 | 0 |
+| 36032236 | Coagulation factor II activity and inhibitor panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.776 | 0 |
+| 44816659 | Microcytes/Erythrocytes in Blood | LOINC | TRUE | % | 0.775 | 0 |
+| 36032232 | Coagulation factor X activity and inhibitor panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.773 | 0 |
+| 40761809 | Adulterants panel - Urine | LOINC | TRUE |  | 0.773 | 0 |
+| 36031832 | Coagulation factor V activity and inhibitor panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.772 | 0 |
+| 3038341 | Cocaine panel - Urine | LOINC | TRUE |  | 0.771 | 0 |
+| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 0.770 | 0 |
+| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.770 | 1,655,540 |
+| 36032057 | Opioids panel - Urine by Screen method | LOINC | TRUE |  | 0.769 | 0 |
+| 37393256 | Drug screening test | SNOMED | TRUE |  | 0.767 | 0 |
+| 1988185 | Stimulants drug panel - Urine by Screen method | LOINC | TRUE |  | 0.766 | 0 |
+| 3000991 | Gas panel - Venous blood | LOINC | TRUE |  | 0.763 | 207,270 |
+| 3043216 | Cardiovascular physiologic and EKG assessment panel | LOINC | TRUE |  | 0.762 | 0 |
+| 1469848 | Drugs tested for in Blood by Screen method | LOINC | TRUE |  | 0.761 | 0 |
+| 44802392 | Work ability index | SNOMED | TRUE |  | 0.761 | 0 |
+| 40757556 | Weak D Ag [Presence] on Red Blood Cells from Fetus | LOINC | TRUE |  | 0.755 | 0 |
+| 40758532 | Asthma tracking panel | LOINC | TRUE |  | 0.753 | 0 |
+| 46235198 | Antipsychotics drug panel - Urine by Screen method | LOINC | TRUE |  | 0.752 | 0 |
+| 21494996 | Respiratory assessment panel | LOINC | TRUE |  | 0.751 | 0 |
+| 4103460 | Oxygen measurement, partial pressure, arterial | SNOMED | TRUE |  | 0.748 | 0 |
+| 1617361 | Intravascular coagulation and fibrinolysis panel | LOINC | TRUE |  | 0.748 | 0 |
+| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.745 | 1,136,100 |
+| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.745 | 0 |
+| 4013965 | Oxygen saturation measurement, arterial | SNOMED | TRUE |  | 0.744 | 1,221,960 |
+| 21494674 | Spasm stress test panel | LOINC | TRUE |  | 0.743 | 0 |
+| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.741 | 0 |
+| 40758544 | Oxygen saturation and therapy panel | LOINC | TRUE |  | 0.739 | 0 |
+| 37477253 | Work and Social Adjustment Scale ability to work score | SNOMED | FALSE |  | 0.738 | 0 |
+| 4261794 | Electrocardiogram with exercise test | SNOMED | TRUE |  | 0.736 | 220,900 |
+| 4215550 | Percentage hypochromic cells | SNOMED | TRUE |  | 0.733 | 0 |
+| 3044889 | 12 lead EKG panel | LOINC | TRUE |  | 0.732 | 349,550 |
+| 46235612 | Antipsychotics drug panel - Blood or Urine by Screen method | LOINC | TRUE |  | 0.731 | 0 |
+| 4101774 | Coagulation pathway screening | SNOMED | TRUE |  | 0.728 | 0 |
+| 3000492 | Spirometry study | LOINC | TRUE |  | 0.727 | 0 |
+| 3031674 | Blood coagulation device panel | LOINC | TRUE |  | 0.726 | 0 |
+| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.726 | 0 |
+| 3034157 | Drugs identified in Blood by Screen method Nominal | LOINC | TRUE |  | 0.726 | 306,530 |
+| 37209031 | Hypochromic red blood cells percent count in blood | SNOMED | TRUE |  | 0.725 | 0 |
+| 1616796 | Gas panel - Central venous blood | LOINC | TRUE |  | 0.725 | 0 |
+| 45890195 | Drug screen, qualitative | CPT4 | FALSE |  | 0.725 | 0 |
+| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.725 | 0 |
+| 3040146 | Normoblasts Orthochromic/cells in Blood by Microscopy | LOINC | TRUE | % | 0.723 | 0 |
+| 40757547 | Rh [Type] in Blood from Fetus | LOINC | TRUE |  | 0.723 | 0 |
+| 44816588 | Weak D Ag [Presence] in Cord red blood cells | LOINC | TRUE |  | 0.719 | 0 |
+| 3965213 | Electrolytes panel - Venous blood | LOINC | TRUE |  | 0.718 | 0 |
+| 3022200 | Gas and Carbon monoxide panel - Capillary blood | LOINC | TRUE |  | 0.717 | 0 |
+| 4267144 | Blood gases, venous measurement | SNOMED | TRUE |  | 0.715 | 2,080,280 |
+| 3039402 | Gas panel - Mixed venous blood | LOINC | TRUE |  | 0.713 | 0 |
+| 4095047 | Measurement of oxygen dissolved in venous blood | SNOMED | TRUE |  | 0.713 | 0 |
+| 46235184 | Cardiac stress test EKG study Type | LOINC | TRUE |  | 0.710 | 17,430 |
+| 21493223 | Uroflowmetry panel | LOINC | TRUE |  | 0.708 | 0 |
+| 1259993 | Gas and Lactate panel - Venous blood | LOINC | TRUE |  | 0.707 | 0 |
+| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.706 | 0 |
+| 3964699 | Gas and electrolytes point of care panel - Venous blood | LOINC | TRUE |  | 0.705 | 0 |
+| 3033688 | Peak flow meter device panel | LOINC | TRUE |  | 0.703 | 0 |
+| 4053165 | Electrocardiogram with maximal exercise test | SNOMED | TRUE |  | 0.703 | 0 |
+| 1469937 | Drugs tested for in Urine by Screen method | LOINC | TRUE |  | 0.703 | 0 |
+| 3046305 | Fetal cell screen [Presence] in Blood by Rosette test | LOINC | TRUE |  | 0.702 | 6,300 |
+| 600692 | Electrocardiogram with exercise test using Bruce protocol | SNOMED | TRUE |  | 0.700 | 0 |
+| 4150682 | Electrocardiogram with sub-maximal exercise test | SNOMED | TRUE |  | 0.699 | 0 |
+| 40771890 | Blood group antibody screen [Presence] in Cord blood | LOINC | TRUE |  | 0.697 | 1,410 |
+| 1002068 | D Ag [Presence] in Cord red blood cells | LOINC | TRUE |  | 0.697 | 0 |
+| 40762372 | US Heart Transthoracic | LOINC | TRUE |  | 0.697 | 11,020 |
+| 36203319 | US Heart Transesophageal | LOINC | TRUE |  | 0.694 | 0 |
+| 3015745 | Hemoglobin F [Presence] in Blood | LOINC | TRUE |  | 0.694 | 8,370 |
+| 3009481 | CD55 RBC [Presence] in Blood | LOINC | TRUE |  | 0.693 | 0 |
+| 36769336 | Heart | Cancer Modifier | TRUE |  | 0.689 | 0 |
+| 3034841 | Rh [Type] in Amniotic fluid | LOINC | TRUE |  | 0.684 | 0 |
+| 3033840 | Weak D Ag [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.681 | 5,830 |
+| 21494970 | Cardiovascular physiologic assessment panel | LOINC | TRUE |  | 0.677 | 0 |
+| 40762373 | Cardiac stress echo study | LOINC | TRUE |  | 0.672 | 0 |
+| 1002224 | Polysomnography panel | LOINC | TRUE |  | 0.670 | 0 |
+| 36031657 | Pulmonary vasodilator test panel | LOINC | TRUE |  | 0.668 | 0 |
+| 3034937 | Oxygen saturation device panel | LOINC | TRUE |  | 0.665 | 0 |
+| 45772884 | Disabilities of the arm shoulder and hand outcome measure work module score | SNOMED | TRUE |  | 0.650 | 0 |
+| 4012649 | Physical disability assessment score | SNOMED | TRUE |  | 0.638 | 0 |
+| 37477252 | Work and Social Adjustment Scale total score | SNOMED | FALSE |  | 0.632 | 0 |
+| 21491085 | Basic mobility score [AM-PAC] | LOINC | TRUE |  | 0.631 | 0 |
+| 3019657 | Heart rate 12 hour | LOINC | TRUE |  | 0.629 | 0 |
+| 1246932 | Mayo-Portland Adaptability Inventory version 4 Abilities subscale score | SNOMED | TRUE |  | 0.626 | 0 |
+| 45771346 | Improving Access to Psychological Therapies programme Work and Social Adjustment Scale - work | SNOMED | TRUE |  | 0.623 | 0 |
+| 21491091 | Applied cognitive score [AM-PAC] | LOINC | TRUE |  | 0.619 | 0 |
+| 21493652 | Rating of perceived exertion [Score] | LOINC | TRUE |  | 0.617 | 0 |
+| 3015006 | Heart rate 10 hour | LOINC | TRUE |  | 0.602 | 0 |
+| 36768345 | Heart / mediastinum | Cancer Modifier | TRUE |  | 0.602 | 0 |
+| 3011020 | Heart rate 8 hour | LOINC | TRUE |  | 0.601 | 0 |
+| 3002473 | Heart rate measure duration | LOINC | TRUE |  | 0.599 | 0 |
+| 4051958 | Heart sound | SNOMED | TRUE |  | 0.597 | 0 |
+| 3013901 | Heart rate 1 hour | LOINC | TRUE |  | 0.595 | 0 |
+| 3027018 | Heart rate | LOINC | TRUE |  | 0.589 | 821,913,490 |
+| 40769110 | Heart rate 10 minutes mean [palpation] | LOINC | TRUE |  | 0.589 | 0 |
+| 40762190 | Left ventricular Meridional wall stress [Pressure] by US | LOINC | TRUE |  | 0.587 | 0 |
+| 42528484 | 2-minute Walk Endurance Test - scale score fully adjusted [NIH Toolbox] | LOINC | TRUE |  | 0.587 | 0 |
+| 1988187 | Weight of Heart | LOINC | TRUE | g | 0.583 | 0 |
+| 4108719 | Cardiovascular pressure | SNOMED | TRUE |  | 0.582 | 0 |
+| 3021659 | Heart rate 24 hour | LOINC | TRUE |  | 0.580 | 0 |
+| 3013905 | Stress study Stage by US | LOINC | TRUE |  | 0.575 | 0 |
+| 42529361 | Walk distance score 2 minutes [NIH Toolbox] | LOINC | TRUE |  | 0.570 | 0 |
+| 42529362 | 2-minute Walk Endurance Test - unadjusted scale score [NIH Toolbox] | LOINC | TRUE |  | 0.569 | 0 |
+| 37208361 | WHODAS (World Health Organization Disability Assessment Schedule) 2.0 full version participation domain score | SNOMED | TRUE |  | 0.567 | 0 |
+| 42529365 | 2-minute Walk Endurance Test - scale score age adjusted [NIH Toolbox] | LOINC | TRUE |  | 0.564 | 0 |
+| 42528675 | Summed stress score Myocardium SPECT | LOINC | TRUE |  | 0.563 | 0 |
+| 37477175 | King's Health Questionnaire Part 2 score | SNOMED | FALSE |  | 0.560 | 0 |
+| 4234466 | Cardiovascular stress test interpretation | SNOMED | TRUE |  | 0.560 | 0 |
+| 40762168 | Heart Cross-sectional, transverse [Area] by US | LOINC | TRUE |  | 0.556 | 0 |
+| 40762216 | Heart valve Jet cross-section [Area] by US | LOINC | TRUE |  | 0.549 | 0 |
+| 3006978 | Fetal Heart Activity US | LOINC | TRUE |  | 0.539 | 0 |
+| 40762169 | Heart cross-sectional, transverse/Thorax, transverse by US | LOINC | TRUE |  | 0.535 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4918 | -respiratorisetmikrobit,nukleiinihappo |  |  | 958 | 737 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory pathogens DNA and RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 4919 | -respiratorisetviruksetjabakteerit,nukleiinihappo |  |  | 785 | 528 | 100% | name | 100 |  |  |  | POS 26%, NEG 66% |  |  |  |  | Respiratory viral and bacterial pathogens [Presence] in Respiratory specimen by NAA with probe detection |
-| 4920 | -respiratoristenmikrobientutkimus |  |  | 1236 | 903 | 100% | name | 100 |  |  | A[157] |  |  |  |  |  | Respiratory pathogens [Presence] in Respiratory specimen |
-| 4921 | -rvirag |  |  | 3038 | 2142 | 100% | name | 100 |  |  | N[434] | NEG 1% | -Respiratoristen virusten antigeeni |  |  |  | Respiratory virus Ag [Presence] in Respiratory specimen |
-| 4922 | alkoholimaksasairausriski |  |  | 19120 | 17703 | 100% | name | 100 |  |  | N[5713];A[83] |  |  |  |  |  | Alcoholic liver disease risk [Interpretation] |
-| 4923 | alkoholimaksasairausriski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[3723];A[251] |  |  |  |  |  | Alcoholic liver disease relative risk [Interpretation] |
-| 4924 | b-glukoosi,hoitoyksikönvieritesti,kokoveri |  |  | 2421 | 1489 | 100% | name+values | 0.29 | [5.6, 6.1, 6.7, 7.3, 7.9, 8.7, 9.7, 11, 13.3] |  |  |  |  |  | Blood |  | Glucose [Moles/volume] in Blood by Test strip |
-| 4925 | b-kreatiniini,hoitoyksikönvieritesti,veri |  |  | 1015 | 561 | 100% | name+values | 0.3 | [63, 71, 78, 84, 92, 103, 114, 132, 172] |  |  |  |  |  | Blood |  | Creatinine [Moles/volume] in Blood |
-| 4926 | crp-pitoisuus,hoitoyksikkömittaavieritestilaitteella | mg/l | mg/l | 1055 | 353 | 80% | name+unit+values | 0 | [2.5, 5, 9, 14, 21, 30, 45, 67, 104] |  | A[404] |  |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 4927 | esozpa |  |  | 838 | 760 | 100% | name | 100 |  |  |  |  | Esofaguksen pH:n ja impedanssin pitkäaikaisrekisteröinti |  |  |  | Esophageal pH and impedance 24 hour monitoring |
-| 4928 | fs-rf | iu/ml | iu/ml | 1088 | 966 | 21% | name+unit+values | 0 | [7, 9, 10, 12, 15, 18, 25.2, 41, 107.9] | AF[0,14] AM[,14] | A[527];H[41] |  |  | Reumafaktori, määritys | Fasting serum |  | Rheumatoid factor [Units/volume] in Serum --fasting |
-| 4929 | fs-rf |  |  | 3875 | 3364 | 77% | name+values | 91.02 | [6, 7, 8, 9, 9, 10, 12, 17, 29] | AF[,14] AM[,14] MF[,14] MM[,14] | A[88] | BELOW 90% |  | Reumafaktori, määritys | Fasting serum |  | Rheumatoid factor [Units/volume] in Serum --fasting |
-| 4930 | kalium,hoitoyksikönvieritesti,veri | mmol/l | mmol/l | 1314 | 778 | 100% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.5, 4.7] | AF[3.3,4.8] AM[3.3,4.8] | N[147];L[11];H[8] |  |  |  |  |  | Potassium [Moles/volume] in Blood |
-| 4931 | keuhkoahtaumatautiriski(tupakoivilla) |  |  | 19123 | 17704 | 100% | name | 100 |  |  | A[5798] |  |  |  |  |  | Chronic obstructive pulmonary disease risk [Interpretation] |
-| 4932 | keuhkoahtaumatautiriski(tupakoivilla),vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | A[3974] |  |  |  |  |  | Chronic obstructive pulmonary disease relative risk [Interpretation] |
-| 4933 | keuhkosyöpäriski(tupakoivilla) |  |  | 19123 | 17704 | 100% | name | 100 |  |  | A[5797] |  |  |  |  |  | Lung cancer risk [Interpretation] |
-| 4934 | keuhkosyöpäriski(tupakoivilla),vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | A[3974] |  |  |  |  |  | Lung cancer relative risk [Interpretation] |
-| 4935 | maksanfibroosijakirroosiriski |  |  | 18613 | 17271 | 100% | name | 100 |  |  | N[4331];A[1466] |  |  |  |  |  | Liver fibrosis and cirrhosis risk [Interpretation] |
-| 4936 | natrium,hoitoyksikönvieritesti,veri | mmol/l | mmol/l | 1315 | 778 | 100% | name+unit+values | 0.08 | [132, 135, 137, 138, 139, 140, 141, 142, 143] | AF[137,144] AM[137,144] | N[113];L[49] |  |  |  |  |  | Sodium [Moles/volume] in Blood |
-| 4937 | p-reumafaktori | iu/ml | iu/ml | 1616 | 1459 | 29% | name+unit+values | 0 | [5, 6, 8, 10, 10.8, 12.1, 15, 22, 47.4] | AF[0,14] AM[0,14] | N[853];A[385];H[128] |  |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
-| 4938 | p-reumafaktori |  |  | 3823 | 3355 | 69% | name | 99.48 |  | AF[0,14] AM[0,14] | N[3206];H[7] | BELOW 76% |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
-| 4939 | p-reumafaktori,määritys | iu/ml | iu/ml | 696 | 641 | 28% | name+unit+values | 0 | [6, 10, 11, 12, 13, 14, 16, 23, 50] | AF[0,15] AM[0,15] | N[307];A[228];H[7] |  |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
-| 4940 | p-reumafaktori,määritys |  |  | 1763 | 1613 | 72% | name | 96.65 |  | AF[0,14] AM[0,14] | N[1397];A[33] | BELOW 85% |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
-| 4941 | p-reumafaktori,rf |  |  | 615 | 555 | 58% | name | 100 |  | AF[0,14] AM[0,14] |  |  |  |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
-| 4942 | p-rf | iu/ml | iu/ml | 18603 | 15479 | 31% | name+unit+values | 4.26 | [6, 8, 10, 11.2, 13.4, 17, 24, 43, 99] | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[3500];A[5095];H[3276] |  | P -Reumafaktori, määritys |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
-| 4943 | p-rf | u/ml | u/ml | 823 | 727 | 1% | name+unit+values | 0 | [10, 11, 13, 15, 20, 27, 42, 75, 145] | AF[,14] AM[,14] | N[42];A[513] |  | P -Reumafaktori, määritys |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
-| 4944 | p-rf |  |  | 40266 | 33643 | 67% | name | 100 |  | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[9928];A[46];H[22] | ABOVE <1%, BELOW 99% | P -Reumafaktori, määritys |  | Plasma |  | Rheumatoid factor [Units/volume] in Serum or Plasma |
-| 4945 | rasvamaksatautiriski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[2123];A[1851] |  |  |  |  |  | Fatty liver disease relative risk [Interpretation] |
-| 4946 | rasvapaketti(6027fp-lipidit) |  |  | 1291 | 934 | 100% | name | 100 |  |  |  |  |  |  |  |  | Lipid panel - Serum or Plasma --fasting |
-| 4947 | rasvapaketti(fp-lipidit) |  |  | 1715 | 1226 | 100% | name | 100 |  |  | N[1715] |  |  |  |  |  | Lipid panel - Serum or Plasma --fasting |
-| 4948 | rasvapaketti(lipidit) |  |  | 1205 | 979 | 99% | name | 100 |  |  | N[1205] |  |  |  |  |  | Lipid panel - Serum or Plasma |
-| 4949 | rasvapaketti,seuranta |  |  | 4111 | 2991 | 100% | name | 100 |  |  | N[2190] |  |  |  |  |  | Lipid panel - Serum or Plasma |
-| 4950 | respiratorisetbakteerit,nukl |  |  | 510 | 416 | 100% | name | 100 |  |  |  |  |  |  |  |  | Respiratory bacteria DNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 4951 | respiratorisetmikrobit,nukleiinihappo(kval) |  |  | 802 | 672 | 100% | name | 100 |  |  | A[34] | POS 1%, NEG <1% |  |  |  |  | Respiratory pathogens DNA and RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 4952 | rr-pa |  |  | 1631 | 1529 | 100% | name | 100 |  |  | N[144] |  | Verenpaine, pitkäaikaisrekisteröinti (24 h) |  |  | Long-term / prolonged | Blood pressure 24 hour ambulatory panel |
-| 4953 | s-hfostr | u/l | u/l | 948 | 352 | 97% | name+unit+values | 0.11 | [1.48, 1.7, 1.9, 2.1, 2.3, 2.51, 2.9, 3.4, 4.2] |  | N[148];A[24];L[10];H[25] |  | S -Hapan fosfataasi, tartraattiresistentti 5b |  | Serum |  | Acid phosphatase.tartrate resistant 5b [Enzymatic activity/volume] in Serum |
-| 4954 | s-rf | iu/ml | iu/ml | 12892 | 11581 | 28% | name+unit+values | 0 | [7, 8.8, 9.6, 10.3, 11, 12, 14, 21, 52.8] | AF[0,14] AM[0,14] MF[0,14] MM[,14] | N[2060];A[1259];H[2112] |  | S -Reumafaktori, määritys |  | Serum |  | Rheumatoid factor [Units/volume] in Serum |
-| 4955 | s-rf | kiu/l | kiu/l | 6015 | 5299 | 13% | name+unit+values | 0 | [5, 6, 7, 8, 9, 10, 12, 16, 34] | AF[,14] AM[,14] MF[,14] | N[724];A[1076];H[243] |  | S -Reumafaktori, määritys |  | Serum |  | Rheumatoid factor [Units/volume] in Serum |
-| 4956 | s-rf |  |  | 26737 | 23619 | 58% | name | 100 |  | AF[0,14] AM[0,14] MF[0,14] MM[0,14] | N[8175];A[61] | ABOVE <1%, BELOW 95% | S -Reumafaktori, määritys |  | Serum |  | Rheumatoid factor [Units/volume] in Serum |
-| 4957 | sydän-javerisuonitautiriski |  |  | 19072 | 17664 | 100% | name | 100 |  |  | N[4047];A[1750] |  |  |  |  |  | Cardiovascular disease risk [Interpretation] |
-| 4958 | sydän-javerisuonitautiriski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[2274];A[1700] |  |  |  |  |  | Cardiovascular disease relative risk [Interpretation] |
-| 4959 | sydäninfarktiriski |  |  | 19136 | 17713 | 100% | name | 100 |  |  | N[4806];A[997] |  |  |  |  |  | Myocardial infarction risk [Interpretation] |
-| 4960 | sydäninfarktiriski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[2325];A[1649] |  |  |  |  |  | Myocardial infarction relative risk [Interpretation] |
-| 4961 | tyypin2diabetesriski |  |  | 19123 | 17704 | 100% | name | 100 |  |  | N[4119];A[1678] |  |  |  |  |  | Type 2 diabetes mellitus risk [Interpretation] |
-| 4962 | tyypin2diabetesriski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[1885];A[2089] |  |  |  |  |  | Type 2 diabetes mellitus relative risk [Interpretation] |
+| 4899 | -myhecp |  |  | 528 | 347 | 100% | name | 100 |  |  | N[100] |  |  |  |  |  |  |
+| 4900 | -myrkyt |  |  | 442 | 377 | 100% | name | 100 |  |  | N[94] |  |  |  |  |  | Drug screen panel |
+| 4901 | -sytoblok |  |  | 226 | 186 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microscopic observation [Identifier] in Specimen by Cyto stain |
+| 4902 | -sytokiir |  |  | 252 | 220 | 100% | name | 100 |  |  | A[19] |  |  |  |  |  | Microscopic observation [Identifier] in Specimen by Cyto stain |
+| 4903 | ab-het-oks |  |  | 583 | 395 | 100% | name | 100 |  |  | N[248] |  |  |  | Arterial blood |  | Oximetry panel - Arterial blood |
+| 4904 | b-intoks |  |  | 1528 | 1112 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Drug screen panel - Blood |
+| 4905 | b-myogl-v |  |  | 264 | 155 | 100% | name+values | 2.27 | [40.3, 49.3, 56.5, 65.8, 74.7, 86.2, 101, 118, 148] |  | A[71] |  |  |  | Blood | Free or unconjugated | Myoglobin [Mass/volume] in Blood |
+| 4906 | b-myrkky |  |  | 108 | 77 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Drug screen panel - Blood |
+| 4907 | b-myrkkyv |  |  | 653 | 478 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Drug screen panel - Blood |
+| 4908 | b-myrkkyveri |  |  | 170 | 136 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Drug screen panel - Blood |
+| 4909 | b-myrkyt |  |  | 220 | 172 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Drug screen panel - Blood |
+| 4910 | b-sikiör |  |  | 110 | 66 | 100% | name | 100 |  |  |  | POS 56%, NEG 37% |  |  | Blood |  | Fetal RhD [Presence] in Maternal Blood |
+| 4911 | b-sikiörh |  |  | 6215 | 4009 | 100% | name | 100 |  |  | N[685];A[717] | POS 60%, NEG 31% |  |  | Blood |  | Fetal RhD [Presence] in Maternal Blood |
+| 4912 | e-hypokr | % | % | 350 | 81 | 95% | name+unit+values | 0 | [0.6, 1, 1.2, 1.7, 2.2, 2.9, 3.8, 5, 7.6] | AM[0,4] | A[92] |  |  |  | Erythrocyte |  | Erythrocytes.hypochromic/100 erythrocytes in Blood |
+| 4913 | ex-syto-1 |  |  | 325 | 151 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  | Microscopic observation [Identifier] in Sputum by Cyto stain |
+| 4914 | ex-syto-1c |  |  | 435 | 144 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  | Microscopic observation [Identifier] in Sputum by Cyto stain |
+| 4915 | l-myel | % | % | 15503 | 4964 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 2, 4] | AF[0,0] AM[0,0] MF[0,0] MM[,0] | N[288];A[6710];H[702] |  |  |  | Leukocyte |  | Myelocytes/100 leukocytes in Blood |
+| 4916 | l-myel |  |  | 516 | 292 | 3% | name | 100 |  |  | N[460] |  |  |  | Leukocyte |  | Myelocytes/100 leukocytes in Blood |
+| 4917 | l-myel-m | % | % | 2822 | 1038 | 80% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 2, 3, 5] | AF[,0] AM[,0] MF[,0] | N[20];A[1689] |  |  |  | Leukocyte | Supine (lying down) | Myelocytes/100 leukocytes in Blood by Manual count |
+| 4918 | l-myel-m |  |  | 720 | 328 | 20% | name+values | 49.03 | [0, 0, 0, 0, 0, 0, 0, 0, 2] | AF[,0] AM[,0] MF[,0] | N[75];A[200] |  |  |  | Leukocyte | Supine (lying down) | Myelocytes/100 leukocytes in Blood by Manual count |
+| 4919 | l-myelo | % | % | 173 | 68 | 72% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.5, 2.5] |  |  |  |  |  | Leukocyte |  | Myelocytes/100 leukocytes in Blood |
+| 4920 | l-myelos | % | % | 23040 | 6213 | 13% | name+unit+values | 1.3 | [0, 0, 0, 0, 0, 1, 1, 2, 4] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[164];A[8829];H[1655] |  |  |  | Leukocyte |  | Myelocytes/100 leukocytes in Blood |
+| 4921 | l-myelos |  |  | 149001 | 33828 | 87% | name+values | 99.64 | [0, 0, 0, 0, 0, 0, 1, 1, 2] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2274];A[82];H[128] |  |  |  | Leukocyte |  | Myelocytes/100 leukocytes in Blood |
+| 4922 | ly-sytotuo |  |  | 102 | 74 | 100% | name | 100 |  |  | N[35] |  |  |  | Lymphocyte |  | Microscopic observation [Identifier] in Lymph by Cyto stain |
+| 4923 | muuhpvtyyppikuin16/18 |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[67] | POS 10%, NEG 90% |  |  |  |  | Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection |
+| 4924 | myel | % | % | 5977 | 2105 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 3] | AF[,0] AM[,0] MF[,0] | N[39];A[2101] |  |  |  |  |  | Myelocytes/100 leukocytes in Blood |
+| 4925 | p-hyyttek |  |  | 12999 | 4592 | 100% | name | 100 |  |  | N[66];A[6] |  |  |  | Plasma |  | Coagulation factor panel - Plasma |
+| 4926 | pt-hyytek |  |  | 106 | 83 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Coagulation factor panel |
+| 4927 | pt-spr |  |  | 752 | 437 | 100% | name | 100 |  |  | N[148] |  |  |  | Patient |  | Spirometry panel |
+| 4928 | pt-sydperg |  |  | 117 | 117 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Exercise stress EKG panel |
+| 4929 | pt-sydperq |  |  | 923 | 907 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Exercise stress EKG panel |
+| 4930 | pt-sydrasq |  |  | 197 | 197 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Exercise stress EKG panel |
+| 4931 | pt-sydrtuä |  |  | 139 | 132 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | US Heart stress |
+| 4932 | pt-sydänuä |  |  | 3203 | 2652 | 100% | name | 100 |  |  | N[116] |  |  |  | Patient |  | US Heart |
+| 4933 | s-myplcf | titre | titre | 111 | 99 | 10% | name+unit+values | 1.8 | [8, 8, 8, 8, 16, 16, 32, 32, 128] |  |  |  |  |  | Serum |  | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation |
+| 4934 | s-myplcf |  |  | 978 | 845 | 90% | name | 100 |  |  | N[36] | BELOW 98% |  |  | Serum |  | Mycoplasma pneumoniae Ab [Titer] in Serum by Complement fixation |
+| 4935 | s-sydämenikä |  |  | 267 | 245 | 100% | name+values | 0 | [37, 42.7, 46.4, 49.9, 54.3, 57, 60.4, 64.3, 69.5] |  | H[9] |  |  |  | Serum |  | Heart age [Time] |
+| 4936 | s-tygl-va | u/ml | u/ml | 1189 | 437 | 11% | name+unit+values | 0.42 | [6.6, 8.5, 20, 24.7, 31.2, 42.3, 68.4, 143, 548] | AF[,40] AM[,40] | N[64];A[389];H[83] |  |  |  | Serum |  | Thyroglobulin Ab [Units/volume] in Serum or Plasma |
+| 4937 | s-tygl-va |  |  | 9327 | 1434 | 89% | name | 99.67 |  | AF[,40] AM[,40] | N[2651];A[17] | NEG 1%, BELOW 97% |  |  | Serum |  | Thyroglobulin Ab [Units/volume] in Serum or Plasma |
+| 4938 | sipro |  |  | 179 | 104 | 100% | name | 100 |  |  |  |  |  |  |  |  | Ciprofloxacin [Susceptibility] |
+| 4939 | sydämenuä |  |  | 359 | 346 | 100% | name | 100 |  |  |  |  |  |  |  |  | US Heart |
+| 4940 | ts-sytobl |  |  | 116 | 101 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Microscopic observation [Identifier] in Tissue by Cyto stain |
+| 4941 | tyyppi16hpv |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[9] | POS 2%, NEG 98% |  |  |  |  | Human papilloma virus 16 DNA [Presence] in Cervix by NAA with probe detection |
+| 4942 | tyyppi18hpv |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  | Human papilloma virus 18 DNA [Presence] in Cervix by NAA with probe detection |
+| 4943 | työkyky | form | form | 207 | 206 | 91% | name+unit+values | 0 | [7, 8, 8, 8, 9, 9, 9, 9, 10] |  |  |  |  |  |  |  | Work ability [Score] |
+| 4944 | työkyky0-10 | form | form | 369 | 366 | 92% | name+unit+values | 0 | [7, 8, 8, 8, 9, 9, 9, 10, 10] |  |  |  |  |  |  |  | Work ability [Score] |
+| 4945 | työkyky2 | form | form | 165 | 165 | 87% | name+unit+values | 0 | [2, 2, 2, 2, 2, 2, 7, 9, 9] |  |  |  |  |  |  |  | Work ability in 2 years [Score] |
+| 4946 | työkyky2vuotta | form | form | 265 | 262 | 84% | name+unit+values | 0 | [1, 2, 2, 2, 2, 2, 8, 9, 10] |  |  |  |  |  |  |  | Work ability in 2 years [Score] |
+| 4947 | työt |  |  | 534 | 326 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4948 | työteli1 |  |  | 126 | 126 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4949 | työteli5 |  |  | 119 | 119 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4950 | työtepe |  |  | 428 | 421 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4951 | u-hyalie | e6/l | e6/l | 15275 | 4893 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,1] AM[,1] MF[,1] | N[828];A[1403] |  |  |  | Urine |  | Hyaline casts [#/volume] in Urine |
+| 4952 | u-hyalie |  |  | 467 | 333 | 3% | name | 98.07 |  | AF[,1] AM[,1] | N[20];A[54] | ABOVE 10% |  |  | Urine |  | Hyaline casts [#/volume] in Urine |
+| 4953 | u-hyalier | e6/l | e6/l | 11470 | 4233 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.1, 0.1, 0.3, 0.6] | AF[,1] AM[,1] | N[1124];A[1014] |  |  |  | Urine |  | Hyaline casts [#/volume] in Urine |
+| 4954 | u-hyalier | u/field | u/field | 109 | 104 | 1% | name+unit+values | 8.26 | [0, 1, 1, 1, 1, 1, 1, 1, 2] |  |  |  |  |  | Urine |  | Hyaline casts [#/area] in Urine sediment by Light microscopy |
+| 4955 | u-hyalier |  |  | 816 | 595 | 7% | name+values | 30.88 | [0, 0, 0, 0, 0, 0, 0, 0, 0.3] | AF[,1] AM[,1] | N[487];A[65] |  |  |  | Urine |  | Hyaline casts [#/volume] in Urine |
+| 4956 | u-hyallie | e6/l | e6/l | 146 | 99 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0.1, 0.1, 0.4, 0.6, 1] | AF[0,1] AM[0,1] | N[127];A[19] |  |  |  | Urine |  | Hyaline casts [#/volume] in Urine |
+| 4957 | u-intoks |  |  | 158 | 150 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Drug screen panel - Urine |
+| 4958 | u-syto-1 |  |  | 10816 | 4978 | 100% | name | 100 |  |  | N[159];A[72] |  |  |  | Urine |  | Microscopic observation [Identifier] in Urine by Cyto stain |
+| 4959 | vb-het-oks |  |  | 482 | 94 | 100% | name | 100 |  |  | N[8] |  |  |  | Venous blood |  | Oximetry panel - Venous blood |
 

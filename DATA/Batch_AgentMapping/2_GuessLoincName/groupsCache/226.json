@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "row_id": 9983,
+      "loinc_name_guess": "Horse dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9984,
+      "loinc_name_guess": "Codfish IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9985,
+      "loinc_name_guess": "Cat dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9986,
+      "loinc_name_guess": "Cat dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9987,
+      "loinc_name_guess": "Dog dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9988,
+      "loinc_name_guess": "Dog dander IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9989,
+      "loinc_name_guess": "Common silver birch IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9990,
+      "loinc_name_guess": "Common silver birch IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9991,
+      "loinc_name_guess": "Mugwort IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9992,
+      "loinc_name_guess": "Mugwort IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9993,
+      "loinc_name_guess": "Timothy IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9994,
+      "loinc_name_guess": "Timothy IgE Ab [Units/volume] in Serum"
+    },
+    {
+      "row_id": 9995,
+      "loinc_name_guess": "Wheat IgE Ab [Units/volume] in Serum"
+    }
+  ],
+  "reflection": "All rows in this group are bilingual Finnish/Swedish allergen-specific IgE tests (`s-allige,<allergen>`), where none had `LongName` or `analyte_meaning` populated. A notable data pattern is that the same `TEST_NAME` splits into two rows: one with `u/ml` and numeric values above the `0.35` cutoff, and a larger unitless row with `value_missing_p = 100` where results are censored below the detection limit (`BELOW` 54-81%) or written as `NEG` (up to 75% in cat and dog dander, likely reflecting `<0.35` reported textually as negative). Because `NEG` remains below 80% and `allige` denotes a quantitative allergen IgE assay, all rows map to `[Units/volume] in Serum`. Ambiguities to watch during candidate selection include LOINC's specific botanical/allergen naming conventions (such as `Common silver birch` for `koivu/bjork` and `Wheat` rather than wheat flour for `vehna(jauho)`)."
+}

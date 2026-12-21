@@ -1,0 +1,504 @@
+{
+  "rows": [
+    {
+      "row_id": 7060,
+      "omop_concept_id": "3033060",
+      "omop_concept_name": "Aspergillus sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Aspergillus sp DNA bcs -aspenho and LongName -Aspergillus, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 4%, NEG 71% ; in Specimen bcs leading dash - with no specimen prefix ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7061,
+      "omop_concept_id": "1092116",
+      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bacteria DNA bcs -bakteeri,nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234881",
+          "reason": "Broad-range bacterial PCR in clinical labs often targets Bacterial 16S rRNA, which has 10,260 network records, though 16S rRNA is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 7062,
+      "omop_concept_id": "1092116",
+      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bacteria DNA bcs -bakteeri,nukleiinihappo ; [Presence] bcs -osoitus (qualitative demonstration) ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234881",
+          "reason": "Broad-range bacterial PCR often targets Bacterial 16S rRNA, though 16S rRNA is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 7063,
+      "omop_concept_id": "1092116",
+      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bacteria DNA bcs -baktnho and LongName -Bakteeri, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 8%, NEG 18% ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234881",
+          "reason": "Finnish -BaktNhO is commonly a broad-range Bacterial 16S rRNA PCR assay (10,260 records), though 16S rRNA is not named in TEST_NAME or LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 7064,
+      "omop_concept_id": "648686",
+      "omop_concept_name": "Borrelia sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Borrelia sp DNA bcs -borrnho and LongName -Borrelia, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 3%, NEG 64% ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nho and nukleiinihappo ; note in_target is FALSE (target gap)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091135",
+          "reason": "In-target genus alternative Borreliella sp DNA [Presence], though Borreliella excludes relapsing-fever Borrelia and the code states Borrelia."
+        },
+        {
+          "omop_concept_id": "3028372",
+          "reason": "In-target Borrelia burgdorferi DNA [Presence] with 12,120 records, though the code does not restrict to burgdorferi."
+        },
+        {
+          "omop_concept_id": "3030429",
+          "reason": "In-target Borrelia sp DNA [Identifier] in Specimen, though pos_neg_p shows POS/NEG presence reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 7065,
+      "omop_concept_id": "3965975",
+      "omop_concept_name": "Dermatophytes DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Dermatophytes DNA bcs -dermnho and LongName -Dermatofyytit, nukleiinihappo ; [Presence] bcs kval and pos_neg_p POS 8%, NEG 11% ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7066,
+      "omop_concept_id": "3053301",
+      "omop_concept_name": "Helicobacter pylori DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Helicobacter pylori DNA bcs -hepynho and LongName -Helicobacter pylori, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS <1%, NEG 8% ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7067,
+      "omop_concept_id": "3966625",
+      "omop_concept_name": "Legionella sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella sp DNA bcs -leginho and LongName -Legionella, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 4% ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020565",
+          "reason": "High-volume (214,260 records) Legionella pneumophila DNA [Presence] in Specimen, though the code names genus Legionella rather than pneumophila."
+        }
+      ]
+    },
+    {
+      "row_id": 7068,
+      "omop_concept_id": "3966625",
+      "omop_concept_name": "Legionella sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella sp DNA bcs -legionella,nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020565",
+          "reason": "High-volume Legionella pneumophila concept, though the code specifies genus Legionella only."
+        }
+      ]
+    },
+    {
+      "row_id": 7069,
+      "omop_concept_id": "1091162",
+      "omop_concept_name": "Fungus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Fungus DNA bcs -sieni,nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175636",
+          "reason": "Fungal 18s rRNA gene [Presence] is a common broad-range fungal PCR target, though 18s rRNA is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 7070,
+      "omop_concept_id": "1091162",
+      "omop_concept_name": "Fungus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Fungus DNA bcs -sieninukleiinihappo ; [Presence] bcs qualitative nucleic acid test with no numeric values ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175636",
+          "reason": "Fungal 18s rRNA gene [Presence] is a plausible broad-range fungal PCR target, though 18s rRNA is not stated."
+        }
+      ]
+    },
+    {
+      "row_id": 7071,
+      "omop_concept_id": "1091162",
+      "omop_concept_name": "Fungus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Fungus DNA bcs -siennho and LongName -Sieni, nukleiinihappo ; [Presence] bcs (kval) and NEG <1% ; in Specimen bcs leading dash - with no specimen stated ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175636",
+          "reason": "Fungal 18s rRNA gene [Presence] is a plausible broad-range fungal PCR target, though 18s rRNA is not stated."
+        }
+      ]
+    },
+    {
+      "row_id": 7072,
+      "omop_concept_id": "40760156",
+      "omop_concept_name": "Chromosome 13+18+21+X+Y aneuploidy in Amniotic fluid by Molecular genetics method Nominal",
+      "reasoning": "Chromosome 13+18+21+X+Y aneuploidy bcs Am-Trisomia (prenatal trisomy screen) ; Nominal bcs (kval) ; in Amniotic fluid bcs prefix am- ; by Molecular genetics method bcs nho and nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code states Trisomia (typically 13, 18, 21) without explicitly naming +X+Y sex chromosome aneuploidy, and no 13+18+21-only amniotic fluid molecular genetics concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 7073,
+      "omop_concept_id": "36031318",
+      "omop_concept_name": "Borrelia sp DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Borrelia sp DNA bcs b-borrnho and LongName B -Borrelia, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 74% ; in Blood bcs prefix b- ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044820",
+          "reason": "Borrelia burgdorferi DNA [Presence] in Blood (9,770 records), though the code specifies genus Borrelia rather than burgdorferi."
+        }
+      ]
+    },
+    {
+      "row_id": 7074,
+      "omop_concept_id": "1092116",
+      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bacteria DNA bcs bakteeri,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 26% ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234881",
+          "reason": "Bacterial 16S rRNA [Presence] in Specimen (10,260 records) is a common broad-range bacterial PCR target, though 16S rRNA is not stated."
+        }
+      ]
+    },
+    {
+      "row_id": 7075,
+      "omop_concept_id": "1092116",
+      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bacteria DNA bcs bakteerit,nukleiinihappo ; [Presence] bcs truncated (kva and pos_neg_p POS 3%, NEG 77% ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234881",
+          "reason": "Bacterial 16S rRNA [Presence] in Specimen (10,260 records) is a common broad-range bacterial PCR target, though 16S rRNA is not stated."
+        }
+      ]
+    },
+    {
+      "row_id": 7076,
+      "omop_concept_id": "1092116",
+      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bacteria DNA bcs baktnho and analyte_meaning Bakteeri, nukleiinihappo ; [Presence] bcs o suffix and pos_neg_p POS 22%, NEG 66% ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234881",
+          "reason": "Bacterial 16S rRNA [Presence] in Specimen (10,260 records) is a common broad-range bacterial PCR target, though 16S rRNA is not stated."
+        }
+      ]
+    },
+    {
+      "row_id": 7077,
+      "omop_concept_id": "1092359",
+      "omop_concept_name": "Campylobacter sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Campylobacter sp DNA bcs campnho and analyte_meaning Campylobacter, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 4%, NEG 96% ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7078,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no Chorionic villus sample molecular genetics trisomy/aneuploidy concept (only Amniotic fluid 40760156, Tissue 40760148, Blood 40760149, and Chromosome 21 FISH 42527802 are in candidates).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7079,
+      "omop_concept_id": "3965975",
+      "omop_concept_name": "Dermatophytes DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Dermatophytes DNA bcs dermatofyytit,nukleiinihappo ; [Presence] bcs qualitative nucleic acid test with no numeric values ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7080,
+      "omop_concept_id": "3965975",
+      "omop_concept_name": "Dermatophytes DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Dermatophytes DNA bcs dermatofyytit,nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7081,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No bacteria-specific Stool NAA concept in candidate list: 1092116 Bacteria DNA [Presence] has generic Specimen rather than Stool (clinically unsuitable for stool flora), and 21492668 Gastrointestinal pathogens identified in Stool covers viruses and parasites as well as bacteria.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7082,
+      "omop_concept_id": "1469649",
+      "omop_concept_name": "Campylobacter sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Campylobacter sp DNA bcs f-campnho and LongName F -Campylobacter, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 3%, NEG 95% ; in Stool bcs prefix f- ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7083,
+      "omop_concept_id": "1469649",
+      "omop_concept_name": "Campylobacter sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Campylobacter sp DNA bcs f-campylobacter,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 92% ; in Stool bcs prefix f- ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7084,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Parasite DNA [Presence] or Parasites identified in Stool by NAA concept in candidate list (only individual parasite species and multi-kingdom 21492668 Gastrointestinal pathogens identified in Stool are present).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7085,
+      "omop_concept_id": "1616933",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs f-salmnho and LongName F -Salmonella, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS <1%, NEG 96% ; in Stool bcs prefix f- ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7086,
+      "omop_concept_id": "1616933",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs f-salmonella,nukleiinihappo ; [Presence] bcs (kval) ; in Stool bcs prefix f- ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7087,
+      "omop_concept_id": "3966163",
+      "omop_concept_name": "Shigella sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Shigella sp DNA bcs f-shigella,nukleiinihappo ; [Presence] bcs (kval) ; in Stool bcs prefix f- ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469633",
+          "reason": "Shigella species+EIEC DNA [Presence] in Stool, though EIEC is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 7088,
+      "omop_concept_id": "3966163",
+      "omop_concept_name": "Shigella sp DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Shigella sp DNA bcs f-shignho and LongName F -Shigella, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 98% ; in Stool bcs prefix f- ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "1469633",
+          "reason": "Shigella species+EIEC DNA [Presence] in Stool, though EIEC is not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 7089,
+      "omop_concept_id": "1617136",
+      "omop_concept_name": "Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio parahaemolyticus DNA bcs f-vibrioparahaemolyticus,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 98% ; in Stool bcs prefix f- ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7090,
+      "omop_concept_id": "1617136",
+      "omop_concept_name": "Vibrio parahaemolyticus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio parahaemolyticus DNA bcs f-vibrioparahaemolyticusnukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 100% ; in Stool bcs prefix f- ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7091,
+      "omop_concept_id": "1617314",
+      "omop_concept_name": "Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio vulnificus DNA bcs f-vibriovulnificus,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 98% ; in Stool bcs prefix f- ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7092,
+      "omop_concept_id": "1617314",
+      "omop_concept_name": "Vibrio vulnificus DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio vulnificus DNA bcs f-vibriovulnificusnukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 100% ; in Stool bcs prefix f- ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7093,
+      "omop_concept_id": "1617673",
+      "omop_concept_name": "Vibrio cholerae DNA [Presence] in Stool by NAA with probe detection",
+      "reasoning": "Vibrio cholerae DNA bcs f-vichnho and LongName F -Vibrio cholerae, nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 99% ; in Stool bcs prefix f- ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7094,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Virus identified in Stool by NAA concept in candidate list (3001849 is by Culture, and 21492668 Gastrointestinal pathogens identified in Stool is not restricted to viruses).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7095,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Yersinia sp DNA [Presence] in Stool concept in candidate list (only Yersinia enterocolitica 37020818 in Stool, or Yersinia sp DNA [Identifier] in Specimen 3050126).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7096,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Yersinia sp DNA [Presence] in Stool concept in candidate list (37020818 narrows to Yersinia enterocolitica which is not stated in f-yersnho, while 3050126 is [Identifier] in Specimen contradicting pos_neg_p POS <1%, NEG 97%).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7097,
+      "omop_concept_id": "3053301",
+      "omop_concept_name": "Helicobacter pylori DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Helicobacter pylori DNA bcs hepynho and analyte_meaning -Helicobacter pylori, nukleiinihappo ; [Presence] bcs o suffix and (kval) ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7098,
+      "omop_concept_id": "1092116",
+      "omop_concept_name": "Bacteria DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Bacteria DNA bcs li-baktnho and LongName Li-Bakteeri, nukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs no CSF-specific Bacteria DNA candidate was returned for prefix li- (Cerebrospinal fluid) ; by NAA with probe detection bcs nho and nukleiinihappo",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234881",
+          "reason": "Bacterial 16S rRNA [Presence] in Specimen (10,260 records) if the assay specifically targets 16S rRNA."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate Specimen is broader than the Cerebrospinal fluid specimen stated by prefix li-."
+        }
+      ]
+    },
+    {
+      "row_id": 7099,
+      "omop_concept_id": "3016894",
+      "omop_concept_name": "Varicella zoster virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Varicella zoster virus DNA bcs li-varicella-zostervirus,nukleiinihappo ; [Presence] bcs (kval) ; in Cerebral spinal fluid bcs prefix li- ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7100,
+      "omop_concept_id": "3964758",
+      "omop_concept_name": "Microsporum canis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Microsporum canis DNA bcs microsporumcanis,nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 100% ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7101,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No quantitative Bacteria DNA in Periodontal pocket concept in candidate list (only quantitative 16S rRNA in XXX.body fluid or XXX.tissue, and qualitative single-species periodontal bacteria in Specimen).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7102,
+      "omop_concept_id": "3032674",
+      "omop_concept_name": "Salmonella sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Salmonella sp DNA bcs salmnho and analyte_meaning Salmonella, nukleiinihappo ; [Presence] bcs o suffix and pos_neg_p POS <1%, NEG 99% ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7103,
+      "omop_concept_id": "1091162",
+      "omop_concept_name": "Fungus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Fungus DNA bcs siennho and analyte_meaning -Sieni, nukleiinihappo ; [Presence] bcs o suffix and (kval) ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175636",
+          "reason": "Fungal 18s rRNA gene [Presence] in Specimen if the assay targets 18s rRNA, though not stated in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 7104,
+      "omop_concept_id": "40760148",
+      "omop_concept_name": "Fetal chromosome 13+18+21+X+Y aneuploidy in Tissue by Molecular genetics method Nominal",
+      "reasoning": "Fetal chromosome 13+18+21+X+Y aneuploidy bcs ts-trinho and analyte_meaning Trisomia ; Nominal bcs (kval) ; in Tissue bcs prefix ts- ; by Molecular genetics method bcs nho",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Fetal and +X+Y qualifiers are not explicitly stated in ts-trinho (Trisomia), and no 13+18+21-only Tissue molecular genetics concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 7105,
+      "omop_concept_id": "40764132",
+      "omop_concept_name": "Vibrio cholerae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Vibrio cholerae DNA bcs vibriocholeraenukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7106,
+      "omop_concept_id": "3031357",
+      "omop_concept_name": "Vibrio parahaemolyticus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Vibrio parahaemolyticus DNA bcs vibrioparahaemolyticusnukleiinihappo ; [Presence] bcs (kval) ; in Specimen bcs no specimen prefix stated ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7107,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Vibrio vulnificus DNA [Presence] in Specimen concept in candidate list (only in Stool 1617314 and multi-species Vibrio cholerae+parahaemolyticus+vulnificus 1091779 were returned).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7108,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Yersinia sp DNA [Presence] in Specimen concept in candidate list (only species-specific Y. enterocolitica 1091300 / Y. pseudotuberculosis 1091454 / Y. pestis 3029438, or Yersinia sp DNA [Identifier] 3050126 which contradicts pos_neg_p POS <1%, NEG 99%).",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Of the 49 rows in group 159, 39 were mapped and 10 were left unmapped. All rows had `evidence_level` = `name` and `value_missing_p` = 100, though `pos_neg_p` provided strong qualitative `[Presence]` confirmation for many enteric and infectious PCR codes (rows 7060, 7077, 7082-7083, 7085, 7088-7093, 7100, 7102). One mapped concept (`648686` `Borrelia sp DNA [Presence] in Specimen by NAA with probe detection` for row 7064 `-borrnho`) has `in_target` = `FALSE`, indicating a target-list gap since the in-target `Borreliella sp` and `Borrelia burgdorferi` concepts are narrower. Unmapped rows fell into clear vocabulary/retrieval gaps: `cv-trinho` (7078) lacked the `Chorionic villus sample` aneuploidy molecular genetics concept (whereas `am-trinho` and `ts-trinho` matched `+X+Y` aneuploidy concepts at low certainty); `f-baktnho` (7081), `f-paranho` (7084), and `f-viruspatogeenit` (7094) lacked bacteria-, parasite-, and virus-specific stool NAA panel/presence concepts (only multi-kingdom `21492668` or culture `3001849` appeared); `f-yersinia` (7095), `f-yersnho` (7096), and `yersnho` (7108) lacked genus-level `Yersinia sp DNA [Presence]` (only species-specific or `[Identifier]` candidates appeared); `vibriovulnificusnukleiinihappo(kval)` (7107) lacked `in Specimen` (only `in Stool` or 3-species Vibrio appeared); and `pp-baktnh` (7101) lacked any quantitative periodontal pocket bacterial DNA concept. For `li-baktnho` (7098), no CSF-specific `Bacteria DNA` concept was retrieved, so it was mapped to generic `Specimen` (`1092116`) at low certainty."
+}

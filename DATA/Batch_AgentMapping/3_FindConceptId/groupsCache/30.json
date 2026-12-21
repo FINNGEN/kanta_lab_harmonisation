@@ -1,650 +1,628 @@
 {
   "rows": [
     {
-      "row_id": 1329,
-      "omop_concept_id": "3025987",
-      "omop_concept_name": "Albumin [Presence] in Urine",
-      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and value_deciles [0..0] ; in Urine bcs no specimen stated in the code, inferred from standard qualitative albumin dipstick",
+      "row_id": 1399,
+      "omop_concept_id": "3049514",
+      "omop_concept_name": "Human papilloma virus genotype [Identifier] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus genotype bcs hhpvgt (hpv + gt genotype, high-risk qualifier absent from candidates) ; [Identifier] bcs gt genotyping yields genotype identifier ; in Specimen bcs no specimen stated in -hhpvgt ; by NAA with probe detection bcs standard genotyping method inferred though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019482",
+          "reason": "Specifies Genital specimen if all samples are genital, though the code omits the specimen."
+        },
+        {
+          "omop_concept_id": "36031337",
+          "reason": "Covers high-risk HPV genotypes specifically, but is a panel in Cervix rather than an identifier."
+        }
+      ]
+    },
+    {
+      "row_id": 1400,
+      "omop_concept_id": "3049514",
+      "omop_concept_name": "Human papilloma virus genotype [Identifier] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus genotype bcs hhpvty (hpv + ty tyypitys/typing, high-risk qualifier absent from candidates) ; [Identifier] bcs ty typing yields genotype identifier ; in Specimen bcs no specimen stated in -hhpvty ; by NAA with probe detection bcs standard typing method inferred though not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019482",
+          "reason": "Specifies Genital specimen if samples are genital, though the code omits the specimen."
+        },
+        {
+          "omop_concept_id": "36031337",
+          "reason": "Covers high-risk HPV genotypes specifically, but is a panel in Cervix rather than an identifier."
+        }
+      ]
+    },
+    {
+      "row_id": 1401,
+      "omop_concept_id": "40764133",
+      "omop_concept_name": "Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 16 DNA bcs hpv16 ; [Presence] bcs pos_neg_p POS 2% and NEG 98% ; in Specimen bcs no specimen stated in -hpv16 ; by NAA with probe detection bcs standard HPV16 PCR method inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236100",
+          "reason": "Cervix is the most common specimen for HPV 16 screening (1.89M records), though -hpv16 does not state Cervix."
+        }
+      ]
+    },
+    {
+      "row_id": 1402,
+      "omop_concept_id": "40764134",
+      "omop_concept_name": "Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus 18 DNA bcs hpv18 ; [Presence] bcs pos_neg_p POS <1% and NEG 99% ; in Specimen bcs no specimen stated in -hpv18 ; by NAA with probe detection bcs standard HPV18 PCR method inferred",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46236101",
+          "reason": "Cervix is the most common specimen for HPV 18 screening (1.89M records), though -hpv18 does not state Cervix."
+        }
+      ]
+    },
+    {
+      "row_id": 1403,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs hpvnh (hpv + nh nucleic acid) ; [Presence] bcs qualitative nucleic acid screen with value_missing_p 100 and no unit ; in Specimen bcs no specimen stated in -hpvnh ; by NAA with probe detection bcs nh (nukleiinihappo)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3045887",
+          "reason": "Uses Probe without NAA and specifies Cervix, which is not in the code."
+        }
+      ]
+    },
+    {
+      "row_id": 1404,
+      "omop_concept_id": "42870370",
+      "omop_concept_name": "Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA [Presence] in Cervix by NAA with probe detection",
+      "reasoning": "Human papilloma virus 31+33+35+39+45+51+52+56+58+59+66+68 DNA bcs hpvohr (other high-risk HPV genotypes besides 16 and 18) ; [Presence] bcs pos_neg_p POS 12% and NEG 88% ; in Cervix bcs no specimen stated in -hpvohr and no Specimen-level candidate exists for these 12 types ; by NAA with probe detection bcs standard multiplex HPV PCR assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029511",
+          "reason": "Matches unspecified Specimen, but loses the specific other-high-risk genotype channel."
+        },
+        {
+          "omop_concept_id": "36031337",
+          "reason": "High-risk genotypes panel in Cervix, whereas POS/NEG results indicate a single presence result."
+        }
+      ]
+    },
+    {
+      "row_id": 1405,
+      "omop_concept_id": "3029511",
+      "omop_concept_name": "Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Human papilloma virus DNA bcs hpvrf (HPV test, rf qualifier ambiguous) ; [Presence] bcs pos_neg_p POS 13% and NEG 79% ; in Specimen bcs no specimen stated in -hpvrf ; by NAA with probe detection bcs standard HPV DNA assay inferred",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42528835",
+          "reason": "If rf denotes high-risk HPV (risk factor/high risk), all 14 HR types in Cervix fits the 13% positivity rate, though neither 14 types nor Cervix is stated."
+        }
+      ]
+    },
+    {
+      "row_id": 1406,
+      "omop_concept_id": "4196180",
+      "omop_concept_name": "Heparin assay",
+      "reasoning": "Heparin bcs heparin in b-heparin ; no property or method stated in code and value_missing_p 100 ; no LOINC Heparin assay in Blood exists in candidates so SNOMED Heparin assay avoids claiming Platelet poor plasma or Thromboelastography",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40769146",
+          "reason": "If b-heparin is actually a misprefixed plasma anti-Xa heparin measurement."
+        },
+        {
+          "omop_concept_id": "40769419",
+          "reason": "Heparin neutralization in Blood by Thromboelastography, if used as a whole-blood heparinase TEG test."
+        }
+      ]
+    },
+    {
+      "row_id": 1407,
+      "omop_concept_id": "44816559",
+      "omop_concept_name": "Phosphatidylethanol [Mass/volume] in Blood",
+      "reasoning": "Phosphatidylethanol bcs peth in b-hspeth (hs qualifier unclear) ; [Mass/volume] bcs only quantitative PEth property in candidates with value_missing_p 100 and no unit ; in Blood bcs b- prefix ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235199",
+          "reason": "If b-hspeth is a qualitative screening test rather than quantitative."
+        },
+        {
+          "omop_concept_id": "3964626",
+          "reason": "If b-hspeth orders a PEth panel rather than a single value."
+        }
+      ]
+    },
+    {
+      "row_id": 1408,
+      "omop_concept_id": "44816559",
+      "omop_concept_name": "Phosphatidylethanol [Mass/volume] in Blood",
+      "reasoning": "Phosphatidylethanol bcs peth in b-peth ; [Mass/volume] bcs UNIT mg/l (though MEASUREMENT_UNIT umol/l and reference_ranges [0,0.3] suggest molar concentration, no [Moles/volume] PEth candidate exists) ; in Blood bcs b- prefix ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Specimen is not explicitly stated in TEST_NAME (albumiini(kval)), though qualitative albumin dipstick is routinely performed on urine."
-        }
-      ]
-    },
-    {
-      "row_id": 1330,
-      "omop_concept_id": "3027944",
-      "omop_concept_name": "Amphetamines [Presence] in Urine",
-      "reasoning": "Amphetamines bcs amfetamiini in TEST_NAME and higher record_count for class screen ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 7%, NEG 87% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091049",
-          "reason": "Exact singular match for amfetamiini (Amphetamine [Presence] in Urine), though record_count is 0 compared to 9M for Amphetamines."
+          "reason": "MEASUREMENT_UNIT is umol/l and Finnish reference_ranges [0,0.3] match the 0.30 umol/L cutoff, contradicting the hand-corrected UNIT mg/l and indicating [Moles/volume] if such a concept existed."
         },
         {
-          "omop_concept_id": "3007771",
-          "reason": "Amphetamines [Presence] in Specimen avoids assuming Urine since no specimen prefix is present in TEST_NAME."
+          "omop_concept_id": "1616374",
+          "reason": "PLPEth (16:0/18:2) is the major PEth isoform often measured, though b-peth does not restrict to PLPEth."
         }
       ]
     },
     {
-      "row_id": 1331,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and value_deciles [0..0] ; in Urine bcs no specimen stated in the code, inferred from qualitative ketone dipstick usage",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3035132",
-          "reason": "Could be Ketones [Presence] in Serum or Plasma if this local code was for serum rather than urine."
-        }
-      ]
-    },
-    {
-      "row_id": 1332,
-      "omop_concept_id": "3038458",
-      "omop_concept_name": "Plasmodium sp [Presence] in Blood by Light microscopy",
-      "reasoning": "Plasmodium sp bcs -plas- and LongName B -Plasmodium (kval) ; [Presence] bcs -o suffix, LongName (kval), and value_missing_p 100 ; in Blood bcs b- prefix ; by Light microscopy bcs no methodless Plasmodium sp [Presence] in Blood candidate available",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3030988",
-          "reason": "Plasmodium sp Ag [Presence] in Blood if b-plas-o represents a rapid antigen test rather than blood film microscopy."
-        },
-        {
-          "omop_concept_id": "3004446",
-          "reason": "Plasmodium sp identified in Blood by Light microscopy if species identification is reported."
-        }
-      ]
-    },
-    {
-      "row_id": 1333,
-      "omop_concept_id": "3000764",
-      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
-      "reasoning": "Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 22%, NEG 71% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3045942",
-          "reason": "Benzodiazepines [Presence] in Specimen avoids assuming Urine since no specimen prefix is present in TEST_NAME."
-        }
-      ]
-    },
-    {
-      "row_id": 1334,
-      "omop_concept_id": "3007463",
-      "omop_concept_name": "Buprenorphine [Presence] in Urine",
-      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 14%, NEG 78% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "42529510",
-          "reason": "Buprenorphine [Presence] in Specimen by Screen method avoids assuming Urine, though it adds Screen method."
-        }
-      ]
-    },
-    {
-      "row_id": 1335,
-      "omop_concept_id": "3038458",
-      "omop_concept_name": "Plasmodium sp [Presence] in Blood by Light microscopy",
-      "reasoning": "Plasmodium sp bcs -plas- and LongName E -Plasmodium (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p NEG 78% ; in Blood bcs e- prefix (Erythrocyte) with only Blood concepts available for malaria smear ; by Light microscopy bcs no methodless Plasmodium sp [Presence] in Blood candidate available",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3004446",
-          "reason": "Plasmodium sp identified in Blood by Light microscopy if species identification is reported."
-        },
-        {
-          "omop_concept_id": "3030988",
-          "reason": "Plasmodium sp Ag [Presence] in Blood if performed as an antigen test."
-        }
-      ]
-    },
-    {
-      "row_id": 1336,
-      "omop_concept_id": "3008437",
-      "omop_concept_name": "Enterobius vermicularis [Presence] in Specimen by Pinworm exam",
-      "reasoning": "Enterobius vermicularis bcs -enve- and LongName F -Enterobius vermicularis (kval) ; [Presence] bcs -o suffix, LongName (kval), and value_missing_p 100 ; in Specimen bcs f- prefix (Feces) and no Stool candidate available ; by Pinworm exam bcs only available candidates carry Pinworm exam",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020144",
-          "reason": "Enterobius vermicularis [Presence] in Anal by Pinworm exam matches standard perianal swab sampling, though the code uses the F- (Feces) prefix."
-        }
-      ]
-    },
-    {
-      "row_id": 1337,
-      "omop_concept_id": "3003327",
-      "omop_concept_name": "Ova and parasites identified in Stool by Light microscopy",
-      "reasoning": "Ova and parasites identified bcs -para- and LongName F -Parasiitit (kval) with no [Presence] candidate available ; in Stool bcs f- prefix (Feces) ; by Light microscopy bcs no methodless Stool candidate available and Light microscopy adds least",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3020389",
-          "reason": "Ova and parasites identified in Stool by Concentration has higher record_count (1.96M) and Finnish F-Para-O typically uses formalin concentration."
-        }
-      ]
-    },
-    {
-      "row_id": 1338,
-      "omop_concept_id": "3016879",
-      "omop_concept_name": "Cocaine [Presence] in Urine",
-      "reasoning": "Cocaine bcs kokaiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS <1%, NEG 94% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3040639",
-          "reason": "Cocaine [Presence] in Specimen avoids assuming Urine since no specimen prefix is present in TEST_NAME."
-        }
-      ]
-    },
-    {
-      "row_id": 1339,
-      "omop_concept_id": "3036180",
-      "omop_concept_name": "Methadone [Presence] in Urine",
-      "reasoning": "Methadone bcs metadoni in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 4%, NEG 91% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3015116",
-          "reason": "Methadone [Presence] in Specimen avoids assuming Urine since no specimen prefix is present in TEST_NAME."
-        }
-      ]
-    },
-    {
-      "row_id": 1340,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and value_deciles [0..0] ; in Urine bcs no specimen stated in the code, inferred as standard urine dipstick analyte",
-      "certainty": "medium",
+      "row_id": 1409,
+      "omop_concept_id": "44816559",
+      "omop_concept_name": "Phosphatidylethanol [Mass/volume] in Blood",
+      "reasoning": "Phosphatidylethanol bcs peth in b-peth ; [Mass/volume] bcs ABOVE 1% and BELOW 93% show quantitative censored reporting and only [Mass/volume] PEth candidate exists ; in Blood bcs b- prefix ; no method stated",
+      "certainty": "low",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Specimen is not explicitly stated in TEST_NAME (nitriitti(kval)), though nitrite qualitative testing is routinely performed in urine."
-        }
-      ]
-    },
-    {
-      "row_id": 1341,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 96.1, and pos_neg_p POS 58%, NEG 27% ; in Urine bcs no specimen stated in the code, inferred as standard urine dipstick analyte",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Specimen is not explicitly stated in TEST_NAME (nitriitti(kval)), though nitrite qualitative testing is routinely performed in urine."
-        }
-      ]
-    },
-    {
-      "row_id": 1342,
-      "omop_concept_id": "3027008",
-      "omop_concept_name": "Opiates [Presence] in Urine",
-      "reasoning": "Opiates bcs opiaatit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 3%, NEG 92% ; in Urine bcs no specimen stated in the code, inferred as standard qualitative drug screen specimen",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044286",
-          "reason": "Opiates [Presence] in Specimen avoids assuming Urine since no specimen prefix is present in TEST_NAME."
-        }
-      ]
-    },
-    {
-      "row_id": 1343,
-      "omop_concept_id": "3035132",
-      "omop_concept_name": "Ketones [Presence] in Serum or Plasma",
-      "reasoning": "Ketones bcs -keto- and LongName S -Asetoniaineet (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 97.86, and pos_neg_p POS 6%, NEG 66% ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1344,
-      "omop_concept_id": "3021082",
-      "omop_concept_name": "Mycoplasma pneumoniae IgM Ab [Presence] in Serum",
-      "reasoning": "Mycoplasma pneumoniae IgM Ab bcs mycoplasmapnigm in TEST_NAME ; [Presence] bcs kval in TEST_NAME and pos_neg_p POS 4%, NEG 96% ; in Serum bcs s- prefix (Serum)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1345,
-      "omop_concept_id": "3050238",
-      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
-      "reasoning": "Crystals bcs -kide- and LongName Sy-Kiteet (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and value_missing_p 100 ; in Synovial fluid bcs sy- prefix ; by Light microscopy bcs no methodless [Presence] candidate available",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022683",
-          "reason": "Crystals [type] in Synovial fluid by Light microscopy if crystal types (e.g. urate/pyrophosphate) are recorded."
-        }
-      ]
-    },
-    {
-      "row_id": 1346,
-      "omop_concept_id": "3050238",
-      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
-      "reasoning": "Crystals bcs -kide- and LongName Sy-Kiteet (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 100, and pos_neg_p POS 8%, NEG 57% ; in Synovial fluid bcs sy- prefix ; by Light microscopy bcs no methodless [Presence] candidate available",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022683",
-          "reason": "Crystals [type] in Synovial fluid by Light microscopy could fit the 35% of results not written as POS/NEG."
-        }
-      ]
-    },
-    {
-      "row_id": 1347,
-      "omop_concept_id": "3050238",
-      "omop_concept_name": "Crystals [Presence] in Synovial fluid by Light microscopy",
-      "reasoning": "Crystals bcs kiteet in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 100, and pos_neg_p POS 12%, NEG 55% ; in Synovial fluid bcs sy- prefix ; by Light microscopy bcs no methodless [Presence] candidate available",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022683",
-          "reason": "Crystals [type] in Synovial fluid by Light microscopy could fit the 33% of results not written as POS/NEG."
-        }
-      ]
-    },
-    {
-      "row_id": 1348,
-      "omop_concept_id": "3025987",
-      "omop_concept_name": "Albumin [Presence] in Urine",
-      "reasoning": "Albumin bcs -alb- and LongName U -Albumiini (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1349,
-      "omop_concept_id": "3025987",
-      "omop_concept_name": "Albumin [Presence] in Urine",
-      "reasoning": "Albumin bcs -alb- and LongName U -Albumiini (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 100, and pos_neg_p POS 17%, NEG 80% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1350,
-      "omop_concept_id": "3025987",
-      "omop_concept_name": "Albumin [Presence] in Urine",
-      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1351,
-      "omop_concept_id": "3025987",
-      "omop_concept_name": "Albumin [Presence] in Urine",
-      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 93.83, and pos_neg_p POS 23%, NEG 75% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1352,
-      "omop_concept_id": "3025987",
-      "omop_concept_name": "Albumin [Presence] in Urine",
-      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Presence] bcs kval in TEST_NAME, value_missing_p 100, and pos_neg_p POS 13%, NEG 86% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1353,
-      "omop_concept_id": "3027944",
-      "omop_concept_name": "Amphetamines [Presence] in Urine",
-      "reasoning": "Amphetamines bcs -amfet- and LongName U -Amfetamiini (kval) with higher record_count for routine screen ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 4%, NEG 93% ; in Urine bcs u- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091049",
-          "reason": "Exact singular match for Amfetamiini (Amphetamine [Presence] in Urine), though record_count is 0 compared to 9M for Amphetamines."
-        }
-      ]
-    },
-    {
-      "row_id": 1354,
-      "omop_concept_id": "3027944",
-      "omop_concept_name": "Amphetamines [Presence] in Urine",
-      "reasoning": "Amphetamines bcs amfetamiini in TEST_NAME with higher record_count for routine screen ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 2%, NEG 92% ; in Urine bcs u- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1091049",
-          "reason": "Exact singular match for amfetamiini (Amphetamine [Presence] in Urine), though record_count is 0 compared to 9M for Amphetamines."
-        }
-      ]
-    },
-    {
-      "row_id": 1355,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1356,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 98.94, and pos_neg_p POS 10%, NEG 89% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1357,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs asetoniaineet in TEST_NAME ; [Presence] bcs kval in TEST_NAME, value_missing_p 100, and pos_neg_p POS 3%, NEG 96% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1358,
-      "omop_concept_id": "3002020",
-      "omop_concept_name": "Barbiturates [Presence] in Urine",
-      "reasoning": "Barbiturates bcs -barb- and LongName U -Barbituraatit (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p NEG 91% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1359,
-      "omop_concept_id": "3000764",
-      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
-      "reasoning": "Benzodiazepines bcs -bendi- and LongName U -Bentsodiatsepiinit (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 16%, NEG 80% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1360,
-      "omop_concept_id": "3035732",
-      "omop_concept_name": "Benzodiazepines [Presence] in Urine by Confirmatory method",
-      "reasoning": "Benzodiazepines bcs -bendi- and LongName U -Bentsodiatsepiinit, varmistus ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 16%, NEG 9% ; in Urine bcs u- prefix ; by Confirmatory method bcs -ct suffix and LongName varmistus",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3034789",
-          "reason": "Benzodiazepines positive [Identifier] in Urine by Confirmatory method could fit if the 75% non-POS/NEG text lists specific detected benzodiazepines."
+          "reason": "Reference range [0,0.3] in Finland corresponds to umol/l ([Moles/volume]), which is absent from LOINC/the candidate list."
         },
         {
-          "omop_concept_id": "1175388",
-          "reason": "Benzodiazepines panel - Urine by Confirmatory method if this code orders a confirmatory panel."
+          "omop_concept_id": "1616374",
+          "reason": "PLPEth [Mass/volume] in Blood if specifically measuring the 16:0/18:2 species."
         }
       ]
     },
     {
-      "row_id": 1361,
-      "omop_concept_id": "3000764",
-      "omop_concept_name": "Benzodiazepines [Presence] in Urine",
-      "reasoning": "Benzodiazepines bcs bentsodiatsepiinit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 7%, NEG 85% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1362,
-      "omop_concept_id": "3007463",
-      "omop_concept_name": "Buprenorphine [Presence] in Urine",
-      "reasoning": "Buprenorphine bcs -bupre- and LongName U -Buprenorfiini (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 16%, NEG 80% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1363,
-      "omop_concept_id": "3014603",
-      "omop_concept_name": "Buprenorphine [Presence] in Urine by Confirmatory method",
-      "reasoning": "Buprenorphine bcs -bupre- and LongName U -Buprenorfiini, varmistus ; [Presence] bcs value_missing_p 100 and pos_neg_p POS 15%, NEG 2% ; in Urine bcs u- prefix ; by Confirmatory method bcs -ct suffix and LongName varmistus",
+      "row_id": 1410,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs eo and value_deciles [1.1..7.3] matching percentage (%) ; in Blood bcs standard blood leukocyte differential context though no specimen prefix is in eo ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3032729",
-          "reason": "Buprenorphine [Mass/volume] in Urine by Confirmatory method if quantitative results were stored as unparsed text (83% neither POS nor NEG)."
+          "omop_concept_id": "3002272",
+          "reason": "Uses unspecified Specimen since eo has no b- prefix, though values 1.1-7.3% fit blood differential."
         }
       ]
     },
     {
-      "row_id": 1364,
-      "omop_concept_id": "3007463",
-      "omop_concept_name": "Buprenorphine [Presence] in Urine",
-      "reasoning": "Buprenorphine bcs buprenorfiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 3%, NEG 92% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1365,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs -keto- and LongName U -Asetoniaineet (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1366,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs -keto- and LongName U -Asetoniaineet (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1367,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs -keto- and LongName U -Asetoniaineet (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT form, reference_ranges [0,0], and value_deciles [0..0] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1368,
-      "omop_concept_id": "3028893",
-      "omop_concept_name": "Ketones [Presence] in Urine",
-      "reasoning": "Ketones bcs -keto- and LongName U -Asetoniaineet (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 100, and pos_neg_p POS 4%, NEG 93% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1369,
-      "omop_concept_id": "3035350",
-      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
-      "reasoning": "Ketones bcs ketoniaineet in TEST_NAME ; [Presence] bcs value_missing_p 97.63 and pos_neg_p POS 11%, NEG 54% ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1370,
-      "omop_concept_id": "3016879",
-      "omop_concept_name": "Cocaine [Presence] in Urine",
-      "reasoning": "Cocaine bcs -koka- and LongName U -Kokaiini (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS <1%, NEG 97% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1371,
-      "omop_concept_id": "3016879",
-      "omop_concept_name": "Cocaine [Presence] in Urine",
-      "reasoning": "Cocaine bcs kokaiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p NEG 94% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1372,
-      "omop_concept_id": "3036180",
-      "omop_concept_name": "Methadone [Presence] in Urine",
-      "reasoning": "Methadone bcs metadoni in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS 1%, NEG 94% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1373,
-      "omop_concept_id": "3014814",
-      "omop_concept_name": "Methamphetamine [Presence] in Urine",
-      "reasoning": "Methamphetamine bcs -metam- and LongName U -Metamfetamiini (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 2%, NEG 94% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1374,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs -nitr- and LongName U -Nitriitti (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1375,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs -nitr- and LongName U -Nitriitti (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT form, reference_ranges [0,0], and value_deciles [0..0] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1376,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs -nitr- and LongName U -Nitriitti (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 100, and pos_neg_p POS 12%, NEG 86% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1377,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1378,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 99.72, and pos_neg_p POS 16%, NEG 83% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1379,
-      "omop_concept_id": "3042812",
-      "omop_concept_name": "Nitrite [Presence] in Urine",
-      "reasoning": "Nitrite bcs nitriitti in TEST_NAME ; [Presence] bcs kval in TEST_NAME, value_missing_p 100, and pos_neg_p POS 14%, NEG 85% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1380,
-      "omop_concept_id": "3000068",
-      "omop_concept_name": "oxyCODONE [Presence] in Urine",
-      "reasoning": "oxyCODONE bcs -oksik- and LongName U -Oksikodoni (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 2%, NEG 95% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1381,
-      "omop_concept_id": "3027008",
-      "omop_concept_name": "Opiates [Presence] in Urine",
-      "reasoning": "Opiates bcs opiaatit in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME and pos_neg_p POS <1%, NEG 93% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1382,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs -prot- and LongName U -Proteiini (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT form, reference_ranges [0,0], and ordinal value_deciles [0..1] ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1383,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs -prot- and LongName U -Proteiini (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 91.69, and pos_neg_p POS 18%, NEG 77% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1384,
-      "omop_concept_id": "3037185",
-      "omop_concept_name": "Protein [Presence] in Urine",
-      "reasoning": "Protein bcs proteiini in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, value_missing_p 90.47, and pos_neg_p POS 10%, NEG 89% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1385,
-      "omop_concept_id": "3045284",
-      "omop_concept_name": "traMADol [Presence] in Urine",
-      "reasoning": "traMADol bcs -trama- and LongName U -Tramadoli (kval) ; [Presence] bcs -o suffix, LongName (kval), and pos_neg_p POS 6%, NEG 91% ; in Urine bcs u- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1386,
-      "omop_concept_id": "1092452",
-      "omop_concept_name": "Blood [Presence] in Urine",
-      "reasoning": "Blood bcs veri in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, UNIT estimate, and ordinal value_deciles [0..0] ; in Urine bcs u- prefix",
+      "row_id": 1411,
+      "omop_concept_id": "3033173",
+      "omop_concept_name": "Hemoglobin [Presence] in Specimen",
+      "reasoning": "Hemoglobin bcs hb in hb-o ; [Presence] bcs -o qualitative suffix, value_missing_p 100, and pos_neg_p NEG 61% ; in Specimen bcs no specimen prefix in hb-o ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "3003344",
-          "reason": "Hemoglobin [Presence] in Urine has 11M records and is often used for urine dipstick blood testing."
-        },
-        {
-          "omop_concept_id": "3045424",
-          "reason": "Erythrocytes [Presence] in Urine has 10M records and is also commonly used for urine blood dipstick testing."
+          "reason": "If hb-o is a urine dipstick hemoglobin test missing the U- prefix (11M records)."
         }
       ]
     },
     {
-      "row_id": 1387,
-      "omop_concept_id": "1092452",
-      "omop_concept_name": "Blood [Presence] in Urine",
-      "reasoning": "Blood bcs veri in TEST_NAME ; [Presence] bcs (kval) in TEST_NAME, ordinal value_deciles [1..3], and pos_neg_p POS 94%, NEG 3% ; in Urine bcs u- prefix",
+      "row_id": 1412,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs hevonee (hevonen horse + e IgE, standard horse allergen e3 is dander) ; [Units/volume] bcs UNIT u/ml and reference_ranges [,0.35] ; in Serum bcs IgE allergen assays are performed in serum though s- prefix absent ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3003344",
-          "reason": "Hemoglobin [Presence] in Urine has 11M records and is often used for urine dipstick blood testing."
+          "omop_concept_id": "3022101",
+          "reason": "Horse epithelium IgE Ab if the local assay targets epithelium rather than dander."
         },
         {
-          "omop_concept_id": "3045424",
-          "reason": "Erythrocytes [Presence] in Urine has 10M records and is also commonly used for urine blood dipstick testing."
+          "omop_concept_id": "3035633",
+          "reason": "Horse hair+Horse dander IgE Ab if the allergen extract is a mixture."
         }
       ]
     },
     {
-      "row_id": 1388,
-      "omop_concept_id": "1092452",
-      "omop_concept_name": "Blood [Presence] in Urine",
-      "reasoning": "Blood bcs -veri- and LongName U -Veri (kval) ; [Presence] bcs -o suffix, LongName (kval), UNIT estimate, ordinal value_deciles [0..3], and pos_neg_p POS 45% ; in Urine bcs u- prefix",
+      "row_id": 1413,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs hevonee (hevonen horse + e IgE, standard horse allergen e3 is dander) ; [Units/volume] bcs pos_neg_p BELOW 84% indicating quantitative censored results ; in Serum bcs standard serum IgE matrix though s- prefix absent ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3003344",
-          "reason": "Hemoglobin [Presence] in Urine has 11M records and is often used for urine dipstick blood testing."
+          "omop_concept_id": "3022101",
+          "reason": "Horse epithelium IgE Ab if epithelium rather than dander is assayed."
         },
         {
-          "omop_concept_id": "3045424",
-          "reason": "Erythrocytes [Presence] in Urine has 10M records and is also commonly used for urine blood dipstick testing."
+          "omop_concept_id": "3035633",
+          "reason": "Horse hair+Horse dander IgE Ab if a combined hair+dander extract is used."
         }
       ]
     },
     {
-      "row_id": 1389,
-      "omop_concept_id": "1092452",
-      "omop_concept_name": "Blood [Presence] in Urine",
-      "reasoning": "Blood bcs -veri- and LongName U -Veri (kval) ; [Presence] bcs -o suffix, LongName (kval), value_missing_p 100, and pos_neg_p POS 23%, NEG 67% ; in Urine bcs u- prefix",
+      "row_id": 1414,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs hevonen (horse) with allergy cutoff AF[,0.35] and AM[,0.35] ; [Units/volume] bcs BELOW 87% and value_deciles [0, 0.35..7.7] matching kU/l ; in Serum bcs standard serum IgE matrix though s- prefix absent ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3003344",
-          "reason": "Hemoglobin [Presence] in Urine has 11M records and is often used for urine dipstick blood testing."
+          "omop_concept_id": "3022101",
+          "reason": "Horse epithelium IgE Ab if epithelium rather than dander is assayed."
         },
         {
-          "omop_concept_id": "3045424",
-          "reason": "Erythrocytes [Presence] in Urine has 10M records and is also commonly used for urine blood dipstick testing."
+          "omop_concept_id": "3035633",
+          "reason": "Horse hair+Horse dander IgE Ab if a combined hair+dander extract is used."
         }
       ]
+    },
+    {
+      "row_id": 1415,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in hoi-crp-pi ; [Mass/volume] bcs value_deciles [7..99] and BELOW 38% matching mg/l censored at POC floor ; in Serum, Plasma or Blood bcs no specimen stated in hoi-crp-pi ; by Rapid immunoassay bcs -pi (pikatesti rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3051387",
+          "reason": "In Capillary blood if this nursing rapid CRP test is performed strictly on capillary blood."
+        },
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Plain Serum, Plasma or Blood concept without Rapid immunoassay method."
+        }
+      ]
+    },
+    {
+      "row_id": 1416,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in hoicrp ; [Mass/volume] bcs UNIT mg/l and value_deciles [7..84] ; in Serum, Plasma or Blood bcs no specimen stated in hoicrp (hoi- nursing test) ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Serum or Plasma has 19.6M records, though hoicrp is likely whole/capillary blood."
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "In Capillary blood if hoicrp is a capillary finger-prick POC test."
+        }
+      ]
+    },
+    {
+      "row_id": 1417,
+      "omop_concept_id": "1091617",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+      "reasoning": "C reactive protein bcs crp in hoicrp ; [Mass/volume] bcs value_deciles [7..95] and BELOW 41% matching mg/l ; in Serum, Plasma or Blood bcs no specimen stated in hoicrp ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020460",
+          "reason": "Serum or Plasma has 19.6M records, though hoicrp is likely whole/capillary blood."
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "In Capillary blood if hoicrp is a capillary finger-prick POC test."
+        }
+      ]
+    },
+    {
+      "row_id": 1418,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in hoiekg ; no lead count stated in hoiekg so plain EKG study avoids inventing 12 lead",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel if hoiekg always records a standard 12-lead ECG."
+        }
+      ]
+    },
+    {
+      "row_id": 1419,
+      "omop_concept_id": "3042605",
+      "omop_concept_name": "INR in Platelet poor plasma or blood by Coagulation assay",
+      "reasoning": "INR bcs inr in hoiinr ; in Platelet poor plasma or blood bcs no specimen stated in hoiinr ; by Coagulation assay bcs standard INR method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032080",
+          "reason": "INR in Blood by Coagulation assay (116M records), likely if hoiinr is a whole-blood POC test."
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "INR in Capillary blood by Coagulation assay, if hoiinr is performed by finger-prick POC."
+        }
+      ]
+    },
+    {
+      "row_id": 1420,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs igehevonen (IgE + hevonen horse, standard horse allergen e3 is dander) ; [Units/volume] bcs UNIT u/ml and value_deciles [0.14..6.7] ; in Serum bcs standard serum IgE matrix though s- prefix absent ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022101",
+          "reason": "Horse epithelium IgE Ab if epithelium rather than dander is assayed."
+        },
+        {
+          "omop_concept_id": "3035633",
+          "reason": "Horse hair+Horse dander IgE Ab if a combined extract is used."
+        }
+      ]
+    },
+    {
+      "row_id": 1421,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs igehevonen (IgE + hevonen horse) ; [Units/volume] bcs specific IgE is reported quantitatively in kU/l or U/ml though unit/values missing ; in Serum bcs standard serum IgE matrix though s- prefix absent ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022101",
+          "reason": "Horse epithelium IgE Ab if epithelium rather than dander is assayed."
+        },
+        {
+          "omop_concept_id": "3035633",
+          "reason": "Horse hair+Horse dander IgE Ab if a combined extract is used."
+        }
+      ]
+    },
+    {
+      "row_id": 1422,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs value_deciles [5.7..10.4] and UNIT mmol/l characteristic of capillary blood glucose testing ; [Moles/volume] bcs UNIT mmol/l ; in Capillary blood bcs ihopisto (skin prick) ; no method stated in ihopisto",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Adds by Glucometer (15.7M records), which is the usual method for skin-prick glucose though not named in ihopisto."
+        }
+      ]
+    },
+    {
+      "row_id": 1423,
+      "omop_concept_id": "3040151",
+      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
+      "reasoning": "Glucose bcs value_deciles [5.4..11.5] characteristic of blood glucose in mmol/l ; [Moles/volume] bcs value_deciles [5.4..11.5] fit mmol/l ; in Capillary blood bcs ihopisto (skin prick) ; no method stated in ihopisto",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001501",
+          "reason": "Adds by Glucometer (15.7M records), likely method though not stated in ihopisto."
+        }
+      ]
+    },
+    {
+      "row_id": 1424,
+      "omop_concept_id": "3023671",
+      "omop_concept_name": "Herpes simplex virus 1 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 1 DNA bcs hhvnh1 (HHV-1 = HSV-1, nh nucleic acid) ; [Presence] bcs qualitative CSF viral PCR with value_missing_p 100 and N[116] ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh (nukleiinihappo) and standard real-time PCR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493356",
+          "reason": "Uses NAA with non-probe detection if non-probe amplification is used."
+        }
+      ]
+    },
+    {
+      "row_id": 1425,
+      "omop_concept_id": "3033564",
+      "omop_concept_name": "Herpes simplex virus 2 DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus 2 DNA bcs hhvnh2 (HHV-2 = HSV-2, nh nucleic acid) ; [Presence] bcs qualitative CSF viral PCR with value_missing_p 100 and N[161] ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh (nukleiinihappo) and standard real-time PCR",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493357",
+          "reason": "Uses NAA with non-probe detection if non-probe amplification is used."
+        }
+      ]
+    },
+    {
+      "row_id": 1426,
+      "omop_concept_id": "3008733",
+      "omop_concept_name": "Herpes simplex virus DNA [Presence] in Cerebral spinal fluid by NAA with probe detection",
+      "reasoning": "Herpes simplex virus DNA bcs hhvnho (HHV = HSV in Finnish Li-HHVNhO, nh nucleic acid) ; [Presence] bcs -o qualitative suffix and value_missing_p 100 ; in Cerebral spinal fluid bcs li- prefix ; by NAA with probe detection bcs nh (nukleiinihappo)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002781",
+          "reason": "Explicitly specifies HSV 1+2 DNA if the assay detects and reports combined HSV-1/2."
+        }
+      ]
+    },
+    {
+      "row_id": 1427,
+      "omop_concept_id": "40769146",
+      "omop_concept_name": "Heparin unfractionated [Units/volume] in Platelet poor plasma",
+      "reasoning": "Heparin unfractionated bcs hepar in p-hepar10 (unfractionated heparin vs p-heparm for LMWH) ; [Units/volume] bcs standard heparin anti-Xa reporting unit though unit/values missing ; in Platelet poor plasma bcs p- prefix ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025684",
+          "reason": "Adds by Chromogenic method (759k records), standard for anti-Xa heparin assays."
+        },
+        {
+          "omop_concept_id": "3045452",
+          "reason": "If p-hepar10 measures LMW heparin rather than unfractionated heparin."
+        }
+      ]
+    },
+    {
+      "row_id": 1428,
+      "omop_concept_id": "40769146",
+      "omop_concept_name": "Heparin unfractionated [Units/volume] in Platelet poor plasma",
+      "reasoning": "Heparin unfractionated bcs hepar in p-hepar5 (unfractionated heparin vs p-heparm for LMWH) ; [Units/volume] bcs standard heparin anti-Xa reporting unit though unit/values missing ; in Platelet poor plasma bcs p- prefix ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025684",
+          "reason": "Adds by Chromogenic method (759k records), standard for anti-Xa heparin assays."
+        },
+        {
+          "omop_concept_id": "3045452",
+          "reason": "If p-hepar5 measures LMW heparin rather than unfractionated heparin."
+        }
+      ]
+    },
+    {
+      "row_id": 1429,
+      "omop_concept_id": "3045452",
+      "omop_concept_name": "LMW Heparin [Units/volume] in Platelet poor plasma",
+      "reasoning": "LMW Heparin bcs heparm (heparin + m matalamolekyylinen/low molecular weight) ; [Units/volume] bcs standard anti-Xa reporting unit though unit/values missing ; in Platelet poor plasma bcs p- prefix ; no method stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3006792",
+          "reason": "Adds by Chromogenic method (397k records), standard for LMW heparin anti-Xa assays."
+        }
+      ]
+    },
+    {
+      "row_id": 1430,
+      "omop_concept_id": "3003728",
+      "omop_concept_name": "Hepatitis G virus RNA [Presence] in Serum or Plasma by NAA with probe detection",
+      "reasoning": "Hepatitis G virus RNA bcs hepg in p-hepg (RNA PCR typically run on plasma) ; [Presence] bcs qualitative viral detection with value_missing_p 100 ; in Serum or Plasma bcs p- prefix (only LOINC HGV concept matching Plasma) ; by NAA with probe detection bcs standard RNA assay",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758296",
+          "reason": "If p-hepg actually measures HGV E2 antibody (though LOINC specifies Serum)."
+        },
+        {
+          "omop_concept_id": "3032703",
+          "reason": "If p-hepg is a quantitative HGV antibody assay (though LOINC specifies Serum)."
+        }
+      ]
+    },
+    {
+      "row_id": 1431,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-hivnhre is HIV nucleic acid drug resistance testing (re = resistenssi) in plasma; the search did not return an HIV drug resistance panel or a general HIV 1 genotype [Identifier] in Serum or Plasma concept (only HIV 1 group M RNA genotype without specimen and HIV 1 and 2 RNA [Identifier]).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1432,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "p-hok cannot be identified from the code alone (no LongName, unit, values, or guess) and no candidate in the table matches it.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1433,
+      "omop_concept_id": "3033735",
+      "omop_concept_name": "Hepatitis A and B and C 7a panel - Serum",
+      "reasoning": "Hepatitis A and B and C 7a panel bcs hepabc in s-hepabc (panel with value_missing_p 100 and N[83]) ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37019903",
+          "reason": "Hepatitis A, B and C immunity/previous exposure panel in Serum or Plasma if this panel tests immunity rather than acute/general screening."
+        },
+        {
+          "omop_concept_id": "3038141",
+          "reason": "Acute hepatitis 2000 panel in Serum if ordered strictly for acute hepatitis."
+        }
+      ]
+    },
+    {
+      "row_id": 1434,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-hepbc is a Hepatitis B and C screening panel in serum, but the candidate list contains no general Hepatitis B and C panel (only Prenatal hepatitis B and C panel, which adds an unstated prenatal qualifier, or Hepatitis A+B+C panels).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1435,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-hephiv is a combined Hepatitis and HIV panel in serum, and no candidate concept covers both Hepatitis and HIV together.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1436,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs hevonee (hevonen horse + e IgE, standard horse allergen e3 is dander) ; [Units/volume] bcs UNIT u/ml and reference_ranges [0,0.35] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022101",
+          "reason": "Horse epithelium IgE Ab if epithelium rather than dander is assayed."
+        },
+        {
+          "omop_concept_id": "3035633",
+          "reason": "Horse hair+Horse dander IgE Ab if a combined extract is used."
+        }
+      ]
+    },
+    {
+      "row_id": 1437,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs hevonee (hevonen horse + e IgE, standard horse allergen e3 is dander) ; [Units/volume] bcs ABOVE 1% + BELOW 51% and reference_ranges [0,0.35] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022101",
+          "reason": "Horse epithelium IgE Ab if epithelium rather than dander is assayed."
+        },
+        {
+          "omop_concept_id": "3035633",
+          "reason": "Horse hair+Horse dander IgE Ab if a combined extract is used."
+        }
+      ]
+    },
+    {
+      "row_id": 1438,
+      "omop_concept_id": "3010726",
+      "omop_concept_name": "Horse dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Horse dander IgE Ab bcs hevonhie (hevonen horse + hi hilse/dander + e IgE) ; [Units/volume] bcs UNIT u/ml and value_deciles [0..1.07] ; in Serum bcs s- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1439,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-homeer is a serum mold/fungi IgE test (home = mold, AF[,0.35] u/ml), and the candidate list lacks both Fungi IgE Ab and multi-mold mix concepts (containing only single mold species or Mushroom IgE Ab).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1440,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-homeer is a serum mold/fungi IgE test (home = mold, AF[0,0.35] BELOW 32%), and the candidate list lacks both Fungi IgE Ab and multi-mold mix concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1441,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-homeryh is a serum mold-mix IgE test (home = mold, ryh = ryhmä/group, AF[,0.35] u/ml), and the candidate list lacks multi-mold IgE mix concepts such as Penicillium+Cladosporium+Aspergillus+Alternaria IgE Ab.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 1442,
+      "omop_concept_id": "3017446",
+      "omop_concept_name": "Testosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Testosterone bcs testo in s-hstesto and value_deciles [0.4..22.7] matching total testosterone ; [Moles/volume] bcs UNIT nmol/l ; in Serum or Plasma bcs s- prefix ; no method stated (no high-sensitivity or LC/MS/MS [Moles/volume] candidate exists)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1443,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-host (Tissue prefix ts- + host) is too ambiguous/garbled to identify reliably without LongName or values (possibly a typo for ts-hist histology or a local tissue code).",
+      "certainty": "",
+      "alternatives": []
     }
   ],
-  "reflection": "All 61 rows in group 30 were mapped to `in_target` LOINC concepts. Two data patterns stood out:\n\n1. **Unprefixed qualitative codes** (`albumiini(kval)`, `amfetamiini(kval)`, `asetoniaineet(kval)`, `bentsodiatsepiinit(kval)`, `buprenorfiini(kval)`, `kokaiini(kval)`, `metadoni(kval)`, `nitriitti(kval)`, `opiaatit(kval)`) omit the specimen prefix in `TEST_NAME`, requiring `Urine` to be inferred from clinical context (or leaving `in Specimen` as an alternative).\n2. **Ordinal values on qualitative dipsticks**: Rows with `UNIT` = `estimate` or `form` (and row 1387 with empty unit and `deciles` = `[1..3]`, `POS 94%`) carry ordinal 0–3 encodings of dipstick grades rather than true quantitative concentrations.\n3. **Candidate list gaps**: Methodless LOINC `[Presence]` concepts were missing for `b-plas-o`/`e-plas-o` (`Plasmodium sp [Presence] in Blood`), `f-para-o` (`Ova and parasites [Presence] in Stool`), `f-enve-o` (`Enterobius vermicularis [Presence] in Stool`), and `sy-kide-o` (`Crystals [Presence] in Synovial fluid`), forcing selection of concepts with an unstated method (`by Light microscopy` or `by Pinworm exam`). Also, `Blood [Presence] in Urine` (`1092452`) and `Amphetamine [Presence] in Urine` (`1091049`) have `record_count` = 0 compared to 9M–11M for `Amphetamines`, `Hemoglobin`, and `Erythrocytes`, which should be checked against target harmonization conventions."
+  "reflection": "In group 30, 37 of 45 rows could be mapped, mostly HPV DNA/genotyping, CSF HSV-1/2 PCR, horse IgE (eight rows across local synonyms `hevonee`, `hevonen`, `igehevonen`, and `s-hevonhie`), POC/nursing `hoi-*` tests, `ihopisto` capillary glucose, heparin anti-Xa, and `s-hstesto`. Eight rows were left unmapped due to candidate list gaps or unidentifiable codes: `s-homeer` and `s-homeryh` (rows 1439-1441) lacked any general `Fungi IgE Ab` or mold-mix (e.g. `mx1`) candidate despite accurate guesses; `p-hivnhre` (1431) lacked an HIV drug-resistance or plasma HIV-1 genotype concept; `s-hepbc` (1434) lacked a non-prenatal Hepatitis B+C panel; `s-hephiv` (1435) lacked a combined Hepatitis+HIV panel; and `p-hok` (1432) and `ts-host` (1443) had no `LongName` or values to resolve their meanings. For `b-peth` (rows 1408-1409), the Finnish reference range `[0, 0.3]` and row 1408 `MEASUREMENT_UNIT` (`umol/l`) clearly reflect molar concentration (`0.30 umol/L`), contradicting the hand-edited `UNIT` (`mg/l`) on row 1408, while the candidate list only offered `Phosphatidylethanol [Mass/volume] in Blood` (`44816559`) and `PLPEth [Mass/volume]` (`1616374`). Notice also that several guesses added unstated qualifiers (`12 lead` for `hoiekg`, `in Cervix` for `-hpv*`, `Heparin in Blood` without noticing `b-heparin` lacked a LOINC Blood concentration concept), reinforcing the need to verify every qualifier against the raw code."
 }

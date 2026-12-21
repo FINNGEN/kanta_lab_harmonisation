@@ -1,390 +1,579 @@
 {
   "rows": [
     {
-      "row_id": 5695,
-      "omop_concept_id": "3033799",
-      "omop_concept_name": "Differential panel - Peritoneal fluid",
-      "reasoning": "Differential panel bcs diffi and erittelylaskenta ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5696,
-      "omop_concept_id": "42870588",
-      "omop_concept_name": "Differential panel, method unspecified - Blood",
-      "reasoning": "Differential panel bcs diffi and erittelylaskenta ; method unspecified bcs no method stated in code ; in Blood bcs prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5697,
-      "omop_concept_id": "42870588",
-      "omop_concept_name": "Differential panel, method unspecified - Blood",
-      "reasoning": "Differential panel bcs erittelylaskenta ; method unspecified bcs no method stated in code ; in Blood bcs prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5698,
-      "omop_concept_id": "37174417",
-      "omop_concept_name": "Differential count of white blood cells by manual method",
-      "reasoning": "Differential count of white blood cells bcs leukosyytit,erittelylaskenta and b- prefix ; by manual method bcs mikrosk. (microscopy)",
+      "row_id": 5955,
+      "omop_concept_id": "43055688",
+      "omop_concept_name": "Chlamydia trachomatis and Neisseria gonorrhoeae DNA panel - Specimen",
+      "reasoning": "Chlamydia trachomatis and Neisseria gonorrhoeae bcs ctgc and nro:1738 (-CtGcNhO) ; DNA panel bcs nh (nucleic acid) with 100% missing values and empty pos_neg_p indicating an order panel ; in Specimen bcs leading hyphen prefix indicating unspecified specimen",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "42870588",
-          "reason": "LOINC blood differential panel, but drops the manual microscopy method stated by mikrosk."
+          "omop_concept_id": "40766734",
+          "reason": "rRNA panel by NAA with probe detection if the assay targets rRNA rather than DNA"
         },
         {
-          "omop_concept_id": "40760892",
-          "reason": "LOINC manual differential in Blood, but adds CBC which is not in the code"
+          "omop_concept_id": "3036736",
+          "reason": "Combined DNA [Presence] concept if reported as a single pooled result rather than a panel"
         }
       ]
     },
     {
-      "row_id": 5699,
-      "omop_concept_id": "37174417",
-      "omop_concept_name": "Differential count of white blood cells by manual method",
-      "reasoning": "Differential count of white blood cells bcs leukosyytit,erittelylaskenta and b- prefix ; by manual method bcs mikroskopointi (microscopy)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "42870588",
-          "reason": "LOINC blood differential panel, but drops the manual microscopy method stated by mikroskopointi"
-        },
-        {
-          "omop_concept_id": "40760892",
-          "reason": "LOINC manual differential in Blood, but adds CBC which is not in the code"
-        }
-      ]
-    },
-    {
-      "row_id": 5700,
-      "omop_concept_id": "42870588",
-      "omop_concept_name": "Differential panel, method unspecified - Blood",
-      "reasoning": "Differential panel bcs erittelylaskenta ; method unspecified bcs no method stated ; in Blood bcs prefix b- (Blood)",
+      "row_id": 5956,
+      "omop_concept_id": "3011371",
+      "omop_concept_name": "Neisseria gonorrhoeae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Neisseria gonorrhoeae DNA bcs gcnh ; [Presence] bcs o suffix and pos_neg_p NEG 99% ; in Specimen bcs leading hyphen prefix and unclear /kau subcode ; by NAA with probe detection bcs nh (nucleic acid amplification)",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "osa (part/subtest) may indicate a subset or local component marker rather than the full panel"
+          "reason": "Unclear whether /kau denotes a specific anatomic site or clinic; Specimen covers unspecified site"
         }
       ]
     },
     {
-      "row_id": 5701,
-      "omop_concept_id": "42870588",
-      "omop_concept_name": "Differential panel, method unspecified - Blood",
-      "reasoning": "Differential panel bcs erittelylaskenta,osuudet (differential proportions) ; method unspecified bcs no method stated ; in Blood bcs prefix b- (Blood)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5702,
-      "omop_concept_id": "42870588",
-      "omop_concept_name": "Differential panel, method unspecified - Blood",
-      "reasoning": "Differential panel bcs erittelylaskenta ; method unspecified bcs no method stated ; in Blood bcs prefix b- and veri",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5703,
-      "omop_concept_id": "40760142",
-      "omop_concept_name": "Auto Differential panel - Blood",
-      "reasoning": "Auto Differential panel bcs erittelylaskenta,koneellinen (automated) ; in Blood bcs prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5704,
-      "omop_concept_id": "37174417",
-      "omop_concept_name": "Differential count of white blood cells by manual method",
-      "reasoning": "Differential count of white blood cells bcs leukosyyttienerittelylaskenta and b- prefix ; by manual method bcs tarkistettumikroskoopissa (verified by microscope)",
+      "row_id": 5957,
+      "omop_concept_id": "3039348",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ro52(ssa) ; [Presence] bcs pos_neg_p NEG 93% ; in Serum bcs standard specimen for SSA antibodies though no specimen prefix is stated in code ; no method bcs none stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "42870588",
-          "reason": "LOINC blood differential panel, but loses the microscopy qualifier"
+          "omop_concept_id": "40766175",
+          "reason": "Ro52 is often measured by immunoblot in ENA panels, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5958,
+      "omop_concept_id": "3039348",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ro52ssa ; [Presence] bcs pos_neg_p NEG 91% ; in Serum bcs standard specimen for SSA antibodies though no specimen prefix is stated in code ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766175",
+          "reason": "Ro52 is often measured by immunoblot in ENA panels, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5959,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "1.savuke(min) is a single FTND questionnaire item (minutes until first cigarette after waking, deciles 0-10); candidates only contain the full Fagerstrom test/questionnaire or unrelated tobacco scores, not this specific item",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5960,
+      "omop_concept_id": "3016750",
+      "omop_concept_name": "Collection duration of Urine",
+      "reasoning": "Collection duration bcs aika(s) (time in seconds), UNIT s, and deciles 25080-36000 s (~7-10 h) ; of Urine bcs cu- prefix (Collected urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5961,
+      "omop_concept_id": "3016750",
+      "omop_concept_name": "Collection duration of Urine",
+      "reasoning": "Collection duration bcs aika(s) (time in seconds) and deciles 27660-37200 s (~7.7-10.3 h) ; of Urine bcs cu- prefix (Collected urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5962,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs rauta ; [Moles/volume] bcs UNIT umol/l, deciles 9-25, and ref ranges 9-34 ; in Serum or Plasma bcs fp- prefix (fasting plasma, no fasting iron concept in candidates)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5963,
+      "omop_concept_id": "3011912",
+      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/a1 ; [Mass Ratio] bcs deciles 0.38-1.06 ; in Serum or Plasma bcs fs- prefix (fasting serum, no fasting concept in candidates)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5964,
+      "omop_concept_id": "1091526",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Gamma globulin bcs gamma ; [Mass/volume] bcs UNIT g/l and deciles 4.3-21.9 ; in Serum or Plasma bcs typical serum protein values though no specimen prefix in code ; no method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023465",
+          "reason": "Gamma globulin is routinely determined by electrophoresis and 3023465 has 2.35M records vs 0 for 1091526"
+        }
+      ]
+    },
+    {
+      "row_id": 5965,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb ; [Mass/volume] bcs UNIT g/l and deciles 110-140 ; in Blood bcs values 110-140 g/l though no specimen prefix in code and (nla) tag is unexplained",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5966,
+      "omop_concept_id": "3023884",
+      "omop_concept_name": "Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Cholesterol in HDL/Cholesterol.total bcs hdl/kol. ; [Mass Ratio] bcs UNIT % and deciles 23-46% (mass and molar ratios are numerically identical for cholesterol) ; in Serum or Plasma bcs standard specimen though no prefix stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42868674",
+          "reason": "Finnish labs compute HDL/Kol from mmol/l values (molar ratio), though 42868674 has 0 records and target unit /10*3"
+        }
+      ]
+    },
+    {
+      "row_id": 5967,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs igekissa (IgE + cat) ; [Units/volume] bcs UNIT u/ml and deciles 0.18-17 ; in Serum bcs standard specimen for IgE though no specimen prefix stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5968,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs kissa (cat allergen) and A[139] ; [Units/volume] bcs UNIT u/ml and deciles 0.41-20 ; in Serum bcs standard allergen IgE specimen though no specimen or IgE stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003557",
+          "reason": "Could theoretically be Cat dander IgG Ab if not IgE, though values >0.35 u/ml with high abnormal rate fit IgE"
+        }
+      ]
+    },
+    {
+      "row_id": 5969,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs kissa (cat allergen) and ref range <0.35 ; [Units/volume] bcs deciles 0.16-15, ref range [,0.35], and BELOW 75% ; in Serum bcs standard allergen IgE specimen though no specimen or IgE stated in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5970,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs kissae (cat epithelium/dander e1 allergen) and ref range [,0.35] ; [Units/volume] bcs UNIT u/ml and deciles 0-8.1 ; in Serum bcs standard allergen IgE specimen though no specimen prefix stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5971,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs l-baso (Leukocyte prefix + baso) and UNIT % ; in Blood bcs standard blood leukocyte differential with deciles 0-1 and ref range 0-1 ; no method bcs (a) does not clearly specify automated count",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013869",
+          "reason": "If (a) in l-baso(a) specifically denotes automated count"
+        }
+      ]
+    },
+    {
+      "row_id": 5972,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs l-baso (Leukocyte prefix + baso) and ref range [0,1] (%) ; in Blood bcs standard blood leukocyte differential ; no method bcs (a) does not clearly specify automated count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013869",
+          "reason": "If (a) in l-baso(a) specifically denotes automated count"
+        }
+      ]
+    },
+    {
+      "row_id": 5973,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs l-eos (Leukocyte prefix + eos) and UNIT % ; in Blood bcs standard blood leukocyte differential with deciles 0-6 and ref range 1-6 ; no method bcs (a) does not clearly specify automated count",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010457",
+          "reason": "If (a) in l-eos(a) specifically denotes automated count"
+        }
+      ]
+    },
+    {
+      "row_id": 5974,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs l-eos (Leukocyte prefix + eos) and ref range [1,6] (%) ; in Blood bcs standard blood leukocyte differential ; no method bcs (a) does not clearly specify automated count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010457",
+          "reason": "If (a) in l-eos(a) specifically denotes automated count"
+        }
+      ]
+    },
+    {
+      "row_id": 5975,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs l-mono (Leukocyte prefix + mono) and UNIT % ; in Blood bcs standard blood leukocyte differential with deciles 6-13 and ref range 1-11 ; no method bcs (a) does not clearly specify automated count",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011948",
+          "reason": "If (a) in l-mono(a) specifically denotes automated count"
+        }
+      ]
+    },
+    {
+      "row_id": 5976,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs l-mono (Leukocyte prefix + mono) and ref range [1,11] (%) ; in Blood bcs standard blood leukocyte differential ; no method bcs (a) does not clearly specify automated count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011948",
+          "reason": "If (a) in l-mono(a) specifically denotes automated count"
+        }
+      ]
+    },
+    {
+      "row_id": 5977,
+      "omop_concept_id": "3019069",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood",
+      "reasoning": "Monocytes/Leukocytes bcs lmono (L-Mono without hyphen) and UNIT % ; in Blood bcs standard blood leukocyte differential with deciles 5-14 ; no method bcs (a) does not clearly specify automated count",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011948",
+          "reason": "If (a) in lmono(a) specifically denotes automated count"
+        }
+      ]
+    },
+    {
+      "row_id": 5978,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "no/an is too abbreviated/cryptic to identify any analyte and has no units, values, reference ranges, or guess",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5979,
+      "omop_concept_id": "3011912",
+      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/a1 ; [Mass Ratio] bcs deciles 0.35-0.71 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5980,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pot.syönyt(pvm,klo) ('potilas syönyt', date and time patient last ate) is a pre-analytical/administrative fasting check, not a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5981,
+      "omop_concept_id": "37208932",
+      "omop_concept_name": "Kt/V (clearance multiplied by time divided by volume) for haemodialysis",
+      "reasoning": "Kt/V for haemodialysis bcs pt-hemodialyysinteho(daugirdas) (hemodialysis efficiency by Daugirdas formula); no LOINC candidate for Kt/V in candidate list so SNOMED concept chosen",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5982,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "pt-näysaap ('näyte saapunut', sample arrived) is a laboratory workflow/administrative timestamp, not a laboratory measurement",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5983,
+      "omop_concept_id": "4089620",
+      "omop_concept_name": "Nasal resistance",
+      "reasoning": "Nasal resistance bcs pt-rinoman (rhinomanometry, whole-patient investigation measuring nasal airway resistance); no LOINC candidate for nasal resistance in table so SNOMED concept chosen",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Pt-Rinoman has 100% missing values and may represent an investigation order/panel rather than a single nasal resistance measurement"
+        }
+      ]
+    },
+    {
+      "row_id": 5984,
+      "omop_concept_id": "3039348",
+      "omop_concept_name": "Sjogrens syndrome-A extractable nuclear 52kD Ab [Presence] in Serum",
+      "reasoning": "Sjogrens syndrome-A extractable nuclear 52kD Ab bcs ro52(ssa) ; [Presence] bcs pos_neg_p POS 8%, NEG 86% ; in Serum bcs standard specimen for SSA antibodies though no specimen prefix is stated ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766175",
+          "reason": "Ro52 is often measured by immunoblot in ENA panels, though no method is stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5985,
+      "omop_concept_id": "3011912",
+      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs apob/a1 ; [Mass Ratio] bcs UNIT ratio, deciles 0.39-0.92, and ref range [,0.6] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5986,
+      "omop_concept_id": "3020148",
+      "omop_concept_name": "Glutamate decarboxylase 65 Ab [Units/volume] in Serum",
+      "reasoning": "Glutamate decarboxylase 65 Ab bcs gad65ab ; [Units/volume] bcs standard Finnish reporting unit for GAD65 antibodies (no unit or values in extract) ; in Serum bcs s- prefix (Serum) ; no method bcs none stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026156",
+          "reason": "Could be [Moles/volume] if reported in nmol/l, though [Units/volume] is far more common"
         },
         {
-          "omop_concept_id": "40760141",
-          "reason": "Captures reflex manual differential, but adds CBC which is not in the code"
+          "omop_concept_id": "40759660",
+          "reason": "Immunoassay variant if method-specific concept is preferred"
         }
       ]
     },
     {
-      "row_id": 5705,
-      "omop_concept_id": "3006315",
-      "omop_concept_name": "Basophils [#/volume] in Blood",
-      "reasoning": "Basophils bcs basofiilit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 0.02-0.08 ; in Blood bcs reference ranges 0.01-0.09 (no specimen stated in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5706,
-      "omop_concept_id": "3006315",
-      "omop_concept_name": "Basophils [#/volume] in Blood",
-      "reasoning": "Basophils bcs basofiilit ; [#/volume] bcs absol.arvot and reference ranges 0.01-0.09 ; in Blood bcs reference ranges (no specimen or unit stated in row)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5707,
-      "omop_concept_id": "3013869",
-      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Basophils/Leukocytes bcs basofiilit and unit % ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5708,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 0.03-0.39 ; in Blood bcs reference ranges 0.01-0.45 (no specimen stated in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5709,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs absol.arvot and reference ranges 0.01-0.45 ; in Blood bcs reference ranges (no specimen or unit stated in row)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5710,
-      "omop_concept_id": "3010457",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Eosinophils/Leukocytes bcs eosinofiilit and unit % ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5711,
-      "omop_concept_id": "3028615",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood by Automated count",
-      "reasoning": "Eosinophils bcs eosinofiilitabs ; [#/volume] bcs abs and unit e9/l ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5712,
-      "omop_concept_id": "3013869",
-      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Basophils/Leukocytes bcs prefix l- (Leukocyte), basofiilit, and unit % ; in Blood bcs standard L- diff code and reference ranges 0-1 ; by Automated count bcs automaatio",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5713,
-      "omop_concept_id": "3010457",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Eosinophils/Leukocytes bcs prefix l- (Leukocyte), eosinofiilit, and unit % ; in Blood bcs standard L- diff code and reference ranges 1-6 ; by Automated count bcs automaatio",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5714,
-      "omop_concept_id": "3009797",
-      "omop_concept_name": "Basophils/Leukocytes in Blood by Manual count",
-      "reasoning": "Basophils/Leukocytes bcs prefix l- (Leukocyte), basofiiliset, and unit % ; in Blood bcs standard L- diff code and reference ranges <=1 ; by Manual count bcs mikroskopointi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5715,
-      "omop_concept_id": "3015956",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Manual count",
-      "reasoning": "Eosinophils/Leukocytes bcs prefix l- (Leukocyte), eosinofiiliset, and unit % ; in Blood bcs standard L- diff code and reference ranges 1-6 ; by Manual count bcs mikroskopointi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5716,
-      "omop_concept_id": "3037511",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
-      "reasoning": "Lymphocytes/Leukocytes bcs prefix l- (Leukocyte), lymfosyytit, and unit % ; in Blood bcs standard L- diff code and reference ranges 20-45 ; by Automated count bcs automaatio",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5717,
-      "omop_concept_id": "3038058",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Manual count",
-      "reasoning": "Lymphocytes/Leukocytes bcs prefix l- (Leukocyte), lymfosyytit, and unit % ; in Blood bcs standard L- diff code and reference ranges 18-52 ; by Manual count bcs mikroskopointi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5718,
-      "omop_concept_id": "3000666",
-      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood by Manual count",
-      "reasoning": "Metamyelocytes/Leukocytes bcs prefix l- (Leukocyte), metamyelosyytit, and unit % ; in Blood bcs standard L- diff code and deciles 0-4 ; by Manual count bcs mikroskopointi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5719,
-      "omop_concept_id": "3011948",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
-      "reasoning": "Monocytes/Leukocytes bcs prefix l- (Leukocyte), monosyytit, and unit % ; in Blood bcs standard L- diff code and reference ranges 1-11 ; by Automated count bcs automaatio",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5720,
-      "omop_concept_id": "3022407",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood by Manual count",
-      "reasoning": "Monocytes/Leukocytes bcs prefix l- (Leukocyte), monosyytit, and unit % ; in Blood bcs standard L- diff code and reference ranges 4-12 ; by Manual count bcs mikroskopointi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5721,
-      "omop_concept_id": "3018229",
-      "omop_concept_name": "Myelocytes/Leukocytes in Blood by Manual count",
-      "reasoning": "Myelocytes/Leukocytes bcs prefix l- (Leukocyte), myelosyytit, and unit % ; in Blood bcs standard L- diff code and deciles 1-4 ; by Manual count bcs mikroskopointi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5722,
-      "omop_concept_id": "3008342",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (Leukocyte), neutrofiilit, and unit % ; in Blood bcs standard L- diff code and reference ranges 41-81 ; by Automated count bcs automaatio",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5723,
-      "omop_concept_id": "3027368",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Manual count",
-      "reasoning": "Neutrophils/Leukocytes bcs prefix l- (Leukocyte), neutrofiilit, and unit % ; in Blood bcs standard L- diff code and reference ranges 35-72 ; by Manual count bcs mikroskopointi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5724,
-      "omop_concept_id": "3016018",
-      "omop_concept_name": "Differential panel - Cerebral spinal fluid",
-      "reasoning": "Differential panel bcs diffi and erittelylaskenta ; in Cerebral spinal fluid bcs prefix li- (Cerebrospinal fluid)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5725,
-      "omop_concept_id": "3019198",
-      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
-      "reasoning": "Lymphocytes bcs lymfosyytit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 0.84-3.06 ; in Blood bcs reference ranges 1.2-3.5 (no specimen stated in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5726,
-      "omop_concept_id": "3037511",
-      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Automated count",
-      "reasoning": "Lymphocytes/Leukocytes bcs lymfosyytit and unit % ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5727,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs monosyytit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 0.35-0.93 ; in Blood bcs reference ranges 0.2-0.8 (no specimen stated in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5728,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs monosyytit ; [#/volume] bcs absol.arvot and reference ranges 0.2-0.8 ; in Blood bcs reference ranges (no specimen or unit stated in row)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5729,
-      "omop_concept_id": "3011948",
-      "omop_concept_name": "Monocytes/Leukocytes in Blood by Automated count",
-      "reasoning": "Monocytes/Leukocytes bcs monosyytit and unit % ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5730,
-      "omop_concept_id": "3001604",
-      "omop_concept_name": "Monocytes [#/volume] in Blood",
-      "reasoning": "Monocytes bcs monosyytit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 0.33-0.77 ; in Blood bcs reference ranges 0.2-0.8 (no specimen stated in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5731,
-      "omop_concept_id": "3008342",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Neutrophils/Leukocytes bcs neutrofiiliset and unit % ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5732,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 1.97-7.41 ; in Blood bcs reference ranges 1.6-6.2 (no specimen stated in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5733,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs absol.arvot, unit e9/l, and deciles 2.07-6.07 ; in Blood bcs reference ranges 1.6-6.2 (no specimen stated in code)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5734,
-      "omop_concept_id": "3013650",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
-      "reasoning": "Neutrophils bcs neutrofiilitabs ; [#/volume] bcs abs and unit e9/l ; in Blood bcs osatutk.b-diffi ; by Automated count bcs konediffi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5735,
-      "omop_concept_id": "40763641",
-      "omop_concept_name": "Cell count and Differential panel - Peritoneal dialysis fluid",
-      "reasoning": "Cell count and Differential panel bcs diffi and erittelylaskenta (closest available panel without plain differential) ; in Peritoneal dialysis fluid bcs prefix pd- (Peritoneal dialysis fluid)",
+      "row_id": 5987,
+      "omop_concept_id": "1091526",
+      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Gamma globulin bcs gamma ; [Mass/volume] bcs UNIT g/l, deciles 4.6-17.2, and ref ranges 7.5-15.1 ; in Serum or Plasma bcs s- prefix (Serum) ; no method bcs none stated in code",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3033799",
-          "reason": "Differential panel without cell count, but in Peritoneal fluid rather than Peritoneal dialysis fluid"
+          "omop_concept_id": "3023465",
+          "reason": "Gamma globulin is clinically measured by electrophoresis and 3023465 has 2.35M records vs 0 for 1091526"
+        }
+      ]
+    },
+    {
+      "row_id": 5988,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-healthindex(nhi) (Nightingale Health Index, NMR composite health score in serum, deciles 61-87) has no matching concept in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5989,
+      "omop_concept_id": "3020148",
+      "omop_concept_name": "Glutamate decarboxylase 65 Ab [Units/volume] in Serum",
+      "reasoning": "Glutamate decarboxylase 65 Ab bcs gadab in s-jgadab (clinical GAD antibodies are GAD65, though leading j and 65 are uncertain) ; [Units/volume] bcs BELOW 96% indicating quantitative reporting with detection floor and Finnish standard U/ml ; in Serum bcs s- prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The leading 'j' in s-jgadab is unexplained and '65' is not stated in the code"
+        }
+      ]
+    },
+    {
+      "row_id": 5990,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs kissae (cat epithelium/dander e1) and ref range [,0.35] ; [Units/volume] bcs UNIT u/ml and deciles 0-13.2 ; in Serum bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5991,
+      "omop_concept_id": "3023430",
+      "omop_concept_name": "Cat dander IgE Ab [Units/volume] in Serum",
+      "reasoning": "Cat dander IgE Ab bcs kissae (cat epithelium/dander e1) and ref range [0,0.35] ; [Units/volume] bcs deciles 0.01-18.4, BELOW 43%, and ref range [0,0.35] ; in Serum bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5992,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-käsmak ('käsittelymaksu', sample handling fee) is an administrative/billing code, not a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5993,
+      "omop_concept_id": "3011912",
+      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs ngab/a1 (Nightingale NMR ApoB/ApoA1) and deciles 0.37-0.92 ; [Mass Ratio] bcs deciles 0.37-0.92 ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "'ng' before 'ab/a1' is inferred to stand for Nightingale Health NMR assay"
+        }
+      ]
+    },
+    {
+      "row_id": 5994,
+      "omop_concept_id": "4101715",
+      "omop_concept_name": "General health panel",
+      "reasoning": "General health panel bcs tark1(eipaasto) ('tarkastus 1', health checkup panel 1, non-fasting) with 100% missing values; SNOMED concept chosen as no LOINC general health panel in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5995,
+      "omop_concept_id": "4101715",
+      "omop_concept_name": "General health panel",
+      "reasoning": "General health panel bcs tark2(paasto) ('tarkastus 2', health checkup panel 2, fasting) with 100% missing values; SNOMED concept chosen as no LOINC general health panel in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5996,
+      "omop_concept_id": "4101715",
+      "omop_concept_name": "General health panel",
+      "reasoning": "General health panel bcs tark2b(eipaasto) ('tarkastus 2b', health checkup panel 2b, non-fasting) with 100% missing values; SNOMED concept chosen as no LOINC general health panel in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5997,
+      "omop_concept_id": "4101715",
+      "omop_concept_name": "General health panel",
+      "reasoning": "General health panel bcs tark4(paasto) ('tarkastus 4', health checkup panel 4, fasting) with 100% missing values; SNOMED concept chosen as no LOINC general health panel in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5998,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-ngssca1 (tissue NGS solid cancer panel 1) has no matching generic tissue oncology NGS panel in candidates (only specific CPT4 gene-count billing codes or single-tumor/single-gene LOINC panels)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5999,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "ts-ngsshs1 (tissue NGS hotspot panel 1) has no matching generic tissue oncology hotspot NGS panel in candidates (only specific CPT4 gene-count billing codes or single-tumor/single-gene LOINC panels)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6000,
+      "omop_concept_id": "4101715",
+      "omop_concept_name": "General health panel",
+      "reasoning": "General health panel bcs tth-pakettia(ilmanpaastoa) ('työterveyshuolto paketti A', occupational health package A, non-fasting) with 100% missing values; SNOMED concept chosen as no LOINC general health panel in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 6001,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs ds4a (drug screen 4, no 4-drug panel in candidates) ; Urine bcs u- prefix ; by Screen method bcs ds (drug screen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED urine drug screening test if a non-panel screening concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 6002,
+      "omop_concept_id": "40768439",
+      "omop_concept_name": "Drugs of abuse 5 panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse 5 panel bcs ds5 (drug screen 5) ; Urine bcs u- prefix ; by Screen method bcs ds (drug screen)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021257",
+          "reason": "Methodless 5-panel variant with higher record count"
+        }
+      ]
+    },
+    {
+      "row_id": 6003,
+      "omop_concept_id": "40768439",
+      "omop_concept_name": "Drugs of abuse 5 panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse 5 panel bcs ds5b (drug screen 5, variant b) ; Urine bcs u- prefix ; by Screen method bcs ds (drug screen)",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021257",
+          "reason": "Methodless 5-panel variant with higher record count"
+        }
+      ]
+    },
+    {
+      "row_id": 6004,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs ds6 (drug screen 6, no 6-drug panel in candidates) ; Urine bcs u- prefix ; by Screen method bcs ds (drug screen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED urine drug screening test if a non-panel screening concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 6005,
+      "omop_concept_id": "42870589",
+      "omop_concept_name": "Drugs of abuse panel - Urine by Screen method",
+      "reasoning": "Drugs of abuse panel bcs ds6a (drug screen 6, variant a, no 6-drug panel in candidates) ; Urine bcs u- prefix ; by Screen method bcs ds (drug screen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4192939",
+          "reason": "SNOMED urine drug screening test if a non-panel screening concept is preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 6006,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "u-käsma ('käsittelymaksu', urine sample handling fee) is an administrative/billing code, not a laboratory test",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6007,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs uristix (Uristix urine dipstick) ; Urine bcs uristix ; no automated method bcs none stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "Automated dipstick panel has much higher record count if read by automated strip reader"
         },
         {
           "omop_concept_id": "",
-          "reason": "LOINC Differential panel - Peritoneal dialysis fluid (without Cell count) is missing from candidate list"
+          "reason": "pos_neg_p NEG 86% suggests this local code may sometimes carry an overall negative summary text rather than only acting as a panel order"
         }
       ]
     },
     {
-      "row_id": 5736,
-      "omop_concept_id": "3012441",
-      "omop_concept_name": "Differential panel - Pleural fluid",
-      "reasoning": "Differential panel bcs diffi and erittelylaskenta ; in Pleural fluid bcs prefix pf- (Pleural fluid)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5737,
-      "omop_concept_id": "3021788",
-      "omop_concept_name": "Differential panel - Synovial fluid",
-      "reasoning": "Differential panel bcs diffi and erittelylaskenta ; in Synovial fluid bcs prefix sy- (Synovial fluid)",
-      "certainty": "high",
+      "row_id": 6008,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "väsymyslaaja ('laaja väsymyspaketti', broad fatigue workup lab panel) has no matching laboratory panel in candidates (search only returned Fatigue impact scale, a clinical symptom questionnaire)",
+      "certainty": "",
       "alternatives": []
     }
   ],
-  "reflection": "All 43 rows in group 130 (leukocyte differential panels across blood and body fluids, plus individual automated/manual percentage and absolute leukocyte subset counts) were mapped. Two minor candidate gaps appeared: (1) for manual blood differential panels without CBC (`b-leukosyytit,erittelylaskenta(mikrosk.)`, `b-leukosyytit,erittelylaskenta,mikroskopointi`, `b-leukosyyttienerittelylaskenta,tarkistettumikroskoopissa`), no LOINC `Manual Differential panel - Blood` was in the candidate list, forcing a choice between SNOMED `37174417` (`Differential count of white blood cells by manual method`) and method-unspecified LOINC `42870588`; and (2) for `pd-diffi`, no plain `Differential panel - Peritoneal dialysis fluid` (without `Cell count`) was present, so `40763641` (`Cell count and Differential panel - Peritoneal dialysis fluid`) was chosen. For the three `absol.arvot` rows missing units (`5706`, `5709`, `5728`), reference ranges still confirmed `10*9/L` in blood."
+  "reflection": "### Group 130 Summary\n- **Mapped (45 of 54 rows):** Standard Finnish lab tests and panels mapped cleanly, including urine collection duration (`cu-aika(s)`), fasting plasma iron (`fp-rauta(osat.)`), ApoB/ApoA-I ratios (`fs-apob/a1`, `p-apob/a1`, `s-apob/a1`, `s-ngab/a1`), leukocyte differential percentages (`l-baso(a)`, `l-eos(a)`, `l-mono(a)`, `lmono(a)`), cat dander IgE (`igekissa`, `kissa`, `kissae`, `s-kissae`), Ro52 antibodies (`-ro52(ssa)`, `-ro52ssa`, `ro52(ssa)`), gamma globulin (`gamma`, `s-gamma`), hemoglobin (`hb(nla)`), HDL/total cholesterol ratio (`hdl/kol.(ilmanpaastoa)`), GAD65 antibodies (`s-gad65ab`, `s-jgadab`), hemodialysis Kt/V (`pt-hemodialyysinteho(daugirdas)`), urine drug screens (`u-ds4a`, `u-ds5`, `u-ds5b`, `u-ds6`, `u-ds6a`), Uristix (`uristix(nla)`), and general/occupational health panels (`tark1`, `tark2`, `tark2b`, `tark4`, `tth-pakettia`).\n- **Unmapped (9 rows):**\n  - *Non-laboratory / administrative codes (4 rows):* `pot.syönyt(pvm,klo)` (time patient last ate), `pt-näysaap` (sample arrival), `s-käsmak` and `u-käsma` (handling fees).\n  - *Cryptic code (1 row):* `no/an` lacked any decipherable analyte, units, or values.\n  - *Candidate gaps (4 rows):* `1.savuke(min)` (FTND time-to-first-cigarette item; only whole FTND questionnaire SNOMED concepts were returned), `s-healthindex(nhi)` (Nightingale Health Index; unrelated risk scores were retrieved), `ts-ngssca1` and `ts-ngsshs1` (generic tissue oncology NGS panels; search returned CPT4 gene-count billing codes and single-tumor panels), and `väsymyslaaja` (fatigue workup lab panel; search returned the unrelated *Fatigue impact scale* questionnaire).\n- **Process observations:**\n  - For `u-ds4a` and `u-ds6`/`u-ds6a`, the candidate list only included 5-drug panels (`Drugs of abuse 5 panel`) and an unnumbered panel (`42870589`), forcing fallback to the unnumbered panel.\n  - For `gamma`/`s-gamma`, the methodless LOINC `1091526` has 0 OHDSI records whereas `3023465` (`by Electrophoresis`) has >2.3M records; preferring methodless per the rules conflicts with real-world OHDSI usage here.\n  - For `s-healthindex(nhi)`, `väsymyslaaja`, and `1.savuke(min)`, the guessed names pulled in questionnaires or unrelated scores that should be filtered or broadened in vocabulary retrieval."
 }

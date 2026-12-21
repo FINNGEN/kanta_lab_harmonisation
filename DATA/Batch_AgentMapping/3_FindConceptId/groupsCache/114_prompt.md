@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,101 +142,227 @@ Here is group 114.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 40763794 | 7-Aminoclonazepam [Presence] in Urine | LOINC | TRUE |  | 1.000 | 20,550 |
-| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 1,355,120 |
-| 3000850 | Epithelial cells [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 667,050 |
-| 3002951 | Fungus identified in Skin by Culture | LOINC | TRUE |  | 1.000 | 159,350 |
-| 3001355 | Fungus identified in Sputum by Culture | LOINC | TRUE |  | 1.000 | 82,020 |
-| 3011069 | Methylphenidate [Presence] in Urine | LOINC | TRUE |  | 1.000 | 9,700 |
-| 40763795 | 7-Aminoclonazepam [Presence] in Specimen | LOINC | TRUE |  | 0.947 | 2,970 |
-| 40763814 | Methylphenidate [Presence] in Specimen | LOINC | TRUE |  | 0.940 | 1,790 |
-| 3003930 | Fungus identified in Sputum tracheal aspirate by Culture | LOINC | TRUE |  | 0.929 | 0 |
-| 40763793 | 7-Aminoclonazepam [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.929 | 0 |
-| 1001753 | 7-Aminoclonazepam [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.924 | 1,880 |
-| 36303442 | Epithelial cells [#/volume] in Urine by Automated | LOINC | TRUE | 10*6/L | 0.919 | 211,150 |
-| 3004391 | Epithelial cells [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.915 | 139,050 |
-| 40761466 | 7-Aminoclonazepam [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.912 | 129,640 |
-| 3024604 | Methylphenidate [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.909 | 0 |
-| 3033843 | Methylphenidate [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.907 | 0 |
-| 3034147 | Methylphenidate [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.900 | 388,170 |
-| 3024212 | Fungus identified in Bronchial specimen by Culture | LOINC | TRUE |  | 0.899 | 14,760 |
-| 3019439 | Fungus identified in Tissue by Culture | LOINC | TRUE |  | 0.896 | 8,120 |
-| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.896 | 535,060 |
-| 645995 | 7-Aminoclonazepam [Measurement] in Urine | LOINC | FALSE |  | 0.895 | 0 |
-| 1176112 | Fungus identified in Lower respiratory specimen by Culture | LOINC | TRUE |  | 0.894 | 0 |
-| 40763832 | 7-Aminoclonazepam [Presence] in Gastric fluid | LOINC | TRUE |  | 0.892 | 0 |
-| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.888 | 0 |
-| 648586 | Methylphenidate [Measurement] in Urine | LOINC | FALSE |  | 0.886 | 0 |
-| 1092450 | 7-Aminonitrazepam [Presence] in Urine | LOINC | TRUE |  | 0.885 | 0 |
-| 37021217 | Fungus identified in Upper respiratory specimen by Culture | LOINC | TRUE |  | 0.885 | 1,840 |
-| 3046055 | Albumin [Presence] in Body fluid | LOINC | TRUE |  | 0.884 | 0 |
-| 36305217 | Fungus identified in Pleural fluid by Culture | LOINC | TRUE |  | 0.876 | 12,100 |
-| 1469485 | Fungus identified in Pus by Culture | LOINC | TRUE |  | 0.876 | 0 |
-| 3005433 | Fungus identified in Nail by Culture | LOINC | TRUE |  | 0.874 | 5,760 |
-| 3009220 | Epithelial cells.squamous [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.874 | 4,177,890 |
-| 3035133 | Fungus identified in Wound by Culture | LOINC | TRUE |  | 0.871 | 11,950 |
-| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.871 | 0 |
-| 36303914 | Fungus identified in Bronchoalveolar lavage by Culture | LOINC | TRUE |  | 0.870 | 23,380 |
-| 3020297 | Epithelial cells.renal [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.870 | 71,820 |
-| 3043798 | Albumin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.869 | 15,160 |
-| 1091634 | Fungus [Presence] in Specimen | LOINC | TRUE |  | 0.868 | 0 |
-| 1091932 | Fungus identified in Throat by Culture | LOINC | TRUE |  | 0.867 | 0 |
-| 3029879 | Epithelial cells.squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.866 | 208,750 |
-| 3000494 | Fungus identified in Specimen by Culture | LOINC | TRUE |  | 0.864 | 543,550 |
-| 3009171 | Fungus identified in Blood by Culture | LOINC | TRUE |  | 0.863 | 8,250 |
-| 1092008 | Casts [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.861 | 0 |
-| 40763797 | 7-Aminoflunitrazepam [Presence] in Urine | LOINC | TRUE |  | 0.860 | 0 |
-| 3018965 | Methylphenidate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.859 | 37,690 |
-| 3019359 | Fungus identified in Hair by Culture | LOINC | TRUE |  | 0.858 | 0 |
-| 3000372 | Fungus identified in Isolate by Culture | LOINC | TRUE |  | 0.856 | 10,330 |
-| 3020216 | 7-Aminoclonazepam [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.854 | 155,040 |
-| 3030306 | Epithelial cells.non-squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.854 | 33,740 |
-| 3000186 | Fungus identified in Aspirate by Culture | LOINC | TRUE |  | 0.852 | 17,260 |
-| 3012516 | Albumin [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.851 | 18,841,060 |
-| 40763846 | Methylphenidate [Presence] in Gastric fluid | LOINC | TRUE |  | 0.850 | 0 |
-| 3047166 | Epithelial cells [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.844 | 162,840 |
-| 3030467 | Casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.840 | 211,150 |
-| 3036634 | Albumin [Presence] in 24 hour Urine by Electrophoresis | LOINC | TRUE |  | 0.833 | 29,280 |
-| 647537 | Epithelial cells [Measurement] in Urine sediment | LOINC | FALSE |  | 0.833 | 0 |
-| 1091727 | Methylphenidate [Mass/volume] in Urine by LC/MS/MS | LOINC | TRUE | mg/L | 0.833 | 0 |
-| 3023886 | Methylphenidate [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.829 | 0 |
-| 36304468 | Casts [Presence] in Urine | LOINC | TRUE |  | 0.824 | 11,270 |
-| 40758434 | Fungus [Presence] in Specimen by KOH preparation | LOINC | TRUE |  | 0.824 | 48,660 |
-| 1092199 | Hyaline casts [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.808 | 0 |
-| 3008193 | Fungus identified in Specimen by Fungus stain | LOINC | TRUE |  | 0.804 | 72,430 |
-| 3038738 | Fungus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.803 | 27,900 |
-| 1092319 | Casts [Presence] in Urine sediment | LOINC | TRUE |  | 0.801 | 0 |
-| 3008960 | Albumin [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.798 | 25,290 |
-| 3024291 | Alpha 1 globulin [Presence] in Urine | LOINC | TRUE |  | 0.796 | 24,700 |
-| 3042209 | Waxy casts [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.791 | 560,830 |
-| 37173623 | Albumin mass concentration in urine | SNOMED | TRUE |  | 0.784 | 0 |
-| 1091400 | Fungus [Presence] in Tissue by KOH preparation | LOINC | TRUE |  | 0.781 | 0 |
-| 21491346 | Pathologic casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.773 | 0 |
-| 3041694 | Casts type not specified [#/volume] in Urine by Computer assisted method | LOINC | TRUE | 10*6/L | 0.764 | 0 |
-| 3040799 | Casts [Presence] in Urine by Automated | LOINC | TRUE |  | 0.764 | 31,820 |
-| 40761537 | Casts [Type] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.759 | 633,130 |
-| 40758447 | Fungus [Presence] in Bronchial specimen by KOH preparation | LOINC | TRUE |  | 0.758 | 24,540 |
-| 3046121 | Yeast.hyphae [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.753 | 0 |
-| 44816657 | Yeast [Presence] in Specimen by Gram stain | LOINC | TRUE |  | 0.750 | 46,540 |
-| 40758433 | Fungus [Presence] in Sputum by KOH preparation | LOINC | TRUE |  | 0.749 | 55,230 |
-| 3045436 | Fungus identified in Body fluid by Fungus stain | LOINC | TRUE |  | 0.748 | 18,690 |
+| 3044532 | 9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3038267 | risperiDONE+9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3045209 | Lutropin/Follitropin [Ratio] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
+| 3001490 | Nucleated erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 33,315,770 |
+| 3002082 | risperiDONE+9-Hydroxyrisperidone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.950 | 2,870 |
+| 646756 | 9-Hydroxyrisperidone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.942 | 0 |
+| 3037884 | Follitropin/Lutropin [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.940 | 0 |
+| 3023194 | 9-Hydroxyrisperidone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.930 | 3,560 |
+| 3028129 | Nucleated erythrocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.923 | 12,080 |
+| 1616424 | Nucleated erythrocytes [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.918 | 0 |
+| 3038864 | risperiDONE [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.914 | 0 |
+| 3007238 | Nucleated erythrocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.913 | 20,005,040 |
+| 3006135 | Nucleated erythrocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.908 | 9,040,580 |
+| 3034708 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood | LOINC | TRUE | % | 0.902 | 9,465,980 |
+| 1175665 | 9-Hydroxyrisperidone [Presence] in Serum or Plasma by Screen method | LOINC | TRUE |  | 0.896 | 0 |
+| 3031042 | Nucleated cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.893 | 43,730 |
+| 3024461 | Microorganism identified in Specimen by Culture | LOINC | TRUE |  | 0.887 | 3,642,490 |
+| 3049207 | Fetal Trisomy 21 risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.879 | 248,480 |
+| 4006866 | 9-Hydroxyrisperidone measurement | SNOMED | TRUE |  | 0.877 | 0 |
+| 3015637 | Nucleated erythrocytes [#/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*6/L | 0.877 | 0 |
+| 3033740 | Microorganism or agent identified in Specimen | LOINC | TRUE |  | 0.875 | 132,650 |
+| 3003195 | risperiDONE [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.874 | 4,360 |
+| 40765176 | Nucleated erythrocytes [#/volume] in Body fluid by Automated count | LOINC | TRUE | 10*9/L | 0.872 | 0 |
+| 40763174 | 9-Hydroxyrisperidone [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.868 | 0 |
+| 40761514 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Automated count | LOINC | TRUE | % | 0.866 | 71,043,200 |
+| 40765009 | Nucleated erythrocytes [#/volume] in Blood from Fetus by Automated count | LOINC | TRUE | 10*9/L | 0.865 | 0 |
+| 3026361 | Erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*12/L | 0.865 | 362,010,460 |
+| 3003311 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Manual count | LOINC | TRUE | % | 0.864 | 16,986,780 |
+| 3006032 | Nucleated erythrocytes [#/volume] in Body fluid by Manual count | LOINC | TRUE | 10*9/L | 0.864 | 49,780 |
+| 40761863 | Trisomy 13 risk [Likelihood] in Fetus | LOINC | TRUE |  | 0.863 | 4,160 |
+| 3053291 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid | LOINC | TRUE | % | 0.862 | 2,380,050 |
+| 649166 | 9-Hydroxyrisperidone [Measurement] in Urine | LOINC | FALSE |  | 0.857 | 0 |
+| 40769422 | Nucleated erythrocytes/Leukocytes [Ratio] in Cord blood | LOINC | TRUE | % | 0.856 | 0 |
+| 3047352 | Trisomy 18 risk [Likelihood] in Fetus | LOINC | TRUE | 1 | 0.856 | 257,130 |
+| 21492206 | 9-Hydroxyrisperidone [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.854 | 0 |
+| 46235244 | Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.852 | 0 |
+| 3009214 | Lutropin [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.851 | 2,042,340 |
+| 40758287 | risperiDONE and 9-Hydroxyrisperidone panel - Serum or Plasma | LOINC | TRUE |  | 0.851 | 0 |
+| 4019563 | Follitropin/lutropin ratio measurement | SNOMED | TRUE |  | 0.851 | 0 |
+| 647582 | Lutropin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.851 | 0 |
+| 40765174 | Nucleated erythrocytes [#/volume] in Cerebral spinal fluid by Automated count | LOINC | TRUE | 10*6/L | 0.850 | 0 |
+| 3037945 | Nucleated erythrocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.849 | 2,100 |
+| 3004053 | ERBB2 gene duplication [Presence] in Tissue by FISH | LOINC | TRUE |  | 0.848 | 7,920 |
+| 42868644 | Nucleated erythrocytes/cells in Pleural fluid | LOINC | TRUE | % | 0.848 | 0 |
+| 3027247 | Bacteria identified in Specimen | LOINC | TRUE |  | 0.848 | 85,160 |
+| 3043238 | Trisomy 21 risk [Likelihood] in Fetus | LOINC | TRUE | 1 | 0.848 | 253,240 |
+| 3044002 | Follitropin and Lutropin panel [Units/volume] - Serum or Plasma | LOINC | TRUE |  | 0.846 | 1,700 |
+| 3053315 | Nucleated erythrocytes/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.846 | 0 |
+| 40763175 | 9-Hydroxyrisperidone [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.842 | 0 |
+| 40765177 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid by Automated count | LOINC | TRUE | % | 0.840 | 0 |
+| 40771130 | Nucleated erythrocytes/Leukocytes [Ratio] in Synovial fluid | LOINC | TRUE | % | 0.836 | 0 |
+| 3010582 | Lutropin [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE |  | 0.834 | 0 |
+| 648775 | risperiDONE [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.833 | 0 |
+| 3036078 | Lutropin [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 0.830 | 150,640 |
+| 42529220 | Lutropin [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [iU]/L | 0.827 | 25,920 |
+| 3023323 | Follitropin [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.827 | 2,568,390 |
+| 43055490 | risperiDONE [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.822 | 0 |
+| 3007392 | Haloperidol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.821 | 0 |
+| 40759151 | Karyotype [Identifier] in Urine by FISH Narrative | LOINC | TRUE |  | 0.819 | 11,820 |
+| 3029040 | Trisomy 18 risk cutoff in Fetus | LOINC | TRUE |  | 0.819 | 39,420 |
+| 609162 | Atherosclerotic cardiovascular disease risk assessment score | SNOMED | TRUE |  | 0.815 | 0 |
+| 46235246 | Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.810 | 1,960 |
+| 3012013 | Amoeba identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.806 | 0 |
+| 44816752 | ERBB2 gene copy number/nucleus in Tissue by FISH | LOINC | TRUE | 1 | 0.803 | 2,080 |
+| 4235821 | QRISK cardiovascular disease risk score | SNOMED | TRUE |  | 0.801 | 0 |
+| 37020961 | Microorganism identified in Isolate or Specimen by Molecular genetics method | LOINC | TRUE |  | 0.800 | 2,870 |
+| 3966544 | Chronic lymphocytic leukemia gene rearrangements in Blood or Marrow by FISH | LOINC | TRUE |  | 0.798 | 0 |
+| 3052868 | Fetal Trisomy 18 risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.797 | 205,910 |
+| 3049860 | Trisomy 21+Trisomy 18 risk [Likelihood] in Fetus | LOINC | TRUE |  | 0.797 | 0 |
+| 602833 | Framingham cardiovascular disease 30 year risk score | SNOMED | TRUE |  | 0.796 | 0 |
+| 3964665 | Chronic lymphocytic leukemia gene targeted rearrangements in Blood or Marrow by FISH | LOINC | TRUE |  | 0.795 | 0 |
+| 44792509 | QRISK cardiovascular disease 10 year risk score | SNOMED | TRUE |  | 0.795 | 0 |
+| 3032190 | Trisomy 21 risk cutoff in Fetus | LOINC | TRUE |  | 0.792 | 38,260 |
+| 46235238 | Fetal Trisomy 18 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.791 | 0 |
+| 46235240 | Fetal Trisomy 18 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.790 | 1,920 |
+| 35621952 | QRISK cardiovascular disease 10 year risk calculator score | SNOMED | TRUE |  | 0.790 | 0 |
+| 3025722 | Staphylococcus sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.788 | 5,200 |
+| 40770418 | Trisomy 18 + Trisomy 13 risk [Likelihood] in Fetus | LOINC | TRUE |  | 0.787 | 6,510 |
+| 40757362 | Semen analysis fertility panel | LOINC | TRUE |  | 0.787 | 3,960 |
+| 3017611 | Mycoplasma sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.786 | 4,240 |
+| 40758321 | Chromosome analysis.interphase [Interpretation] in Amniotic fluid by FISH Narrative | LOINC | TRUE |  | 0.784 | 0 |
+| 40768547 | Cardiovascular disease 10Y risk [#] SCORE.Quick.Conroy 2003 | LOINC | TRUE |  | 0.784 | 0 |
+| 3002619 | Bacteria identified in Specimen by Culture | LOINC | TRUE |  | 0.782 | 12,736,890 |
+| 40762143 | Chromosome analysis.interphase [Interpretation] in Specimen by FISH Narrative | LOINC | TRUE |  | 0.782 | 8,070 |
+| 46235163 | Fetal Trisomy 13 prior risk [Likelihood] Based on maternal age Narrative | LOINC | TRUE |  | 0.780 | 1,920 |
+| 3033427 | Fungus identified in Specimen | LOINC | TRUE |  | 0.779 | 3,560 |
+| 40768546 | Cardiovascular disease 10Y risk [#] SCORE.PC.Conroy 2003 | LOINC | TRUE |  | 0.778 | 0 |
+| 3030728 | Chromosome analysis.interphase [Interpretation] in Blood by FISH Narrative | LOINC | TRUE |  | 0.778 | 1,440 |
+| 46235159 | Fetal Trisomy 13 prior risk [Likelihood] Based on maternal age | LOINC | TRUE | 1 | 0.777 | 0 |
+| 1091745 | Staphylococcus sp identified in Specimen | LOINC | TRUE |  | 0.776 | 0 |
+| 1617486 | ERBB2 gene duplication in Tumor by FISH | LOINC | TRUE |  | 0.775 | 0 |
+| 3050401 | Trisomy 21 risk based on maternal age+Pregnancy associated plasma protein A+Choriogonadotropin+Nuchal translucency [Likelihood] in Fetus | LOINC | TRUE |  | 0.775 | 0 |
+| 40765108 | Chromosome analysis panel by FISH | LOINC | TRUE |  | 0.771 | 86,190 |
+| 35976975 | ERBB2 gene amplification measurement | OMOP Genomic | FALSE |  | 0.769 | 0 |
+| 3032386 | ERBB2 gene copy number/Chromosome 17 copy number in Tissue by FISH | LOINC | TRUE |  | 0.765 | 5,900 |
+| 3047142 | Chronic leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.765 | 0 |
+| 40765085 | Chromosome analysis.metaphase panel - Blood by FISH | LOINC | TRUE |  | 0.763 | 0 |
+| 43533991 | Fetal Trisomy 13 risk [Likelihood] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE | 1 | 0.763 | 4,840 |
+| 40765086 | Chromosome analysis.interphase panel - Blood by FISH | LOINC | TRUE |  | 0.763 | 0 |
+| 40765088 | Chromosome analysis.prenatal panel by FISH | LOINC | TRUE |  | 0.762 | 0 |
+| 37160530 | Human epidermal growth factor receptor 2 gene amplification detected | SNOMED | TRUE |  | 0.760 | 0 |
+| 3965730 | MYC gene amplification in Tissue by FISH | LOINC | TRUE |  | 0.760 | 0 |
+| 40758322 | Chromosome analysis.interphase [Interpretation] in Chorionic villus sample by FISH Narrative | LOINC | TRUE |  | 0.760 | 0 |
+| 46235161 | Fetal Trisomy 13 risk [Likelihood] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE | 1 | 0.759 | 0 |
+| 3029715 | Chromosome analysis.interphase [Interpretation] in Bone marrow by FISH Narrative | LOINC | TRUE |  | 0.758 | 9,850 |
+| 44816777 | ERBB2 gene (HER2) duplication associated observations panel - Tissue by FISH | LOINC | TRUE |  | 0.757 | 0 |
+| 40757359 | Lymphoma - CLL screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.756 | 2,190 |
+| 3964769 | Acute myeloid leukemia panel - Blood or Tissue by FISH | LOINC | TRUE |  | 0.754 | 0 |
+| 46235164 | Fetal Trisomy 13 risk [Likelihood] based on Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA Narrative | LOINC | TRUE |  | 0.754 | 1,920 |
+| 40760911 | Chromosome analysis.interphase [Interpretation] in Blood or Marrow by FISH Narrative | LOINC | TRUE |  | 0.752 | 4,080 |
+| 40765087 | Chromosome analysis.interphase panel - Amniotic fluid by FISH | LOINC | TRUE |  | 0.750 | 0 |
+| 4196272 | Framingham coronary heart disease 10 year risk score | SNOMED | TRUE |  | 0.750 | 0 |
+| 4201634 | Framingham coronary heart disease 5 year risk score | SNOMED | TRUE |  | 0.746 | 0 |
+| 3964606 | B-cell acute lymphocytic leukemia in Blood or Tissue by FISH | LOINC | TRUE |  | 0.746 | 0 |
+| 43533990 | Fetal Trisomy 18 risk [Likelihood] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE | 1 | 0.745 | 4,840 |
+| 3051868 | Trisomy 21 risk based on maternal age+Alpha-1-Fetoprotein+Choriogonadotropin+Estriol.unconjugated [Likelihood] in Fetus | LOINC | TRUE |  | 0.743 | 5,420 |
+| 35609806 | Framingham Cardiovascular Disease 10 year risk score calculator | SNOMED | TRUE |  | 0.739 | 0 |
+| 3964901 | B-cell acute lymphoblastic leukemia in Blood or Tissue by FISH | LOINC | TRUE |  | 0.738 | 0 |
+| 43055014 | HER2 [Presence] in Tissue by Immunoassay | LOINC | TRUE |  | 0.735 | 0 |
+| 1002311 | MDM2 gene amplification in Tissue by FISH | LOINC | TRUE |  | 0.733 | 0 |
+| 43533992 | Fetal Trisomy 21 risk [Likelihood] based on Plasma cell-free DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE | 1 | 0.727 | 4,840 |
+| 36303380 | Trisomy 18 risk based on maternal age + Pregnancy associated plasma protein A + Choriogonadotropin + Nuchal translucency [Likelihood] in Fetus | LOINC | TRUE | 1 | 0.725 | 0 |
+| 1988411 | Permanent pacemaker panel | LOINC | TRUE |  | 0.715 | 0 |
+| 1988318 | Temporary pacemaker panel | LOINC | TRUE |  | 0.702 | 0 |
+| 3008607 | Semen analysis panel | LOINC | TRUE |  | 0.700 | 6,430 |
+| 4339534 | Obstetric panel | SNOMED | TRUE |  | 0.692 | 0 |
+| 21494434 | Karyotype in Bone marrow | LOINC | TRUE |  | 0.683 | 17,050 |
+| 4252860 | Bone marrow culture | SNOMED | TRUE |  | 0.681 | 0 |
+| 37175373 | Fertility testing observable | SNOMED | TRUE |  | 0.677 | 0 |
+| 4092037 | Cardiac pacemaker electrocardiographic pattern | SNOMED | TRUE |  | 0.671 | 0 |
+| 1761394 | Routine prenatal assessment panel | LOINC | TRUE |  | 0.668 | 0 |
+| 4094377 | Bone marrow laboratory procedure | SNOMED | TRUE |  | 0.666 | 0 |
+| 43055123 | DNA double strand [Mass/volume] in Specimen | LOINC | TRUE | ug/L | 0.665 | 11,070 |
+| 3014761 | Prosthetic cardiac pacemaker [Interpretation] by EKG | LOINC | TRUE |  | 0.658 | 0 |
+| 21493621 | Subtelomere analysis in Bone marrow by FISH | LOINC | TRUE |  | 0.657 | 0 |
+| 4016801 | Fetal cell screen | SNOMED | TRUE |  | 0.657 | 0 |
+| 3048596 | Maternal screen clinical predictors panel | LOINC | TRUE |  | 0.652 | 0 |
+| 1989451 | Pacemaker type | LOINC | TRUE |  | 0.647 | 0 |
+| 1988463 | Pacemaker Atrial electrical activity captured | LOINC | TRUE |  | 0.643 | 0 |
+| 4149382 | Endocrine/metabolic screening | SNOMED | TRUE |  | 0.638 | 2,214,620 |
+| 43020943 | Fetal chromosomal abnormality screening | SNOMED | TRUE |  | 0.636 | 8,950 |
+| 3029318 | Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma | LOINC | TRUE |  | 0.634 | 44,370 |
+| 1989527 | Pacemaker rate | LOINC | TRUE |  | 0.631 | 63,940 |
+| 1988903 | Pacemaker Ventricular electrical activity captured | LOINC | TRUE |  | 0.630 | 0 |
+| 4043761 | Bone marrow examination | SNOMED | TRUE |  | 0.629 | 803,960 |
+| 3036520 | Type of Pacemaker by EKG | LOINC | TRUE |  | 0.629 | 0 |
+| 1259729 | D13S319 deletion in Bone marrow by FISH | LOINC | TRUE |  | 0.629 | 0 |
+| 3024513 | Pacing interval Pacemaker | LOINC | TRUE |  | 0.629 | 0 |
+| 44786880 | Cytochemical stains in Bone marrow Narrative | LOINC | TRUE |  | 0.626 | 0 |
+| 44786878 | Immunohistochemical stains in Bone marrow Narrative | LOINC | TRUE |  | 0.625 | 0 |
+| 1091264 | Cells.recipient derived/cells in Bone marrow by Molecular genetics method --post stem cell transplant | LOINC | TRUE | % | 0.619 | 0 |
+| 3030987 | CD1 blasts in Bone marrow | LOINC | TRUE |  | 0.617 | 0 |
+| 3004540 | DNA index in Specimen by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.596 | 0 |
+| 3031442 | DNA index in Serum or Plasma by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.593 | 0 |
+| 3964908 | in Blood or Tissue by FISH | LOINC | TRUE |  | 0.590 | 0 |
+| 40763308 | DNA index 4 in Specimen by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.589 | 0 |
+| 3031454 | DNA index 2 in Specimen by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.587 | 0 |
+| 3031183 | DNA index 3 in Specimen by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.587 | 0 |
+| 4057747 | Specimen organism isolated | SNOMED | TRUE |  | 0.587 | 0 |
+| 3030068 | Diagnosis status | LOINC | TRUE |  | 0.585 | 0 |
+| 3965092 | Nannizzia gypsea DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.578 | 0 |
+| 3031196 | DNA index 2 in Serum or Plasma by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.572 | 0 |
+| 3031431 | DNA index 3 in Serum or Plasma by Flow cytometry (FC) | LOINC | TRUE | 10*3.[arb'U]/L | 0.569 | 0 |
+| 1091141 | Micrococcus luteus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.567 | 0 |
+| 645605 | Blood pathogen DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.566 | 0 |
+| 3030078 | Cell type in Specimen | LOINC | TRUE |  | 0.565 | 51,930 |
+| 1469682 | Chromosome analysis in Blood by Microarray | LOINC | TRUE |  | 0.560 | 0 |
+| 46236023 | DNA analysis discrete sequence variation basic associated observations panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.553 | 0 |
+| 3015081 | Mycobacterium tuberculosis DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.552 | 0 |
+| 3966771 | DNAI1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.550 | 0 |
+| 3035405 | HTLV I+II DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.547 | 1,270 |
+| 3031373 | Virus identified in Isolate | LOINC | TRUE |  | 0.540 | 0 |
+| 4188157 | Herpes simplex virus isolation | SNOMED | TRUE |  | 0.540 | 0 |
+| 40765665 | PhenX - social isolation protocol 181001 | LOINC | TRUE |  | 0.537 | 0 |
+| 4225712 | Circulation status | SNOMED | TRUE |  | 0.537 | 951,590 |
+| 4276426 | P.M. isolation: organism - finding | SNOMED | TRUE |  | 0.528 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5094 | -sieni,värjäys |  |  | 1330 | 995 | 100% | name | 100 |  |  | N[19] |  |  |  |  |  | Fungi [Presence] in Specimen by Stain |
-| 5095 | -sienvr |  |  | 9572 | 7038 | 100% | name | 100 |  |  | N[807] |  | -Sieni, värjäys |  |  |  | Fungi [Presence] in Specimen by Stain |
-| 5096 | albumiini,osoitus,virtsa | estimate | estimate | 5280 | 2708 | 83% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[59] |  |  |  |  |  | Albumin [Presence] in Urine |
-| 5097 | albumiini,osoitus,virtsa |  |  | 1101 | 710 | 17% | name+values | 42.23 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  | A[87] | POS 66%, NEG 26% |  |  |  |  | Albumin [Presence] in Urine |
-| 5098 | epiteelisolut,virtsa | e6/l | e6/l | 9501 | 3274 | 98% | name+unit+values | 0 | [0.3, 0.6, 1, 1.5, 2.2, 3.3, 5.3, 9.1, 19.6] | AF[0,10] AM[0,10] MF[0,10] | N[29];A[1702] |  |  |  |  |  | Epithelial cells [#/volume] in Urine |
-| 5099 | epiteelisolut,virtsasta | e6/l | e6/l | 5964 | 2177 | 98% | name+unit+values | 0 | [0.1, 0.4, 0.7, 1.2, 1.8, 2.7, 4.2, 7.1, 14.8] | AF[,10] AM[,10] | A[668] |  |  |  |  |  | Epithelial cells [#/volume] in Urine |
-| 5100 | ex-sieni,viljely,yskös |  |  | 523 | 238 | 100% | name | 100 |  |  | A[76] | NEG 19% |  |  | Expectorate (sputum) |  | Fungus identified in Sputum by Culture |
-| 5101 | klonatsepaamin(7acl)osoitusvirtsasta. |  |  | 517 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | 7-Aminoclonazepam [Presence] in Urine |
-| 5102 | lieriöt,virtsa | e6/l | e6/l | 9501 | 3275 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0.13, 0.14, 0.28, 0.54, 1.12] | AF[0,1] AM[0,1] MF[0,1] | N[31];A[1008] |  |  |  |  |  | Casts [#/volume] in Urine |
-| 5103 | lieriöt,virtsasta | e6/l | e6/l | 5963 | 2177 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.13, 0.27, 0.41, 0.96] | AF[,1] AM[,1] | A[416] |  |  |  |  |  | Casts [#/volume] in Urine |
-| 5104 | metyylifenidaatinosoitus,virtsasta |  |  | 516 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Methylphenidate [Presence] in Urine |
-| 5105 | sieni,värjäys |  |  | 725 | 588 | 100% | name | 100 |  |  | N[26] |  |  |  |  |  | Fungi [Presence] in Specimen by Stain |
-| 5106 | sk-sieni,viljely(pintanäyte) |  |  | 667 | 539 | 100% | name | 100 |  |  | A[270] |  |  |  | Skin |  | Fungus identified in Skin by Culture |
-| 5107 | sk-sieni,viljely(pintasieniviljely,sisältäävärjäyksen) |  |  | 574 | 452 | 100% | name | 100 |  |  |  |  |  |  | Skin |  | Fungus identified in Skin by Culture |
+| 5122 | -dnaex |  |  | 2880 | 2661 | 100% | name | 100 |  |  | N[317] |  | -DNA, eristys |  |  |  | DNA isolation in Specimen |
+| 5123 | -kvriski |  |  | 149 | 141 | 100% | name+values | 0.67 | [0, 2, 2, 4, 5, 6, 7, 7, 9] |  |  |  |  |  |  |  | Cardiovascular disease risk score |
+| 5124 | -tunnist |  |  | 812 | 123 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microorganism identified in Specimen |
+| 5125 | b-dnaex | form | form | 420 | 412 | 35% | name+unit | 100 |  |  |  |  |  | -DNA, eristys | Blood |  | DNA isolation in Blood |
+| 5126 | b-dnaex |  |  | 766 | 731 | 65% | name | 100 |  |  |  |  |  | -DNA, eristys | Blood |  | DNA isolation in Blood |
+| 5127 | b-erblas | e9/l | e9/l | 2891 | 1624 | 47% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
+| 5128 | b-erblas |  |  | 3289 | 1666 | 53% | name | 100 |  |  |  |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
+| 5129 | b-erblast | e9/l | e9/l | 677775 | 92811 | 88% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[224260] |  |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
+| 5130 | b-erblast |  |  | 96432 | 27628 | 12% | name | 100 |  |  | N[7517] | BELOW 97% |  |  | Blood |  | Nucleated erythrocytes [#/volume] in Blood |
+| 5131 | b-kllfish |  |  | 245 | 196 | 100% | name | 100 |  |  | N[84] |  |  |  | Blood |  | Chronic lymphocytic leukemia panel - Blood by FISH |
+| 5132 | bm-dnaex |  |  | 148 | 122 | 77% | name | 100 |  |  |  |  |  | -DNA, eristys | Bone marrow |  | DNA isolation in Bone marrow |
+| 5133 | down-riski |  |  | 3450 | 2634 | 100% | name | 100 |  |  | N[88] |  |  |  |  |  | Trisomy 21 risk |
+| 5134 | down-riskisuhde |  |  | 230 | 207 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trisomy 21 risk [Ratio] |
+| 5135 | down-risuh |  |  | 19824 | 12474 | 100% | name | 100 |  |  | N[4496] |  |  |  |  |  | Trisomy 21 risk [Ratio] |
+| 5136 | erblast |  |  | 974 | 657 | 100% | name+values | 23.61 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | BELOW 24% |  |  |  |  | Nucleated erythrocytes [#/volume] |
+| 5137 | fertil.sel |  |  | 126 | 125 | 100% | name | 100 |  |  |  |  |  |  |  |  | Fertility screening panel |
+| 5138 | ikäriski |  |  | 21402 | 14476 | 100% | name | 100 |  |  | N[4335] |  |  |  |  |  | Trisomy 21 risk based on maternal age |
+| 5139 | l-erblast | u/100leuk | u/100leuk | 1314 | 418 | 85% | name+unit+values | 0 | [1, 1, 1, 1, 2, 2, 3, 5, 9] |  |  |  |  |  | Leukocyte |  | Nucleated erythrocytes/100 leukocytes in Blood |
+| 5140 | l-erblast |  |  | 133 | 82 | 9% | name+values | 11.28 | [1, 1, 1, 1, 2, 3, 4, 5, 9] |  |  |  |  |  | Leukocyte |  | Nucleated erythrocytes/100 leukocytes in Blood |
+| 5141 | p-lh/fsh |  |  | 906 | 761 | 100% | name+values | 0.55 | [0.5, 0.7, 0.9, 1, 1.2, 1.4, 1.7, 2.1, 2.8] |  | N[51] |  |  |  | Plasma |  | Lutropin/Follitropin [Ratio] in Serum or Plasma |
+| 5142 | pt-downiri |  |  | 481 | 455 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Trisomy 21 risk based on maternal age |
+| 5143 | pt-downris |  |  | 481 | 455 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Trisomy 21 risk |
+| 5144 | pt-erist |  |  | 1541 | 953 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Isolation status |
+| 5145 | pt-naistp |  |  | 118 | 110 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 5146 | pt-tahdist |  |  | 211 | 209 | 100% | name | 100 |  |  | N[73] |  |  |  | Patient |  | Cardiac pacemaker evaluation |
+| 5147 | s-9-hrisp | nmol/l | nmol/l | 357 | 231 | 72% | name+unit+values | 0.56 | [20, 32.4, 39, 45.6, 54, 64.9, 84.6, 103.2, 141] |  | N[98] |  |  |  | Serum |  | 9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma |
+| 5148 | s-9-hrisp |  |  | 141 | 77 | 28% | name | 21.28 |  |  |  | BELOW 14% |  |  | Serum |  | 9-Hydroxyrisperidone in Serum or Plasma |
+| 5149 | s-9hrispe | nmol/l | nmol/l | 177 | 103 | 88% | name+unit+values | 0 | [23.2, 32.8, 42.1, 46.8, 53.8, 66, 77.2, 86.6, 107.6] |  | N[31] |  |  |  | Serum |  | 9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma |
+| 5150 | s-kvriski |  |  | 251 | 232 | 97% | name+values | 4.38 | [1, 2, 3, 4, 5, 6, 7, 8, 10] |  | N[7] |  |  |  | Serum |  | Cardiovascular disease risk score |
+| 5151 | s-riski |  |  | 126 | 124 | 100% | name+values | 0.79 | [1, 2, 3, 4, 5, 6, 6, 7, 10] |  |  |  |  |  | Serum |  | Cardiovascular disease risk score |
+| 5152 | s-sumrisp | nmol/l | nmol/l | 167 | 120 | 49% | name+unit+values | 2.99 | [33, 45, 57, 67.9, 81, 97.6, 113.1, 151, 195.2] |  | N[43];A[19];L[18];H[25] |  |  |  | Serum |  | Risperidone+9-Hydroxyrisperidone [Moles/volume] in Serum or Plasma |
+| 5153 | s-sumrisp |  |  | 175 | 128 | 51% | name | 94.29 |  |  | N[53] |  |  |  | Serum |  | Risperidone+9-Hydroxyrisperidone in Serum or Plasma |
+| 5154 | t18-riski |  |  | 3421 | 2606 | 100% | name | 100 |  |  | N[88] |  |  |  |  |  | Trisomy 18 risk |
+| 5155 | tr13riskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trisomy 13 risk [Ratio] |
+| 5156 | tr13risuh |  |  | 461 | 439 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trisomy 13 risk [Ratio] |
+| 5157 | tr18riskisuhde |  |  | 526 | 503 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trisomy 18 risk [Ratio] |
+| 5158 | tr18risuh |  |  | 461 | 439 | 100% | name | 100 |  |  |  |  |  |  |  |  | Trisomy 18 risk [Ratio] |
+| 5159 | tri18risuh |  |  | 18779 | 12300 | 100% | name | 100 |  |  | N[4258] |  |  |  |  |  | Trisomy 18 risk [Ratio] |
+| 5160 | ts-hercish |  |  | 1828 | 1638 | 100% | name | 100 |  |  | N[12] |  |  |  | Tissue |  | ERBB2 gene amplification [Presence] in Tissue by CISH |
+| 5161 | tu-fish | form | form | 102 | 99 | 35% | name+unit | 100 |  |  |  |  |  | Fluoresenssi in situ hybridisaatiotutkimus, virtsan solut |  |  | Chromosome analysis [Interpretation] in Urine by FISH |
+| 5162 | tu-fish |  |  | 193 | 177 | 65% | name | 100 |  |  |  |  |  | Fluoresenssi in situ hybridisaatiotutkimus, virtsan solut |  |  | Chromosome analysis [Interpretation] in Urine by FISH |
+| 5163 | tunnistus |  |  | 128 | 97 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microorganism identified in Specimen |
 

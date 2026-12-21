@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,33 +158,61 @@ Here is group 93 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4241 | b-hlakeli |  |  | 3115 | 3043 | 100% | name | 100 |  |  | N[119];A[316] | POS 15%, NEG 16% | B -Keliakia, HLA-tautiassosiaatio, DNA-tutkimus |  | Blood |  |
-| 4242 | b-veriryhmäjavasta-aineseulonta |  |  | 2389 | 2318 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 4243 | b-veriryhmävasta-aineet,raskaudenaikaiset |  |  | 4165 | 2576 | 100% | name | 100 |  |  | N[73] |  |  |  | Blood |  |
-| 4244 | b-veriryhmävasta-aineet,raskaudenaikaiset(äidinnäyte) |  |  | 1729 | 1167 | 100% | name | 100 |  |  | N[182] |  |  |  | Blood |  |
-| 4245 | b-vrab-gr |  |  | 67678 | 30437 | 100% | name | 100 |  |  | N[7508] | NEG <1% | B -Veriryhmävasta-aineet, raskaudenaikaiset |  | Blood |  |
-| 4246 | b-vrabgrs |  |  | 2423 | 1075 | 100% | name | 100 |  |  | N[355] |  | B -Veriryhmävasta-aineet, raskaudenaikaiset, seurantatutkimus |  | Blood |  |
-| 4247 | b-vrabtu1 |  |  | 7914 | 4281 | 100% | name | 100 |  |  | N[2384] |  | B -Veriryhmä, vasta-aineet, tunnistus |  | Blood |  |
-| 4248 | p-veriryhmävasta-aine,seulonta |  |  | 2218 | 1009 | 100% | name | 100 |  |  | A[155] | POS 7%, NEG 92% |  |  | Plasma |  |
-| 4249 | p-veriryhmävasta-aineet,seulonta |  |  | 9842 | 7189 | 100% | name | 100 |  |  | N[491] | POS 4%, NEG 79% |  |  | Plasma |  |
-| 4250 | s-borrelia,vasta-aineetiggvarmistustutkimus |  |  | 507 | 433 | 65% | name | 95.66 |  |  | N[322];A[82];H[17] | ABOVE 18%, BELOW 77% |  |  | Serum |  |
-| 4251 | s-borrelia,vasta-aineetigmvarmistustutkimus | au/ml | au/ml | 558 | 453 | 67% | name+unit+values | 0 | [4, 7, 8, 11, 14, 19, 25, 30, 52] | AF[,18] AM[,18] | N[305];A[150];H[86] |  |  |  | Serum |  |
-| 4252 | s-c-anca-vasta-aineet,immunofluoresenssi |  |  | 1114 | 1030 | 98% | name | 100 |  |  | N[265] | NEG 4% |  |  | Serum |  |
-| 4253 | s-cmvavi |  |  | 5319 | 4058 | 98% | name+values | 85.34 | [0.584, 3, 65, 79.9, 84, 87, 89, 91, 94] |  | N[2713] | ABOVE <1%, BELOW <1% | S -Cytomegalovirus, vasta-aineet, aviditeetti |  | Serum |  |
-| 4254 | s-ebvavi |  |  | 3882 | 3185 | 94% | name | 100 |  |  | N[2391] |  | S -Epstein-Barrin virus, vasta-aineet, aviditeetti |  | Serum |  |
-| 4255 | s-keliakia,vasta-ainetutkimus |  |  | 1276 | 1239 | 100% | name | 100 |  |  | N[19] |  |  |  | Serum |  |
-| 4256 | s-leuabi |  |  | 4273 | 1204 | 100% | name | 100 |  |  | N[1247] |  | S -Leukosyyttivasta-aineet, luokka I, IgG, tunnistus |  | Serum |  |
-| 4257 | s-leuabii |  |  | 3193 | 827 | 100% | name | 100 |  |  | N[911] |  | S -Leukosyyttivasta-aineet, luokka II, IgG, tunnistus |  | Serum |  |
-| 4258 | s-leuabpr |  |  | 9130 | 2095 | 96% | name | 100 |  |  | N[2635] |  | S- Leukosyyttivasta-aineet, paneelireaktiiviset, IgG |  | Serum |  |
-| 4259 | s-leukabo |  |  | 7949 | 1831 | 100% | name | 100 |  |  | N[2143];A[434] |  | S -Leukosyyttivasta-aineet, IgG, seulonta |  | Serum |  |
-| 4260 | s-p-anca-vasta-aineet,immunofluoresenssi |  |  | 1137 | 1038 | 99% | name | 100 |  |  | N[271] | NEG 5% |  |  | Serum |  |
-| 4261 | s-parvavi |  |  | 638 | 500 | 98% | name | 95.77 |  |  | N[278] |  | S -Parvovirus, vasta-aineet, aviditeetti |  | Serum |  |
-| 4262 | s-puumavi |  |  | 1922 | 1745 | 100% | name | 99.17 |  |  | N[703] |  | S -Puumala-virus, vasta-aineet, aviditeetti |  | Serum |  |
-| 4263 | s-toxoavi |  |  | 2879 | 2448 | 98% | name+values | 96.98 | [0.4, 0.46, 0.53, 0.56, 0.64, 7, 51, 76, 84] |  | N[1385] |  | S -Toxoplasma, vasta-aineet, aviditeetti |  | Serum |  |
-| 4264 | s-vrab-o |  |  | 320052 | 124804 | 100% | name | 100 |  |  | N[104229] | POS 4%, NEG 93% | S -Veriryhmävasta-aineet, seulonta (kval) |  | Serum | Qualitative test (also semi-quantitative) |
-| 4265 | veriryhmävasta-aineet,raskaudenaikaiset,verestä |  |  | 613 | 354 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4266 | veriryhmävasta-aineet,raskaudenaikaiset,veri |  |  | 541 | 284 | 100% | name | 100 |  |  | N[11] |  |  |  |  |  |
-| 4267 | veriryhmävasta-aineet,seulonta |  |  | 11856 | 8139 | 100% | name | 100 |  |  | N[12];A[74] | POS 3%, NEG 82% |  |  |  |  |
-| 4268 | veriryhmävasta-aineet,seulonta,plasmasta |  |  | 8823 | 3570 | 100% | name | 100 |  |  | A[188] | POS 3%, NEG 96% |  |  |  |  |
-| 4269 | veriryhmävasta-aineet,seulonta,spr |  |  | 1823 | 1209 | 100% | name | 100 |  |  | N[74] | POS 11%, NEG 86% |  |  |  |  |
+| 4222 | -krea | umol/l | umol/l | 810 | 558 | 98% | name+unit+values | 0 | [48, 57, 65, 75, 86, 102, 126, 175, 440] |  | N[270] |  |  |  |  |  |
+| 4223 | as-krea | umol/l | umol/l | 167 | 112 | 86% | name+unit+values | 0.6 | [53, 62, 76, 86, 116, 256, 431, 493, 621] |  | N[12] |  | As-Kreatiniini |  | Ascitic fluid |  |
+| 4224 | b-krea |  |  | 529 | 369 | 100% | name+values | 0.38 | [57, 64, 71, 77, 83, 91, 99, 115, 160] | AF[50,90] AM[60,100] | A[195] |  |  | Kreatiniini | Blood |  |
+| 4225 | b-kreatiniini |  |  | 128 | 110 | 72% | name+values | 0 | [66, 72, 76, 83, 89, 97, 104, 125, 162] | AF[50,90] AM[60,100] | N[75];A[53] |  |  |  | Blood |  |
+| 4226 | di-krea | umol/l | umol/l | 448 | 61 | 100% | name+unit+values | 0 | [144, 232, 292, 348, 413, 476, 558, 658, 800] |  |  |  | Di-Kreatiniini |  | Dialysis fluid |  |
+| 4227 | du-krea | mmol | mmol | 1712 | 1226 | 77% | name+unit+values | 0.18 | [3, 5, 6.8, 8, 9, 10, 11.5, 13.3, 16] | AF[6,13] AM[9,19] | N[241];A[736];L[31];H[38] |  | dU-Kreatiniini |  | 24-hour urine |  |
+| 4228 | du-krea |  |  | 493 | 350 | 22% | name+values | 44.02 | [5.7, 7.2, 8, 8.7, 9.1, 9.8, 10.7, 11.9, 14.5] | AF[10,18] AM[10,18] | A[174] |  | dU-Kreatiniini |  | 24-hour urine |  |
+| 4229 | fp-krea | umol/l | umol/l | 784895 | 115485 | 100% | name+unit+values | 0 | [56, 62, 68, 73, 78, 84, 92, 105, 139] | AF[50,90] AM[60,100] MF[50,90] MM[,95] | N[60868];A[230259];L[927];H[11137] |  | fP-Kreatiniini |  | Fasting plasma |  |
+| 4230 | fp-krea |  |  | 2724 | 1508 | 0% | name | 100 |  | AF[50,90] AM[60,100] | N[419];A[91] |  | fP-Kreatiniini |  | Fasting plasma |  |
+| 4231 | fp-kreatiniini | umol/l | umol/l | 977 | 521 | 100% | name+unit+values | 0 | [55, 62, 67, 71, 76, 82, 88, 98, 113] | AF[50,90] AM[60,100] | N[702];A[59];L[60];H[156] |  |  |  | Fasting plasma |  |
+| 4232 | fs-krea | umol/l | umol/l | 310896 | 130801 | 99% | name+unit+values | 0 | [58, 62, 66, 70, 73, 77, 81, 87, 95] | AF[50,90] AM[60,100] MF[50,90] MM[60,100] | N[100268];A[1553];L[8383];H[22197] |  | fS-Kreatiniini |  | Fasting serum |  |
+| 4233 | fs-krea |  |  | 1807 | 1469 | 1% | name+values | 71.78 | [63, 66, 70, 73, 76, 80, 84, 90, 98] | AF[50,90] AM[60,100] | N[259];A[23];L[428] |  | fS-Kreatiniini |  | Fasting serum |  |
+| 4234 | fs-kreatiniini | umol/l | umol/l | 1124 | 823 | 99% | name+unit+values | 0 | [59, 63, 67, 71, 74, 78, 83, 89, 98] | AF[50,90] AM[60,100] | N[978];A[130] |  |  |  | Fasting serum |  |
+| 4235 | fs-pt |  |  | 238 | 201 | 100% | name | 100 |  |  |  |  |  | Platina | Fasting serum |  |
+| 4236 | kreatiniini | mmol/l | mmol/l | 501 | 368 | 1% | name+unit+values | 0 | [3.8, 5.3, 6.24, 7.2, 8.3, 9.6, 11.2, 13.4, 18.1] |  | N[407] |  |  |  |  |  |
+| 4237 | kreatiniini | umol/l | umol/l | 60566 | 14450 | 95% | name+unit+values | 0 | [56, 63, 69, 75, 81, 90, 100, 117, 154] | AF[50,90] AM[60,100] | N[652];A[23793] |  |  |  |  |  |
+| 4238 | kreatiniini |  |  | 2799 | 1837 | 4% | name | 100 |  | AF[50,90] AM[60,100] | N[392] |  |  |  |  |  |
+| 4239 | p-krea | ml/min/173m2 | ml/min/173m2 | 185 | 124 | 0% | name+unit+values | 0 | [61.1, 63.5, 65.5, 68.6, 72, 74.1, 76.4, 79.7, 83.7] |  | N[14];A[171] |  | P -Kreatiniini |  | Plasma |  |
+| 4240 | p-krea | umol | umol | 1295 | 373 | 0% | name+unit+values | 0 | [57, 63, 67, 71, 76, 82, 88, 98, 120] | AF[50,90] AM[60,105] | A[314] |  | P -Kreatiniini |  | Plasma |  |
+| 4241 | p-krea | umol/l | umol/l | 8353154 | 426647 | 98% | name+unit+values | 0.02 | [54, 60, 66, 71, 76, 83, 91, 104, 135] | AF[50,90] AM[60,100] MF[10,76] MM[10,76] | N[1667513];A[1724765];AA[35];L[281417];H[746279];HH[13970] |  | P -Kreatiniini |  | Plasma |  |
+| 4242 | p-krea |  |  | 132904 | 61330 | 2% | name | 100 |  | AF[50,90] AM[60,100] MF[50,90] MM[35,95] | N[2226];A[14674];AA[8];L[415];H[57] | ABOVE <1%, BELOW <1% | P -Kreatiniini |  | Plasma |  |
+| 4243 | p-kreatiniini | umol/l | umol/l | 173230 | 44585 | 100% | name+unit+values | 0 | [55, 61, 67, 72, 77, 83, 91, 104, 131] | AF[50,90] AM[60,100] | N[46206];A[39547];L[2783];H[13365] |  |  |  | Plasma |  |
+| 4244 | p-kreatiniini |  |  | 471 | 410 | 0% | name | 100 |  | AF[50,90] AM[60,100] | N[8] |  |  |  | Plasma |  |
+| 4245 | p-kreatiniini-vt |  |  | 292 | 202 | 98% | name+values | 0 | [54, 62, 67, 72, 80, 89, 105, 129, 188] |  |  |  |  |  | Plasma |  |
+| 4246 | p-prl | mu/l | mu/l | 10969 | 6514 | 98% | name+unit+values | 0 | [139, 185, 223, 260, 305, 361, 435, 568, 902] | AF[102,496] AM[86,324] MF[102,496] | N[872];A[3035];L[63];H[441];HH[29] |  | P -Prolaktiini |  | Plasma |  |
+| 4247 | p-prl |  |  | 173 | 132 | 2% | name | 100 |  | AF[102,496] | A[52] | BELOW 39% | P -Prolaktiini |  | Plasma |  |
+| 4248 | p-prolaktiini | mu/l | mu/l | 462 | 377 | 100% | name+unit+values | 0 | [130, 166, 214, 245, 281, 326, 399, 519, 826] | AF[102,496] AM[86,324] | N[150];A[104];L[8];H[39] |  |  |  | Plasma |  |
+| 4249 | p-pt | s | s | 184 | 25 | 100% | name+unit | 0 |  |  | A[32] |  |  | Platina | Plasma |  |
+| 4250 | pd-krea | umol/l | umol/l | 1008 | 168 | 97% | name+unit+values | 0.4 | [184, 257, 317, 370, 416, 474, 550, 651, 796] |  | N[96] |  | Pd-Kreatiniini |  | Peritoneal dialysis fluid |  |
+| 4251 | pika-kreatiniini | umol/l | umol/l | 183 | 103 | 100% | name+unit+values | 0 | [52, 58, 64, 70, 76, 84, 91, 103, 130] |  |  |  |  |  |  |  |
+| 4252 | plasmankreatiniini(k) | umol/l | umol/l | 3139 | 848 | 100% | name+unit+values | 0 | [47, 55, 61, 68, 76, 85, 97, 116, 152] | AF[50,90] AM[60,100] | N[1602];H[980] |  |  |  |  |  |
+| 4253 | pregabaliini |  |  | 127 | 72 | 100% | name | 100 |  |  |  | NEG 84% |  |  |  |  |
+| 4254 | prolaktiini | mu/l | mu/l | 158 | 129 | 100% | name+unit+values | 0 | [155, 210, 241, 276, 315, 380, 521, 725, 1235] | AF[102,496] AM[86,324] | N[35];A[47];H[12] |  |  |  |  |  |
+| 4255 | provtagnin |  |  | 476 | 225 | 100% | name | 100 |  |  | N[476] |  |  |  |  |  |
+| 4256 | s-karba | umol/l | umol/l | 3581 | 1194 | 76% | name+unit+values | 0.06 | [18, 22, 25, 28, 30, 33, 35, 39, 44] | AF[20,50] AM[20,50] | N[524];A[620];L[113];H[114] |  | S -Karbamatsepiini |  | Serum |  |
+| 4257 | s-karba |  |  | 1125 | 643 | 24% | name+values | 59.64 | [18, 22, 26, 28, 30, 32, 34, 38, 42] | AF[20,40] AM[20,40] | N[27];A[343];L[136];H[12] | BELOW 33% | S -Karbamatsepiini |  | Serum |  |
+| 4258 | s-krea | umol/l | umol/l | 17889 | 11078 | 95% | name+unit+values | 0 | [58, 64, 68, 72, 76, 81, 86, 93, 107] | AF[50,90] AM[60,100] MF[15,90] | N[12939];A[75];L[337];H[2797] |  | S -Kreatiniini |  | Serum |  |
+| 4259 | s-krea |  |  | 973 | 830 | 5% | name | 95.27 |  | AF[40,90] AM[60,100] | L[10];H[43] |  | S -Kreatiniini |  | Serum |  |
+| 4260 | s-kreatiniini | umol/l | umol/l | 927 | 830 | 98% | name+unit+values | 0 | [57, 63, 67, 71, 75, 79, 84, 90, 99] | AF[50,90] AM[60,100] | N[804];H[78] |  |  |  | Serum |  |
+| 4261 | s-krtiin | umol/l | umol/l | 337 | 253 | 100% | name+unit+values | 0.59 | [53, 58, 63, 66, 70, 74, 79, 86, 91] | AF[50,90] | N[18];A[15];L[9];H[11] |  | S -Kreatiini |  | Serum |  |
+| 4262 | s-ohkarba | umol/l | umol/l | 4339 | 1740 | 84% | name+unit+values | 0.02 | [27, 36, 42, 48, 55, 62, 69, 81, 100] | AF[30,160] AM[30,160] | N[1045];A[453];L[231];H[19] |  | S -Hydroksikarbatsepiini (10-) |  | Serum |  |
+| 4263 | s-ohkarba |  |  | 823 | 460 | 16% | name+values | 53.95 | [25, 34, 41, 48, 54, 60, 70, 85, 105] | AF[30,120] AM[30,120] | N[7];A[226];L[39] | BELOW 25% | S -Hydroksikarbatsepiini (10-) |  | Serum |  |
+| 4264 | s-okarba | umol/l | umol/l | 190 | 98 | 52% | name+unit+values | 8.95 | [0.4, 0.4, 0.8, 0.8, 0.8, 1, 1.2, 2, 2] |  | N[11] |  | S -Okskarbatsepiini |  | Serum |  |
+| 4265 | s-okarba |  |  | 174 | 101 | 48% | name | 91.38 |  |  |  | BELOW 91% | S -Okskarbatsepiini |  | Serum |  |
+| 4266 | s-perfen | nmol/l | nmol/l | 321 | 161 | 77% | name+unit+values | 0.31 | [0.5, 0.8, 1.1, 1.5, 2, 2.6, 3.6, 4.9, 6.9] | AF[1.5,6] AM[1.5,6] | N[68];A[91];L[60];H[9] |  | S -Perfenatsiini |  | Serum |  |
+| 4267 | s-prl | miu/l | miu/l | 1647 | 1529 | 5% | name+unit+values | 0 | [99, 123, 142, 161, 182, 206, 242, 295, 454] | AF[96,770] AM[53,360] | N[169];A[21];L[90];H[74] |  | S -Prolaktiini |  | Serum |  |
+| 4268 | s-prl | mu/l | mu/l | 33340 | 19561 | 93% | name+unit+values | 0.12 | [116, 154, 188, 223, 266, 318, 394, 527, 841] | AF[102,496] AM[86,324] MF[50,496] MM[86,324] | N[7521];A[5394];L[647];H[3647] |  | S -Prolaktiini |  | Serum |  |
+| 4269 | s-prl |  |  | 816 | 561 | 2% | name | 100 |  | AF[102,496] AM[86,324] | N[13];A[165];L[130] | BELOW 28% | S -Prolaktiini |  | Serum |  |
+| 4270 | s-prlmakr |  |  | 2058 | 1497 | 100% | name | 100 |  |  | N[114] |  | S -Prolaktiini, makro |  | Serum |  |
+| 4271 | s-prolaktiini | mu/l | mu/l | 1477 | 1189 | 95% | name+unit+values | 0 | [109, 142, 177, 210, 244, 289, 356, 433, 703] | AF[102,496] AM[,324] | N[46];A[330];H[22] |  |  |  | Serum |  |
+| 4272 | se-krea | umol/l | umol/l | 827 | 352 | 97% | name+unit+values | 0.36 | [49, 68, 90, 140, 255, 331, 414, 523, 775] |  | N[7] |  | Se-Kreatiniini |  | Secretion |  |
+| 4273 | se-kreatiniini | umol/l | umol/l | 112 | 54 | 100% | name+unit | 0 |  |  | N[19] |  |  |  | Secretion |  |
+| 4274 | u-krea | mmol/l | mmol/l | 548673 | 155475 | 98% | name+unit+values | 0.02 | [3.1, 4.1, 5, 5.9, 6.9, 8, 9.4, 11.4, 14.7] | AF[1.7,19.4] AM[2.3,23.5] | N[94459];A[3250];L[3168];H[2208] |  | U -Kreatiniini |  | Urine |  |
+| 4275 | u-krea | umol/l | umol/l | 4279 | 2778 | 1% | name+unit+values | 0 | [3114, 4108, 4962, 5881, 6826, 7935, 9290, 11120, 14040] |  | N[325] |  | U -Kreatiniini |  | Urine |  |
+| 4276 | u-krea |  |  | 5815 | 4800 | 1% | name | 100 |  | AF[1.7,19.4] AM[2.3,23.5] | N[287];A[18];L[14] | BELOW 1% | U -Kreatiniini |  | Urine |  |
+| 4277 | u-kreatiniini | mmol/l | mmol/l | 44285 | 26174 | 98% | name+unit+values | 0 | [3.3, 4.2, 5, 5.9, 6.7, 7.7, 9, 10.7, 13.4] | AF[1.7,19.4] AM[2.3,23.5] | N[4559];A[163] |  |  |  | Urine |  |
+| 4278 | u-kreatiniini |  |  | 691 | 183 | 2% | name | 100 |  |  | N[7] |  |  |  | Urine |  |
 

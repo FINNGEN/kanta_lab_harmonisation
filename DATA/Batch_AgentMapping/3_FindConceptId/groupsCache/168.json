@@ -1,0 +1,171 @@
+{
+  "rows": [
+    {
+      "row_id": 7391,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptokokki in TEST_NAME (beta-hemolytic specificity inferred from standard Finnish StrVi practice) ; [Presence] bcs NEG 88% in pos_neg_p and A[8] in test_outcome ; in Specimen bcs leading hyphen and no specimen stated in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022562",
+          "reason": "Code only says streptokokki without specifying beta-hemolytic; could target S. pyogenes specifically if local lab only reports group A."
+        }
+      ]
+    },
+    {
+      "row_id": 7392,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str in -strvi (national mnemonic StrVi for hemolytic streptococci) ; [Presence] bcs A[117] in test_outcome and NEG 6% in pos_neg_p ; in Specimen bcs leading hyphen and no specimen prefix stated ; by Organism specific culture bcs vi in -strvi (viljely)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Hemolytic specificity is inferred from the national StrVi abbreviation since LongName and analyte_meaning are blank."
+        }
+      ]
+    },
+    {
+      "row_id": 7393,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus in TEST_NAME (beta-hemolytic inferred from standard Ps-StrVi throat culture) ; [Presence] bcs NEG 77% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "Code does not explicitly state beta-hemolytic; could represent S. pyogenes specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 7394,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus and (-hemolyyttisetstrepto (truncated beta-hemolytic streptococci) in TEST_NAME ; [Presence] bcs NEG 78% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7395,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus and (beeta-hemolyyttisetstr in TEST_NAME ; [Presence] bcs A[9] in test_outcome and NEG 22% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7396,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus and (hemolyytt.streptokokit) in TEST_NAME ; [Presence] bcs POS 23%, NEG 44% in pos_neg_p and N[199];A[16] in test_outcome ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7397,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus and (hemolyytt.streptokokit in TEST_NAME ; [Presence] bcs NEG 25% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) and nielusta in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7398,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus and (hemolyyttisetstreptok) in TEST_NAME ; [Presence] bcs NEG 7% in pos_neg_p and N[16] in test_outcome ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7399,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus and (hemolyyttisetstreptokokit) in TEST_NAME ; [Presence] bcs NEG 4% in pos_neg_p and N[330] in test_outcome ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7400,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus and (hemolyytt) in TEST_NAME ; [Presence] bcs NEG 29% in pos_neg_p ; in Throat bcs ps- prefix (Pharyngeal secretion) and nielusta in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7401,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptokokki in TEST_NAME (beta-hemolytic inferred from standard Finnish throat streptococcus culture) ; [Presence] bcs NEG 50% in pos_neg_p and A[59] in test_outcome ; in Throat bcs ps- prefix (Pharyngeal secretion) and nielu in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "Code does not explicitly state beta-hemolytic; could target S. pyogenes specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 7402,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str in ps-strvi and hemolyyttiset streptokokit in LongName ; [Presence] bcs POS 2%, NEG 46% in pos_neg_p and N[28358];A[3551] in test_outcome ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Organism specific culture bcs vi in ps-strvi and viljely in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7403,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus and (hemolyyt.streptokokit in TEST_NAME ; [Presence] bcs NEG 76% in pos_neg_p ; in Throat bcs nielusta in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7404,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptococcus and (hemolyytt.streptokokit) in TEST_NAME ; [Presence] bcs POS 9%, NEG 69% in pos_neg_p and N[61] in test_outcome ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7405,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptokokki in TEST_NAME (beta-hemolytic inferred from standard Finnish throat streptococcus culture) ; [Presence] bcs NEG 4% in pos_neg_p and A[66] in test_outcome ; in Throat bcs nielueritteestä in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "Code does not explicitly specify beta-hemolytic; could target S. pyogenes specifically."
+        }
+      ]
+    },
+    {
+      "row_id": 7406,
+      "omop_concept_id": "3024135",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs streptokokki in TEST_NAME (beta-hemolytic inferred from standard Finnish throat streptococcus culture) ; [Presence] bcs standard qualitative culture reporting ; in Throat bcs nielusta in TEST_NAME ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3000924",
+          "reason": "Code does not explicitly specify beta-hemolytic and lacks pos_neg_p or test_outcome."
+        }
+      ]
+    },
+    {
+      "row_id": 7407,
+      "omop_concept_id": "3024740",
+      "omop_concept_name": "Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Streptococcus.beta-hemolytic bcs str in strvi and hemolyyttiset streptokokit in analyte_meaning ; [Presence] bcs NEG 7% in pos_neg_p ; in Specimen bcs no specimen stated in TEST_NAME ; by Organism specific culture bcs vi in strvi and viljely in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 17 rows in group 168 were mapped cleanly to in-target LOINC concepts (`3024135` for pharyngeal/throat specimens and `3024740` for unspecified specimens). The earlier pass's guesses matched the specimen and organism well across all rows. The main ambiguity is on five rows (`7391`, `7393`, `7401`, `7405`, `7406`) where `TEST_NAME` says only `streptokokki`/`streptococcus` without explicitly writing `hemolyyttiset`; these were mapped at `medium` certainty to beta-hemolytic streptococcus culture (matching standard Finnish `StrVi` / `Ps-StrVi` practice), with `S. pyogenes` culture noted as an alternative."
+}

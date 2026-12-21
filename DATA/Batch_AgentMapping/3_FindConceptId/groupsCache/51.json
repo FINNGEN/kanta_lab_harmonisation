@@ -1,235 +1,527 @@
 {
   "rows": [
     {
-      "row_id": 2366,
-      "omop_concept_id": "3006109",
-      "omop_concept_name": "Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor IX activity actual/normal bcs p-fix and LongName P -Hyytymistekijä IX ; [%] bcs UNIT % and values 46-143 matching ref AF/AM[70,140] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard factor activity assay (no method stated in code, chromogenic is separate)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2367,
+      "row_id": 2334,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "p-fs-mix is a standard/factor-sensitive aPTT (Actin FS) 1:1 mixing test with normal plasma (values 28.6-37.6 s); candidate list lacks an immediate 1:1 normal plasma mix concept for standard aPTT (only 1:1 saline, lupus-sensitive LA mix, and control/pooled plasma concepts were returned).",
+      "reasoning": "The code -bakt-he (Antibiotic sensitivity for bacteria in unspecified specimen) cannot be mapped because the candidate table only contains susceptibility concepts for specific named antibiotics or Streptococcus agalactiae, with no general Bacteria [Susceptibility] concept.",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 2368,
-      "omop_concept_id": "46235123",
-      "omop_concept_name": "aPTT.lupus sensitive with 1:1 PNP (LA mix)",
-      "reasoning": "aPTT.lupus sensitive bcs fsl (lupus-sensitive aPTT reagent) ; with 1:1 PNP (LA mix) bcs -mix suffix alongside LA1/LA2 mixing panel ; [s] bcs values 27.7-34 matching clotting time in seconds ; in Platelet poor plasma bcs p- prefix",
+      "row_id": 2335,
+      "omop_concept_id": "3027247",
+      "omop_concept_name": "Bacteria identified in Specimen",
+      "reasoning": "Bacteria bcs bakt in -bakt-lm ; identified bcs suffix -lm (Species identification) ; in Specimen bcs no specimen prefix stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2336,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs ba in b-ba/abs ; [#/volume] bcs UNIT e9/l and deciles 0.02-0.07 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2337,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs bakt in b-bakt-vi ; in Blood bcs prefix b- ; by Culture bcs suffix -vi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2338,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs bakt in b-baktsvi and qualitative reporting (POS 2%, NEG 92%) ; in Blood bcs prefix b- ; by Culture bcs svi ending",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042736",
+          "reason": "POS 2% + NEG 92% (>=80%) indicates [Presence] reporting, but Bacteria [Presence] in Blood by Culture is missing from candidates and 3042736 lacks Blood and Culture."
+        }
+      ]
+    },
+    {
+      "row_id": 2339,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs bakt in b-baktvi. ; in Blood bcs prefix b- ; by Culture bcs vi in baktvi.",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2340,
+      "omop_concept_id": "3023368",
+      "omop_concept_name": "Bacteria identified in Blood by Culture",
+      "reasoning": "Bacteria identified bcs bakt in b-baktvij ; in Blood bcs prefix b- ; by Culture bcs vi in baktvij (j likely follow-up/jatko)",
       "certainty": "medium",
       "alternatives": []
     },
     {
+      "row_id": 2341,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs bas in b-bas and UNIT % with deciles 0.2-1 and ref AF[0,1] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2342,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs bas in b-bas ; [#/volume] bcs UNIT e9/l, deciles 0.01-0.06 and ref AF[0,0.2] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2343,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs bas in b-bas ; [#/volume] bcs ref AF[0,0.2] AM[0,0.2] matching 10*9/L rather than % ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2344,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs bas in b-basabs ; [#/volume] bcs abs, UNIT e9/l and deciles 0.02-0.07 ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2345,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs basof in b-basof ; [#/volume] bcs UNIT e9/l, deciles 0.02-0.08 and ref AF[0,0.1] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2346,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Galactose [Moles/volume] in Blood (b-gal, LongName B -Galaktoosi, UNIT mmol/l, deciles 0.48-5.25) is missing from the candidate list; candidates only offer [Moles/volume] in Serum or Plasma (3010316) or [Mass/volume] in Blood (3007783).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2347,
+      "omop_concept_id": "3042736",
+      "omop_concept_name": "Bacteria [Presence] in Specimen",
+      "reasoning": "Bacteria bcs bakteerit ; [Presence] bcs POS <1% NEG 65% and N[1217] ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027247",
+          "reason": "Could be species identification if non-negative results report organism names."
+        }
+      ]
+    },
+    {
+      "row_id": 2348,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs basof and UNIT % with deciles 0.2-1 and ref AF[0,1] ; in Blood bcs standard blood differential ref range though no specimen prefix stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022055",
+          "reason": "No specimen is stated in basof, so Basophils/Leukocytes in Specimen matches the bare name literally."
+        }
+      ]
+    },
+    {
+      "row_id": 2349,
+      "omop_concept_id": "3016727",
+      "omop_concept_name": "Bacteria identified in Body fluid by Culture",
+      "reasoning": "Bacteria identified bcs bakt in d-baktvi ; in Body fluid bcs prefix d- (dialysate/drainage fluid, supported by analyte_meaning) ; by Culture bcs vi in d-baktvi",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002619",
+          "reason": "If d- includes non-fluid specimens such as vascular cannulas as listed in analyte_meaning."
+        }
+      ]
+    },
+    {
+      "row_id": 2350,
+      "omop_concept_id": "46236183",
+      "omop_concept_name": "Bacillus cereus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Bacillus cereus [Presence] bcs bace in f-bacevi ; in Specimen bcs Stool-specific concept absent from candidates (prefix f- is Feces) ; by Organism specific culture bcs vi in f-bacevi",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2351,
+      "omop_concept_id": "3025941",
+      "omop_concept_name": "Bacteria identified in Stool by Culture",
+      "reasoning": "Bacteria identified bcs bakt in f-baktvip ; in Stool bcs prefix f- (Feces) ; by Culture bcs vi in f-baktvip",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2352,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs bas and prefix l- (Leukocyte) with UNIT % and deciles 0.1-0.9 ; in Blood bcs standard L- differential in blood with ref AF[0,1]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2353,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs bas, prefix l- (Leukocyte) and ref AF[0,1] AM[0,1] ; in Blood bcs standard L- differential in blood",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2354,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs baso, prefix l- (Leukocyte) and UNIT % ; in Blood bcs standard L- differential in blood ; -hy suffix unclear",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2355,
+      "omop_concept_id": "3013869",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
+      "reasoning": "Basophils/Leukocytes bcs baso, prefix l-, UNIT % and ref AM[0,1] ; in Blood bcs standard L- differential ; by Automated count bcs suffix -kd (koneellinen diffi)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3022096",
+          "reason": "If -kd is a local organizational suffix rather than automated differential count."
+        }
+      ]
+    },
+    {
+      "row_id": 2356,
+      "omop_concept_id": "3009797",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Basophils/Leukocytes bcs baso, prefix l-, UNIT % and ref [,1] ; in Blood bcs standard L- differential ; by Manual count bcs suffix -m and integer deciles 0-2",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2357,
+      "omop_concept_id": "3009797",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Basophils/Leukocytes bcs baso, prefix l- and ref AF[0,1] ; in Blood bcs standard L- differential ; by Manual count bcs suffix -m and integer deciles 0-2",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2358,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs basof, prefix l-, UNIT % and ref AF[0,1] ; in Blood bcs standard L- differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2359,
+      "omop_concept_id": "3022096",
+      "omop_concept_name": "Basophils/Leukocytes in Blood",
+      "reasoning": "Basophils/Leukocytes bcs basof, prefix l- and ref AF[0,1] ; in Blood bcs standard L- differential",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2360,
+      "omop_concept_id": "1617024",
+      "omop_concept_name": "Amyloid beta 42 peptide/Amyloid beta 40 peptide [Mass Ratio] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 42/40 bcs ba42/40 in li-ba42/40 ; [Mass Ratio] bcs deciles 0.042-0.2 and ref AF[0.07,] ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2361,
+      "omop_concept_id": "42868555",
+      "omop_concept_name": "Amyloid beta 40 peptide [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 40 peptide bcs bam40 in li-bam40 ; [Mass/volume] bcs deciles 5130-13900 matching ng/L ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2362,
+      "omop_concept_id": "3002568",
+      "omop_concept_name": "Complement factor B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement factor B bcs fakb and LongName P -Faktori B ; [Mass/volume] bcs UNIT g/l and deciles 0.14-0.3 matching 140-300 mg/L ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2363,
+      "omop_concept_id": "3014111",
+      "omop_concept_name": "Lactate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Lactate bcs lakt in p-lakthoi ; [Moles/volume] bcs deciles 0.75-2.56 matching mmol/L ; in Serum or Plasma bcs prefix p- (Plasma)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 2364,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code ts-basave (Tissue + opaque abbreviation basave) is too truncated/unclear to identify the analyte, and no tissue-related candidate in the table matches.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2365,
+      "omop_concept_id": "1091200",
+      "omop_concept_name": "Bacteria [#/volume] in Urine",
+      "reasoning": "Bacteria bcs bact in u-bact ; [#/volume] bcs deciles 0.9-1910 matching 10*6/L ; in Urine bcs prefix u-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031040",
+          "reason": "Numeric urine bacteria counts in 10*6/L up to 1910 are typically produced by automated flow cytometry, though the code does not state a method."
+        }
+      ]
+    },
+    {
+      "row_id": 2366,
+      "omop_concept_id": "1091200",
+      "omop_concept_name": "Bacteria [#/volume] in Urine",
+      "reasoning": "Bacteria bcs bakt in u-bakt ; [#/volume] bcs UNIT e6/l, deciles 1-5242 and ref AF[0,70] ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031040",
+          "reason": "Automated urine particle analyzers commonly generate e6/l counts, though no method is stated in u-bakt."
+        }
+      ]
+    },
+    {
+      "row_id": 2367,
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakt in u-bakt ; [Presence] bcs UNIT estimate and 99.67% missing numeric values ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004562",
+          "reason": "If the qualitative estimate derives from light microscopy of urine sediment."
+        }
+      ]
+    },
+    {
+      "row_id": 2368,
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakt in u-bakt ; [Presence] bcs POS 27% + NEG 55% (82% qualitative reporting) and 99.75% missing numeric values ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
       "row_id": 2369,
-      "omop_concept_id": "3005757",
-      "omop_concept_name": "Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor V activity actual/normal bcs p-fv and LongName P -Hyytymistekijä V ; [%] bcs UNIT % and values 44-140 matching ref [65,140] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard factor activity assay (no immunoassay stated)",
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt in u-bakt-vi ; in Urine bcs prefix u- ; by Culture bcs suffix -vi",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2370,
-      "omop_concept_id": "3011547",
-      "omop_concept_name": "Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor VII activity actual/normal bcs p-fvii and LongName P -Hyytymistekijä VII ; [%] bcs UNIT % and values 48-151 matching ref [76,170] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard factor activity assay (no immunoassay stated)",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1092248",
+      "omop_concept_name": "Bacteria [#/area] in Urine sediment by Microscopy",
+      "reasoning": "Bacteria bcs bakt in u-bakt. ; [#/area] in Urine sediment by Microscopy bcs UNIT u/field",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025255",
+          "reason": "u/field in urine microscopy usually means high power field (/HPF), and 3025255 has 17M records."
+        },
+        {
+          "omop_concept_id": "3028923",
+          "reason": "If u/field is reported by an automated urine sediment analyzer."
+        }
+      ]
     },
     {
       "row_id": 2371,
-      "omop_concept_id": "3019250",
-      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor VIII activity actual/normal bcs p-fviii and LongName P -Hyytymistekijä VIII ; [%] bcs UNIT % and values 82-325 matching ref [70,160] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard one-stage clotting assay (chromogenic/2-stage not stated)",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakt in u-bakt. ; [Presence] bcs N[1622] and POS 1% with no unit/values ; in Urine bcs prefix u-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092182",
+          "reason": "u-bakt. may represent a urine sediment microscopy test."
+        }
+      ]
     },
     {
       "row_id": 2372,
-      "omop_concept_id": "3019250",
-      "omop_concept_name": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor VIII activity actual/normal bcs p-fviii and LongName P -Hyytymistekijä VIII ; [%] bcs values 86-234 and ref AF[60,160] AM[70,160] despite missing UNIT ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard one-stage clotting assay (chromogenic/2-stage not stated)",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "1091200",
+      "omop_concept_name": "Bacteria [#/volume] in Urine",
+      "reasoning": "Bacteria bcs bakt in u-baktb ; [#/volume] bcs deciles 1.7-10880 matching 10*6/L ; in Urine bcs prefix u-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3031040",
+          "reason": "If the automated count method is implied by the 10*6/L flow-cytometry distribution."
+        }
+      ]
     },
     {
       "row_id": 2373,
-      "omop_concept_id": "3004409",
-      "omop_concept_name": "Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor X activity actual/normal bcs p-fx and LongName P -Hyytymistekijä X ; [%] bcs UNIT % and values 46-123 matching ref [73,128] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard clotting factor assay (chromogenic not stated)",
-      "certainty": "high",
+      "omop_concept_id": "1091200",
+      "omop_concept_name": "Bacteria [#/volume] in Urine",
+      "reasoning": "Bacteria bcs bakt in u-baktbv ; [#/volume] bcs UNIT e6/l and deciles 1-12900 ; in Urine bcs prefix u-",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3030959",
-          "reason": "Some laboratories measure Factor X activity by chromogenic method rather than coagulation assay, though plain P -FX is normally clotting-based."
+          "omop_concept_id": "3031040",
+          "reason": "If bv denotes automated flow cytometry (virtaussytometria)."
+        },
+        {
+          "omop_concept_id": "1761482",
+          "reason": "If bv denotes bakteeriviljely (culture), though deciles up to 12900 e6/l exceed typical CFU reporting."
         }
       ]
     },
     {
       "row_id": 2374,
-      "omop_concept_id": "3004409",
-      "omop_concept_name": "Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor X activity actual/normal bcs p-fx and LongName P -Hyytymistekijä X ; [%] bcs values 66-121 and ref [73,128] despite missing UNIT ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard clotting factor assay (chromogenic not stated)",
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakteeri in u-bakteeri ; [Presence] bcs POS 36% + NEG 44% (80% qualitative reporting) ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2375,
+      "omop_concept_id": "1091200",
+      "omop_concept_name": "Bacteria [#/volume] in Urine",
+      "reasoning": "Bacteria bcs bakteerit in u-bakteerit ; [#/volume] bcs UNIT e6/l, deciles 1-27360 and ref AF[0,70] ; in Urine bcs prefix u-",
       "certainty": "high",
       "alternatives": [
         {
-          "omop_concept_id": "3030959",
-          "reason": "Some laboratories measure Factor X activity by chromogenic method rather than coagulation assay, though plain P -FX is normally clotting-based."
+          "omop_concept_id": "3031040",
+          "reason": "Automated urine analyzers typically report these e6/l counts, though no method is stated in the code."
         }
       ]
     },
     {
-      "row_id": 2375,
-      "omop_concept_id": "3001850",
-      "omop_concept_name": "Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor XI activity actual/normal bcs p-fxi and LongName P -Hyytymistekijä XI ; [%] bcs standard reporting for Finnish factor XI activity and ABOVE 1% censored limit ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard clotting factor assay",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
       "row_id": 2376,
-      "omop_concept_id": "3002348",
-      "omop_concept_name": "Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay",
-      "reasoning": "Coagulation factor XII activity actual/normal bcs p-fxii and LongName P -Hyytymistekijä XII ; [%] bcs ref AF[60,150] and BELOW 1% censored limit ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs standard clotting factor assay",
-      "certainty": "medium",
-      "alternatives": []
+      "omop_concept_id": "1091200",
+      "omop_concept_name": "Bacteria [#/volume] in Urine",
+      "reasoning": "Bacteria bcs bakteerit in u-bakteerit ; [#/volume] bcs ref AF[0,70] AM[0,70] matching e6/l and POS+NEG 69% (<80%) ; in Urine bcs prefix u-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36304419",
+          "reason": "99.97% of records lack numeric values and 69% are written as POS/NEG."
+        }
+      ]
     },
     {
       "row_id": 2377,
-      "omop_concept_id": "3020066",
-      "omop_concept_name": "Coagulation factor XIII activity actual/normal in Platelet poor plasma by Chromogenic method",
-      "reasoning": "Coagulation factor XIII activity actual/normal bcs p-fxiii and LongName P -Hyytymistekijä XIII ; [%] bcs UNIT % and values 47-142 matching ref [76,156] ; in Platelet poor plasma bcs p- prefix ; by Chromogenic method bcs standard photometric/chromogenic assay for quantitative % FXIII activity",
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt in u-baktjvi. ; in Urine bcs prefix u- ; by Culture bcs jvi (jatkoviljely)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2378,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "p-la1-mix is a dRVVT screen (LA1) 1:1 mixing test with normal plasma (values 37-47 s); candidate list lacks a dRVVT 1:1 mix concept (only plain dRVVT (LA screen), control dRVVT, Delta dRVVT, and generic SNOMED Dilute Russell viper venom time were returned).",
-      "certainty": "",
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakt in u-baktla ; [Presence] bcs POS 15% + NEG 77% (92% qualitative reporting) ; in Urine bcs prefix u-",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 2379,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "p-la2-mix is a dRVVT confirm (LA2) 1:1 mixing test with normal plasma (values 33.9-50 s); candidate list lacks both dRVVT confirm and dRVVT 1:1 mix concepts.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 2380,
-      "omop_concept_id": "3029937",
-      "omop_concept_name": "Albumin [Presence] in Urine by Test strip",
-      "reasoning": "Albumin bcs alb in u-albstix ; [Presence] bcs POS 32%, NEG 46% and ordinal dipstick grades 1-5 in 24% of records ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs baktnim (nimeäminen/identification) in u-baktnim ; in Urine bcs prefix u- ; by Culture bcs bacterial naming in urine is a culture identification step (methodless Bacteria identified in Urine absent from candidates)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3014051",
-          "reason": "Albustix dipsticks are often used clinically as a general urine protein screening strip."
+          "omop_concept_id": "3027247",
+          "reason": "Has no culture method, but loses the Urine specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 2380,
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakt in u-bakts ; [Presence] bcs s (seulonta/screening), N[1045] and NEG 24% ; in Urine bcs prefix u-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3032172",
+          "reason": "If urine bacteria screening is performed by an automated analyzer."
         }
       ]
     },
     {
       "row_id": 2381,
-      "omop_concept_id": "3011397",
-      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
-      "reasoning": "Hemoglobin bcs eryt + stix (urine dipsticks detect hemoglobin/pseudoperoxidase and report erythrocytes) ; [Presence] bcs POS 44%, NEG 31% and ordinal grades 1-4 in most numeric values ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "omop_concept_id": "36304419",
+      "omop_concept_name": "Bacteria [Presence] in Urine",
+      "reasoning": "Bacteria bcs bakt in u-baktseu ; [Presence] bcs seu (seulonta/screening), N[15801] and NEG 28% ; in Urine bcs prefix u-",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3045424",
-          "reason": "Matches the literal component name Erythrocytes [Presence] in Urine, though it lacks the Test strip method stated by stix."
-        },
-        {
-          "omop_concept_id": "3009105",
-          "reason": "Some laboratories report numeric semi-quantitative erythrocyte counts (e.g. 25 x10^6/L at the 9th decile) from urine test strips."
+          "omop_concept_id": "3032172",
+          "reason": "If urine bacteria screening is performed by an automated analyzer."
         }
       ]
     },
     {
       "row_id": 2382,
-      "omop_concept_id": "3009261",
-      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
-      "reasoning": "Glucose bcs gluk in u-glukstix ; [Presence] bcs value_missing_p 92.05 and POS 13%, NEG 56% ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt in u-baktsjvi ; in Urine bcs prefix u- ; by Culture bcs jvi (jatkoviljely)",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2383,
-      "omop_concept_id": "3035350",
-      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
-      "reasoning": "Ketones bcs keto in u-ketostix ; [Presence] bcs value_missing_p 94.84 and POS 8%, NEG 72% (80% POS/NEG) ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2384,
-      "omop_concept_id": "3000348",
-      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
-      "reasoning": "Leukocyte esterase bcs leuk + stix (urine dipsticks detect leukocyte esterase) ; [Presence] bcs POS 48%, NEG 38% (86% POS/NEG) and ordinal grades 1-4 ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakttun (tunnistus/identification) in u-bakttun ; in Urine bcs prefix u- ; by Culture bcs urine bacterial identification is a culture sub-step (methodless Bacteria identified in Urine absent from candidates)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3045414",
-          "reason": "Matches the literal component Leukocytes [Presence] in Urine, though it omits the Test strip method stated by stix."
-        },
-        {
-          "omop_concept_id": "3014749",
-          "reason": "Some records report numeric semi-quantitative values up to 25 (x10^6/L) from the test strip."
+          "omop_concept_id": "3027247",
+          "reason": "Has no culture method, but loses the Urine specimen."
         }
       ]
     },
     {
+      "row_id": 2384,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt in u-baktv ; in Urine bcs prefix u- ; by Culture bcs v (viljely) and NEG/ABOVE/BELOW CFU cutoffs",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
       "row_id": 2385,
-      "omop_concept_id": "3021601",
-      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
-      "reasoning": "Nitrite bcs nitr in u-nitrstix ; [Presence] bcs value_missing_p 100 and POS 19%, NEG 67% (86% POS/NEG) ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt in u-baktvi/ ; in Urine bcs prefix u- ; by Culture bcs vi in u-baktvi/ and NEG/ABOVE/BELOW CFU cutoffs",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 2386,
-      "omop_concept_id": "3021601",
-      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
-      "reasoning": "Nitrite bcs nitur (spelling variant of nitr) in u-niturstix ; [Presence] bcs value_missing_p 100 and POS 16%, NEG 52% ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2387,
-      "omop_concept_id": "3022621",
-      "omop_concept_name": "pH of Urine by Test strip",
-      "reasoning": "pH bcs ph in u-phstix ; [pH] bcs values 5-7 in 0.5 increments ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2388,
-      "omop_concept_id": "3009261",
-      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
-      "reasoning": "Glucose bcs sokeri (Finnish for sugar/glucose) in u-sokeristix ; [Presence] bcs value_missing_p 97.24 and POS 11%, NEG 56% ; in Urine bcs u- prefix ; by Test strip bcs stix in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2389,
-      "omop_concept_id": "3037467",
-      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
-      "reasoning": "Urinalysis macro (dipstick) panel bcs bare stix code with no single analyte and 100% missing values ; in Urine bcs u- prefix",
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt in u-baktvtk ; in Urine bcs prefix u- ; by Culture bcs v in vtk and NEG/ABOVE/BELOW CFU cutoffs",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3029361",
-          "reason": "Some sites run u-stix on automated dipstick readers, though automated is not stated in TEST_NAME."
-        }
-      ]
+      "alternatives": []
     }
   ],
-  "reflection": "Group 51 contains two distinct clusters: plasma coagulation factor assays/mixing studies (`p-f*`, `p-la*`) and urine dipstick tests (`u-*stix`).\n\n- **Mapped cleanly**: Coagulation factors V, VII, VIII, IX, X, XI, XII, and XIII (`2366`, `2369`–`2377`) all mapped to their respective LOINC activity `%` concepts, as did the lupus-sensitive aPTT 1:1 mixing test `p-fsl-mix` (`2368` -> `46235123`). All ten urine dipstick rows (`2380`–`2389`) mapped to `by Test strip` concepts or the dipstick panel (`3037467`), with `2381` (`u-erytstix`) and `2384` (`u-leukstix`) noting the LOINC dipstick component convention (`Hemoglobin` and `Leukocyte esterase`) vs. literal cell names.\n- **Unmapped due to candidate gaps**: Three 1:1 normal plasma mixing tests (`2367` `p-fs-mix`, `2378` `p-la1-mix`, `2379` `p-la2-mix`) were left unmapped because the semantic search did not retrieve LOINC `1:1 mix` / `factor substitution` concepts for standard aPTT, dRVVT screen, or dRVVT confirm. Notably, the earlier pass's guesses for `2378` and `2379` used the non-standard phrasing `Russell viper venom time.screen/confirm ... 1:1 mix with normal plasma`, which failed to retrieve the corresponding LOINC `dRVVT ... with 1:1 PNP` or `factor substitution` concepts."
+  "reflection": "Most rows in group 51 mapped cleanly: Blood/Leukocyte basophil counts and percentages (`b-bas*`, `l-bas*`), CSF amyloid beta (`li-ba42/40`, `li-bam40`), plasma factor B (`p-fakb`), plasma lactate (`p-lakthoi`), and the large cluster of urine bacteria codes (`u-bact*`/`u-bakt*`). Three rows were left unmapped: `2334` (`-bakt-he`) because no general bacterial susceptibility concept was in the candidate list (only individual antibiotics); `2346` (`b-gal`) because `Galactose [Moles/volume] in Blood` was missing from the candidates (only Serum/Plasma molar or Blood mass concepts were offered); and `2364` (`ts-basave`) because the analyte abbreviation is too opaque and had no tissue-level candidates. A few minor specimen/method gaps also appeared in the candidate pool: `Bacteria [Presence] in Blood by Culture` for `2338` (`b-baktsvi`), `Bacillus cereus [Presence] in Stool by Organism specific culture` for `2350` (`f-bacevi`), and `Bacteria identified in Urine` without `by Culture` for `2379` (`u-baktnim`) and `2383` (`u-bakttun`). Also note that the suffix decoder mapped `-m` in `l-baso-m` (`2356`, `2357`) to `Supine (lying down)`, whereas the integer deciles `[0..2]` and Finnish convention show `-m` means manual differential count."
 }

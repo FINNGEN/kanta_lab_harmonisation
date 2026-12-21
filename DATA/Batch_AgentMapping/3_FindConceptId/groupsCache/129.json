@@ -1,510 +1,752 @@
 {
   "rows": [
     {
-      "row_id": 5639,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs -neut ; /Leukocytes bcs MEASUREMENT_UNIT is % and UNIT ratio with values 0.426-0.722 ; in Blood bcs values fit blood neutrophil fraction though no specimen stated in code",
+      "row_id": 5883,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local Finnish clinic ('neuvola') package or administrative code with no unit, values, or LongName; cannot determine whether it refers to maternity or child health clinic or which analytes are included",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5884,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B, SARS-CoV-2, and RSV RNA panel bcs '-respcv19' denotes the Finnish respiratory virus + COVID-19 multiplex PCR panel ; in Respiratory system specimen bcs 'resp' denotes respiratory tract ; by NAA with probe detection bcs standard method for Finnish '-respcv19' respiratory virus panels",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "43055369",
-          "reason": "UNIT was corrected to ratio matching 0.426-0.722 values, though this concept adds unstated by Automated count"
+          "omop_concept_id": "36661376",
+          "reason": "if the local '-respcv19' panel excludes RSV and tests only Influenza A, Influenza B, and SARS-CoV-2"
         }
       ]
     },
     {
-      "row_id": 5640,
-      "omop_concept_id": "3006315",
-      "omop_concept_name": "Basophils [#/volume] in Blood",
-      "reasoning": "Basophils bcs basofiilit ; [#/volume] bcs UNIT e9/l and values 0-0.1 and ref AF/AM[0.01,0.09] ; in Blood bcs b- prefix",
+      "row_id": 5885,
+      "omop_concept_id": "706162",
+      "omop_concept_name": "Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection",
+      "reasoning": "Respiratory viral pathogens panel bcs 'resp' denotes respiratory viruses and 'vt' (vieritesti) indicates a point-of-care test ; in Respiratory system specimen bcs 'resp' denotes respiratory tract ; Qualitative by NAA with probe detection bcs rapid multiplex respiratory panels are commonly qualitative NAA, though exact method is not stated in '-respvt'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203320",
+          "reason": "if '-respvt' tests specifically Influenza A, Influenza B, and RSV RNA"
+        },
+        {
+          "omop_concept_id": "36031861",
+          "reason": "if '-respvt' includes SARS-CoV-2 alongside Influenza A, B, and RSV"
+        }
+      ]
+    },
+    {
+      "row_id": 5886,
+      "omop_concept_id": "3001684",
+      "omop_concept_name": "Respiratory syncytial virus Ag [Presence] in Specimen",
+      "reasoning": "Respiratory syncytial virus Ag bcs 'rsv' names RSV (no plain RSV [Presence] concept without Ag/RNA/culture in candidates) ; [Presence] bcs POS 4%, NEG 96% ; in Specimen bcs no specimen prefix stated in '-rsv'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044254",
+          "reason": "if '-rsv' is a nucleic acid amplification test (RNA [Presence]) rather than an antigen test"
+        }
+      ]
+    },
+    {
+      "row_id": 5887,
+      "omop_concept_id": "3020426",
+      "omop_concept_name": "Respiratory syncytial virus Ag [Presence] in Specimen by Immunoassay",
+      "reasoning": "Respiratory syncytial virus Ag bcs 'rsv' + 'ag' ; [Presence] bcs qualitative antigen rapid test ; in Specimen bcs no specimen prefix stated in '-rsvagvt' ; by Immunoassay bcs 'vt' (vieritesti) indicates a point-of-care rapid immunoassay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3001684",
+          "reason": "plainer candidate without an explicit method clause"
+        },
+        {
+          "omop_concept_id": "43534059",
+          "reason": "if the rapid immunoassay is restricted to a nasopharyngeal specimen"
+        }
+      ]
+    },
+    {
+      "row_id": 5888,
+      "omop_concept_id": "3001684",
+      "omop_concept_name": "Respiratory syncytial virus Ag [Presence] in Specimen",
+      "reasoning": "Respiratory syncytial virus Ag bcs 'rsv' names RSV and no NAA/RNA method is stated in '-rsvvt' ; [Presence] bcs POS 3%, NEG 96% ; in Specimen bcs no specimen prefix stated in '-rsvvt'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044254",
+          "reason": "if 'vt' (vieritesti) refers to a rapid point-of-care PCR/NAA test detecting RSV RNA"
+        },
+        {
+          "omop_concept_id": "3020426",
+          "reason": "if 'vt' (vieritesti) is specifically a rapid antigen immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5889,
+      "omop_concept_id": "3013115",
+      "omop_concept_name": "Eosinophils [#/volume] in Blood",
+      "reasoning": "Eosinophils bcs 'eosin' ; [#/volume] bcs UNIT 'e9/l', deciles 0.04-0.44, and reference ranges 0.03-0.44 ; in Blood bcs 'b-' prefix and Blood prefix_meaning ; no method stated in 'b-eosin'",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5641,
-      "omop_concept_id": "3006315",
-      "omop_concept_name": "Basophils [#/volume] in Blood",
-      "reasoning": "Basophils bcs basofiilit ; [#/volume] bcs ref AF/AM[0.01,0.09] despite missing UNIT and values ; in Blood bcs b- prefix",
+      "row_id": 5890,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs 'retind' ('b-retind') ; [ratio/%] bcs UNIT '%', MEASUREMENT_UNIT 'osuus', and deciles 0.4-1.9 ; in Blood bcs 'b-' prefix and Blood prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5891,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs 'retind' ('b-retind') ; no unit or values in row, single standard property for RPI ; in Blood bcs 'b-' prefix and Blood prefix_meaning",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5892,
+      "omop_concept_id": "3000012",
+      "omop_concept_name": "Reticulocyte production index",
+      "reasoning": "Reticulocyte production index bcs 'b-retlnd' ('l' is a typo/OCR variant for 'i' in 'b-retind') ; ratio bcs UNIT 'osuus' (fraction) and deciles 0.5-1.4 ; in Blood bcs 'b-' prefix and Blood prefix_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5893,
+      "omop_concept_id": "3004592",
+      "omop_concept_name": "Major crossmatch [Interpretation]",
+      "reasoning": "Major crossmatch bcs 'ristaus' (Finnish blood crossmatch, standardly major crossmatch) ; [Interpretation] bcs POS 3%, NEG 94% and N[2801] ; Blood context bcs 'b-' prefix ; no method stated in 'b-ristaus'",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5894,
+      "omop_concept_id": "3045942",
+      "omop_concept_name": "Benzodiazepines [Presence] in Specimen",
+      "reasoning": "Benzodiazepines bcs 'bentsod' (bentsodiatsepiinit) ; [Presence] bcs POS 59%, NEG 31% ; in Specimen bcs no specimen prefix stated in 'bentsod' ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT and values are missing, though ref ranges [0.01,0.09] strongly indicate 10*9/L"
+          "omop_concept_id": "3000764",
+          "reason": "routine benzodiazepine screens in Finland are most commonly performed in Urine"
+        },
+        {
+          "omop_concept_id": "3012728",
+          "reason": "if this benzodiazepine screen is performed in Serum or Plasma"
         }
       ]
     },
     {
-      "row_id": 5642,
+      "row_id": 5895,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "non-laboratory administrative or biobank sample collection code ('bioneuvola' = biobank sample at maternity/health clinic); not an identifiable laboratory analyte and no candidate fits",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5896,
+      "omop_concept_id": "1633488",
+      "omop_concept_name": "Minimal residual disease",
+      "reasoning": "Minimal residual disease bcs 'resid' ('bm-resid') ; no disease-agnostic LOINC concept for MRD in Bone marrow was returned in candidates, so the generic Cancer Modifier concept is chosen without inventing AML/ALL/MM/CLL or a method",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "omits the Bone marrow specimen ('bm-') and measurement property, and uses Cancer Modifier rather than LOINC"
+        }
+      ]
+    },
+    {
+      "row_id": 5897,
+      "omop_concept_id": "3002385",
+      "omop_concept_name": "Erythrocyte [DistWidth] in Red Blood Cells",
+      "reasoning": "Erythrocyte [DistWidth] bcs 'rdv' (RDW variant), UNIT '%', deciles 12.7-17, and reference ranges 0-15% ; in Red Blood Cells bcs 'e-' prefix (Erythrocyte)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5898,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "search returned no matching candidate for 'e-reti-ma' (reticulocyte subpopulation, likely low-fluorescence/mature 'matala' or macrocytic reticulocytes in %); existing reticulocyte subpopulation candidates are only medium RNA, hypochromic, aggregate, or punctate",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5899,
       "omop_concept_id": "3006504",
       "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eos and LongName B -Eosinofiilit ; /Leukocytes bcs UNIT % and values 1-6.2 and ref [1,5] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5643,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eos and LongName B -Eosinofiilit ; [#/volume] bcs UNIT e9/l and values 0.02-0.4 and ref [0.03,0.44] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5644,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eos and LongName B -Eosinofiilit ; [#/volume] bcs ref AF/AM[0.01,0.45] and MF/MM[0,0.3] despite missing UNIT and values ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT and values are missing, though ref ranges [0.01,0.45] strongly indicate 10*9/L"
-        }
-      ]
-    },
-    {
-      "row_id": 5645,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs UNIT e9/l and values 0.01-0.4 and ref [0.01,0.44] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5646,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs ref AF/AM[0.01,0.45] despite missing UNIT and values ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT and values are missing, though ref ranges [0.01,0.45] strongly indicate 10*9/L"
-        }
-      ]
-    },
-    {
-      "row_id": 5647,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs lukumäärä (count), UNIT e9/l, values 0.01-0.38, and ref [0.03,0.44] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5648,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs UNIT e9/l, values 0.05-0.37, and ref [0.03,0.44] ; in Blood bcs b- prefix and verestä",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5649,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neut and LongName B -Neutrofiilit ; /Leukocytes bcs UNIT % and values 42-71 and ref [40,80] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5650,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neut and LongName B -Neutrofiilit ; [#/volume] bcs UNIT e9/l and values 1.69-7.57 and ref [1.5,6.7] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5651,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neut and LongName B -Neutrofiilit ; [#/volume] bcs ref [1.6,6.3] despite missing UNIT and values ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT and values are missing, though ref ranges [1.6,6.3] strongly indicate 10*9/L"
-        }
-      ]
-    },
-    {
-      "row_id": 5652,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs UNIT %, values mostly 44-68, and ref [41,81] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5653,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l and values 1.82-7.5 and ref [1.5,6.7] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5654,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs ref [1.5,6.7] despite missing UNIT and values ; in Blood bcs b- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "UNIT and values are missing, though ref ranges [1.5,6.7] strongly indicate 10*9/L"
-        }
-      ]
-    },
-    {
-      "row_id": 5655,
-      "omop_concept_id": "3013650",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood by Automated count",
-      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l, values 2.3-7.5, and ref [1.5,6.7] ; in Blood bcs b- prefix ; by Automated count bcs 3-osa (3-part analyzer differential)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5656,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs lukumäärä (count), UNIT e9/l, values 2.09-8.12, and ref [1.5,6.7] ; in Blood bcs b- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5657,
-      "omop_concept_id": "3022096",
-      "omop_concept_name": "Basophils/Leukocytes in Blood",
-      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs UNIT %, values 0-1, and ref [0,1] ; in Blood bcs ref AF/AM/MM[0,1] though no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5658,
-      "omop_concept_id": "3013869",
-      "omop_concept_name": "Basophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs UNIT %, values 0.3-1.3, and ref [0,1] ; in Blood bcs ref [0,1] though no specimen stated in code ; by Automated count bcs 5-osa (5-part analyzer differential)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5659,
-      "omop_concept_id": "3022096",
-      "omop_concept_name": "Basophils/Leukocytes in Blood",
-      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 0-1, and ref [0,1] ; in Blood bcs ref [0,1] though no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5660,
-      "omop_concept_id": "3022096",
-      "omop_concept_name": "Basophils/Leukocytes in Blood",
-      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 0-1, and ref [0,1] ; in Blood bcs ref [0,1] though no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5661,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eosinofiil. ; /Leukocytes bcs integer values 0-3 fitting % rather than 10*9/L decimals ; in Blood bcs assumed routine leukocyte differential though no specimen stated in code",
+      "reasoning": "Eosinophils/Leukocytes bcs 'eosin', UNIT '%', deciles 1-5.9, and reference ranges 1-6 ; in Blood bcs standard blood differential reference ranges AF[1,6] AM[1,6] MF[1,6], though no specimen prefix is written in 'eosin' ; no method stated",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "3002272",
-          "reason": "No specimen is stated in code and no reference ranges are present"
+          "reason": "no specimen prefix is stated in 'eosin', so 'in Specimen' avoids assuming Blood"
         }
       ]
     },
     {
-      "row_id": 5662,
+      "row_id": 5900,
       "omop_concept_id": "3006504",
       "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs UNIT %, values 0-6, and ref [1,6]/[0,3] ; in Blood bcs ref AF/AM[1,6] MF/MM[0,3] though no specimen stated in code",
+      "reasoning": "Eosinophils/Leukocytes bcs 'eosin' and percentage reference ranges AF[1,6] AM[1,6] ; in Blood bcs standard blood differential reference ranges 1-6%, though no specimen prefix is written in 'eosin' ; no method stated",
       "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5663,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; [#/volume] bcs UNIT e9/l, values 0.06-0.4, and ref [0.01,0.44] ; in Blood bcs ref AF/AM[0.01,0.44] though no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5664,
-      "omop_concept_id": "3010457",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs UNIT %, values 0.9-6, and ref [1,6] ; in Blood bcs ref [1,6] though no specimen stated in code ; by Automated count bcs 5-osa (5-part analyzer differential)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5665,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 1-6, and ref [1,6] ; in Blood bcs ref [1,6] though no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5666,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 1-6, and ref [1,6] ; in Blood bcs ref [1,6] though no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5667,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 1-5, and ref [1,6] ; in Blood bcs ref [1,6] though no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5668,
-      "omop_concept_id": "3024684",
-      "omop_concept_name": "Eosinophils [Presence] in Sputum by Wright stain",
-      "reasoning": "Eosinophils bcs eos and LongName Ex-Eosinofiilit, yskös ; [Presence] bcs value_missing_p 87.7% and POS 18%/NEG 37% ; in Sputum bcs ex- prefix and yskös ; by Wright stain bcs closest candidate as no methodless Sputum [Presence] concept exists in table",
-      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3029802",
-          "reason": "Stain method is not stated in code; Hansel stain is also used for sputum eosinophils"
-        },
-        {
-          "omop_concept_id": "3048921",
-          "reason": "Light microscopy in Specimen avoids specifying Wright stain, though it loses the Sputum specimen"
-        },
-        {
-          "omop_concept_id": "3021940",
-          "reason": "Some records (12.3%) report numeric integer values 0-2"
+          "omop_concept_id": "3002272",
+          "reason": "no specimen prefix is stated in 'eosin', so 'in Specimen' avoids assuming Blood"
         }
       ]
     },
     {
-      "row_id": 5669,
-      "omop_concept_id": "3022096",
-      "omop_concept_name": "Basophils/Leukocytes in Blood",
-      "reasoning": "Basophils bcs basofiili ; /Leukocytes bcs l- prefix (Leukocyte), UNIT %, values 0-1, and ref [0,1] ; in Blood bcs standard blood leukocyte differential ref [0,1]",
+      "row_id": 5901,
+      "omop_concept_id": "3016825",
+      "omop_concept_name": "Microscopic observation [Identifier] in Body fluid by Cyto stain",
+      "reasoning": "Microscopic observation [Identifier] and Cyto stain bcs 'syto' and analyte_meaning listing exfoliative cytology ('irtosolututkimus') ; in Body fluid bcs 'fd-' prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5670,
-      "omop_concept_id": "3022096",
-      "omop_concept_name": "Basophils/Leukocytes in Blood",
-      "reasoning": "Basophils bcs basofiilit ; /Leukocytes bcs l- prefix (Leukocyte), UNIT %, values 0-1, and ref [0,1] ; in Blood bcs standard blood leukocyte differential ref [0,1]",
+      "row_id": 5902,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'fe' and LongName 'fP-Rauta' ; [Moles/volume] bcs UNIT 'umol/l', deciles 5-22, and reference ranges 9-34 ; in Serum or Plasma bcs 'fp-' (Fasting plasma) prefix, no fasting Iron concept in candidates",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5671,
+      "row_id": 5903,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'fe' and LongName 'fP-Rauta' ; [Moles/volume] bcs reference ranges 9-34 (umol/L) ; in Serum or Plasma bcs 'fp-' (Fasting plasma) prefix, no fasting Iron concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5904,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'rauta' (Finnish for iron) ; [Moles/volume] bcs UNIT 'umol/l', deciles 5-22.5, and reference ranges 9-34 ; in Serum or Plasma bcs 'fp-' (Fasting plasma) prefix, no fasting Iron concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5905,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'rauta' ; [Moles/volume] bcs deciles 5-22 and reference ranges 9-34 (umol/L) ; in Serum or Plasma bcs 'fp-' (Fasting plasma) prefix, no fasting Iron concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5906,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'fe' and LongName 'fS-Rauta' ; [Moles/volume] bcs UNIT 'umol/l', deciles 5-24, and reference ranges 9-34 ; in Serum or Plasma bcs 'fs-' (Fasting serum) prefix, no fasting Iron concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5907,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'fe' and LongName 'fS-Rauta' ; [Moles/volume] bcs deciles 5-23 and reference ranges 9-34 (umol/L) ; in Serum or Plasma bcs 'fs-' (Fasting serum) prefix, no fasting Iron concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5908,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'rauta' ; [Moles/volume] bcs UNIT 'umol/l', deciles 6-26, and reference ranges 9-34 ; in Serum or Plasma bcs 'fs-' (Fasting serum) prefix, no fasting Iron concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5909,
       "omop_concept_id": "3006504",
       "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eos and LongName L -Eosinofiilit ; /Leukocytes bcs l- prefix, UNIT %, values 0-6, and ref [1,6]/[0,6] ; in Blood bcs standard blood leukocyte differential",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5672,
-      "omop_concept_id": "3013115",
-      "omop_concept_name": "Eosinophils [#/volume] in Blood",
-      "reasoning": "Eosinophils bcs eos and LongName L -Eosinofiilit ; [#/volume] bcs UNIT e9/l, values 0-0.38, and ref [0.01,0.4] ; in Blood bcs blood absolute count ref [0.01,0.4]",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5673,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eos and LongName L -Eosinofiilit ; /Leukocytes bcs l- prefix and ref [1,6]/[0,3] despite missing UNIT and values ; in Blood bcs standard blood leukocyte differential",
+      "reasoning": "Eosinophils/Leukocytes bcs 'l-' (Leukocyte) + 'eos' (Eosinophils), UNIT '%', and deciles 0-3 ; in Blood bcs standard leukocyte differential in blood ; no clear method stated by local '-hy' suffix",
       "certainty": "medium",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "3010457",
+          "reason": "if the local '-hy' suffix indicates an automated hematology analyzer differential"
+        }
+      ]
     },
     {
-      "row_id": 5674,
+      "row_id": 5910,
       "omop_concept_id": "3006504",
       "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eosinofiili ; /Leukocytes bcs l- prefix, UNIT %, values 0-6, and ref [1,6] ; in Blood bcs standard blood leukocyte differential",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5675,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eosinofiilit ; /Leukocytes bcs l- prefix, UNIT %, values 0-6, and ref [1,5] ; in Blood bcs standard blood leukocyte differential",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5676,
-      "omop_concept_id": "3006504",
-      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
-      "reasoning": "Eosinophils bcs eosonofiilit (typo for eosinofiilit) ; /Leukocytes bcs l- prefix, UNIT %, values 0-6, and ref [1,6] ; in Blood bcs standard blood leukocyte differential",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5677,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; /Leukocytes bcs l- prefix, UNIT %, values 40-76, and ref [37,75]/[40,75] ; in Blood bcs standard blood leukocyte differential",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5678,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; [#/volume] bcs UNIT e9/l, values 1.98-7, and ref [1.6,6.3] ; in Blood bcs blood absolute count ref [1.6,6.3]",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5679,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; /Leukocytes bcs l- prefix and ref [35,72] despite missing UNIT and values ; in Blood bcs standard blood leukocyte differential",
+      "reasoning": "Eosinophils/Leukocytes bcs 'l-' (Leukocyte) + 'eos' (Eosinophils), UNIT '%', and reference range AM[1,6] ; in Blood bcs standard leukocyte differential in blood ; no method clearly confirmed by '-kd' suffix",
       "certainty": "medium",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "3010457",
+          "reason": "if '-kd' stands for 'koneellinen diffi' (automated differential count)"
+        }
+      ]
     },
     {
-      "row_id": 5680,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs l- prefix, UNIT %, values 42-76, and ref [41,81]/[40,75] ; in Blood bcs standard blood leukocyte differential",
+      "row_id": 5911,
+      "omop_concept_id": "3015956",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Eosinophils/Leukocytes bcs 'l-' + 'eos', UNIT '%', deciles 0-5, and reference ranges 1-6 ; in Blood bcs leukocyte differential in blood ; by Manual count bcs '-m' stands for 'manuaalinen' (manual differential, overriding the erroneous 'Supine' auto-decoded suffix)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5681,
+      "row_id": 5912,
+      "omop_concept_id": "3015956",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Eosinophils/Leukocytes bcs 'l-' + 'eos', deciles 0-5, and reference ranges 1-6% ; in Blood bcs leukocyte differential in blood ; by Manual count bcs '-m' stands for 'manuaalinen' (manual differential, overriding the erroneous 'Supine' auto-decoded suffix)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5913,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs 'l-' + 'eosin', UNIT '%', deciles 1-6, and reference ranges 1-5 ; in Blood bcs leukocyte differential in blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5914,
+      "omop_concept_id": "3006504",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood",
+      "reasoning": "Eosinophils/Leukocytes bcs 'l-' + 'eosin' and percentage reference ranges AF[1,5] AM[1,5] ; in Blood bcs leukocyte differential in blood ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5915,
       "omop_concept_id": "3017354",
       "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
-      "reasoning": "Segmented neutrophils bcs neutrofiilit,liuskatumaiset ; /Leukocytes bcs l- prefix, UNIT %, values 19-84, and ref [41,81] ; in Blood bcs standard blood leukocyte differential",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs 'l-' + 'segm', UNIT '%', deciles 8-74, and reference ranges 40-75 ; in Blood bcs leukocyte differential in blood ; no method stated in 'l-segm'",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5682,
-      "omop_concept_id": "3004809",
-      "omop_concept_name": "Band form neutrophils/Leukocytes in Blood",
-      "reasoning": "Band form neutrophils bcs neutrofiilit,sauvatumaiset ; /Leukocytes bcs l- prefix, UNIT %, values 0-5, and ref [0,5] ; in Blood bcs standard blood leukocyte differential",
+      "row_id": 5916,
+      "omop_concept_id": "3017354",
+      "omop_concept_name": "Segmented neutrophils/Leukocytes in Blood",
+      "reasoning": "Segmented neutrophils/Leukocytes bcs 'l-' + 'segm', deciles 11-75, and reference ranges 40-75% ; in Blood bcs leukocyte differential in blood ; no method stated in 'l-segm'",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5683,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; /Leukocytes bcs UNIT %, values 43-75, and ref [41,81] ; in Blood bcs ref [41,81] though no specimen stated in code",
-      "certainty": "medium",
+      "row_id": 5917,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "local Finnish clinic ('neuvola') package or administrative code with no unit, values, or LongName; cannot determine whether it refers to maternity or child health clinic or which analytes are included",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5684,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; [#/volume] bcs UNIT e9/l, values 1.9-7.3, and ref [1.6,6.3] ; in Blood bcs ref [1.6,6.3] though no specimen stated in code",
-      "certainty": "medium",
+      "row_id": 5918,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "truncated local Finnish clinic sample code ('neuvolanäy' = 'neuvolanäytteet') with no unit, values, or LongName; exact analytes included in the package are unknown",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5685,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs UNIT %, values 42-76, and ref [37,75]/[40,75] ; in Blood bcs ref [37,75] though no specimen stated in code",
-      "certainty": "medium",
+      "row_id": 5919,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'fe' and analyte_meaning 'Rauta' ; [Moles/volume] bcs UNIT 'umol/l', deciles 5.5-23.3, and reference ranges 9-34 ; in Serum or Plasma bcs 'p-' prefix (Plasma)",
+      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5686,
-      "omop_concept_id": "3017732",
-      "omop_concept_name": "Neutrophils [#/volume] in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; [#/volume] bcs UNIT e9/l, values 1.51-9.14, and ref [1.6,6.2] ; in Blood bcs ref [1.6,6.2] though no specimen stated in code",
-      "certainty": "medium",
+      "row_id": 5920,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'fe' and analyte_meaning 'Rauta' ; [Moles/volume] bcs deciles 5.1-23.5 (umol/L) ; in Serum or Plasma bcs 'p-' prefix (Plasma)",
+      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5687,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs values 2-90 fitting % despite ref [1.6,6.2] ; in Blood bcs ref AF/AM[1.6,6.2] though no specimen stated in code and wide values 2-90",
-      "certainty": "low",
+      "row_id": 5921,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code 'p-rasuraat' is garbled/unidentifiable ('uraat' suggests urate/uric acid, also measured in umol/l, rather than iron), has no values or reference ranges to disambiguate, and no urate candidate exists in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5922,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'rauta' ; [Moles/volume] bcs UNIT 'umol/l' and deciles 4.8-28.4 ; in Serum or Plasma bcs 'p-' prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5923,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs 'reumafa' (reumafaktori) ; [Units/volume] bcs pos_neg_p BELOW 100% indicating quantitative results below a reporting limit, and RF is reported in IU/ml (10*3.[iU]/L) in Finland ; in Serum or Plasma bcs 'p-' prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5924,
+      "omop_concept_id": "3027112",
+      "omop_concept_name": "dRVVT actual/normal [Presence] in Platelet poor plasma by Coagulation assay",
+      "reasoning": "dRVVT actual/normal bcs 'rvvt' in 'p-rvvt-l' ; [Presence] bcs pos_neg_p POS 6%, NEG 76% ; in Platelet poor plasma by Coagulation assay bcs 'p-' prefix and dRVVT is a coagulation assay in platelet-poor plasma",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3014502",
-          "reason": "Very wide value distribution 2-90 could reflect body fluid neutrophil percentages when specimen is omitted"
-        },
-        {
-          "omop_concept_id": "3017732",
-          "reason": "Reference range AF/AM[1.6,6.2] fits 10*9/L blood absolute count, contradicting the percentage value deciles"
+          "omop_concept_id": "3027184",
+          "reason": "if '-l' stands for 'lausunto' (interpretation) of lupus anticoagulant testing overall"
         }
       ]
     },
     {
-      "row_id": 5688,
-      "omop_concept_id": "3008342",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs UNIT %, values 52.3-79, and ref [40,75] ; in Blood bcs ref [40,75] though no specimen stated in code ; by Automated count bcs 3-osa (3-part analyzer differential)",
-      "certainty": "medium",
+      "row_id": 5925,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code 'pt-notsd' is too garbled/unidentifiable with no unit, values, LongName, or guess, and no matching candidate exists",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 5689,
-      "omop_concept_id": "3008342",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Automated count",
-      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs UNIT %, values 42.4-69, and ref [40,75] ; in Blood bcs ref [40,75] though no specimen stated in code ; by Automated count bcs 5-osa (5-part analyzer differential)",
-      "certainty": "medium",
-      "alternatives": []
+      "row_id": 5926,
+      "omop_concept_id": "40762373",
+      "omop_concept_name": "Cardiac stress echo study",
+      "reasoning": "Cardiac stress echo study bcs 'ras' (rasitus = stress) + 'ukg' (ultraäänikardiografia = echocardiography) with 'pt-' (Patient) prefix",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014424",
+          "reason": "alternative LOINC phrasing for stress echocardiography procedure"
+        }
+      ]
     },
     {
-      "row_id": 5690,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 43-69, and ref [40,75] ; in Blood bcs ref [40,75] though no specimen stated in code",
+      "row_id": 5927,
+      "omop_concept_id": "1616739",
+      "omop_concept_name": "Blood pressure panel 24 hour mean",
+      "reasoning": "Blood pressure panel bcs 'rr' (Riva-Rocci blood pressure) with 'pt-' prefix ; 24 hour bcs '-pa' suffix (pitkäaikaisrekisteröinti = prolonged/ambulatory monitoring, standardly 24h in Finland)",
       "certainty": "medium",
-      "alternatives": []
+      "alternatives": [
+        {
+          "omop_concept_id": "3031203",
+          "reason": "generic blood pressure panel without assuming 24-hour mean"
+        },
+        {
+          "omop_concept_id": "4194579",
+          "reason": "SNOMED 24 hour blood pressure without 'mean' qualifier"
+        }
+      ]
     },
     {
-      "row_id": 5691,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 41-68, and ref [40,80]/[41,81] ; in Blood bcs ref [40,80] though no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
+      "row_id": 5928,
+      "omop_concept_id": "3033521",
+      "omop_concept_name": "Obstetric 1996 panel - Serum and Blood",
+      "reasoning": "Obstetric panel bcs 'sprneuvolanäytteet' denotes Finnish Red Cross (SPR) routine prenatal maternity clinic screening samples with 'pt-' prefix and N[82] ; exact sub-tests in the local bundle are not itemized",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1761394",
+          "reason": "generic routine prenatal assessment panel"
+        },
+        {
+          "omop_concept_id": "3044630",
+          "reason": "if 'sprneuvolanäytteet' covers only ABO/Rh blood grouping without serologies"
+        }
+      ]
     },
     {
-      "row_id": 5692,
-      "omop_concept_id": "3018010",
-      "omop_concept_name": "Neutrophils/Leukocytes in Blood",
-      "reasoning": "Neutrophils bcs neutrofiilit ; /Leukocytes bcs osuus (fraction), UNIT %, values 44-71, and ref [40,75] ; in Blood bcs ref [40,75] though no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5693,
-      "omop_concept_id": "3000919",
-      "omop_concept_name": "Neutrophils/Leukocytes in Pleural fluid",
-      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; /Leukocytes bcs UNIT % and values 2-71 ; in Pleural fluid bcs pf- prefix",
+      "row_id": 5929,
+      "omop_concept_id": "3027018",
+      "omop_concept_name": "Heart rate",
+      "reasoning": "Heart rate bcs 'syke' (Finnish for heart rate/pulse), 'pt-' prefix, UNIT 'times/min', and deciles 55-89",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5694,
-      "omop_concept_id": "3013166",
-      "omop_concept_name": "Neutrophils/Leukocytes in Synovial fluid",
-      "reasoning": "Neutrophils bcs neut and analyte_meaning Neutrofiilit ; /Leukocytes bcs UNIT % and values 6-94 ; in Synovial fluid bcs sy- prefix",
+      "row_id": 5930,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code 'pt-syn' is too truncated/ambiguous to identify ('syn' could mean synnytys, synovia, etc.) with no unit, values, LongName, or guess, and no matching candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5931,
+      "omop_concept_id": "1761868",
+      "omop_concept_name": "Lipid panel - Serum or Plasma",
+      "reasoning": "Lipid panel bcs 'rasvat' (Finnish for lipids) ; in Serum or Plasma bcs standard specimen for lipid panels, though no specimen prefix is stated in 'rasvat'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760809",
+          "reason": "most commonly used lipid panel concept in OHDSI if direct LDL is included"
+        }
+      ]
+    },
+    {
+      "row_id": 5932,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'rauta' ; [Moles/volume] bcs UNIT 'umol/l', deciles 5.2-22.9, and reference ranges 9-34 ; in Serum or Plasma bcs standard specimen for iron at these concentrations, though no prefix is in 'rauta'",
       "certainty": "high",
       "alternatives": []
+    },
+    {
+      "row_id": 5933,
+      "omop_concept_id": "3022948",
+      "omop_concept_name": "Iron [Moles/volume] in Serum or Plasma",
+      "reasoning": "Iron bcs 'rauta' ; [Moles/volume] bcs deciles 3-8.9 with abnormal flags A[94] fitting low iron in umol/L (<9 umol/L) ; in Serum or Plasma bcs standard specimen for iron",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5934,
+      "omop_concept_id": "21491103",
+      "omop_concept_name": "Multiple drug resistant gram negative organism [Identifier] in Specimen by Culture",
+      "reasoning": "Multiple drug resistant gram negative organism [Identifier] bcs 'res' (resistant) + 'gn' (Gram-negative) + 's' (sauva/screening) ; in Specimen by Culture bcs no specimen prefix and 'vi' (viljely = culture)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5935,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs 'reuma' ; [Units/volume] bcs standard quantitative reporting for RF in Finland (no unit/values in row) ; in Serum or Plasma bcs standard specimen for RF, though no prefix is in 'reuma'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091917",
+          "reason": "no specimen prefix is stated in 'reuma', so 'in Specimen' avoids assuming Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 5936,
+      "omop_concept_id": "3001684",
+      "omop_concept_name": "Respiratory syncytial virus Ag [Presence] in Specimen",
+      "reasoning": "Respiratory syncytial virus Ag bcs 'rsv' names RSV (no plain RSV [Presence] concept without Ag/RNA/culture in candidates) ; [Presence] bcs POS 2%, NEG 98% ; in Specimen bcs no specimen prefix in 'rsv'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044254",
+          "reason": "if 'rsv' represents a nucleic acid amplification test (RNA [Presence])"
+        }
+      ]
+    },
+    {
+      "row_id": 5937,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "unclear local code 's-leusyto': 's-' decodes to serum which is not a cytology specimen, 'leu' is ambiguous between leukocyte and leukemia, and no serum cytology candidate exists",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5938,
+      "omop_concept_id": "3050667",
+      "omop_concept_name": "Rheumatoid Factor and Cyclic Citrullinated Peptide IgG panel [Units/volume] - Serum",
+      "reasoning": "Rheumatoid Factor and CCP IgG panel bcs 'reuma' + 'pa' (paneeli = panel), standardly RF + anti-CCP in Finland ; in Serum bcs 's-' prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091931",
+          "reason": "if the panel consists of RF IgM and IgA antibodies instead of RF + CCP"
+        },
+        {
+          "omop_concept_id": "36303714",
+          "reason": "if it is a broader connective tissue autoimmune antibody panel"
+        }
+      ]
+    },
+    {
+      "row_id": 5939,
+      "omop_concept_id": "3050667",
+      "omop_concept_name": "Rheumatoid Factor and Cyclic Citrullinated Peptide IgG panel [Units/volume] - Serum",
+      "reasoning": "Rheumatoid Factor and CCP IgG panel bcs 'reum' + 'pak' (paketti = panel), standardly RF + anti-CCP in Finland ; in Serum bcs 's-' prefix",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091931",
+          "reason": "if the package consists of RF IgM and IgA antibodies"
+        },
+        {
+          "omop_concept_id": "36303714",
+          "reason": "if it is a broader connective tissue autoimmune antibody panel"
+        }
+      ]
+    },
+    {
+      "row_id": 5940,
+      "omop_concept_id": "3035651",
+      "omop_concept_name": "Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Respiratory syncytial virus Ab bcs 'rsv' + CF serology ; [Titer] bcs UNIT 'titre' and deciles 8-32 ; in Serum bcs 's-' prefix ; by Complement fixation bcs 'cf' suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5941,
+      "omop_concept_id": "3035651",
+      "omop_concept_name": "Respiratory syncytial virus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Respiratory syncytial virus Ab bcs 'rsv' + CF serology ; [Titer] bcs pos_neg_p BELOW 84% (titers below 1:8 limit) ; in Serum bcs 's-' prefix ; by Complement fixation bcs 'cf' suffix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5942,
+      "omop_concept_id": "36032269",
+      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Testosterone Free bcs 'tes' + 'v' (vapaa = free) ; [Moles/volume] bcs UNIT 'pmol/l', deciles 132-327, and reference range AM[220,800] ; in Serum or Plasma bcs 's-' prefix ; by calculation bcs 'l' (laskettu = calculated) in 'vl'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5943,
+      "omop_concept_id": "36032269",
+      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Testosterone Free bcs 'tes' + 'v' (free) ; [Moles/volume] bcs UNIT 'pmol/l' and deciles 8-140 ; in Serum or Plasma bcs 's-' prefix ; by calculation bcs 'l' (laskettu = calculated) in 'vl', though 'ms' (mass spectrometry for total testosterone) is not represented in the candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3018301",
+          "reason": "generic molar free testosterone without specifying calculation"
+        }
+      ]
+    },
+    {
+      "row_id": 5944,
+      "omop_concept_id": "36032269",
+      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Testosterone Free bcs 'testo' + 'v' (vapaa = free) ; [Moles/volume] bcs UNIT 'pmol/l', deciles 89-334, and reference range AM[190,560] ; in Serum or Plasma bcs 's-' prefix ; by calculation bcs 'l' (laskettu = calculated) in '-vl'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5945,
+      "omop_concept_id": "36032269",
+      "omop_concept_name": "Testosterone Free [Moles/volume] in Serum or Plasma by calculation",
+      "reasoning": "Testosterone Free bcs 'testo' + 'v' (vapaa = free) ; [Moles/volume] bcs deciles 69-243 (pmol/L) ; in Serum or Plasma bcs 's-' prefix ; by calculation bcs 'l' (laskettu = calculated) in '-vl'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5946,
+      "omop_concept_id": "3017446",
+      "omop_concept_name": "Testosterone [Moles/volume] in Serum or Plasma",
+      "reasoning": "Testosterone bcs 'testo' ; [Moles/volume] bcs UNIT 'nmol/l', deciles 0.4-15.5, and reference range AF[0.4,2] ; in Serum or Plasma bcs 's-' prefix ; no in-target LOINC molar candidate with 'by LC/MS/MS' ('ms') was returned",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37473899",
+          "reason": "SNOMED concept matching mass spectrometry method, but out-of-target (in_target=FALSE) and 0 records"
+        }
+      ]
+    },
+    {
+      "row_id": 5947,
+      "omop_concept_id": "3027401",
+      "omop_concept_name": "Testosterone Free/Testosterone.total in Serum or Plasma",
+      "reasoning": "Testosterone Free/Testosterone.total bcs 'testov', UNIT '%', deciles 1-1.8, and reference range AM[0.9,2.1] (percentage of free testosterone out of total) ; in Serum or Plasma bcs 's-' prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5948,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "code 'testo/shbg' is the Testosterone/Sex hormone binding globulin ratio (free androgen index, ref range AM[410,1400]), and the candidate list contains no Testosterone/SHBG ratio concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5949,
+      "omop_concept_id": "3000481",
+      "omop_concept_name": "Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",
+      "reasoning": "Estrogen+Progesterone receptor Ag bcs 'resepto' (hormone receptors in tissue) ; in Tissue bcs 'ts-' prefix ; [Presence] by Immune stain bcs standard immunohistochemical receptor status assessment",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4173097",
+          "reason": "SNOMED concept without specifying Presence vs quantitative percentage or Immune stain"
+        }
+      ]
+    },
+    {
+      "row_id": 5950,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs 'kems' (kemiallinen seulonta = chemical dipstick screen) ; in Urine bcs 'u-' prefix ; '-hy' is a local suffix not clearly stating automated strip",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029361",
+          "reason": "if '-hy' implies an automated test strip analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 5951,
+      "omop_concept_id": "3018954",
+      "omop_concept_name": "Choriogonadotropin [Presence] in Urine",
+      "reasoning": "Choriogonadotropin bcs 'raskaus' (pregnancy test = hCG) ; [Presence] bcs pos_neg_p NEG 89% ; in Urine bcs 'u-' prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5952,
+      "omop_concept_id": "3020896",
+      "omop_concept_name": "Bacterial susceptibility panel",
+      "reasoning": "Bacterial susceptibility panel bcs 'resist.' (antimicrobial resistance/susceptibility testing) with N[931] ; 'u-' (Urine) specimen is not captured in this candidate, as no generic urine susceptibility panel candidate was returned",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203273",
+          "reason": "if both bacterial identification and susceptibility are included"
+        },
+        {
+          "omop_concept_id": "1092060",
+          "reason": "alternative bacterial resistance panel phrasing"
+        }
+      ]
+    },
+    {
+      "row_id": 5953,
+      "omop_concept_id": "3022113",
+      "omop_concept_name": "Urinalysis microscopic panel - Urine sediment",
+      "reasoning": "Urinalysis microscopic panel bcs 'sed' (sedimentti = urine sediment microscopy panel) with N[2162] ; in Urine sediment bcs 'u-' + 'sed'",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038224",
+          "reason": "if 'u-sed' is reported as a single narrative/identifier observation rather than a panel"
+        }
+      ]
+    },
+    {
+      "row_id": 5954,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs 'sg', UNIT 'kg/l', and deciles 1.005-1.025 ; in Urine bcs 'u-' prefix ; by Test strip bcs deciles increase exclusively in 0.005 dipstick increments",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033543",
+          "reason": "plainer concept without method, since 'u-sg' does not state the method in its name"
+        }
+      ]
     }
   ],
-  "reflection": "All 56 rows in group 129 (neutrophil, eosinophil, and basophil counts and leukocyte fractions) could be mapped to `in_target` LOINC concepts. Two structural nuances stood out: (1) Finnish `L-` prefix codes (`l-eos`, `l-basofiilit`, `l-neut`, etc.) denote leukocyte-relative fractions (`%`), so `Neutrophils/Leukocytes in Blood` (etc.) is right for the `%` rows, whereas the rare `e9/l` rows under `l-eos` (5672) and `l-neut` (5678) carry blood absolute counts and map to `[#/volume]`. (2) Rows with `3-osa` or `5-osa` (`5655`, `5658`, `5664`, `5688`, `5689`) explicitly specify 3-part or 5-part automated hematology analyzer differentials, justifying `by Automated count`, while bare codes were kept methodless. Two rows had notable ambiguity or candidate gaps: `ex-eos` (`5668`, sputum eosinophils, 87.7% missing numeric values and POS/NEG text) had no methodless `Eosinophils [Presence] in Sputum` candidate in the table, forcing a low-certainty choice of `by Wright stain` (`3024684`); and unitless `neutrofiilit` (`5687`) showed a direct conflict between its `%`-scale value deciles (`[2..90]`, unusually wide for blood) and its `[#/volume]` blood reference range (`[1.6, 6.2]`). Finally, for `-neut` (`5639`) with hand-corrected `UNIT = ratio` and `0.426-0.722` values, the only `[Pure number fraction]` candidate (`43055369`) had an unstated `by Automated count` method and empty `target_unit`, so `3018010` (`%` target) was preferred."
+  "reflection": "In group 129 (72 rows), 62 rows were mapped and 10 were left unmapped. **Cleanly mapped:** iron (`fp-fe`, `fp-rauta`, `fs-fe`, `fs-rauta`, `p-fe`, `p-rauta`, `rauta`), blood cell counts/indices (`b-eosin`, `b-retind`, `b-retlnd`, `e-rdv`, `eosin`, `l-eosin`, `l-eos-m`, `l-segm`), testosterone (`s-tes-vlik`, `s-tesmsvl`, `s-testo-vl`, `s-testoms`, `s-testov`), RSV complement fixation (`s-rsvcf`), cytology (`fd-syto`), crossmatch (`b-ristaus`), cardiac stress echo (`pt-rasukg`), resistant Gram-negative culture (`resgnsvi`), urine pregnancy (`u-raskaus`), urine sediment (`u-sed`), and urine specific gravity (`u-sg` with 0.005 test-strip increments). **Noteworthy suffix/guess corrections:** the auto-decoded suffix for `l-eos-m` ('Supine (lying down)') was incorrect because `-m` means *manuaalinen* (manual count), and `s-testov` had `%` and `AM[0.9,2.1]` confirming it is the Free/Total testosterone percentage ratio rather than free testosterone concentration. **Candidate gaps:** `testo/shbg` (Free Androgen Index) had no `Testosterone/Sex hormone binding globulin` concept in the candidates; `e-reti-ma` (low-fluorescence/mature or macrocytic reticulocytes) had no matching reticulocyte subpopulation; `s-testoms` lacked an `in_target` LOINC molar concept with `by LC/MS/MS` (only `Mass/volume` or an out-of-target SNOMED concept were present); `bm-resid` lacked a disease-agnostic LOINC minimal residual disease concept in bone marrow; and `u-resist.` lacked a generic urine bacterial susceptibility panel. **Unmapped local/garbled codes:** `-neuvola1`, `neuvola1`, `neuvolanäy`, `bioneuvola`, `p-rasuraat`, `pt-notsd`, `pt-syn`, and `s-leusyto` could not be reliably identified or mapped."
 }

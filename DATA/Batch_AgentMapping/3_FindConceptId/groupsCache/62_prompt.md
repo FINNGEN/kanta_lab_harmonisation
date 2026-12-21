@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,142 +142,437 @@ Here is group 62.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3030120 | Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 96,550 |
-| 3044938 | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 704,380 |
-| 3038288 | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 706,020 |
-| 3032731 | Influenza virus A H3 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 97,640 |
-| 3025634 | Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 329,480 |
-| 40764126 | Parainfluenza virus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3012158 | Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 329,480 |
-| 3006262 | Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 329,480 |
-| 3038297 | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 328,080 |
-| 40758594 | Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.989 | 99,910 |
-| 40770420 | Parainfluenza virus 4b RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.987 | 0 |
-| 40765199 | Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.987 | 54,600 |
-| 40770419 | Parainfluenza virus 4a RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.987 | 0 |
-| 646127 | Influenza virus B RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.980 | 0 |
-| 645902 | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.978 | 0 |
-| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.975 | 0 |
-| 645291 | Influenza virus A H3 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.975 | 0 |
-| 1988089 | Influenza virus A N1 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.974 | 0 |
-| 645627 | Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.974 | 0 |
-| 646255 | Influenza virus A H1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.973 | 0 |
-| 1091113 | Influenza virus B RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
-| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.971 | 3,940 |
-| 645278 | Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.970 | 0 |
-| 647158 | Influenza virus A RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.970 | 0 |
-| 649299 | Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.969 | 0 |
-| 647882 | Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.969 | 0 |
-| 40761091 | Influenza virus A H2 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
-| 40763592 | Influenza virus A H1+H3+B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.968 | 0 |
-| 37021392 | Influenza virus A H3 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.966 | 0 |
-| 1091251 | Parainfluenza virus 4 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.965 | 0 |
-| 3964727 | Influenza virus A H3 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.961 | 0 |
-| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.961 | 1,380 |
-| 37021346 | Parainfluenza virus 2 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 0 |
-| 37020335 | Parainfluenza virus 4 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 0 |
-| 1091967 | Parainfluenza virus 2 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 0 |
-| 37021252 | Influenza virus B RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 10,706,190 |
-| 1092023 | Parainfluenza virus 3 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 37020197 | Influenza virus A H1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 2,160 |
-| 37019984 | Parainfluenza virus 4 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
-| 36203322 | Influenza virus B RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.958 | 181,810 |
-| 3036107 | Influenza virus A H5 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 37019613 | Parainfluenza virus 2 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
-| 36304319 | Parainfluenza virus 2 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.956 | 0 |
-| 1091332 | Parainfluenza virus 1 RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
-| 37019976 | Parainfluenza virus 3 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 19,790 |
-| 1092106 | Parainfluenza virus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.954 | 0 |
-| 3966116 | Influenza virus A H1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.954 | 0 |
-| 37019554 | Parainfluenza virus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
-| 37019589 | Parainfluenza virus 1 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
-| 36304298 | Parainfluenza virus 4 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
-| 37021465 | Parainfluenza virus 3 RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 19,220 |
-| 36304620 | Parainfluenza virus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 0 |
-| 40763309 | Parainfluenza virus 1+2+3 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 1,370 |
-| 1091443 | Influenza virus A RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
-| 36203321 | Influenza virus A RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 191,140 |
-| 37020881 | Parainfluenza virus 1 RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.952 | 0 |
-| 1259753 | Influenza A H3N2V RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.951 | 0 |
-| 36305681 | Parainfluenza virus 1 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.950 | 0 |
-| 3047713 | Influenza virus A cDNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.949 | 102,220 |
-| 36303784 | Parainfluenza virus 3 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
-| 36660307 | Influenza virus A H3 RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.948 | 0 |
-| 3032788 | Influenza virus A H9 RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 0 |
-| 3030134 | Influenza virus B RNA [Presence] in Isolate by NAA with probe detection | LOINC | TRUE |  | 0.947 | 392,430 |
-| 1091605 | Influenza virus A+B RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 0 |
-| 36660200 | Influenza virus A H1 2009 pandemic RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.947 | 0 |
-| 36304919 | Influenza virus B RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 0 |
-| 3048504 | Influenza virus A and B RNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 33,810 |
-| 40763471 | Parainfluenza virus 3 RNA [Presence] in Isolate by NAA with probe detection | LOINC | TRUE |  | 0.942 | 392,440 |
-| 1091221 | Influenza virus B RNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.937 | 0 |
-| 46235759 | Influenza virus B RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.936 | 205,840 |
-| 46236738 | Influenza virus A H1 2009 pandemic RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.932 | 71,450 |
-| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.926 | 0 |
-| 40758595 | Influenza virus A H1 2009 pandemic RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.922 | 14,210 |
-| 1091603 | Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.920 | 0 |
-| 21493334 | Influenza virus A H1 2009 pandemic RNA [Presence] in Nasopharynx by NAA with non-probe detection | LOINC | TRUE |  | 0.917 | 82,640 |
-| 42528606 | Influenza virus A and B and H1 2009 pandemic RNA [Identifier] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.911 | 0 |
-| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.910 | 13,580 |
-| 706169 | SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.895 | 224,890 |
-| 36661375 | Influenza virus A and B and SARS-CoV-2 (COVID-19) identified in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.891 | 0 |
-| 36033643 | Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.885 | 0 |
-| 36032352 | SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.883 | 0 |
+| 3027953 | Aldolase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 427,700 |
+| 3016771 | Amylase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 7,957,750 |
+| 3027944 | Amphetamines [Presence] in Urine | LOINC | TRUE |  | 1.000 | 9,018,420 |
+| 3012133 | Amylase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 1.000 | 141,670 |
+| 3017315 | Amylase [Enzymatic activity/volume] in Urine | LOINC | TRUE | U/L | 1.000 | 26,340 |
+| 3008691 | Amylase [Enzymatic activity/volume] in Peritoneal fluid | LOINC | TRUE | U/L | 1.000 | 110,530 |
+| 3015401 | Amylase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 1.000 | 49,570 |
+| 40771878 | Amylase [Enzymatic activity/volume] in Serum or Plasma --fasting | LOINC | TRUE | U/L | 1.000 | 0 |
+| 3011912 | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 1.000 | 42,660 |
+| 3013803 | Aspergillus fumigatus IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 5,170 |
+| 3031478 | Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 170,410 |
+| 3042194 | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 330,480 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 72,776,170 |
+| 3022948 | Iron [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 324,020 |
+| 3045209 | Lutropin/Follitropin [Ratio] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
+| 3022475 | Manganese [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3012215 | Mononuclear cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,420 |
+| 42868425 | Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 320,080 |
+| 3021082 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 20,860 |
+| 3018418 | pH of Serum or Plasma | LOINC | TRUE | [pH] | 1.000 | 2,714,570 |
+| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
+| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
+| 37020007 | Mycoplasma genitalium DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.995 | 2,260 |
+| 40770421 | Human metapneumovirus A RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.988 | 0 |
+| 1617024 | Amyloid beta 42 peptide/Amyloid beta 40 peptide [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.981 | 2,500 |
+| 40759301 | Aspergillus fumigatus IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.977 | 1,970 |
+| 1091281 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.975 | 0 |
+| 647029 | Human metapneumovirus RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.974 | 0 |
+| 646649 | Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.973 | 0 |
+| 40770422 | Human metapneumovirus B RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.972 | 0 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.970 | 1,518,890 |
+| 3046684 | Mycoplasma pneumoniae IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.968 | 6,540 |
+| 3028348 | Apolipoprotein A-I/Apolipoprotein B [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.968 | 15,930 |
+| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
+| 46236951 | Amylase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.965 | 25,350 |
+| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
+| 3050655 | Plasmodium sp DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.965 | 0 |
+| 1091049 | Amphetamine [Presence] in Urine | LOINC | TRUE |  | 0.963 | 0 |
+| 37020392 | Chlamydophila pneumoniae DNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.960 | 16,990 |
+| 37020808 | Human metapneumovirus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 0 |
+| 37020101 | Chlamydophila pneumoniae DNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.957 | 0 |
+| 42868730 | Amylase.pancreatic [Enzymatic activity/volume] in Peritoneal fluid | LOINC | TRUE | U/L | 0.956 | 0 |
+| 36306047 | Chlamydophila pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
+| 1091752 | Human metapneumovirus RNA [Presence] in Bronchial specimen by NAA with probe detection | LOINC | TRUE |  | 0.955 | 0 |
+| 42868742 | Amylase.pancreatic [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 0.954 | 0 |
+| 3053209 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum | LOINC | TRUE | 1 | 0.954 | 651,890 |
+| 37020057 | Human metapneumovirus RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.953 | 19,790 |
+| 3007778 | Kappa light chains/Lambda light chains [Mass Ratio] in Serum | LOINC | TRUE | 1 | 0.953 | 325,930 |
+| 3019805 | Aspergillus fumigatus IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.951 | 6,010 |
+| 3010521 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.951 | 102,470 |
+| 3005685 | Amylase.salivary [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.949 | 6,430 |
+| 3035420 | Mycoplasma pneumoniae Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 5,340 |
+| 3016357 | Mycoplasma pneumoniae IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.949 | 0 |
+| 37020188 | Mycoplasma genitalium DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.949 | 0 |
+| 36306032 | Mycoplasma genitalium DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.947 | 20,340 |
+| 1091652 | Human metapneumovirus RNA [Presence] in Sputum by NAA with probe detection | LOINC | TRUE |  | 0.946 | 0 |
+| 37019511 | Chlamydophila pneumoniae DNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.943 | 180,020 |
+| 1176113 | Human metapneumovirus RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.943 | 0 |
+| 36304484 | Chlamydophila pneumoniae DNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.942 | 0 |
+| 21493215 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum by Nephelometry | LOINC | TRUE | 1 | 0.941 | 6,660 |
+| 3037884 | Follitropin/Lutropin [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.940 | 0 |
+| 40761802 | Mycoplasma pneumoniae IgM Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.939 | 0 |
+| 3016417 | Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.939 | 13,270 |
+| 36303621 | Chlamydophila pneumoniae DNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.939 | 314,180 |
+| 46236734 | Human metapneumovirus RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.938 | 44,490 |
+| 3966798 | Plasmodium sp DNA [Presence] in Blood by NAA with non-probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 3002425 | Aspergillus fumigatus IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.936 | 0 |
+| 36304050 | Mycoplasma genitalium DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
+| 3030988 | Plasmodium sp Ag [Presence] in Blood | LOINC | TRUE |  | 0.935 | 0 |
+| 3014729 | Amylase.P1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.935 | 0 |
+| 3019396 | Amylase.pancreatic [Enzymatic activity/volume] in Urine | LOINC | TRUE | U/L | 0.935 | 0 |
+| 1761869 | Mycoplasma genitalium rRNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
+| 3002400 | Iron [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.934 | 16,730,830 |
+| 1470006 | Mycoplasma genitalium DNA [Presence] in Anal by NAA with probe detection | LOINC | TRUE |  | 0.933 | 0 |
+| 3016625 | Amylase S1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.933 | 0 |
+| 3048601 | Amylase.pancreatic [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.932 | 6,020 |
+| 3033115 | Plasmodium malariae DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.932 | 0 |
+| 36306023 | Mycoplasma genitalium DNA [Presence] in Vaginal fluid by NAA with probe detection | LOINC | TRUE |  | 0.932 | 5,030 |
+| 3053248 | Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.932 | 30,050 |
+| 3007771 | Amphetamines [Presence] in Specimen | LOINC | TRUE |  | 0.930 | 51,190 |
+| 1091533 | Mycoplasma genitalium DNA [Presence] in Semen by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
+| 3034640 | Plasmodium falciparum DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
+| 3017855 | Kappa light chains/Lambda light chains [Mass Ratio] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.927 | 111,330 |
+| 3031544 | Aspergillus fumigatus IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 0 |
+| 3004155 | Amylase S2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.924 | 0 |
+| 647450 | Aspergillus fumigatus IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.923 | 0 |
+| 3045068 | Mycoplasma pneumoniae IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.923 | 4,630 |
+| 40765901 | Aspergillus nidulans IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.922 | 0 |
+| 40765898 | Aspergillus terreus IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.922 | 0 |
+| 37019507 | Mycoplasma genitalium DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.922 | 0 |
+| 3050694 | Plasmodium sp DNA [Identifier] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.922 | 0 |
+| 1469597 | Chlamydophila pneumoniae DNA [Presence] in Sputum by NAA with non-probe detection | LOINC | TRUE |  | 0.921 | 0 |
+| 3011951 | Aspergillus fumigatus IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.921 | 510,120 |
+| 3001415 | Amylase [Enzymatic activity/volume] in 24 hour Urine | LOINC | TRUE | U/L | 0.921 | 0 |
+| 645620 | Chlamydophila pneumoniae DNA [Presence] in Bronchoalveolar aspirate by NAA with non-probe detection | LOINC | FALSE |  | 0.918 | 0 |
+| 3042151 | Tau protein/Amyloid beta 42 peptide [Ratio] in Cerebral spinal fluid | LOINC | TRUE |  | 0.918 | 1,850 |
+| 3038458 | Plasmodium sp [Presence] in Blood by Light microscopy | LOINC | TRUE |  | 0.918 | 0 |
+| 3005309 | Salicylates [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.918 | 1,490 |
+| 3009039 | Amylase.P2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.916 | 0 |
+| 40762473 | Aspergillus versicolor IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.916 | 0 |
+| 36304618 | Eicosapentaenoate (C20:5w3)/Arachidonate (C20:4w6) [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.915 | 11,660 |
+| 649070 | Salicylates [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.915 | 0 |
+| 40759157 | Apolipoprotein B/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.914 | 0 |
+| 3017558 | Chlamydophila pneumoniae IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.913 | 1,100 |
+| 37160008 | Kappa light chain/lambda light chain mass concentration ratio in serum | SNOMED | TRUE |  | 0.912 | 0 |
+| 3020923 | Manganese [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.911 | 3,220 |
+| 3023022 | Amphetaminil [Presence] in Urine | LOINC | TRUE |  | 0.911 | 0 |
+| 3013437 | Mycoplasma pneumoniae IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.910 | 0 |
+| 3033621 | Mycoplasma hominis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.910 | 34,760 |
+| 3037597 | Macroamylase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.910 | 1,180 |
+| 40762132 | Amylase [Enzymatic activity/volume] in Peritoneal dialysis fluid | LOINC | TRUE | U/L | 0.908 | 0 |
+| 3033746 | Plasmodium vivax DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.904 | 0 |
+| 3040995 | Amylase [Enzymatic activity/volume] in 12 hour Urine | LOINC | TRUE | U/L | 0.904 | 0 |
+| 37173033 | Kappa/Lambda free light chain ratio in serum | SNOMED | TRUE |  | 0.904 | 0 |
+| 3036705 | Amylase [Enzymatic activity/volume] in 2 hour Urine | LOINC | TRUE | U/L | 0.904 | 0 |
+| 3000787 | Salicylates [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.903 | 1,017,310 |
+| 3037661 | Plasmodium ovale DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.901 | 0 |
+| 37172937 | Free kappa/lambda light chain ratio in serum | SNOMED | TRUE |  | 0.901 | 0 |
+| 3013120 | Amphetamines [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.901 | 44,050 |
+| 3027545 | Mycoplasma pneumoniae Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.898 | 0 |
+| 3965478 | Plasmodium falciparum DNA [Presence] in Blood by NAA with non-probe detection | LOINC | TRUE |  | 0.897 | 0 |
+| 3043739 | Amylase [Enzymatic activity/volume] in Pericardial fluid | LOINC | TRUE | U/L | 0.895 | 0 |
+| 3044552 | Amphetamine+Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.895 | 634,720 |
+| 3006363 | Amphetamines [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.894 | 633,900 |
+| 3031501 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Urine | LOINC | TRUE |  | 0.894 | 32,790 |
+| 3023596 | Amphetamines [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.894 | 8,191,070 |
+| 3047175 | Kappa light chains/Lambda light chains [Mass Ratio] in Urine | LOINC | TRUE | 1 | 0.893 | 26,160 |
+| 1091621 | Kappa light chains.free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.892 | 0 |
+| 3009361 | Monocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.892 | 11,070 |
+| 3032449 | Aldolase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.891 | 0 |
+| 3035653 | Mycoplasma pneumoniae [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.891 | 9,960 |
+| 3032461 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in 24 hour Urine | LOINC | TRUE |  | 0.890 | 3,390 |
+| 3035048 | Amphetamines [Presence] in Urine by SAMHSA screen method | LOINC | TRUE |  | 0.889 | 0 |
+| 3019812 | Kappa light chains [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.889 | 189,920 |
+| 3006459 | Amphetamines [Presence] in Stool | LOINC | TRUE |  | 0.887 | 3,250 |
+| 3021476 | Amylase [Enzymatic activity/volume] in Duodenal fluid | LOINC | TRUE | U/L | 0.887 | 0 |
+| 3009490 | Mononuclear cells/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.887 | 33,060 |
+| 3001784 | Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma | LOINC | TRUE | % | 0.886 | 2,174,130 |
+| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
+| 3030968 | Amylase [Enzymatic activity/volume] in Urine collected for unspecified duration | LOINC | TRUE | U/L | 0.884 | 0 |
+| 645187 | Iron [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.884 | 0 |
+| 3021162 | Amylase [Enzymatic activity/volume] in Specimen | LOINC | TRUE | U/L | 0.882 | 11,860 |
+| 3048227 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE |  | 0.881 | 0 |
+| 3034860 | Kappa light chains.free [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.881 | 705,000 |
+| 3045368 | Cholesterol in LDL/Apolipoprotein B [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.880 | 0 |
+| 42868528 | Mononuclear cells/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.880 | 0 |
+| 40759156 | Apolipoprotein A-I/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.879 | 0 |
+| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.878 | 15,852,820 |
+| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 46235169 | Amylase [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.876 | 59,400 |
+| 1450376 | Amylase enzyme activity in urine | SNOMED | TRUE |  | 0.876 | 0 |
+| 42869038 | Plasmodium knowlesi DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.876 | 0 |
+| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
+| 3013059 | Manganese [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.874 | 0 |
+| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.874 | 0 |
+| 3017950 | Salicylates [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.873 | 0 |
+| 43055511 | Salicylates [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.872 | 0 |
+| 3011061 | Mycoplasma sp Ag [Presence] in Specimen | LOINC | TRUE |  | 0.871 | 0 |
+| 3045996 | Lipase [Enzymatic activity/volume] in Peritoneal fluid | LOINC | TRUE | U/L | 0.871 | 105,730 |
+| 42529407 | Salmonella sp [Presence] in Stool by Culture | LOINC | TRUE |  | 0.870 | 11,640 |
+| 37170103 | Amylase arbitrary concentration in pleural fluid | SNOMED | TRUE |  | 0.870 | 0 |
+| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
+| 42868555 | Amyloid beta 40 peptide [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.869 | 0 |
+| 3029878 | Manganese [Moles/volume] in Red Blood Cells | LOINC | TRUE | nmol/L | 0.869 | 0 |
+| 4184276 | Amylase measurement, peritoneal fluid | SNOMED | TRUE |  | 0.869 | 0 |
+| 3051427 | Turbidity [Presence] of Synovial fluid Qualitative | LOINC | TRUE |  | 0.869 | 8,130 |
+| 3043944 | Alkaline phosphatase [Enzymatic activity/volume] in Peritoneal fluid | LOINC | TRUE | U/L | 0.869 | 0 |
+| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
+| 3042810 | Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.869 | 0 |
+| 3040652 | Amylase [Units/volume] in 24 hour Urine | LOINC | TRUE | [dye'U] | 0.869 | 0 |
+| 36303626 | Amylase.pancreatic [Enzymatic activity/volume] in Peritoneal dialysis fluid | LOINC | TRUE | U/L | 0.867 | 0 |
+| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
+| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.867 | 34,440 |
+| 37172997 | Salicylate mass concentration in serum | SNOMED | TRUE |  | 0.865 | 0 |
+| 37171037 | Aldolase enzyme activity in serum | SNOMED | TRUE |  | 0.865 | 0 |
+| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.865 | 30,113,660 |
+| 1617650 | Phosphorylated tau 181/Amyloid beta 42 peptide [Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.864 | 0 |
+| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
+| 3033861 | Mononuclear cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.863 | 28,650 |
+| 3005920 | Turbidity [Presence] of Cerebral spinal fluid Qualitative | LOINC | TRUE |  | 0.863 | 156,630 |
+| 3034459 | Mononuclear cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.862 | 36,910 |
+| 3043024 | Amylase [Presence] in Body fluid | LOINC | TRUE |  | 0.862 | 0 |
+| 3018519 | Aldolase [Enzymatic activity/volume] in Red Blood Cells | LOINC | TRUE | 10*3.U/L | 0.862 | 0 |
+| 4166837 | Amylase measurement, pleural fluid | SNOMED | TRUE |  | 0.861 | 0 |
+| 3046728 | Iron [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.861 | 2,930 |
+| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
+| 44816883 | Amylase [Enzymatic activity/volume] in Saliva (oral fluid) | LOINC | TRUE | U/L | 0.860 | 0 |
+| 3004142 | Amylase [Enzymatic activity/volume] in Synovial fluid | LOINC | TRUE | U/L | 0.860 | 0 |
+| 3010424 | Ferritin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.859 | 132,980 |
+| 3048752 | Lipase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 0.859 | 1,500 |
+| 3033383 | Manganese [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.858 | 0 |
+| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.858 | 118,510 |
+| 3046505 | Aldolase [Enzymatic activity/volume] in Pleural fluid | LOINC | TRUE | U/L | 0.858 | 0 |
+| 3016801 | Amylase [Enzymatic activity/volume] in Gastric fluid | LOINC | TRUE | U/L | 0.858 | 0 |
+| 43055410 | Prostate Specific Ag Free/Prostate specific Ag.total [Pure mass fraction] in Serum or Plasma | LOINC | TRUE |  | 0.855 | 0 |
+| 3016436 | Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE |  | 0.854 | 11,396,950 |
+| 3966534 | Plasmodium vivax+ovale DNA [Presence] in Blood by NAA with non-probe detection | LOINC | TRUE |  | 0.854 | 0 |
+| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
+| 3045800 | Lipoprotein.beta/Lipoprotein.alpha [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.854 | 13,400 |
+| 3000541 | Mononuclear cells [#/volume] in Synovial fluid | LOINC | TRUE | 10*9/L | 0.853 | 6,570 |
+| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
+| 1175503 | Arachidonate (C20:4w6)/Eicosapentaenoate (C20:5w3) [Mass Ratio] in Blood | LOINC | TRUE | 1 | 0.852 | 34,870 |
+| 3009214 | Lutropin [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.851 | 2,042,340 |
+| 4019563 | Follitropin/lutropin ratio measurement | SNOMED | TRUE |  | 0.851 | 0 |
+| 647582 | Lutropin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.851 | 0 |
+| 3039364 | Plasmodium sp lactate dehydrogenase [Presence] in Blood | LOINC | TRUE |  | 0.849 | 0 |
+| 3019732 | Mycoplasma hominis Ab [Presence] in Serum | LOINC | TRUE |  | 0.849 | 0 |
+| 3017341 | Amylase [Enzymatic activity/volume] in Amniotic fluid | LOINC | TRUE | U/L | 0.849 | 0 |
+| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
+| 3037605 | Salicylurate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.848 | 0 |
+| 3023765 | Dextroamphetamine/Amphetamines.total in Urine | LOINC | TRUE | % | 0.847 | 0 |
+| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.847 | 544,340 |
+| 3044002 | Follitropin and Lutropin panel [Units/volume] - Serum or Plasma | LOINC | TRUE |  | 0.846 | 1,700 |
+| 37170468 | Salicylate mass concentration in plasma | SNOMED | TRUE |  | 0.846 | 0 |
+| 3021862 | Iron [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.845 | 78,030 |
+| 3034549 | Salicylates [Mass/volume] in Serum or Plasma by Screen method | LOINC | TRUE | mg/L | 0.844 | 0 |
+| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.844 | 2,453,870 |
+| 21494218 | Salicylates free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.844 | 0 |
+| 43055312 | Mononuclear cells/Leukocytes [Pure number fraction] in Synovial fluid by Manual count | LOINC | TRUE |  | 0.843 | 0 |
+| 3010095 | Monocytes+Macrophages/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.843 | 4,660 |
+| 3032491 | Iron [Mass/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | ug/L | 0.842 | 0 |
+| 1175184 | Apolipoprotein CIII-0/Apolipoprotein CIII-2 [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.842 | 0 |
+| 3047319 | Plasmodium sp Ag [Presence] in Blood by Immunoassay | LOINC | TRUE |  | 0.841 | 0 |
+| 3052634 | Cholesterol/Apolipoprotein B [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.840 | 0 |
+| 3002903 | Transferrin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.840 | 35,660 |
+| 3016009 | Mycoplasma pneumoniae rRNA [Presence] in Specimen by Probe | LOINC | TRUE |  | 0.839 | 19,710 |
+| 1469579 | Amyloid beta 42 peptide/Amyloid beta 40 peptide [Mass Ratio] in Plasma by LC/MS/MS | LOINC | TRUE | 1 | 0.839 | 0 |
+| 3013624 | Dextroamphetamine/Levoamphetamine [Mass Ratio] in Urine | LOINC | TRUE |  | 0.839 | 0 |
+| 1176197 | Apolipoprotein CIII-1/Apolipoprotein CIII-2 [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.839 | 0 |
+| 3052662 | Ceruloplasmin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.839 | 0 |
+| 1092200 | Salmonella enterica+bongori DNA [Presence] in Specimen | LOINC | TRUE |  | 0.838 | 0 |
+| 1176498 | Omega 6 fatty acids (w6)/Omega 3 fatty acids (w3) [Mass Ratio] in Blood | LOINC | TRUE | 1 | 0.838 | 34,660 |
+| 3025856 | Turbidity [Presence] of Body fluid Qualitative | LOINC | TRUE |  | 0.838 | 152,200 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.835 | 3,020 |
+| 3032383 | Salmonella enteritidis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.835 | 0 |
+| 3005783 | Lactate dehydrogenase 1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.835 | 1,060 |
+| 3017604 | Mycoplasma capricolum ss capripneumonia Ag [Presence] in Specimen | LOINC | TRUE |  | 0.834 | 0 |
+| 3010582 | Lutropin [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE |  | 0.834 | 0 |
+| 3031053 | Iron [Mass/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | ug/L | 0.833 | 0 |
+| 3039153 | Plasmodium sp Ag [Identifier] in Blood | LOINC | TRUE |  | 0.833 | 1,200 |
+| 3017861 | Lactate dehydrogenase 2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.832 | 21,760 |
+| 42870504 | Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.832 | 60,580 |
+| 1092354 | Mycoplasma pneumoniae DNA [Presence] in Specimen by Molecular genetics method | LOINC | TRUE |  | 0.831 | 0 |
+| 3014791 | Apolipoprotein B [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.831 | 559,670 |
+| 3036078 | Lutropin [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 0.830 | 150,640 |
+| 4076931 | Amphetamine in urine | SNOMED | TRUE |  | 0.829 | 0 |
+| 3005217 | Dextroamphetamine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.829 | 0 |
+| 3009059 | Enolase [Enzymatic activity/volume] in Serum | LOINC | TRUE | U/L | 0.829 | 0 |
+| 37020268 | Mycoplasma hominis DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.828 | 5,030 |
+| 3005177 | Chlamydophila pneumoniae Ag [Presence] in Specimen | LOINC | TRUE |  | 0.827 | 0 |
+| 42529220 | Lutropin [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [iU]/L | 0.827 | 25,920 |
+| 3023323 | Follitropin [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.827 | 2,568,390 |
+| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.826 | 0 |
+| 3029810 | Clarity of Cerebral spinal fluid | LOINC | TRUE |  | 0.826 | 84,710 |
+| 4236093 | Mycoplasma pneumoniae present | SNOMED | TRUE |  | 0.826 | 0 |
+| 3006769 | Lactate dehydrogenase 3 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.823 | 0 |
+| 3015906 | Levoamphetamine/Amphetamines.total in Urine | LOINC | TRUE | % | 0.823 | 0 |
+| 3039326 | INR in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | 1 | 0.823 | 0 |
+| 3018455 | Mycoplasma gallisepticum Ag [Presence] in Specimen | LOINC | TRUE |  | 0.823 | 0 |
+| 4097751 | Turbidity of fluid | SNOMED | TRUE |  | 0.821 | 0 |
+| 1092267 | Chlamydophila pneumoniae DNA [Presence] in Specimen | LOINC | TRUE |  | 0.821 | 0 |
+| 3004078 | Dimetamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.818 | 0 |
+| 3038102 | aPTT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.818 | 702,620 |
+| 3005013 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.817 | 1,397,470 |
+| 1001596 | Salmonella sp DNA [Presence] by NAA with probe detection in Positive blood culture | LOINC | TRUE |  | 0.817 | 0 |
+| 36032369 | Salmonella sp DNA [Presence] by NAA with non-probe detection in Positive blood culture | LOINC | TRUE |  | 0.816 | 5,950 |
+| 37393359 | Renal function tests | SNOMED | TRUE |  | 0.814 | 0 |
+| 3001138 | Prostate Specific Ag Free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.813 | 109,040 |
+| 3032674 | Salmonella sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.810 | 87,540 |
+| 649172 | Prostate Specific Ag Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.809 | 0 |
+| 3966130 | Salmonella serogroup D1 [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.808 | 0 |
+| 44811982 | Serum free:total prostate specific antigen ratio measurement | SNOMED | TRUE |  | 0.808 | 0 |
+| 37165161 | Manganese molar concentration in whole blood | SNOMED | TRUE |  | 0.807 | 0 |
+| 3019631 | Plasmodium sp identified in Blood by Thick film | LOINC | TRUE |  | 0.806 | 3,400 |
+| 3014772 | Manganese [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.805 | 3,430 |
+| 3002131 | Prostate specific Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.805 | 73,930 |
+| 3033891 | Prothrombin time (PT) in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.804 | 795,060 |
+| 3027753 | Salmonella sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.804 | 0 |
+| 3013603 | Prostate specific Ag [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.804 | 64,853,740 |
+| 3036717 | Trienoate (C20:3w9)/Arachidonate (C20:4w6) [Molar ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.804 | 3,620 |
+| 3029675 | Manganese [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.803 | 0 |
+| 4057437 | CSF (cerebrospinal fluid) appearance turbid | SNOMED | TRUE |  | 0.802 | 0 |
+| 3011817 | Manganese [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.800 | 1,240 |
+| 3032337 | Omega 6 fatty acids (w6) [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.800 | 3,620 |
+| 40762329 | Prostate Specific Ag Free/Prostate specific Ag.total in Body fluid | LOINC | TRUE | % | 0.799 | 3,770 |
+| 3004446 | Plasmodium sp identified in Blood by Light microscopy | LOINC | TRUE |  | 0.798 | 6,780 |
+| 3016407 | Fibrinogen [Mass/volume] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | mg/L | 0.798 | 7,649,810 |
+| 37020464 | Mycoplasma hominis DNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.795 | 0 |
+| 646862 | Prostate specific Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.795 | 0 |
+| 3043102 | Amyloid beta 42 peptide [Mass/volume] in Plasma | LOINC | TRUE | ng/L | 0.795 | 3,850 |
+| 3964968 | Salmonella sp Ag [Presence] in Stool by Rapid immunoassay | LOINC | TRUE |  | 0.794 | 0 |
+| 40764131 | Salmonella enterica DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.793 | 48,390 |
+| 2212096 | Renal function panel This panel must include the following: Albumin (82040) Calcium, total (82310) Carbon dioxide (bicarbonate) (82374) Chloride (82435) Creatinine (82565) Glucose (82947) Phosphorus inorganic (phosphate) (84100) Potassium (84132) Sodiu... | CPT4 | TRUE |  | 0.793 | 34,622,860 |
+| 3052233 | Manganese [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.792 | 0 |
+| 3031450 | Arachidonate (C20:4w6) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.791 | 4,140 |
+| 3002978 | Plasmodium sp identified in Blood by Thin film | LOINC | TRUE |  | 0.790 | 0 |
+| 1001880 | Clarity of Body fluid | LOINC | TRUE |  | 0.789 | 0 |
+| 3024522 | Salmonella sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.786 | 0 |
+| 3033167 | Mycoplasma sp [Presence] in Specimen by Hoechst stain | LOINC | TRUE |  | 0.782 | 0 |
+| 42868556 | Amyloid beta 40 peptide [Mass/volume] in Plasma | LOINC | TRUE | ng/L | 0.782 | 3,790 |
+| 1091234 | Mycoplasma hominis DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.780 | 0 |
+| 3965570 | Beta-Amyloid [Ratio] in Plasma by LC/MS/MS | LOINC | FALSE |  | 0.776 | 0 |
+| 1091801 | Beta-Amyloid 1-42 and 1-40 panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.776 | 0 |
+| 3040389 | Salmonella gallinarum Ab [Presence] in Blood | LOINC | TRUE |  | 0.775 | 0 |
+| 1469541 | Mycoplasma hominis DNA [Presence] in Anal by NAA with probe detection | LOINC | TRUE |  | 0.775 | 0 |
+| 1091288 | Mycoplasma hominis DNA [Presence] in Urethra by NAA with probe detection | LOINC | TRUE |  | 0.774 | 0 |
+| 3009949 | Aeromonas salmonicida [Presence] in Specimen | LOINC | TRUE |  | 0.774 | 0 |
+| 36304001 | Fatty acid omega-3 and omega-6 panel - Serum or Plasma | LOINC | TRUE |  | 0.771 | 0 |
+| 3032660 | Eicosapentaenoate (C20:5w3) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.770 | 4,070 |
+| 3027190 | Salmonella enteritidis [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.765 | 0 |
+| 40767123 | Mycobacterium sp [Presence] in Blood by Organism specific culture | LOINC | TRUE |  | 0.761 | 0 |
+| 3023410 | Appearance of Cerebral spinal fluid | LOINC | TRUE |  | 0.760 | 117,320 |
+| 36303453 | Omega-3 (EPA+DHA) index in Serum or Plasma | LOINC | TRUE | % | 0.758 | 12,350 |
+| 4046244 | Salmonella culture | SNOMED | TRUE |  | 0.754 | 2,560 |
+| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 0.754 | 3,403,090 |
+| 3032325 | Omega 3 fatty acids (w3) [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.749 | 20,400 |
+| 602912 | Cerebrospinal fluid appearance cloudy | SNOMED | TRUE |  | 0.747 | 0 |
+| 36303926 | Turbidity of Water | LOINC | TRUE | 1 | 0.744 | 0 |
+| 40282772 | Renal function | SNOMED | TRUE |  | 0.739 | 0 |
+| 36303532 | Eicosapentaenoate (C20:5w3)/Fatty acids.C14-C24 in Serum or Plasma | LOINC | TRUE | % | 0.737 | 12,150 |
+| 36304949 | Omega-3 (EPA+DHA) index risk in Serum or Plasma | LOINC | TRUE |  | 0.737 | 10,250 |
+| 3026433 | Viscosity of Synovial fluid Qualitative | LOINC | TRUE |  | 0.733 | 15,870 |
+| 3040556 | Viscosity of Pleural fluid Qualitative | LOINC | TRUE |  | 0.732 | 0 |
+| 40491344 | Measurement of pH of serum or plasma of fetal blood specimen | SNOMED | TRUE |  | 0.732 | 0 |
+| 36304692 | Arachidonate (C20:4w6)/Fatty acids.C14-C24 in Serum or Plasma | LOINC | TRUE | % | 0.732 | 12,160 |
+| 3014891 | Appearance of Pleural fluid | LOINC | TRUE |  | 0.732 | 117,490 |
+| 3038908 | pH of Blood product unit | LOINC | TRUE | [pH] | 0.730 | 0 |
+| 21491414 | Eicosadienoate (C20:2w6) [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.730 | 0 |
+| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.730 | 682,320 |
+| 42596485 | Discoloration of cerebrospinal fluid | SNOMED Veterinary | FALSE |  | 0.729 | 0 |
+| 40485069 | Measurement of pH of plasma of arterial blood specimen at 37 degrees Celsius | SNOMED | TRUE |  | 0.728 | 0 |
+| 37392178 | Renal profile | SNOMED | TRUE |  | 0.724 | 0 |
+| 36305444 | Trichomonas vaginalis and Mycoplasma genitalium DNA panel - Specimen | LOINC | TRUE |  | 0.723 | 0 |
+| 3039554 | Mycoplasma sp identified in Specimen | LOINC | TRUE |  | 0.722 | 4,640 |
+| 3040480 | Viscosity of Cerebral spinal fluid Qualitative | LOINC | TRUE |  | 0.722 | 0 |
+| 3024263 | Appearance of Synovial fluid | LOINC | TRUE |  | 0.722 | 114,780 |
+| 4182854 | Kidney panel | SNOMED | TRUE |  | 0.721 | 0 |
+| 3018672 | pH of Body fluid | LOINC | TRUE | [pH] | 0.720 | 3,876,790 |
+| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.720 | 1,537,530 |
+| 3010437 | Character of Cerebral spinal fluid | LOINC | TRUE |  | 0.715 | 6,990 |
+| 3019225 | pH of Specimen | LOINC | TRUE | [pH] | 0.713 | 881,140 |
+| 3030171 | Hydrogen ion [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.712 | 0 |
+| 1617092 | Icteric interference index of Cerebral spinal fluid | LOINC | TRUE | 1 | 0.711 | 0 |
+| 3037616 | Tube number of Pleural fluid | LOINC | TRUE |  | 0.710 | 0 |
+| 3038934 | Bilirubin.total [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.708 | 0 |
+| 40763954 | Clarity of Pleural fluid from Fetus | LOINC | TRUE |  | 0.706 | 0 |
+| 4056999 | Pleural fluid appearance | SNOMED | TRUE |  | 0.706 | 0 |
+| 3966144 | Mycoplasma hyopneumoniae [Titer] in Specimen | LOINC | TRUE |  | 0.705 | 0 |
+| 36768111 | Atypical/suspicious Pleural Fluid | Cancer Modifier | TRUE |  | 0.705 | 0 |
+| 1761645 | Mycoplasma genitalium rRNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.705 | 0 |
+| 3016098 | Osmolality of Pleural fluid | LOINC | TRUE | mmol/kg | 0.704 | 0 |
+| 3034352 | Tube number of Synovial fluid | LOINC | TRUE |  | 0.704 | 0 |
+| 3012430 | Mycoplasma pneumoniae rRNA [Presence] in Sputum by Probe | LOINC | TRUE |  | 0.703 | 0 |
+| 3029467 | Turbidity [Presence] of Amniotic fluid Qualitative | LOINC | TRUE |  | 0.698 | 0 |
+| 43533387 | Sample icteric [Presence] of Cerebral spinal fluid Qualitative by Spectrophotometry | LOINC | TRUE |  | 0.695 | 0 |
+| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.693 | 655,680 |
+| 3010190 | Viscosity of Body fluid | LOINC | TRUE | cP | 0.692 | 8,520 |
+| 3042004 | Turbidity [Presence] of Serum or Plasma Qualitative | LOINC | TRUE |  | 0.690 | 28,480 |
+| 46235778 | Appearance of Cerebral spinal fluid--2nd tube | LOINC | TRUE |  | 0.690 | 0 |
+| 3040771 | Viscosity of Synovial fluid | LOINC | TRUE | cP | 0.690 | 4,400 |
+| 1989465 | Continuous renal replacement therapy panel | LOINC | TRUE |  | 0.683 | 0 |
+| 4056982 | Synovial fluid appearance | SNOMED | TRUE |  | 0.682 | 0 |
+| 3044031 | Creatinine 24H renal clearance panel | LOINC | TRUE |  | 0.678 | 3,750 |
+| 437992 | Renal function tests outside reference range | SNOMED | TRUE |  | 0.672 | 3,625,900 |
+| 3035355 | Turbidity [Presence] of Urine Qualitative | LOINC | TRUE |  | 0.669 | 8,041,250 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2864 | -inabnho |  |  | 4473 | 3099 | 100% | name | 100 |  |  | N[104];A[171] | POS 7%, NEG 27% | -Influenssa A ja B-virus, nukleiinihappo (kval) |  |  |  | Influenza virus A and B RNA [Presence] in Specimen by NAA with probe detection |
-| 2865 | -infanho |  |  | 131314 | 67782 | 100% | name | 100 |  |  | N[30288];A[4690] | POS 5%, NEG 93% | -Influenssa A -virus, nukleiinihappo (kval) |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2866 | -infbnho |  |  | 101297 | 53603 | 100% | name | 100 |  |  | N[28989];A[545] | POS <1%, NEG 97% | -Influenssa B-virus, nukleiinihappo (kval) |  |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2867 | -influenssaa,b,rs-virusjacovid-19-koronavirustauti,nukl.ihaponoso. |  |  | 517 | 372 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2868 | -influenssaa,b,rs-virusjacovid-19-koronavirustauti,nukleiinihaponosoitus |  |  | 3730 | 2603 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2869 | -influenssaa,b,rs-virusjacv19,nukleiinihappo(kval) |  |  | 520 | 384 | 100% | name | 100 |  |  |  | POS 15%, NEG 78% |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2870 | -influenssaa,b,rsvjacovid-19nukleiinihappo(kval) |  |  | 6791 | 3944 | 100% | name | 100 |  |  | N[35];A[690] | POS 2%, NEG 9% |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2871 | -influenssaa-rna-osoitus |  |  | 633 | 559 | 100% | name | 100 |  |  | A[84] | NEG 87% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2872 | -influenssaa-virus(a/h-2009),variantti,nho(kval) |  |  | 1248 | 913 | 100% | name | 100 |  |  | N[17];A[16] | NEG 98% |  |  |  |  | Influenza virus A 2009 pandemic H1 RNA [Presence] in Specimen by NAA with probe detection |
-| 2873 | -influenssaa-virus(a/h3),variantti,nho(kval) |  |  | 1248 | 913 | 100% | name | 100 |  |  | N[17];A[6] | NEG 99% |  |  |  |  | Influenza virus A H3 RNA [Presence] in Specimen by NAA with probe detection |
-| 2874 | -influenssaa-virus,nukeliinihapon(kval) |  |  | 826 | 587 | 100% | name | 100 |  |  |  | POS 5%, NEG 53% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2875 | -influenssaa-virus,nukl.happo(kval) |  |  | 1203 | 832 | 100% | name | 100 |  |  | A[47] | POS 4%, NEG 90% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2876 | -influenssaa-virus,nukleiinihappo(kval) |  |  | 770 | 599 | 100% | name | 100 |  |  | N[39];A[66] | POS 8%, NEG 87% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2877 | -influenssaa/b,rsvjacovid-19-koronav,poc-nukl |  |  | 2421 | 1341 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2878 | -influenssaa/b,rsvjacovid-19-koronavirus,poc-nukl |  |  | 865 | 584 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2879 | -influenssaah1nho(kval) |  |  | 1248 | 913 | 100% | name | 100 |  |  | N[18] |  |  |  |  |  | Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection |
-| 2880 | -influenssaavirus,nukleiinihappo(kval) |  |  | 4134 | 2281 | 100% | name | 100 |  |  | A[209] | POS 6%, NEG 94% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2881 | -influenssab-virus,nukeliinihapon(kval) |  |  | 826 | 587 | 100% | name | 100 |  |  |  | NEG 58% |  |  |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2882 | -influenssab-virus,nukleiinihappo(kval) |  |  | 10357 | 6005 | 100% | name | 100 |  |  | N[2103];A[11] | POS <1%, NEG 100% |  |  |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2883 | -influenssabvirus,nukleiinihappo(kval) |  |  | 3634 | 1979 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2884 | -infvnho |  |  | 1260 | 787 | 100% | name | 100 |  |  | N[8] | POS <1%, NEG 46% | -Influenssa A-virus, variantti, nukleiinihappo (kval) |  |  |  | Influenza virus A 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection |
-| 2885 | -parainfluenssa1-virus,nukleiinihappo |  |  | 927 | 694 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection |
-| 2886 | -parainfluenssavirus4,nukleiinihappo(kval) |  |  | 927 | 694 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection |
-| 2887 | -parinfluenssa2-virus,nukleiinihappo |  |  | 927 | 694 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection |
-| 2888 | -parinfluenssa3-virus,nukleiinihappo |  |  | 926 | 694 | 100% | name | 100 |  |  | A[15] | NEG 98% |  |  |  |  | Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection |
-| 2889 | -pin1nho |  |  | 10099 | 6553 | 100% | name | 100 |  |  | N[963];A[17] | POS <1%, NEG 99% | -Parainfluenssa 1-virus, nukleiinihappo (kval) |  |  |  | Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection |
-| 2890 | -pin2nho |  |  | 10097 | 6551 | 100% | name | 100 |  |  | N[956];A[16] | POS <1%, NEG 99% | -Parainfluenssa 2-virus, nukleiinihappo (kval) |  |  |  | Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection |
-| 2891 | -pin3nho |  |  | 10093 | 6547 | 100% | name | 100 |  |  | N[945];A[114] | POS 2%, NEG 98% | -Parainfluenssa 3-virus, nukleiinihappo (kval) |  |  |  | Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection |
-| 2892 | -pin4nho |  |  | 10093 | 6547 | 100% | name | 100 |  |  | N[957];A[14] | POS <1%, NEG 99% | -Parainfluenssa 4-virus, nukleiinihappo (kval) |  |  |  | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection |
-| 2893 | infanho |  |  | 12435 | 6984 | 100% | name | 100 |  |  | A[158] | POS 3%, NEG 96% |  | -Influenssa A -virus, nukleiinihappo (kval) |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2894 | infbnho |  |  | 35422 | 17448 | 100% | name | 100 |  |  | A[234] | POS <1%, NEG 99% |  | -Influenssa B-virus, nukleiinihappo (kval) |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2895 | influenssaa,b,rsv,sars-cov-2, |  |  | 1783 | 1446 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2896 | influenssaa,b,rsv,sars-cov-2,(kval),hoitoyks.vieritesti |  |  | 782 | 551 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2897 | influenssaa,b,rsv,sars-cov-2,(kval)hoitoyks.vieritesti |  |  | 1071 | 845 | 100% | name | 100 |  |  |  |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2898 | influenssaa-virus,nukleiinihappo(kval) |  |  | 5265 | 3257 | 100% | name | 100 |  |  | N[334];A[285] | POS 6%, NEG 93% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2899 | influenssaavirus,nukleiinih |  |  | 1785 | 1448 | 100% | name | 100 |  |  |  | POS 12%, NEG 84% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2900 | influenssaavirus,nukleiinihappo |  |  | 1065 | 843 | 100% | name | 100 |  |  |  | POS 9%, NEG 73% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2901 | influenssaavirus,nukleiinihappo(kval) |  |  | 2082 | 1366 | 100% | name | 100 |  |  | N[6];A[56] | POS 4%, NEG 57% |  |  |  |  | Influenza virus A RNA [Presence] in Specimen by NAA with probe detection |
-| 2902 | influenssab-virus,nukleiinihappo(kval) |  |  | 4187 | 3233 | 100% | name | 100 |  |  | N[349];A[6] | POS <1%, NEG 82% |  |  |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2903 | influenssabvirus,nukeliinihappo(kval) |  |  | 1027 | 686 | 100% | name | 100 |  |  |  | NEG 81% |  |  |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2904 | influenssabvirus,nukleiinih |  |  | 1779 | 1443 | 100% | name | 100 |  |  |  | NEG 95% |  |  |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2905 | influenssabvirus,nukleiinihappo |  |  | 1062 | 843 | 100% | name | 100 |  |  |  | NEG 83% |  |  |  |  | Influenza virus B RNA [Presence] in Specimen by NAA with probe detection |
-| 2906 | korona-rs-influenssa,pcrpikatesti |  |  | 9219 | 5563 | 100% | name | 100 |  |  | N[2216];A[35] |  |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2907 | parainfluenssavirus,nukleiini |  |  | 632 | 508 | 100% | name | 100 |  |  |  | POS 1%, NEG 92% |  |  |  |  | Parainfluenza virus RNA [Presence] in Specimen by NAA with probe detection |
-| 2908 | parainfluenssavirus,nukleiinihappo(kval) |  |  | 630 | 528 | 100% | name | 100 |  |  | A[14] | POS 3%, NEG 82% |  |  |  |  | Parainfluenza virus RNA [Presence] in Specimen by NAA with probe detection |
-| 2909 | pin1nho |  |  | 4140 | 2310 | 100% | name | 100 |  |  | A[13] | POS <1%, NEG 99% |  | -Parainfluenssa 1-virus, nukleiinihappo (kval) |  |  | Parainfluenza virus 1 RNA [Presence] in Specimen by NAA with probe detection |
-| 2910 | pin2nho |  |  | 4139 | 2310 | 100% | name | 100 |  |  |  | NEG 100% |  | -Parainfluenssa 2-virus, nukleiinihappo (kval) |  |  | Parainfluenza virus 2 RNA [Presence] in Specimen by NAA with probe detection |
-| 2911 | pin3nho |  |  | 4139 | 2310 | 100% | name | 100 |  |  | A[74] | POS 2%, NEG 98% |  | -Parainfluenssa 3-virus, nukleiinihappo (kval) |  |  | Parainfluenza virus 3 RNA [Presence] in Specimen by NAA with probe detection |
-| 2912 | pin4nho |  |  | 4136 | 2311 | 100% | name | 100 |  |  |  | POS <1%, NEG 100% |  | -Parainfluenssa 4-virus, nukleiinihappo (kval) |  |  | Parainfluenza virus 4 RNA [Presence] in Specimen by NAA with probe detection |
-| 2913 | sars-cov-2,influenssaa,bjarsv,nukleiinihappo(kval) |  |  | 1517 | 1143 | 100% | name | 100 |  |  |  | NEG 16% |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
-| 2914 | sars-cov-2influenssaa,bjarsvnukleiinihappo(kval) |  |  | 819 | 641 | 100% | name | 100 |  |  |  | NEG 10% |  |  |  |  | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection |
+| 2865 | -amyl | u/l | u/l | 4453 | 805 | 92% | name+unit+values | 0.02 | [41, 91, 165, 271, 442, 758, 1320, 2643, 7634] |  | N[1649] |  |  |  |  |  | Amylase [Enzymatic activity/volume] in Body fluid |
+| 2866 | -amyl |  |  | 376 | 249 | 8% | name | 100 |  |  | N[189] | BELOW 65% |  |  |  |  | Amylase [Enzymatic activity/volume] in Body fluid |
+| 2867 | -mycoplasmagenitalium,nukleiinihappo(kval),refleksinäherkkyysmääritys |  |  | 260 | 181 | 100% | name | 100 |  |  | N[89] |  |  |  |  |  | Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection |
+| 2868 | -mygehe |  |  | 279 | 231 | 100% | name | 100 |  |  | N[122] |  | -Mycoplasma genitalium, herkkyysmääritys |  |  |  | Mycoplasma genitalium [Susceptibility] in Specimen |
+| 2869 | -mypnhe |  |  | 205 | 184 | 100% | name | 100 |  |  | N[101] |  | -Mycoplasma pneumoniae, herkkyysmääritys |  |  |  | Mycoplasma pneumoniae [Susceptibility] in Specimen |
+| 2870 | -sameus |  |  | 1752 | 1263 | 100% | name | 100 |  |  | N[799] |  |  |  |  |  | Turbidity of Body fluid |
+| 2871 | aa/epasuhdeluku |  |  | 314 | 253 | 100% | name+values | 0.32 | [1.4, 2.2, 2.6, 3.2, 3.8, 4.4, 5, 6, 7.6] |  | N[314] |  |  |  |  |  | Arachidonate/Eicosapentaenoate [Ratio] in Serum or Plasma |
+| 2872 | amylaasi | u/l | u/l | 2491 | 2032 | 99% | name+unit+values | 0 | [30, 38, 43, 49, 56, 62, 70, 80, 97] | AF[25,120] AM[25,120] | N[2259];L[118] |  |  |  |  |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
+| 2873 | as-amyl | u/l | u/l | 293 | 237 | 85% | name+unit+values | 0 | [8, 11, 16, 18, 23, 33, 49, 203, 2228] |  |  |  | As-Amylaasi |  | Ascitic fluid |  | Amylase [Enzymatic activity/volume] in Peritoneal fluid |
+| 2874 | b-mn | umol/l | umol/l | 329 | 262 | 84% | name+unit+values | 0 | [0.1, 0.12, 0.13, 0.14, 0.15, 0.17, 0.18, 0.2, 0.23] |  | N[329] |  | B -Mangaani |  | Blood |  | Manganese [Moles/volume] in Blood |
+| 2875 | b-plas-p |  |  | 135 | 56 | 100% | name | 100 |  |  |  | NEG 84% |  |  | Blood | Upright (standing) | Plasmodium sp [Presence] in Blood |
+| 2876 | b-salmonellasp. |  |  | 370 | 311 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Salmonella sp [Presence] in Blood by Culture |
+| 2877 | chlampneum |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection |
+| 2878 | e-plasnho |  |  | 135 | 77 | 100% | name | 100 |  |  | N[93] |  |  |  | Erythrocyte |  | Plasmodium sp DNA [Presence] in Red Blood Cells by NAA with probe detection |
+| 2879 | fp-amyl | u/l | u/l | 166 | 120 | 100% | name+unit+values | 0 | [39, 47, 54, 60, 65, 71, 77, 86, 101] |  | A[9] |  |  | Amylaasi | Fasting plasma |  | Amylase [Enzymatic activity/volume] in Serum or Plasma --fasting |
+| 2880 | kappa-lambda-suhde,kevytketju | ratio | ratio | 927 | 384 | 100% | name+unit+values | 0 | [0.12, 0.57, 0.7, 0.81, 0.9, 1, 1.2, 1.74, 6.39] | AF[0.31,1.56] AM[0.31,1.56] | N[565];A[170];L[71];H[121] |  |  |  |  |  | Kappa light chains/Lambda light chains [Ratio] in Serum or Plasma |
+| 2881 | kappa-lambda-suhde,kevytketjut,vapaat | ratio | ratio | 470 | 274 | 95% | name+unit+values | 0 | [0.2, 0.64, 0.77, 0.88, 0.95, 1.03, 1.14, 1.64, 6.69] | AF[0.31,1.56] AM[0.31,1.56] | N[297];A[10];L[54];H[88] |  |  |  |  |  | Kappa light chains.free/Lambda light chains.free [Ratio] in Serum or Plasma |
+| 2882 | kappa/lambda-suhde,kevytketjut,vapaat | ratio | ratio | 208 | 101 | 92% | name+unit+values | 0 | [0.01, 0.65, 0.72, 0.8, 0.85, 0.92, 0.98, 1.1, 1.49] |  | A[45] |  |  |  |  |  | Kappa light chains.free/Lambda light chains.free [Ratio] in Serum or Plasma |
+| 2883 | li-bam42/bam40suhdeluku |  |  | 101 | 100 | 100% | name+values | 1.98 | [0.037, 0.041, 0.044, 0.053, 0.06, 0.075, 0.086, 0.091, 0.1] |  | N[44];A[57] |  |  |  | Cerebrospinal fluid |  | Amyloid beta 42 peptide/Amyloid beta 40 peptide [Ratio] in Cerebral spinal fluid |
+| 2884 | li-samenat |  |  | 382 | 254 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Turbidity of Cerebral spinal fluid |
+| 2885 | li-samesup |  |  | 135 | 112 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Turbidity of Cerebral spinal fluid supernatant |
+| 2886 | li-sameus |  |  | 161 | 135 | 100% | name | 81.37 |  |  |  |  |  |  | Cerebrospinal fluid |  | Turbidity of Cerebral spinal fluid |
+| 2887 | metapneumo |  |  | 619 | 441 | 100% | name | 100 |  |  |  | POS 1%, NEG 99% |  |  |  |  | Human metapneumovirus RNA [Presence] in Specimen by NAA with probe detection |
+| 2888 | mycoplasmahominis |  |  | 167 | 142 | 100% | name | 100 |  |  | N[35] | POS 9%, NEG 91% |  |  |  |  | Mycoplasma hominis [Presence] in Specimen |
+| 2889 | mycoppneum |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | Mycoplasma pneumoniae [Presence] in Specimen |
+| 2890 | omega6/omega3suhdeluku |  |  | 330 | 265 | 100% | name+values | 0.3 | [4.1, 4.8, 5.5, 6, 6.5, 7.1, 7.7, 8.3, 9.3] |  |  |  |  |  |  |  | Omega 6 fatty acids/Omega 3 fatty acids [Ratio] in Serum or Plasma |
+| 2891 | p-amyl | u/l | u/l | 393532 | 142269 | 98% | name+unit+values | 0.02 | [26, 34, 41, 47, 53, 59, 68, 80, 104] | AF[25,120] AM[25,120] MF[25,120] MM[25,120] | N[59270];A[48781];L[4841];H[6469] |  | P -Amylaasi |  | Plasma |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
+| 2892 | p-amyl |  |  | 6138 | 4243 | 2% | name | 100 |  | AF[25,120] AM[25,120] MF[25,120] MM[25,120] | N[108];A[826];L[792] | ABOVE <1%, BELOW 17% | P -Amylaasi |  | Plasma |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
+| 2893 | p-amylaasi | u/l | u/l | 3263 | 1952 | 98% | name+unit+values | 0.09 | [25, 34, 40, 46, 52, 59, 67, 79, 103] | AF[25,120] AM[25,120] | N[498];A[528] |  |  |  | Plasma |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
+| 2894 | p-haglund |  |  | 220 | 214 | 100% | name | 100 |  |  | N[8] |  |  |  | Plasma |  |  |
+| 2895 | p-lh:njafsh:nsuhde |  |  | 139 | 126 | 100% | name+values | 2.16 | [0.6, 0.7, 0.8, 1, 1.1, 1.4, 1.6, 1.9, 2.5] |  | N[35] |  |  |  | Plasma |  | Lutropin/Follitropin [Ratio] in Serum or Plasma |
+| 2896 | pa-amyl | u/l | u/l | 189 | 89 | 94% | name+unit+values | 0 | [6, 9, 13, 24, 37, 72, 393, 2039, 15620] |  |  |  | Pa-Amylaasi |  | Pancreatic juice |  | Amylase [Enzymatic activity/volume] in Pancreatic fluid |
+| 2897 | pf-amyl | u/l | u/l | 557 | 446 | 69% | name+unit+values | 0 | [12, 16, 20, 24, 28, 33, 39, 48, 64] |  |  |  | Pf-Amylaasi |  | Pleural fluid |  | Amylase [Enzymatic activity/volume] in Pleural fluid |
+| 2898 | pf-amyl |  |  | 254 | 222 | 31% | name | 100 |  |  |  | BELOW 6% | Pf-Amylaasi |  | Pleural fluid |  | Amylase [Enzymatic activity/volume] in Pleural fluid |
+| 2899 | pf-sameus |  |  | 163 | 119 | 100% | name+values | 28.22 | [1, 1, 1, 1, 2, 2, 3, 3, 3] |  | A[105] |  |  |  | Pleural fluid |  | Turbidity of Pleural fluid |
+| 2900 | plasmaninr(k) |  |  | 341 | 66 | 100% | name+values | 0.88 | [1.2, 1.5, 1.8, 2, 2.3, 2.5, 2.8, 3, 3.5] |  | N[138];L[132] |  |  |  |  |  | INR in Platelet poor plasma by Coagulation assay |
+| 2901 | plasmankalium(k) | mmol/l | mmol/l | 3107 | 849 | 99% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.5] | AF[3.3,4.9] AM[3.3,4.9] | N[2810];L[180];H[90] |  |  |  |  |  | Potassium [Moles/volume] in Serum or Plasma |
+| 2902 | plasmannatrium(k) | mmol/l | mmol/l | 3126 | 849 | 100% | name+unit+values | 0 | [131, 135, 136, 138, 139, 139, 140, 142, 143] | AF[137,145] AM[137,145] | N[1925];L[1123] |  |  |  |  |  | Sodium [Moles/volume] in Serum or Plasma |
+| 2903 | plasmanph | 1 | 1 | 146 | 122 | 88% | name+unit+values | 0 | [7.33, 7.35, 7.36, 7.37, 7.38, 7.39, 7.41, 7.42, 7.44] |  |  |  |  |  |  |  | pH of Serum or Plasma |
+| 2904 | plasmanrauta | umol/l | umol/l | 421 | 245 | 100% | name+unit+values | 0 | [5.2, 7.6, 8.7, 10.4, 11.7, 13, 14.5, 17.3, 21.2] |  | N[29];A[93];L[46] |  |  |  |  |  | Iron [Moles/volume] in Serum or Plasma |
+| 2905 | pt-munfung |  |  | 310 | 218 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Renal function panel |
+| 2906 | s-aldol | u/l | u/l | 3521 | 2409 | 85% | name+unit+values | 0.09 | [3, 3.9, 4, 4.9, 5, 6, 6.1, 7, 10] | AF[1.5,7.5] AM[1.5,7.6] | N[752];A[697];H[194] |  | S -Aldolaasi |  | Serum |  | Aldolase [Enzymatic activity/volume] in Serum or Plasma |
+| 2907 | s-aldol |  |  | 618 | 526 | 15% | name+values | 76.21 | [2.9, 3.6, 4.1, 4.4, 5.3, 5.7, 6.1, 7.2, 9.7] | AF[,6] AM[,8] | N[22];A[101] | BELOW 57% | S -Aldolaasi |  | Serum |  | Aldolase [Enzymatic activity/volume] in Serum or Plasma |
+| 2908 | s-amyl | u/l | u/l | 11796 | 10044 | 99% | name+unit+values | 0.03 | [33, 40, 45, 50, 54, 60, 66, 75, 91] | AF[25,120] AM[25,120] MF[25,120] | N[4376];A[160];L[252];H[313] |  | S -Amylaasi |  | Serum |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
+| 2909 | s-amyl |  |  | 136 | 124 | 1% | name+values | 22.79 | [34, 40, 46, 53, 62, 67, 85, 124, 159] | AF[25,120] | N[49];A[18];L[8] |  | S -Amylaasi |  | Serum |  | Amylase [Enzymatic activity/volume] in Serum or Plasma |
+| 2910 | s-apob/a1-suhde |  |  | 841 | 729 | 100% | name+values | 0 | [0.38, 0.43, 0.49, 0.53, 0.58, 0.63, 0.69, 0.77, 0.89] |  | N[180];H[61] |  |  |  | Serum |  | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma |
+| 2911 | s-apob/apoa1-suhde |  | ratio | 23390 | 21072 | 100% | name+unit+values | 0.58 | [0.38, 0.43, 0.48, 0.52, 0.57, 0.61, 0.67, 0.74, 0.84] |  | H[2853] |  |  |  | Serum |  | Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma |
+| 2912 | s-aspfumg | mg/l | mg/l | 745 | 580 | 89% | name+unit+values | 0 | [8, 12.7, 18.1, 24.7, 32.6, 43.2, 56.7, 78.8, 120] |  | N[151] |  |  |  | Serum |  | Aspergillus fumigatus IgG Ab [Mass/volume] in Serum |
+| 2913 | s-haglund |  |  | 223 | 217 | 100% | name | 100 |  |  | N[9] |  |  |  | Serum |  |  |
+| 2914 | s-kappa-lambda-suhde,kevytketjut,vapaa | ratio | ratio | 700 | 309 | 94% | name+unit+values | 0 | [0.06, 0.54, 0.72, 0.82, 0.95, 1.12, 1.67, 5.85, 17.11] |  | A[333] |  |  |  | Serum |  | Kappa light chains.free/Lambda light chains.free [Ratio] in Serum or Plasma |
+| 2915 | s-mycoplasmapnigm,kval |  |  | 1615 | 1507 | 100% | name | 100 |  |  |  | POS 4%, NEG 96% |  |  | Serum |  | Mycoplasma pneumoniae IgM Ab [Presence] in Serum |
+| 2916 | s-salis |  |  | 131 | 113 | 45% | name | 100 |  |  | A[40];L[26] |  | S -Salisylaatit |  | Serum |  | Salicylate in Serum or Plasma |
+| 2917 | s-vapaanjakokonais-psa:nsuhde | % | % | 816 | 543 | 25% | name+unit+values | 0 | [12, 15, 17, 19, 22, 24, 28, 31, 37] | AM[15,] | N[646];L[43];H[127] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total [Ratio] in Serum or Plasma |
+| 2918 | s-vapaanjakokonais-psa:nsuhde |  |  | 2478 | 1465 | 75% | name | 100 |  |  | N[1808] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total [Ratio] in Serum or Plasma |
+| 2919 | salmonellaspp. |  |  | 1279 | 1026 | 100% | name | 100 |  |  | N[416] | NEG 99% |  |  |  |  | Salmonella sp [Presence] in Specimen |
+| 2920 | se-amyl | u/l | u/l | 1785 | 667 | 87% | name+unit+values | 0.78 | [8, 15, 24, 42, 80, 197, 551, 1620, 8901] |  | N[23] |  | Se-Amylaasi |  | Secretion |  | Amylase [Enzymatic activity/volume] in Body fluid |
+| 2921 | se-amyl |  |  | 277 | 176 | 13% | name | 100 |  |  | N[16] | ABOVE 20%, BELOW 18% | Se-Amylaasi |  | Secretion |  | Amylase [Enzymatic activity/volume] in Body fluid |
+| 2922 | sy-mn |  |  | 117 | 109 | 73% | name+values | 29.06 | [10, 15, 19, 21, 39, 50, 65, 81, 95] |  |  |  |  | Mangaani | Synovial fluid |  | Mononuclear cells/Leukocytes in Synovial fluid |
+| 2923 | sy-sameus |  |  | 508 | 309 | 100% | name+values | 28.74 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  | N[9];A[331] |  |  |  | Synovial fluid |  | Turbidity of Synovial fluid |
+| 2924 | u-amf-o |  |  | 107 | 13 | 100% | name | 100 |  |  |  |  |  |  | Urine | Qualitative test (also semi-quantitative) | Amphetamines [Presence] in Urine |
+| 2925 | u-amfekir |  |  | 108 | 12 | 100% | name | 100 |  |  |  | NEG 17% |  |  | Urine |  | Amphetamine.dextro and levo [Presence] in Urine |
+| 2926 | u-amyl | u/l | u/l | 2813 | 2261 | 94% | name+unit+values | 0.04 | [40, 61, 85, 111, 143, 184, 245, 330, 543] | AF[17,580] AM[17,580] | N[121];A[105];L[40];H[128];HH[34] |  | U -Amylaasi |  | Urine |  | Amylase [Enzymatic activity/volume] in Urine |
+| 2927 | u-amyl |  |  | 195 | 182 | 6% | name+values | 50.26 | [46, 104, 137, 162, 206, 272, 358, 598, 1056] | AF[17,580] AM[17,580] | N[11];A[20];H[9] |  | U -Amylaasi |  | Urine |  | Amylase [Enzymatic activity/volume] in Urine |
 

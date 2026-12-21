@@ -1,156 +1,455 @@
 {
   "rows": [
     {
-      "row_id": 2637,
-      "omop_concept_id": "3028286",
-      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 32-43.5 ; in Serum or Plasma bcs no specimen stated in TEST_NAME but deciles 32-43.5 g/l fit serum/plasma albumin ; by Electrophoresis bcs proteiinifraktio in TEST_NAME",
+      "row_id": 2656,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs kannab ; [Presence] bcs POS 34%, NEG 54% and 100% missing numeric values ; in Urine bcs standard Finnish drug screening specimen (no specimen stated in the code)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Specimen is not explicitly stated in TEST_NAME and is inferred from the 32-43.5 g/l value distribution."
+          "omop_concept_id": "3027772",
+          "reason": "no specimen is stated in kannab, so Serum or Plasma cannot be ruled out"
+        },
+        {
+          "omop_concept_id": "3006932",
+          "reason": "qualitative cannabis tests are typically screening assays"
         }
       ]
     },
     {
-      "row_id": 2638,
-      "omop_concept_id": "21494890",
-      "omop_concept_name": "Protein electrophoresis panel - 24 hour Urine",
-      "reasoning": "Protein electrophoresis panel bcs prot-fr and LongName Proteiini, fraktiot with value_missing_p 100 ; 24 hour Urine bcs du- prefix and LongName dU-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 2639,
-      "omop_concept_id": "1092155",
-      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
-      "reasoning": "Tau protein.phosphorylated 217 bcs tau-217 and LongName Tau-proteiini, 217-fosforyloitu ; [Mass/volume] bcs UNIT ng/l and deciles 0.096-0.811 ; in Serum or Plasma bcs p- prefix and LongName P - ; by Immunoassay bcs no method stated in code and this is the only mass/volume p-tau 217 candidate",
-      "certainty": "medium",
+      "row_id": 2657,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs kannabis ; [Presence] bcs no unit or values and standard cannabis screen scale ; in Urine bcs standard Finnish drug screening specimen (no specimen stated in the code)",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "The method (by Immunoassay) is not stated in TEST_NAME or LongName, though no methodless mass/volume candidate is available."
+          "omop_concept_id": "3027772",
+          "reason": "no specimen is stated in kannabis, so Serum or Plasma is possible"
+        },
+        {
+          "omop_concept_id": "3006932",
+          "reason": "no unit or pos_neg_p is available to verify scale or screen method"
         }
       ]
     },
     {
-      "row_id": 2640,
-      "omop_concept_id": "1092155",
-      "omop_concept_name": "Tau protein.phosphorylated 217 [Mass/volume] in Serum or Plasma by Immunoassay",
-      "reasoning": "Tau protein.phosphorylated 217 bcs tau-217 and LongName Tau-proteiini, 217-fosforyloitu ; [Mass/volume] bcs no unit but deciles 0.117-0.748 and upper reference limit 0.19 fit ng/L ; in Serum or Plasma bcs p- prefix and LongName P - ; by Immunoassay bcs no method stated in code and this is the only mass/volume p-tau 217 candidate",
+      "row_id": 2658,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs kannabis ; [Presence] bcs (kval) qualitative marker and POS 8%, NEG 86% ; in Urine bcs standard Finnish drug screening specimen (no specimen stated in the code)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT is missing and the method (by Immunoassay) is not stated in TEST_NAME or LongName."
+          "omop_concept_id": "3027772",
+          "reason": "no specimen is stated in kannabis(kval)"
         }
       ]
     },
     {
-      "row_id": 2641,
-      "omop_concept_id": "3028286",
-      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 33.3-47.1, and reference_ranges 41.9-53.5 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio in TEST_NAME",
+      "row_id": 2659,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs kannabis ; [Presence] bcs ,kval qualitative marker and POS 10%, NEG 87% ; in Urine bcs standard Finnish drug screening specimen (no specimen stated in the code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027772",
+          "reason": "no specimen is stated in kannabis,kval"
+        }
+      ]
+    },
+    {
+      "row_id": 2660,
+      "omop_concept_id": "3009677",
+      "omop_concept_name": "Dengue virus Ab [Presence] in Serum",
+      "reasoning": "Dengue virus Ab bcs dnegab (likely typo for dengab) ; [Presence] bcs 100% missing values and no unit ; in Serum bcs nearest available system to p- Plasma prefix (no Plasma concept in candidates)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023403",
+          "reason": "in Specimen avoids narrowing Plasma p- to Serum"
+        },
+        {
+          "omop_concept_id": "3002484",
+          "reason": "no values or pos_neg_p to rule out quantitative [Units/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 2661,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs ana ; [Titer] bcs UNIT titre and value_deciles [200..6400] ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2642,
-      "omop_concept_id": "3028286",
-      "omop_concept_name": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Albumin bcs albumiini in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 31.8-44.4, and reference_ranges 31-46.5 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio in TEST_NAME",
+      "row_id": 2662,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs ana ; [Presence] bcs 100% missing numeric values and NEG 77% ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037522",
+          "reason": "NEG 77% is just below 80% and the same code also reports titers"
+        }
+      ]
+    },
+    {
+      "row_id": 2663,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs ana-ab ; [Titer] bcs reference_ranges AF[,320] AM[,320], BELOW 33%, and 11.74% numeric values ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004616",
+          "reason": "NEG 46% and 88.26% missing numeric values could reflect qualitative reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 2664,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs ana ; [Presence] bcs -ib immunoblot and 100% missing values ; in Serum bcs prefix s- ; Nuclear Ab by Immunoblot missing from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760543",
+          "reason": "has by Immunoblot method if s-ana-ib represents an ENA immunoblot panel"
+        }
+      ]
+    },
+    {
+      "row_id": 2665,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs anaab ; [Titer] bcs UNIT titre, value_deciles [80..1280], and reference_ranges [,320] ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2643,
-      "omop_concept_id": "3015322",
-      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Alpha 1 globulin bcs alfa-1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 1.4-3.3, and reference_ranges 1-2.1 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio in TEST_NAME",
+      "row_id": 2666,
+      "omop_concept_id": "3037522",
+      "omop_concept_name": "Nuclear Ab [Titer] in Serum",
+      "reasoning": "Nuclear Ab bcs anaab ; [Titer] bcs ABOVE 1%, BELOW 84%, value_deciles [80..1280], and reference_ranges [,320] ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2644,
-      "omop_concept_id": "3005229",
-      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Alpha 2 globulin bcs alfa-2 in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 5.5-8.9, and reference_ranges 5.1-8.1 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio in TEST_NAME",
+      "row_id": 2667,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs anaab ; [Presence] bcs 100% missing numeric values and N[869] ; in Serum bcs prefix s- ; suffix -a meaning and method unclear",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3050002",
+          "reason": "if suffix -a indicates automated immunoassay"
+        },
+        {
+          "omop_concept_id": "3037522",
+          "reason": "no pos_neg_p to rule out titer reporting"
+        }
+      ]
+    },
+    {
+      "row_id": 2668,
+      "omop_concept_id": "3004616",
+      "omop_concept_name": "Nuclear Ab [Presence] in Serum",
+      "reasoning": "Nuclear Ab bcs anaab ; [Presence] bcs bl immunoblot, 100% missing values, and POS 2%, NEG 10% ; in Serum bcs prefix s- ; Nuclear Ab by Immunoblot missing from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760543",
+          "reason": "has by Immunoblot method if s-anaabbl tests extractable nuclear antigens"
+        }
+      ]
+    },
+    {
+      "row_id": 2669,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anca ; [Presence] bcs 100% missing values and no unit ; in Serum bcs prefix s- ; suffix -t unclear",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "if suffix -t stands for titer"
+        },
+        {
+          "omop_concept_id": "36305433",
+          "reason": "if suffix -t stands for tutkimus (panel)"
+        }
+      ]
+    },
+    {
+      "row_id": 2670,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs ancaab ; [Presence] bcs 100% missing values and no unit ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3026712",
+          "reason": "no values or pos_neg_p to distinguish [Presence] from [Titer]"
+        },
+        {
+          "omop_concept_id": "3001334",
+          "reason": "no values or unit to rule out [Units/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 2671,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anca ; [Presence] bcs 100% missing values and no unit ; in Serum bcs prefix s- ; suffix bk unclear",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036073",
+          "reason": "if k stands for klassinen (c-ANCA)"
+        },
+        {
+          "omop_concept_id": "3010463",
+          "reason": "if bk represents qualitative interpretation/comment"
+        }
+      ]
+    },
+    {
+      "row_id": 2672,
+      "omop_concept_id": "3009628",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
+      "reasoning": "Neutrophil cytoplasmic Ab bcs anca ; [Presence] bcs 100% missing values and no unit ; in Serum bcs prefix s- ; suffix k unclear",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3036073",
+          "reason": "if k stands for klassinen (c-ANCA)"
+        },
+        {
+          "omop_concept_id": "3026712",
+          "reason": "no values or pos_neg_p to rule out [Titer]"
+        }
+      ]
+    },
+    {
+      "row_id": 2673,
+      "omop_concept_id": "36305433",
+      "omop_concept_name": "Neutrophil cytoplasmic Ab panel - Serum by Immunofluorescence",
+      "reasoning": "Neutrophil cytoplasmic Ab panel bcs anca + tut (tutkimus/panel) and 100% missing values ; Serum bcs prefix s- ; only ANCA panel in candidates includes by Immunofluorescence",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3009628",
+          "reason": "if s-ancatut reports a single qualitative result and Immunofluorescence is not stated"
+        }
+      ]
+    },
+    {
+      "row_id": 2674,
+      "omop_concept_id": "3004593",
+      "omop_concept_name": "Baker's yeast IgA Ab [Units/volume] in Serum",
+      "reasoning": "Baker's yeast IgA Ab bcs ascaba (ASCA IgA) ; [Units/volume] bcs BELOW 94% and 3.51% numeric values ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052881",
+          "reason": "standard ASCA IgA assay is an immunoassay, though method is not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 2675,
+      "omop_concept_id": "3008092",
+      "omop_concept_name": "Baker's yeast IgG Ab [Units/volume] in Serum",
+      "reasoning": "Baker's yeast IgG Ab bcs ascabg (ASCA IgG) ; [Units/volume] bcs BELOW 96% and 2.32% numeric values ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037035",
+          "reason": "no unit present to definitively rule out [Mass/volume]"
+        },
+        {
+          "omop_concept_id": "3049738",
+          "reason": "standard ASCA IgG assay is an immunoassay, though method is not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 2676,
+      "omop_concept_id": "1092048",
+      "omop_concept_name": "Dengue virus Ab.IgG and IgM and NS1 Ag panel - Serum or Plasma",
+      "reasoning": "Dengue virus Ab and NS1 Ag panel bcs denagab (both Ag and Ab) and 100% missing values ; Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "code does not explicitly specify IgG, IgM, and NS1 subtypes"
+        }
+      ]
+    },
+    {
+      "row_id": 2677,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnaab ; [Units/volume] bcs UNIT iu/ml, deciles [11..93], and reference_ranges [,10] ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2645,
-      "omop_concept_id": "3043723",
-      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Beta 1 globulin bcs beta-1 in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 3.5-5.2, and reference_ranges 3.8-5.8 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio in TEST_NAME",
+      "row_id": 2678,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnaab ; [Units/volume] bcs BELOW 99% and reference_ranges [,10] ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2646,
-      "omop_concept_id": "3043747",
-      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Beta 2 globulin bcs beta-2 in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 1.9-4.9, and reference_ranges 0.9-3.4 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio in TEST_NAME",
+      "row_id": 2679,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnan-ab (native dsDNA) ; [Units/volume] bcs UNIT iu/ml and deciles [1..20] ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2647,
-      "omop_concept_id": "3023465",
-      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Gamma globulin bcs gamma in TEST_NAME ; [Mass/volume] bcs UNIT g/l, deciles 3.7-15.7, and reference_ranges 4.7-12.2 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio in TEST_NAME",
+      "row_id": 2680,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnan-ab (native dsDNA) ; [Units/volume] bcs BELOW 49% censored quantitative reporting ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no unit or numeric values present to verify [Units/volume] vs [Mass/volume]"
+        }
+      ]
+    },
+    {
+      "row_id": 2681,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnanab. (native dsDNA) ; [Units/volume] bcs UNIT kiu/l, deciles [0.6..32], and reference_ranges [0,10] ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2648,
-      "omop_concept_id": "3023465",
-      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Gamma globulin bcs gamma in TEST_NAME ; [Mass/volume] bcs UNIT g/l and deciles 3.2-17.4 ; in Serum or Plasma bcs s- prefix ; by Electrophoresis bcs fraktio in TEST_NAME",
+      "row_id": 2682,
+      "omop_concept_id": "3023420",
+      "omop_concept_name": "DNA double strand Ab [Units/volume] in Serum",
+      "reasoning": "DNA double strand Ab bcs dnanab. (native dsDNA) ; [Units/volume] bcs BELOW 70% and reference_ranges [0,10] ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2649,
-      "omop_concept_id": "3021584",
-      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
-      "reasoning": "Pregnancy associated plasma protein A bcs pappa and LongName Plasmaproteiini A, raskauteen liittyva ; [Units/volume] bcs UNIT mu/l and deciles 269.5-2215 ; in Serum or Plasma bcs s- prefix and LongName S -",
+      "row_id": 2683,
+      "omop_concept_id": "3016278",
+      "omop_concept_name": "Endomysium IgA Ab [Presence] in Serum",
+      "reasoning": "Endomysium IgA Ab bcs ema-aba ; [Presence] bcs NEG 96% and 100% missing values ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2650,
-      "omop_concept_id": "3021584",
-      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
-      "reasoning": "Pregnancy associated plasma protein A bcs plasmaproteiinia,raskauteenliittyva in TEST_NAME ; [Units/volume] bcs UNIT mu/l and deciles 235.1-2088 ; in Serum or Plasma bcs s- prefix",
+      "row_id": 2684,
+      "omop_concept_id": "3016278",
+      "omop_concept_name": "Endomysium IgA Ab [Presence] in Serum",
+      "reasoning": "Endomysium IgA Ab bcs emaaba ; [Presence] bcs NEG 88% and 100% missing values ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2651,
-      "omop_concept_id": "3004588",
-      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
-      "reasoning": "Protein electrophoresis panel bcs prot-fr and LongName Proteiini, fraktiot with value_missing_p 99.99 ; Serum or Plasma bcs s- prefix and LongName S -",
+      "row_id": 2685,
+      "omop_concept_id": "3013023",
+      "omop_concept_name": "Jo-1 extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Jo-1 extractable nuclear Ab bcs enaabj ; [Presence] bcs 100% missing values and no unit ; in Serum bcs prefix s- ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017916",
+          "reason": "no pos_neg_p or unit to rule out [Titer]"
+        }
+      ]
+    },
+    {
+      "row_id": 2686,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-enaabla measures SSB (La) extractable nuclear Ab [Presence] in Serum (POS 14%, NEG 80%), but the search returned no SSB/La extractable nuclear Ab concept in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 2687,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs enaabse (ENA screen) ; [Presence] bcs POS 13%, NEG 82% and 100% missing values ; in Serum bcs prefix s- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2652,
-      "omop_concept_id": "3004588",
-      "omop_concept_name": "Protein electrophoresis panel - Serum or Plasma",
-      "reasoning": "Protein electrophoresis panel bcs proteiini,fraktiot in TEST_NAME with value_missing_p 100 ; Serum or Plasma bcs s- prefix",
+      "row_id": 2688,
+      "omop_concept_id": "40761542",
+      "omop_concept_name": "Other elements in Urine sediment",
+      "reasoning": "Other elements bcs annat ; property [#/area] from UNIT u/field and deciles [0..0] missing from candidates ; in Urine sediment bcs prefix u- and Finnish U-Annat sediment test",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761543",
+          "reason": "widely used Urine sediment Other elements concept, though [Identifier] and by Light microscopy do not fit numeric u/field"
+        },
+        {
+          "omop_concept_id": "21492827",
+          "reason": "simpler Other elements in Urine concept, though lacks sediment"
+        }
+      ]
+    },
+    {
+      "row_id": 2689,
+      "omop_concept_id": "40761542",
+      "omop_concept_name": "Other elements in Urine sediment",
+      "reasoning": "Other elements bcs annat ; no unit or numeric values (N[2048]) ; in Urine sediment bcs prefix u- and Finnish U-Annat sediment test ; no method stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40761543",
+          "reason": "24M record_count, though specifies [Identifier] and by Light microscopy not stated in code"
+        },
+        {
+          "omop_concept_id": "21492827",
+          "reason": "has 35k record_count, though less specific than Urine sediment"
+        }
+      ]
+    },
+    {
+      "row_id": 2690,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs canna and LongName U -Kannabis (kval) ; [Presence] bcs -o qualitative suffix, (kval), UNIT estimate, and 100% missing numeric values ; in Urine bcs prefix u- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 2653,
-      "omop_concept_id": "3044927",
-      "omop_concept_name": "Protein electrophoresis panel - Urine",
-      "reasoning": "Protein electrophoresis panel bcs prot-fr and LongName Proteiini, fraktiot with value_missing_p 100 ; Urine bcs u- prefix and LongName U -",
+      "row_id": 2691,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs canna and LongName U -Kannabis (kval) ; [Presence] bcs -o qualitative suffix, (kval), and POS 5%, NEG 91% ; in Urine bcs prefix u- ; no method stated in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 2692,
+      "omop_concept_id": "3028300",
+      "omop_concept_name": "Cannabinoids [Presence] in Urine",
+      "reasoning": "Cannabinoids bcs kannabis ; [Presence] bcs (kval) and POS 3%, NEG 91% ; in Urine bcs prefix u- ; no method stated in code",
       "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "All 17 rows in group 57 could be mapped to in-target LOINC concepts: serum protein electrophoresis fractions (`3028286`, `3015322`, `3005229`, `3043723`, `3043747`, `3023465`), protein electrophoresis panels for serum/urine/24h-urine (`3004588`, `3044927`, `21494890`), PAPP-A in mU/L (`3021584`), and plasma phosphorylated tau-217 (`1092155`). Two minor gaps were noted: `albumiini,proteiinifraktio` (row 2637) omits the specimen prefix so Serum or Plasma was inferred from the 32-43.5 g/l range, and `p-tau-217` (rows 2639-2640) does not state a method in the code while the only mass/volume candidate available in the list includes `by Immunoassay` (a methodless LOINC concept for plasma p-tau 217 was absent from the candidates)."
+  "reflection": "Mapped 36 of 37 rows in group 57, leaving only row 2686 (`s-enaabla`) unmapped because the candidate pool lacked any `SSB` (`La`) extractable nuclear antibody concept despite the earlier pass guessing `SSB extractable nuclear Ab [Presence] in Serum`. Several other rows also suffered from candidate gaps for exact qualifiers: `Nuclear Ab [Presence] in Serum by Immunoblot` was absent for `s-ana-ib` (2664) and `s-anaabbl` (2668), `Other elements [#/area] in Urine sediment` was absent for `u-annat` with `u/field` (2688), and `Dengue virus Ab [Presence] in Plasma` was absent for `p-dnegab` (2660, where the code also contains a `dneg`/`deng` typo). For `s-ana-ab` (2663), `s-ascaba` (2674), `s-ascabg` (2675), `s-dnaab` (2678), and `s-dnanab.` (2682), `BELOW` percentages and reference ranges (`[,320]`, `[,10]`) were essential to confirm quantitative `[Titer]` or `[Units/volume]` concepts even when `UNIT` was empty and `value_missing_p` was high."
 }

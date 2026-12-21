@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,296 +142,260 @@ Here is group 91.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3025839 | Triglyceride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 3,225,460 |
-| 3048773 | Triglyceride [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3026493 | Urate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 1,228,620 |
-| 40771025 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 340,880 |
-| 3000690 | Aldosterone [Moles/time] in 24 hour Urine | LOINC | TRUE | nmol/(24.h) | 1.000 | 0 |
-| 3001788 | Aldosterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 3,460 |
-| 3003171 | Aldosterone [Moles/volume] in Serum or Plasma --upright | LOINC | TRUE | pmol/L | 1.000 | 0 |
-| 3022411 | Androstenedione [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 4,720 |
-| 3014576 | Chloride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 394,272,380 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
-| 3046279 | Procalcitonin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 3,378,780 |
-| 3005082 | Progesterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 47,990 |
-| 3017446 | Testosterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 67,010 |
-| 3018301 | Testosterone Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 32,580 |
-| 36032269 | Testosterone Free [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | pmol/L | 1.000 | 3,660 |
-| 3008486 | Thyroxine (T4) free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 1,747,240 |
-| 3026989 | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 153,240 |
-| 42868691 | Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Dialysis | LOINC | TRUE | pmol/L | 1.000 | 0 |
-| 3042010 | Triglyceride [Moles/volume] in Pleural fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 16,525,740 |
-| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
-| 3024675 | Thyroxine (T4) free [Mass/volume] in Serum or Plasma by Dialysis | LOINC | TRUE | ng/L | 0.971 | 186,110 |
-| 3001784 | Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma | LOINC | TRUE | % | 0.970 | 2,174,130 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
-| 3019985 | Aldosterone [Moles/volume] in 24 hour Urine | LOINC | TRUE | pmol/L | 0.962 | 0 |
-| 3010657 | Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma by Dialysis | LOINC | TRUE | ng/L | 0.962 | 43,110 |
-| 46235783 | Chloride [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.955 | 1,125,480 |
-| 3000831 | Aldosterone [Mass/volume] in Serum or Plasma --upright | LOINC | TRUE | ng/L | 0.954 | 5,470 |
-| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.952 | 38,655,570 |
-| 3004280 | Aldosterone [Moles/volume] in Serum or Plasma --supine | LOINC | TRUE | pmol/L | 0.950 | 0 |
-| 3027997 | Triglyceride [Mass/volume] in Serum or Plasma --fasting | LOINC | TRUE | mg/L | 0.949 | 2,326,960 |
-| 40765040 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.949 | 12,297,920 |
-| 3008598 | Thyroxine (T4) free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.949 | 29,415,200 |
-| 3014620 | Thyroxine (T4) [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.948 | 16,320 |
-| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.948 | 11,465,700 |
-| 3034207 | Triglyceride [Mass/volume] in Pleural fluid | LOINC | TRUE | mg/L | 0.947 | 17,880 |
-| 3000067 | Parathyrin.intact [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.945 | 4,824,320 |
-| 3023602 | Cholesterol in HDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.944 | 3,073,020 |
-| 3051659 | 25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.944 | 0 |
-| 3024390 | 25-hydroxyvitamin D3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.943 | 14,300 |
-| 42529255 | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | pmol/L | 0.941 | 0 |
-| 3026925 | Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.940 | 4,863,590 |
-| 3966536 | Testosterone Free [Mass/volume] in Serum or Plasma by Calculation | LOINC | TRUE | ng/L | 0.938 | 0 |
-| 3008304 | Triiodothyronine (T3) [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.938 | 8,360 |
-| 3019038 | Triglyceride [Moles/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mmol/L | 0.937 | 0 |
-| 42529188 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.937 | 0 |
-| 42529232 | Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | pmol/L | 0.934 | 0 |
-| 3033973 | Parathyrin.intact [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.934 | 2,330 |
-| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.934 | 1,614,860 |
-| 3011337 | Aldosterone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.934 | 319,330 |
-| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
-| 40758972 | Androstenediol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.933 | 0 |
-| 1469740 | 24,25-dihydroxyvitamin D3+24,25-dihydroxyvitamin D2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.931 | 0 |
-| 36660394 | Lipid and glucose panel - Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
-| 3019677 | Aldosterone [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.930 | 19,790 |
-| 44817130 | Procalcitonin [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.929 | 412,750 |
-| 1988947 | Procalcitonin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.927 | 0 |
-| 3022192 | Triglyceride [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.926 | 122,062,100 |
-| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.925 | 0 |
-| 1469723 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.925 | 0 |
-| 3019900 | Cholesterol [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.925 | 3,139,390 |
-| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
-| 648404 | Procalcitonin [Mass/volume] in Serum, Plasma or Blood by Immunoassay | LOINC | FALSE |  | 0.922 | 0 |
-| 3002278 | Androstenedione [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.921 | 62,670 |
-| 3050084 | Parathyrin [Mass/volume] in Serum or Plasma --pre dose calcium | LOINC | TRUE | ng/L | 0.921 | 0 |
-| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
-| 3037556 | Urate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.921 | 38,093,470 |
-| 3016049 | Testosterone Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.920 | 3,283,860 |
-| 42529227 | Progesterone [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.919 | 0 |
-| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.918 | 562,590 |
-| 3011825 | Androstenedione [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | nmol/L | 0.916 | 0 |
-| 646074 | 25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.915 | 0 |
-| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.913 | 2,660 |
-| 42529563 | Testosterone [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.910 | 0 |
-| 3029044 | Parathyrin.intact [Mass/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | ng/L | 0.910 | 0 |
-| 40758648 | Testosterone [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | nmol/L | 0.909 | 0 |
-| 1175563 | Parathyrin.1-84 [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.909 | 0 |
-| 3027144 | Progesterone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.905 | 1,865,960 |
-| 3052251 | Progesterone [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | nmol/L | 0.905 | 0 |
-| 649327 | Procalcitonin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.905 | 0 |
-| 3053259 | Parathyrin [Mass/volume] in Serum or Plasma --2 hours post dose calcium | LOINC | TRUE | ng/L | 0.904 | 0 |
-| 40760809 | Lipid panel with direct LDL - Serum or Plasma | LOINC | TRUE |  | 0.904 | 919,580 |
-| 3028961 | Parathyrin.intact [Mass/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | ng/L | 0.901 | 0 |
-| 3008893 | Testosterone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.901 | 6,572,560 |
-| 3031604 | Parathyrin.intact [Mass/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | ng/L | 0.901 | 0 |
-| 3010566 | Parathyrin.intact [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.901 | 116,490 |
-| 42868436 | Triglyceride [Moles/volume] in Pericardial fluid | LOINC | TRUE | mmol/L | 0.900 | 0 |
-| 3010946 | Lipid 1996 panel - Serum or Plasma | LOINC | TRUE |  | 0.899 | 483,130 |
-| 3005294 | Aldosterone [Mass/volume] in Serum or Plasma --supine | LOINC | TRUE | ng/L | 0.899 | 2,930 |
-| 3038920 | Triglyceride in VLDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.898 | 1,410 |
-| 40761952 | Parathyrin.intact [Mass/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | ng/L | 0.898 | 0 |
-| 648106 | Testosterone Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.897 | 0 |
-| 43533877 | Aldosterone-18-glucuronide [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 0.897 | 0 |
-| 43055410 | Prostate Specific Ag Free/Prostate specific Ag.total [Pure mass fraction] in Serum or Plasma | LOINC | TRUE |  | 0.896 | 0 |
-| 646156 | Thyroxine (T4) free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.895 | 0 |
-| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
-| 3007225 | Aldosterone free [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.895 | 0 |
-| 3024457 | Aldosterone [Mass/volume] in 24 hour Urine | LOINC | TRUE | ng/L | 0.893 | 1,820 |
-| 647113 | Triiodothyronine (T3) Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.893 | 0 |
-| 3021614 | Rheumatoid factor [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.893 | 3,621,630 |
-| 1175909 | Lipoprotein metabolism panel - Serum or Plasma | LOINC | TRUE |  | 0.893 | 0 |
-| 3036664 | Testosterone Free [Moles/volume] in Serum or Plasma by Radioimmunoassay (RIA) | LOINC | TRUE | pmol/L | 0.892 | 7,350 |
-| 3004541 | Aldosterone [Moles/volume] in Urine | LOINC | TRUE | pmol/L | 0.892 | 0 |
-| 42529254 | Triiodothyronine (T3) [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.892 | 0 |
-| 42868692 | Triglyceride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.892 | 54,410 |
-| 40769427 | Triglyceride [Moles/volume] in Peritoneal fluid | LOINC | TRUE | mmol/L | 0.891 | 0 |
-| 3020189 | Cholesterol in HDL 2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.891 | 9,530 |
-| 3049536 | 25-hydroxyvitamin D2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.890 | 446,260 |
-| 3030625 | Rheumatoid factor IgG [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.890 | 37,100 |
-| 3022632 | Rheumatoid factor IgM [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.890 | 53,760 |
-| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.888 | 6,720,790 |
-| 3012789 | Triglyceride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.887 | 7,410 |
-| 40758600 | Aldosterone [Moles/volume] in Serum or Plasma --1 hour post dose corticotropin | LOINC | TRUE | pmol/L | 0.887 | 0 |
-| 3028566 | Urate [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.886 | 0 |
-| 3017954 | Androsterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.886 | 0 |
-| 3016585 | Aldosterone [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.885 | 8,420 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 7,525,580 |
-| 36659751 | 24,25-dihydroxyvitamin D3+24,25-dihydroxyvitamin D2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.885 | 0 |
-| 648209 | Aldosterone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.884 | 0 |
-| 42868714 | Testosterone Free [Moles/volume] in Serum or Plasma by Detection limit <= 3.47 pmol/L | LOINC | TRUE | pmol/L | 0.884 | 0 |
-| 3020149 | 25-hydroxyvitamin D3 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.883 | 36,451,450 |
-| 3050630 | Triglyceride in HDL 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.883 | 0 |
-| 40761932 | Thyroxine (T4) free [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.882 | 0 |
-| 3027828 | Triiodothyronine (T3).reverse [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.882 | 1,580 |
-| 3005561 | Cholesterol in HDL 3 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.881 | 0 |
-| 42529233 | Thyroxine (T4) free [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.881 | 502,830 |
-| 3033031 | Aldosterone [Moles/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | pmol/L | 0.880 | 0 |
-| 42529231 | Thyroxine (T4) [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.880 | 0 |
-| 3013678 | Triglyceride [Mass/volume] in Serum or Plasma --12 hours fasting | LOINC | TRUE | mg/L | 0.879 | 4,620 |
-| 3010340 | Triiodothyronine (T3) [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.879 | 3,023,810 |
-| 42529256 | Triiodothyronine (T3) Free [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.878 | 62,250 |
-| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 1616521 | Androstenedione [Moles/volume] in Body fluid | LOINC | TRUE | nmol/L | 0.876 | 0 |
-| 3008464 | Androstenedione [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.875 | 0 |
-| 3015719 | Androstanediol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.875 | 0 |
-| 1091917 | Rheumatoid factor [Units/volume] in Specimen | LOINC | TRUE | 10*3.[iU]/L | 0.874 | 0 |
-| 37161966 | Procalcitonin mass concentration in serum | SNOMED | TRUE |  | 0.874 | 0 |
-| 3027874 | Urate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.874 | 27,490 |
-| 3026101 | Triglyceride [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.873 | 11,160 |
-| 3009024 | Chloride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.873 | 34,820 |
-| 3039084 | Triglyceride [Moles/volume] in Synovial fluid | LOINC | TRUE | mmol/L | 0.873 | 0 |
-| 43533876 | Aldosterone-18-glucuronide [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.871 | 0 |
-| 3024588 | Androstanolone [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.870 | 0 |
-| 647936 | Urate [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.870 | 0 |
-| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
-| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.869 | 33,200 |
-| 3030162 | Aldosterone [Moles/volume] in Serum or Plasma --pre or post XXX challenge | LOINC | TRUE | pmol/L | 0.868 | 0 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.867 | 4,832,210 |
-| 37168951 | Procalcitonin mass concentration in plasma | SNOMED | TRUE |  | 0.866 | 0 |
-| 3015688 | Rheumatoid factor [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.865 | 38,810 |
-| 40758961 | Cholesterol esters [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.864 | 0 |
-| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
-| 3023530 | 17-Hydroxyprogesterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.862 | 3,310 |
-| 40762329 | Prostate Specific Ag Free/Prostate specific Ag.total in Body fluid | LOINC | TRUE | % | 0.861 | 3,770 |
-| 40759253 | Cholesterol in HDL 2a [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.861 | 1,620 |
-| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
-| 3038571 | Testosterone.free+weakly bound [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.860 | 0 |
-| 3024763 | Rheumatoid factor [Units/volume] in Serum by Nephelometry | LOINC | TRUE | 10*3.[iU]/L | 0.860 | 199,410 |
-| 3030930 | Rheumatoid factor IgA [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.860 | 43,860 |
-| 3007070 | Cholesterol in HDL [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.859 | 120,196,300 |
-| 648630 | Androstenedione [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.858 | 0 |
-| 3008520 | Urate [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.858 | 1,860 |
-| 3040324 | Triglyceride in HDL 2 [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.858 | 0 |
-| 645536 | Testosterone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.858 | 0 |
-| 3027114 | Cholesterol [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.856 | 125,403,880 |
-| 3035161 | Testosterone [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.855 | 0 |
-| 40762331 | Testosterone [Moles/volume] in Body fluid | LOINC | TRUE | nmol/L | 0.855 | 0 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.854 | 4,817,960 |
-| 3005013 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.852 | 1,397,470 |
-| 40759254 | Cholesterol in HDL 2b [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.852 | 0 |
-| 649172 | Prostate Specific Ag Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.852 | 0 |
-| 40757504 | Cholesterol.non-esterified [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.851 | 0 |
-| 3040682 | Aldosterone [Molar amount] in Urine collected for unspecified duration | LOINC | TRUE | mmol | 0.850 | 0 |
-| 3034213 | Progesterone [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | g/L | 0.849 | 0 |
-| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.849 | 4,788,950 |
-| 3030028 | Progesterone [Moles/volume] in Serum or Plasma --1st specimen post XXX challenge | LOINC | TRUE | nmol/L | 0.848 | 0 |
-| 645424 | Progesterone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.848 | 0 |
-| 40761929 | Testosterone [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ug/L | 0.846 | 0 |
-| 3016102 | Rheumatoid factor IgM [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.845 | 58,790 |
-| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.845 | 0 |
-| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.845 | 78,560 |
-| 3023800 | Rheumatoid factor [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[iU]/L | 0.845 | 3,200 |
-| 3003095 | Rheumatoid factor [Units/volume] in Synovial fluid | LOINC | TRUE | 10*3.[iU]/L | 0.843 | 0 |
-| 3010774 | Pregnenolone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.842 | 0 |
-| 3001138 | Prostate Specific Ag Free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.842 | 109,040 |
-| 37173398 | Aldosterone mass concentration in 24 hr urine | SNOMED | TRUE |  | 0.842 | 0 |
-| 3022487 | Cholesterol in VLDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.842 | 28,650 |
-| 42529226 | Progesterone [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.841 | 15,450 |
-| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.841 | 534,400 |
-| 1092223 | Testosterone [Mass/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | ng/L | 0.839 | 0 |
-| 3013194 | Chloride [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.838 | 350,670 |
-| 42868678 | Cholesterol non HDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.838 | 483,670 |
-| 3001308 | Cholesterol in LDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.838 | 3,110,520 |
-| 44787075 | Cholestanol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.834 | 0 |
-| 40762328 | Prostate Specific Ag Free/Prostate specific Ag.total in Pleural fluid | LOINC | TRUE | % | 0.834 | 0 |
-| 3007733 | Chloride [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.834 | 1,267,800 |
-| 3012713 | Urate [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.833 | 0 |
-| 3010989 | Calcitonin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.830 | 111,180 |
-| 3042301 | Urate [Moles/volume] in Synovial fluid | LOINC | TRUE | umol/L | 0.828 | 0 |
-| 21491327 | Allopurinol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.828 | 0 |
-| 3023386 | Triglyceride [Mass/volume] in Peritoneal fluid | LOINC | TRUE | mg/L | 0.827 | 13,990 |
-| 646862 | Prostate specific Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.825 | 0 |
-| 3040680 | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma --pre dose triple bolus | LOINC | TRUE | pmol/L | 0.825 | 0 |
-| 40757500 | Chloride [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.821 | 6,590 |
-| 3036349 | Prostate Specific Ag Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.821 | 7,430 |
-| 3002131 | Prostate specific Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.820 | 73,930 |
-| 3965527 | Cardiovascular risk panel - Serum or Plasma | LOINC | TRUE |  | 0.815 | 0 |
-| 37170198 | Calculated free testosterone molar concentration in serum | SNOMED | TRUE |  | 0.812 | 0 |
-| 3965143 | Calprotectin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.795 | 0 |
-| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.791 | 0 |
-| 3034022 | Lactate dehydrogenase panel - Serum or Plasma | LOINC | TRUE |  | 0.790 | 871,840 |
-| 37019495 | Oxysterols panel - Serum or Plasma | LOINC | TRUE |  | 0.782 | 0 |
-| 3018840 | Calcitonin [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.774 | 0 |
-| 21494138 | Phytanate and pristanate panel - Serum or Plasma | LOINC | TRUE |  | 0.738 | 0 |
+| 3019920 | Amitriptyline [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3026926 | Nortriptyline [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 0 |
+| 3011335 | Digoxin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,379,080 |
+| 3027456 | Digoxin [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 3035510 | Gentamicin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 148,440 |
+| 3035509 | Tobramycin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 94,320 |
+| 3008575 | Glycine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 30,640 |
+| 3016724 | Homocysteine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 1,050,440 |
+| 3033923 | Metanephrine [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 1.000 | 0 |
+| 3000213 | Normetanephrine [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 1.000 | 5,830 |
+| 3009340 | Metanephrine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 11,300 |
+| 3026179 | Normetanephrine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 14,960 |
+| 3035947 | Staphylolysin Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 0 |
+| 3004955 | Tyrosine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 155,310 |
+| 3005715 | Vancomycin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 2,198,530 |
+| 3045519 | Venlafaxine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
+| 37021200 | Orexin-A [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.992 | 0 |
+| 3012403 | Metanephrines [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 0.979 | 0 |
+| 3012602 | Metanephrines [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.979 | 13,150 |
+| 3021236 | Streptolysin O Ab [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.978 | 227,730 |
+| 43055127 | Homocyst(e)ine [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | umol/L | 0.968 | 0 |
+| 3009588 | Normetanephrine [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.966 | 0 |
+| 3026576 | Metanephrine [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.963 | 0 |
+| 1988934 | Metanephrine Free [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.960 | 0 |
+| 3042027 | Normetanephrine Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.953 | 21,900 |
+| 3032155 | Metanephrine Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.947 | 4,520 |
+| 3019965 | Metanephrine [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.945 | 67,930 |
+| 42869546 | Metanephrines [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.944 | 0 |
+| 3022165 | Nortrimipramine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.943 | 0 |
+| 3035015 | Normetanephrine [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.941 | 78,140 |
+| 3013965 | Amitriptyline+Nortriptyline [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.940 | 0 |
+| 3016728 | Homocystine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.939 | 37,650 |
+| 3004124 | Glycine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.938 | 2,830 |
+| 3007061 | Streptolysin O Ab [Units/volume] in Serum by Latex agglutination | LOINC | TRUE | 10*3.[iU]/L | 0.938 | 5,000 |
+| 3037481 | Tyrosine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.937 | 0 |
+| 3010935 | Vancomycin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.936 | 0 |
+| 3015200 | Metanephrine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.936 | 58,940 |
+| 3007857 | Nortriptyline [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.935 | 63,310 |
+| 3006638 | Tobramycin [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.933 | 42,180 |
+| 3020071 | Venlafaxine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.933 | 1,100 |
+| 3052891 | Venlafaxine+O-desmethylvenlafaxine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.933 | 0 |
+| 3017597 | Amitriptyline [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.932 | 40,440 |
+| 3029979 | Tobramycin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.932 | 3,310 |
+| 3015128 | Streptolysin O Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[iU]/L | 0.931 | 7,480 |
+| 3003499 | Tyrosine [Units/volume] in Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
+| 3016851 | Normetanephrine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.927 | 71,820 |
+| 3006636 | Metanephrines [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.926 | 57,830 |
+| 3007288 | Digitoxin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.925 | 5,150 |
+| 3046268 | Streptolysin O Ab [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.924 | 106,530 |
+| 46236184 | Clostridium perfringens [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.923 | 0 |
+| 3015737 | Metanephrines [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.923 | 40,600 |
+| 3018920 | Vancomycin [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.923 | 3,716,970 |
+| 3053140 | Gentamicin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.923 | 1,030 |
+| 3011985 | Renin [Units/volume] in Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.922 | 12,690 |
+| 3045191 | Normetanephrine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.922 | 0 |
+| 3037585 | Homocysteine [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.921 | 101,550 |
+| 3012563 | Digitoxin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.921 | 0 |
+| 37021550 | Renin [Units/volume] in Plasma --upright | LOINC | TRUE | 10*-3.[iU]/L | 0.921 | 0 |
+| 3048833 | Staphylolysin Ab [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.921 | 0 |
+| 3016254 | Gentamicin [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.920 | 156,370 |
+| 3000140 | Tyrosine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.920 | 0 |
+| 3003700 | Normetanephrine [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.920 | 36,310 |
+| 3044327 | Metanephrine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.919 | 0 |
+| 40763392 | Venlafaxine [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.916 | 0 |
+| 3013748 | Metanephrine [Mass/volume] in 24 hour Urine | LOINC | TRUE | ug/L | 0.915 | 7,970 |
+| 37019676 | Renin [Units/volume] in Plasma --supine | LOINC | TRUE | [iU]/L | 0.915 | 0 |
+| 21494221 | Tobramycin free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.914 | 0 |
+| 3005886 | Vancomycin Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.913 | 0 |
+| 40763379 | Nortriptyline [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.910 | 0 |
+| 3004090 | Tobramycin [Mass/volume] in Serum or Plasma --peak | LOINC | TRUE | mg/L | 0.910 | 25,660 |
+| 3005218 | Tyrosine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.908 | 0 |
+| 42529211 | Digoxin [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.907 | 0 |
+| 3046603 | Metanephrine Free [Mass/time] in 24 hour Urine | LOINC | TRUE | ug/(24.h) | 0.907 | 0 |
+| 3020123 | Porphyrins [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.906 | 0 |
+| 40763338 | Amitriptyline [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.906 | 0 |
+| 42529210 | Digoxin [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.905 | 11,150 |
+| 647790 | Streptolysin O Ab [Measurement] in Serum | LOINC | FALSE |  | 0.905 | 0 |
+| 3011461 | Vancomycin [Mass/volume] in Serum or Plasma --peak | LOINC | TRUE | mg/L | 0.904 | 138,710 |
+| 3009917 | Gentamicin [Mass/volume] in Serum or Plasma --peak | LOINC | TRUE | mg/L | 0.903 | 117,040 |
+| 3021531 | Metanephrines [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.903 | 0 |
+| 3028050 | Streptolysin O Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.902 | 164,160 |
+| 1616334 | Vancomycin [Mass/volume] in Serum or Plasma --2 hours post dose | LOINC | TRUE | mg/L | 0.901 | 0 |
+| 21494226 | Gentamicin free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.901 | 0 |
+| 3037525 | Digoxin Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.901 | 0 |
+| 3005831 | Streptolysin O Ab [Units/volume] in Synovial fluid | LOINC | TRUE | 10*3.[iU]/L | 0.900 | 0 |
+| 3045127 | Homocystine Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.899 | 0 |
+| 647719 | Tyrosine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.898 | 0 |
+| 3044151 | Nortriptyline [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.894 | 0 |
+| 3017019 | Digoxin Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.893 | 11,620 |
+| 3035373 | Porphyrins [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.892 | 5,610 |
+| 40763037 | Venlafaxine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.891 | 0 |
+| 648951 | Digoxin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.890 | 0 |
+| 3024694 | Glycine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.889 | 0 |
+| 3030699 | Amitriptyline [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.889 | 0 |
+| 3004204 | Tyrosine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.889 | 0 |
+| 36303984 | Clostridium botulinum [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.888 | 0 |
+| 3051055 | Staphylolysin Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.887 | 0 |
+| 40762471 | Tobramycin [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.886 | 0 |
+| 3045688 | Homocysteine cysteine disulfide [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.885 | 1,680 |
+| 3052796 | Metanephrine Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.885 | 80,110 |
+| 3013566 | Clostridioides difficile [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.884 | 60,350 |
+| 3003099 | Streptolysin O Ab [Units/volume] in Serum --1st specimen | LOINC | TRUE | 10*3.[iU]/L | 0.884 | 0 |
+| 40765581 | Venlafaxine+O-desmethylvenlafaxine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.884 | 0 |
+| 3010661 | Tobramycin [Mass/volume] in Serum or Plasma --trough post extended interval dosing | LOINC | TRUE | mg/L | 0.883 | 0 |
+| 44816815 | Nortriptyline [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.882 | 0 |
+| 3008225 | Digoxin [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.882 | 0 |
+| 21490950 | Glycylproline [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.882 | 0 |
+| 37208602 | Digoxin mass concentration in serum | SNOMED | TRUE |  | 0.882 | 0 |
+| 40760574 | Normetanephrine Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.881 | 34,470 |
+| 3036958 | Tyrosine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.880 | 0 |
+| 37208857 | Tobramycin mass concentration in serum | SNOMED | TRUE |  | 0.880 | 0 |
+| 3017821 | Norclomipramine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.880 | 0 |
+| 37208766 | Gentamicin mass concentration in serum | SNOMED | TRUE |  | 0.878 | 0 |
+| 3013664 | Amitriptyline [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.878 | 0 |
+| 21494336 | Glycyl-4-hydroxyproline [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.877 | 0 |
+| 3048480 | O-desmethylvenlafaxine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.877 | 0 |
+| 3036152 | Amikacin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.876 | 28,680 |
+| 3026177 | Porphyrins [Presence] in Body fluid | LOINC | TRUE |  | 0.875 | 0 |
+| 3003701 | Tobramycin [Moles/volume] in Serum or Plasma --trough | LOINC | TRUE | umol/L | 0.875 | 0 |
+| 3016596 | Glycine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.874 | 5,560 |
+| 3052820 | Kanamycin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.874 | 0 |
+| 40758998 | Homocysteine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.874 | 8,990 |
+| 3015881 | Streptolysin O Ab [Units/volume] in Serum --2nd specimen | LOINC | TRUE | 10*3.[iU]/L | 0.873 | 0 |
+| 3008915 | Nortrimipramine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.873 | 0 |
+| 3004739 | Amitriptyline+Nortriptyline [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.871 | 32,020 |
+| 3039257 | Vancomycin [Moles/volume] in Serum or Plasma --trough | LOINC | TRUE | umol/L | 0.871 | 3,100 |
+| 649462 | Venlafaxine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.869 | 0 |
+| 3026429 | Gentamicin [Mass/volume] in Serum or Plasma --trough post extended interval dosing | LOINC | TRUE | mg/L | 0.869 | 0 |
+| 3012844 | Porphyrins [Presence] in Urine | LOINC | TRUE |  | 0.869 | 1,130 |
+| 37151752 | Vancomycin mass concentration in serum | SNOMED | TRUE |  | 0.868 | 0 |
+| 647513 | Nortriptyline [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.868 | 0 |
+| 647726 | Homocysteine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.867 | 0 |
+| 40762472 | Vancomycin [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.867 | 0 |
+| 3002733 | Renin [Enzymatic activity/volume] in Plasma --baseline | LOINC | TRUE | ng/mL/h | 0.867 | 7,830 |
+| 3004196 | Glycine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.867 | 0 |
+| 3021066 | Homocystine [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.867 | 18,380 |
+| 3037310 | Renin [Mass/volume] in Plasma | LOINC | TRUE | ng/L | 0.866 | 36,120 |
+| 3049149 | Renin [Mass/volume] in Plasma --upright | LOINC | TRUE | ng/L | 0.866 | 0 |
+| 37208601 | Digoxin mass concentration in plasma | SNOMED | TRUE |  | 0.866 | 0 |
+| 3020932 | Tyrosine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.866 | 0 |
+| 37173645 | Tyrosine molar concentration in serum | SNOMED | TRUE |  | 0.865 | 0 |
+| 3017622 | Homocysteine [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.865 | 1,160 |
+| 3001620 | Renin [Enzymatic activity/volume] in Plasma --supine | LOINC | TRUE | ng/mL/h | 0.865 | 2,660 |
+| 3025262 | Renin [Mass/volume] in Plasma --supine | LOINC | TRUE | ng/L | 0.864 | 0 |
+| 3024848 | Renin [Enzymatic activity/volume] in Plasma --upright | LOINC | TRUE | ng/mL/h | 0.862 | 5,450 |
+| 646244 | Amitriptyline [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.862 | 0 |
+| 46236032 | Amitriptyline+Nortriptyline [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.862 | 0 |
+| 3016906 | Vancomycin [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.862 | 0 |
+| 3030326 | Porphyrins [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.861 | 1,360 |
+| 3044175 | Glycerol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.859 | 0 |
+| 21491067 | Suberylglycine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.859 | 0 |
+| 21491068 | Vanilloylglycine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.859 | 0 |
+| 37173155 | Orexin mass concentration in CSF | SNOMED | TRUE |  | 0.857 | 0 |
+| 3018337 | Streptolysin O Ab [Presence] in Serum | LOINC | TRUE |  | 0.853 | 4,380 |
+| 3017550 | Digoxin>12 hours post dose [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.852 | 3,690 |
+| 40763038 | Venlafaxine [Moles/volume] in Gastric fluid | LOINC | TRUE | nmol/L | 0.851 | 0 |
+| 3052988 | Porphyrins [Interpretation] in Serum or Plasma Narrative | LOINC | TRUE |  | 0.849 | 1,210 |
+| 3008309 | Venlafaxine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.849 | 0 |
+| 3007808 | Renin [Enzymatic activity/volume] in Plasma | LOINC | TRUE | ng/mL/h | 0.848 | 267,720 |
+| 43055128 | Homocyst(e)ine [Moles/volume] in Serum or Plasma --6 hours post dose methionine | LOINC | TRUE | umol/L | 0.846 | 0 |
+| 1761492 | Campylobacter sp [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.844 | 0 |
+| 3012867 | Porphyrins [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.835 | 0 |
+| 3037275 | Staphylococcus aureus Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.834 | 0 |
+| 3006284 | Serpulina hyodysenteria [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.831 | 0 |
+| 36304847 | Helicobacter pylori [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.826 | 0 |
+| 3042033 | Yersinia sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.826 | 0 |
+| 40761953 | Homocyst(e)ine [Moles/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | umol/L | 0.825 | 0 |
+| 3035602 | Porphyrins [Presence] in Stool | LOINC | TRUE |  | 0.820 | 0 |
+| 3010991 | Clostridioides difficile [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.818 | 0 |
+| 3023207 | Escherichia coli O157:H7 [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.818 | 29,610 |
+| 3049189 | Streptococcus sp exoenzyme Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.815 | 0 |
+| 648917 | Porphyrins [Measurement] in Urine | LOINC | FALSE |  | 0.813 | 0 |
+| 3027190 | Salmonella enteritidis [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.812 | 0 |
+| 1091758 | Aeromonas sp [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.809 | 0 |
+| 3008019 | Hyaluronidase Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.799 | 0 |
+| 1260070 | Yersinia enterocolitica biotype [Presence] in Stool | LOINC | TRUE |  | 0.798 | 0 |
+| 40761826 | Porphyrin fractions panel [Mass/volume] - Serum or Plasma | LOINC | TRUE |  | 0.797 | 0 |
+| 3040917 | Yersinia enterocolitica Ab [Presence] in Serum | LOINC | TRUE |  | 0.793 | 0 |
+| 3013495 | Streptokinase Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.788 | 0 |
+| 1259933 | Yersinia enterocolitica O:9 Ab [Presence] in Stool | LOINC | TRUE |  | 0.786 | 0 |
+| 1260126 | Yersinia enterocolitica O:5 Ab [Presence] in Stool | LOINC | TRUE |  | 0.785 | 0 |
+| 3037140 | Angiotensin II [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.785 | 0 |
+| 1091817 | Yersinia enterocolitica DNA [Presence] in Specimen | LOINC | TRUE |  | 0.780 | 0 |
+| 3041603 | Yersinia enterocolitica IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.780 | 0 |
+| 3039012 | Yersinia enterocolitica O:5 Ab [Presence] in Serum | LOINC | TRUE |  | 0.777 | 0 |
+| 4097887 | Digoxin blood measurement | SNOMED | TRUE |  | 0.776 | 5,520 |
+| 1259875 | Yersinia pseudotuberculosis 1 Ab [Presence] in Stool | LOINC | TRUE |  | 0.773 | 0 |
+| 3038842 | Yersinia enterocolitica O:9 Ab [Presence] in Serum | LOINC | TRUE |  | 0.773 | 0 |
+| 4104254 | Digoxin measurement | SNOMED | TRUE |  | 0.770 | 500,430 |
+| 3047151 | Cortisol [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ug/L | 0.770 | 0 |
+| 3033038 | Melatonin [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.757 | 0 |
+| 3042810 | Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.750 | 0 |
+| 3033166 | Substance P [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.746 | 0 |
+| 3027043 | Ornithine [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.744 | 0 |
+| 4275194 | Digoxin level - finding | SNOMED | TRUE |  | 0.742 | 0 |
+| 40758334 | Vasoactive intestinal peptide [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.738 | 0 |
+| 42868555 | Amyloid beta 40 peptide [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | ng/L | 0.736 | 0 |
+| 3016332 | Digitoxin [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.718 | 0 |
+| 4250652 | Digitoxin measurement | SNOMED | TRUE |  | 0.712 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4139 | d-vitamiini-25-oh,plasmasta | nmol/l | nmol/l | 694 | 485 | 100% | name+unit+values | 0 | [45, 53, 59, 65, 70, 76, 82, 92, 105] |  | N[592];A[102] |  |  |  |  |  | 25-hydroxyvitamin D3+25-hydroxyvitamin D2 [Moles/volume] in Serum or Plasma |
-| 4140 | du-aldos | nmol | nmol | 1171 | 1019 | 81% | name+unit+values | 1.2 | [10.3, 16, 20, 25, 31, 37, 43, 54, 75] | AF[2.1,40] AM[,40] | N[155];A[263];H[116] |  | dU-Aldosteroni |  | 24-hour urine |  | Aldosterone [Moles/time] in 24 hour Urine |
-| 4141 | fp-aldos | pmol/l | pmol/l | 829 | 686 | 91% | name+unit+values | 0.12 | [100, 179, 233, 290, 346, 411, 483, 599, 839] | AF[60,980] AM[60,980] | N[85];A[53];H[27] |  | fP-Aldosteroni |  | Fasting plasma |  | Aldosterone [Moles/volume] in Serum or Plasma --fasting |
-| 4142 | fp-trigly | mmol/l | mmol/l | 1397666 | 350744 | 99% | name+unit+values | 0 | [0.7, 0.83, 0.96, 1.1, 1.21, 1.4, 1.6, 1.9, 2.42] | AF[0.45,1.7] AM[0.45,1.7] MF[0.3,1.7] MM[0.31,1.7] | N[257025];A[158847];AA[14];L[107];H[76611] |  | fP-Triglyseridit |  | Fasting plasma |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
-| 4143 | fp-trigly |  |  | 19123 | 15715 | 1% | name | 100 |  | AF[,1.7] AM[,1.7] | N[653];A[811];H[9] | ABOVE <1% | fP-Triglyseridit |  | Fasting plasma |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
-| 4144 | fp-triglyseridit | mmol/l | mmol/l | 27146 | 17082 | 99% | name+unit+values | 0 | [0.69, 0.83, 0.95, 1.08, 1.21, 1.36, 1.55, 1.82, 2.3] | AF[,1.7] AM[,1.7] | N[2609];A[5590];H[837] |  |  |  | Fasting plasma |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
-| 4145 | fp-triglyseriditplasmasta | mmol/l | mmol/l | 1454 | 751 | 100% | name+unit+values | 0 | [0.5, 0.61, 0.72, 0.8, 0.98, 1.1, 1.3, 1.55, 2.07] |  | N[1237];A[217] |  |  |  | Fasting plasma |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
-| 4146 | fs-trigly | mmol/l | mmol/l | 283728 | 117110 | 100% | name+unit+values | 0 | [0.69, 0.83, 0.97, 1.1, 1.26, 1.43, 1.66, 1.99, 2.55] | AF[,2] AM[,2] MF[,1.7] MM[,2] | N[62431];A[3709];H[59326] |  | fS-Triglyseridit |  | Fasting serum |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
-| 4147 | fs-trigly |  |  | 829 | 719 | 0% | name | 100 |  | AF[,2] AM[,2] | N[61];H[11] | ABOVE 13% | fS-Triglyseridit |  | Fasting serum |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
-| 4148 | fs-triglyseridit | mmol/l | mmol/l | 3446 | 2497 | 99% | name+unit+values | 0.03 | [0.66, 0.79, 0.9, 1, 1.16, 1.3, 1.5, 1.8, 2.32] | AF[0,1.7] AM[0,1.7] | N[2756];A[673] |  |  |  | Fasting serum |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
-| 4149 | kalium,plasmasta | mmol/l | mmol/l | 782 | 327 | 90% | name+unit+values | 0 | [3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.4, 4.6] | AF[3.5,4.8] | N[714];A[54] |  |  |  |  |  | Potassium [Moles/volume] in Serum or Plasma |
-| 4150 | kloridi,plasma | mmol/l | mmol/l | 8344 | 4131 | 95% | name+unit+values | 0 | [95, 99, 101, 103, 104, 106, 107, 108, 110] | AF[96,111] AM[96,111] MF[96,111] MM[96,111] | N[544];A[1297];L[31];H[47] |  |  |  |  |  | Chloride [Moles/volume] in Serum or Plasma |
-| 4151 | kolesteroli,highdensitylipoprotein,plasmasta,paastotilassa(fp-kol-hdl) | mmol/l | mmol/l | 3523 | 2434 | 100% | name+unit+values | 0 | [1.02, 1.18, 1.31, 1.44, 1.58, 1.72, 1.85, 2.03, 2.28] | AF[1.2,2.7] AM[1,2.1] | N[3104];A[419] |  |  |  |  |  | Cholesterol in HDL [Moles/volume] in Serum or Plasma --fasting |
-| 4152 | kolesteroli,plasmasta,paastotilassa(fp-kol) | mmol/l | mmol/l | 3522 | 2434 | 100% | name+unit+values | 0 | [4.2, 4.5, 4.8, 5.1, 5.3, 5.6, 5.9, 6.2, 6.7] | AF[0,5] AM[0,5] | N[1343];A[2179] |  |  |  |  |  | Cholesterol [Moles/volume] in Serum or Plasma --fasting |
-| 4153 | lipidit,paasto |  |  | 1810 | 1169 | 100% | name | 100 |  |  | N[30] |  |  |  |  |  | Lipid panel - Serum or Plasma --fasting |
-| 4154 | lipidit,plasma |  |  | 17803 | 8642 | 100% | name | 100 |  |  | N[1278] |  |  |  |  |  | Lipid panel - Serum or Plasma |
-| 4155 | p-aldos | pmol/l | pmol/l | 983 | 793 | 93% | name+unit+values | 0 | [87, 146, 189, 236, 289, 348, 418, 543, 781] | AF[60,980] AM[60,980] | N[90];A[98] |  | P -Aldosteroni |  | Plasma |  | Aldosterone [Moles/volume] in Serum or Plasma |
-| 4156 | p-t3-v | pmol/l | pmol/l | 87185 | 23356 | 99% | name+unit+values | 0.04 | [3.5, 3.8, 4.1, 4.3, 4.6, 4.8, 5.1, 5.5, 6.2] | AF[3.1,6.8] AM[3.1,6.8] MF[2.6,6] MM[2.6,6] | N[21329];A[7221];L[575];H[2877] |  | P -Trijodityroniini, vapaa |  | Plasma | Free or unconjugated | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma |
-| 4157 | p-t3-v |  |  | 1023 | 798 | 1% | name | 100 |  | AF[2.6,6.3] AM[2.6,6.3] | A[198];L[70];H[45] | ABOVE 6%, BELOW 24% | P -Trijodityroniini, vapaa |  | Plasma | Free or unconjugated | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma |
-| 4158 | p-t4-v | pmol/l | pmol/l | 1186699 | 282178 | 98% | name+unit+values | 0.01 | [12, 13, 14, 14.7, 15.3, 16, 17, 18, 19.6] | AF[11,22] AM[11,22] MF[11,21] MM[11,21] | N[343489];A[56460];AA[9];L[8558];LL[26];H[10561];HH[285] |  | P -Tyroksiini, vapaa |  | Plasma | Free or unconjugated | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 4159 | p-t4-v |  |  | 21077 | 13804 | 2% | name | 100 |  | AF[10.2,21] AM[10.2,21] MF[10.2,21] | N[733];A[714];L[120];LL[100];H[16] | ABOVE <1%, BELOW 2% | P -Tyroksiini, vapaa |  | Plasma | Free or unconjugated | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 4160 | p-trigly | mmol/l | mmol/l | 346901 | 159543 | 99% | name+unit+values | 0 | [0.7, 0.85, 0.98, 1.1, 1.24, 1.4, 1.62, 1.92, 2.48] | AF[,2] AM[,2] MF[0.3,1.9] MM[0.3,1.9] | N[150212];A[30149];H[30236];I[10] |  | P -Triglyseridit |  | Plasma |  | Triglyceride [Moles/volume] in Serum or Plasma |
-| 4161 | p-trigly |  |  | 2786 | 2475 | 1% | name | 100 |  | AF[0.45,2] AM[,2] | N[30];A[13] | ABOVE <1% | P -Triglyseridit |  | Plasma |  | Triglyceride [Moles/volume] in Serum or Plasma |
-| 4162 | p-triglyseridit | mmol/l | mmol/l | 5904 | 4579 | 100% | name+unit+values | 0 | [0.73, 0.87, 0.99, 1.12, 1.25, 1.42, 1.63, 1.91, 2.43] | AF[,2] AM[,2] | N[916];A[883];H[122] |  |  |  | Plasma |  | Triglyceride [Moles/volume] in Serum or Plasma |
-| 4163 | p-trijodityroniini,vapaa | pmol/l | pmol/l | 887 | 465 | 92% | name+unit+values | 0 | [3.6, 3.9, 4.2, 4.4, 4.6, 4.7, 4.9, 5.2, 5.6] | AF[3.1,6.8] AM[3.1,6.8] | N[374];A[44];L[8];H[7] |  |  |  | Plasma |  | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma |
-| 4164 | p-trijodityroniini,vapaa,plasmasta | pmol/l | pmol/l | 685 | 296 | 100% | name+unit+values | 0 | [3.8, 4.2, 4.4, 4.6, 4.8, 5, 5.2, 5.5, 6.3] | AF[2.6,6] | N[29];A[67] |  |  |  | Plasma |  | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma |
-| 4165 | p-tyroksiini,vapaa | pmol/l | pmol/l | 43759 | 25054 | 100% | name+unit+values | 0 | [12.8, 14, 14.6, 15.1, 16, 16.7, 17.4, 18.3, 20] | AF[11,22] AM[11,22] MF[11,23] | N[20876];A[1664];L[230];H[393] |  |  |  | Plasma |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 4166 | parathormoni,plasmasta,paastotilassa | ng/l | ng/l | 2184 | 851 | 99% | name+unit+values | 0 | [45, 62, 82, 102, 126, 158, 207, 298, 469] | AF[15,70] AM[15,70] | A[1560];H[90] |  |  |  |  |  | Parathyrin.intact [Mass/volume] in Serum or Plasma --fasting |
-| 4167 | pf-trigly | mmol/l | mmol/l | 598 | 481 | 65% | name+unit+values | 0.67 | [0.16, 0.2, 0.24, 0.28, 0.31, 0.4, 0.46, 0.6, 1.83] |  | N[6];A[15] |  | Pf-Triglyseridit |  | Pleural fluid |  | Triglyceride [Moles/volume] in Pleural fluid |
-| 4168 | prokalsitoniini,plasmasta | ug/l | ug/l | 836 | 447 | 100% | name+unit+values | 0 | [0.05, 0.09, 0.15, 0.26, 0.48, 0.89, 1.61, 3.95, 13.8] |  |  |  |  |  |  |  | Procalcitonin [Mass/volume] in Serum or Plasma |
-| 4169 | psa-vapaa/totaali-suhde,plasmasta | % | % | 1486 | 617 | 23% | name+unit+values | 0 | [8, 11, 14, 16, 18, 21, 25, 30, 40] | AM[15,] | A[512] |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 4170 | psa-vapaa/totaali-suhde,plasmasta |  |  | 5117 | 1717 | 77% | name | 100 |  |  |  |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 4171 | reumafaktori,seerumista,paastotilassa␤ |  |  | 579 | 529 | 84% | name | 100 |  |  |  |  |  |  |  |  | Rheumatoid factor [Units/volume] in Serum --fasting |
-| 4172 | s-adioni | nmol/l | nmol/l | 1321 | 857 | 93% | name+unit+values | 0.38 | [0.9, 1.9, 2.8, 3.7, 4.7, 5.7, 6.8, 8.3, 11] | AF[0.3,10.3] | N[240];A[138];L[9];H[91] |  | S -Androstendioni |  | Serum |  | Androstenedione [Moles/volume] in Serum or Plasma |
-| 4173 | s-aldos | pmol/l | pmol/l | 5875 | 4547 | 81% | name+unit+values | 0.78 | [83, 118, 155, 198, 242, 298, 368, 467, 681] | AF[0,520] AM[0,520] MF[0,520] MM[0,520] | N[1512];A[325];H[385] |  | S -Aldosteroni |  | Serum |  | Aldosterone [Moles/volume] in Serum or Plasma |
-| 4174 | s-aldos |  |  | 1378 | 1143 | 19% | name+values | 72.79 | [93, 129, 170, 215, 272, 341, 443, 556, 862] | AF[0,520] AM[0,520] MF[,520] | N[403];A[28];H[25] | BELOW 68% | S -Aldosteroni |  | Serum |  | Aldosterone [Moles/volume] in Serum or Plasma |
-| 4175 | s-aldos-p | pmol/l | pmol/l | 824 | 707 | 71% | name+unit+values | 0 | [78, 113, 152, 192, 235, 291, 365, 472, 643] | AF[,520] AM[,520] | N[7];A[126];H[14] |  | S -Aldosteroni, pysty |  | Serum | Upright (standing) | Aldosterone [Moles/volume] in Serum or Plasma --upright |
-| 4176 | s-prog | nmol/l | nmol/l | 4601 | 3131 | 91% | name+unit+values | 0 | [1.4, 8.1, 20.3, 27.7, 35, 41.3, 49.7, 61.4, 82.8] |  | N[861];A[35] |  | S -Progesteroni |  | Serum |  | Progesterone [Moles/volume] in Serum or Plasma |
-| 4177 | s-t3-v | pmol/l | pmol/l | 20430 | 8986 | 92% | name+unit+values | 0 | [3.7, 4, 4.3, 4.5, 4.7, 4.9, 5.1, 5.4, 6] | AF[3.5,6.5] AM[3.5,6.5] MF[3.2,6.5] | N[4448];A[1410];L[151];H[513] |  | S -Trijodityroniini, vapaa |  | Serum | Free or unconjugated | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma |
-| 4178 | s-t3-v |  |  | 1716 | 1016 | 8% | name+values | 53.9 | [3.5, 3.8, 4.1, 4.3, 4.5, 4.7, 4.9, 5.2, 6] | AF[3.2,6.5] AM[3.2,6.5] | N[24];A[199];L[28];H[39] | ABOVE 2%, BELOW <1% | S -Trijodityroniini, vapaa |  | Serum | Free or unconjugated | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma |
-| 4179 | s-t3-vdi | pmol/l | pmol/l | 576 | 492 | 80% | name+unit+values | 0 | [4.1, 4.5, 4.8, 5, 5.3, 5.5, 5.8, 6.2, 6.9] | AF[3.5,7.5] AM[3.5,7.5] | N[162];A[37];L[7];H[19] |  | S -Trijodityroniini, vapaa, dialyysimenetelmä |  | Serum |  | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma by Dialysis |
-| 4180 | s-t4-v | pmol/l | pmol/l | 273104 | 125040 | 96% | name+unit+values | 0 | [11, 12, 12.8, 13, 14, 14.36, 15, 16, 17.4] | AF[10,21] AM[10,21] MF[10,21] MM[10,21] | N[84633];A[1728];L[2965];H[3362] |  | S -Tyroksiini, vapaa |  | Serum | Free or unconjugated | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 4181 | s-t4-v |  |  | 11016 | 8414 | 4% | name | 100 |  | AF[9,19] AM[9,19] | N[8208];A[23];L[79] | BELOW <1% | S -Tyroksiini, vapaa |  | Serum | Free or unconjugated | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 4182 | s-t4-vdi | pmol/l | pmol/l | 1969 | 1406 | 82% | name+unit+values | 0.2 | [9.7, 11, 12, 14, 15, 16, 17, 18, 21] | AF[8,21] AM[8,21] | N[231];A[134];L[8];H[38] |  | S -Tyroksiini, vapaa, dialyysimenetelmä |  | Serum |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Dialysis |
-| 4183 | s-testo | nmol/l | nmol/l | 96487 | 41948 | 93% | name+unit+values | 0.02 | [1.8, 6.8, 9.1, 11, 13, 14.9, 17, 20, 24.7] | AF[0.4,2] AM[10,38] MF[0.4,2] MM[10,38] | N[26050];A[16355];L[11107];H[1829] |  | S -Testosteroni |  | Serum |  | Testosterone [Moles/volume] in Serum or Plasma |
-| 4184 | s-testo |  |  | 6963 | 4275 | 7% | name | 100 |  | AF[0.4,2] AM[10,38] | N[326];A[1916];L[2091];H[102] | ABOVE 4%, BELOW 59% | S -Testosteroni |  | Serum |  | Testosterone [Moles/volume] in Serum or Plasma |
-| 4185 | s-testo-v | pmol/l | pmol/l | 1396 | 1083 | 75% | name+unit+values | 0 | [12, 20.1, 25.3, 29.5, 34.3, 41.8, 56.2, 121, 214] | AF[2.9,11.8] AM[24.3,104] | N[93];A[253];L[91];H[74] |  | S -Testosteroni, vapaa |  | Serum | Free or unconjugated | Testosterone Free [Moles/volume] in Serum or Plasma |
-| 4186 | s-testosteroni | nmol/l | nmol/l | 1119 | 730 | 97% | name+unit+values | 0.18 | [4.7, 7.2, 9.1, 11, 13, 14.7, 17, 20, 24] | AF[0.4,2] AM[10,38] | N[609];A[200];L[141];H[13] |  |  |  | Serum |  | Testosterone [Moles/volume] in Serum or Plasma |
-| 4187 | s-testosteroni,vapaa,laskettu | pmol/l | pmol/l | 3508 | 2575 | 97% | name+unit+values | 0 | [127, 162, 184, 205, 225, 245, 271, 300, 361] | AF[9,30] AM[220,800] | N[1931];A[165];L[1265];H[19] |  |  |  | Serum |  | Testosterone Free [Moles/volume] in Serum or Plasma by calculation |
-| 4188 | s-testosteroni,vapaa,laskettuimmunok | pmol/l | pmol/l | 1557 | 1370 | 99% | name+unit+values | 0 | [133, 165, 186, 202, 219, 237, 260, 293, 340] | AF[9,30] AM[220,800] | N[794];L[755];H[8] |  |  |  | Serum |  | Testosterone Free [Moles/volume] in Serum or Plasma by calculation |
-| 4189 | s-testovl | pmol/l | pmol/l | 16124 | 9269 | 87% | name+unit+values | 0.09 | [81, 128, 153, 174, 196, 219, 246, 284, 364] | AF[9,30] AM[155,800] | N[2537];A[2255];L[3081];H[164] |  | S -Testosteroni, vapaa, laskettu |  | Serum |  | Testosterone Free [Moles/volume] in Serum or Plasma by calculation |
-| 4190 | s-testovl |  |  | 2320 | 1476 | 13% | name+values | 66.47 | [80, 126, 152, 175, 193, 215, 239, 278, 354] | AF[9,30] AM[155,800] | N[529];A[191];L[149];H[32] | ABOVE 2%, BELOW 1% | S -Testosteroni, vapaa, laskettu |  | Serum |  | Testosterone Free [Moles/volume] in Serum or Plasma by calculation |
-| 4191 | s-trigly | mmol/l | mmol/l | 50745 | 40506 | 100% | name+unit+values | 0 | [0.7, 0.8, 0.92, 1.08, 1.2, 1.4, 1.6, 1.9, 2.4] | AF[,2] AM[,2] | N[40336];A[153];H[8415];I[6] |  | S -Triglyseridit |  | Serum |  | Triglyceride [Moles/volume] in Serum or Plasma |
-| 4192 | s-tyroksiini,vapaa | pmol/l | pmol/l | 697 | 522 | 99% | name+unit+values | 0.14 | [12, 12.9, 13.55, 14, 14.66, 15.34, 15.93, 16.9, 18.3] | AF[10,21] AM[10,21] | N[674] |  |  |  | Serum |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 4193 | testosteroni,vapaalask | pmol/l | pmol/l | 1066 | 805 | 99% | name+unit+values | 0 | [117, 155, 178, 200, 223, 246, 271, 319, 407] | AM[155,800] | N[880];L[161];H[25] |  |  |  |  |  | Testosterone Free [Moles/volume] in Serum or Plasma by calculation |
-| 4194 | testosteroni,vapaalaskettu | pmol/l | pmol/l | 586 | 339 | 85% | name+unit+values | 0 | [112, 153, 180, 205, 229, 259, 292, 351, 449] | AF[9,30] AM[155,800] | N[387];A[175] |  |  |  |  |  | Testosterone Free [Moles/volume] in Serum or Plasma by calculation |
-| 4195 | triglyseridit | mmol/l | mmol/l | 26561 | 20123 | 99% | name+unit+values | 0 | [0.7, 0.82, 0.93, 1.06, 1.19, 1.33, 1.52, 1.8, 2.29] | AF[,1.7] AM[,1.7] | N[10028];A[1400];H[2393] |  |  |  |  |  | Triglyceride [Moles/volume] in Serum or Plasma |
-| 4196 | triglyseridit(trigly)/lipidit | mmol/l | mmol/l | 2759 | 1792 | 99% | name+unit+values | 0 | [0.66, 0.78, 0.91, 1.06, 1.2, 1.37, 1.61, 1.91, 2.51] | AF[,1.7] AM[,1.7] | N[2005];A[754] |  |  |  |  |  | Triglyceride [Moles/volume] in Serum or Plasma |
-| 4197 | triglyseridit(trigly)/lipiditosatutkimus | mmol/l | mmol/l | 1185 | 892 | 100% | name+unit+values | 0 | [0.68, 0.81, 0.94, 1.07, 1.22, 1.39, 1.59, 1.93, 2.5] |  | N[873];A[312] |  |  |  |  |  | Triglyceride [Moles/volume] in Serum or Plasma |
-| 4198 | triglyseridit,plasmasta | mmol/l | mmol/l | 1039 | 843 | 99% | name+unit+values | 0 | [0.65, 0.76, 0.87, 1, 1.12, 1.26, 1.44, 1.65, 2.05] | AF[,2] AM[,2] | N[882];A[113] |  |  |  |  |  | Triglyceride [Moles/volume] in Serum or Plasma |
-| 4199 | triglyseridit,plasmasta,paastotilassa(fp-trigly) | mmol/l | mmol/l | 3521 | 2434 | 100% | name+unit+values | 0 | [0.62, 0.77, 0.88, 1.01, 1.15, 1.3, 1.5, 1.79, 2.33] | AF[0,1.7] AM[0,1.7] | N[2932];A[589] |  |  |  |  |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
-| 4200 | triglyseriditplasmasta,paastotila | mmol/l | mmol/l | 1584 | 889 | 100% | name+unit+values | 0 | [0.61, 0.73, 0.84, 0.94, 1.07, 1.22, 1.4, 1.66, 2.07] |  | N[1315];A[269] |  |  |  |  |  | Triglyceride [Moles/volume] in Serum or Plasma --fasting |
-| 4201 | trijodityroniini,vapaa | pmol/l | pmol/l | 591 | 292 | 93% | name+unit+values | 0 | [3.4, 3.8, 4.1, 4.3, 4.5, 4.7, 4.9, 5.4, 5.8] | AF[3.1,6.8] AM[3.1,6.8] | N[102];A[49] |  |  |  |  |  | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma |
-| 4202 | troponiinii,plasmasta | ng/l | ng/l | 1051 | 593 | 79% | name+unit+values | 0 | [3, 4, 6, 8, 11, 16, 25, 57, 201] |  | A[219] |  |  |  |  |  | Troponin I.cardiac [Mass/volume] in Serum or Plasma |
-| 4203 | troponiinit,plasma | ng/l | ng/l | 7126 | 2487 | 91% | name+unit+values | 0 | [7, 9, 12, 15, 19, 25, 36, 55, 107] | AF[0,14] AM[0,14] | A[2501];H[1834] |  |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
-| 4204 | troponiinit,plasma |  |  | 747 | 545 | 9% | name | 100 |  | AF[0,14] AM[0,15] |  | BELOW 88% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
-| 4205 | troponiinit,plasmasta | ng/l | ng/l | 1601 | 748 | 85% | name+unit+values | 0 | [5, 6, 8, 10, 13, 17, 23, 33, 58] | AF[,15] AM[,15] | N[16];A[27];H[681] |  |  |  |  |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
-| 4206 | tyroksiini,vapaa | pmol/l | pmol/l | 808 | 704 | 56% | name+unit+values | 0 | [12.6, 13.7, 14.3, 15, 15.7, 16.3, 17.1, 18, 19.1] | AF[11,22] AM[11,22] | N[761];A[47] |  |  |  |  |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 4207 | tyroksiini,vapaa |  |  | 643 | 224 | 44% | name | 100 |  |  | N[305] |  |  |  |  |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 4208 | tyroksiini,vapaa(t4v) | pmol/l | pmol/l | 782 | 578 | 94% | name+unit+values | 0 | [12.9, 13.6, 14.3, 15, 15.6, 16.2, 17, 18.1, 19.7] | AF[11,22] AM[11,22] | N[748];A[34] |  |  |  |  |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 4209 | uraatti,plasma | umol/l | umol/l | 2339 | 1064 | 99% | name+unit+values | 0 | [220, 258, 286, 310, 337, 361, 391, 425, 479] | AM[230,480] | N[63];A[325];L[48];H[180] |  |  |  |  |  | Urate [Moles/volume] in Serum or Plasma |
-| 4210 | uraatti,plasmasta | umol/l | umol/l | 3912 | 1541 | 100% | name+unit+values | 0 | [240, 284, 318, 349, 381, 412, 449, 490, 555] | AF[155,400] AM[230,480] | A[1292];H[52] |  |  |  |  |  | Urate [Moles/volume] in Serum or Plasma |
+| 4133 | b-digoks |  |  | 670 | 339 | 100% | name | 100 |  |  | N[21] | POS 84% | B -Digoksiini |  | Blood |  | Digoxin [Presence] in Blood |
+| 4134 | du-metnef | umol | umol | 933 | 844 | 50% | name+unit+values | 0.43 | [0.3, 0.4, 0.4, 0.5, 0.6, 0.6, 0.7, 0.8, 1] | AF[0.1,1.4] AM[0.1,1.4] | N[120];A[28] |  | dU-Metanefriini |  | 24-hour urine |  | Metanephrine [Moles/time] in 24 hour Urine |
+| 4135 | du-metnef | umol/24h | umol/24h | 463 | 427 | 25% | name+unit+values | 0 | [0.3, 0.4, 0.5, 0.58, 0.6, 0.7, 0.8, 0.9, 1.2] |  | N[25] |  | dU-Metanefriini |  | 24-hour urine |  | Metanephrine [Moles/time] in 24 hour Urine |
+| 4136 | du-metnef |  |  | 486 | 445 | 26% | name+values | 30.86 | [0.3, 0.3, 0.4, 0.42, 0.5, 0.6, 0.6, 0.7, 0.9] | AF[0,1.4] AM[0,1.7] | N[30] | BELOW 5% | dU-Metanefriini |  | 24-hour urine |  | Metanephrine [Moles/time] in 24 hour Urine |
+| 4137 | du-normet | umol | umol | 948 | 841 | 50% | name+unit+values | 0.21 | [0.9, 1.1, 1.3, 1.5, 1.7, 1.9, 2.2, 2.6, 3.3] | AF[0.5,4.2] AM[0.5,4.2] | N[102];A[55] |  | dU-Normetanefriini |  | 24-hour urine |  | Normetanephrine [Moles/time] in 24 hour Urine |
+| 4138 | du-normet | umol/24h | umol/24h | 466 | 427 | 24% | name+unit+values | 0 | [0.9, 1.1, 1.2, 1.4, 1.5, 1.7, 2, 2.3, 2.8] |  | N[24];A[57] |  | dU-Normetanefriini |  | 24-hour urine |  | Normetanephrine [Moles/time] in 24 hour Urine |
+| 4139 | du-normet |  |  | 470 | 433 | 25% | name+values | 25.96 | [0.8, 1, 1.2, 1.3, 1.5, 1.7, 1.8, 2.1, 2.6] | AF[0,4] AM[0,4] | N[26];A[10] |  | dU-Normetanefriini |  | 24-hour urine |  | Normetanephrine [Moles/time] in 24 hour Urine |
+| 4140 | f-perfrvi |  |  | 206 | 152 | 100% | name | 100 |  |  | A[18] |  |  |  | Feces |  | Clostridium perfringens [Presence] in Stool by Organism specific culture |
+| 4141 | fp-hcyst | umol/l | umol/l | 105 | 101 | 83% | name+unit+values | 0 | [6.3, 7.2, 8.4, 9.6, 10, 11, 12, 14, 20] | AF[5,15] AM[5,15] | N[10];A[20] |  |  | Homokysteiini | Fasting plasma |  | Homocysteine [Moles/volume] in Serum or Plasma --fasting |
+| 4142 | fp-renin | mu/l | mu/l | 188 | 161 | 51% | name+unit+values | 2.13 | [6.8, 9.3, 13, 17, 22, 30, 48, 79, 180] | AF[5.3,50] AM[5.3,50] | A[53] |  | fP-Reniini |  | Fasting plasma |  | Renin [Units/volume] in Plasma --fasting |
+| 4143 | fp-renin |  |  | 179 | 150 | 49% | name+values | 24.02 | [8, 13.4, 19, 22, 32, 48, 75, 100, 170] | AF[5.3,50] AM[5.3,50] | A[25];L[9];H[46] | BELOW 23% | fP-Reniini |  | Fasting plasma |  | Renin [Units/volume] in Plasma --fasting |
+| 4144 | li-oreksa | ng/l | ng/l | 124 | 119 | 88% | name+unit+values | 1.61 | [70, 138, 233, 257, 290, 320, 342, 377, 441] |  | N[10];A[24] |  | Li-Oreksiini A |  | Cerebrospinal fluid |  | Orexin A [Mass/volume] in Cerebral spinal fluid |
+| 4145 | metanefriini | nmol/l | nmol/l | 295 | 261 | 71% | name+unit+values | 0 | [0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.3] | AF[0,0.5] AM[0,0.5] | N[234] |  |  |  |  |  | Metanephrine [Moles/volume] in Serum or Plasma |
+| 4146 | metanefriini |  |  | 119 | 105 | 29% | name | 100 |  |  | N[48] |  |  |  |  |  | Metanephrine [Moles/volume] in Serum or Plasma |
+| 4147 | p-digoks | nmol/l | nmol/l | 889 | 307 | 82% | name+unit+values | 0 | [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.3, 1.7] | AF[1,2.6] AM[1,2.6] | N[147];A[570] |  | P -Digoksiini |  | Plasma |  | Digoxin [Moles/volume] in Serum or Plasma |
+| 4148 | p-digoks |  |  | 197 | 110 | 18% | name+values | 36.04 | [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.1, 1.3, 1.9] |  | N[36];A[137] | BELOW 22% | P -Digoksiini |  | Plasma |  | Digoxin [Moles/volume] in Serum or Plasma |
+| 4149 | p-hcyst | umol/l | umol/l | 4597 | 3282 | 96% | name+unit+values | 0.02 | [6.6, 7.8, 8.9, 10, 11, 12, 14, 17, 22] | AF[0,15] AM[0,15] MF[0,15] MM[0,15] | N[1575];A[675];L[11];H[634] |  | P -Homokysteiini |  | Plasma |  | Homocysteine [Moles/volume] in Serum or Plasma |
+| 4150 | p-hcyst |  |  | 202 | 185 | 4% | name+values | 32.18 | [7, 8, 9.7, 11.7, 14, 16, 18, 19.8, 26] |  | N[17];A[52];H[22] |  | P -Homokysteiini |  | Plasma |  | Homocysteine [Moles/volume] in Serum or Plasma |
+| 4151 | p-porf-o |  |  | 298 | 271 | 100% | name | 100 |  |  | N[36] | POS 5%, NEG 90% |  | Porfyriinit (kval) | Plasma | Qualitative test (also semi-quantitative) | Porphyrins [Presence] in Serum or Plasma |
+| 4152 | s-amitrip | nmol/l | nmol/l | 133 | 95 | 60% | name+unit+values | 0 | [47, 65, 76, 108, 133, 173, 220, 292, 497] |  | N[21] |  | S -Amitriptyliini |  | Serum |  | Amitriptyline [Moles/volume] in Serum or Plasma |
+| 4153 | s-ast | iu/ml | iu/ml | 2545 | 2308 | 45% | name+unit+values | 0 | [53, 67.2, 79, 94, 113, 141, 179, 244, 415] | AF[,200] AM[,300] | N[576];A[239];H[252];HH[11] |  | S -Antistreptolysiini |  | Serum |  | Streptolysin O Ab [Units/volume] in Serum |
+| 4154 | s-ast | u/ml | u/ml | 438 | 394 | 8% | name+unit+values | 3.88 | [31, 41, 53, 71, 94, 136, 200, 409, 904] | AF[0,199] AM[0,199] | N[40];A[76];H[50] |  | S -Antistreptolysiini |  | Serum |  | Streptolysin O Ab [Units/volume] in Serum |
+| 4155 | s-ast |  |  | 2725 | 2536 | 48% | name+values | 94.09 | [62, 73, 91, 106, 143, 200, 237, 400, 721] | AF[,300] AM[,300] MF[,200] MM[,300] | N[645];A[29];H[19] | BELOW 91% | S -Antistreptolysiini |  | Serum |  | Streptolysin O Ab [Units/volume] in Serum |
+| 4156 | s-asta | iu/ml | iu/ml | 256 | 227 | 10% | name+unit+values | 16.41 | [2, 2, 2, 2, 3, 4, 4, 6, 8] | AF[,2] AM[,2] | N[18];A[94];H[24] |  | S -Antistafylolysiini |  | Serum |  | Staphylolysin Ab [Units/volume] in Serum |
+| 4157 | s-asta |  |  | 2348 | 2117 | 90% | name | 99.36 |  | AF[,2] AM[,2] | N[642];A[18];H[11] | POS <1%, NEG 11%, ABOVE <1%, BELOW 83% | S -Antistafylolysiini |  | Serum |  | Staphylolysin Ab [Units/volume] in Serum |
+| 4158 | s-digoks | nmol/l | nmol/l | 24082 | 7304 | 87% | name+unit+values | 0.11 | [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.4] | AF[0.6,1.1] AM[0.6,1.1] | N[3214];A[6328];L[2435];H[1379];HH[27] |  | S -Digoksiini |  | Serum |  | Digoxin [Moles/volume] in Serum or Plasma |
+| 4159 | s-digoks | ug/l | ug/l | 652 | 284 | 2% | name+unit+values | 0 | [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.1, 1.3] | AF[0.7,1.8] AM[0.8,2] | A[358] |  | S -Digoksiini |  | Serum |  | Digoxin [Mass/volume] in Serum or Plasma |
+| 4160 | s-digoks |  |  | 2846 | 2025 | 10% | name | 100 |  | AF[0.6,1.1] AM[0.6,1.1] | N[24];A[1571];L[755] | BELOW 82% | S -Digoksiini |  | Serum |  | Digoxin [Moles/volume] in Serum or Plasma |
+| 4161 | s-digoksiini | nmol/l | nmol/l | 818 | 383 | 81% | name+unit+values | 0 | [0.5, 0.6, 0.7, 0.7, 0.8, 0.9, 1, 1.1, 1.4] | AF[0.6,1.1] AM[0.6,1.1] | N[249];A[228];L[36];H[32] |  |  |  | Serum |  | Digoxin [Moles/volume] in Serum or Plasma |
+| 4162 | s-digoksiini |  |  | 186 | 148 | 19% | name+values | 37.1 | [0.5, 0.6, 0.6, 0.7, 0.7, 0.8, 0.9, 1, 1.3] | AF[0.6,1.1] AM[0.6,1.1] | N[82];A[65];L[31] | BELOW 30% |  |  | Serum |  | Digoxin [Moles/volume] in Serum or Plasma |
+| 4163 | s-gen | mg/l | mg/l | 380 | 97 | 51% | name+unit+values | 0.79 | [0.5, 0.6, 0.7, 0.9, 1, 1.1, 1.5, 1.9, 3.6] |  | N[45];A[52] |  | S -Gentamysiini |  | Serum |  | Gentamicin [Mass/volume] in Serum or Plasma |
+| 4164 | s-gen |  |  | 368 | 100 | 49% | name | 86.96 |  |  | N[62];A[54] | BELOW 76% | S -Gentamysiini |  | Serum |  | Gentamicin [Mass/volume] in Serum or Plasma |
+| 4165 | s-glysiini | mmol/l | mmol/l | 267 | 245 | 100% | name+unit+values | 0 | [0.217, 0.235, 0.252, 0.269, 0.285, 0.31, 0.329, 0.358, 0.413] | AF[0.12,0.32] AM[0.12,0.32] | N[178];H[89] |  |  |  | Serum |  | Glycine [Moles/volume] in Serum or Plasma |
+| 4166 | s-metanefriini | nmol/l | nmol/l | 469 | 402 | 79% | name+unit+values | 0 | [0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.3] | AF[,0.5] | N[239];A[11] |  |  |  | Serum |  | Metanephrine [Moles/volume] in Serum or Plasma |
+| 4167 | s-metanefriini |  |  | 126 | 117 | 21% | name | 100 |  |  | N[77] | BELOW 90% |  |  | Serum |  | Metanephrine [Moles/volume] in Serum or Plasma |
+| 4168 | s-metnef | nmol/l | nmol/l | 5838 | 4565 | 77% | name+unit+values | 2.31 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3] | AF[0,0.5] AM[0,0.5] MF[,0.5] MM[,0.5] | N[1245];A[89];H[40] |  |  | Metanefriini | Serum |  | Metanephrine [Moles/volume] in Serum or Plasma |
+| 4169 | s-metnef |  |  | 1727 | 1372 | 23% | name+values | 87.61 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3] | AF[0,0.5] AM[0,0.5] | N[367] | BELOW 86% |  | Metanefriini | Serum |  | Metanephrine [Moles/volume] in Serum or Plasma |
+| 4170 | s-metnefriini | nmol/l | nmol/l | 185 | 157 | 73% | name+unit+values | 0 | [0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.3] | AF[,0.5] AM[,0.5] | N[124] |  |  |  | Serum |  | Metanephrine [Moles/volume] in Serum or Plasma |
+| 4171 | s-normet | nmol/l | nmol/l | 8836 | 6658 | 96% | name+unit+values | 0.06 | [0.3, 0.4, 0.4, 0.5, 0.6, 0.6, 0.7, 0.9, 1.1] | AF[0,0.9] AM[0,0.9] MF[,0.9] MM[,0.9] | N[1994];A[1120];H[433] |  | S -Normetanefriini |  | Serum |  | Normetanephrine [Moles/volume] in Serum or Plasma |
+| 4172 | s-normet |  |  | 321 | 298 | 4% | name+values | 19.94 | [0.3, 0.4, 0.5, 0.5, 0.6, 0.7, 0.8, 1, 1.2] | AF[0,0.9] AM[0,0.9] | N[33];A[45];H[20] | BELOW 4% | S -Normetanefriini |  | Serum |  | Normetanephrine [Moles/volume] in Serum or Plasma |
+| 4173 | s-normetanefriini | nmol/l | nmol/l | 275 | 251 | 100% | name+unit+values | 0 | [0.3, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.8, 1] | AF[,0.9] AM[,0.9] | N[50];A[37] |  |  |  | Serum |  | Normetanephrine [Moles/volume] in Serum or Plasma |
+| 4174 | s-nortrip | nmol/l | nmol/l | 176 | 115 | 68% | name+unit+values | 0.57 | [49, 72, 91, 114, 143, 171, 213, 338, 444] | AF[270,650] | A[75];L[38] |  | S -Nortriptyliini |  | Serum |  | Nortriptyline [Moles/volume] in Serum or Plasma |
+| 4175 | s-tob | mg/l | mg/l | 845 | 330 | 60% | name+unit+values | 1.18 | [0.3, 0.5, 0.6, 0.8, 1, 1.3, 1.5, 1.9, 2.9] |  | N[141];A[75] |  | S -Tobramysiini |  | Serum |  | Tobramycin [Mass/volume] in Serum or Plasma |
+| 4176 | s-tob |  |  | 571 | 251 | 40% | name | 82.14 |  |  | N[86] | BELOW 78% | S -Tobramysiini |  | Serum |  | Tobramycin [Mass/volume] in Serum or Plasma |
+| 4177 | s-tyrosiini | mmol/l | mmol/l | 267 | 245 | 100% | name+unit+values | 0 | [0.051, 0.055, 0.059, 0.062, 0.067, 0.069, 0.073, 0.077, 0.084] | AF[0.04,0.1] AM[0.04,0.1] |  |  |  |  | Serum |  | Tyrosine [Moles/volume] in Serum or Plasma |
+| 4178 | s-van | mg/l | mg/l | 39013 | 6289 | 96% | name+unit+values | 0.08 | [7, 8.7, 10, 11.2, 12.5, 13.8, 15, 17, 20] | AF[5,18] AM[5,18] | N[6438];A[3033];L[105];LL[86];H[264] |  | S -Vankomysiini |  | Serum |  | Vancomycin [Mass/volume] in Serum or Plasma |
+| 4179 | s-van |  |  | 1816 | 944 | 4% | name | 100 |  | AF[5,18] AM[5,18] | N[143];A[220];L[12] | BELOW 45% | S -Vankomysiini |  | Serum |  | Vancomycin [Mass/volume] in Serum or Plasma |
+| 4180 | s-vankomysiini | mg/l | mg/l | 441 | 93 | 93% | name+unit+values | 0 | [8.6, 10.5, 11.8, 13.1, 14.4, 15.6, 17.4, 19.5, 22] | AF[10,20] AM[10,20] | N[28];H[20] |  |  |  | Serum |  | Vancomycin [Mass/volume] in Serum or Plasma |
+| 4181 | s-venlaf | nmol/l | nmol/l | 430 | 270 | 66% | name+unit+values | 0.93 | [94, 144, 204.8, 264, 340.6, 426, 610, 859, 1230] |  | N[211] |  | S -Venlafaksiini |  | Serum |  | Venlafaxine [Moles/volume] in Serum or Plasma |
+| 4182 | s-venlaf |  |  | 206 | 106 | 32% | name | 80.1 |  |  | N[9] | BELOW 6% | S -Venlafaksiini |  | Serum |  | Venlafaxine [Moles/volume] in Serum or Plasma |
+| 4183 | ts-digoks |  |  | 670 | 339 | 100% | name | 100 |  |  | N[21] | POS 26% | Ts-Digoksiini |  | Tissue |  | Digoxin in Tissue |
+| 4184 | yersinia |  |  | 1278 | 1026 | 100% | name | 100 |  |  | N[391];A[7] | NEG 99% |  |  |  |  | Yersinia [Presence] |
 

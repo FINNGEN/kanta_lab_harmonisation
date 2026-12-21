@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,15 +158,40 @@ Here is group 117 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5133 | klr-spie |  |  | 2210 | 1738 | 100% | name | 100 |  |  | N[8] |  | Kliininen rasituskoe, spiroergometria |  |  |  |
-| 5134 | klr-tje |  |  | 10809 | 9688 | 100% | name | 99.92 |  |  | N[112] |  | Kliininen rasituskoe, työjohteinen, pyöräergometri |  |  |  |
-| 5135 | krooninenmunuaistenvajaatoimintariski |  |  | 19123 | 17704 | 100% | name | 100 |  |  | N[5181];A[616] |  |  |  |  |  |
-| 5136 | krooninenmunuaistenvajaatoimintariski,vertailu |  |  | 4000 | 3943 | 100% | name | 100 |  |  | N[1417];A[2557] |  |  |  |  |  |
-| 5137 | kudosnäyte1-3biopsiaa |  |  | 2145 | 1732 | 100% | name | 100 |  |  | A[15] |  |  |  |  |  |
-| 5138 | no-ex |  |  | 3488 | 2256 | 91% | name | 99.63 |  |  | N[122] |  | Uloshengityskaasun typpioksidi |  |  |  |
-| 5139 | pef |  |  | 862 | 659 | 98% | name | 96.75 |  |  | N[601] |  | Uloshengityksen huippuvirtaus |  |  |  |
-| 5140 | pef-pa |  |  | 8539 | 7142 | 100% | name | 100 |  |  | N[216];IND[13] |  | Uloshengityksen huippuvirtaus, sarjamittaus, pitkäaikaisseuranta |  |  | Long-term / prolonged |
-| 5141 | pt-biops-l |  |  | 1533 | 1266 | 100% | name | 100 |  |  |  | NEG 92% | Pt-Lihasbiopsia |  | Patient |  |
-| 5142 | ts-colseul |  |  | 1635 | 1620 | 100% | name | 100 |  |  | N[533];A[14];AA[237] |  | Ts-Kolonoskopianäyte, suolistosyöpäseulonta |  | Tissue |  |
-| 5143 | ts-kolonoskopianäyte,suolisto-syöpäseulonta |  |  | 699 | 656 | 100% | name | 100 |  |  | N[80];A[8] |  |  |  | Tissue |  |
+| 5305 | b-cr | ug/l | ug/l | 3879 | 1887 | 79% | name+unit+values | 0.03 | [0.7, 1, 1.2, 1.4, 1.7, 2.1, 2.8, 3.7, 5.6] | AF[,0.8] AM[,0.8] | N[274];A[1806];H[248] |  | B -Kromi |  | Blood |  |
+| 5306 | b-cr |  |  | 1047 | 746 | 21% | name+values | 91.69 | [1, 1, 1, 1.1, 1.5, 2, 2.1, 2.9, 3.6] | AF[,3.7] AM[,3.7] | N[182];A[57];H[24] | BELOW 84% | B -Kromi |  | Blood |  |
+| 5307 | b-kromi | ug/l | ug/l | 323 | 270 | 78% | name+unit+values | 0 | [0.7, 1, 1.3, 1.4, 1.7, 2.1, 2.6, 3.6, 5.3] |  | N[36];A[251] |  |  |  | Blood |  |
+| 5308 | p-etgly | mmol/l | mmol/l | 298 | 227 | 48% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  | Etyleeniglykoli | Plasma |  |
+| 5309 | p-etgly |  |  | 318 | 250 | 52% | name | 100 |  |  |  |  |  | Etyleeniglykoli | Plasma |  |
+| 5310 | p-ipro | mmol/l | mmol/l | 297 | 228 | 49% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[22] |  |  | Isopropanoli | Plasma |  |
+| 5311 | p-ipro |  |  | 309 | 250 | 51% | name | 100 |  |  |  | BELOW 2% |  | Isopropanoli | Plasma |  |
+| 5312 | p-progly | mmol/l | mmol/l | 285 | 220 | 46% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  | Propyleeniglykoli | Plasma |  |
+| 5313 | p-progly |  |  | 330 | 257 | 54% | name | 100 |  |  |  | BELOW 5% |  | Propyleeniglykoli | Plasma |  |
+| 5314 | p-proh |  |  | 243 | 186 | 100% | name | 100 |  |  |  |  |  | Propanoli | Plasma |  |
+| 5315 | p-urat | umol/l | umol/l | 177 | 95 | 100% | name+unit+values | 0 | [244, 291, 326, 349, 389, 411, 451, 504, 589] | AF[155,400] AM[230,480] | N[111];A[66] |  |  |  | Plasma |  |
+| 5316 | pt-punktio |  |  | 213 | 139 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5317 | pt-rrkoti |  |  | 209 | 124 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 5318 | rakkoaika | h | h | 61377 | 21514 | 97% | name+unit+values | 0.55 | [2, 3, 4, 4, 4, 5, 6, 7, 8] |  | N[3627] |  |  |  |  |  |
+| 5319 | rakkoaika |  |  | 1603 | 1319 | 3% | name | 98.07 |  |  | N[8] | ABOVE <1% |  |  |  |  |
+| 5320 | s-etgly |  |  | 487 | 402 | 87% | name | 100 |  |  | N[118] | BELOW 97% | S -Etyleeniglykoli |  | Serum |  |
+| 5321 | s-ipro |  |  | 686 | 530 | 93% | name | 100 |  |  | N[156] | NEG 21%, BELOW 77% | S -Isopropanoli |  | Serum |  |
+| 5322 | s-nproh |  |  | 420 | 281 | 100% | name | 100 |  |  | N[152] |  |  | Propanoli-N | Serum |  |
+| 5323 | s-paras | umol/l | umol/l | 2942 | 1337 | 52% | name+unit+values | 2.82 | [16, 28, 44, 66, 102, 159, 269, 485, 858] | AF[65,165] AM[65,165] | N[552];A[344];L[11];H[22] |  | S -Parasetamoli |  | Serum |  |
+| 5324 | s-paras |  |  | 2723 | 1786 | 48% | name | 99.3 |  |  | N[342];A[363];L[71] | BELOW 96% | S -Parasetamoli |  | Serum |  |
+| 5325 | s-ruoat | u/ml | u/ml | 123 | 122 | 36% | name+unit+values | 0 | [0.11, 0.12, 0.13, 0.16, 0.19, 0.24, 0.33, 0.41, 0.75] |  | A[6];H[29] |  |  |  | Serum |  |
+| 5326 | s-ruoat |  |  | 223 | 222 | 64% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 5327 | s-ruokaer | u/ml | u/ml | 1309 | 1256 | 60% | name+unit+values | 0 | [0.03, 0.03, 0.04, 0.06, 0.08, 0.11, 0.17, 0.29, 0.69] | AF[,0.35] AM[0,0.35] MF[,0.35] MM[,0.35] | N[111];A[155];H[80] |  |  |  | Serum |  |
+| 5328 | s-ruokaer |  |  | 870 | 825 | 40% | name+values | 72.87 | [0.02, 0.03, 0.04, 0.07, 0.09, 0.14, 0.2, 0.42, 1.26] | AF[0,0.35] AM[0,0.35] MF[0,0.35] | N[35];A[17];H[47] | ABOVE 1%, BELOW 64% |  |  | Serum |  |
+| 5329 | s-ruokryh | u/ml | u/ml | 102 | 100 | 59% | name+unit+values | 0 | [0.02, 0.03, 0.04, 0.05, 0.07, 0.13, 0.15, 0.23, 0.42] | AF[,0.35] AM[,0.35] | H[8] |  |  |  | Serum |  |
+| 5330 | s-vorikon | mg/l | mg/l | 508 | 109 | 88% | name+unit+values | 0.59 | [0.6, 0.9, 1.3, 1.7, 2.1, 2.6, 3.3, 4.2, 5.5] |  | N[93];A[145];L[70];H[13] |  | S -Vorikonatsoli |  | Serum |  |
+| 5331 | s-zuklop | nmol/l | nmol/l | 114 | 57 | 83% | name+unit | 0 |  |  | N[53];A[13] |  | S -Zuklopentiksoli |  | Serum |  |
+| 5332 | sa-korsol | nmol/l | nmol/l | 3322 | 2075 | 80% | name+unit+values | 0.72 | [0.5, 0.7, 0.9, 1.1, 1.5, 2, 2.8, 4.4, 8.6] | AF[,3] AM[,3] MF[,3] MM[,3] | N[464];A[690];H[211] |  | Sa-Syljen kortisoli |  | Saliva |  |
+| 5333 | sa-korsol |  |  | 778 | 614 | 19% | name+values | 82.65 | [0.5, 0.7, 0.8, 1, 1.2, 1.5, 2, 2.9, 5.6] | AF[,3] AM[,3] MM[,3] | N[150];A[63] | BELOW 44% | Sa-Syljen kortisoli |  | Saliva |  |
+| 5334 | tramadoli |  |  | 191 | 66 | 100% | name | 100 |  |  |  | NEG 91% |  |  |  |  |
+| 5335 | u-cr | umol/l | umol/l | 221 | 137 | 39% | name+unit+values | 1.36 | [0.01, 0.01, 0.01, 0.02, 0.02, 0.03, 0.05, 0.06, 0.1] | AM[0,0.01] | N[42];A[15];H[39] |  | U -Kromi |  | Urine |  |
+| 5336 | u-cr |  |  | 304 | 224 | 53% | name | 95.72 |  |  | N[51] | BELOW 36% | U -Kromi |  | Urine |  |
+| 5337 | u-paras-o |  |  | 629 | 242 | 100% | name | 100 |  |  |  | POS 8%, NEG 72% | U -Parasetamoli (kval) |  | Urine | Qualitative test (also semi-quantitative) |
+| 5338 | u-pyr |  |  | 110 | 65 | 91% | name | 100 |  |  | N[18] | BELOW 55% | U -Pyrenoli (1) |  | Urine |  |
+| 5339 | u-rakkoai | h | h | 373 | 242 | 100% | name+unit+values | 0 | [3, 4, 4, 4, 5, 6, 7, 8, 8] |  |  |  |  |  | Urine |  |
+| 5340 | u-trama-o |  |  | 5275 | 2257 | 100% | name | 100 |  |  | N[1475];A[113] | POS 6%, NEG 91% | U -Tramadoli (kval) |  | Urine | Qualitative test (also semi-quantitative) |
 

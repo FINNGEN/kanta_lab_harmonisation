@@ -1,0 +1,258 @@
+{
+  "rows": [
+    {
+      "row_id": 7554,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs respiratorisetmikrobit names respiratory microbes as a panel ; in Respiratory system specimen bcs respiratoriset implies respiratory tract though no explicit prefix is given ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid amplification and probe detection is standard for PCR panels",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493881",
+          "reason": "Could be an identifier-style single observation rather than a panel order if individual pathogens are reported under this code"
+        }
+      ]
+    },
+    {
+      "row_id": 7555,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs respiratorisetviruksetjabakteerit names respiratory viruses and bacteria together ; in Respiratory system specimen bcs respiratoriset implies respiratory tract though no explicit specimen prefix is present ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493881",
+          "reason": "POS 26%, NEG 66% could indicate a qualitative pathogen identifier result reported under this code rather than a panel order"
+        }
+      ]
+    },
+    {
+      "row_id": 7556,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs respiratoristenmikrobientutkimus names a respiratory pathogen panel ; in Respiratory system specimen bcs respiratoristen implies respiratory tract though no specimen prefix is present ; by NAA with probe detection bcs no method is stated in tutkimus and no methodless Respiratory pathogens panel candidate is available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758231",
+          "reason": "Could be culture if this local code represents a microbiological culture rather than a molecular panel, though Finnish culture codes normally state viljely"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No methodless Respiratory pathogens panel concept is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7557,
+      "omop_concept_id": "3005156",
+      "omop_concept_name": "Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus A RNA bcs respiratorysyncytialavirus and nukleiinihaponosoittaminen ; [Presence] bcs (kval), NEG 99%, and N/A flags ; in Specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs nukleiinihaponosoittaminen indicates nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7558,
+      "omop_concept_id": "3005156",
+      "omop_concept_name": "Respiratory syncytial virus A RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus A RNA bcs respiratorysyncytialavirus and nukleiinihappo ; [Presence] bcs NEG 100% ; in Specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7559,
+      "omop_concept_id": "3000108",
+      "omop_concept_name": "Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus B RNA bcs respiratorysyncytialbvirus and nukleiinihaponosoittaminen ; [Presence] bcs (kval), NEG 99%, and N/A flags ; in Specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs nukleiinihaponosoittaminen indicates nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7560,
+      "omop_concept_id": "3000108",
+      "omop_concept_name": "Respiratory syncytial virus B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus B RNA bcs respiratorysyncytialbvirus and nukleiinihappo ; [Presence] bcs NEG 100% ; in Specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs nukleiinihappo indicates nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7561,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents a respiratory viral antigen panel (-Respiratoristen virusten antigeeni); 36304167 narrows to Nasopharynx by Immunofluorescence and omits viral/antigen specificity, 706162 is DNA and RNA by NAA, and 21492987 covers only Influenza A and B",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7562,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents a general respiratory bacterial pathogens DNA panel (respiratorisetbakteerit,nukl); 1176256 is restricted to atypical pneumonia pathogens and 37021212 includes viral RNA pathogens",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7563,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents a general respiratory bacterial pathogens DNA panel (respiratorisetbakteerit,nukleiinihaponosoitus(pcr)); 1176256 is restricted to atypical pneumonia pathogens and 37021212 includes viral RNA pathogens",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7564,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents a general respiratory bacterial pathogens DNA panel (respiratorisetbakteerit,nukleiinihappo(kval)); 1176256 is restricted to atypical pneumonia pathogens and 37021212 includes viral RNA pathogens",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7565,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs respiratorisetmikrobit names respiratory microbes ; in Respiratory system specimen bcs respiratoriset implies respiratory tract though no explicit specimen prefix is stated ; by NAA with probe detection bcs truncated nukle (nukleiinihappo) indicates nucleic acid testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493881",
+          "reason": "Could be a single identifier observation rather than a panel order"
+        }
+      ]
+    },
+    {
+      "row_id": 7566,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs respiratorisetmikrobit names respiratory microbes ; in Respiratory system specimen bcs respiratoriset implies respiratory tract though no explicit specimen prefix is stated ; by NAA with probe detection bcs nukleiinihappo(kval) indicates qualitative nucleic acid testing",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493881",
+          "reason": "A[34] and POS 1%, NEG <1% could indicate an identifier result rather than a panel order"
+        }
+      ]
+    },
+    {
+      "row_id": 7567,
+      "omop_concept_id": "706162",
+      "omop_concept_name": "Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection",
+      "reasoning": "Respiratory viral pathogens DNA and RNA panel bcs respiratorisetvirukset names respiratory viruses (DNA and RNA viruses) ; in Respiratory system specimen bcs respiratoriset implies respiratory tract ; Qualitative by NAA with probe detection bcs truncated nukle (nukleiinihappo) indicates nucleic acid amplification",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7568,
+      "omop_concept_id": "706162",
+      "omop_concept_name": "Respiratory viral pathogens DNA and RNA panel - Respiratory system specimen Qualitative by NAA with probe detection",
+      "reasoning": "Respiratory viral pathogens DNA and RNA panel bcs respiratorisetvirukset names respiratory viruses ; in Respiratory system specimen bcs respiratoriset implies respiratory tract ; Qualitative by NAA with probe detection bcs nukleiinihappo(kval) explicitly states qualitative nucleic acid detection",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7569,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs respiratorisetviruksetjabakteerit names respiratory viruses and bacteria ; in Respiratory system specimen bcs respiratoriset implies respiratory tract ; by NAA with probe detection bcs nukleiinihaponosoitus indicates nucleic acid detection",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7570,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents a general respiratory bacterial pathogens DNA panel (respiratoristenbakteereidennukleiinihaponosoitus); 1176256 is restricted to atypical pneumonia pathogens and 37021212 includes viral RNA pathogens",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7571,
+      "omop_concept_id": "37021212",
+      "omop_concept_name": "Respiratory pathogens DNA and RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Respiratory pathogens DNA and RNA panel bcs respiratoristenmikrobientutkimus names a respiratory pathogen panel ; in Respiratory system specimen bcs respiratoristen implies respiratory tract though no specimen prefix is stated ; by NAA with probe detection bcs no method is stated in tutkimus and no methodless Respiratory pathogens panel candidate is available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40758231",
+          "reason": "Could be culture if this local code is a culture test, though Finnish culture tests usually state viljely"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No methodless Respiratory pathogens panel concept is present in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 7572,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents a respiratory viral antigen panel (respiratoristenvirustenantigeeni); 36304167 narrows to Nasopharynx by Immunofluorescence and omits viral/antigen specificity, 706162 is DNA and RNA by NAA, and 21492987 covers only Influenza A and B",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7573,
+      "omop_concept_id": "3001684",
+      "omop_concept_name": "Respiratory syncytial virus Ag [Presence] in Specimen",
+      "reasoning": "Respiratory syncytial virus Ag bcs respiratorysyncytialvirus(rsv),antigeeni ; [Presence] bcs NEG 94% ; in Specimen bcs no specimen is stated in the code ; no method bcs no assay method is stated in the code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7574,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs respiratorysyncytialvirus and nukleiinihaponosoitu ; [Presence] bcs NEG 96% and N[215] ; in Specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs nukleiinihaponosoitu indicates nucleic acid detection",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021152",
+          "reason": "Higher record count in OHDSI networks if Respiratory system specimen is assumed for RSV testing"
+        }
+      ]
+    },
+    {
+      "row_id": 7575,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs respiratorysyncytialvirus and nukleiinihaponosoitusosatutkimus ; [Presence] bcs NEG 97% ; in Specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs nukleiinihaponosoitus indicates nucleic acid detection",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021152",
+          "reason": "Higher record count in OHDSI networks if Respiratory system specimen is assumed for RSV testing"
+        }
+      ]
+    },
+    {
+      "row_id": 7576,
+      "omop_concept_id": "3044254",
+      "omop_concept_name": "Respiratory syncytial virus RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Respiratory syncytial virus RNA bcs respiratorysyncyticalvirus (variant spelling of syncytial) and nukleiinihappoosoitus ; [Presence] bcs NEG 98% ; in Specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs nukleiinihappoosoitus indicates nucleic acid detection",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021152",
+          "reason": "Higher record count in OHDSI networks if Respiratory system specimen is assumed for RSV testing"
+        }
+      ]
+    },
+    {
+      "row_id": 7577,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents a respiratory viral antigen panel (rvirag-o); 36304167 narrows to Nasopharynx by Immunofluorescence and omits viral/antigen specificity, 706162 is DNA and RNA by NAA, and 21492987 covers only Influenza A and B",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7578,
+      "omop_concept_id": "1175825",
+      "omop_concept_name": "Sexually transmitted pathogens panel - Specimen by NAA with probe detection",
+      "reasoning": "Sexually transmitted pathogens panel bcs seksivälitteisetmikrobit names sexually transmitted microbes as a panel ; in Specimen bcs no specimen is stated in the code ; by NAA with probe detection bcs nukleiinihappo(kval) indicates nucleic acid testing",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 173, 18 of 25 rows were mapped: the individual RSV nucleic acid and antigen tests (rows 7557-7560, 7573-7576) mapped cleanly with high certainty using Specimen concepts because no anatomical specimen was stated in the Finnish names, and the general respiratory pathogen, respiratory viral nucleic acid, and STI nucleic acid panels (rows 7554-7556, 7565-7569, 7571, 7578) mapped to matching NAA panels, though rows 7556 and 7571 have low certainty because no methodless Respiratory pathogens panel was among the candidates. Seven rows could not be mapped due to gaps in the candidate list (and likely LOINC coverage): rows 7561, 7572, and 7577 (-rvirag, respiratoristenvirustenantigeeni, rvirag-o) are respiratory viral antigen panels for which the search only returned a nasopharynx immunofluorescence general pathogens panel (36304167), an Influenza A/B Ag panel (21492987), or viral NAA panels (706162); and rows 7562-7564 and 7570 are respiratory bacterial nucleic acid panels for which the closest candidates were either restricted to atypical pneumonia pathogens (1176256) or included viruses (37021212)."
+}

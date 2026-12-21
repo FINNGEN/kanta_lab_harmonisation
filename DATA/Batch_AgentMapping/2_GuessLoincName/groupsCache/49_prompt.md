@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,87 +158,40 @@ Here is group 49 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2228 | -lymph | % | % | 1159 | 333 | 100% | name+unit+values | 0 | [0.167, 0.216, 0.245, 0.272, 0.298, 0.322, 0.352, 0.383, 0.424] |  | A[251] |  |  |  |  |  |
-| 2229 | -myhecp |  |  | 528 | 347 | 100% | name | 100 |  |  | N[100] |  |  |  |  |  |
-| 2230 | ab-be | mmol/l | mmol/l | 412646 | 49343 | 98% | name+unit+values | 0 | [-5.1, -2.9, -1.6, -0.6, 0.4, 1.3, 2.4, 3.7, 5.8] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[135778];A[76456];L[52005];LL[8];H[78847];HH[137] |  | aBE-emäsylimäärä |  | Arterial blood |  |
-| 2231 | ab-be |  |  | 6985 | 2241 | 2% | name | 100 |  | AF[-2.5,2.5] AM[-2.5,2.5] | N[49];A[3389] |  | aBE-emäsylimäärä |  | Arterial blood |  |
-| 2232 | ab-emäsylimäärä | mmol/l | mmol/l | 19174 | 6270 | 100% | name+unit+values | 0 | [-5.9, -3.3, -1.9, -0.8, 0.3, 1.3, 2.4, 4, 6.6] | AF[-2.5,2.5] AM[-2.5,2.5] | N[3429];A[7360];L[1462];H[1701] |  |  |  | Arterial blood |  |
-| 2233 | amp300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2234 | b-cmlpcr |  |  | 568 | 73 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2235 | b-cya-mit | ug/l | ug/l | 765 | 163 | 99% | name+unit+values | 0 | [88, 119, 146, 170, 202, 228, 259, 291, 337] |  |  |  |  |  | Blood |  |
-| 2236 | b-cya-ms | ug/l | ug/l | 34823 | 1175 | 97% | name+unit+values | 0.01 | [59, 73, 84, 96, 112, 137, 170, 212, 270] |  | N[10400] |  |  |  | Blood |  |
-| 2237 | b-cya-ms |  |  | 992 | 545 | 3% | name | 94.66 |  |  | N[336] | BELOW 85% |  |  | Blood |  |
-| 2238 | b-lym | % | % | 2560 | 1108 | 51% | name+unit+values | 0 | [16, 20, 23, 26, 29, 32, 36, 40, 46] | AF[20,45] AM[20,45] MF[20,45] | A[807] |  |  |  | Blood |  |
-| 2239 | b-lym | e9/l | e9/l | 2469 | 1034 | 49% | name+unit+values | 0 | [0.98, 1.21, 1.42, 1.61, 1.82, 2.05, 2.32, 2.66, 3.24] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] | A[767] |  |  |  | Blood |  |
-| 2240 | b-lymf | % | % | 4435 | 971 | 1% | name+unit+values | 0 | [15.6, 20.1, 23.6, 26.6, 29.1, 32, 35, 38.4, 43] | AF[20,45] AM[20,45] | A[596] |  |  |  | Blood |  |
-| 2241 | b-lymf | e9/l | e9/l | 293224 | 54598 | 98% | name+unit+values | 0.1 | [0.87, 1.14, 1.36, 1.56, 1.75, 1.95, 2.2, 2.5, 3] | AF[1.2,3.5] AM[1.2,3.5] MF[1,4.5] MM[1,4.5] | N[15363];A[56351];L[15855];H[4091] |  |  |  | Blood |  |
-| 2242 | b-lymf |  |  | 2934 | 1772 | 1% | name | 100 |  | AF[1.2,3.5] AM[1.2,3.5] MF[1,4.5] MM[1,4.5] | N[29];A[58];L[11] |  |  |  | Blood |  |
-| 2243 | b-lymfos | e9/l | e9/l | 25991 | 10225 | 99% | name+unit+values | 0 | [0.92, 1.15, 1.34, 1.51, 1.68, 1.87, 2.09, 2.38, 2.88] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] | A[8139] |  |  |  | Blood |  |
-| 2244 | b-lymfosy | e9/l | e9/l | 7752 | 6035 | 100% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.77, 1.9, 2.1, 2.3, 2.5, 2.9] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] MM[1.3,3.6] | L[965];H[221] |  |  |  | Blood |  |
-| 2245 | b-myelmut |  |  | 510 | 424 | 100% | name | 100 |  |  | N[269] |  |  |  | Blood |  |
-| 2246 | bm-myelmut |  |  | 603 | 517 | 100% | name | 100 |  |  | N[332] |  |  |  | Bone marrow |  |
-| 2247 | bzd300 |  |  | 506 | 22 | 100% | name | 100 |  |  |  | POS 10%, NEG 90% |  |  |  |  |
-| 2248 | cb-be | mmol/l | mmol/l | 101016 | 25864 | 99% | name+unit+values | 0 | [-4.8, -2.7, -1.3, -0.3, 0.6, 1.5, 2.6, 4, 6.5] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[3342];A[45865];L[1783];H[2997] |  | cBE-emäsylimäärä |  | Capillary blood |  |
-| 2249 | cb-be |  |  | 1262 | 1032 | 1% | name | 100 |  | AF[-3,3] AM[-3,3] MF[-2.5,2.5] MM[-2.5,2.5] | N[12];A[74] |  | cBE-emäsylimäärä |  | Capillary blood |  |
-| 2250 | cb-emäsylimäärä | mmol/l | mmol/l | 15666 | 6549 | 95% | name+unit+values | 0 | [-5, -2.4, -1, 0, 0.8, 1.6, 2.7, 4.2, 6.8] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-2.5,2.5] | N[7482];A[7760];H[152] |  |  |  | Capillary blood |  |
-| 2251 | cb-emäsylimäärä |  |  | 749 | 436 | 5% | name+values | 12.82 | [-7.3, -5.4, -3.8, -3, -2.3, -1.7, -1.2, -0.7, -0.2] | AF[-2.5,2.5] AM[-2.5,2.5] | N[91];A[325] |  |  |  | Capillary blood |  |
-| 2252 | coc300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2253 | e-coli. |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  | Erythrocyte |  |
-| 2254 | emäsylimäärä,kapillaariveri | mmol/l | mmol/l | 7701 | 2922 | 97% | name+unit+values | 0 | [-6.4, -4, -2.2, -0.9, 0.2, 1.5, 2.9, 4.8, 7.8] | AF[3,3] AM[3,3] MF[-3,3] MM[-3,3] | N[2076];A[1660];L[1106];H[1684] |  |  |  |  |  |
-| 2255 | emäsylimäärä,laskimoveri | mmol/l | mmol/l | 5321 | 3216 | 63% | name+unit+values | 0 | [0.5, 1.2, 1.7, 2.3, 2.9, 3.5, 4.2, 5.3, 6.9] | AF[-3,3] AM[-3,3] MM[3,3] | N[121];A[2600];L[21];H[45] |  |  |  |  |  |
-| 2256 | emäsylimäärä,laskimoveri |  |  | 3118 | 1613 | 37% | name+values | 13.44 | [-8, -5.5, -4.1, -3.2, -2.5, -1.8, -1.2, -0.8, -0.4] | AF[-3,3] AM[-3,3] MF[-3,3] MM[-3,3] | A[1130] |  |  |  |  |  |
-| 2257 | emäsylimäärä,valtimoveri | mmol/l | mmol/l | 1740 | 766 | 74% | name+unit+values | 0 | [-1.9, 0, 0.9, 1.7, 2.4, 3.4, 4.4, 6, 8.2] | AF[3,3] AM[3,3] | N[232];A[854];L[38];H[308] |  |  |  |  |  |
-| 2258 | emäsylimäärä,valtimoveri |  |  | 606 | 408 | 26% | name+values | 29.54 | [-10.5, -6.5, -4.6, -3.6, -2.8, -2.2, -1.7, -1.1, -0.6] | AF[-3,3] AM[-3,3] | A[194] |  |  |  |  |  |
-| 2259 | fl-clue |  |  | 556 | 301 | 100% | name | 100 |  |  | A[26] | POS 25%, NEG 40% |  |  | Vaginal discharge |  |
-| 2260 | fyl10 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2261 | l-lymf | % | % | 312096 | 57895 | 99% | name+unit+values | 0.09 | [12, 18, 21, 25, 28, 31, 34, 38, 44] | AF[23,53] AM[23,53] MF[25,45] MM[25,45] | N[18595];A[83799];L[21243];H[2247] |  |  |  | Leukocyte |  |
-| 2262 | l-lymf | e9/l | e9/l | 2327 | 847 | 1% | name+unit+values | 0 | [1.05, 1.39, 1.62, 1.82, 2.03, 2.23, 2.46, 2.77, 3.31] | AF[1.2,3.5] AM[1.2,3.5] MF[1.2,3.5] | N[94];A[513] |  |  |  | Leukocyte |  |
-| 2263 | l-lymf |  |  | 2024 | 1462 | 1% | name | 100 |  | AF[23,53] AM[23,53] MF[25,45] | N[72];A[57];L[6] |  |  |  | Leukocyte |  |
-| 2264 | l-lymf(a) | % | % | 681212 | 85653 | 99% | name+unit+values | 0 | [12, 17, 21, 24, 27, 30, 34, 38, 44] | AF[20,45] AM[20,45] MF[13,48] MM[13,48] | N[206402];A[96570];L[107655];H[31236] |  |  |  | Leukocyte |  |
-| 2265 | l-lymf(a) |  |  | 3488 | 1313 | 1% | name | 100 |  | AF[20,45] AM[20,45] MM[13,48] | N[1062];A[44];L[11] |  |  |  | Leukocyte |  |
-| 2266 | l-lymf-m | % | % | 6722 | 2040 | 90% | name+unit+values | 0 | [8, 13, 20, 27, 34, 40, 47, 56, 69] | AF[18,52] AM[18,52] | N[15];A[3337] |  |  |  | Leukocyte | Supine (lying down) |
-| 2267 | l-lymf-m |  |  | 767 | 353 | 10% | name+values | 47.98 | [12, 21, 31, 42, 51, 61.5, 70, 75, 84] | AF[18,52] AM[18,52] | N[46];A[481] |  |  |  | Leukocyte | Supine (lying down) |
-| 2268 | l-lymfos | % | % | 105186 | 22513 | 100% | name+unit+values | 0 | [13, 18, 21, 24, 27, 30, 33, 36, 42] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | A[32488] |  |  |  | Leukocyte |  |
-| 2269 | l-myel | % | % | 15503 | 4964 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 2, 4] | AF[0,0] AM[0,0] MF[0,0] MM[,0] | N[288];A[6710];H[702] |  |  |  | Leukocyte |  |
-| 2270 | l-myel |  |  | 516 | 292 | 3% | name | 100 |  |  | N[460] |  |  |  | Leukocyte |  |
-| 2271 | l-myel-m | % | % | 2822 | 1038 | 80% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 2, 3, 5] | AF[,0] AM[,0] MF[,0] | N[20];A[1689] |  |  |  | Leukocyte | Supine (lying down) |
-| 2272 | l-myel-m |  |  | 720 | 328 | 20% | name+values | 49.03 | [0, 0, 0, 0, 0, 0, 0, 0, 2] | AF[,0] AM[,0] MF[,0] | N[75];A[200] |  |  |  | Leukocyte | Supine (lying down) |
-| 2273 | l-myelos | % | % | 23040 | 6213 | 13% | name+unit+values | 1.3 | [0, 0, 0, 0, 0, 1, 1, 2, 4] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[164];A[8829];H[1655] |  |  |  | Leukocyte |  |
-| 2274 | l-myelos |  |  | 149001 | 33828 | 87% | name+values | 99.64 | [0, 0, 0, 0, 0, 0, 1, 1, 2] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2274];A[82];H[128] |  |  |  | Leukocyte |  |
-| 2275 | lym | % | % | 687 | 115 | 50% | name+unit+values | 0 | [18.9, 22.4, 27.2, 29.8, 32.6, 36.2, 39.7, 43.8, 48.2] |  | A[93] |  |  |  |  |  |
-| 2276 | lym | e9/l | e9/l | 690 | 113 | 50% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.8, 2, 2.4, 2.9, 3.2, 3.7] |  |  |  |  |  |  |  |
-| 2277 | lymf | % | % | 60722 | 17633 | 74% | name+unit+values | 0 | [13, 18, 22, 25, 28, 31, 34, 38, 43] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | N[7642];A[17179];L[1907];H[642] |  |  |  |  |  |
-| 2278 | lymf | e9/l | e9/l | 20585 | 8761 | 25% | name+unit+values | 0 | [0.99, 1.22, 1.42, 1.6, 1.79, 1.98, 2.21, 2.5, 3] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] MM[1.3,3.6] | N[173];A[5839];L[13] |  |  |  |  |  |
-| 2279 | lymfo | % | % | 7686 | 5975 | 100% | name+unit+values | 0 | [17, 21, 25, 27, 30, 33, 35, 38, 43] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | L[1178];H[456] |  |  |  |  |  |
-| 2280 | lymfos | % | % | 18429 | 13252 | 99% | name+unit+values | 0 | [21, 24.8, 27.6, 29.9, 32.1, 34.3, 36.6, 39.5, 43.6] | AF[20,45] AM[20,45] MF[20,45] | L[1475];H[1414] |  |  |  |  |  |
-| 2281 | lymph | % | % | 7960 | 1526 | 64% | name+unit+values | 0 | [16.5, 21.7, 25, 28, 30.7, 33, 36, 39.5, 44.4] | AF[20,45] AM[20,45] MF[20,45] | A[2008] |  |  |  |  |  |
-| 2282 | lymph | e9/l | e9/l | 4350 | 591 | 35% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3.1] | AF[1.2,3.5] AM[1.2,3.5] | A[758] |  |  |  |  |  |
-| 2283 | met300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2284 | mtd300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2285 | myel | % | % | 5977 | 2105 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 3] | AF[,0] AM[,0] MF[,0] | N[39];A[2101] |  |  |  |  |  |
-| 2286 | oxy100 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2287 | p-cl: | mmol/l | mmol/l | 616 | 280 | 100% | name+unit+values | 0 | [99, 102, 104, 105, 106, 107, 108, 109, 111] |  | A[100] |  |  |  | Plasma |  |
-| 2288 | p-nkäs10 |  |  | 804 | 490 | 100% | name | 100 |  |  | N[205] |  |  |  | Plasma |  |
-| 2289 | raskauksienmäärä,g |  |  | 8015 | 4395 | 100% | name+values | 0.05 | [1, 1, 1, 2, 2, 2, 3, 3, 4] |  |  |  |  |  |  |  |
-| 2290 | s-adalimu | mg/l | mg/l | 2062 | 983 | 88% | name+unit+values | 0 | [3.5, 5.36, 6.88, 8.1, 9.3, 10.64, 12.08, 14, 16.96] |  | N[474];A[316] |  |  |  | Serum |  |
-| 2291 | s-adalipa |  |  | 1304 | 760 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2292 | s-ceaver | ug/l | ug/l | 790 | 743 | 98% | name+unit+values | 0 | [1.3, 1.5, 1.8, 2.2, 2.5, 3.1, 4.1, 6.2, 17.9] | AF[,5] AM[,5] | N[21];A[182];H[8] |  |  |  | Serum |  |
-| 2293 | s-chlacf |  |  | 1093 | 943 | 98% | name | 100 |  |  | N[30] | BELOW 74% |  |  | Serum |  |
-| 2294 | s-cladhee | u/ml | u/ml | 2272 | 2170 | 54% | name+unit+values | 6.03 | [0, 0, 0.01, 0.01, 0.01, 0.02, 0.03, 0.07, 0.35] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[335];A[153];H[44] |  |  |  | Serum |  |
-| 2295 | s-cladhee |  |  | 1943 | 1822 | 46% | name+values | 91.04 | [0, 0.01, 0.01, 0.01, 0.02, 0.03, 0.06, 0.14, 0.55] | AF[0,0.35] AM[0,0.35] MF[0,0.35] | N[206];A[9];H[12] | BELOW 64% |  |  | Serum |  |
-| 2296 | s-kid10 |  |  | 729 | 413 | 100% | name | 100 |  |  | N[8] |  |  |  | Serum |  |
-| 2297 | s-liv2x10 |  |  | 1269 | 580 | 100% | name | 100 |  |  | N[20] |  |  |  | Serum |  |
-| 2298 | s-mypabm-o |  |  | 1355 | 1272 | 100% | name | 100 |  |  |  | POS 4%, NEG 96% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 2299 | s-myplcf |  |  | 978 | 845 | 90% | name | 100 |  |  | N[36] | BELOW 98% |  |  | Serum |  |
-| 2300 | s-pm100-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | NEG 97% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 2301 | sy-lymf | % | % | 525 | 353 | 50% | name+unit+values | 2.48 | [4, 6, 8, 10, 16, 22, 30, 53, 81] |  |  |  |  |  | Synovial fluid |  |
-| 2302 | sy-lymf |  |  | 521 | 439 | 50% | name+values | 77.35 | [4, 7, 10, 13, 17, 24, 34, 60, 76] |  |  |  |  |  | Synovial fluid |  |
-| 2303 | synnytystenmäärä,p |  |  | 6910 | 4104 | 100% | name+values | 0.06 | [0, 0, 0, 0, 1, 1, 1, 1, 2] |  |  |  |  |  |  |  |
-| 2304 | tml100 |  |  | 507 | 22 | 100% | name | 100 |  |  |  | POS 2%, NEG 98% |  |  |  |  |
-| 2305 | u-hyalie | e6/l | e6/l | 15275 | 4893 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,1] AM[,1] MF[,1] | N[828];A[1403] |  |  |  | Urine |  |
-| 2306 | u-hyalier | e6/l | e6/l | 11470 | 4233 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.1, 0.1, 0.3, 0.6] | AF[,1] AM[,1] | N[1124];A[1014] |  |  |  | Urine |  |
-| 2307 | u-hyalier |  |  | 816 | 595 | 7% | name+values | 30.88 | [0, 0, 0, 0, 0, 0, 0, 0, 0.3] | AF[,1] AM[,1] | N[487];A[65] |  |  |  | Urine |  |
-| 2308 | vb-be | mmol/l | mmol/l | 181353 | 41795 | 99% | name+unit+values | 0 | [-5.1, -2.9, -1.5, -0.4, 0.5, 1.4, 2.3, 3.4, 5.2] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-3,2] MM[-3,2] | N[33676];A[48058];L[16113];LL[58];H[24022];HH[153] |  | vBE-emäsylimäärä |  | Venous blood |  |
-| 2309 | vb-be |  |  | 1969 | 1417 | 1% | name | 100 |  | AF[-3,3] AM[-3,3] MM[-3,3] | N[123];A[292] |  | vBE-emäsylimäärä |  | Venous blood |  |
-| 2310 | vb-emäsylimäärä | mmol/l | mmol/l | 23825 | 8817 | 99% | name+unit+values | 0 | [-4.8, -2.3, -0.8, 0.3, 1.2, 2.1, 3, 4.1, 6] | AF[-2.5,2.5] AM[-2.5,2.5] MF[-2.5,2.5] MM[-2.5,2.5] | N[5911];A[8611];L[1169];H[2404] |  |  |  | Venous blood |  |
+| 2229 | oma-ca++(kalsiumioni)epoc | 1 | 1 | 395 | 282 | 79% | name+unit+values | 0 | [1.14, 1.18, 1.2, 1.22, 1.24, 1.25, 1.28, 1.3, 1.33] |  |  |  |  |  |  |  |
+| 2230 | oma-ca++(kalsiumioni)epoc |  |  | 105 | 82 | 21% | name+values | 0 | [1.13, 1.19, 1.2, 1.22, 1.23, 1.25, 1.27, 1.29, 1.32] |  |  |  |  |  |  |  |
+| 2231 | oma-ca++epoc |  |  | 165 | 124 | 100% | name+values | 6.06 | [1.12, 1.15, 1.17, 1.19, 1.21, 1.23, 1.24, 1.26, 1.31] |  |  |  |  |  |  |  |
+| 2232 | oma-chco3-(karbonaatti)epoc | 1 | 1 | 348 | 252 | 79% | name+unit+values | 0 | [21.4, 23.3, 24.6, 25.5, 26.5, 27.4, 28.3, 29.5, 31.8] |  |  |  |  |  |  |  |
+| 2233 | oma-chco3-epoc |  |  | 154 | 118 | 100% | name+values | 18.18 | [21.2, 23.1, 23.9, 24.9, 25.6, 26.7, 27.3, 28, 29.6] |  |  |  |  |  |  |  |
+| 2234 | oma-chgb(hemoglobiini)epoc | 1 | 1 | 373 | 269 | 78% | name+unit+values | 0 | [112, 121, 129, 135, 139, 145, 149, 155, 167] |  |  |  |  |  |  |  |
+| 2235 | oma-chgb(hemoglobiini)epoc |  |  | 104 | 82 | 22% | name+values | 1.92 | [104, 116, 129, 135, 140, 146, 149, 157, 165] |  |  |  |  |  |  |  |
+| 2236 | oma-chgbepoc |  |  | 161 | 121 | 100% | name+values | 7.45 | [118, 126, 134, 140, 142, 147, 150, 156, 164] |  |  |  |  |  |  |  |
+| 2237 | oma-cl-(kloridi)epoc | 1 | 1 | 380 | 272 | 79% | name+unit+values | 0 | [95, 99, 101, 103, 104, 105, 106, 107, 108] |  |  |  |  |  |  |  |
+| 2238 | oma-cl-(kloridi)epoc |  |  | 104 | 81 | 21% | name+values | 0 | [94, 98, 100, 103, 104, 105, 106, 107, 108] |  |  |  |  |  |  |  |
+| 2239 | oma-cl-epoc |  |  | 161 | 121 | 100% | name+values | 7.45 | [96, 99, 101, 103, 104, 105, 106, 107, 109] |  |  |  |  |  |  |  |
+| 2240 | oma-glu(glukoosi)epoc | 1 | 1 | 390 | 279 | 79% | name+unit+values | 0 | [5, 5.3, 5.5, 5.8, 6.2, 6.6, 7.2, 8.1, 10.5] |  |  |  |  |  |  |  |
+| 2241 | oma-glu(glukoosi)epoc |  |  | 105 | 82 | 21% | name+values | 0 | [4.8, 5.4, 5.7, 6, 6.4, 6.7, 7.2, 9, 12] |  |  |  |  |  |  |  |
+| 2242 | oma-gluepoc |  |  | 163 | 122 | 100% | name+values | 5.52 | [4.9, 5.2, 5.5, 5.7, 6.1, 6.5, 6.9, 7.7, 8.9] |  |  |  |  |  |  |  |
+| 2243 | oma-hct(hematokriitti)epoc | 1 | 1 | 376 | 272 | 79% | name+unit+values | 0 | [33, 36, 38, 40, 41, 43, 44, 46, 49] |  |  |  |  |  |  |  |
+| 2244 | oma-hct(hematokriitti)epoc |  |  | 102 | 80 | 21% | name+values | 0 | [31, 34, 38, 40, 41, 43, 44, 46, 50] |  |  |  |  |  |  |  |
+| 2245 | oma-hctepoc |  |  | 161 | 121 | 100% | name+values | 8.07 | [35, 38, 39, 41, 42, 43, 44, 46, 48] |  |  |  |  |  |  |  |
+| 2246 | oma-k+(kalium)epoc | 1 | 1 | 396 | 283 | 79% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.6] |  |  |  |  |  |  |  |
+| 2247 | oma-k+(kalium)epoc |  |  | 105 | 82 | 21% | name+values | 0 | [3.2, 3.5, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.6] |  |  |  |  |  |  |  |
+| 2248 | oma-k+epoc |  |  | 166 | 124 | 100% | name+values | 6.02 | [3.4, 3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.5] |  |  |  |  |  |  |  |
+| 2249 | oma-kreaepoc | 1 | 1 | 372 | 269 | 58% | name+unit+values | 0 | [55, 62, 68, 73, 79, 86, 100, 114, 138] |  |  |  |  |  |  |  |
+| 2250 | oma-kreaepoc |  |  | 271 | 187 | 42% | name+values | 8.86 | [42, 51, 58, 64, 73, 79, 90, 102, 139] |  |  | BELOW 4% |  |  |  |  |
+| 2251 | oma-lac(laktaatti)epoc | 1 | 1 | 388 | 277 | 79% | name+unit+values | 0 | [0.77, 0.98, 1.12, 1.23, 1.36, 1.52, 1.82, 2.12, 2.7] |  |  |  |  |  |  |  |
+| 2252 | oma-lac(laktaatti)epoc |  |  | 104 | 81 | 21% | name+values | 0 | [0.81, 0.94, 1.06, 1.27, 1.42, 1.63, 1.91, 2.36, 3.04] |  |  |  |  |  |  |  |
+| 2253 | oma-lacepoc |  |  | 160 | 119 | 100% | name+values | 6.88 | [0.67, 0.79, 0.91, 1.08, 1.28, 1.4, 1.73, 2.12, 3] |  |  |  |  |  |  |  |
+| 2254 | oma-na+(natrium)epoc | 1 | 1 | 400 | 284 | 79% | name+unit+values | 0 | [131, 135, 137, 139, 140, 141, 142, 143, 145] |  |  |  |  |  |  |  |
+| 2255 | oma-na+(natrium)epoc |  |  | 106 | 83 | 21% | name+values | 0 | [129, 135, 137, 139, 140, 141, 142, 143, 143] |  |  |  |  |  |  |  |
+| 2256 | oma-na+epoc |  |  | 166 | 124 | 100% | name+values | 5.42 | [133, 135, 137, 138, 140, 140, 141, 142, 144] |  |  |  |  |  |  |  |
+| 2257 | oma-pco2(hiilidioksidiosapaine)epoc | 1 | 1 | 403 | 285 | 79% | name+unit+values | 0 | [4.54, 4.96, 5.23, 5.5, 5.77, 6.04, 6.33, 6.65, 7.15] |  |  |  |  |  |  |  |
+| 2258 | oma-pco2(hiilidioksidiosapaine)epoc |  |  | 105 | 82 | 21% | name+values | 0 | [4.55, 4.85, 5.19, 5.41, 5.55, 5.88, 6.15, 6.68, 7.05] |  |  |  |  |  |  |  |
+| 2259 | oma-pco2epoc |  |  | 163 | 121 | 100% | name+values | 6.13 | [4.41, 4.82, 5.07, 5.29, 5.48, 5.73, 6.09, 6.32, 6.75] |  |  |  |  |  |  |  |
+| 2260 | oma-phepoc | 1 | 1 | 402 | 284 | 60% | name+unit+values | 0 | [7.331, 7.352, 7.367, 7.377, 7.386, 7.399, 7.41, 7.43, 7.462] |  |  |  |  |  |  |  |
+| 2261 | oma-phepoc |  |  | 268 | 183 | 40% | name+values | 4.1 | [7.346, 7.362, 7.375, 7.385, 7.394, 7.407, 7.415, 7.429, 7.452] |  |  |  |  |  |  |  |
+| 2262 | oma-po2(happiosapaine)epoc | 1 | 1 | 399 | 282 | 79% | name+unit+values | 0 | [2.34, 2.86, 3.27, 3.58, 4.09, 4.56, 5.03, 5.7, 6.58] |  |  |  |  |  |  |  |
+| 2263 | oma-po2(happiosapaine)epoc |  |  | 105 | 82 | 21% | name+values | 0.95 | [2.54, 2.77, 3.33, 3.75, 4.03, 4.64, 5.05, 5.63, 6.27] |  |  |  |  |  |  |  |
+| 2264 | oma-po2epoc |  |  | 163 | 121 | 100% | name+values | 6.13 | [2.35, 2.92, 3.14, 3.56, 4.43, 4.85, 5.79, 6.29, 6.98] |  |  |  |  |  |  |  |
 

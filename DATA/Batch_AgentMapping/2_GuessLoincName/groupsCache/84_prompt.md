@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,37 +158,54 @@ Here is group 84 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3869 | ab-vekaas |  |  | 8062 | 3461 | 100% | name | 100 |  |  | N[48] |  | aB-Verikaasuanalyysi (pO2,pCO2,pH,laskenta) |  | Arterial blood |  |
-| 3870 | ab-verikaasuanalyysi,laaja |  |  | 3807 | 1933 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 3871 | ab-verikaasuanalyysi,laaja,astrupl |  |  | 1555 | 581 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 3872 | ab-verikaasuanalyysi,teho |  |  | 11928 | 2785 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
-| 3873 | bikarbonaatti(aktuaali),kapi | mmol/l | mmol/l | 3944 | 1562 | 96% | name+unit+values | 0 | [19.2, 21.3, 22.9, 24.1, 25.2, 26.4, 27.8, 29.9, 33.2] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | N[1600];A[296];L[842];H[1206] |  |  |  |  |  |
-| 3874 | bikarbonaatti(aktuaali),kapillaariveri | mmol/l | mmol/l | 3757 | 1650 | 97% | name+unit+values | 0 | [18.5, 20.6, 22.1, 23.2, 24.2, 25.3, 26.5, 28.1, 30.9] | AF[22,27] AM[22,27] MF[22,27] MM[22,27] | N[622];A[952];L[531];H[559] |  |  |  |  |  |
-| 3875 | bikarbonaatti(aktuaali),koneveri | mmol/l | mmol/l | 558 | 80 | 98% | name+unit+values | 0 | [21.8, 23, 23.7, 24.3, 24.8, 25.3, 25.7, 26.4, 27.2] |  |  |  |  |  |  |  |
-| 3876 | bikarbonaatti(aktuaali),laskimoveri | mmol/l | mmol/l | 7825 | 3896 | 96% | name+unit+values | 0 | [21, 23, 24.3, 25.2, 26.2, 27.1, 27.9, 29, 30.7] | AF[22,29] AM[22,29] MF[22,29] MM[22,29] | N[105];A[2565];L[47];H[19] |  |  |  |  |  |
-| 3877 | bikarbonaatti(aktuaali),valt | mmol/l | mmol/l | 750 | 303 | 88% | name+unit+values | 0 | [21.1, 23.1, 24.2, 25.2, 26.1, 27.1, 28.1, 29.4, 31.7] | AF[22,27] AM[22,27] | N[341];A[334];L[15];H[60] |  |  |  |  |  |
-| 3878 | bikarbonaatti(aktuaali),valtimoveri | mmol/l | mmol/l | 1419 | 714 | 95% | name+unit+values | 0 | [20.1, 22.3, 23.5, 24.7, 25.8, 26.8, 28, 29.3, 32] | AF[22,27] AM[22,27] | N[150];A[469];L[54];H[277] |  |  |  |  |  |
-| 3879 | cb-vekaas |  |  | 40130 | 10668 | 100% | name | 100 |  |  | N[18] |  | cB-Verikaasuanalyysi (pO2,pCO2,pH,laskenta) |  | Capillary blood |  |
-| 3880 | cb-verikaasuanalyysi,kapillaarinäyte |  |  | 833 | 358 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
-| 3881 | glukoosi(verikaasulaite),kap | mmol/l | mmol/l | 798 | 528 | 93% | name+unit+values | 0 | [4.8, 5.2, 5.6, 5.9, 6.4, 6.9, 7.5, 8.4, 10.7] | AM[4,6] | N[335];A[170];L[7];H[286] |  |  |  |  |  |
-| 3882 | glukoosi(verikaasulaite),kapillaariveri | mmol/l | mmol/l | 675 | 416 | 95% | name+unit+values | 0 | [4.9, 5.2, 5.6, 6, 6.5, 7.2, 8.2, 9.4, 12] | AF[4,6] AM[4,6] | N[119];A[181];H[216] |  |  |  |  |  |
-| 3883 | glukoosi(verikaasulaite),laskimoveri | mmol/l | mmol/l | 7059 | 3700 | 96% | name+unit+values | 0 | [5, 5.4, 5.8, 6.2, 6.6, 7.1, 7.9, 9.1, 11.6] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[30];A[4548];H[30] |  |  |  |  |  |
-| 3884 | glukoosi(verikaasulaite),valtimoveri | mmol/l | mmol/l | 870 | 451 | 95% | name+unit+values | 0 | [5.3, 5.9, 6.5, 6.9, 7.5, 8.2, 9.1, 10.3, 12.9] | AF[4,6] AM[4,6] | N[55];A[442];H[241] |  |  |  |  |  |
-| 3885 | kalium(verikaasulaite),plasma | mmol/l | mmol/l | 7877 | 3961 | 94% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4.1, 4.2, 4.3, 4.5, 4.8] | AF[3.3,4.8] AM[3.3,4.8] MF[3.3,4.8] MM[3.3,4.8] | N[182];A[1093];L[46];H[30] |  |  |  |  |  |
-| 3886 | laktaatti(verikaasulaite),ka | mmol/l | mmol/l | 799 | 528 | 93% | name+unit+values | 0 | [0.8, 0.9, 1.1, 1.3, 1.4, 1.6, 1.8, 2.1, 2.6] | AM[0.5,1.6] | N[489];H[180] |  |  |  |  |  |
-| 3887 | laktaatti(verikaasulaite),kapillaariveri | mmol/l | mmol/l | 660 | 403 | 95% | name+unit+values | 0 | [0.9, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.3, 3.2] | AF[0.5,1.6] AM[0.5,1.6] | N[169];A[132];H[169] |  |  |  |  |  |
-| 3888 | laktaatti(verikaasulaite),laskimoveri | mmol/l | mmol/l | 7055 | 3698 | 96% | name+unit+values | 0 | [0.8, 0.9, 1.1, 1.2, 1.4, 1.5, 1.8, 2.1, 2.9] | AF[0.5,2.2] AM[0.5,2.2] MF[0.5,2.2] MM[0.5,2.2] | N[44];A[1273];H[11] |  |  |  |  |  |
-| 3889 | laktaatti(verikaasulaite),valtimoveri | mmol/l | mmol/l | 812 | 401 | 95% | name+unit+values | 0 | [0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.5, 1.9, 2.8] | AF[0.5,1.6] AM[0.5,1.6] | N[183];A[148];H[62] |  |  |  |  |  |
-| 3890 | natrium(verikaasulaite),plasma | mmol/l | mmol/l | 7886 | 3962 | 96% | name+unit+values | 0 | [130, 134, 136, 138, 139, 140, 141, 142, 144] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | N[151];A[2958];L[125];H[33] |  |  |  |  |  |
-| 3891 | vb-vekaas |  |  | 9897 | 3793 | 100% | name | 100 |  |  | N[881] |  | vB-Verikaasuanalyysi (pO2,pCO2,pH,laskenta) |  | Venous blood |  |
-| 3892 | vb-verikaasuanalyysi,laaja |  |  | 17013 | 6217 | 100% | name | 100 |  |  | N[18];A[121] |  |  |  | Venous blood |  |
-| 3893 | vb-verikaasuanalyysi,perus |  |  | 1829 | 578 | 100% | name | 100 |  |  | A[713] |  |  |  | Venous blood |  |
-| 3894 | vb-verikaasuanalyysilaaja,elektrolyytit,glu,lakt |  |  | 1381 | 560 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
-| 3895 | verikaasuanalyysi,kapillaariveri |  |  | 1007 | 426 | 100% | name | 100 |  |  | N[9] |  |  |  |  |  |
-| 3896 | verikaasut,elektrolyytitym.(osasto),laskimoveri |  |  | 2916 | 1936 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3897 | verikaasut,elektrolyytitym.,dialyysi,koneveri |  |  | 507 | 33 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3898 | verikaasut,elektrolyytitym.,laskimoveri |  |  | 4285 | 2107 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3899 | verikaasut,elektrolyytitym.,valtimoveri |  |  | 944 | 473 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3900 | verikaasut,metaboliititym., |  |  | 951 | 629 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3901 | verikaasut,metaboliititym.,kapillaariveri |  |  | 507 | 319 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3741 | -th/to(ib) |  |  | 126 | 123 | 100% | name | 100 |  |  | N[30] | NEG 94% |  |  |  |  |
+| 3742 | 2575ts-resepto |  |  | 155 | 144 | 100% | name | 100 |  |  | A[149] |  |  |  |  |  |
+| 3743 | ab-chb | g/l | g/l | 1200 | 536 | 98% | name+unit+values | 0 | [109, 118, 121, 127, 130, 136, 140, 146, 152] |  |  |  |  |  | Arterial blood |  |
+| 3744 | ab-thb | g/l | g/l | 48639 | 10234 | 100% | name+unit+values | 0 | [87, 95, 101, 108, 114, 121, 127, 136, 147] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | A[25922];L[6534];H[343] |  |  |  | Arterial blood |  |
+| 3745 | ab-thb |  |  | 236 | 213 | 0% | name | 92.8 |  | AM[134,167] | A[13];L[6] |  |  |  | Arterial blood |  |
+| 3746 | ab-thb- | g/l | g/l | 164 | 35 | 100% | name+unit | 0 |  |  | A[100] |  |  |  | Arterial blood |  |
+| 3747 | b-tb1 |  |  | 5401 | 4790 | 100% | name | 100 |  |  | N[2356] | BELOW 5% |  |  | Blood |  |
+| 3748 | b-tb2 |  |  | 5402 | 4791 | 100% | name | 100 |  |  | N[2356] | BELOW 5% |  |  | Blood |  |
+| 3749 | b-thb | g/l | g/l | 11963 | 5390 | 98% | name+unit+values | 2.4 | [93, 104, 112, 120, 127, 133, 140, 146, 156] | AF[117,155] AM[134,167] | A[5797] |  |  |  | Blood |  |
+| 3750 | b-thb |  |  | 192 | 157 | 2% | name | 93.23 |  | AM[134,167] | A[9] |  |  |  | Blood |  |
+| 3751 | botnia |  |  | 873 | 802 | 100% | name | 100 |  |  | N[873] |  |  |  |  |  |
+| 3752 | cb-chb | g/l | g/l | 262 | 108 | 94% | name+unit+values | 0 | [109, 115, 124, 127, 133, 140, 143, 152, 161] |  |  |  |  |  | Capillary blood |  |
+| 3753 | fp-tth |  |  | 164 | 124 | 100% | name | 100 |  |  |  |  |  |  | Fasting plasma |  |
+| 3754 | fs-tth |  |  | 1117 | 878 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 3755 | p-tni. | ug/l | ug/l | 155 | 125 | 82% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.01, 0.02, 0.06] |  | A[12] |  |  |  | Plasma |  |
+| 3756 | p-tnih | ng/l | ng/l | 1972 | 1012 | 82% | name+unit+values | 0 | [4, 6, 8, 11, 16, 28, 54, 162, 1644] | AM[,57] | A[621] |  |  |  | Plasma |  |
+| 3757 | p-tnih |  |  | 440 | 344 | 18% | name | 100 |  | AM[,57] |  | BELOW 98% |  |  | Plasma |  |
+| 3758 | p-tnl | ng/l | ng/l | 124 | 100 | 37% | name+unit+values | 0 | [3, 4, 5, 7, 10, 13, 29, 80, 247] |  | A[34] |  |  |  | Plasma |  |
+| 3759 | p-tnl | ug/l | ug/l | 179 | 105 | 53% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.01, 0.01, 0.02, 0.05] | AF[,0.04] AM[,0.04] | N[158];H[21] |  |  |  | Plasma |  |
+| 3760 | p-tsh-ong | mu/l | mu/l | 267 | 215 | 91% | name+unit+values | 0 | [0.54, 1.55, 2.63, 3.44, 4.77, 6.3, 8.4, 11.2, 18.7] |  |  |  |  |  | Plasma |  |
+| 3761 | p-tsh1:10 |  |  | 125 | 122 | 100% | name+values | 4.8 | [1.1, 1.54, 2.17, 3.23, 3.9, 5.2, 7.16, 10.1, 19.4] |  |  |  |  |  | Plasma |  |
+| 3762 | p-tsh1:2 |  |  | 125 | 122 | 100% | name+values | 1.6 | [0.8, 1.53, 2.02, 3.3, 3.94, 5.12, 6.78, 10.34, 20.6] |  |  |  |  |  | Plasma |  |
+| 3763 | p-tsh1:5 |  |  | 125 | 122 | 100% | name+values | 1.6 | [0.75, 1.45, 1.99, 3.06, 3.68, 5, 6.95, 9.7, 19.25] |  |  |  |  |  | Plasma |  |
+| 3764 | p-tt. | % | % | 5633 | 4961 | 94% | name+unit+values | 0 | [64, 79, 87, 93, 100, 106, 112, 120, 131] | AF[70,130] AM[70,130] MF[70,130] MM[70,130] | N[1700];A[700];L[315];H[287] |  |  |  | Plasma |  |
+| 3765 | p-tt. |  |  | 332 | 317 | 6% | name+values | 31.93 | [52, 80, 90, 99, 106, 114, 121, 130, 140] | AF[70,130] AM[70,130] | N[22];A[56];L[27];H[38] | ABOVE 11% |  |  | Plasma |  |
+| 3766 | p-ttr | % | % | 1114 | 419 | 93% | name+unit+values | 0 | [51, 61, 68, 74, 79, 83, 89, 95, 100] |  |  |  |  |  | Plasma |  |
+| 3767 | pt-acth-ro |  |  | 107 | 94 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3768 | pt-acthrma |  |  | 217 | 120 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3769 | pt-acthrmk |  |  | 332 | 167 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 3770 | pt-ttr |  |  | 114 | 49 | 100% | name | 14.04 |  |  |  |  |  |  | Patient |  |
+| 3771 | s-achrab |  |  | 163 | 156 | 78% | name | 92.64 |  | AF[,0.25] AM[,0.25] |  | BELOW 91% |  |  | Serum |  |
+| 3772 | s-tsh,s-t4v |  |  | 1243 | 1008 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 3773 | s-tsh-peg | mu/l | mu/l | 565 | 315 | 50% | name+unit+values | 0 | [0.88, 1.65, 2.24, 2.8, 3.28, 3.72, 4.48, 5.38, 7.58] |  |  |  |  |  | Serum |  |
+| 3774 | s-tsh-peg |  |  | 568 | 216 | 50% | name+values | 68.13 | [1.21, 1.69, 2.12, 2.56, 3.14, 3.52, 4.16, 5.4, 8.7] |  |  |  |  |  | Serum |  |
+| 3775 | s-tshrefl | mu/l | mu/l | 1735 | 921 | 19% | name+unit+values | 0 | [0.47, 0.81, 1.1, 1.3, 1.5, 1.7, 2, 2.6, 3.5] | AF[0.5,3.6] AM[0.5,3.6] | N[288];A[297] |  |  |  | Serum |  |
+| 3776 | s-tshrefl |  |  | 7194 | 5470 | 81% | name | 100 |  | AF[0.5,3.6] | N[5340];A[18] | BELOW <1% |  |  | Serum |  |
+| 3777 | s-tshreflpt |  |  | 1404 | 1278 | 100% | name | 100 |  |  | N[1404] |  |  |  | Serum |  |
+| 3778 | tb1 | iu/ml | iu/ml | 124 | 109 | 2% | name+unit+values | 0 | [0.42, 0.5, 0.59, 0.7, 0.89, 1.31, 2.15, 3.21, 5.09] | AF[,0.35] AM[,0.35] | A[124] |  |  |  |  |  |
+| 3779 | tb1 |  |  | 5855 | 5165 | 98% | name+values | 98.26 | [0.43, 0.61, 0.77, 0.84, 1.37, 1.93, 2.81, 3.85, 6.35] | AF[,0.35] AM[,0.35] | A[104] | BELOW 80% |  |  |  |  |
+| 3780 | tb2 | iu/ml | iu/ml | 136 | 118 | 2% | name+unit+values | 2.21 | [0.43, 0.49, 0.58, 0.68, 0.83, 1.16, 2.01, 3.36, 5.4] | AF[,0.35] AM[,0.35] |  |  |  |  |  |  |
+| 3781 | tb2 |  |  | 5800 | 5126 | 98% | name+values | 98.09 | [0.4, 0.47, 0.59, 0.84, 1.11, 1.74, 2.68, 3.62, 5.12] | AF[,0.35] AM[,0.35] | A[113] | BELOW 81% |  |  |  |  |
+| 3782 | th/to |  |  | 466 | 436 | 100% | name | 100 |  |  |  | POS 3%, NEG 93% |  |  |  |  |
+| 3783 | thc |  |  | 287 | 68 | 100% | name | 100 |  |  |  | POS 11%, NEG 89% |  |  |  |  |
+| 3784 | thc50 |  |  | 507 | 22 | 100% | name | 100 |  |  |  | POS 5%, NEG 95% |  |  |  |  |
+| 3785 | tir |  |  | 168 | 50 | 100% | name | 0.6 |  |  |  |  |  |  |  |  |
+| 3786 | tml |  |  | 325 | 71 | 100% | name | 100 |  |  |  | POS 22%, NEG 78% |  |  |  |  |
+| 3787 | u-thc |  |  | 157 | 21 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 3788 | u-tml |  |  | 145 | 12 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 3789 | vb-thb | g/l | g/l | 31094 | 11283 | 99% | name+unit+values | 0 | [96, 106, 114, 121, 128, 134, 141, 147, 156] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | A[7234];L[3267];H[369] |  |  |  | Venous blood |  |
+| 3790 | vb-thb |  |  | 303 | 277 | 1% | name | 79.87 |  | AF[117,155] AM[134,167] | A[21];L[12] |  |  |  | Venous blood |  |
 

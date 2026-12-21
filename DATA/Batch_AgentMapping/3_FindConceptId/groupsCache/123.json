@@ -1,599 +1,552 @@
 {
   "rows": [
     {
-      "row_id": 5330,
-      "omop_concept_id": "3028653",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Arterial blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hb-co and analyte_meaning Hemoglobiini, hiilimonoksidi ; [fraction] bcs UNIT % and values 0.4-2.1 with ref 0.4-2 ; in Arterial blood bcs prefix ab-",
+      "row_id": 5598,
+      "omop_concept_id": "3007286",
+      "omop_concept_name": "Helminth identified in Specimen",
+      "reasoning": "Helminth identified bcs -Mato, lajimääritys in LongName and mato in TEST_NAME ; in Specimen bcs leading - prefix indicates unspecified specimen ; no method stated in row",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5331,
-      "omop_concept_id": "3028653",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Arterial blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hb-co and analyte_meaning Hemoglobiini, hiilimonoksidi ; [fraction] bcs ref range 0.4-2 and BELOW 17% indicating quantitative reporting ; in Arterial blood bcs prefix ab-",
+      "row_id": 5599,
+      "omop_concept_id": "3033427",
+      "omop_concept_name": "Fungus identified in Specimen",
+      "reasoning": "Fungus identified bcs -Sieni, lajimääritys in LongName and sien in TEST_NAME ; in Specimen bcs leading - prefix indicates unspecified specimen ; no method stated in row",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5600,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Arterial blood bcs ab- prefix ; by calculation bcs only calculation concepts exist for base excess and UNIT mmol/l with values [-5.1..5.8] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5601,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Arterial blood bcs ab- prefix ; by calculation bcs only calculation concepts exist and reference_ranges [-2.5,2.5] confirm mmol/l",
       "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 5332,
-      "omop_concept_id": "3028653",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Arterial blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hemoglobiini,hiilimonoksidi ; [fraction] bcs UNIT % and values 0.8-2.7 ; in Arterial blood bcs prefix ab-",
+      "row_id": 5602,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Arterial blood bcs ab- prefix ; by calculation bcs UNIT mmol/l and values [-5.9..6.6] match calculated base excess",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5333,
-      "omop_concept_id": "3028653",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Arterial blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hiilimonoksidi-hb ; [fraction] bcs UNIT % and values 0.4-1.8 with ref 0-3 ; in Arterial blood bcs prefix ab-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5334,
-      "omop_concept_id": "3002173",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
-      "reasoning": "Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs UNIT g/l and values 90-148 with ref 117-167 ; in Arterial blood bcs prefix ab-",
+      "row_id": 5603,
+      "omop_concept_id": "3013867",
+      "omop_concept_name": "Bacteria identified in Specimen by Aerobe culture",
+      "reasoning": "Bacteria identified bcs baktlm in TEST_NAME and Bakteeri in analyte_meaning ; in Specimen bcs no specimen prefix ; by Aerobe culture bcs aerobinen lajimääritys in analyte_meaning",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3006239",
-          "reason": "Code specifies verikaasuanalysaattorista (from blood gas analyzer), which frequently uses CO-oximetry"
+          "omop_concept_id": "3002619",
+          "reason": "TEST_NAME baktlm does not explicitly include a culture or aerobe suffix, so generic culture could fit if non-aerobic methods are included"
         }
       ]
     },
     {
-      "row_id": 5335,
-      "omop_concept_id": "3004410",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hb-a1c and LongName Hemoglobiini-A1C, glykoitunut ; [fraction] bcs UNIT % and values 5.3-7.8 with ref 4-6 ; in Blood bcs prefix b-",
+      "row_id": 5604,
+      "omop_concept_id": "3006315",
+      "omop_concept_name": "Basophils [#/volume] in Blood",
+      "reasoning": "Basophils bcs basofiilien in TEST_NAME ; [#/volume] bcs abs.määrä in TEST_NAME and UNIT e9/l with deciles [0.02..0.06] ; in Blood bcs normal counts N[178] at [0.02..0.06] e9/l despite no explicit specimen word in TEST_NAME ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5336,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hb-a1c and LongName Hemoglobiini-A1C, glykoitunut ; [substance ratio] bcs UNIT mmol/mol and values 34-62 with ref 20-42 ; in Blood bcs prefix b- ; by IFCC protocol bcs mmol/mol and ref 20-42 are IFCC standardized",
+      "row_id": 5605,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Capillary blood bcs cb- prefix ; by calculation bcs UNIT mmol/l and deciles [-4.8..6.5] match calculated base excess",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5337,
-      "omop_concept_id": "3004410",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hb-a1c and LongName Hemoglobiini-A1C, glykoitunut ; [fraction] bcs ref range 4-6 indicating DCCT/NGSP % ; in Blood bcs prefix b-",
+      "row_id": 5606,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Capillary blood bcs cb- prefix ; by calculation bcs reference_ranges [-3,3] confirm mmol/l",
       "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 5338,
-      "omop_concept_id": "3023081",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hb-co and LongName Hemoglobiini, hiilimonoksidi ; [fraction] bcs UNIT % and values 0.9-2.6 with ref <=3 ; in Blood bcs prefix b-",
+      "row_id": 5607,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Capillary blood bcs cb- prefix ; by calculation bcs UNIT mmol/l and deciles [-5..6.8] match",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5339,
-      "omop_concept_id": "3023081",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hb-co and LongName Hemoglobiini, hiilimonoksidi ; [fraction] bcs values -0.4 to 2 and ref <=3 ; in Blood bcs prefix b-",
+      "row_id": 5608,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME and reference_ranges [-2.5,2.5] ; in Capillary blood bcs cb- prefix ; by calculation bcs deciles [-7.3..-0.2] fit mmol/l",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5340,
-      "omop_concept_id": "3018738",
-      "omop_concept_name": "Hemoglobin F/Hemoglobin.total in Blood",
-      "reasoning": "Hemoglobin F/Hemoglobin.total bcs hb-f and LongName Hemoglobiini, fetaali ; [fraction] bcs UNIT % and values 0-30 ; in Blood bcs prefix b-",
+      "row_id": 5609,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and deciles [1..1.2] ; in Capillary blood bcs cb- prefix ; by Coagulation assay bcs pikamääritys and only coagulation assay INR concepts exist",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5341,
-      "omop_concept_id": "3018738",
-      "omop_concept_name": "Hemoglobin F/Hemoglobin.total in Blood",
-      "reasoning": "Hemoglobin F/Hemoglobin.total bcs hb-f and LongName Hemoglobiini, fetaali ; [fraction] bcs BELOW 97% showing quantitative results below detection limit ; in Blood bcs prefix b-",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5342,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hb and LongName Hemoglobiini, vieritutkimus ; [Mass/volume] bcs UNIT g/l and values 103-154 with ref 117-167 ; in Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5343,
-      "omop_concept_id": "3004410",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c and LongName Hemoglobiini-A1c ; [fraction] bcs UNIT % and values 5.3-8.5 with ref 4-6 ; in Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5344,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c and LongName Hemoglobiini-A1c ; [substance ratio] bcs values 34-61 and ref 20-42 indicating mmol/mol despite truncated UNIT mmol ; in Blood bcs prefix b- ; by IFCC protocol bcs values and ref match IFCC",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5345,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c and LongName Hemoglobiini-A1c ; [substance ratio] bcs UNIT mmol/mol and values 33-60 with ref 20-42 ; in Blood bcs prefix b- ; by IFCC protocol bcs mmol/mol and ref 20-42 are IFCC standardized",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5346,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c and LongName Hemoglobiini-A1c ; [substance ratio] bcs ref range 20-42 indicating IFCC mmol/mol ; in Blood bcs prefix b- ; by IFCC protocol bcs ref 20-42 is IFCC standardized",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5347,
-      "omop_concept_id": "3004410",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in hba1cvt ; [fraction] bcs UNIT % and values 5.8-8.7 with ref 4-6 ; in Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5348,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in hba1cvt ; [substance ratio] bcs UNIT mmol/mol and values 42-77 with ref 20-42 ; in Blood bcs prefix b- ; by IFCC protocol bcs mmol/mol and ref 20-42 are IFCC standardized",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5349,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c in hba1cvt ; [substance ratio] bcs ref range 20-41 indicating IFCC mmol/mol ; in Blood bcs prefix b- ; by IFCC protocol bcs ref 20-41 is IFCC standardized",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5350,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini(oma) ; [Mass/volume] bcs UNIT g/l and values 102-151 with ref 117-167 ; in Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5351,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini,poc-tutkimus ; [Mass/volume] bcs UNIT g/l and values 116-155 with ref 117-167 ; in Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5352,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini,vieritutkimus ; [Mass/volume] bcs values 97-155 indicating g/l ; in Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5353,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c ; [substance ratio] bcs UNIT mmol/mol and values 33-57 with ref 20-42 ; in Blood bcs prefix b- ; by IFCC protocol bcs mmol/mol and ref 20-42 are IFCC standardized",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5354,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hemoglobiinipikahoitoyksiköt ; [Mass/volume] bcs UNIT g/l and values 92-153 ; in Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5355,
-      "omop_concept_id": "3011689",
-      "omop_concept_name": "Deoxyhemoglobin/Hemoglobin.total in Blood",
-      "reasoning": "Deoxyhemoglobin/Hemoglobin.total bcs hhb (reduced/deoxyhemoglobin in blood) ; [fraction] bcs UNIT % and values 0.4-9.3 ; in Blood bcs prefix b-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5356,
-      "omop_concept_id": "3035941",
-      "omop_concept_name": "MCH [Entitic mass]",
-      "reasoning": "MCH bcs e-hemoglobiini(massa) ; [Entitic mass] bcs UNIT pg and values 28-33 with ref 27-33",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5357,
-      "omop_concept_id": "3003338",
-      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
-      "reasoning": "MCHC bcs e-hemoglobiini(massakonsentraatio) ; [Entitic Mass/volume] bcs UNIT g/l and values 314-344 with ref 320-355 ; in Red Blood Cells bcs prefix e-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5358,
-      "omop_concept_id": "3035941",
-      "omop_concept_name": "MCH [Entitic mass]",
-      "reasoning": "MCH bcs e-hemoglobiini,keskimassa ; [Entitic mass] bcs UNIT pg and values 28-33 with ref 25-33",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5359,
-      "omop_concept_id": "3035941",
-      "omop_concept_name": "MCH [Entitic mass]",
-      "reasoning": "MCH bcs e-hemoglobiini,keskimassa,poc-tutkimus ; [Entitic mass] bcs UNIT pg and values 28.1-32.4 with ref 27-33",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5360,
-      "omop_concept_id": "3003338",
-      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
-      "reasoning": "MCHC bcs e-hemoglobiini,keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l and values 314-343 with ref 315-355 ; in Red Blood Cells bcs prefix e-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5361,
-      "omop_concept_id": "3003338",
-      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
-      "reasoning": "MCHC bcs e-hemoglobiini,keskimassakonsentraatiopoc-tutkimus ; [Entitic Mass/volume] bcs UNIT g/l and values 318-344 with ref 320-355 ; in Red Blood Cells bcs prefix e-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5362,
-      "omop_concept_id": "3035941",
-      "omop_concept_name": "MCH [Entitic mass]",
-      "reasoning": "MCH bcs e-mch and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs values 29-32 match pg and contradict erroneous UNIT fl at 0% unit_share",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5363,
-      "omop_concept_id": "3035941",
-      "omop_concept_name": "MCH [Entitic mass]",
-      "reasoning": "MCH bcs e-mch and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs UNIT pg and values 28-33 with ref 25-33",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5364,
-      "omop_concept_id": "3035941",
-      "omop_concept_name": "MCH [Entitic mass]",
-      "reasoning": "MCH bcs e-mch and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs UNIT pg/cell and values 27.4-32.4 with ref 27-33",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5365,
-      "omop_concept_id": "3035941",
-      "omop_concept_name": "MCH [Entitic mass]",
-      "reasoning": "MCH bcs e-mch and LongName E -Hemoglobiini, keskimassa ; [Entitic mass] bcs ref range 27-33 indicating pg",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5366,
-      "omop_concept_id": "3003338",
-      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
-      "reasoning": "MCHC bcs e-mchc and LongName E -Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs UNIT g/l and values 314-346 with ref 310-370 ; in Red Blood Cells bcs prefix e-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5367,
-      "omop_concept_id": "3003338",
-      "omop_concept_name": "MCHC [Entitic Mass/volume] in Red Blood Cells",
-      "reasoning": "MCHC bcs e-mchc and LongName E -Hemoglobiini, keskimassakonsentraatio ; [Entitic Mass/volume] bcs ref range 320-355 indicating g/l ; in Red Blood Cells bcs prefix e-",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5368,
-      "omop_concept_id": "3016251",
-      "omop_concept_name": "Hemoglobin.gastrointestinal [Presence] in Stool",
-      "reasoning": "Hemoglobin.gastrointestinal bcs f-hb-o and LongName F -Hemoglobiini (kval) ; [Presence] bcs suffix -o, (kval), and POS 25%/NEG 68% ; in Stool bcs prefix f-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5369,
-      "omop_concept_id": "3012471",
-      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
-      "reasoning": "Hemoglobin.gastrointestinal.lower bcs f-hemoglobiini,ihmisen(kval) ; [Presence] bcs (kval) and POS 23%/NEG 73% ; in Stool bcs prefix f- ; by Immunoassay bcs ihmisen (human hemoglobin) denotes immunochemical FIT assay",
+      "row_id": 5610,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles [2..107] ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pikamääritys in TEST_NAME",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3016251",
-          "reason": "Does not add .lower or Immunoassay, though misses the human-specific immunoassay distinction"
+          "omop_concept_id": "1091617",
+          "reason": "pikamääritys states rapid testing without explicitly naming immunoassay"
         }
       ]
     },
     {
-      "row_id": 5370,
-      "omop_concept_id": "40761554",
-      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Mass/volume] in Stool by Immunoassay",
-      "reasoning": "Hemoglobin.gastrointestinal.lower bcs f-hemoglobiini,ihmisen(kvant) ; [Mass/volume] bcs (kvant) and ABOVE 8%/BELOW 65% indicate quantitative concentration (no unit/ref to distinguish ug/L vs ug/g) ; in Stool bcs prefix f- ; by Immunoassay bcs ihmisen (human hemoglobin)",
+      "row_id": 5611,
+      "omop_concept_id": "1469985",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "C reactive protein bcs crp in TEST_NAME ; [Mass/volume] bcs reference_ranges [0,8] and pos_neg_p ABOVE 16%, BELOW 84% ; in Serum, Plasma or Blood bcs no specimen stated in TEST_NAME ; by Rapid immunoassay bcs pikamääritys in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "pikamääritys states rapid testing without explicitly naming immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 5612,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs abo-jarh in TEST_NAME ; [Type] bcs veriryhmämääritys in TEST_NAME ; in Blood bcs e- prefix for blood group testing",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5613,
+      "omop_concept_id": "3003694",
+      "omop_concept_name": "ABO and Rh group [Type] in Blood",
+      "reasoning": "ABO and Rh group bcs abo-jarh in TEST_NAME ; [Type] bcs veriryhmämääritys in TEST_NAME ; in Blood bcs e- prefix (neuvolanäyte denotes maternal prenatal blood sample, no separate candidate needed for maternal sample origin) ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5614,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Capillary blood bcs kapillaariveri in TEST_NAME ; by calculation bcs UNIT mmol/l and deciles [-6.4..7.8] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5615,
+      "omop_concept_id": "3003129",
+      "omop_concept_name": "Base excess in Capillary blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Capillary blood bcs kapillaariveri in TEST_NAME ; by calculation bcs reference_ranges [-3,3] confirm mmol/l",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5616,
+      "omop_concept_id": "3012501",
+      "omop_concept_name": "Base excess in Blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Blood bcs koneveri in TEST_NAME indicates whole blood on analyzer without arterial/venous/capillary specification ; by calculation bcs UNIT mmol/l matches",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5617,
+      "omop_concept_id": "3012501",
+      "omop_concept_name": "Base excess in Blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Blood bcs koneveri in TEST_NAME indicates unspecified whole blood ; by calculation bcs only calculation concept exists",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5618,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Venous blood bcs laskimoveri in TEST_NAME ; by calculation bcs UNIT mmol/l and deciles [0.5..6.9] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5619,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME and reference_ranges [-3,3] ; in Venous blood bcs laskimoveri in TEST_NAME ; by calculation bcs deciles [-8..-0.4] fit mmol/l",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5620,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Arterial blood bcs valtimoveri in TEST_NAME ; by calculation bcs UNIT mmol/l and deciles [-1.9..8.2] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5621,
+      "omop_concept_id": "3003396",
+      "omop_concept_name": "Base excess in Arterial blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME and reference_ranges [-3,3] ; in Arterial blood bcs valtimoveri in TEST_NAME ; by calculation bcs deciles [-10.5..-0.6] fit mmol/l",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5622,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in analyte_meaning ; [Units/volume] bcs pos_neg_p BELOW 95% indicates censored quantitative result and standard Finnish RF reporting ; in Serum or Plasma bcs fp- prefix (no --fasting candidate available) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5623,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs standard Finnish RF reporting despite missing UNIT and values ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5624,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in analyte_meaning ; [Units/volume] bcs UNIT iu/ml and deciles [7..107.9] ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5625,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in analyte_meaning ; [Units/volume] bcs deciles [6..29], reference_ranges [,14], and pos_neg_p BELOW 90% ; in Serum or Plasma bcs fs- prefix (no --fasting candidate available) ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5626,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymfosyyttien in TEST_NAME ; [#/volume] bcs absol.määrä in TEST_NAME and UNIT e9/l with deciles [0.86..2.93] ; in Blood bcs normal counts N[178] at [0.86..2.93] e9/l despite no explicit specimen word in TEST_NAME ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5627,
+      "omop_concept_id": "3001604",
+      "omop_concept_name": "Monocytes [#/volume] in Blood",
+      "reasoning": "Monocytes bcs monosyyttien in TEST_NAME ; [#/volume] bcs abs.määrä in TEST_NAME and UNIT e9/l with deciles [0.42..1.02] ; in Blood bcs normal counts N[178] at [0.42..1.02] e9/l despite no explicit specimen word in TEST_NAME ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5628,
+      "omop_concept_id": "3022217",
+      "omop_concept_name": "INR in Platelet poor plasma by Coagulation assay",
+      "reasoning": "INR bcs inr in TEST_NAME and deciles [1.7..3.3] ; in Platelet poor plasma bcs p- prefix ; by Coagulation assay bcs pikamittari and only coagulation assay INR concepts exist",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042605",
+          "reason": "pikamittari POC INR meters often measure whole blood while reporting under a p- code, so Platelet poor plasma or blood could fit"
+        },
+        {
+          "omop_concept_id": "3051593",
+          "reason": "pikamittari POC INR meters physically use capillary whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 5629,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs UNIT iu/ml and deciles [5..47.4] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5630,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs reference_ranges [0,14] and pos_neg_p BELOW 76% ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5631,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs UNIT iu/ml and deciles [6..50] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5632,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs reference_ranges [0,14] and pos_neg_p BELOW 85% ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5633,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori,rf in TEST_NAME ; [Units/volume] bcs UNIT iu/ml and deciles [10.3..85.8] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5634,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori,rf in TEST_NAME ; [Units/volume] bcs reference_ranges [0,14] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5635,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs UNIT iu/ml and deciles [6..99] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5636,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs UNIT u/ml and deciles [10..145] with reference_ranges [,14] ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5637,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs reference_ranges [0,14] and pos_neg_p BELOW 99% ; in Serum or Plasma bcs p- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5638,
+      "omop_concept_id": "3042552",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Pleural fluid",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in analyte_meaning ; [Units/volume] bcs UNIT iu/ml and deciles [0..57] ; in Pleural fluid bcs pf- prefix ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5639,
+      "omop_concept_id": "3042552",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Pleural fluid",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in analyte_meaning ; [Units/volume] bcs pos_neg_p BELOW 37% and standard RF reporting despite missing UNIT ; in Pleural fluid bcs pf- prefix ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5640,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME raskauksienmäärä,g with deciles [1..4] means Gravida (total pregnancies including current, LOINC [#] Pregnancies), which is missing from the candidate list; SNOMED 4078008 Number of previous pregnancies is a different concept that excludes the current pregnancy",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 5641,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs UNIT iu/ml and deciles [11..104] ; in Serum or Plasma bcs standard RF specimen despite no specimen stated in TEST_NAME ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091917",
+          "reason": "no specimen is explicitly stated in TEST_NAME so in Specimen could fit if non-blood specimens are mixed in"
+        }
+      ]
+    },
+    {
+      "row_id": 5642,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs pos_neg_p BELOW 97% and reference_ranges [0,] ; in Serum or Plasma bcs standard RF specimen despite no specimen stated in TEST_NAME ; no method stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091917",
+          "reason": "no specimen is explicitly stated in TEST_NAME so in Specimen could fit"
+        }
+      ]
+    },
+    {
+      "row_id": 5643,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs UNIT kiu/l and deciles [4..42] ; in Serum or Plasma bcs seerumista in TEST_NAME ; no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5644,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs standard Finnish RF reporting despite missing UNIT ; in Serum or Plasma bcs seerumista in TEST_NAME ; no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5645,
+      "omop_concept_id": "44786774",
+      "omop_concept_name": "Adalimumab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab bcs adalimumabipitoisuusmääritys in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and deciles [5.3..17.3] ; in Serum or Plasma bcs s- prefix ; no timing or method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5646,
+      "omop_concept_id": "44786773",
+      "omop_concept_name": "Adalimumab Ab [Mass/volume] in Serum or Plasma",
+      "reasoning": "Adalimumab Ab bcs adalimumabivasta-ainemääritys in TEST_NAME ; [Mass/volume] bcs highest-used in_target quantitative form despite missing UNIT and values ; in Serum or Plasma bcs s- prefix ; no method stated",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "3024966",
-          "reason": "Many Finnish quantitative human fecal Hb assays report in ug/g ([Mass/mass]) rather than ug/L ([Mass/volume]), though 3024966 lacks by Immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 5371,
-      "omop_concept_id": "3024966",
-      "omop_concept_name": "Hemoglobin.gastrointestinal [Mass/mass] in Stool",
-      "reasoning": "Hemoglobin.gastrointestinal bcs f-hemoglobiini,uloste(kvant) ; [Mass/mass] bcs (kvant) and BELOW 53% show quantitative censored numbers (Finnish quantitative fecal Hb uses ug/g) ; in Stool bcs prefix f- and uloste",
-      "certainty": "low",
-      "alternatives": [
+          "omop_concept_id": "36304052",
+          "reason": "adalimumab antibodies are also commonly reported in arbitrary units [Units/volume] when UNIT is absent"
+        },
         {
-          "omop_concept_id": "40761554",
-          "reason": "Could be [Mass/volume] in ug/L if reported per buffer volume, though code does not specify immunoassay"
+          "omop_concept_id": "649422",
+          "reason": "in_target is FALSE, but [Measurement] fits better when neither mass nor unit concentration can be confirmed"
         }
       ]
     },
     {
-      "row_id": 5372,
-      "omop_concept_id": "3024966",
-      "omop_concept_name": "Hemoglobin.gastrointestinal [Mass/mass] in Stool",
-      "reasoning": "Hemoglobin.gastrointestinal bcs f-hhb and LongName F -Hemoglobiini, ihmisen (kvant) ; [Mass/mass] bcs (kvant), BELOW 79%, and ref <=15 matching Finnish ug/g cutoff ; in Stool bcs prefix f-",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40761554",
-          "reason": "Captures by Immunoassay (ihmisen), though uses [Mass/volume] ug/L instead of [Mass/mass] ug/g"
-        }
-      ]
-    },
-    {
-      "row_id": 5373,
-      "omop_concept_id": "3012471",
-      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
-      "reasoning": "Hemoglobin.gastrointestinal.lower bcs f-hhb-o and LongName F -Hemoglobiini, ihmisen (kval) ; [Presence] bcs suffix -o, (kval), and POS 25%/NEG 70% ; in Stool bcs prefix f- ; by Immunoassay bcs ihmisen (human hemoglobin)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3016251",
-          "reason": "Plainer concept without .lower or by Immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 5374,
-      "omop_concept_id": "3012471",
-      "omop_concept_name": "Hemoglobin.gastrointestinal.lower [Presence] in Stool by Immunoassay",
-      "reasoning": "Hemoglobin.gastrointestinal.lower bcs f-hhbseul and LongName F-Hemoglobiini, ihmisen, seulontatutkimus ; [Presence] bcs POS 5%/NEG 95% ; in Stool bcs prefix f- ; by Immunoassay bcs ihmisen (human hemoglobin screening)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3016251",
-          "reason": "Plainer concept without .lower or by Immunoassay"
-        }
-      ]
-    },
-    {
-      "row_id": 5375,
-      "omop_concept_id": "3004410",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hba1c and analyte_meaning Hemoglobiini-A1c ; [fraction] bcs plain concept without unstated protocol when no unit or ref range is present ; in Blood bcs HbA1c is measured in blood (no prefix in code)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "40762352",
-          "reason": "Standard Finnish HbA1c is reported in mmol/mol by IFCC protocol, which cannot be confirmed without unit or reference range"
-        }
-      ]
-    },
-    {
-      "row_id": 5376,
-      "omop_concept_id": "3006184",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and values 95-159 ; in Capillary blood bcs kapill",
+      "row_id": 5647,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs UNIT kiu/l and deciles [4..41] ; in Serum or Plasma bcs s- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5377,
-      "omop_concept_id": "3006184",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Capillary blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and values 99-160 ; in Capillary blood bcs kapillaariveri",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5378,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l ; in Blood bcs koneveri (machine/circuit blood, mapped to general Blood)",
+      "row_id": 5648,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs reumafaktori in TEST_NAME ; [Units/volume] bcs reference_ranges [0,14] and pos_neg_p BELOW 82% ; in Serum or Plasma bcs s- prefix ; no method stated",
       "certainty": "medium",
       "alternatives": []
     },
     {
-      "row_id": 5379,
-      "omop_concept_id": "3004119",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and values 97-155 with ref 117-167 ; in Venous blood bcs laskimoveri",
+      "row_id": 5649,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs UNIT iu/ml and deciles [7..52.8] ; in Serum or Plasma bcs s- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5380,
-      "omop_concept_id": "3002173",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and values 87-154 with ref 117-167 ; in Arterial blood bcs valtim",
+      "row_id": 5650,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs UNIT kiu/l and deciles [5..34] ; in Serum or Plasma bcs s- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5381,
-      "omop_concept_id": "3002173",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Arterial blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini(totaali) ; [Mass/volume] bcs UNIT g/l and values 89-153 with ref 117-167 ; in Arterial blood bcs valtimoveri",
+      "row_id": 5651,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs UNIT u/ml and deciles [5..36] ; in Serum or Plasma bcs s- prefix ; no method stated",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5382,
-      "omop_concept_id": "3023081",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hemoglobiini,hiilimonoksidi ; [fraction] bcs UNIT % and values 0.8-2 with ref <=2.3 ; in Blood bcs veri",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5383,
-      "omop_concept_id": "3035941",
-      "omop_concept_name": "MCH [Entitic mass]",
-      "reasoning": "MCH bcs hemoglobiini,keskimassa ; [Entitic mass] bcs UNIT pg and values 28-32 with ref 27-33",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5384,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini,pikatesti ; [Mass/volume] bcs UNIT g/l and values 114-158 ; in Blood bcs values/unit match blood hemoglobin (no specimen word in code)",
+      "row_id": 5652,
+      "omop_concept_id": "3021614",
+      "omop_concept_name": "Rheumatoid factor [Units/volume] in Serum or Plasma",
+      "reasoning": "Rheumatoid factor bcs rf in TEST_NAME and Reumafaktori in LongName ; [Units/volume] bcs reference_ranges [0,14] and pos_neg_p BELOW 95% ; in Serum or Plasma bcs s- prefix ; no method stated",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3006184",
-          "reason": "Rapid hemoglobin tests (pikatesti) are often performed on capillary blood, though specimen is unstated"
-        }
-      ]
+      "alternatives": []
     },
     {
-      "row_id": 5385,
-      "omop_concept_id": "3000963",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
-      "reasoning": "Hemoglobin bcs hemoglobiini,verestä,vieritesti ; [Mass/volume] bcs UNIT g/l and values 90-152 ; in Blood bcs verestä",
+      "row_id": 5653,
+      "omop_concept_id": "4264419",
+      "omop_concept_name": "Parity",
+      "reasoning": "Parity bcs synnytystenmäärä,p in TEST_NAME and deciles [0..2] ; no LOINC parity candidate present so SNOMED chosen",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5386,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c ; [substance ratio] bcs UNIT mmol/mol and values 33-49 with ref 20-42 ; in Blood bcs HbA1c is measured in blood (no specimen word in code) ; by IFCC protocol bcs mmol/mol and ref 20-42 are IFCC standardized",
+      "row_id": 5654,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs baktlm in TEST_NAME and Bakteeri, aerobinen lajimääritys in analyte_meaning ; in Urine bcs u- prefix ; by Culture bcs aerobinen lajimääritys and only Urine culture concept available",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5387,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c,glykoitunut(6128b-hba1c) ; [substance ratio] bcs UNIT mmol/mol and values 34-48 with ref 20-42 ; in Blood bcs b-hba1c in name ; by IFCC protocol bcs mmol/mol and ref 20-42 are IFCC standardized",
+      "row_id": 5655,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Venous blood bcs vb- prefix ; by calculation bcs UNIT mmol/l and deciles [-5.1..5.2] match",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5388,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c,glykoitunut(b-hba1c) ; [substance ratio] bcs UNIT mmol/mol and values 33-50 with ref 20-42 ; in Blood bcs b-hba1c in name ; by IFCC protocol bcs mmol/mol and ref 20-42 are IFCC standardized",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5389,
-      "omop_concept_id": "40762352",
-      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
-      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs hemoglobiini-a1c ; [substance ratio] bcs UNIT mmol/mol and values 33-58 with ref 20-42 ; in Blood bcs verestä ; by IFCC protocol bcs mmol/mol and ref 20-42 are IFCC standardized",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5390,
-      "omop_concept_id": "3003344",
-      "omop_concept_name": "Hemoglobin [Presence] in Urine",
-      "reasoning": "Hemoglobin bcs hb and LongName U -Hemoglobiini (kval) ; [Presence] bcs suffix -o, (kval), and POS 81% (values 1-3 are ordinal grades) ; in Urine bcs prefix u-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5391,
-      "omop_concept_id": "3003344",
-      "omop_concept_name": "Hemoglobin [Presence] in Urine",
-      "reasoning": "Hemoglobin bcs hb and LongName U -Hemoglobiini (kval) ; [Presence] bcs suffix -o, (kval), and POS 28%/NEG 70% ; in Urine bcs prefix u-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5392,
-      "omop_concept_id": "3003344",
-      "omop_concept_name": "Hemoglobin [Presence] in Urine",
-      "reasoning": "Hemoglobin bcs hemoglobiini(kval) ; [Presence] bcs (kval), value_missing_p 98.14%, and POS 32%/NEG 66% ; in Urine bcs prefix u-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5393,
-      "omop_concept_id": "3010517",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Venous blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hb-co and analyte_meaning Hemoglobiini, hiilimonoksidi ; [fraction] bcs UNIT % and values 0.3-2.2 with ref 0.4-2 ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5394,
-      "omop_concept_id": "3004119",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
-      "reasoning": "Hemoglobin bcs hb and analyte_meaning Hemoglobiini, vieritutkimus ; [Mass/volume] bcs UNIT g/l and values 111-166 ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5395,
-      "omop_concept_id": "3010517",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Venous blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hemoglobiini,hiilimonoksidi ; [fraction] bcs UNIT % and values 0.6-2.2 ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5396,
-      "omop_concept_id": "3010517",
-      "omop_concept_name": "Carboxyhemoglobin/Hemoglobin.total in Venous blood",
-      "reasoning": "Carboxyhemoglobin/Hemoglobin.total bcs hiilimonoksidi-hb ; [fraction] bcs UNIT % and values 0.6-2 with ref 0-3 ; in Venous blood bcs prefix vb-",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5397,
-      "omop_concept_id": "3004119",
-      "omop_concept_name": "Hemoglobin [Mass/volume] in Venous blood",
-      "reasoning": "Hemoglobin bcs kokonaishemoglobiini ; [Mass/volume] bcs UNIT g/l and values 95-157 with ref 117-167 ; in Venous blood bcs prefix vb-",
+      "row_id": 5656,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs be in TEST_NAME and emäsylimäärä in LongName ; in Venous blood bcs vb- prefix ; by calculation bcs reference_ranges [-3,3] confirm mmol/l",
       "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "46235392",
-          "reason": "Code specifies verikaasuanalysaattorista (from blood gas analyzer), which frequently uses CO-oximetry"
-        }
-      ]
+      "alternatives": []
+    },
+    {
+      "row_id": 5657,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Venous blood bcs vb- prefix ; by calculation bcs UNIT mmol/l and deciles [-4.8..6] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5658,
+      "omop_concept_id": "3002032",
+      "omop_concept_name": "Base excess in Venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Venous blood bcs vb- prefix ; by calculation bcs reference_ranges [-2.5,2.5] confirm mmol/l",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 5659,
+      "omop_concept_id": "1616922",
+      "omop_concept_name": "Base excess in Central venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Central venous blood bcs zb- prefix (central blood) ; by calculation bcs UNIT mmol/l and deciles [0.1..6.2] match",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 5660,
+      "omop_concept_id": "1616922",
+      "omop_concept_name": "Base excess in Central venous blood by calculation",
+      "reasoning": "Base excess bcs emäsylimäärä in TEST_NAME ; in Central venous blood bcs zb- prefix (central blood) ; by calculation bcs deciles [-5.5..-0.6] fit mmol/l",
+      "certainty": "high",
+      "alternatives": []
     }
   ],
-  "reflection": "All 68 rows in group 123 were mapped across hemoglobin, carboxyhemoglobin, deoxyhemoglobin, HbA1c, HbF, MCH, MCHC, fecal occult hemoglobin, and urine hemoglobin. Key observations and gaps: (1) For quantitative human fecal hemoglobin (`f-hhb` row 5372, `f-hemoglobiini,ihmisen(kvant)` row 5370, `f-hemoglobiini,uloste(kvant)` row 5371), the candidate list lacks `Hemoglobin.gastrointestinal.lower [Mass/mass] in Stool by Immunoassay` (which would match Finnish `ug/g` reporting with cutoff `<15` as seen in row 5372), forcing a tradeoff between `3024966` (`[Mass/mass]` without Immunoassay) and `40761554` (`by Immunoassay` in `[Mass/volume]`). (2) `40762352` (`Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol`) has `target_unit` listed as `%` in the metadata table even though IFCC HbA1c (`b-hba1c` in rows 5336, 5344-5346, 5348-5349, 5353, 5386-5389) uses `mmol/mol` and reference range `20-42`. (3) In row 5355 (`b-hhb`), `analyte_meaning` erroneously matched fecal human hemoglobin (`Hemoglobiini, ihmisen (kvant)`), whereas the `b-` prefix and `%` values `0.4-9.3` clearly indicate blood deoxyhemoglobin (`3011689`). (4) Unit typos were caught via value distributions in row 5344 (`mmol` with values `34-61` -> IFCC `mmol/mol`) and row 5362 (`e-mch` with `fl` and values `29-32` -> `MCH [Entitic mass]` in `pg`)."
+  "reflection": "### Group 123 Reflection\n\n- **Mapped rows (62/63):** Almost all rows mapped cleanly, spanning base excess across arterial (`ab-`), capillary (`cb-`), venous (`vb-`), central venous (`zb-`), and unspecified blood (`koneveri`), rheumatoid factor (`p-`, `s-`, `fs-`, `fp-`, `pf-`, and unprefixed), rapid CRP (`crp-pikamääritys`), POC/capillary INR, blood group (`e-abo-jarh-*`), absolute leukocyte subset counts, adalimumab / adalimumab antibodies, and microbial identifications (`-matolm`, `-sienlm`, `baktlm`, `u-baktlm`).\n- **Unmapped row (1/63):** Row `5640` (`raskauksienmäärä,g`, Gravida) was left unmapped because the corresponding LOINC concept (`[#] Pregnancies`) was missing from the candidate table; the retrieved SNOMED concept `4078008` (`Number of previous pregnancies`) is clinically distinct as confirmed by the deciles starting at `1` rather than `0`.\n- **Candidate list & target gaps:**\n  - No `--fasting` rheumatoid factor concept was available for `fp-rf`, `fs-rf`, and `fs-reumafaktori`, requiring fallback to `3021614` (`Rheumatoid factor [Units/volume] in Serum or Plasma`).\n  - For `synnytystenmäärä,p` (row `5653`), no LOINC parity concept (`[#] Parity`) was retrieved, so SNOMED `4264419` (`Parity`) was used.\n  - For `s-adalimumabivasta-ainemääritys` (row `5646`), no unit or values were available to distinguish `[Mass/volume]` (`44786773`) from `[Units/volume]` (`36304052`), and the unit-agnostic `[Measurement]` concept (`649422`) was marked `in_target = FALSE`."
 }

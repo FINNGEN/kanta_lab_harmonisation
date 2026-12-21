@@ -1,0 +1,200 @@
+{
+  "rows": [
+    {
+      "row_id": 6827,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,iga-vasta-aineet ; [Units/volume] bcs UNIT u/ml and numeric value_deciles 0.2-1.6 ; in Serum bcs no specimen stated in TEST_NAME, Serum is standard and the only specimen without method in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME; Serum is assumed as standard."
+        }
+      ]
+    },
+    {
+      "row_id": 6828,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,iga-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 56% shows numeric values cut at a detection limit and Finnish labs report tTG IgA in U/ml ; in Serum bcs seerumista in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and numeric value_deciles are absent, though BELOW 56% confirms quantitative reporting."
+        }
+      ]
+    },
+    {
+      "row_id": 6829,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs UNIT u/ml and value_deciles 1-6.8 ; in Serum bcs seerumista in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6830,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs code does not state qualitative and Finnish labs report tTG IgA quantitatively in U/ml ; in Serum bcs seerumista in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030555",
+          "reason": "No unit or values are present in this row, so qualitative Presence reporting cannot be ruled out from this row alone."
+        }
+      ]
+    },
+    {
+      "row_id": 6831,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME kudostransglutaminaasi,igg-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 29% indicates numeric results cut at a detection limit and standard reporting in U/ml ; in Serum bcs no specimen stated in TEST_NAME, Serum is standard and the only specimen without method in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is stated in TEST_NAME and UNIT is absent."
+        }
+      ]
+    },
+    {
+      "row_id": 6832,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,iga-vasta-aineet ; [Units/volume] bcs pos_neg_p BELOW 95% and reference_ranges AF[,7] AM[,7] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6833,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,iga-vasta-aineet (osatutk. marks it as a component test) ; [Units/volume] bcs code does not read as qualitative and Finnish labs report tTG IgA in U/ml ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030555",
+          "reason": "UNIT, values, and reference ranges are all missing, so qualitative reporting is possible."
+        }
+      ]
+    },
+    {
+      "row_id": 6834,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles 0.2-1.5, and reference_ranges [0,7] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6835,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet ; [Units/volume] bcs pos_neg_p ABOVE <1%, BELOW 90% and reference_ranges [,7] ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6836,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet(keliakia) ; [Units/volume] bcs pos_neg_p BELOW 95% shows numeric values cut at a limit and standard reporting in U/ml ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6837,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs TEST_NAME kudostransglutaminaasi,igavasta-aineet,keliakiatutkimus ; [Units/volume] bcs code does not read as qualitative and Finnish labs report tTG IgA in U/ml ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030555",
+          "reason": "UNIT, values, and reference ranges are absent, so qualitative screening reporting cannot be excluded."
+        }
+      ]
+    },
+    {
+      "row_id": 6838,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME kudostransglutaminaasi,iggva(keliakia) ; [Units/volume] bcs code does not read as qualitative and Finnish labs report tTG IgG in U/ml ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041421",
+          "reason": "UNIT, values, and reference ranges are absent, so qualitative Presence reporting is possible."
+        }
+      ]
+    },
+    {
+      "row_id": 6839,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs TEST_NAME kudostransglutaminaasi,iggvasta-aineet ; [Units/volume] bcs reference_ranges AF[,7] AM[,7] and pos_neg_p BELOW 4% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6840,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME s-transglutaminaasivasta-aineet does not specify IgA or IgG class while reference_ranges AF[,7] AM[,7] indicate a quantitative [Units/volume] assay; no candidate offers Tissue transglutaminase Ab [Units/volume] in Serum without inventing IgA/IgG or changing property to Presence or Titer",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6841,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs LongName S -Kudostransglutaminaasi, IgA-vasta-aineet and TEST_NAME s-ttgaba ; [Units/volume] bcs UNIT eliau/ml, value_deciles 0.6-2.1, and reference_ranges [,7] ; in Serum bcs s- prefix and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6842,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs LongName S -Kudostransglutaminaasi, IgA-vasta-aineet and TEST_NAME s-ttgaba ; [Units/volume] bcs value_deciles 0.2-2.1 and reference_ranges [0,7] overriding the erroneous 0%-share UNIT form ; in Serum bcs s- prefix and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6843,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs LongName S -Kudostransglutaminaasi, IgA-vasta-aineet and TEST_NAME s-ttgaba ; [Units/volume] bcs UNIT u/ml, value_deciles 0.2-1.9, and reference_ranges [0,7] ; in Serum bcs s- prefix and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6844,
+      "omop_concept_id": "3019050",
+      "omop_concept_name": "Tissue transglutaminase IgA Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgA Ab bcs LongName S -Kudostransglutaminaasi, IgA-vasta-aineet and TEST_NAME s-ttgaba ; [Units/volume] bcs pos_neg_p BELOW 96% and reference_ranges [,7] ; in Serum bcs s- prefix and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6845,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs LongName S -Kudostransglutaminaasi, IgG-vasta-aineet and TEST_NAME s-ttgabg ; [Units/volume] bcs UNIT u/ml, value_deciles 0.7-98, and reference_ranges [0,7] ; in Serum bcs s- prefix and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6846,
+      "omop_concept_id": "3046870",
+      "omop_concept_name": "Tissue transglutaminase IgG Ab [Units/volume] in Serum",
+      "reasoning": "Tissue transglutaminase IgG Ab bcs LongName S -Kudostransglutaminaasi, IgG-vasta-aineet and TEST_NAME s-ttgabg ; [Units/volume] bcs value_deciles 0.7-3.8, reference_ranges [0,7] and [0,10], and pos_neg_p BELOW 10% ; in Serum bcs s- prefix and LongName S -",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Mapped 19 of 20 rows in group 151 to `3019050` (Tissue transglutaminase IgA Ab [Units/volume] in Serum) or `3046870` (Tissue transglutaminase IgG Ab [Units/volume] in Serum). Evidence from `pos_neg_p` (`BELOW` >50%) and `reference_ranges` (`[,7]`) cleanly resolved quantitative property for several unitless rows (`6828`, `6832`, `6835`, `6836`, `6839`, `6844`), and values/reference ranges overrode the bogus `form` unit in `6842`. Row `6840` (`s-transglutaminaasivasta-aineet`) was left unmapped because it specifies neither IgA nor IgG while having quantitative reference ranges `[,7]`, and the candidate table lacks a quantitative class-unspecified `Tissue transglutaminase Ab [Units/volume] in Serum` concept. Also note that `3046870` has `target_unit` `[arb'U]` instead of `[arb'U]/L` in the target metadata, which looks like a target-table typo worth checking."
+}

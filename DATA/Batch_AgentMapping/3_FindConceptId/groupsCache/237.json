@@ -1,0 +1,497 @@
+{
+  "rows": [
+    {
+      "row_id": 10213,
+      "omop_concept_id": "1761890",
+      "omop_concept_name": "Staphylococcus aureus [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Staphylococcus aureus bcs s.aureus in TEST_NAME ; [Presence] bcs qualitative culture with no values ; in Specimen bcs generic system as no Nose-specific S. aureus culture concept is in candidates (code says nenasta) ; by Organism specific culture bcs viljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies nose (nenasta), but only a generic Specimen S. aureus culture concept is in the candidate list (the Nose concepts are MRSA or DNA by NAA)."
+        }
+      ]
+    },
+    {
+      "row_id": 10214,
+      "omop_concept_id": "46237026",
+      "omop_concept_name": "Ankle-brachial index",
+      "reasoning": "Ankle-brachial index bcs abiras in TEST_NAME and Alaraajavaltimoiden verenkierron mittaus in LongName ; post-exercise timing bcs rasituksen yhteydessa in LongName is omitted as no post-exercise ABI concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40489833",
+          "reason": "SNOMED equivalent Ankle brachial pressure index, also missing the post-exercise qualifier."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies exercise (rasituksen yhteydessa), which is absent from the candidate concept."
+        }
+      ]
+    },
+    {
+      "row_id": 10215,
+      "omop_concept_id": "1260014",
+      "omop_concept_name": "Dementia evaluation panel - Cerebral spinal fluid",
+      "reasoning": "Dementia evaluation panel bcs alzheimerintaudindiag.merkkiaineet in TEST_NAME indicates a multi-biomarker panel for Alzheimer dementia ; in Cerebral spinal fluid bcs CSF is standard for Alzheimer biomarkers although no specimen is stated in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091801",
+          "reason": "Beta-Amyloid 1-42 and 1-40 panel - Cerebral spinal fluid if the panel is limited to amyloid ratios rather than including tau proteins."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Exact Alzheimer disease biomarker panel is not in the candidate list and the specimen is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 10216,
+      "omop_concept_id": "36204323",
+      "omop_concept_name": "Chromosome analysis in Amniotic fluid or Chorionic villus sample by Microarray",
+      "reasoning": "Chromosome analysis bcs mksyn and Molekyylikaryotyypitys in analyte_meaning ; in Amniotic fluid bcs am- prefix and prefix_meaning Amniotic fluid ; by Microarray bcs (array) in analyte_meaning",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10217,
+      "omop_concept_id": "1469682",
+      "omop_concept_name": "Chromosome analysis in Blood by Microarray",
+      "reasoning": "Chromosome analysis bcs mksyn and Molekyylikaryotyypitys in LongName ; in Blood bcs b- prefix and prefix_meaning Blood ; by Microarray bcs (array) in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10218,
+      "omop_concept_id": "3018760",
+      "omop_concept_name": "Blood smear finding [Identifier] in Blood by Light microscopy",
+      "reasoning": "Blood smear finding [Identifier] bcs morfo and Solujen morfologinen tarkastelu in LongName with 100% missing numeric values (UNIT form indicates a narrative form) ; in Blood bcs b- prefix and prefix_meaning Blood ; by Light microscopy bcs morphological cell examination is performed by microscopy",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4033233",
+          "reason": "SNOMED Peripheral blood smear interpretation avoids specifying Light microscopy, which is not explicitly stated in LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 10219,
+      "omop_concept_id": "3018760",
+      "omop_concept_name": "Blood smear finding [Identifier] in Blood by Light microscopy",
+      "reasoning": "Blood smear finding [Identifier] bcs morfo and Solujen morfologinen tarkastelu in LongName with 100% missing numeric values ; in Blood bcs b- prefix and prefix_meaning Blood ; by Light microscopy bcs morphological cell examination implies microscopy",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4033233",
+          "reason": "SNOMED Peripheral blood smear interpretation has no method qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 10220,
+      "omop_concept_id": "3050388",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release bcs mycobacteriumtuberculosis-herkistyneetsolut,gammainterferoni,eritys,igra in TEST_NAME ; [Units/volume] bcs UNIT iu/ml and deciles 0.01-0.35 matching target_unit 10*3.[iU]/L ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40766800",
+          "reason": "Corrected for background concept fits if values (reaching 0.35 IU/ml) represent Nil-subtracted TB antigen response, though background correction is not stated in TEST_NAME."
+        },
+        {
+          "omop_concept_id": "36304997",
+          "reason": "Includes both CD4+ and CD8+ T-cells (QuantiFERON-TB Gold Plus), though TEST_NAME does not specify T-cell subsets."
+        },
+        {
+          "omop_concept_id": "1617039",
+          "reason": "Generic T-cells corrected for background avoids naming CD4+, though it has 0 network records."
+        }
+      ]
+    },
+    {
+      "row_id": 10221,
+      "omop_concept_id": "3050388",
+      "omop_concept_name": "Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood",
+      "reasoning": "Mycobacterium tuberculosis stimulated gamma interferon release bcs mycobacteriumtuberculosis-herkistyneetsolut,gammainterferoni,eritys,igra in TEST_NAME ; [Units/volume] bcs numeric values present on 76.67% of records (value_missing_p 23.33) ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "42869528",
+          "reason": "Qualitative interpretation if the repeated 0 values represent an encoded negative qualitative result rather than a quantitative concentration."
+        },
+        {
+          "omop_concept_id": "40766800",
+          "reason": "Corrected for background CD4+ T-cells concept if results are Nil-subtracted."
+        }
+      ]
+    },
+    {
+      "row_id": 10222,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-nakkrea(na,k,krea),vieritesti(klooni) is a multi-analyte panel combining Sodium, Potassium, and Creatinine in Blood, and no candidate panel includes all three analytes (only Sodium and Potassium panel 44786996 or Electrolytes panel 40758360 were returned).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10223,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME b-pvk+tmd is a multi-analyte CBC and 3-part differential panel, while UNIT % and value_missing_p 0 indicate a single percentage component reported under the panel code; without value_deciles or reference_ranges it is impossible to identify which % analyte (e.g. specific leukocyte fraction or hematocrit) this row represents.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10224,
+      "omop_concept_id": "40760140",
+      "omop_concept_name": "CBC W Auto Differential panel - Blood",
+      "reasoning": "CBC W Auto Differential panel bcs b-pvk+tmd and LongName Perusverenkuva, minidiffi, trombosyytit (2-3 leukosyyttiryhmaa) with no unit or values indicating the panel order and 2-3 leukocyte groups denoting an automated analyzer differential ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870592",
+          "reason": "CBC W Differential panel, method unspecified - Blood does not add Automated when the word automated is not explicitly written in LongName."
+        }
+      ]
+    },
+    {
+      "row_id": 10225,
+      "omop_concept_id": "3018760",
+      "omop_concept_name": "Blood smear finding [Identifier] in Blood by Light microscopy",
+      "reasoning": "Blood smear finding [Identifier] bcs solujenmorfologinentarkastelu in TEST_NAME with no unit or numeric values ; in Blood bcs b- prefix and prefix_meaning Blood ; by Light microscopy bcs cellular morphology review uses microscopy",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4033233",
+          "reason": "SNOMED Peripheral blood smear interpretation omits the unstated Light microscopy method."
+        }
+      ]
+    },
+    {
+      "row_id": 10226,
+      "omop_concept_id": "3017962",
+      "omop_concept_name": "TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TCRG gene rearrangements [Presence] bcs tcrg and T-solureseptorin gammaketjun geenin uudelleenjarjestymia in LongName ; in Blood or Tissue bcs b- prefix and prefix_meaning Blood ; by Molecular genetics method bcs -d suffix and suffix_meaning DNA test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10227,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME bl-bal is a hospital-specific variable bronchoalveolar lavage panel (sairaalakohtainen ryhmatutkimus, jonka sisalto vaihtelee), and no general BAL panel concept is present in the candidate list (only bronchial differential panel 21493850, BAL cytology 3033034, and BAL respiratory pathogens IF 36303911).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10228,
+      "omop_concept_id": "40763634",
+      "omop_concept_name": "TCRG gene rearrangements [Presence] in Bone marrow by Molecular genetics method",
+      "reasoning": "TCRG gene rearrangements [Presence] bcs tcrg and T-solureseptorin gammaketjun geenin uudelleenjarjestymia in LongName ; in Bone marrow bcs bm- prefix and prefix_meaning Bone marrow ; by Molecular genetics method bcs -d suffix and suffix_meaning DNA test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10229,
+      "omop_concept_id": "3035792",
+      "omop_concept_name": "Gene XXX targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Gene XXX targeted mutation analysis bcs ennaltamaaritellyn geenin eksonien emasmuutosten ja pienten kopiolukumuutosten tutkimus in TEST_NAME (a single predetermined gene) ; in Blood or Tissue bcs no specimen stated in TEST_NAME ; by Molecular genetics method bcs ngs-menetelmalla in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code covers exon sequencing and small CNV analysis of a predetermined gene by NGS, which is broader than targeted mutation analysis and lacks a stated specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 10230,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME gluk-r,rasituksenvalmistelut is a pre-analytical preparation/administrative code for a glucose tolerance test (rasituksen valmistelut), not a laboratory measurement, and no preparation concept is in the candidates.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10231,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME lausunto,hemostaasi-jatrombosyyttitutkimukset represents a combined interpretive report for hemostasis and platelet studies, and no candidate covers both hemostasis and platelet interpretation together.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10232,
+      "omop_concept_id": "3051593",
+      "omop_concept_name": "INR in Capillary blood by Coagulation assay",
+      "reasoning": "INR bcs marevan-hoidon seur. ta testi in TEST_NAME (warfarin monitoring with thromboplastin time/INR) ; in Capillary blood bcs sormenpaanayte (fingertip sample) in TEST_NAME ; by Coagulation assay bcs coagulation monitoring test",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3053181",
+          "reason": "Prothrombin time (PT) in Capillary blood by Coagulation assay if ta testi (tromboplastiiniaika) is reported in seconds rather than INR."
+        },
+        {
+          "omop_concept_id": "3042392",
+          "reason": "Prothrombin time (PT) PIVKA insensitive actual/normal in Capillary blood by Coagulation assay if reported as Owren PT percentage (P-TT%)."
+        }
+      ]
+    },
+    {
+      "row_id": 10233,
+      "omop_concept_id": "3029187",
+      "omop_concept_name": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma",
+      "reasoning": "Natriuretic peptide.B prohormone N-Terminal bcs n-terminaalinenpro-bnp(nt-probnp) in TEST_NAME ; [Mass/volume] bcs UNIT ng/l and deciles 68-5490 with AF[0,1800] matching target_unit ng/L ; in Serum or Plasma bcs routine clinical chemistry specimen (no specimen stated in TEST_NAME)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "42870364",
+          "reason": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Blood by Immunoassay if performed on whole blood, as TEST_NAME does not state the specimen."
+        }
+      ]
+    },
+    {
+      "row_id": 10234,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs normaaliekgrekisterointi,osastollaotettava in TEST_NAME ; no 12 lead qualifier is chosen because the number of leads is not stated in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "12 lead EKG panel if normal ward ECG registration implies standard 12-lead ECG, though 12-lead is not stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 10235,
+      "omop_concept_id": "3966310",
+      "omop_concept_name": "Neurofilament light chain [Mass/volume] in Serum or Plasma by Immunoassay",
+      "reasoning": "Neurofilament light chain bcs neurofilamentti,kevytketju in TEST_NAME ; [Mass/volume] bcs value_deciles 4.99-41.1 matching ng/L target_unit ; in Serum or Plasma bcs p- prefix, plasman in TEST_NAME, and prefix_meaning Plasma ; by Immunoassay bcs only plasma NfL LOINC concept in candidates",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10236,
+      "omop_concept_id": "1616323",
+      "omop_concept_name": "Hereditary breast and gynecologic cancer multigene analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "Hereditary breast and gynecologic cancer multigene analysis bcs perinnollinenrinta-jaovariosyopaalttius,perusgeenipaneeli in TEST_NAME ; in Blood or Tissue bcs no specimen stated in TEST_NAME ; by Molecular genetics method bcs ngs-menetelmalla in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "709880",
+          "reason": "CPT4 hereditary breast cancer-related disorders panel if billed/mapped via CPT4, though LOINC is preferred and NGS genes may differ."
+        }
+      ]
+    },
+    {
+      "row_id": 10237,
+      "omop_concept_id": "40768804",
+      "omop_concept_name": "Tissue Pathology biopsy report",
+      "reasoning": "Tissue Pathology biopsy report bcs pienikudoskoepala,enintaan1-3samankokonaisuudennaytetta (small tissue biopsy, 1-3 samples) in TEST_NAME with no unit or numeric values",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039150",
+          "reason": "Biopsy [Interpretation] in Specimen Narrative is higher-volume LOINC concept but less specific for tissue."
+        }
+      ]
+    },
+    {
+      "row_id": 10238,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs inabnhp, rsvnhp, cv19nhp in TEST_NAME ; in Respiratory system specimen bcs respiratory virus panel ; by NAA with probe detection bcs nhp (nucleic acid test) and pika/vierit. in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10239,
+      "omop_concept_id": "46237026",
+      "omop_concept_name": "Ankle-brachial index",
+      "reasoning": "Ankle-brachial index bcs pt-abiras in TEST_NAME and Alaraajavaltimoiden verenkierron mittaus in analyte_meaning ; post-exercise qualifier bcs rasituksen yhteydessa in analyte_meaning is absent from candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40489833",
+          "reason": "SNOMED Ankle brachial pressure index, also missing the post-exercise qualifier."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies exercise (rasituksen yhteydessa), which is absent from the candidate concept."
+        }
+      ]
+    },
+    {
+      "row_id": 10240,
+      "omop_concept_id": "4089620",
+      "omop_concept_name": "Nasal resistance",
+      "reasoning": "Nasal resistance bcs pt-rinomanometria,supistavallalaakkeella in TEST_NAME (rhinomanometry measures nasal airway resistance) ; post-decongestant timing and rhinomanometry method are missing from candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate SNOMED concept lacks both rhinomanometry method and post-decongestant (supistavalla laakkeella) qualifier."
+        }
+      ]
+    },
+    {
+      "row_id": 10241,
+      "omop_concept_id": "46235082",
+      "omop_concept_name": "Evoked potential study",
+      "reasoning": "Evoked potential study bcs pt-sep and Somatosensorinen heratevastetutkimus (SEP) in LongName ; somatosensory and bilateral single-nerve qualifiers are omitted as no SEP-specific LOINC concept is in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No somatosensory-specific evoked potential concept was returned in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 10242,
+      "omop_concept_id": "3009203",
+      "omop_concept_name": "Cardiac echo study Procedure",
+      "reasoning": "Cardiac echo study Procedure bcs sydamen kattava rakenteellinen ja toiminnallinen ua (fm1ee) in TEST_NAME (comprehensive structural and functional heart ultrasound)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10243,
+      "omop_concept_id": "3031619",
+      "omop_concept_name": "Immune complex [Mass/volume] in Serum or Plasma",
+      "reasoning": "Immune complex bcs cic and Immunokompleksit, kiertavat in LongName ; [Mass/volume] bcs UNIT ugeq/ml (equivalent to mg/L aggregated IgG) and deciles 2-20 matching target_unit mg/L ; in Serum or Plasma bcs s- prefix and prefix_meaning Serum",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017905",
+          "reason": "Immune complex [Units/volume] in Serum or Plasma if ugeq/ml is treated as arbitrary units rather than mass equivalents."
+        }
+      ]
+    },
+    {
+      "row_id": 10244,
+      "omop_concept_id": "44816655",
+      "omop_concept_name": "Soluble fms-like tyrosine kinase-1/placental growth factor [Ratio] in Serum",
+      "reasoning": "Soluble fms-like tyrosine kinase-1/placental growth factor bcs s-fit/pgf (typo for flt) and LongName sFlt-1 ja PlGF suhde ; [Ratio] bcs suhde in LongName and deciles 6-138 ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10245,
+      "omop_concept_id": "44816654",
+      "omop_concept_name": "Soluble fms-like tyrosine kinase-1 [Mass/volume] in Serum",
+      "reasoning": "Soluble fms-like tyrosine kinase-1 bcs s-sfit1 (typo for sflt1) and LongName Endoteelikasvutekijan liukoinen reseptori ; [Mass/volume] bcs UNIT ng/l and deciles 1847-11190 matching target_unit ng/L ; in Serum bcs s- prefix and prefix_meaning Serum",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10246,
+      "omop_concept_id": "3036551",
+      "omop_concept_name": "Spermatozoa [Morphology] in Semen",
+      "reasoning": "Spermatozoa [Morphology] bcs morfo and Solujen morfologinen tarkastelu in analyte_meaning with 100% missing numeric values ; in Semen bcs sp- prefix and prefix_meaning Sperm / semen",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10247,
+      "omop_concept_id": "4154953",
+      "omop_concept_name": "Histopathology interpretation",
+      "reasoning": "Histopathology interpretation bcs suppealeikkausnayte,kudosnos (limited surgical excision tissue specimen) in TEST_NAME with no unit or numeric values ; SNOMED chosen because no LOINC candidate matches surgical tissue histopathology without adding Biopsy or restricting to gross/microscopic observation",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039150",
+          "reason": "Biopsy [Interpretation] in Specimen Narrative is LOINC, though a surgical excision specimen (leikkausnayte) is not strictly a biopsy."
+        }
+      ]
+    },
+    {
+      "row_id": 10248,
+      "omop_concept_id": "43055246",
+      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
+      "reasoning": "Days in therapeutic INR range/Days INR result determined bcs timeintherapeuticrange(sis.inr:n) in TEST_NAME ; [Ratio] bcs UNIT % and deciles 47-95 matching target_unit %",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10249,
+      "omop_concept_id": "43055246",
+      "omop_concept_name": "Days in therapeutic INR range/Days INR result determined [Ratio]",
+      "reasoning": "Days in therapeutic INR range/Days INR result determined bcs timeintherapeuticrange(sis.inr:n) in TEST_NAME ; [Ratio] bcs TTR is standardly reported as a percentage ratio in INR monitoring despite missing UNIT",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44810004",
+          "reason": "SNOMED equivalent International normalized ratio time in therapeutic range expressed as percentage."
+        }
+      ]
+    },
+    {
+      "row_id": 10250,
+      "omop_concept_id": "3964745",
+      "omop_concept_name": "Pathology report microscopic observation in Specimen",
+      "reasoning": "Pathology report microscopic observation bcs valomikrosk. tutkimus (light microscopy examination preceding EM) in TEST_NAME ; in Specimen bcs generic system because Tissue light microscopy without a specific stain is absent from candidates (3017281 is Electron microscopy and therefore wrong)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Microscopic observation [Identifier] in Tissue by Light microscopy is missing from the candidate list (only Electron microscopy or specific stains were retrieved)."
+        }
+      ]
+    },
+    {
+      "row_id": 10251,
+      "omop_concept_id": "1002418",
+      "omop_concept_name": "Chromosome analysis in Blood or Tissue by Microarray",
+      "reasoning": "Chromosome analysis bcs mksyn and Molekyylikaryotyypitys in LongName ; in Blood or Tissue bcs ts- prefix and prefix_meaning Tissue ; by Microarray bcs (array) in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10252,
+      "omop_concept_id": "3017962",
+      "omop_concept_name": "TCRG gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method",
+      "reasoning": "TCRG gene rearrangements [Presence] bcs tcrg and T-solureseptorin gammaketjun geenin uudelleenjarjestymia in LongName ; in Blood or Tissue bcs ts- prefix and prefix_meaning Tissue ; by Molecular genetics method bcs -d suffix and suffix_meaning DNA test",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10253,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME taydellinennimi:pt-naytteenotto0maksu,kierronulkopuolisetnaytteet is a local administrative/billing code for a zero-fee sampling charge (naytteenotto 0 maksu), not a laboratory test.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10254,
+      "omop_concept_id": "42870592",
+      "omop_concept_name": "CBC W Differential panel, method unspecified - Blood",
+      "reasoning": "CBC W Differential panel, method unspecified bcs taydellinenverenkuva,sis.perusverenkuvanjaleukosyyttienerittelylaskennan in TEST_NAME with no automated or manual method stated ; in Blood bcs verenkuva (blood count) in TEST_NAME",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760140",
+          "reason": "CBC W Auto Differential panel - Blood if complete blood counts in practice are primarily automated."
+        }
+      ]
+    },
+    {
+      "row_id": 10255,
+      "omop_concept_id": "42870588",
+      "omop_concept_name": "Differential panel, method unspecified - Blood",
+      "reasoning": "Differential panel, method unspecified bcs valkosolujen erittelylaskennan mikrosk. tarkistus in TEST_NAME (no manual-method LOINC differential-only panel in candidates) ; in Blood bcs veren in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37174417",
+          "reason": "SNOMED Differential count of white blood cells by manual method captures the microscopic/manual method (mikrosk. tarkistus) stated in TEST_NAME."
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 237, 36 of 43 rows could be mapped to candidate OMOP concepts, while 7 were left unmapped: 2 administrative/pre-analytical codes (`10230` glucose tolerance preparation, `10253` sampling fee), 1 ambiguous component percentage reported under a CBC+minidiff panel (`10223` `b-pvk+tmd` with unit `%` and no values or reference ranges), and 4 codes lacking a matching candidate concept (`10222` `b-nakkrea` Na+K+Creatinine panel, `10227` `bl-bal` variable BAL panel, `10231` hemostasis and platelet studies interpretation). Key candidate-list gaps included: `Staphylococcus aureus [Presence] in Nose by Organism specific culture`, `Microscopic observation [Identifier] in Tissue by Light microscopy` (where the search returned Electron microscopy `3017281` instead, risking a wrong-method match for `10250`), a post-exercise ABI concept (`10214`, `10239`), a manual leukocyte differential LOINC panel (`10255`), and a CSF Alzheimer biomarker panel (`10215`). The earlier pass's guesses also over-specified qualifiers not in the Finnish strings (such as `12 lead` on `10234` and `Auto Differential` on `10224`) or assumed specific concepts that do not exist in the retrieved pool (`10222`, `10230`, `10231`)."
+}

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,277 +142,307 @@ Here is group 54.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3016330 | Potassium [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 168,220 |
-| 3001467 | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 17,390 |
-| 607590 | Body height | SNOMED | TRUE |  | 1.000 | 7,489,310 |
-| 3010838 | Calcium [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 18,770 |
-| 3018133 | Calcium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 17,260 |
-| 3015377 | Calcium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 6,801,420 |
-| 3024666 | Lithium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,203,420 |
-| 1092400 | Other cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 0 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 7,525,580 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 421,865,550 |
-| 3016038 | Potassium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 589,080 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 4,817,960 |
-| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 1.000 | 2,453,870 |
-| 3002079 | Sodium [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 239,200 |
-| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 15,852,820 |
-| 3003181 | Sodium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 2,477,530 |
-| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 410,617,930 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.966 | 3,040,140 |
-| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 35,200 |
-| 3009630 | Calcium [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.958 | 0 |
-| 3010796 | Potassium [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.950 | 40,000 |
-| 3014485 | Sodium [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.942 | 184,850 |
-| 40760494 | Potassium [Moles/time] in 12 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.940 | 0 |
-| 3045684 | Alkaline phosphatase.other fractions [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.938 | 2,740 |
-| 3041568 | Calcium [Moles/time] in 12 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.937 | 0 |
-| 3035995 | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.933 | 233,686,740 |
-| 3023636 | Sodium [Moles/time] in 12 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.930 | 0 |
-| 3025696 | Lithium [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.929 | 60,640 |
-| 3039613 | Potassium [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.929 | 0 |
-| 3041697 | Sodium [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.923 | 0 |
-| 3008007 | Sodium [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.920 | 9,290 |
-| 3010303 | Potassium [Moles/time] in 6 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.918 | 0 |
-| 44816698 | Lithium [Moles/volume] in Serum or Plasma --trough | LOINC | TRUE | mmol/L | 0.915 | 0 |
-| 3007687 | Calcium [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.915 | 420,040 |
-| 3039921 | Calcium [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.914 | 0 |
-| 3040170 | Potassium [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.914 | 0 |
-| 3040757 | Calcium [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 0.912 | 0 |
-| 3018910 | Alkaline phosphatase.bone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.912 | 55,160 |
-| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.911 | 118,510 |
-| 3007970 | Alkaline phosphatase.bile [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.909 | 0 |
-| 3015574 | Sodium [Moles/time] in 6 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.908 | 0 |
-| 46235077 | Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.907 | 64,100 |
-| 40762089 | Potassium [Moles/time] in 18 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.907 | 0 |
-| 46235833 | Other cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.907 | 4,090 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.906 | 4,832,210 |
-| 3006906 | Calcium [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.904 | 385,861,400 |
-| 40760495 | Sodium [Moles/volume] in 2 hour Urine | LOINC | TRUE | mmol/L | 0.904 | 0 |
-| 3021347 | Calcium.ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.904 | 1,440,160 |
-| 3017367 | Potassium [Moles/time] in 24 hour Stool | LOINC | TRUE | mmol/(24.h) | 0.903 | 0 |
-| 40762087 | Sodium [Moles/time] in 18 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.900 | 0 |
-| 40760469 | Potassium [Moles/volume] in 12 hour Urine | LOINC | TRUE | mmol/L | 0.898 | 0 |
-| 3041543 | Other cells/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.898 | 4,215,980 |
-| 40761510 | Other cells/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.898 | 4,060 |
-| 40760493 | Potassium [Moles/volume] in 2 hour Urine | LOINC | TRUE | mmol/L | 0.897 | 0 |
-| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.895 | 544,340 |
-| 40760484 | Sodium [Moles/volume] in 12 hour Urine | LOINC | TRUE | mmol/L | 0.895 | 0 |
-| 3035400 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.894 | 16,160 |
-| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.893 | 1,226,520 |
-| 40761544 | Other cells [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.893 | 8,500 |
-| 3006661 | Calcium [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.893 | 227,120 |
-| 44816583 | Sodium [Moles/volume] in 4 hour Urine | LOINC | TRUE | mmol/L | 0.893 | 0 |
-| 3005622 | Sodium [Moles/time] in 24 hour Stool | LOINC | TRUE | mmol/(24.h) | 0.892 | 0 |
-| 3041806 | Other cells [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.892 | 13,490 |
-| 3001823 | Lithium, [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.891 | 819,020 |
-| 3034249 | Sodium [Moles/volume] in Urine collected for unspecified duration | LOINC | TRUE | mmol/L | 0.888 | 11,710 |
-| 645900 | Alkaline phosphatase.bone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.888 | 0 |
-| 3020013 | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.887 | 11,270 |
-| 3017730 | Calcium [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.886 | 117,290 |
-| 3005162 | Calcium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.885 | 5,232,020 |
-| 21494225 | Lithium free [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.884 | 0 |
-| 3002214 | Alkaline phosphatase.renal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.883 | 0 |
-| 42869545 | Calcium [Moles/volume] in Urine collected for unspecified duration | LOINC | TRUE | mmol/L | 0.882 | 0 |
-| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 9,793,470 |
-| 3004741 | Calcium [Moles/time] in 2 hour Urine --12 hours fasting | LOINC | TRUE | mmol/(24.h) | 0.879 | 0 |
-| 649484 | Lithium [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.879 | 0 |
-| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.879 | 544,310 |
-| 3024920 | Potassium [Moles/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
-| 3034280 | Potassium [Moles/volume] in Urine collected for unspecified duration | LOINC | TRUE | mmol/L | 0.877 | 137,270 |
-| 3003860 | Alkaline phosphatase.regan [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U | 0.876 | 0 |
-| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.876 | 33,200 |
-| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.875 | 18,220 |
-| 3000235 | Alkaline phosphatase.placental [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.872 | 11,240 |
-| 3013806 | Calcium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.870 | 30,270 |
-| 36305238 | Potassium goal [Moles/volume] Serum or Plasma | LOINC | TRUE |  | 0.870 | 0 |
-| 37164053 | Calcium molar concentration in 24 hr urine | SNOMED | TRUE |  | 0.868 | 0 |
-| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.868 | 34,440 |
-| 3028622 | Alkaline phosphatase.lung [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.867 | 0 |
-| 3043948 | Calcium [Moles/volume] in Serum or Plasma --pre XXX challenge | LOINC | TRUE | mmol/L | 0.866 | 0 |
-| 3029984 | BRCA1+BRCA2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.865 | 3,380 |
-| 3031579 | Sodium [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.863 | 229,070 |
-| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.863 | 5,800 |
-| 3003972 | Lithium [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.863 | 0 |
-| 3022652 | Lithium [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.861 | 0 |
-| 3024380 | Potassium [Moles/volume] in Serum or Plasma --2nd specimen | LOINC | TRUE | mmol/L | 0.860 | 0 |
-| 21490733 | Potassium [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.860 | 365,070 |
-| 3017170 | Calcium [Mass/time] in 12 hour Urine | LOINC | TRUE | mg/(24.h) | 0.860 | 0 |
-| 3035792 | Gene XXX targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.860 | 5,740 |
-| 36659714 | Sodium [Moles/volume] in Urine from Fetus | LOINC | TRUE | mmol/L | 0.860 | 0 |
-| 3015514 | Body height --standing | LOINC | TRUE |  | 0.859 | 0 |
-| 3032543 | Calcium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.857 | 0 |
-| 3004064 | Calcium [Moles/volume] corrected for total protein in Serum or Plasma | LOINC | TRUE | mmol/L | 0.857 | 439,500 |
-| 3020059 | Calcium [Moles/volume] corrected for albumin in Serum or Plasma | LOINC | TRUE | mmol/L | 0.855 | 2,606,180 |
-| 3038195 | Lithium [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.855 | 0 |
-| 36203729 | Whole genome sequence analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.854 | 0 |
-| 3001838 | Sodium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.853 | 32,160 |
-| 44816586 | Sodium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.852 | 5,770 |
-| 4177340 | Body height measure | SNOMED | TRUE |  | 0.849 | 6,959,870 |
-| 3031219 | Potassium [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.848 | 228,640 |
-| 3044738 | Sodium [Moles/volume] (Maximum value during study) in Serum or Plasma | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 44787093 | Other cells [#/volume] in Cord blood | LOINC | TRUE | 10*9/L | 0.848 | 0 |
-| 36660348 | Potassium [Moles/volume] in Urine from Fetus | LOINC | TRUE | mmol/L | 0.847 | 0 |
-| 3013823 | Potassium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.845 | 2,130 |
-| 4093975 | Standing height | SNOMED | TRUE |  | 0.844 | 0 |
-| 3023540 | Body height Measured | LOINC | TRUE |  | 0.843 | 10,059,280 |
-| 1091656 | Hereditary multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.841 | 0 |
-| 46234829 | Other cells/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.841 | 15,480 |
-| 3017058 | Calcium [Moles/volume] in Stool | LOINC | TRUE | mmol/L | 0.841 | 0 |
-| 645338 | Gene mutations present/reference genome sequence in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.840 | 0 |
-| 1092160 | HBG2 gene mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.838 | 0 |
-| 3045783 | Sodium and Potassium panel [Moles/volume] - Serum or Plasma | LOINC | TRUE |  | 0.837 | 0 |
-| 3040452 | Calcium [Moles/volume] in Serum or Plasma --15 minutes pre XXX challenge | LOINC | TRUE | mmol/L | 0.836 | 0 |
-| 3019171 | Body height Stated | LOINC | TRUE |  | 0.835 | 506,340 |
-| 36031843 | Gene XXX mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.833 | 0 |
-| 3040111 | Calcium [Moles/volume] in Serum or Plasma --45 minutes pre XXX challenge | LOINC | TRUE | mmol/L | 0.833 | 0 |
-| 3039576 | Calcium [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | mg/L | 0.832 | 0 |
-| 3000726 | Lithium [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.832 | 0 |
-| 3009090 | Calcium [Moles/volume] in Urine --2nd specimen post XXX challenge | LOINC | TRUE | mmol/L | 0.831 | 0 |
-| 3013727 | Leukocytes other/Leukocytes in Blood | LOINC | TRUE | % | 0.831 | 75,710 |
-| 3041906 | Calcium [Moles/volume] in Serum or Plasma --12 hours post XXX challenge | LOINC | TRUE | mmol/L | 0.831 | 0 |
-| 1002415 | Sodium [Moles/volume] in Serum or Plasma --2 hours post dose vasopressin | LOINC | TRUE | mmol/L | 0.831 | 0 |
-| 3038240 | Calcium [Moles/volume] in Serum or Plasma --2 hours post XXX challenge | LOINC | TRUE | mmol/L | 0.831 | 0 |
-| 44787094 | Other cells/Leukocytes in Blood from Fetus | LOINC | TRUE | % | 0.830 | 0 |
-| 3037063 | GBA gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.830 | 0 |
-| 1092152 | HBG1 gene mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.830 | 0 |
-| 40758562 | Immature cells/Leukocytes in Blood | LOINC | TRUE | % | 0.829 | 7,261,480 |
-| 3050600 | GAA gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.828 | 3,480 |
-| 43054874 | Cells [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.828 | 17,590 |
-| 1001778 | Sodium [Moles/volume] in Serum or Plasma --1 hour post dose vasopressin | LOINC | TRUE | mmol/L | 0.828 | 0 |
-| 3029869 | HBB gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.828 | 3,560 |
-| 3004277 | Sodium [Moles/volume] in Sweat | LOINC | TRUE | mmol/L | 0.824 | 8,550 |
-| 42527659 | Body height method | LOINC | TRUE |  | 0.822 | 0 |
-| 3042649 | Unidentified cells/Leukocytes in Blood | LOINC | TRUE | % | 0.822 | 10,500 |
-| 21492350 | BRCA1 gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.821 | 0 |
-| 3008152 | Bicarbonate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.821 | 24,831,800 |
-| 1002312 | Potassium [Moles/volume] in Serum or Plasma --2 hours post dose vasopressin | LOINC | TRUE | mmol/L | 0.821 | 0 |
-| 3031042 | Nucleated cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.820 | 43,730 |
-| 1001658 | Potassium [Moles/volume] in Serum or Plasma --1 hour post dose vasopressin | LOINC | TRUE | mmol/L | 0.817 | 0 |
-| 21492351 | BRCA2 gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.815 | 0 |
-| 3002451 | Nonhematic cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.813 | 0 |
-| 37174447 | Patient height | SNOMED | TRUE |  | 0.812 | 0 |
-| 3049828 | Unidentified cells [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.811 | 0 |
-| 3035463 | Body height Estimated | LOINC | TRUE |  | 0.810 | 18,930 |
-| 3034065 | Myeloid cells/cells in Blood | LOINC | TRUE | % | 0.809 | 0 |
-| 3007300 | CD1 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.809 | 0 |
-| 3015066 | Potassium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.809 | 4,900 |
-| 36660362 | BRCA1+BRCA2 gene deletion+duplication and full mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.807 | 39,790 |
-| 3027995 | Electrolytes 1998 panel - Serum or Plasma | LOINC | TRUE |  | 0.804 | 23,910 |
-| 3031188 | Nonhematic cells [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.803 | 0 |
-| 3026361 | Erythrocytes [#/volume] in Blood | LOINC | TRUE | 10*12/L | 0.800 | 362,010,460 |
-| 3014149 | Body height --lying | LOINC | TRUE |  | 0.786 | 0 |
-| 40762134 | BRCA1+BRCA2 gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.779 | 3,200 |
-| 3002832 | BRCA1 gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.775 | 3,300 |
-| 3049254 | BRCA2 gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.767 | 3,420 |
-| 3031463 | HLA Ab [Identifier] in Serum or Plasma | LOINC | TRUE |  | 0.766 | 30,600 |
-| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.762 | 655,680 |
-| 3016536 | HLA Ag present [Identifier] | LOINC | TRUE |  | 0.761 | 2,050 |
-| 1616323 | Hereditary breast and gynecologic cancer multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.761 | 0 |
-| 3051399 | Genetic variant clinical significance [Interpretation] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.757 | 1,100 |
-| 3000288 | Sodium/Potassium [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.756 | 0 |
-| 3005580 | BRCA1 gene.c.185 del AG [presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.755 | 0 |
-| 1002204 | Genetic variant diagnostic significance [Interpretation] in Blood or Tissue Narrative | LOINC | TRUE |  | 0.754 | 0 |
-| 4135410 | BRCA1 gene mutation detected | SNOMED | TRUE |  | 0.753 | 3,450 |
-| 3000360 | BRCA1 gene c.5382insC [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.751 | 0 |
-| 4038339 | Gene mutation analysis | SNOMED | TRUE |  | 0.751 | 154,250 |
-| 3039047 | Heavy metals panel - Serum or Plasma | LOINC | TRUE |  | 0.748 | 0 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.745 | 0 |
-| 1002087 | Genetic variant prognostic significance [Interpretation] in Blood or Tissue Narrative | LOINC | TRUE |  | 0.745 | 0 |
-| 40770913 | Hypoglycemics panel - Serum or Plasma | LOINC | TRUE |  | 0.744 | 0 |
-| 1761762 | PALB2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.743 | 0 |
-| 646557 | Potassium [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.741 | 0 |
-| 3032166 | Volatiles panel - Serum or Plasma | LOINC | TRUE |  | 0.740 | 0 |
-| 3015620 | Creatine kinase panel - Serum or Plasma | LOINC | TRUE |  | 0.739 | 136,230 |
-| 1761578 | Genetic disease analysis overall carrier interpretation in Blood or Tissue by Molecular genetics method Narrative | LOINC | TRUE |  | 0.739 | 0 |
-| 1617137 | HLA-A and B and C (class I) and HLA-DP and DQ and DR (class II) Ab [Identifier] in Serum or Plasma | LOINC | TRUE |  | 0.736 | 0 |
-| 42628603 | BRCA1 (BRCA1, DNA repair associated), BRCA2 (BRCA2, DNA repair associated) (eg, hereditary breast and ovarian cancer) gene analysis; full sequence analysis and full duplication/deletion analysis (ie, detection of large gene rearrangements) | CPT4 | TRUE |  | 0.733 | 292,280 |
-| 1616853 | HLA-A and B and C (class I) IgG donor specific [Identifier] in Serum or Plasma | LOINC | TRUE |  | 0.730 | 0 |
-| 3015789 | Blood group antigens present [Identifier] in Blood | LOINC | TRUE |  | 0.729 | 3,460 |
-| 645786 | HLA-A and B and C (class I) Ab.IgG present [Identifier] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.726 | 0 |
-| 46236731 | CFTR gene mutation analysis [interpretation] in Blood or Tissue Qualitative by MS.MALDI | LOINC | TRUE |  | 0.714 | 0 |
-| 1761371 | IDH2 gene exon 4 targeted mutation analysis [Presence] in Blood or Marrow by Molecular genetics method | LOINC | TRUE |  | 0.713 | 0 |
-| 1761781 | IDH1 gene exon 4 targeted mutation analysis [Presence] in Blood or Marrow by Molecular genetics method | LOINC | TRUE |  | 0.711 | 0 |
-| 44816651 | Blood group antigens present [Identifier] in Blood by IAT | LOINC | TRUE |  | 0.706 | 0 |
-| 3010808 | HLA Ag absent [Identifier] | LOINC | TRUE |  | 0.705 | 0 |
-| 646132 | HLA-A and B and C (class I) and HLA-DP and DQ and DR (class II) Ab.IgG donor specific [Identifier] in Serum or Plasma | LOINC | FALSE |  | 0.705 | 0 |
-| 3030834 | Platelet genotype [Identifier] in Blood | LOINC | TRUE |  | 0.704 | 0 |
-| 3029547 | Molecular diagnostic overall interpretation [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.704 | 18,070 |
-| 40766806 | Chromosome analysis overall interpretation in Specimen Qualitative by Molecular genetics method | LOINC | TRUE |  | 0.695 | 3,700 |
+| 3047181 | Lactate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 2,402,890 |
+| 3035999 | Lactate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | mmol/L | 1.000 | 16,790 |
+| 3023383 | Lactate [Moles/volume] in Pleural fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3009201 | Thyrotropin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 1.000 | 78,070,970 |
+| 3005715 | Vancomycin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 2,198,530 |
+| 3010935 | Vancomycin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.936 | 0 |
+| 3023399 | Thyrotropin [Units/volume] in Blood | LOINC | TRUE | 10*-3.[iU]/L | 0.933 | 103,253,800 |
+| 3018920 | Vancomycin [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | mg/L | 0.923 | 3,716,970 |
+| 3025022 | Lactate [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.917 | 4,620 |
+| 3005886 | Vancomycin Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.913 | 0 |
+| 4086522 | Weight change | SNOMED | TRUE |  | 0.909 | 7,919,630 |
+| 44816931 | D-Lactate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.909 | 0 |
+| 3028271 | Lactate [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.907 | 102,780 |
+| 3011461 | Vancomycin [Mass/volume] in Serum or Plasma --peak | LOINC | TRUE | mg/L | 0.904 | 138,710 |
+| 3008037 | Lactate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.903 | 836,870 |
+| 3018405 | Lactate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.902 | 4,651,140 |
+| 1616334 | Vancomycin [Mass/volume] in Serum or Plasma --2 hours post dose | LOINC | TRUE | mg/L | 0.901 | 0 |
+| 3016735 | Thyrotropin Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.898 | 2,990 |
+| 3004825 | Lactate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.894 | 7,220 |
+| 3028269 | Bacteria identified in Vaginal fluid by Aerobe culture | LOINC | TRUE |  | 0.893 | 115,580 |
+| 40762125 | Lactate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.893 | 489,350 |
+| 3027700 | Thyrotropin [Units/volume] in Serum or Plasma --baseline | LOINC | TRUE | 10*-3.[iU]/L | 0.893 | 0 |
+| 3014111 | Lactate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.890 | 28,332,170 |
+| 3038697 | Lupus anticoagulant neutralization platelet [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.888 | 2,790 |
+| 647250 | Thyrotropin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.884 | 0 |
+| 3030979 | ABCB4 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.884 | 0 |
+| 3019025 | Thyrotropin.long acting [Units/volume] in Serum or Plasma | LOINC | TRUE | mol/L | 0.884 | 0 |
+| 44786662 | ABCB1 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.882 | 0 |
+| 3045330 | Bacteria identified in Cervix by Culture | LOINC | TRUE |  | 0.878 | 77,980 |
+| 3027184 | Lupus anticoagulant [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.878 | 113,720 |
+| 3020410 | Lactate [Moles/volume] in Arterial plasma | LOINC | TRUE | mmol/L | 0.877 | 197,850 |
+| 40759053 | Lactate [Moles/volume] in Cord blood | LOINC | TRUE | mmol/L | 0.874 | 0 |
+| 4152369 | Hematology interpretation | SNOMED | TRUE |  | 0.874 | 0 |
+| 3017427 | Lupus anticoagulant neutralization dilute phospholipid [Presence] in Platelet poor plasma | LOINC | TRUE |  | 0.872 | 16,880 |
+| 3029985 | Thyrotropin [Units/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.872 | 0 |
+| 3009179 | Lactate [Moles/volume] in Peritoneal fluid | LOINC | TRUE | mmol/L | 0.872 | 0 |
+| 3039257 | Vancomycin [Moles/volume] in Serum or Plasma --trough | LOINC | TRUE | umol/L | 0.871 | 3,100 |
+| 3040390 | ABCC8 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.870 | 3,950 |
+| 3030198 | Thyrotropin [Units/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.869 | 0 |
+| 37151752 | Vancomycin mass concentration in serum | SNOMED | TRUE |  | 0.868 | 0 |
+| 3005491 | Lactate [Moles/volume] in Plasma venous | LOINC | TRUE | mmol/L | 0.868 | 144,830 |
+| 40762472 | Vancomycin [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.867 | 0 |
+| 3047203 | Thyrotropin [Units/volume] in Serum or Plasma --1 hour post dose TRH | LOINC | TRUE | 10*-3.[iU]/L | 0.866 | 0 |
+| 3030538 | Thyrotropin [Units/volume] in Serum or Plasma --4th specimen | LOINC | TRUE | 10*-3.[iU]/L | 0.866 | 0 |
+| 3016906 | Vancomycin [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.862 | 0 |
+| 37169118 | Lactate molar concentration in CSF | SNOMED | TRUE |  | 0.853 | 0 |
+| 21491192 | ABCD1 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.848 | 0 |
+| 1469798 | Fungus identified in Vaginal fluid by Culture | LOINC | TRUE |  | 0.847 | 0 |
+| 3009299 | Lupus anticoagulant neutralization platelet [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.846 | 58,100 |
+| 1259870 | ABCG2 gene.p.Q141K [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.843 | 0 |
+| 40760300 | Lupus anticoagulant neutralization dilute phospholipid/Lupus anticoagulant neutralization.high phospholipid [Ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.840 | 28,260 |
+| 3009015 | Lactate [Moles/volume] in Synovial fluid | LOINC | TRUE | mmol/L | 0.837 | 0 |
+| 3033295 | Lupus anticoagulant neutralization dilute phospholipid actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.837 | 0 |
+| 3038590 | Bacteria identified in Semen by Culture | LOINC | TRUE |  | 0.835 | 0 |
+| 3051560 | Endocrine newborn screening panel | LOINC | TRUE |  | 0.835 | 0 |
+| 4324051 | Newborn blood spot screening | SNOMED | TRUE |  | 0.830 | 4,260 |
+| 3045592 | Acute leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.830 | 1,250 |
+| 46237025 | Bacteria identified in Uterus by Culture | LOINC | TRUE |  | 0.829 | 0 |
+| 3001745 | CBS gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.828 | 3,440 |
+| 43534055 | UGT2B15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.827 | 0 |
+| 3043932 | GPC3 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.826 | 0 |
+| 3966204 | Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC) | LOINC | TRUE |  | 0.825 | 0 |
+| 3014320 | Bacteria identified in Urethra by Culture | LOINC | TRUE |  | 0.824 | 45,780 |
+| 1469731 | Bacteria identified in Penis by Culture | LOINC | TRUE |  | 0.823 | 0 |
+| 3041019 | GBA gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.822 | 3,480 |
+| 40760904 | Newborn screening test results panel - DBS | LOINC | TRUE |  | 0.821 | 134,990 |
+| 3047142 | Chronic leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.821 | 0 |
+| 1988594 | MET gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.821 | 0 |
+| 1259791 | Lupus anticoagulant aPTT screening panel - Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.820 | 0 |
+| 3020915 | Virus identified in Vaginal fluid by Culture | LOINC | TRUE |  | 0.820 | 0 |
+| 40757440 | Lactate/Pyruvate [Molar ratio] in Cerebral spinal fluid | LOINC | TRUE |  | 0.818 | 3,820 |
+| 40757581 | CYP2C9 and VKORC1 panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.815 | 0 |
+| 4016516 | Russell viper venom time | SNOMED | TRUE |  | 0.813 | 85,240 |
+| 3039049 | Pharmacogenetic DNA analysis panel | LOINC | TRUE |  | 0.813 | 1,650 |
+| 3027627 | Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.813 | 2,440 |
+| 40757360 | Lymphoma - T-cell screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.812 | 0 |
+| 3026005 | Bacteria identified in Cervix by Anaerobe culture | LOINC | TRUE |  | 0.812 | 0 |
+| 3016727 | Bacteria identified in Body fluid by Culture | LOINC | TRUE |  | 0.811 | 598,290 |
+| 3039189 | Lupus anticoagulant neutralization dilute phospholipid [Time] in Platelet poor plasma | LOINC | TRUE |  | 0.809 | 28,000 |
+| 42870522 | Lymphocyte proliferation antigen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.809 | 0 |
+| 43533762 | Newborn screening test results panel - Point of Care | LOINC | TRUE |  | 0.808 | 0 |
+| 43055060 | 4-Hydroxyphenyllactate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.808 | 0 |
+| 40766830 | Hemoglobin observations newborn screening panel | LOINC | TRUE |  | 0.807 | 41,820 |
+| 40757357 | Lymphoma panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.806 | 66,260 |
+| 3042131 | Prothrombin time (PT) PIVKA sensitive actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.804 | 0 |
+| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.803 | 72,776,170 |
+| 3012113 | Leucine [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.802 | 0 |
+| 36306194 | Prothrombin time (PT) PIVKA sensitive in Platelet poor plasma | LOINC | TRUE | s | 0.801 | 0 |
+| 43534060 | CYP2D6 gene and CYP2C19 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.800 | 0 |
+| 43533828 | CCHD newborn screening panel | LOINC | TRUE |  | 0.799 | 0 |
+| 3050953 | Thyroid newborn screening panel | LOINC | TRUE |  | 0.799 | 3,260 |
+| 3039709 | Prothrombin time (PT) PIVKA insensitive actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.798 | 0 |
+| 3003019 | Prothrombin time (PT) factor substitution in Platelet poor plasma by Coagulation assay --20M post incubation with normal plasma | LOINC | TRUE | s | 0.798 | 0 |
+| 3051572 | Hemoglobinopathies newborn screening panel | LOINC | TRUE |  | 0.797 | 40,110 |
+| 3023055 | Clot Lysis [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | min | 0.797 | 25,530 |
+| 3027112 | dRVVT actual/normal [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.795 | 20,130 |
+| 3043725 | Clot Lysis [Time] in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | h | 0.792 | 0 |
+| 3002348 | Coagulation factor XII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.792 | 6,310 |
+| 3001911 | Prothrombin time (PT) factor substitution in Control Platelet poor plasma by Coagulation assay --20M post incubation with normal plasma | LOINC | TRUE | s | 0.792 | 0 |
+| 1091063 | Prothrombin time (PT) factor substitution in Platelet poor plasma by Coagulation assay --immediately after 1:1 addition of normal plasma/control | LOINC | TRUE | 1 | 0.789 | 0 |
+| 40757359 | Lymphoma - CLL screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.789 | 2,190 |
+| 3004409 | Coagulation factor X activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.789 | 7,810 |
+| 3041652 | Amino acid newborn screen panel | LOINC | TRUE |  | 0.788 | 25,440 |
+| 3032338 | Prothrombin time (PT) factor substitution in Platelet poor plasma by Coagulation assay --immediately after addition of factor II depleted plasma | LOINC | TRUE | s | 0.788 | 0 |
+| 21493868 | CYP3A4 and CYP3A5 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.788 | 0 |
+| 3046082 | Antithrombin Ag [Presence] in Platelet poor plasma by Immunoassay | LOINC | TRUE |  | 0.785 | 1,190 |
+| 3047091 | Lupus anticoagulant neutralization buffer [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.785 | 0 |
+| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.784 | 1,518,890 |
+| 36031978 | Prothrombin time (PT) factor substitution in Platelet poor plasma by Coagulation assay --immediately after 1:1 addition of normal plasma | LOINC | TRUE | s | 0.783 | 0 |
+| 40757358 | Lymphoma - acute screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.783 | 0 |
+| 37020002 | Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.782 | 2,250 |
+| 3001036 | Coagulation factor VII+Coagulation factor X actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.781 | 0 |
+| 40763297 | Ecarin clotting time (ECT) in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.780 | 0 |
+| 3005757 | Coagulation factor V activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.780 | 14,530 |
+| 3011547 | Coagulation factor VII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.779 | 8,740 |
+| 3050944 | Newborn screening panel American Health Information Community (AHIC) | LOINC | TRUE |  | 0.777 | 108,140 |
+| 1002327 | Warfarin response genotype panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.777 | 0 |
+| 3019250 | Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.776 | 358,790 |
+| 3020065 | Endoscopy procedure Study observation | LOINC | TRUE |  | 0.774 | 0 |
+| 1988597 | Helicobacter pylori Ab panel - Serum | LOINC | TRUE |  | 0.774 | 0 |
+| 3026785 | Coagulation factor VII activity actual/normal [Molar ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.773 | 0 |
+| 3051704 | Genechip kit panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.772 | 0 |
+| 42528941 | Spontaneous clot formation [Time] in Platelet poor plasma | LOINC | TRUE | min | 0.771 | 0 |
+| 3035969 | Recalcification time in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.769 | 1,840 |
+| 4093979 | Weight trend | SNOMED | TRUE |  | 0.767 | 0 |
+| 46235718 | Delta aPTT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.767 | 0 |
+| 44810401 | Lupus anticoagulant positive | SNOMED | TRUE |  | 0.766 | 0 |
+| 21492686 | Pharmacogenomic analysis basic associated observations panel - Blood or Tissue | LOINC | TRUE |  | 0.766 | 0 |
+| 3001850 | Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.765 | 10,350 |
+| 3005353 | Prothrombin activity actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.764 | 359,320 |
+| 3049172 | Sequence variation panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.764 | 0 |
+| 3044481 | Immunodeficiency panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.762 | 0 |
+| 36659869 | Psychotropic medication pharmacogenomic analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.762 | 0 |
+| 4289228 | Dilute Russell viper venom time | SNOMED | TRUE |  | 0.762 | 1,406,830 |
+| 3965374 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Cerebral spinal fluid | LOINC | TRUE |  | 0.761 | 0 |
+| 42870519 | Lymphocyte proliferation mitogen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.760 | 0 |
+| 648335 | Histopathological diagnosis Stomach Endoscopy | LOINC | FALSE |  | 0.760 | 0 |
+| 3049122 | Sequencing methodology panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.760 | 0 |
+| 46235717 | Delta dRVVT [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.757 | 0 |
+| 3036957 | EGD Study | LOINC | TRUE |  | 0.755 | 0 |
+| 3019174 | dRVVT (LA screen) | LOINC | TRUE | s | 0.754 | 330,650 |
+| 648638 | Scope of observation Gastrointestinal tract upper Endoscopy | LOINC | FALSE |  | 0.754 | 0 |
+| 1616714 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Lower respiratory specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.753 | 0 |
+| 40768797 | Stomach Pathology biopsy report | LOINC | TRUE |  | 0.751 | 0 |
+| 3002083 | Esophagoscopy study | LOINC | TRUE |  | 0.750 | 0 |
+| 3025315 | Body weight | LOINC | TRUE |  | 0.746 | 2,198,610,450 |
+| 3012123 | Enteroscopy study | LOINC | TRUE |  | 0.743 | 0 |
+| 646641 | Purpose of examination Gastrointestinal tract upper Endoscopy | LOINC | FALSE |  | 0.735 | 0 |
+| 3015382 | Enteroscopy Study observation | LOINC | TRUE |  | 0.734 | 0 |
+| 4306273 | Dilute Russell viper venom ratio measurement | SNOMED | TRUE |  | 0.731 | 0 |
+| 4017223 | Pepsinogen I measurement | SNOMED | TRUE |  | 0.729 | 0 |
+| 3035542 | Esophagoscopy Study observation | LOINC | TRUE |  | 0.728 | 0 |
+| 3016381 | Pulse wave form Carotid artery - right by US.doppler | LOINC | TRUE |  | 0.727 | 0 |
+| 4106906 | Warfarin measurement | SNOMED | TRUE |  | 0.725 | 0 |
+| 4020557 | Pepsinogen II measurement | SNOMED | TRUE |  | 0.723 | 0 |
+| 40762529 | Hematologist review of results | LOINC | TRUE |  | 0.719 | 47,820 |
+| 42536495 | Current body weight | SNOMED | TRUE |  | 0.717 | 0 |
+| 4178502 | Body weight measure | SNOMED | TRUE |  | 0.717 | 0 |
+| 3023991 | Procedure monitoring parameters Endoscopy study | LOINC | TRUE |  | 0.716 | 0 |
+| 3015851 | Pulse wave form Carotid artery - left by US.doppler | LOINC | TRUE |  | 0.716 | 0 |
+| 646919 | Warfarin [Measurement] in Urine | LOINC | FALSE |  | 0.714 | 0 |
+| 646570 | Warfarin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.713 | 0 |
+| 3036037 | Endoscopy procedure Study observation Narrative | LOINC | TRUE |  | 0.712 | 0 |
+| 3039790 | Warfarin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.712 | 0 |
+| 3013762 | Body weight Measured | LOINC | TRUE |  | 0.707 | 8,206,560 |
+| 3010511 | Cerebral artery anterior Systolic flow/Diastolic flow US.doppler | LOINC | TRUE |  | 0.707 | 0 |
+| 4093980 | Percentage change in weight | SNOMED | TRUE |  | 0.706 | 2,714,230 |
+| 3011893 | Reptilase time in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.706 | 0 |
+| 4021127 | Pepsinogen measurement | SNOMED | TRUE |  | 0.704 | 0 |
+| 4263595 | Special hematology procedure, explain by report | SNOMED | TRUE |  | 0.703 | 0 |
+| 3026605 | Warfarin [Presence] in Urine | LOINC | TRUE |  | 0.701 | 0 |
+| 3000276 | Heart rate Peripheral artery by US.doppler | LOINC | TRUE |  | 0.696 | 0 |
+| 4090979 | Hematology test | SNOMED | TRUE |  | 0.696 | 1,692,360 |
+| 4268890 | Weight loss from baseline weight | SNOMED | TRUE |  | 0.695 | 5,260 |
+| 3016525 | Cerebral artery middle Systolic flow/Diastolic flow US.doppler | LOINC | TRUE |  | 0.694 | 0 |
+| 3023871 | Helicobacter pylori IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.694 | 105,650 |
+| 1259807 | Pepsinogen I/Pepsinogen II [Mass Ratio] in Serum | LOINC | TRUE | % | 0.689 | 0 |
+| 3008561 | Activated protein C resistance [Time Ratio] in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.688 | 29,200 |
+| 40763393 | Warfarin [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.685 | 0 |
+| 40763039 | Warfarin [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.684 | 0 |
+| 3033888 | Pepsinogen I [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.683 | 22,490 |
+| 3040973 | Helicobacter pylori IgA and IgG and IgM [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.682 | 0 |
+| 3027243 | Cerebral artery anterior Pulsatility index US.doppler | LOINC | TRUE |  | 0.680 | 0 |
+| 3013364 | Pepsinogen [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.679 | 14,780 |
+| 3022426 | Pepsinogen II [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.679 | 22,490 |
+| 4313003 | Autopsy review for teaching | SNOMED | TRUE |  | 0.678 | 0 |
+| 3024105 | Warfarin [Mass] of Dose | LOINC | TRUE | mg | 0.677 | 0 |
+| 37311268 | Weight gain | SNOMED | TRUE |  | 0.677 | 0 |
+| 37397797 | Haematology test | SNOMED | TRUE |  | 0.676 | 0 |
+| 3040344 | Warfarin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.676 | 0 |
+| 3006378 | Cerebral artery anterior Peak systolic flow velocity US.doppler | LOINC | TRUE |  | 0.675 | 0 |
+| 3021708 | Cerebral artery middle Peak systolic flow velocity US.doppler | LOINC | TRUE |  | 0.674 | 0 |
+| 3026207 | Warfarin [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.674 | 0 |
+| 3020623 | Galactose [Mass/time] in 5 hour Urine --post 40 g dose PO | LOINC | TRUE | g/(24.h) | 0.668 | 0 |
+| 37311267 | Weight loss | SNOMED | TRUE |  | 0.667 | 20,206,620 |
+| 4141733 | Hematology procedure | SNOMED | TRUE |  | 0.667 | 964,210 |
+| 3010023 | Pathologist interpretation of Blood tests | LOINC | TRUE |  | 0.666 | 89,070 |
+| 3039363 | dRVVT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.664 | 0 |
+| 3005080 | Thrombin time in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.664 | 1,570 |
+| 3037666 | Prothrombin time (PT) in Platelet poor plasma by Coagulation 1:1 saline | LOINC | TRUE | s | 0.662 | 3,020 |
+| 3021665 | Cerebral artery middle Pulsatility index US.doppler | LOINC | TRUE |  | 0.660 | 0 |
+| 649534 | Histopathological diagnosis Duodenum Endoscopy | LOINC | FALSE |  | 0.660 | 0 |
+| 3006811 | Peak blood flow 2 by US.doppler | LOINC | TRUE |  | 0.659 | 0 |
+| 3032453 | Leukemia markers [Interpretation] in Blood Narrative | LOINC | TRUE |  | 0.656 | 33,850 |
+| 37160150 | Surgical margin involved by primary malignant neoplasm of stomach in gastrectomy specimen | SNOMED | TRUE |  | 0.654 | 0 |
+| 1091858 | Prothrombin time (PT) factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE |  | 0.654 | 0 |
+| 3012946 | Galactose [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 0.654 | 0 |
+| 4131365 | Hematology battery test | SNOMED | TRUE |  | 0.653 | 0 |
+| 646375 | Histopathological diagnosis Esophagus Endoscopy | LOINC | FALSE |  | 0.648 | 0 |
+| 648434 | Endoscopic findings Stomach Endoscopy | LOINC | FALSE |  | 0.647 | 0 |
+| 21494722 | Surgical resection Stomach cancer | LOINC | TRUE |  | 0.647 | 0 |
+| 3008111 | Hemolytic disease of newborn screen [Interpretation] in Blood | LOINC | TRUE |  | 0.644 | 0 |
+| 4263852 | Autopsy review for conference | SNOMED | TRUE |  | 0.642 | 0 |
+| 21494730 | Tumor type in Stomach cancer by Macroscopy | LOINC | TRUE |  | 0.640 | 0 |
+| 647384 | Histopathological diagnosis Small bowel Endoscopy | LOINC | FALSE |  | 0.639 | 0 |
+| 37160265 | Presence of primary malignant neoplasm of stomach at proximal surgical margin in gastrectomy specimen | SNOMED | TRUE |  | 0.638 | 0 |
+| 4012546 | Galactose renal clearance | SNOMED | TRUE |  | 0.634 | 0 |
+| 4239190 | Autopsy review, consultation and report | SNOMED | TRUE |  | 0.621 | 0 |
+| 4109367 | Biochemistry interpretation 1 | SNOMED | TRUE |  | 0.621 | 0 |
+| 4020975 | Galactose renal clearance measurement | SNOMED | TRUE |  | 0.618 | 0 |
+| 3018502 | Galactose renal clearance in 24 hour Urine and Serum or Plasma | LOINC | TRUE | mL/min | 0.616 | 0 |
+| 4189516 | Galactose measurement | SNOMED | TRUE |  | 0.612 | 2,159,780 |
+| 4107658 | Biochemistry interpretation 2 | SNOMED | TRUE |  | 0.610 | 0 |
+| 647340 | Galactose [Measurement] in Urine | LOINC | FALSE |  | 0.606 | 0 |
+| 3001158 | Galactose [Mass/volume] in Blood --30 minutes post 40 g galactose PO | LOINC | TRUE | mg/L | 0.606 | 0 |
+| 3036259 | Galactose [Mass/volume] in Blood --1.5 hours post 40 g galactose PO | LOINC | TRUE | mg/L | 0.605 | 0 |
+| 3004684 | Galactose [Presence] in Blood | LOINC | TRUE |  | 0.597 | 0 |
+| 647602 | Craniocaudal length by Autopsy | LOINC | FALSE |  | 0.595 | 0 |
+| 4156046 | Biochemistry test interpretation | SNOMED | TRUE |  | 0.592 | 0 |
+| 3020855 | Comparison study [Interpretation] by EKG | LOINC | TRUE |  | 0.579 | 0 |
+| 3966481 | Cancer staging during autopsy | LOINC | TRUE |  | 0.567 | 0 |
+| 3021725 | Central cardiovascular Study observation by US | LOINC | TRUE |  | 0.560 | 0 |
+| 3031335 | Mixing studies [Interpretation] in Platelet poor plasma Narrative | LOINC | TRUE |  | 0.558 | 32,660 |
+| 3026936 | Central cardiovascular Study observation Narrative by US | LOINC | TRUE |  | 0.555 | 0 |
+| 4276675 | Physiologic measurement | SNOMED | TRUE |  | 0.554 | 0 |
+| 46235180 | Neurology study | LOINC | TRUE |  | 0.552 | 0 |
+| 3028879 | Pathologic findings | LOINC | TRUE |  | 0.549 | 0 |
+| 40762528 | Pathologist review of results | LOINC | TRUE |  | 0.547 | 430,610 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2486 | ab-k | mmol/l | mmol/l | 1089 | 614 | 97% | name+unit+values | 0 | [3.4, 3.6, 3.8, 3.9, 4, 4.1, 4.2, 4.5, 4.8] | AM[3.3,4.8] | A[159] |  |  | Kalium | Arterial blood |  | Potassium [Moles/volume] in Arterial blood |
-| 2487 | ab-kalium | mmol/l | mmol/l | 656 | 403 | 99% | name+unit+values | 0 | [3.3, 3.5, 3.7, 3.8, 4, 4.1, 4.2, 4.4, 5] |  | L[61];H[80] |  |  |  | Arterial blood |  | Potassium [Moles/volume] in Arterial blood |
-| 2488 | ab-na | mmol/l | mmol/l | 1125 | 635 | 100% | name+unit+values | 0 | [131, 135, 137, 138, 139, 140, 141, 143, 145] |  | A[439] |  |  | Natrium | Arterial blood | Native preparation | Sodium [Moles/volume] in Arterial blood |
-| 2489 | ab-natrium | mmol/l | mmol/l | 659 | 404 | 100% | name+unit+values | 0 | [130, 134, 136, 138, 139, 140, 141, 142, 143] |  | L[218];H[45] |  |  |  | Arterial blood |  | Sodium [Moles/volume] in Arterial blood |
-| 2490 | afosluusto | u/l | u/l | 630 | 555 | 74% | name+unit+values | 0 | [25, 33, 39, 47, 56, 63, 73, 83, 115] | AF[0,66] | N[28] |  |  |  |  |  | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma |
-| 2491 | ap-kalium | mmol/l | mmol/l | 5236 | 2324 | 100% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 4, 4.1, 4.2, 4.4, 4.8] | AF[3.4,4.7] AM[3.4,4.7] | N[2583];A[732];L[145];H[140] |  |  |  |  |  | Potassium [Moles/volume] in Arterial plasma |
-| 2492 | ap-natrium | mmol/l | mmol/l | 5198 | 2303 | 100% | name+unit+values | 0 | [132, 135, 136, 137, 138, 139, 140, 141, 143] | AF[137,144] AM[137,144] | N[2132];A[1280];L[524];H[82] |  |  |  |  |  | Sodium [Moles/volume] in Arterial plasma |
-| 2493 | b-brovmut |  |  | 975 | 973 | 100% | name | 100 |  |  | N[524] |  |  |  | Blood |  | BRCA1 and BRCA2 gene mutation analysis in Blood |
-| 2494 | b-dnamut | form | form | 581 | 551 | 27% | name+unit | 100 |  |  |  |  |  |  | Blood |  | Gene mutation analysis [Interpretation] in Blood |
-| 2495 | b-dnamut |  |  | 1586 | 1422 | 73% | name | 100 |  |  | A[9] |  |  |  | Blood |  | Gene mutation analysis in Blood by Molecular genetics method |
-| 2496 | b-hla1mun |  |  | 863 | 810 | 100% | name | 100 |  |  | N[142] |  |  |  | Blood |  | HLA class I [Identifier] in Blood |
-| 2497 | b-k | mmol/l | mmol/l | 60110 | 9453 | 86% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.9, 4, 4.1, 4.2, 4.4, 4.8] | AF[3.5,4.8] AM[3.5,4.8] MF[3.5,4.8] MM[3.5,4.8] | A[11719] |  |  | Kalium | Blood |  | Potassium [Moles/volume] in Blood |
-| 2498 | b-k |  |  | 9830 | 2074 | 14% | name+values | 94.62 | [3.5, 3.7, 3.9, 4, 4, 4.1, 4.3, 4.4, 4.6] | AF[3.5,4.8] AM[3.5,4.8] MF[3.5,4.8] MM[3.5,4.8] | A[1896] |  |  | Kalium | Blood |  | Potassium [Moles/volume] in Blood |
-| 2499 | b-kalium | mmol/l | mmol/l | 13294 | 3300 | 99% | name+unit+values | 0 | [3.5, 3.7, 3.8, 4, 4.1, 4.2, 4.4, 4.6, 5.1] | AF[3.5,4.8] AM[3.5,4.8] MF[3.5,4.8] MM[3.5,4.8] | N[3062];A[1962];L[356];H[627] |  |  |  | Blood |  | Potassium [Moles/volume] in Blood |
-| 2500 | b-muut | e9/l | e9/l | 3089 | 2107 | 100% | name+unit+values | 0 | [0.3, 0.3, 0.4, 0.4, 0.5, 0.5, 0.6, 0.7, 0.8] |  | N[3089] |  |  |  | Blood |  | Other cells [#/volume] in Blood |
-| 2501 | b-na | mmol/l | mmol/l | 60049 | 9401 | 86% | name+unit+values | 0 | [133, 135, 136, 138, 138, 139, 140, 142, 144] | AF[137,144] AM[137,144] MF[137,144] | A[23430] |  |  | Natrium | Blood | Native preparation | Sodium [Moles/volume] in Blood |
-| 2502 | b-na |  |  | 9831 | 2074 | 14% | name+values | 94.63 | [133, 136, 137, 139, 139, 140, 141, 141, 142] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | A[3113] |  |  | Natrium | Blood | Native preparation | Sodium [Moles/volume] in Blood |
-| 2503 | b-natrium | mmol/l | mmol/l | 13266 | 3295 | 99% | name+unit+values | 0 | [131, 134, 136, 137, 138, 139, 140, 141, 144] | AF[137,144] AM[137,144] MM[137,144] | N[2207];A[3718];L[1689];H[139] |  |  |  | Blood |  | Sodium [Moles/volume] in Blood |
-| 2504 | du-ca | mmol | mmol/24h | 14429 | 8046 | 88% | name+unit+values | 0.08 | [1.77, 2.76, 3.64, 4.5, 5.4, 6.31, 7.4, 8.7, 10.71] | AF[1.3,6.5] AM[1.3,6.5] MF[1.3,6.5] | N[1703];A[4628];L[210];H[1334] |  | dU-Kalsium |  | 24-hour urine |  | Calcium [Moles/time] in 24 hour Urine |
-| 2505 | du-ca |  |  | 1843 | 1309 | 11% | name | 100 |  | AF[1.2,5.5] AM[1.3,6.5] | N[24];A[184];L[25] | BELOW 8% | dU-Kalsium |  | 24-hour urine |  | Calcium [Moles/time] in 24 hour Urine |
-| 2506 | du-k | mmol | mmol | 2179 | 1788 | 72% | name+unit+values | 0.37 | [39, 50, 59, 68, 77, 86, 95, 108, 133] | AF[60,90] AM[60,90] | N[160];A[1059];L[157];H[205] |  | dU-Kalium |  | 24-hour urine |  | Potassium [Moles/time] in 24 hour Urine |
-| 2507 | du-k |  |  | 840 | 658 | 28% | name+values | 74.64 | [41, 50, 57, 67, 78, 89, 103, 114, 132] | AF[60,90] AM[60,90] | N[14];A[120];L[14];H[27] |  | dU-Kalium |  | 24-hour urine |  | Potassium [Moles/time] in 24 hour Urine |
-| 2508 | du-na | mmol | mmol/24h | 2947 | 2295 | 73% | name+unit+values | 0.24 | [77, 98, 115, 133, 152, 170, 194, 225, 274] | AF[130,240] AM[130,240] | N[448];A[1095];L[167];H[116] |  | dU-Natrium |  | 24-hour urine | Native preparation | Sodium [Moles/time] in 24 hour Urine |
-| 2509 | du-na |  |  | 1051 | 856 | 26% | name+values | 70.69 | [65, 84, 104, 118, 139, 156, 171, 208, 275] | AF[130,240] AM[130,240] | N[40];A[155];L[34];H[20] | BELOW 4% | dU-Natrium |  | 24-hour urine | Native preparation | Sodium [Moles/time] in 24 hour Urine |
-| 2510 | fp-ca | mmol/l | mmol/l | 64672 | 31052 | 99% | name+unit+values | 0 | [2.2, 2.26, 2.29, 2.33, 2.35, 2.38, 2.42, 2.45, 2.51] | AF[2.15,2.51] AM[2.15,2.51] MF[2.15,2.51] MM[2.15,2.51] | N[5563];A[8916];L[298];H[712] |  | fP-Kalsium |  | Fasting plasma |  | Calcium [Moles/volume] in Serum or Plasma --fasting |
-| 2511 | fp-k | mmol/l | mmol/l | 4399 | 1405 | 100% | name+unit+values | 0 | [3.6, 3.8, 3.9, 3.9, 4, 4.1, 4.2, 4.3, 4.5] | AF[3.5,4.8] AM[3.5,4.8] | A[279] |  |  | Kalium | Fasting plasma |  | Potassium [Moles/volume] in Serum or Plasma --fasting |
-| 2512 | fp-na | mmol/l | mmol/l | 6047 | 1562 | 100% | name+unit+values | 0 | [136, 138, 139, 140, 140, 141, 141, 142, 143] | AF[137,144] AM[137,144] | A[920] |  |  | Natrium | Fasting plasma | Native preparation | Sodium [Moles/volume] in Serum or Plasma --fasting |
-| 2513 | fs-ca | mmol/l | mmol/l | 1580 | 1112 | 99% | name+unit+values | 0 | [2.25, 2.3, 2.33, 2.36, 2.39, 2.41, 2.44, 2.47, 2.52] | AF[2.15,2.51] | N[8];A[157];H[37] |  |  | Kalsium | Fasting serum |  | Calcium [Moles/volume] in Serum or Plasma --fasting |
-| 2514 | kalium | mmol/l | mmol/l | 629 | 515 | 36% | name+unit+values | 0 | [3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.1, 4.2, 4.4] | AF[3.3,4.8] AM[3.3,4.8] | N[619];A[10] |  |  |  |  |  | Potassium [Moles/volume] in Serum or Plasma |
-| 2515 | kalium |  |  | 1079 | 798 | 62% | name | 100 |  |  | N[193] |  |  |  |  |  | Potassium [Moles/volume] |
-| 2516 | kalsium | mmol/l | mmol/l | 2506 | 1923 | 94% | name+unit+values | 0.04 | [2.21, 2.26, 2.29, 2.32, 2.34, 2.37, 2.4, 2.43, 2.49] | AF[2.15,2.51] AM[2.15,2.51] | N[182];A[274] |  |  |  |  |  | Calcium [Moles/volume] in Serum or Plasma |
-| 2517 | l-muut | % | % | 3178 | 2175 | 100% | name+unit+values | 0 | [4, 6, 7, 7, 8, 9, 10, 11, 13] | AF[1,15] AM[1,15] | N[3006];A[110] |  |  |  | Leukocyte |  | Other cells/100 leukocytes in Blood |
-| 2518 | mittaustulos(mmol/l) |  |  | 727 | 450 | 100% | name+values | 0.69 | [1.285, 2.011, 2.47, 3.02, 3.821, 5.13, 8.645, 31.46, 62.89] |  |  |  |  |  |  |  |  |
-| 2519 | muut | % | % | 8056 | 6246 | 99% | name+unit+values | 0 | [4, 4, 5, 5, 5, 6, 7, 8, 12] | AF[2,17] AM[2,17] MF[2,17] MM[2,17] | L[8];H[121] |  |  |  |  |  | Other cells/100 leukocytes in Blood |
-| 2520 | natrium | mmol/l | mmol/l | 562 | 463 | 35% | name+unit+values | 0 | [136, 137, 138, 139, 139, 140, 140, 141, 142] | AF[137,144] AM[137,144] | N[481];A[81] |  |  |  |  |  | Sodium [Moles/volume] in Serum or Plasma |
-| 2521 | natrium |  |  | 1045 | 790 | 65% | name | 100 |  |  | N[187] |  |  |  |  |  | Sodium [Moles/volume] |
-| 2522 | p-ca | mmol/l | mmol/l | 460902 | 120058 | 99% | name+unit+values | 0.01 | [2.21, 2.27, 2.31, 2.34, 2.37, 2.4, 2.43, 2.47, 2.53] | AF[2.15,2.51] AM[2.15,2.51] MF[2.15,2.51] MM[2.15,2.51] | N[133833];A[38470];L[7631];LL[44];H[33484];HH[188] |  | P -Kalsium |  | Plasma |  | Calcium [Moles/volume] in Serum or Plasma |
-| 2523 | p-ca |  |  | 5915 | 3438 | 1% | name | 100 |  | AF[2.15,2.51] AM[2.15,2.51] | N[27];A[796] | BELOW <1% | P -Kalsium |  | Plasma |  | Calcium [Moles/volume] in Serum or Plasma |
-| 2524 | p-k | mmol/l | mmol/l | 8010147 | 428004 | 99% | name+unit+values | 0.03 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.6] | AF[3.3,4.8] AM[3.3,4.8] MF[3.3,5.2] MM[3.3,5.2] | N[2311816];A[472058];AA[250];L[122630];LL[8884];H[111947];HH[4717] |  | P -Kalium |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 2525 | p-k |  |  | 106074 | 54980 | 1% | name | 100 |  | AF[3.5,4.8] AM[3.5,4.8] MF[3.5,4.8] MM[3.3,4.8] | N[3388];A[3962];AA[18];L[33];H[86] | ABOVE <1% | P -Kalium |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 2526 | p-kalium | mmol/l | mmol/l | 203372 | 57776 | 99% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.6] | AF[3.3,4.8] AM[3.3,4.8] MF[3.3,4.9] | N[62260];A[12630];L[1388];LL[229];H[2698];HH[47] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 2527 | p-kalium |  |  | 1992 | 1443 | 1% | name | 100 |  | AF[3.3,4.8] AM[3.3,4.8] | N[70];A[7] |  |  |  | Plasma |  | Potassium [Moles/volume] in Serum or Plasma |
-| 2528 | p-kalsium | mmol/l | mmol/l | 7850 | 5546 | 99% | name+unit+values | 0 | [2.25, 2.29, 2.33, 2.35, 2.38, 2.41, 2.44, 2.48, 2.55] | AF[2.15,2.51] AM[2.15,2.51] | N[5274];A[568];L[76];H[598] |  |  |  | Plasma |  | Calcium [Moles/volume] in Serum or Plasma |
-| 2529 | p-na | mmol/l | mmol/l | 7876560 | 428034 | 99% | name+unit+values | 0.02 | [134, 136, 138, 139, 140, 140, 141, 142, 143] | AF[137,144] AM[137,144] MF[137,145] MM[137,145] | N[1836407];A[1192275];AA[19];L[634526];LL[8935];H[90631];HH[520] |  | P -Natrium |  | Plasma | Native preparation | Sodium [Moles/volume] in Serum or Plasma |
-| 2530 | p-na |  |  | 89310 | 45771 | 1% | name | 100 |  | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | N[1334];A[6987];AA[12];L[64];H[12] | ABOVE <1% | P -Natrium |  | Plasma | Native preparation | Sodium [Moles/volume] in Serum or Plasma |
-| 2531 | p-natrium | mmol/l | mmol/l | 201650 | 57760 | 99% | name+unit+values | 0 | [135, 137, 138, 139, 140, 141, 141, 142, 143] | AF[137,144] AM[137,144] MF[137,145] MM[137,145] | N[55425];A[32740];L[8431];LL[289];H[1174] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
-| 2532 | p-natrium |  |  | 1014 | 827 | 1% | name | 100 |  | AF[137,144] AM[137,144] | N[30];A[7] |  |  |  | Plasma |  | Sodium [Moles/volume] in Serum or Plasma |
-| 2533 | p-natriumjakalium |  |  | 79106 | 15822 | 100% | name | 100 |  |  | N[15129] |  |  |  | Plasma |  | Sodium and Potassium panel - Serum or Plasma |
-| 2534 | pituus | cm | cm | 2089 | 2016 | 98% | name+unit+values | 0 | [160, 162, 165, 168, 170, 173, 176, 179, 183] |  |  |  |  |  |  |  | Body height |
-| 2535 | pituus(cm) |  |  | 4193 | 3439 | 100% | name+values | 0.02 | [158, 161, 163, 165, 166, 168, 170, 172, 174.5] |  |  |  |  |  |  |  | Body height |
-| 2536 | s-afluust | u/l | u/l | 3154 | 2531 | 85% | name+unit+values | 0 | [24, 31, 37, 43, 50, 57, 66, 81, 110] | AF[,69] AM[,69] | N[905];A[407];H[445] |  |  |  | Serum |  | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma |
-| 2537 | s-afluust |  |  | 553 | 520 | 15% | name+values | 67.81 | [23, 29, 36, 42, 49, 58, 65, 77, 92] | AF[,69] AM[,69] | N[139];A[17];H[31] |  |  |  | Serum |  | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma |
-| 2538 | s-afmuut | u/l | u/l | 1680 | 1421 | 81% | name+unit+values | 0 | [0, 0, 0, 0, 2, 4, 8, 15, 30] |  | N[968] |  |  |  | Serum |  | Alkaline phosphatase.other [Enzymatic activity/volume] in Serum or Plasma |
-| 2539 | s-ca | mmol/l | mmol/l | 24988 | 19293 | 99% | name+unit+values | 0 | [2.22, 2.26, 2.3, 2.32, 2.35, 2.37, 2.4, 2.43, 2.48] | AF[2.15,2.51] AM[2.15,2.51] MF[2.15,2.51] MM[2.15,2.51] | N[11730];A[205];L[400];H[1172] |  | S -Kalsium |  | Serum |  | Calcium [Moles/volume] in Serum or Plasma |
-| 2540 | s-k | mmol/l | mmol/l | 158734 | 80052 | 99% | name+unit+values | 0 | [3.8, 4, 4.1, 4.2, 4.2, 4.3, 4.4, 4.5, 4.6] | AF[3.6,5] AM[3.6,5] MF[3.6,5] MM[3.6,5] | N[60650];A[255];L[2666];H[1676] |  | S -Kalium |  | Serum |  | Potassium [Moles/volume] in Serum or Plasma |
-| 2541 | s-k |  |  | 1609 | 1325 | 1% | name+values | 78.31 | [3.6, 4, 4.1, 4.2, 4.2, 4.3, 4.4, 4.6, 4.8] | AF[3.6,5] AM[3.6,5] | N[176];L[364] |  | S -Kalium |  | Serum |  | Potassium [Moles/volume] in Serum or Plasma |
-| 2542 | s-kalium | mmol/l | mmol/l | 936 | 727 | 95% | name+unit+values | 0.32 | [3.9, 4, 4.1, 4.1, 4.2, 4.3, 4.3, 4.4, 4.6] | AF[3.5,5.1] AM[3.5,5.1] | N[925];A[11] |  |  |  | Serum |  | Potassium [Moles/volume] in Serum or Plasma |
-| 2543 | s-kalsium | mmol/l | mmol/l | 1466 | 922 | 100% | name+unit+values | 0.2 | [2.24, 2.29, 2.31, 2.35, 2.38, 2.4, 2.42, 2.46, 2.5] | AF[2.15,2.51] AM[2.15,2.51] | N[1311];A[155] |  |  |  | Serum |  | Calcium [Moles/volume] in Serum or Plasma |
-| 2544 | s-li | mmol/l | mmol/l | 41410 | 3040 | 96% | name+unit+values | 0.03 | [0.4, 0.5, 0.55, 0.6, 0.69, 0.7, 0.8, 0.9, 1] | AF[0.5,1.2] AM[0.5,1.2] MF[0.5,1.2] | N[9477];A[7255];L[3374];H[624] |  | S -Litium |  | Serum |  | Lithium [Moles/volume] in Serum or Plasma |
-| 2545 | s-li |  |  | 1773 | 1019 | 4% | name | 100 |  | AF[0.5,1.2] AM[0.4,1.2] | N[24];A[563];L[437] | BELOW 53% | S -Litium |  | Serum |  | Lithium [Moles/volume] in Serum or Plasma |
-| 2546 | s-litium | mmol/l | mmol/l | 892 | 213 | 98% | name+unit+values | 0 | [0.4, 0.5, 0.5, 0.6, 0.67, 0.7, 0.8, 0.9, 1] | AF[0.6,1.2] AM[0.6,1.2] | N[244];A[204];L[84] |  |  |  | Serum |  | Lithium [Moles/volume] in Serum or Plasma |
-| 2547 | s-na | mmol/l | mmol/l | 141108 | 75514 | 99% | name+unit+values | 0 | [137, 139, 139, 140, 140, 141, 141, 142, 143] | AF[137,145] AM[137,145] MF[137,145] MM[137,145] | N[53253];A[559];L[7513];H[525] |  | S -Natrium |  | Serum | Native preparation | Sodium [Moles/volume] in Serum or Plasma |
-| 2548 | s-na |  |  | 1010 | 794 | 1% | name+values | 69.6 | [134, 137, 138, 139, 140, 140, 141, 141, 142] | AF[137,145] AM[137,145] | N[160];A[12];L[291] |  | S -Natrium |  | Serum | Native preparation | Sodium [Moles/volume] in Serum or Plasma |
-| 2549 | s-natrium | mmol/l | mmol/l | 879 | 678 | 100% | name+unit+values | 0 | [137, 138, 138, 139, 140, 140, 141, 141, 142] | AF[137,145] AM[137,145] | N[816] |  |  |  | Serum |  | Sodium [Moles/volume] in Serum or Plasma |
-| 2550 | s-ngmuut |  |  | 23270 | 20988 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
-| 2551 | ts-brcamut |  |  | 544 | 480 | 100% | name | 100 |  |  | N[362] |  |  |  | Tissue |  | BRCA1 and BRCA2 gene mutation analysis in Tissue |
-| 2552 | ts-ca1mut |  |  | 944 | 839 | 100% | name | 100 |  |  | N[696] |  |  |  | Tissue |  | BRCA1 gene mutation analysis in Tissue |
-| 2553 | u-ca | mmol/l | mmol/l | 2229 | 1048 | 92% | name+unit+values | 0 | [0.73, 1.19, 1.6, 2.01, 2.51, 3.08, 3.8, 4.68, 6.41] |  | N[312] |  | U -Kalsium |  | Urine |  | Calcium [Moles/volume] in Urine |
-| 2554 | u-k | mmol/l | mmol/l | 3795 | 2826 | 89% | name+unit+values | 0.34 | [12, 17, 22, 27, 32, 38, 44, 53, 71] |  | N[546] |  | U -Kalium |  | Urine |  | Potassium [Moles/volume] in Urine |
-| 2555 | u-na | mmol/l | mmol/l | 9746 | 6910 | 77% | name+unit+values | 1.22 | [24, 32, 40, 48, 57, 68, 81, 98, 128] |  | N[1269] |  | U -Natrium |  | Urine | Native preparation | Sodium [Moles/volume] in Urine |
-| 2556 | u-na |  |  | 2974 | 2419 | 23% | name+values | 77.27 | [27, 36, 43, 52, 60, 68, 78, 92, 111] |  | N[189] | ABOVE <1%, BELOW 66% | U -Natrium |  | Urine | Native preparation | Sodium [Moles/volume] in Urine |
+| 2481 | -abcg2 |  |  | 3128 | 3023 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | ABCG2 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method |
+| 2482 | -labkulj |  |  | 106 | 95 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2483 | -labtutk |  |  | 236 | 203 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2484 | b-farma-d |  |  | 594 | 584 | 100% | name | 100 |  |  |  |  |  |  | Blood | DNA test | Pharmacogenetics panel - Blood by Molecular genetics method |
+| 2485 | b-farml-d |  |  | 214 | 210 | 100% | name | 100 |  |  | N[25] |  |  |  | Blood | DNA test | Pharmacogenetics panel - Blood by Molecular genetics method |
+| 2486 | b-lakteh | mmol/l | mmol/l | 345 | 103 | 100% | name+unit+values | 0 | [0.9, 1, 1.2, 1.4, 1.5, 1.7, 1.9, 2.1, 2.8] |  | A[122] |  |  |  | Blood |  | Lactate [Moles/volume] in Blood |
+| 2487 | b-laktteh | mmol/l | mmol/l | 60136 | 10083 | 86% | name+unit+values | 0 | [0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.6, 1.9, 2.5] | AF[0.5,1.7] AM[0.5,1.7] MF[0.5,1.7] MM[0.5,1.7] | A[14905] |  |  |  | Blood |  | Lactate [Moles/volume] in Blood |
+| 2488 | b-laktteh |  |  | 9391 | 1948 | 14% | name | 100 |  | AF[0.5,1.6] AM[0.5,1.6] MF[0.5,1.6] MM[0.5,1.6] | A[2389] | ABOVE <1% |  |  | Blood |  | Lactate [Moles/volume] in Blood |
+| 2489 | b-talt.kn |  |  | 1142 | 792 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 2490 | b-talt.kt |  |  | 1083 | 763 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 2491 | b-vara |  |  | 256 | 195 | 100% | name | 100 |  |  | N[87] |  |  |  | Blood |  |  |
+| 2492 | b-varaspr |  |  | 331 | 157 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
+| 2493 | b-vasseu2 |  |  | 348 | 346 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Newborn screening panel - Blood |
+| 2494 | bm-lmark-h |  |  | 584 | 459 | 100% | name | 100 |  |  | N[256] |  |  |  | Bone marrow |  | Leukemia lymphoma immunophenotyping panel - Bone marrow by Flow cytometry (FC) |
+| 2495 | fp-gastpan |  |  | 306 | 292 | 100% | name | 100 |  |  | N[60] |  |  |  | Fasting plasma |  | Pepsinogen I and Pepsinogen II and Gastrin-17 and Helicobacter pylori Ab panel - Serum or Plasma --fasting |
+| 2496 | gastro |  |  | 466 | 400 | 100% | name | 100 |  |  |  |  |  |  |  |  | Upper gastrointestinal endoscopy study |
+| 2497 | laimtsh |  |  | 140 | 132 | 100% | name | 100 |  |  |  |  |  |  |  |  | Thyrotropin [Units/volume] in Serum or Plasma |
+| 2498 | laushetr |  |  | 866 | 734 | 100% | name | 100 |  |  | N[50] |  |  |  |  |  | Hematology study [Interpretation] |
+| 2499 | li-laktteh | mmol/l | mmol/l | 300 | 196 | 82% | name+unit+values | 0 | [1.4, 1.5, 1.7, 1.9, 2.1, 2.5, 2.8, 3.1, 4] |  | A[78] |  |  |  | Cerebrospinal fluid |  | Lactate [Moles/volume] in Cerebral spinal fluid |
+| 2500 | li-lmark-h |  |  | 675 | 301 | 100% | name | 100 |  |  | N[268] |  |  |  | Cerebrospinal fluid |  | Leukemia lymphoma immunophenotyping panel - Cerebral spinal fluid by Flow cytometry (FC) |
+| 2501 | li-talt.kn |  |  | 415 | 345 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |  |
+| 2502 | li-talteen |  |  | 255 | 235 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |  |
+| 2503 | li-vara |  |  | 2916 | 2349 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |  |
+| 2504 | p-la1 | s | s | 1064 | 917 | 94% | name+unit+values | 0 | [30, 32, 33, 35, 36, 38, 40, 45, 55] |  | N[9] |  |  |  | Plasma |  | Russell viper venom time.screen [Time] in Platelet poor plasma by Coagulation assay |
+| 2505 | p-la1/la2 |  |  | 1903 | 1514 | 100% | name+values | 73.46 | [1.11, 1.17, 1.22, 1.27, 1.31, 1.35, 1.42, 1.52, 1.74] |  | N[33] |  |  |  | Plasma |  | Russell viper venom time.screen/Russell viper venom time.confirm [Ratio] in Platelet poor plasma by Coagulation assay |
+| 2506 | p-la2 | s | s | 498 | 404 | 26% | name+unit+values | 0 | [32, 34, 35, 37, 39, 41, 43, 47, 54] |  |  |  |  |  | Plasma |  | Russell viper venom time.confirm [Time] in Platelet poor plasma by Coagulation assay |
+| 2507 | p-la2 |  |  | 1421 | 1205 | 74% | name | 99.44 |  |  | N[31] |  |  |  | Plasma |  | Russell viper venom time.confirm [Time] in Platelet poor plasma by Coagulation assay |
+| 2508 | p-laaptva |  |  | 508 | 425 | 100% | name | 100 |  |  |  | POS 7%, NEG 13% |  |  | Plasma |  | Lupus anticoagulant [Presence] in Platelet poor plasma by APTT |
+| 2509 | p-lam/m |  |  | 1897 | 1510 | 100% | name+values | 95.99 | [1.02, 1.07, 1.11, 1.14, 1.16, 1.19, 1.21, 1.24, 1.28] |  | N[33] |  |  |  | Plasma |  | Lupus anticoagulant [Ratio] in Platelet poor plasma by Coagulation assay |
+| 2510 | p-larvvva |  |  | 486 | 409 | 100% | name | 100 |  |  |  | POS 7%, NEG 12% |  |  | Plasma |  | Lupus anticoagulant [Presence] in Platelet poor plasma by dRVVT |
+| 2511 | p-talt.kn |  |  | 2008 | 1175 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |  |
+| 2512 | p-talt.kt |  |  | 1025 | 488 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |  |
+| 2513 | p-varainr |  |  | 8333 | 4533 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Coagulation tissue factor induced.INR in Platelet poor plasma |
+| 2514 | p-varmtr | s | s | 1488 | 1152 | 93% | name+unit+values | 0 | [17, 18, 19, 19, 20, 20, 21, 22, 23] |  | N[948] |  |  |  | Plasma |  | Coagulation tissue factor induced [Time] in Platelet poor plasma by Coagulation assay |
+| 2515 | p-varmtr |  |  | 111 | 107 | 7% | name | 100 |  |  | N[65] | ABOVE 13% |  |  | Plasma |  | Coagulation tissue factor induced [Time] in Platelet poor plasma by Coagulation assay |
+| 2516 | p-varmtt | % | % | 1494 | 1154 | 93% | name+unit+values | 0 | [41, 74, 84, 92, 99, 104, 111, 119, 131] |  | N[955] |  |  |  | Plasma |  | Coagulation tissue factor induced/Coagulation tissue factor induced.standard [Relative activity] in Platelet poor plasma by Coagulation assay |
+| 2517 | p-varmtt |  |  | 105 | 103 | 7% | name | 100 |  |  | N[58] | ABOVE 11% |  |  | Plasma |  | Coagulation tissue factor induced/Coagulation tissue factor induced.standard [Relative activity] in Platelet poor plasma by Coagulation assay |
+| 2518 | pf-laktteh | mmol/l | mmol/l | 364 | 277 | 83% | name+unit+values | 0 | [1.1, 1.3, 1.5, 1.8, 2.1, 2.4, 2.9, 3.9, 5.9] |  | A[31] |  |  |  | Pleural fluid |  | Lactate [Moles/volume] in Pleural fluid |
+| 2519 | pt-galt1/2 | min | min | 184 | 156 | 100% | name+unit+values | 0 | [9, 10, 12, 13, 15, 17.5, 23.5, 33, 46] |  |  |  |  |  | Patient |  | Galactose elimination half-time [Time] |
+| 2520 | pt-kauvduä |  |  | 312 | 298 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | US.doppler of Carotid artery |
+| 2521 | pt-laihdu |  |  | 149 | 125 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Body weight change |
+| 2522 | pt-lausklf |  |  | 697 | 617 | 100% | name | 100 |  |  | N[42] |  |  |  | Patient |  | Clinical physiology study [Interpretation] |
+| 2523 | pt-vai-tk |  |  | 397 | 396 | 100% | name | 100 |  |  | N[7] |  |  |  | Patient |  | Autopsy study |
+| 2524 | pt-warm |  |  | 282 | 121 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Warfarin [Interpretation] |
+| 2525 | s-talt.kn |  |  | 1751 | 1038 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 2526 | s-talt.kt |  |  | 1152 | 509 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 2527 | s-talteen |  |  | 627 | 568 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 2528 | s-vancom | mg/l | mg/l | 138 | 37 | 100% | name+unit | 0 |  |  | A[54] |  |  |  | Serum |  | Vancomycin [Mass/volume] in Serum or Plasma |
+| 2529 | s-vara |  |  | 469 | 358 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 2530 | s-varah |  |  | 257 | 76 | 100% | name | 100 |  |  | N[7] |  |  |  | Serum |  |  |
+| 2531 | s-varseer |  |  | 101 | 92 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 2532 | tark1 |  |  | 1833 | 1538 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2533 | tark2 |  |  | 4298 | 3638 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2534 | tark2b |  |  | 16335 | 14114 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2535 | tark4 |  |  | 427 | 387 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2536 | ts-gas1-tk |  |  | 202 | 198 | 100% | name | 100 |  |  | N[108] |  |  |  | Tissue |  | Surgical pathology study of Stomach |
+| 2537 | ts-gasttk |  |  | 173 | 167 | 100% | name | 100 |  |  | N[82] |  |  |  | Tissue |  | Surgical pathology study of Stomach |
+| 2538 | ts-lmarkfc |  |  | 980 | 776 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  | Leukemia lymphoma immunophenotyping panel - Tissue by Flow cytometry (FC) |
+| 2539 | u-talt.kt |  |  | 120 | 91 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |  |
+| 2540 | vagicul |  |  | 122 | 78 | 100% | name | 100 |  |  | N[122] |  |  |  |  |  | Bacteria identified in Vaginal fluid by Culture |
 

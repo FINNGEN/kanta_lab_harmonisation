@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,328 +142,123 @@ Here is group 110.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3030408 | 3-Methoxytyramine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
-| 3028286 | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 1,860,420 |
-| 3015322 | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,246,980 |
-| 3005229 | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,244,770 |
-| 3043723 | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 486,640 |
-| 3043747 | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 489,520 |
-| 3016417 | Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 13,270 |
-| 3000081 | cloZAPine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 0 |
-| 3023465 | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 1.000 | 2,355,980 |
-| 3000185 | Iron saturation [Mass Fraction] in Serum or Plasma | LOINC | TRUE | % | 1.000 | 9,230,980 |
-| 1002224 | Polysomnography panel | LOINC | TRUE |  | 1.000 | 0 |
-| 1092280 | Pregabalin [Presence] in Urine | LOINC | TRUE |  | 1.000 | 0 |
-| 3020630 | Protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 1.000 | 233,663,530 |
-| 3004588 | Protein electrophoresis panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 76,920 |
-| 3017446 | Testosterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 1.000 | 67,010 |
-| 3015399 | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 26,540 |
-| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 2,507,330 |
-| 3022907 | Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.980 | 88,920 |
-| 3007847 | Interleukin 2 Receptor Soluble [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.975 | 4,530 |
-| 44786754 | Tacrolimus [Mass/volume] in Blood by LC/MS/MS | LOINC | TRUE | ug/L | 0.971 | 328,140 |
-| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.957 | 16,525,740 |
-| 3046681 | Beta 2 globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.955 | 0 |
-| 3043509 | Interleukin 2 receptor alpha chain soluble [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.949 | 1,040 |
-| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.948 | 11,465,700 |
-| 3046569 | Transferrin receptor.soluble [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.945 | 42,230 |
-| 46236077 | 3-Methoxytyramine.free [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.943 | 0 |
-| 3009814 | Iron saturation [Molar fraction] in Serum or Plasma | LOINC | TRUE | % | 0.941 | 308,110 |
-| 3016771 | Amylase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.936 | 7,957,750 |
-| 3003245 | Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.934 | 28,390 |
-| 3048248 | Gamma 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.933 | 0 |
-| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.933 | 1,516,890 |
-| 1091526 | Gamma globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.933 | 0 |
-| 3044138 | Interleukin 2 receptor [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.933 | 0 |
-| 3013751 | cloZAPine [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.933 | 44,920 |
-| 3002960 | cloZAPine+Norclozapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.932 | 0 |
-| 46235736 | Interleukin 2 Receptor Soluble [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.931 | 9,460 |
-| 3005685 | Amylase.salivary [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.931 | 6,430 |
-| 3026250 | Tacrolimus [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.927 | 1,049,950 |
-| 44786753 | Tacrolimus [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ug/L | 0.927 | 130,800 |
-| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.924 | 0 |
-| 3044301 | Interleukin 2 Receptor Soluble [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 0.924 | 0 |
-| 40758926 | cycloSPORINE [Mass/volume] in Blood by LC/MS/MS | LOINC | TRUE | ug/L | 0.923 | 18,700 |
-| 1091762 | Alpha 1 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.922 | 0 |
-| 3016520 | Beta globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.921 | 1,936,440 |
-| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.921 | 0 |
-| 43054903 | Holo-transcobalamin II [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.920 | 0 |
-| 1092292 | Alpha 2 globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.919 | 0 |
-| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.918 | 562,590 |
-| 3030664 | Beta 1 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.916 | 12,710 |
-| 3044821 | Beta 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.916 | 146,840 |
-| 3020192 | Gamma globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.914 | 163,820 |
-| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.913 | 38,655,570 |
-| 3018301 | Testosterone Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.913 | 32,580 |
-| 40763353 | cloZAPine [Moles/volume] in Specimen | LOINC | TRUE | nmol/L | 0.912 | 0 |
-| 1988791 | Gamma globulin [Mass/volume] in Serum or Plasma by Immunofixation | LOINC | TRUE | g/L | 0.912 | 0 |
-| 42529563 | Testosterone [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.910 | 0 |
-| 3030947 | Beta 1 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.910 | 99,000 |
-| 3028602 | Gamma globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.910 | 53,670 |
-| 40758648 | Testosterone [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | nmol/L | 0.909 | 0 |
-| 40757485 | Beta 2 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.908 | 6,790 |
-| 3014729 | Amylase.P1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.907 | 0 |
-| 40757484 | Beta 1 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.907 | 1,400 |
-| 3008512 | Albumin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.907 | 111,620 |
-| 40766851 | Pregabalin [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.906 | 10,420 |
-| 40758897 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.905 | 19,000 |
-| 3041269 | Direct antiglobulin test.polyspecific reagent [presence] on Cord red blood cells | LOINC | TRUE |  | 0.905 | 22,270 |
-| 3052303 | Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells --after transfusion reaction | LOINC | TRUE |  | 0.904 | 33,610 |
-| 46236951 | Amylase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.904 | 25,350 |
-| 3000516 | Gamma globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.904 | 0 |
-| 3012633 | Alpha 1 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.903 | 270,020 |
-| 3022361 | Alpha 1 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | g/L | 0.903 | 21,130 |
-| 3045286 | Beta globulin+Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.902 | 0 |
-| 649439 | Interleukin 2 Receptor Soluble [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.902 | 0 |
-| 3008893 | Testosterone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.901 | 6,572,560 |
-| 37020221 | Pregabalin [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.901 | 16,400 |
-| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.900 | 1,614,860 |
-| 3045561 | Albumin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.899 | 0 |
-| 3009039 | Amylase.P2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.897 | 0 |
-| 42870366 | Fibrin D-dimer [Mass/volume] in Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.896 | 26,150 |
-| 3966498 | Troponin T. cardiac [Mass/volume] in 2 hour 5th generation Serum or Plasma | LOINC | TRUE | ng/L | 0.895 | 0 |
-| 3037039 | Alpha 2 globulin [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.895 | 15,160 |
-| 3030972 | Beta 2 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.895 | 99,000 |
-| 40758898 | Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.894 | 0 |
-| 43055428 | Alpha 1 globulin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.894 | 49,490 |
-| 46236053 | Tacrolimus [Mass/volume] in Blood --trough | LOINC | TRUE | ug/L | 0.893 | 210,520 |
-| 3010043 | Alpha 2 globulin [Mass/volume] in Body fluid by Electrophoresis | LOINC | TRUE | g/L | 0.893 | 146,640 |
-| 1260040 | Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells from Fetus | LOINC | TRUE |  | 0.892 | 0 |
-| 3008832 | Norclozapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.892 | 0 |
-| 1988608 | Beta 2 globulin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.890 | 0 |
-| 1988171 | Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.889 | 0 |
-| 3046310 | Tacrolimus [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.889 | 245,740 |
-| 3004339 | Complement C1 esterase inhibitor.functional [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.888 | 13,380 |
-| 3037124 | Interleukin 2 [Units/volume] in Serum or Plasma | LOINC | TRUE |  | 0.888 | 0 |
-| 1989002 | Beta 1 globulin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | g/L | 0.888 | 0 |
-| 40759043 | IgG [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.888 | 0 |
-| 3002590 | Prealbumin [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | mg/L | 0.888 | 8,740 |
-| 3029389 | cloZAPine [Moles/volume] in Urine | LOINC | TRUE | nmol/L | 0.888 | 0 |
-| 1259476 | Pregabalin [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.886 | 0 |
-| 3015877 | Amylase.P3 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.886 | 0 |
-| 43055424 | Alpha 2 globulin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.886 | 49,490 |
-| 43055432 | Albumin/Protein.total [Pure mass fraction] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.886 | 49,490 |
-| 3018997 | Alpha 1 globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.886 | 0 |
-| 3024800 | Alpha 1 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.885 | 455,340 |
-| 1469680 | Protein [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.885 | 0 |
-| 37021210 | Fibrin D-dimer [Mass/volume] in Blood by Immunoassay.DDU | LOINC | TRUE | ug/L | 0.885 | 0 |
-| 40758896 | Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.883 | 2,180 |
-| 3014626 | cloZAPine [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.883 | 1,050 |
-| 648227 | cycloSPORINE [Moles/volume] in Blood by LC/MS/MS | LOINC | FALSE |  | 0.882 | 0 |
-| 3006330 | Alpha 2 globulin/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.881 | 433,330 |
-| 3000310 | cloZAPine+Norclozapine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.881 | 9,400 |
-| 3016625 | Amylase S1 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.880 | 0 |
-| 3029581 | Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.880 | 928,130 |
-| 3053118 | Interleukin 2 receptor [Units/volume] in Specimen | LOINC | TRUE | 10*3.[arb'U]/L | 0.879 | 1,040 |
-| 3004155 | Amylase S2 [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.878 | 0 |
-| 3046948 | Albumin/Globulin [Mass Ratio] in Serum or Plasma by Electrophoresis | LOINC | TRUE | 1 | 0.878 | 99,050 |
-| 645421 | cloZAPine [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.878 | 0 |
-| 3010475 | Direct antiglobulin test.complement specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.877 | 21,140 |
-| 3048530 | Fibrin D-dimer DDU [Mass/volume] in Platelet poor plasma | LOINC | TRUE | ug/L | 0.876 | 228,960 |
-| 3000939 | Alpha 2 globulin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.876 | 0 |
-| 40771878 | Amylase [Enzymatic activity/volume] in Serum or Plasma --fasting | LOINC | TRUE | U/L | 0.875 | 0 |
-| 645363 | Pregabalin [Measurement] in Urine | LOINC | FALSE |  | 0.874 | 0 |
-| 3030511 | Albumin [Mass/volume] in 24 hour Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.874 | 0 |
-| 3002400 | Iron [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.872 | 16,730,830 |
-| 3004789 | Transferrin [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.870 | 7,008,090 |
-| 3965752 | Albumin [Mass/volume] in Serum or Plasma by Nephelometry | LOINC | TRUE | g/L | 0.870 | 0 |
-| 3024561 | Albumin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.869 | 246,772,240 |
-| 3013480 | cycloSPORINE [Mass/volume] in Blood by Immunoassay | LOINC | TRUE | ug/L | 0.869 | 57,870 |
-| 3009581 | Albumin [Mass/volume] in Synovial fluid by Electrophoresis | LOINC | TRUE | g/L | 0.868 | 0 |
-| 3032418 | 3-Methoxy-4-Hydroxyphenylglycol [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.867 | 0 |
-| 3020208 | cloZAPine [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.865 | 1,790 |
-| 37020504 | Tacrolimus [Mass/volume] in Blood --2 hours post dose | LOINC | TRUE | ug/L | 0.865 | 0 |
-| 44816699 | Transferrin receptor.soluble/log Ferritin index [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.864 | 14,490 |
-| 40771026 | Gabapentin [Presence] in Urine | LOINC | TRUE |  | 0.864 | 357,350 |
-| 3027515 | Transcobalamin II [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.863 | 0 |
-| 40762049 | Direct antiglobulin test.complement C3b+C4d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.862 | 6,500 |
-| 37209008 | Tacrolimus mass concentration in whole blood | SNOMED | TRUE |  | 0.862 | 0 |
-| 21491283 | 2-Methyltyrosine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.861 | 0 |
-| 37020008 | Tacrolimus [Mass/volume] in Blood --4 hours post dose | LOINC | TRUE | ug/L | 0.861 | 0 |
-| 645222 | Tacrolimus [Measurement] in Blood | LOINC | FALSE |  | 0.861 | 0 |
-| 40758895 | Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.860 | 2,280 |
-| 37020499 | Tacrolimus [Mass/volume] in Blood --1 hour post dose | LOINC | TRUE | ug/L | 0.860 | 0 |
-| 3007059 | Interleukin 2 receptor [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.859 | 2,530 |
-| 3010375 | cycloSPORINE [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.859 | 293,940 |
-| 645536 | Testosterone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.858 | 0 |
-| 1450272 | Pregabalin in urine qualitative result | SNOMED | TRUE |  | 0.856 | 0 |
-| 3035161 | Testosterone [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.855 | 0 |
-| 40762331 | Testosterone [Moles/volume] in Body fluid | LOINC | TRUE | nmol/L | 0.855 | 0 |
-| 1175791 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells --after transfusion reaction | LOINC | TRUE |  | 0.852 | 0 |
-| 1092372 | Pregabalin [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.852 | 0 |
-| 647499 | Fibrin D-dimer [Mass/volume] in Serum, Plasma or Blood by Immunoassay.FEU | LOINC | FALSE |  | 0.851 | 0 |
-| 40759592 | Direct antiglobulin test.complement C3c specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.851 | 0 |
-| 3036758 | Complement C1 esterase inhibitor [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.850 | 0 |
-| 3033250 | 3-O-Methyldopa [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.848 | 0 |
-| 3046299 | Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.848 | 952,780 |
-| 3051714 | Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma | LOINC | TRUE | ug/L | 0.847 | 1,760,430 |
-| 3052716 | Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.DDU | LOINC | TRUE | ug/L | 0.847 | 3,550 |
-| 645718 | Pregabalin [Presence] in Saliva (oral fluid) | LOINC | FALSE |  | 0.847 | 0 |
-| 37169471 | 3-Methoxytyramine molar concentration in plasma | SNOMED | TRUE |  | 0.846 | 0 |
-| 40761929 | Testosterone [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ug/L | 0.846 | 0 |
-| 3020219 | cycloSPORINE+Metabolites [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.845 | 8,390 |
-| 3027984 | Protein [Mass/volume] in Specimen | LOINC | TRUE | g/L | 0.845 | 26,960 |
-| 37208598 | Cyclosporin mass concentration in whole blood | SNOMED | TRUE |  | 0.843 | 0 |
-| 3039655 | Complement C1 esterase inhibitor bound Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.842 | 0 |
-| 37208676 | Protein mass concentration in serum | SNOMED | TRUE |  | 0.842 | 0 |
-| 37208683 | Iron saturation in serum | SNOMED | TRUE |  | 0.840 | 0 |
-| 1092223 | Testosterone [Mass/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | ng/L | 0.839 | 0 |
-| 37173083 | Pregabalin mass concentration in urine | SNOMED | TRUE |  | 0.839 | 0 |
-| 40759008 | 3-Hydroxyanthranilate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.836 | 0 |
-| 3048544 | cycloSPORINE [Mass/volume] in Blood by Immunoassay --trough | LOINC | TRUE | ug/L | 0.834 | 0 |
-| 3005029 | Protein [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.834 | 485,620 |
-| 1176181 | Protein electrophoresis and M protein isotype panel - Serum or Plasma | LOINC | TRUE |  | 0.832 | 0 |
-| 3028986 | 3-Methoxytyramine [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | nmol/L | 0.832 | 0 |
-| 37174072 | Complement C1 esterase inhibitor mass concentration in plasma | SNOMED | TRUE |  | 0.828 | 0 |
-| 3965838 | 3-Methoxytyramine.free/Creatinine [Molar ratio] in Serum or Plasma | LOINC | TRUE | /10*6 | 0.827 | 0 |
-| 37208684 | Iron saturation in plasma | SNOMED | TRUE |  | 0.827 | 0 |
-| 3010612 | cycloSPORINE [Mass/volume] in Serum | LOINC | TRUE |  | 0.826 | 7,920 |
-| 3002903 | Transferrin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.826 | 35,660 |
-| 3052648 | Fibrin D-dimer [Mass/volume] in Platelet poor plasma by Immunoassay.FEU | LOINC | TRUE | mg/L | 0.826 | 176,770 |
-| 3037202 | Fibrin+Fibrinogen fragments [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.826 | 66,690 |
-| 37208675 | Protein mass concentration in plasma | SNOMED | TRUE |  | 0.825 | 0 |
-| 3042505 | cycloSPORINE [Mass/volume] in Blood --trough | LOINC | TRUE | ug/L | 0.824 | 157,500 |
-| 3038551 | 3-Methylcrotonylglycine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.824 | 0 |
-| 3018950 | cycloSPORINE [Mass/volume] in Plasma | LOINC | TRUE | ug/L | 0.824 | 31,440 |
-| 3023659 | Complement C1 esterase inhibitor.functional/Complement C1 esterase inhibitor.total in Serum or Plasma | LOINC | TRUE | % | 0.823 | 19,650 |
-| 3004923 | Protein C [Mass/volume] in Plasma | LOINC | TRUE |  | 0.821 | 58,160 |
-| 3032491 | Iron [Mass/volume] in Serum or Plasma --1st specimen | LOINC | TRUE | ug/L | 0.821 | 0 |
-| 40759046 | IgM [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.821 | 0 |
-| 3000391 | Complement C1 esterase inhibitor.functional [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.818 | 1,780 |
-| 1175452 | Monoclonal gammopathy panel - Serum or Plasma | LOINC | TRUE |  | 0.816 | 0 |
-| 3045699 | Interleukin 2 [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.815 | 4,550 |
-| 3023017 | Iron/Transferrin [Mass Ratio] in Serum or Plasma | LOINC | TRUE | /10*6 | 0.815 | 166,840 |
-| 3033186 | Complement C1 esterase inhibitor.functional [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
-| 3022948 | Iron [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.814 | 324,020 |
-| 37208861 | Transferrin mass concentration in serum | SNOMED | TRUE |  | 0.814 | 0 |
-| 3025552 | Complement C1 esterase inhibitor free IgG Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.813 | 0 |
-| 3002818 | Complement C1s [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.812 | 0 |
-| 3005628 | Complement C1r [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.812 | 0 |
-| 1091125 | Protein.monoclonal [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.811 | 0 |
-| 3023286 | Complement C1 esterase inhibitor bound IgM Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.809 | 0 |
-| 40762302 | Transcobalamin I+Transcobalamin III [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.807 | 0 |
-| 3006448 | Complement C1 esterase inhibitor bound IgG Ab [Mass/volume] in Serum or Plasma | LOINC | TRUE |  | 0.807 | 0 |
-| 3017647 | Transcobalamin [Mass/volume] in Serum | LOINC | TRUE |  | 0.807 | 0 |
-| 43054900 | Apo-transcobalamin II [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.805 | 0 |
-| 3031053 | Iron [Mass/volume] in Serum or Plasma --5th specimen | LOINC | TRUE | ug/L | 0.805 | 0 |
-| 3037121 | Protein [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.803 | 18,259,490 |
-| 37172928 | D-dimer mass concentration in plasma | SNOMED | TRUE |  | 0.803 | 0 |
-| 43054901 | Apo-transcobalamin I [Moles/volume] in Serum | LOINC | TRUE | pmol/L | 0.803 | 0 |
-| 648872 | Transferrin [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.803 | 0 |
-| 3045398 | Protein.monoclonal [Units/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE |  | 0.803 | 1,530 |
-| 37209010 | D-dimer FEU (fibrinogen equivalent units) mass concentration in whole blood | SNOMED | TRUE |  | 0.803 | 0 |
-| 42529012 | Complement C1 esterase inhibitor [Units/volume] in Serum or Plasma by Chromogenic method | LOINC | TRUE | 10*3.[iU]/L | 0.802 | 0 |
-| 3001122 | Ferritin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.802 | 17,170,840 |
-| 37208860 | Transferrin mass concentration in plasma | SNOMED | TRUE |  | 0.799 | 0 |
-| 3032794 | Iron [Mass/volume] in Serum or Plasma --3rd specimen | LOINC | TRUE | ug/L | 0.799 | 0 |
-| 3028938 | Iron [Mass/volume] in Serum or Plasma --4th specimen | LOINC | TRUE | ug/L | 0.797 | 0 |
-| 3049801 | Complement C1 esterase inhibitor actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.797 | 6,300 |
-| 36303967 | Iron saturation goal Serum or Plasma | LOINC | TRUE |  | 0.796 | 105,460 |
-| 40758424 | Protein electrophoresis and Immunoglobulins panel - Serum | LOINC | TRUE |  | 0.794 | 0 |
-| 3006844 | Transcobalamin I [Mass/volume] in Serum | LOINC | TRUE |  | 0.793 | 0 |
-| 36304336 | Complement C1q.functional [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.791 | 0 |
-| 42529420 | Cytokines panel - Serum or Plasma | LOINC | TRUE |  | 0.787 | 0 |
-| 36305551 | Protein electrophoresis panel - Body fluid | LOINC | TRUE |  | 0.786 | 0 |
-| 3016724 | Homocysteine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.786 | 1,050,440 |
-| 40762155 | Lipoprofile panel - Serum or Plasma | LOINC | TRUE |  | 0.786 | 2,660 |
-| 3046859 | Protein.monoclonal/Protein.total in Serum or Plasma by Electrophoresis | LOINC | TRUE | % | 0.786 | 83,190 |
-| 37170309 | sTfR (soluble transferrin receptor) mass concentration in serum | SNOMED | TRUE |  | 0.786 | 0 |
-| 3009035 | Cobalamin (Vitamin B12) [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.785 | 175,910 |
-| 3044927 | Protein electrophoresis panel - Urine | LOINC | TRUE |  | 0.780 | 10,820 |
-| 43533386 | Complement C1.functional [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.777 | 0 |
-| 3039818 | Protein.monoclonal [Mass/volume] in Urine by Electrophoresis | LOINC | TRUE | mg/L | 0.771 | 20,630 |
-| 40759002 | Hydroxocobalamin [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.768 | 0 |
-| 3029379 | Protein.monoclonal band 4 [Mass/volume] in Serum or Plasma by Electrophoresis | LOINC | TRUE | g/L | 0.768 | 0 |
-| 3016782 | Immunoelectrophoresis panel - Serum | LOINC | TRUE |  | 0.768 | 76,720 |
-| 1761868 | Lipid panel - Serum or Plasma | LOINC | TRUE |  | 0.765 | 0 |
-| 1988764 | Electromyography panel | LOINC | TRUE |  | 0.704 | 0 |
-| 21493451 | Spirometry panel | LOINC | TRUE |  | 0.666 | 0 |
-| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 0.660 | 0 |
-| 42868488 | Positive airway pressure panel | LOINC | TRUE |  | 0.657 | 0 |
-| 40758294 | Paroxysmal nocturnal panel - Blood | LOINC | TRUE |  | 0.650 | 2,160 |
-| 21494996 | Respiratory assessment panel | LOINC | TRUE |  | 0.648 | 0 |
-| 21494982 | Neurological assessment panel | LOINC | TRUE |  | 0.642 | 0 |
-| 21491758 | Electroretinography (ERG) panel | LOINC | TRUE |  | 0.641 | 0 |
-| 36031935 | Sedation panel NPASS | LOINC | TRUE |  | 0.638 | 0 |
+| 36203821 | Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 63,060 |
+| 36204016 | Streptococcus pneumoniae Danish serotype 2 IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 17,700 |
+| 36204286 | Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 34,490 |
+| 36204278 | Streptococcus pneumoniae Danish serotype 11A IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 293,150 |
+| 3042065 | Streptococcus pneumoniae Danish serotype 15B IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 17,690 |
+| 36204187 | Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 65,120 |
+| 36204178 | Streptococcus pneumoniae Danish serotype 10A IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 288,300 |
+| 36204022 | Streptococcus pneumoniae Danish serotype 20A IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 17,900 |
+| 36203231 | Streptococcus pneumoniae Danish serotype 12F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 62,290 |
+| 36203922 | Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 64,750 |
+| 36204005 | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 65,180 |
+| 36204094 | Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 64,960 |
+| 36203990 | Streptococcus pneumoniae Danish serotype 17F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 17,660 |
+| 3000899 | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 63,760 |
+| 3038232 | Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 17,700 |
+| 3006665 | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 65,290 |
+| 36204351 | Streptococcus pneumoniae Danish serotype 8 IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 62,200 |
+| 3005260 | Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 63,340 |
+| 3005665 | Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 64,670 |
+| 36204292 | Streptococcus pneumoniae Danish serotype 6A IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.984 | 1,460 |
+| 36204373 | Streptococcus pneumoniae Danish serotype 9N IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.977 | 62,030 |
+| 36204179 | Streptococcus pneumoniae Danish serotype 10A IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.975 | 10,900 |
+| 36203923 | Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.975 | 23,340 |
+| 3041896 | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.974 | 22,420 |
+| 36204023 | Streptococcus pneumoniae Danish serotype 20A IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.974 | 10,770 |
+| 36203991 | Streptococcus pneumoniae Danish serotype 17F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.973 | 10,900 |
+| 3041754 | Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.973 | 22,090 |
+| 36204279 | Streptococcus pneumoniae Danish serotype 11A IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.972 | 10,770 |
+| 3038550 | Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.972 | 22,320 |
+| 36204188 | Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.971 | 22,230 |
+| 36203909 | Streptococcus pneumoniae Danish serotype 12F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.971 | 21,580 |
+| 36204285 | Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.971 | 11,430 |
+| 36203822 | Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.970 | 22,440 |
+| 3039571 | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.970 | 22,520 |
+| 36204002 | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.970 | 22,450 |
+| 36204015 | Streptococcus pneumoniae Danish serotype 2 IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.969 | 10,900 |
+| 3000712 | Streptococcus pneumoniae Danish serotype 9V IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.969 | 0 |
+| 36204091 | Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.969 | 23,040 |
+| 3050060 | Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.969 | 10,930 |
+| 36204352 | Streptococcus pneumoniae Danish serotype 8 IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.969 | 21,920 |
+| 36203924 | Streptococcus pneumoniae Danish serotype 14 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.968 | 0 |
+| 36204003 | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.968 | 0 |
+| 3049388 | Streptococcus pneumoniae Danish serotype 15B IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.968 | 10,920 |
+| 36204189 | Streptococcus pneumoniae Danish serotype 4 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.966 | 0 |
+| 3018048 | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.966 | 0 |
+| 36203229 | Streptococcus pneumoniae Danish serotype 12F IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.964 | 0 |
+| 36203891 | Streptococcus pneumoniae Danish serotype 1 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.963 | 0 |
+| 36204092 | Streptococcus pneumoniae Danish serotype 23F IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.963 | 0 |
+| 3024832 | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.963 | 0 |
+| 3032017 | Streptococcus pneumoniae Danish serotype 19B IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.963 | 0 |
+| 36204185 | Streptococcus pneumoniae Danish serotype 4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.962 | 11,150 |
+| 3005264 | Streptococcus pneumoniae Danish serotype 6B IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.961 | 0 |
+| 3026908 | Streptococcus pneumoniae Danish serotype 18C Ab [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.960 | 11,140 |
+| 36203997 | Streptococcus pneumoniae Danish serotype 18F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.958 | 0 |
+| 36204353 | Streptococcus pneumoniae Danish serotype 8 IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.958 | 0 |
+| 36204294 | Streptococcus pneumoniae Danish serotype 6A IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.957 | 0 |
+| 36204110 | Streptococcus pneumoniae Danish serotype 3 IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.957 | 63,210 |
+| 3044549 | Streptococcus pneumoniae Danish serotype 19A IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.957 | 46,020 |
+| 36204029 | Streptococcus pneumoniae Danish serotype 22F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.957 | 17,890 |
+| 3045758 | Streptococcus pneumoniae Danish serotype 6B Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.956 | 2,010 |
+| 36204001 | Streptococcus pneumoniae Danish serotype 19F Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.956 | 13,400 |
+| 3026606 | Streptococcus pneumoniae Danish serotype 7F Ab [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.956 | 7,690 |
+| 36204090 | Streptococcus pneumoniae Danish serotype 23F Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.956 | 10,800 |
+| 36203819 | Streptococcus pneumoniae Danish serotype 1 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.952 | 9,680 |
+| 36204350 | Streptococcus pneumoniae Danish serotype 8 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.952 | 9,430 |
+| 36203920 | Streptococcus pneumoniae Danish serotype 14 Ab [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.951 | 11,390 |
+| 36203906 | Streptococcus pneumoniae Danish serotype 12F Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.950 | 9,430 |
+| 648075 | Streptococcus pneumoniae Danish serotype 9V IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.950 | 0 |
+| 645976 | Streptococcus pneumoniae Danish serotype 14 IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.949 | 0 |
+| 646031 | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.948 | 0 |
+| 36203964 | Streptococcus pneumoniae Danish serotype 6A+6B IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.948 | 0 |
+| 36204370 | Streptococcus pneumoniae Danish serotype 9N IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.947 | 21,990 |
+| 649584 | Streptococcus pneumoniae Danish serotype 4 IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.946 | 0 |
+| 646760 | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.944 | 0 |
+| 646420 | Streptococcus pneumoniae Danish serotype 6B IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.943 | 0 |
+| 36204371 | Streptococcus pneumoniae Danish serotype 9N IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.943 | 0 |
+| 649541 | Streptococcus pneumoniae Danish serotype 12F IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.942 | 0 |
+| 36204293 | Streptococcus pneumoniae Danish serotype 6A IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.942 | 0 |
+| 649217 | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.941 | 0 |
+| 648147 | Streptococcus pneumoniae Danish serotype 8 IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.940 | 0 |
+| 3025980 | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.940 | 0 |
+| 36203925 | Streptococcus pneumoniae Danish serotype 14 IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.938 | 0 |
+| 36203998 | Streptococcus pneumoniae Danish serotype 18F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.934 | 0 |
+| 3021098 | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.934 | 0 |
+| 3023238 | Streptococcus pneumoniae Danish serotype 7F Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.931 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4963 | -albumiini,seerumi,elektroforeesifraktio(g/l) | g/l | g/l | 1065 | 282 | 99% | name+unit+values | 0 | [31.9, 34.3, 36, 37.2, 38.2, 39.4, 40.8, 42.1, 44.4] |  | N[132];A[427];L[267] |  |  |  |  |  | Albumin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 4964 | -alfa-1-globuliini,seerumi,elektroforeesifraktio | g/l | g/l | 1067 | 282 | 100% | name+unit+values | 0 | [1.6, 1.9, 2.4, 2.6, 2.8, 3, 3.2, 3.4, 3.9] |  | N[309];A[142];H[93] |  |  |  |  |  | Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 4965 | -alfa-2-globuliini,seerumi,elektroforeesifraktio | g/l | g/l | 1068 | 282 | 100% | name+unit+values | 0 | [5.3, 5.9, 6.2, 6.6, 6.9, 7.3, 7.6, 8.3, 9.3] |  | N[316];A[251];L[29];H[63] |  |  |  |  |  | Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 4966 | -beta-1-globuliini,seerumi,elektroforeesifraktio | g/l | g/l | 1069 | 282 | 100% | name+unit+values | 0 | [3.2, 3.5, 3.7, 3.8, 4, 4.1, 4.3, 4.5, 4.8] |  | N[330];A[189];L[69];H[9] |  |  |  |  |  | Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 4967 | -beta-2-globuliini,seerumi,elektroforeesifraktio | g/l | g/l | 1069 | 282 | 100% | name+unit+values | 0 | [1.9, 2.1, 2.3, 2.5, 2.7, 2.9, 3.1, 3.6, 4.1] |  | N[321];A[97];L[53];H[34] |  |  |  |  |  | Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 4968 | -gammaglobuliini,seerumi,elektroforeesifraktio | g/l | g/l | 1065 | 282 | 99% | name+unit+values | 0 | [3.1, 3.9, 4.9, 6.2, 7.7, 9, 10.6, 13, 17.9] |  | N[144];A[422];L[194];H[69] |  |  |  |  |  | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 4969 | -trfesat | % | % | 63344 | 27750 | 99% | name+unit+values | 0.04 | [9, 13.1, 17, 20, 23, 26, 30, 34, 42] | AF[15,50] AM[15,50] MF[15,50] MM[15,50] | N[12109];A[5306];L[4069];H[1099] |  | -Transferriinin rautakyllästeisyys |  |  |  | Iron saturation [Mass Fraction] in Serum or Plasma |
-| 4970 | -trfesat |  |  | 728 | 625 | 1% | name | 100 |  | AF[15,50] AM[15,50] | N[71];A[41] |  | -Transferriinin rautakyllästeisyys |  |  |  | Iron saturation [Mass Fraction] in Serum or Plasma |
-| 4971 | b-fidd | mg/l | mg/l | 1820 | 1414 | 82% | name+unit+values | 0.16 | [0.16, 0.2, 0.25, 0.3, 0.37, 0.47, 0.59, 0.8, 1.4] | AF[0,0.5] AM[0,0.49] | N[898];A[525];H[133] |  | B -Fibriinin D-dimeerit |  | Blood |  | Fibrin D-dimer [Mass/volume] in Blood |
-| 4972 | b-fidd-o | mg/l | mg/l | 814 | 627 | 67% | name+unit+values | 0 | [0.16, 0.21, 0.27, 0.32, 0.4, 0.5, 0.62, 0.9, 1.51] | AF[0.1,0.5] AM[0.1,0.5] | N[342];A[64];H[208] |  |  | Fibriinin D-dimeerit (kval) | Blood | Qualitative test (also semi-quantitative) | Fibrin D-dimer [Mass/volume] in Blood |
-| 4973 | b-siklosporiinia,massaspektrometrinen | ug/l | ug/l | 1083 | 83 | 96% | name+unit+values | 0 | [49.4, 59, 67, 75.9, 83, 93.3, 104.9, 124.2, 163.4] |  |  |  |  |  | Blood |  | Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry |
-| 4974 | b-takrolimuusi,massaspekrometrinen | ug/l | ug/l | 563 | 35 | 100% | name+unit | 0 |  |  |  |  |  |  | Blood |  | Tacrolimus [Mass/volume] in Blood by Tandem mass spectrometry |
-| 4975 | b-takrolimuusi,massaspektrometrinen | ug/l | ug/l | 3457 | 192 | 96% | name+unit+values | 0 | [4.5, 5.2, 5.7, 6.2, 6.6, 7.2, 8, 8.9, 10.4] |  |  |  |  |  | Blood |  | Tacrolimus [Mass/volume] in Blood by Tandem mass spectrometry |
-| 4976 | e-coomb-o | estimate | estimate | 577 | 502 | 3% | name+unit | 100 |  |  |  |  | E -Coombs, suora (mono- tai polyspesifinen antiseerumi) (kval) |  | Erythrocyte | Qualitative test (also semi-quantitative) | Direct antiglobulin test [Presence] on Red Blood Cells |
-| 4977 | e-coomb-o |  |  | 16741 | 10384 | 97% | name | 99.53 |  |  | N[1612];A[855] | POS 22%, NEG 74% | E -Coombs, suora (mono- tai polyspesifinen antiseerumi) (kval) |  | Erythrocyte | Qualitative test (also semi-quantitative) | Direct antiglobulin test [Presence] on Red Blood Cells |
-| 4978 | e-coombm |  |  | 684 | 560 | 100% | name | 100 |  |  | N[21] | POS <1%, NEG 18% | E -Coombs, suora (monospesifinen antiseerumi) |  | Erythrocyte |  | Direct antiglobulin test.monospecific [Presence] on Red Blood Cells |
-| 4979 | e-coombp |  |  | 1439 | 1205 | 100% | name+values | 92.84 | [1, 1, 1, 1, 1, 1, 1, 2, 3] |  | N[254];A[34] | POS 18%, NEG 77% | E -Coombs, suora (polyspesifinen antiseerumi) |  | Erythrocyte |  | Direct antiglobulin test.polyspecific [Presence] on Red Blood Cells |
-| 4980 | fp-transferriininrautakyllästeisyys | % | % | 5447 | 3140 | 99% | name+unit+values | 0 | [9, 13, 17, 20, 23, 26, 29, 34, 41] | AF[17,52] AM[17,52] | N[941];A[1442];L[235];H[15] |  |  |  | Fasting plasma |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 4981 | fp-transferriininrautasaturaatio | % | % | 730 | 600 | 98% | name+unit+values | 0.14 | [7, 11, 15, 17, 20, 23, 27, 31, 38] |  | A[306] |  |  |  | Fasting plasma |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 4982 | fp-trfesat | % | % | 98266 | 35128 | 98% | name+unit+values | 0.03 | [9, 13, 16, 19, 22, 25, 28, 33, 40] | AF[17,52] AM[17,52] MF[17,52] MM[17,52] | N[31921];A[12114];L[17265];H[2123] |  |  | -Transferriinin rautakyllästeisyys | Fasting plasma |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 4983 | fp-trfesat |  |  | 2401 | 1942 | 2% | name | 100 |  | AF[17,52] AM[17,52] | N[23] |  |  | -Transferriinin rautakyllästeisyys | Fasting plasma |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 4984 | fs-transferiininrautakyllästeisyys |  |  | 3833 | 2212 | 100% | name+values | 41.04 | [0.08, 0.12, 0.15, 0.19, 0.22, 0.25, 0.28, 0.32, 0.4] | AF[0.15,0.45] AM[0.15,0.45] | N[818];A[812];L[359];H[69] |  |  |  | Fasting serum |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 4985 | fs-trfesat | % | % | 1915 | 1017 | 14% | name+unit+values | 0 | [7, 11, 14, 17, 20, 23, 27, 32, 39] | AF[17,52] AM[17,52] | A[7];L[67];H[11] |  |  | -Transferriinin rautakyllästeisyys | Fasting serum |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 4986 | fs-trfesat | osuus | ratio | 11503 | 5198 | 81% | name+unit+values | 0 | [0.09, 0.13, 0.16, 0.19, 0.22, 0.25, 0.29, 0.34, 0.42] | AF[0.15,0.45] AM[0.15,0.45] MF[0.15,0.45] MM[0.15,0.45] | N[202];A[3842];L[46] |  |  | -Transferriinin rautakyllästeisyys | Fasting serum |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 4987 | fs-trfesat |  |  | 692 | 439 | 5% | name | 100 |  | AF[0.15,0.45] AM[0.15,0.45] | A[143] |  |  | -Transferriinin rautakyllästeisyys | Fasting serum |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 4988 | gamma-fraktio,seerumista | g/l | g/l | 980 | 345 | 100% | name+unit+values | 0 | [3.7, 5.2, 6.4, 7.5, 8.3, 9.4, 10.5, 12.9, 19.7] |  | A[378] |  |  |  |  |  | Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 4989 | klotsapiini,seerumi | nmol/l | nmol/l | 1414 | 76 | 96% | name+unit+values | 0 | [627, 1061, 1280, 1444, 1599, 1758, 1946, 2144, 2626] | AF[1100,1800] AM[1100,1800] | A[526];L[120];H[202] |  |  |  |  |  | Clozapine [Moles/volume] in Serum or Plasma |
-| 4990 | m-komponentti-1,seerumista | g/l | g/l | 927 | 318 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 0, 2, 4.5, 7.9, 17.4] |  | A[412] |  |  |  | Muscle |  | M-protein [Mass/volume] in Serum or Plasma by Electrophoresis |
-| 4991 | p-amylaasi,haimaperäinen | u/l | u/l | 4257 | 2223 | 73% | name+unit+values | 0 | [23, 25, 28, 31, 34, 38, 43, 52, 76] | AF[0,65] AM[0,65] | N[15];A[554] |  |  |  | Plasma |  | Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma |
-| 4992 | p-amylaasi,haimaperäinen |  |  | 1551 | 925 | 27% | name | 100 |  | AF[0,65] AM[0,65] |  | BELOW 31% |  |  | Plasma |  | Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma |
-| 4993 | p-amylp | u/l | u/l | 102430 | 41180 | 85% | name+unit+values | 0 | [15, 20, 23, 27, 30, 34, 40, 51, 83] | AF[10,65] AM[10,65] MF[14,54] MM[14,54] | N[40641];A[8617];L[1081];H[6516];HH[2312] |  | P -Amylaasi, haimaperäinen |  | Plasma |  | Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma |
-| 4994 | p-amylp |  |  | 18231 | 9379 | 15% | name | 100 |  | AF[0,65] AM[0,65] | N[15078];A[414];L[286] | BELOW 98% | P -Amylaasi, haimaperäinen |  | Plasma |  | Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma |
-| 4995 | p-c1inhbk | % | % | 1496 | 1236 | 87% | name+unit+values | 0.07 | [78, 91, 99, 105, 111, 118, 125, 131, 144] | AF[70,130] AM[70,] | N[123];A[85];H[23] |  | P -C1-Esteraasin inhibiittori, aktiivisuus |  | Plasma |  | C1 esterase inhibitor.functional [Units/volume] in Serum or Plasma |
-| 4996 | p-fibriinidimeerit | mg/l | mg/l | 591 | 536 | 91% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.4, 0.5, 0.7, 0.9, 1.4, 2.3] | AF[0,0.5] AM[0,0.5] | N[317];H[274] |  |  |  | Plasma |  | Fibrin D-dimer [Mass/volume] in Serum or Plasma |
-| 4997 | p-fibriinind-dimeerit | mg/l | mg/l | 1586 | 1358 | 86% | name+unit+values | 0.19 | [0.3, 0.3, 0.4, 0.6, 0.7, 0.9, 1.3, 1.9, 3.8] | AF[,0.5] AM[,0.5] | N[22];A[1021];H[16] |  |  |  | Plasma |  | Fibrin D-dimer [Mass/volume] in Serum or Plasma |
-| 4998 | p-fidd | mg/l | mg/l | 135920 | 75985 | 81% | name+unit+values | 0.52 | [0.22, 0.3, 0.4, 0.53, 0.7, 1, 1.4, 2.1, 4.3] | AF[0,0.5] AM[0,0.5] MF[,0.5] MM[,0.5] | N[14555];A[48914];AA[14];H[35105];HH[242] |  | P -Fibriinin D-dimeerit |  | Plasma |  | Fibrin D-dimer [Mass/volume] in Serum or Plasma |
-| 4999 | p-fidd |  |  | 30907 | 23342 | 19% | name | 100 |  | AF[0,0.5] AM[0,0.5] MF[,0.5] MM[,0.5] | N[7782];A[903];AA[18];L[8];H[118];HH[9] | POS <1%, NEG 2%, ABOVE 2%, BELOW 90% | P -Fibriinin D-dimeerit |  | Plasma |  | Fibrin D-dimer [Mass/volume] in Serum or Plasma |
-| 5000 | p-fidd-o | mg/l | mg/l | 13715 | 11102 | 82% | name+unit+values | 0 | [0.1, 0.2, 0.2, 0.2, 0.3, 0.3, 0.4, 0.6, 1] | AF[0,0.5] AM[0,0.5] | N[1006];A[291];H[2580] |  | P -Fibriinin D-dimeerit (kval) |  | Plasma | Qualitative test (also semi-quantitative) | Fibrin D-dimer [Mass/volume] in Serum or Plasma |
-| 5001 | p-fidd-o |  |  | 2981 | 2625 | 18% | name+values | 77.52 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.7, 0.9, 1.6] | AF[,0.5] AM[,0.5] | N[59];A[48];H[265] | POS 1%, NEG 4%, ABOVE 4%, BELOW 61% | P -Fibriinin D-dimeerit (kval) |  | Plasma | Qualitative test (also semi-quantitative) | Fibrin D-dimer [Mass/volume] in Serum or Plasma |
-| 5002 | p-il2r | u/ml | u/ml | 8100 | 3122 | 99% | name+unit+values | 0.04 | [233, 280, 328, 383, 452, 545, 692, 965, 1808] | AF[160,620] AM[160,620] MF[160,620] MM[160,620] | N[2967];A[1531];L[52];H[1329] |  | P -Interleukiini-2:n reseptori, liukoinen |  | Plasma |  | Interleukin 2 receptor.soluble [Units/volume] in Serum or Plasma |
-| 5003 | p-tfr | mg/l | mg/l | 204689 | 84473 | 92% | name+unit+values | 0.01 | [0.9, 1.5, 2.2, 2.6, 3, 3.4, 4, 4.8, 6.4] | AF[1.8,4.4] AM[1.8,4.7] MF[0,1.8] MM[0,1.8] | N[46683];A[44009];L[800];H[20802] |  | P -Transferriinireseptori, liukoinen |  | Plasma |  | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma |
-| 5004 | p-tfr |  |  | 17356 | 12822 | 8% | name | 100 |  | AF[0,1.2] AM[0,1.4] MF[0,1.8] MM[0,1.8] | N[9800];A[32];H[29] | ABOVE <1%, BELOW 88% | P -Transferriinireseptori, liukoinen |  | Plasma |  | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma |
-| 5005 | p-transferriininrautakyllästeisyys,fp-fe/tr,fp-fe/tran,fp-fe/trans | % | % | 628 | 423 | 100% | name+unit+values | 0 | [9, 13, 15, 18, 21, 24, 27, 32, 38] |  | L[123];H[7] |  |  |  | Plasma |  | Iron saturation [Mass Fraction] in Serum or Plasma |
-| 5006 | p-transferriinireseptori | mg/l | mg/l | 2398 | 1454 | 52% | name+unit+values | 0 | [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.3, 1.5, 2] | AF[0,1.2] AM[0,1.4] | N[148];A[669];H[58] |  |  |  | Plasma |  | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma |
-| 5007 | p-transferriinireseptori |  |  | 2179 | 1859 | 48% | name+values | 11.66 | [2.2, 2.5, 2.8, 3, 3.4, 3.8, 4.3, 5.1, 6.3] | AF[1.7,4.1] AM[1.7,4.1] | N[1347];A[628] | BELOW 11% |  |  | Plasma |  | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma |
-| 5008 | p-transferriinireseptori,liukoinen | mg/l | mg/l | 2963 | 2069 | 97% | name+unit+values | 0 | [0.9, 1.2, 1.9, 2.4, 2.8, 3.2, 3.8, 4.6, 6.2] | AF[1.8,4.6] | A[906] |  |  |  | Plasma |  | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma |
-| 5009 | p-troponiinit,kvantitatiivinen | ng/l | ng/l | 1302 | 573 | 97% | name+unit+values | 0 | [5, 8, 10, 13, 16, 21, 29, 45, 97] |  | A[724] |  |  |  | Plasma |  | Troponin T.cardiac [Mass/volume] in Serum or Plasma |
-| 5010 | proteiini,fraktiot,seerumista |  |  | 1357 | 396 | 100% | name | 100 |  |  |  |  |  |  |  |  | Protein electrophoresis panel - Serum or Plasma |
-| 5011 | proteiini,ty,seerumista | g/l | g/l | 910 | 309 | 100% | name+unit+values | 0 | [57, 60, 63, 65, 67, 68, 70, 73, 78] |  | A[308] |  |  |  |  |  | Protein [Mass/volume] in Serum or Plasma |
-| 5012 | pt-polamb |  |  | 28576 | 25770 | 100% | name | 100 |  |  | N[1468];A[9];IND[15] |  | Pt-Yöpolygrafia, ambulatorinen |  | Patient |  | Polysomnography panel |
-| 5013 | pt-polamb1 |  |  | 670 | 625 | 100% | name | 100 |  |  | N[86];A[77] |  | Pt-Yöpolygrafia, suppea, ambulatorinen |  | Patient |  | Polysomnography panel |
-| 5014 | pt-yöpolygrafia,ambulatorinen,hyvinsuppeaunirekisteröintikotona |  |  | 807 | 644 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Polysomnography panel |
-| 5015 | s-b12-tc2 | pmol/l | pmol/l | 246844 | 133495 | 54% | name+unit+values | 0.22 | [52.2, 66, 77, 86.8, 96, 105, 115, 125, 141] | AF[35,] AM[35,] MF[35,] MM[35,] | N[75383];A[5027];L[1929];H[769] |  | S -B12-vitamiini, transkobalamiini II:een sitoutunut |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5016 | s-b12-tc2 |  |  | 206153 | 117024 | 46% | name | 100 |  | AF[35,] AM[35,] MF[35,] MM[35,] | N[74617];A[176];L[8239];H[21] | ABOVE 96%, BELOW <1% | S -B12-vitamiini, transkobalamiini II:een sitoutunut |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5017 | s-b12-vitamiini,aktiivinen | pmol/l | pmol/l | 1762 | 1272 | 71% | name+unit+values | 0 | [58, 75, 89, 101, 115, 128, 153, 178, 211] | AF[50,] | N[27];A[88];L[26] |  |  |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5018 | s-b12-vitamiini,aktiivinen |  |  | 713 | 645 | 29% | name+values | 89.2 | [64, 71, 87, 95, 102, 116, 128, 135, 140] | AF[50,] AM[50,] | N[297] | ABOVE 88% |  |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5019 | s-b12-vitamiini,transkobalamiiniii:eensitoutun | pmol/l | pmol/l | 2545 | 1885 | 36% | name+unit+values | 0 | [53, 67, 79, 89, 100, 109, 118, 126, 136] | AM[35,] | A[75] |  |  |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5020 | s-b12-vitamiini,transkobalamiiniii:eensitoutun |  |  | 4430 | 3302 | 64% | name | 100 |  | AF[35,] AM[35,] |  | ABOVE 99% |  |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5021 | s-b12-vitamiini,transkobalamiiniii:eensitoutunut |  |  | 3039 | 2944 | 100% | name+values | 8.95 | [58, 72, 84, 96, 108, 122, 139, 156, 203] | AF[38,] AM[38,] | N[2990] | ABOVE 9% |  |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5022 | s-b12-vitamiini,transkobalamiiniii:nsitoutunut | pmol/l | pmol/l | 2019 | 1803 | 63% | name+unit+values | 0 | [50.4, 63.8, 74.6, 83.7, 92.7, 102, 111, 122, 135] | AF[35,] | N[1965];L[54] |  |  |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5023 | s-b12-vitamiini,transkobalamiiniii:nsitoutunut |  |  | 1162 | 1070 | 37% | name | 100 |  | AF[35,] |  |  |  |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5024 | s-b12-vitamiini.aktiivinen | pmol/l | pmol/l | 3362 | 2793 | 61% | name+unit+values | 0 | [54, 66, 77, 87, 97, 105, 115, 125, 137] | AF[35,] AM[35,] | A[55] |  |  |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5025 | s-b12-vitamiini.aktiivinen |  |  | 2155 | 1780 | 39% | name | 100 |  | AF[35,] AM[35,] |  | ABOVE 99% |  |  | Serum |  | Holotranscobalamin [Moles/volume] in Serum or Plasma |
-| 5026 | s-c1inh | g/l | g/l | 1672 | 1394 | 79% | name+unit+values | 0.12 | [0.23, 0.25, 0.27, 0.28, 0.3, 0.31, 0.33, 0.35, 0.4] | AF[0.21,0.39] AM[0.2,0.45] | N[449];A[90];L[26];H[27] |  | S -C1-Esteraasin inhibiittori |  | Serum |  | C1 esterase inhibitor [Mass/volume] in Serum or Plasma |
-| 5027 | s-mta | nmol/l | nmol/l | 1086 | 796 | 12% | name+unit+values | 41.71 | [0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.3, 0.7] | AF[0,0.1] AM[0,0.1] | N[15];A[344];H[138] |  | S -Metoksityramiini (3-) seerumista |  | Serum |  | 3-Methoxytyramine [Moles/volume] in Serum or Plasma |
-| 5028 | s-mta |  |  | 8252 | 6440 | 88% | name | 99.75 |  | AF[0,0.1] AM[0,0.1] MF[,0.1] MM[,0.1] | N[2093];A[32] | BELOW 99% | S -Metoksityramiini (3-) seerumista |  | Serum |  | 3-Methoxytyramine [Moles/volume] in Serum or Plasma |
-| 5029 | s-testosteroni,seerumista | nmol/l | nmol/l | 596 | 357 | 79% | name+unit+values | 0 | [1.9, 5.5, 8.3, 10.1, 12, 14.3, 16.9, 19.8, 25.4] | AM[10,38] | N[12];A[217] |  |  |  | Serum |  | Testosterone [Moles/volume] in Serum or Plasma |
-| 5030 | s-tfr | mg/l | mg/l | 84856 | 40329 | 98% | name+unit+values | 0 | [1, 1.2, 1.5, 1.9, 2.31, 2.8, 3.3, 4.1, 5.6] | AF[0.8,1.8] AM[0.8,1.8] MF[0.8,2.7] MM[0.8,1.8] | N[8563];A[17812];L[701];H[8443];HH[79] |  | S -Transferriinireseptori, liukoinen |  | Serum |  | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma |
-| 5031 | s-tfr |  |  | 1564 | 1309 | 2% | name | 100 |  | AF[0.8,1.8] AM[0.8,1.8] | N[11];A[376] | ABOVE 12%, BELOW <1% | S -Transferriinireseptori, liukoinen |  | Serum |  | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma |
-| 5032 | s-transferriinireseptori | mg/l | mg/l | 3526 | 2314 | 100% | name+unit+values | 0 | [2.3, 2.6, 2.9, 3.3, 3.6, 4, 4.5, 5.3, 7] | AF[1.7,4.1] | N[2214];L[19];H[1293] |  |  |  | Serum |  | Transferrin receptor.soluble [Mass/volume] in Serum or Plasma |
-| 5033 | siklosporiinia,massaspektrometrinen,verestä | ug/l | ug/l | 645 | 66 | 95% | name+unit+values | 0 | [53, 65, 72, 79, 86, 93, 101, 113, 144] |  |  |  |  |  |  |  | Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry |
-| 5034 | takrolimuusi,massaspektrometrinen,verestä | ug/l | ug/l | 602 | 66 | 98% | name+unit+values | 0 | [4.1, 4.6, 5.3, 5.8, 6.4, 6.9, 7.5, 8.1, 9.1] |  |  |  |  |  |  |  | Tacrolimus [Mass/volume] in Blood by Tandem mass spectrometry |
-| 5035 | transferriininrautakyllästeisyys | % | % | 4448 | 2485 | 90% | name+unit+values | 0 | [8, 11, 15, 18, 21, 24, 27, 32, 39] | AF[15,50] AM[15,50] | N[124];A[1332] |  |  |  |  |  | Iron saturation [Mass Fraction] in Serum or Plasma |
-| 5036 | transferriininrautakyllästeisyys |  |  | 511 | 445 | 10% | name+values | 11.55 | [8.1, 11.4, 14.6, 17.7, 20.1, 23.1, 26.9, 30.6, 36.6] |  |  |  |  |  |  |  | Iron saturation [Mass Fraction] in Serum or Plasma |
-| 5037 | transferriininrautakyllästeisyys(fp-) | % | % | 612 | 459 | 97% | name+unit+values | 0 | [11, 15, 18, 21, 25, 28, 32, 37, 43] | AF[17,52] AM[17,52] | N[451];A[161] |  |  |  |  |  | Iron saturation [Mass Fraction] in Serum or Plasma --fasting |
-| 5038 | u-pregabaliini,kvalitatiivinen |  |  | 527 | 32 | 100% | name | 100 |  |  |  | NEG 98% |  |  | Urine |  | Pregabalin [Presence] in Urine |
+| 4960 | s-stpn1 | mg/l | mg/l | 468 | 332 | 59% | name+unit+values | 0 | [0.056, 0.098, 0.18, 0.33, 0.47, 0.74, 1.2, 2.4, 6.1] |  | N[127] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum |
+| 4961 | s-stpn1 |  |  | 321 | 226 | 41% | name+values | 69.78 | [0.039, 0.075, 0.17, 0.26, 0.42, 0.82, 1.2, 2.3, 6.2] |  | N[36] | ABOVE 6%, BELOW 57% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum |
+| 4962 | s-stpn10a | ug/mlgmc | ug/mlgmc | 110 | 52 | 47% | name+unit | 0 |  |  | N[47] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 10A IgG Ab [Mass/volume] in Serum |
+| 4963 | s-stpn11a | ug/mlgmc | ug/mlgmc | 124 | 59 | 54% | name+unit | 0 |  |  | N[57] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 11A IgG Ab [Mass/volume] in Serum |
+| 4964 | s-stpn12f |  |  | 149 | 101 | 63% | name | 88.59 |  |  | N[24] | BELOW 85% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 12F IgG Ab [Mass/volume] in Serum |
+| 4965 | s-stpn14 | mg/l | mg/l | 447 | 313 | 58% | name+unit+values | 0 | [0.18, 0.32, 0.65, 1.1, 1.7, 2.7, 3.9, 5.8, 12] |  | N[112] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum |
+| 4966 | s-stpn14 |  |  | 323 | 223 | 42% | name | 74.92 |  |  | N[51] | ABOVE 20%, BELOW 54% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum |
+| 4967 | s-stpn15b | ug/mlgmc | ug/mlgmc | 105 | 52 | 45% | name+unit | 0 |  |  | N[44] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 15B IgG Ab [Mass/volume] in Serum |
+| 4968 | s-stpn17f | ug/mlgmc | ug/mlgmc | 114 | 55 | 50% | name+unit | 0 |  |  | N[53] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 17F IgG Ab [Mass/volume] in Serum |
+| 4969 | s-stpn18c | mg/l | mg/l | 547 | 363 | 71% | name+unit+values | 0 | [0.054, 0.11, 0.22, 0.37, 0.6, 0.86, 1.5, 3, 7] |  | N[148] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum |
+| 4970 | s-stpn18c |  |  | 223 | 148 | 29% | name+values | 50.22 | [0.038, 0.078, 0.14, 0.22, 0.5, 0.67, 1.3, 2.4, 4.6] |  | N[15] | ABOVE 7%, BELOW 43% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum |
+| 4971 | s-stpn19f | mg/l | mg/l | 506 | 340 | 66% | name+unit+values | 0 | [0.1, 0.17, 0.27, 0.52, 0.85, 1.3, 2.6, 4.5, 9.5] |  | N[128] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum |
+| 4972 | s-stpn19f |  |  | 264 | 180 | 34% | name+values | 63.64 | [0.078, 0.13, 0.19, 0.33, 0.7, 1.3, 2.6, 4, 5.8] |  | N[35] | ABOVE 10%, BELOW 51% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum |
+| 4973 | s-stpn2 | ug/mlgmc | ug/mlgmc | 106 | 50 | 45% | name+unit | 0 |  |  | N[52] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 2 IgG Ab [Mass/volume] in Serum |
+| 4974 | s-stpn20a | ug/mlgmc | ug/mlgmc | 122 | 58 | 92% | name+unit | 0 |  |  | N[58] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 20A IgG Ab [Mass/volume] in Serum |
+| 4975 | s-stpn23f | mg/l | mg/l | 526 | 348 | 68% | name+unit+values | 0 | [0.046, 0.1, 0.19, 0.36, 0.53, 0.91, 1.6, 2.9, 8.7] |  | N[140] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum |
+| 4976 | s-stpn23f |  |  | 244 | 165 | 32% | name+values | 59.43 | [0.037, 0.086, 0.17, 0.33, 0.57, 0.84, 1.3, 2.1, 4.4] |  | N[23] | ABOVE 10%, BELOW 48% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum |
+| 4977 | s-stpn33f | ug/mlgmc | ug/mlgmc | 113 | 55 | 50% | name+unit | 0 |  |  | N[54] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum |
+| 4978 | s-stpn4 | mg/l | mg/l | 440 | 307 | 57% | name+unit+values | 0 | [0.055, 0.087, 0.14, 0.21, 0.3, 0.52, 0.83, 1.6, 3.2] |  | N[123] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum |
+| 4979 | s-stpn4 |  |  | 330 | 233 | 43% | name+values | 72.73 | [0.05, 0.088, 0.13, 0.18, 0.26, 0.4, 0.52, 1.4, 2.2] |  | N[40] | ABOVE 3%, BELOW 68% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum |
+| 4980 | s-stpn5 | mg/l | mg/l | 404 | 297 | 52% | name+unit+values | 0 | [0.077, 0.13, 0.22, 0.34, 0.49, 0.81, 1.3, 2.4, 5] |  | N[117] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum |
+| 4981 | s-stpn5 |  |  | 368 | 255 | 48% | name | 81.52 |  |  | N[46] | ABOVE 5%, BELOW 76% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum |
+| 4982 | s-stpn6b | mg/l | mg/l | 480 | 328 | 62% | name+unit+values | 0 | [0.04, 0.068, 0.12, 0.22, 0.4, 0.69, 1.3, 2.4, 5.6] |  | N[125] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum |
+| 4983 | s-stpn6b |  |  | 290 | 198 | 38% | name+values | 66.21 | [0.038, 0.048, 0.083, 0.2, 0.33, 0.49, 0.87, 1.7, 3.5] |  | N[38] | ABOVE 8%, BELOW 57% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum |
+| 4984 | s-stpn7f | mg/l | mg/l | 542 | 355 | 70% | name+unit+values | 0 | [0.071, 0.15, 0.26, 0.48, 0.7, 1.2, 1.9, 2.8, 5.1] |  | N[140] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum |
+| 4985 | s-stpn7f |  |  | 230 | 148 | 30% | name+values | 49.13 | [0.069, 0.15, 0.22, 0.32, 0.62, 1, 1.8, 3.6, 5.5] |  | N[23] | ABOVE 6%, BELOW 42% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum |
+| 4986 | s-stpn8 | ug/mlgmc | ug/mlgmc | 113 | 56 | 48% | name+unit | 0 |  |  | N[52] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 8 IgG Ab [Mass/volume] in Serum |
+| 4987 | s-stpn9v | mg/l | mg/l | 485 | 331 | 63% | name+unit+values | 0 | [0.038, 0.072, 0.11, 0.18, 0.26, 0.41, 0.65, 1.4, 3.4] |  | N[133] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum |
+| 4988 | s-stpn9v |  |  | 285 | 193 | 37% | name+values | 63.51 | [0.035, 0.064, 0.12, 0.2, 0.35, 0.62, 1.1, 2.6, 4.2] |  | N[30] | ABOVE 3%, BELOW 59% |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum |
 

@@ -1,328 +1,832 @@
 {
   "rows": [
     {
-      "row_id": 3988,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName fP-kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 0.96-2.05 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
-      "certainty": "medium",
+      "row_id": 3879,
+      "omop_concept_id": "3965143",
+      "omop_concept_name": "Calprotectin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Calprotectin bcs calpro in TEST_NAME ; [Mass/volume] bcs UNIT mg/l and values 0.1-215.8 ; in Serum or Plasma bcs no specimen prefix in -calpro but median 7.09 mg/l fits serum/plasma calprotectin",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies fasting plasma (fp-), but no --fasting HDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "42529010",
+          "reason": "Specimen prefix is missing in -calpro so Calprotectin [Mass/volume] in Stool cannot be ruled out by name alone"
         }
       ]
     },
     {
-      "row_id": 3989,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName fP-kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs ref ranges AF[1.2,] AM[1,] indicating mmol/l despite missing UNIT and values ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "row_id": 3880,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs alfa-1-fetoproteiini in TEST_NAME ; [Units/volume] bcs UNIT u/ml ; in Serum or Plasma bcs no specimen stated in code (standard routine AFP specimen)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing, and no --fasting HDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "3027505",
+          "reason": "Specimen is not stated in TEST_NAME so Amniotic fluid AFP in U/ml is possible if prenatal"
         }
       ]
     },
     {
-      "row_id": 3990,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName fP-kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.5-4.1 and ref range [,3] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "row_id": 3881,
+      "omop_concept_id": "3002331",
+      "omop_concept_name": "Protein [Mass/volume] in Peritoneal fluid",
+      "reasoning": "Protein bcs prot in as-prot and As-Proteiini ; [Mass/volume] bcs UNIT g/l, values 7.1-44, and ref range 0-30 ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3882,
+      "omop_concept_id": "3002331",
+      "omop_concept_name": "Protein [Mass/volume] in Peritoneal fluid",
+      "reasoning": "Protein bcs prot in as-prot and As-Proteiini ; [Mass/volume] bcs BELOW 73% limit-censored results and ref range up to 30 g/l ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3883,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate concept for Myxovirus resistance protein A (B -MxA -proteiini) was returned in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3884,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate concept for Myxovirus resistance protein A (B -MxA -proteiini) was returned in the candidate table",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3885,
+      "omop_concept_id": "3015201",
+      "omop_concept_name": "Protein [Mass/volume] in Dialysis fluid",
+      "reasoning": "Protein bcs prot in di-prot and Di-Proteiini ; [Mass/volume] bcs UNIT mg/l and values 293-1327 ; in Dialysis fluid bcs prefix di- (Dialysis fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3886,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs prot in du-prot and dU-Proteiini ; [Mass/time] bcs UNIT g/24h, values 0.12-4.11, and ref range <=0.1 ; in 24 hour Urine bcs prefix du- (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3887,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs prot in du-prot and dU-Proteiini ; [Mass/time] bcs UNIT g/24h and values 0.09-2.9 ; in 24 hour Urine bcs prefix du- (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3888,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs prot in du-prot and dU-Proteiini ; [Mass/time] bcs UNIT mg in 24-hour collection, values 99-4354, and ref range 0-140 mg/24h ; in 24 hour Urine bcs prefix du-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3889,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs prot in du-prot and dU-Proteiini ; [Mass/time] bcs UNIT mg/24h, values 78-3427, and ref range <=100 ; in 24 hour Urine bcs prefix du-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3890,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs prot in du-prot and dU-Proteiini ; [Mass/time] bcs ref range 0-100 (mg/24h) and BELOW 31% ; in 24 hour Urine bcs prefix du- (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3891,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs proteiini in du-proteiini ; [Mass/time] bcs UNIT g and values 0.12-4.48 in 24h collection ; in 24 hour Urine bcs prefix du- (24-hour urine)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3892,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs proteiini in du-proteiini ; [Mass/time] bcs UNIT mg, values 109-4700, and ref range 0-140 in 24h collection ; in 24 hour Urine bcs prefix du-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3893,
+      "omop_concept_id": "3020876",
+      "omop_concept_name": "Protein [Mass/time] in 24 hour Urine",
+      "reasoning": "Protein bcs proteiini in du-proteiini ; [Mass/time] bcs standard Finnish 24h urine protein reporting with BELOW 14% ; in 24 hour Urine bcs prefix du-",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies fasting plasma (fp-), but no --fasting LDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "3011705",
+          "reason": "No unit or values in row to strictly rule out Protein [Mass/volume] in 24 hour Urine"
         }
       ]
     },
     {
-      "row_id": 3991,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName fP-kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs ref ranges AF[0,3] AM[0,3] indicating mmol/l despite missing UNIT and values ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "row_id": 3894,
+      "omop_concept_id": "3003101",
+      "omop_concept_name": "Alpha 1 antitrypsin [Mass/mass] in Stool",
+      "reasoning": "Alpha 1 antitrypsin bcs antitry in f-antitry and F -Alfa-1-antitrypsiini ; [Mass/mass] bcs UNIT ug/g, values 43-440, and ref range <=268 ; in Stool bcs prefix f- (Feces)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3895,
+      "omop_concept_id": "3003101",
+      "omop_concept_name": "Alpha 1 antitrypsin [Mass/mass] in Stool",
+      "reasoning": "Alpha 1 antitrypsin bcs antitry in f-antitry and F -Alfa-1-antitrypsiini ; [Mass/mass] bcs ABOVE 50% + BELOW 36% quantitative reporting in standard Finnish ug/g ; in Stool bcs prefix f-",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing, and no --fasting LDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "3014717",
+          "reason": "No unit or values in row to rule out Alpha 1 antitrypsin [Mass/volume] in Stool"
         }
       ]
     },
     {
-      "row_id": 3992,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 0.96-1.99 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "row_id": 3896,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs calpro in f-calpro and F -Kalprotektiini ; [Mass/mass] bcs UNIT ug/g, values 14-887, and ref range 0-100 ; in Stool bcs prefix f- (Feces)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3897,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs calpro in f-calpro and F -Kalprotektiini ; [Mass/mass] bcs ABOVE 8% + BELOW 71% quantitative results and ref range 0-100 (ug/g) ; in Stool bcs prefix f- (Feces)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3898,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs kalprotektiini in f-kalprotektiini ; [Mass/mass] bcs UNIT ug/g, values 18-503, and ref range 0-100 ; in Stool bcs prefix f- (Feces)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3899,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs kalprotektiini in f-kalprotektiini ; [Mass/mass] bcs ABOVE 6% + BELOW 88% quantitative results and ref range 0-100 (ug/g) ; in Stool bcs prefix f- (Feces)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3900,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs kalprotektiini in f-kalprotektiini,feia ; [Mass/mass] bcs UNIT ug/g, values 20-462, and ref range <=100 ; in Stool bcs prefix f- ; no Immunoassay candidate available for feia",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3901,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs kalprotektiini in f-kalprotektiini,ulosteesta ; [Mass/mass] bcs UNIT ug/g, values 38-1188, and ref range 0-100 ; in Stool bcs prefix f- and ulosteesta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3902,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs kalprotektiini in f-kalprotektiini,ulosteesta ; [Mass/mass] bcs ABOVE 30% + BELOW 51% quantitative results and ref range 0-100 (ug/g) ; in Stool bcs prefix f- and ulosteesta",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3903,
+      "omop_concept_id": "3013861",
+      "omop_concept_name": "Lipoprotein a [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lipoprotein a bcs lipo(a) in fs-lipo(a) and fS-Lipoproteiini (a) ; [Mass/volume] bcs UNIT mg/l, values 30-790, and ref range <=300 ; in Serum or Plasma bcs prefix fs- (no --fasting candidate)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3904,
+      "omop_concept_id": "3013861",
+      "omop_concept_name": "Lipoprotein a [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lipoprotein a bcs lipo(a) in fs-lipo(a) and fS-Lipoproteiini (a) ; [Mass/volume] bcs BELOW 81% quantitative reporting in typical Finnish mg/l ; in Serum or Plasma bcs prefix fs- (no --fasting candidate)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies fasting plasma (fp-), but no --fasting HDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "3046664",
+          "reason": "No unit or values in row to rule out Lipoprotein a [Moles/volume] in Serum or Plasma"
         }
       ]
     },
     {
-      "row_id": 3993,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoprotein ; [Moles/volume] bcs UNIT mmol/l and deciles 1.03-2.02 ; in Serum or Plasma bcs fp- prefix and plasmasta, though no --fasting candidate is available",
+      "row_id": 3905,
+      "omop_concept_id": "3008364",
+      "omop_concept_name": "Apolipoprotein A-I [Mass/volume] in Serum or Plasma",
+      "reasoning": "Apolipoprotein A-I bcs lipoa1 in fs-lipoa1 and fS-Lipoproteiini, apo A1 ; [Mass/volume] bcs UNIT g/l and values 1.24-1.9 ; in Serum or Plasma bcs prefix fs- (no --fasting candidate)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3906,
+      "omop_concept_id": "3014791",
+      "omop_concept_name": "Apolipoprotein B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B bcs lipob in fs-lipob and fS-Lipoproteiini, apo B ; [Mass/volume] bcs UNIT g/l and values 0.62-1.31 ; in Serum or Plasma bcs prefix fs- (no --fasting candidate)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3907,
+      "omop_concept_id": "3048689",
+      "omop_concept_name": "Calprotectin [Mass/mass] in Stool",
+      "reasoning": "Calprotectin bcs kalprotektiini in kalprotektiini,uloste ; [Mass/mass] bcs standard Finnish fecal calprotectin reporting in ug/g with BELOW 6% ; in Stool bcs uloste in TEST_NAME",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies fasting plasma (fp-), but no --fasting HDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "42529010",
+          "reason": "No unit or values in row to rule out Calprotectin [Mass/volume] in Stool"
         }
       ]
     },
     {
-      "row_id": 3994,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.2-3.8 and ref range [,3] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "row_id": 3908,
+      "omop_concept_id": "3042810",
+      "omop_concept_name": "Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 42 peptide bcs bam42 in li-bam42 and Li-Beeta-amyloidi 42 proteiini ; [Mass/volume] bcs UNIT ng/l and values 342-1331 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3909,
+      "omop_concept_id": "3042810",
+      "omop_concept_name": "Amyloid beta 42 peptide [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 42 peptide bcs bam42 in li-bam42 and Li-Beeta-amyloidi 42 proteiini ; [Mass/volume] bcs values 302-1095 and ref range >=598 (ng/l) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3910,
+      "omop_concept_id": "42868555",
+      "omop_concept_name": "Amyloid beta 40 peptide [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Amyloid beta 40 peptide bcs beeta-amyloidi40proteiini in TEST_NAME ; [Mass/volume] bcs values 3600-13100 (ng/l) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3911,
+      "omop_concept_id": "43055225",
+      "omop_concept_name": "Phosphorylated tau 181 [Mass/volume] in Cerebral spinal fluid by Immunoassay",
+      "reasoning": "Phosphorylated tau 181 bcs fostau in li-fostau and Li-Fosfo-tau proteiini (clinically p-tau181) ; [Mass/volume] bcs UNIT ng/l, values 12-79.8, and ref range <=63 ; in Cerebral spinal fluid bcs prefix li- ; by Immunoassay only p-tau candidate in list",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Code specifies fasting plasma (fp-), but no --fasting LDL cholesterol concept is present in the candidate list."
+          "reason": "181 epitope and Immunoassay method are not stated in li-fostau; unmethoded Tau protein.phosphorylated is missing from candidates"
         }
       ]
     },
     {
-      "row_id": 3995,
-      "omop_concept_id": "42870529",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by Direct assay",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.2-3.7 and ref range AF[,3] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available ; by Direct assay bcs suora in TEST_NAME",
+      "row_id": 3912,
+      "omop_concept_id": "43055225",
+      "omop_concept_name": "Phosphorylated tau 181 [Mass/volume] in Cerebral spinal fluid by Immunoassay",
+      "reasoning": "Phosphorylated tau 181 bcs fostau in li-fostau and Li-Fosfo-tau proteiini (clinically p-tau181) ; [Mass/volume] bcs values 30-124 and ref range <=61 (ng/l) ; in Cerebral spinal fluid bcs prefix li- ; by Immunoassay only p-tau candidate in list",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Code specifies fasting plasma (fp-), but no --fasting direct LDL cholesterol concept is present in the candidate list."
+          "reason": "181 epitope and Immunoassay method are not stated in li-fostau; unmethoded Tau protein.phosphorylated is missing from candidates"
         }
       ]
     },
     {
-      "row_id": 3996,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoprotein ; [Moles/volume] bcs UNIT mmol/l and deciles 1.3-3.9 and ref range [,3] ; in Serum or Plasma bcs fp- prefix (fasting plasma), though no --fasting candidate is available",
+      "row_id": 3913,
+      "omop_concept_id": "3019473",
+      "omop_concept_name": "Protein [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Protein bcs prot in li-prot and Li-Proteiini ; [Mass/volume] bcs UNIT g/l and values 0.25-1.03 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3914,
+      "omop_concept_id": "3019473",
+      "omop_concept_name": "Protein [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Protein bcs prot in li-prot and Li-Proteiini ; [Mass/volume] bcs UNIT mg/l, values 215-920, and ref range 150-620 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3915,
+      "omop_concept_id": "3019473",
+      "omop_concept_name": "Protein [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Protein bcs prot in li-prot and Li-Proteiini ; [Mass/volume] bcs values 242-790 and ref range 150-600 (mg/l) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3916,
+      "omop_concept_id": "3019473",
+      "omop_concept_name": "Protein [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Protein bcs proteiini in li-proteiini ; [Mass/volume] bcs UNIT mg/l and values 289-827 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3917,
+      "omop_concept_id": "3000242",
+      "omop_concept_name": "Tau protein [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Tau protein bcs tau in li-tau and Li-Tau proteiini ; [Mass/volume] bcs UNIT ng/l, values 130-550, and ref range <=400 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3918,
+      "omop_concept_id": "3000242",
+      "omop_concept_name": "Tau protein [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Tau protein bcs tau in li-tau and Li-Tau proteiini ; [Mass/volume] bcs values 204-763 and ref range <=405 (ng/l) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3919,
+      "omop_concept_id": "3008364",
+      "omop_concept_name": "Apolipoprotein A-I [Mass/volume] in Serum or Plasma",
+      "reasoning": "Apolipoprotein A-I bcs lipoa1 in p-lipoa1 and P -Lipoproteiini, apo A1 ; [Mass/volume] bcs UNIT g/l, values 1.23-2.05, and ref range >=1.2 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3920,
+      "omop_concept_id": "3014791",
+      "omop_concept_name": "Apolipoprotein B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B bcs lipob in p-lipob and P -Lipoproteiini, apo B ; [Mass/volume] bcs UNIT g/l, values 0.6-1.16, and ref range <=0.9 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3921,
+      "omop_concept_id": "3011912",
+      "omop_concept_name": "Apolipoprotein B/Apolipoprotein A-I [Mass Ratio] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B/Apolipoprotein A-I bcs lipoproteiinienbjaa1-suhde in TEST_NAME ; [Mass Ratio] bcs suhde (ratio) and values 0.32-0.76 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3922,
+      "omop_concept_id": "3020287",
+      "omop_concept_name": "Protein C actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Protein C bcs pc in p-pc and P -Proteiini C ; actual/normal bcs UNIT % and ref range 74-141 ; in Platelet poor plasma bcs prefix p- ; by Coagulation assay highest record_count among unstated activity methods",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies fasting plasma (fp-), but no --fasting LDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "3037384",
+          "reason": "Method is not stated in p-pc; Protein C activity is also measured by Chromogenic method in Finnish labs"
+        },
+        {
+          "omop_concept_id": "3002022",
+          "reason": "Antigen vs activity is not explicitly stated in p-pc though plain P-PC is usually activity"
         }
       ]
     },
     {
-      "row_id": 3997,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName fS-kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1-2 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs fs- prefix (fasting serum), though no --fasting candidate is available",
+      "row_id": 3923,
+      "omop_concept_id": "3020287",
+      "omop_concept_name": "Protein C actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Protein C bcs pc in p-pc and P -Proteiini C ; actual/normal bcs values 85-154 and ref range 73-126 (%) ; in Platelet poor plasma bcs prefix p- ; by Coagulation assay highest record_count among unstated activity methods",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies fasting serum (fs-), but no --fasting HDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "3037384",
+          "reason": "Method is not stated in p-pc; Protein C activity is also measured by Chromogenic method in Finnish labs"
         }
       ]
     },
     {
-      "row_id": 3998,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName fS-kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.9-4.5 and ref range [,3] ; in Serum or Plasma bcs fs- prefix (fasting serum), though no --fasting candidate is available",
+      "row_id": 3924,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs prot in p-prot and Proteiini ; [Mass/volume] bcs UNIT g/l, values 55-78, and ref range 62-78 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3925,
+      "omop_concept_id": "3020287",
+      "omop_concept_name": "Protein C actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Protein C bcs proteiinic in p-proteiinic ; actual/normal bcs UNIT % and values 86-146 ; in Platelet poor plasma bcs prefix p- ; by Coagulation assay highest record_count among unstated activity methods",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies fasting serum (fs-), but no --fasting LDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "3037384",
+          "reason": "Method is not stated in p-proteiinic; Chromogenic method is equally plausible"
         }
       ]
     },
     {
-      "row_id": 3999,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.07-2.04 and ref ranges AF[1.2,99999] AM[1,99999] ; in Serum or Plasma bcs fs- prefix (fasting serum), though no --fasting candidate is available",
+      "row_id": 3926,
+      "omop_concept_id": "3036669",
+      "omop_concept_name": "Protein S actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Protein S bcs ps in p-ps and P -Proteiini S ; actual/normal bcs UNIT % and ref ranges 57-103 / 72-139 ; in Platelet poor plasma bcs prefix p- ; by Coagulation assay highest record_count among unstated methods",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies fasting serum (fs-), but no --fasting HDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "3019599",
+          "reason": "Method is not stated in p-ps; Chromogenic method is possible"
+        },
+        {
+          "omop_concept_id": "3020629",
+          "reason": "Some Finnish labs report free Protein S antigen (%) with similar sex-specific reference ranges"
         }
       ]
     },
     {
-      "row_id": 4000,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 2-4.3 and ref ranges AF[0,3] AM[0,3] ; in Serum or Plasma bcs fs- prefix (fasting serum), though no --fasting candidate is available",
+      "row_id": 3927,
+      "omop_concept_id": "3036669",
+      "omop_concept_name": "Protein S actual/normal in Platelet poor plasma by Coagulation assay",
+      "reasoning": "Protein S bcs ps in p-ps and P -Proteiini S ; actual/normal bcs values 68-132 and ref ranges 57-103 / 72-139 (%) ; in Platelet poor plasma bcs prefix p- ; by Coagulation assay highest record_count among unstated methods",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies fasting serum (fs-), but no --fasting LDL cholesterol concept is present in the candidate list."
+          "omop_concept_id": "3019599",
+          "reason": "Method is not stated in p-ps; Chromogenic method is possible"
+        },
+        {
+          "omop_concept_id": "3020629",
+          "reason": "Some Finnish labs report free Protein S antigen (%) with similar sex-specific reference ranges"
         }
       ]
     },
     {
-      "row_id": 4001,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1-2 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "row_id": 3928,
+      "omop_concept_id": "3033926",
+      "omop_concept_name": "Protein [Mass/volume] in Peritoneal dialysis fluid",
+      "reasoning": "Protein bcs prot in pd-prot and Pd-Proteiini ; [Mass/volume] bcs UNIT g/l and values 0.38-3.8 ; in Peritoneal dialysis fluid bcs prefix pd-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4002,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.06-2.1 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs plasmasta in TEST_NAME",
+      "row_id": 3929,
+      "omop_concept_id": "3033926",
+      "omop_concept_name": "Protein [Mass/volume] in Peritoneal dialysis fluid",
+      "reasoning": "Protein bcs prot in pd-prot and Pd-Proteiini ; [Mass/volume] bcs BELOW 77% quantitative limit-censored results ; in Peritoneal dialysis fluid bcs prefix pd-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3930,
+      "omop_concept_id": "3003434",
+      "omop_concept_name": "Protein [Mass/volume] in Pleural fluid",
+      "reasoning": "Protein bcs prot in pf-prot and Pf-Proteiini ; [Mass/volume] bcs UNIT g/l, values 17-48, and ref range 0-30 ; in Pleural fluid bcs prefix pf-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4003,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit/lipidit (sub-result of lipid panel) ; [Moles/volume] bcs UNIT mmol/l and deciles 0.97-2.01 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "row_id": 3931,
+      "omop_concept_id": "3003434",
+      "omop_concept_name": "Protein [Mass/volume] in Pleural fluid",
+      "reasoning": "Protein bcs prot in pf-prot and Pf-Proteiini ; [Mass/volume] bcs values 15.9-47.7, ref range 0-30 (g/l), and BELOW 54% ; in Pleural fluid bcs prefix pf-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4004,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit/lipiditosatutkimus (osatutkimus = sub-test) ; [Moles/volume] bcs UNIT mmol/l and deciles 0.96-1.94 ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "row_id": 3932,
+      "omop_concept_id": "3003434",
+      "omop_concept_name": "Protein [Mass/volume] in Pleural fluid",
+      "reasoning": "Protein bcs proteiini in pf-proteiini ; [Mass/volume] bcs UNIT g/l and values 21.8-49 ; in Pleural fluid bcs prefix pf-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4005,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.3-3.9 and ref range [,3] ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "row_id": 3933,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs proteiini in proteiini(kval) ; [Presence] bcs (kval), value_missing_p 80.99%, and POS 40% + NEG 38% ; in Urine bcs no specimen stated in code (most common qualitative protein specimen)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020057",
+          "reason": "Specimen is not stated in proteiini(kval) so CSF qualitative protein is also possible"
+        }
+      ]
+    },
+    {
+      "row_id": 3934,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs afp in s-afp and S -Alfa-1-fetoproteiini ; [Units/volume] bcs UNIT u/ml and values 1.8-22.2 ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4006,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit(ldl)/lipidit (sub-result of lipid panel) ; [Moles/volume] bcs UNIT mmol/l and deciles 2-4.3 ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
+      "row_id": 3935,
+      "omop_concept_id": "3009306",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs afp in s-afp and S -Alfa-1-fetoproteiini ; [Mass/volume] bcs UNIT ug/l and values 2-20 ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4007,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit(ldl)/lipiditosatutkimus (osatutkimus = sub-test) ; [Moles/volume] bcs UNIT mmol/l and deciles 1.8-4.1 and ref ranges AF[0,3] AM[0,3] ; in Serum or Plasma bcs no specimen stated in the code and routine chemistry standard",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4008,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.2-3.5 and ref range AF[,3] ; in Serum or Plasma bcs plasmasta in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4009,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiniit (typo for lipoproteiinit) ; [Moles/volume] bcs UNIT mmol/l and deciles 2.1-4.2 ; in Serum or Plasma bcs plasmasta in TEST_NAME",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4010,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName P -Kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 0.96-2.03 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs p- prefix (plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4011,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName P -Kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs ref ranges AF[1.2,2.7] AM[1,2.1] indicating mmol/l despite missing UNIT and values ; in Serum or Plasma bcs p- prefix (plasma)",
+      "row_id": 3936,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs afp in s-afp and S -Alfa-1-fetoproteiini ; [Units/volume] bcs ref range 0-7 / 0-9 typical of Finnish U/ml and BELOW 74% ; in Serum or Plasma bcs prefix s-",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing, although reference ranges strongly support mmol/l."
+          "omop_concept_id": "3009306",
+          "reason": "Values 2-9.9 and ref range ~0-8 also fit Alpha-1-Fetoprotein [Mass/volume] in ug/l"
         }
       ]
     },
     {
-      "row_id": 4012,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName P -Kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.3-3.8 and ref range [,3] ; in Serum or Plasma bcs p- prefix (plasma)",
+      "row_id": 3937,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs alfa-1-fetoproteiini in s-alfa-1-fetoproteiini ; [Units/volume] bcs UNIT u/ml and values 1.8-29.7 ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4013,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName P -Kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs ref ranges AF[,3] AM[,3] indicating mmol/l despite missing UNIT and values ; in Serum or Plasma bcs p- prefix (plasma)",
+      "row_id": 3938,
+      "omop_concept_id": "3015916",
+      "omop_concept_name": "Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma",
+      "reasoning": "Alpha-1-Fetoprotein bcs alfa-1-fetoproteiini in s-alfa-1-fetoproteiini ; [Units/volume] bcs standard Finnish S-AFP kU/l reporting with BELOW 74% ; in Serum or Plasma bcs prefix s-",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "UNIT and numeric values are missing, although reference ranges strongly support mmol/l."
+          "omop_concept_id": "3009306",
+          "reason": "No unit or values in row to rule out Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma (ug/l)"
         }
       ]
     },
     {
-      "row_id": 4014,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.04-2.05 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs p- prefix (plasma)",
+      "row_id": 3939,
+      "omop_concept_id": "3026285",
+      "omop_concept_name": "Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 1 antitrypsin bcs antitry in s-antitry and S -Alfa-1-antitrypsiini ; [Mass/volume] bcs UNIT g/l, values 1.11-1.96, and ref range 0.96-1.78 ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4015,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kolesteroli,highdensitylipoproteiinit,osa (sub-test) ; [Moles/volume] bcs deciles 1.02-2.09 indicating mmol/l despite missing UNIT ; in Serum or Plasma bcs p- prefix (plasma)",
+      "row_id": 3940,
+      "omop_concept_id": "3026285",
+      "omop_concept_name": "Alpha 1 antitrypsin [Mass/volume] in Serum or Plasma",
+      "reasoning": "Alpha 1 antitrypsin bcs antitry in s-antitry and S -Alfa-1-antitrypsiini ; [Mass/volume] bcs values 1-2 and ref range 0.96-1.78 (g/l) ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4016,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kolesteroli,lowdensitylipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.2-3.6 and ref range [,3] ; in Serum or Plasma bcs p- prefix (plasma)",
+      "row_id": 3941,
+      "omop_concept_id": "3008364",
+      "omop_concept_name": "Apolipoprotein A-I [Mass/volume] in Serum or Plasma",
+      "reasoning": "Apolipoprotein A-I bcs apolipoproteiinia1 in s-apolipoproteiinia1 ; [Mass/volume] bcs UNIT g/l, values 1.3-2, and ref range 1.1-2.1 ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4017,
-      "omop_concept_id": "3023602",
-      "omop_concept_name": "Cholesterol in HDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in HDL bcs kol-hdl and LongName S -Kolesteroli, high density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1-2 and ref ranges AF[1.2,] AM[1,] ; in Serum or Plasma bcs s- prefix (serum)",
+      "row_id": 3942,
+      "omop_concept_id": "3014791",
+      "omop_concept_name": "Apolipoprotein B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B bcs apolipoproteiinib in s-apolipoproteiinib ; [Mass/volume] bcs UNIT g/l, values 0.6-1.1, and ref range 0.6-1.4 ; in Serum or Plasma bcs prefix s-",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4018,
-      "omop_concept_id": "3001308",
-      "omop_concept_name": "Cholesterol in LDL [Moles/volume] in Serum or Plasma",
-      "reasoning": "Cholesterol in LDL bcs kol-ldl and LongName S -Kolesteroli, low density lipoproteiinit ; [Moles/volume] bcs UNIT mmol/l and deciles 1.7-4.1 and ref range [,3] ; in Serum or Plasma bcs s- prefix (serum)",
+      "row_id": 3943,
+      "omop_concept_id": "42528887",
+      "omop_concept_name": "GlycA [Moles/volume] in Serum or Plasma",
+      "reasoning": "GlycA bcs glykoproteiininasetylaatio (glycoprotein acetylation NMR biomarker) ; [Moles/volume] bcs UNIT mmol/l, values 0.75-1.01, and ref range 0.5-1.1 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3944,
+      "omop_concept_id": "40758310",
+      "omop_concept_name": "Human epididymis protein 4 [Moles/volume] in Serum or Plasma",
+      "reasoning": "Human epididymis protein 4 bcs he4proteiini in s-he4proteiini ; [Moles/volume] bcs UNIT pmol/l and values 41-286 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3945,
+      "omop_concept_id": "3008364",
+      "omop_concept_name": "Apolipoprotein A-I [Mass/volume] in Serum or Plasma",
+      "reasoning": "Apolipoprotein A-I bcs lipoa1 in s-lipoa1 and S -Lipoproteiini, apo A1 ; [Mass/volume] bcs UNIT g/l, values 1.2-1.8, and ref range 1.1-2.1 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3946,
+      "omop_concept_id": "3008364",
+      "omop_concept_name": "Apolipoprotein A-I [Mass/volume] in Serum or Plasma",
+      "reasoning": "Apolipoprotein A-I bcs lipoa1 in s-lipoa1 and S -Lipoproteiini, apo A1 ; [Mass/volume] bcs standard Finnish g/l reporting ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234768",
+          "reason": "No unit or values in row to strictly rule out Apolipoprotein A-I [Moles/volume] in Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 3947,
+      "omop_concept_id": "3014791",
+      "omop_concept_name": "Apolipoprotein B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B bcs lipob in s-lipob and S -Lipoproteiini, apo B ; [Mass/volume] bcs UNIT g/l, values 0.6-1.2, and ref range 0.6-1.4 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3948,
+      "omop_concept_id": "3014791",
+      "omop_concept_name": "Apolipoprotein B [Mass/volume] in Serum or Plasma",
+      "reasoning": "Apolipoprotein B bcs lipob in s-lipob and S -Lipoproteiini, apo B ; [Mass/volume] bcs standard Finnish g/l reporting ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "46234767",
+          "reason": "No unit or values in row to strictly rule out Apolipoprotein B [Moles/volume] in Serum or Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 3949,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "s-lipoprota1,b,b/a1 orders a panel of Apolipoprotein A-I, Apolipoprotein B, and B/A-I ratio, and no matching panel concept is in the candidate table (40758853 includes A-II and C)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3950,
+      "omop_concept_id": "3021584",
+      "omop_concept_name": "Pregnancy associated plasma protein A [Units/volume] in Serum or Plasma",
+      "reasoning": "Pregnancy associated plasma protein A bcs plasmaproteiinia in s-plasmaproteiinia ; [Units/volume] bcs UNIT mu/l and values 226-2177 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3951,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs prot in s-prot and S -Proteiini ; [Mass/volume] bcs UNIT g/l, values 57-76.3, and ref range 62-78 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3952,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs prot in s-prot and S -Proteiini ; [Mass/volume] bcs ref range 62-78 (g/l) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3953,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs proteiini in s-proteiini ; [Mass/volume] bcs UNIT g/l, values 57-77, and ref range 62-78 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3954,
+      "omop_concept_id": "3020630",
+      "omop_concept_name": "Protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "Protein bcs proteiini in s-proteiini ; [Mass/volume] bcs values 62-74 and ref range 62-78 (g/l) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3955,
+      "omop_concept_id": "3051671",
+      "omop_concept_name": "S100 calcium binding protein B [Mass/volume] in Serum",
+      "reasoning": "S100 calcium binding protein B bcs s100 in s-s100 and S -Proteiini S100 ; [Mass/volume] bcs UNIT ug/l and values 0.03-0.26 ; in Serum bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3956,
+      "omop_concept_id": "3005029",
+      "omop_concept_name": "Protein [Mass/volume] in Body fluid",
+      "reasoning": "Protein bcs prot in se-prot and Se-Proteiini ; [Mass/volume] bcs UNIT g/l and values 19.1-46.7 ; in Body fluid bcs prefix se- (Secretion)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027984",
+          "reason": "Protein [Mass/volume] in Specimen is an alternative if Se- includes non-body-fluid secretions"
+        }
+      ]
+    },
+    {
+      "row_id": 3957,
+      "omop_concept_id": "3036670",
+      "omop_concept_name": "Protein [Mass/volume] in Synovial fluid",
+      "reasoning": "Protein bcs prot in sy-prot and Sy-Proteiini ; [Mass/volume] bcs UNIT g/l, values 28-54, and ref ranges 10-30 / 11-25 ; in Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3958,
+      "omop_concept_id": "3036670",
+      "omop_concept_name": "Protein [Mass/volume] in Synovial fluid",
+      "reasoning": "Protein bcs prot in sy-prot and Sy-Proteiini ; [Mass/volume] bcs values 26-47 and ref ranges 10-30 / 11-25 (g/l) ; in Synovial fluid bcs prefix sy-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3959,
+      "omop_concept_id": "3037121",
+      "omop_concept_name": "Protein [Mass/volume] in Urine",
+      "reasoning": "Protein bcs prot in u-prot and U -Proteiini ; [Mass/volume] bcs UNIT g/l, values 0.06-1.1, and ref range 0-0.1 ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3960,
+      "omop_concept_id": "3037121",
+      "omop_concept_name": "Protein [Mass/volume] in Urine",
+      "reasoning": "Protein bcs prot in u-prot and U -Proteiini ; [Mass/volume] bcs UNIT mg/l, values 1-743, and ref range 0-200 ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3961,
+      "omop_concept_id": "3037121",
+      "omop_concept_name": "Protein [Mass/volume] in Urine",
+      "reasoning": "Protein bcs prot in u-prot and U -Proteiini ; [Mass/volume] bcs ABOVE <1% + BELOW 60% quantitative results and ref ranges 0-0.1 (g/l) / 0-150 (mg/l) ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3962,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs prot in u-prot-o and U -Proteiini (kval) ; [Presence] bcs -o suffix, (kval), UNIT form, and 0/1 encoded deciles with ref range 0-0 ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3963,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs prot in u-prot-o and U -Proteiini (kval) ; [Presence] bcs -o suffix, value_missing_p 91.69%, and POS 18% + NEG 77% ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3964,
+      "omop_concept_id": "3037121",
+      "omop_concept_name": "Protein [Mass/volume] in Urine",
+      "reasoning": "Protein bcs proteiini in u-proteiini ; [Mass/volume] bcs UNIT mg/l, values 76-512, and ref range 0-200 ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3965,
+      "omop_concept_id": "3037121",
+      "omop_concept_name": "Protein [Mass/volume] in Urine",
+      "reasoning": "Protein bcs proteiini in u-proteiini ; [Mass/volume] bcs ref range <=0.1 (g/l) and BELOW 24% ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3966,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs proteiini in u-proteiini(kval) ; [Presence] bcs (kval), value_missing_p 90.47%, and POS 10% + NEG 89% ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3967,
+      "omop_concept_id": "3037185",
+      "omop_concept_name": "Protein [Presence] in Urine",
+      "reasoning": "Protein bcs proteiinikval in u-proteiinikval ; [Presence] bcs kval, value_missing_p 100%, and POS 18% + NEG 82% ; in Urine bcs prefix u-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3968,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs proteiinitstix in u-proteiinitstix ; [Presence] bcs value_missing_p 96.19%, ordinal 1-4 deciles, and POS 29% + NEG 34% ; in Urine bcs prefix u- ; by Test strip bcs tstix in TEST_NAME",
       "certainty": "high",
       "alternatives": []
     }
   ],
-  "reflection": "All 31 rows in group 87 were mapped to `in_target` LOINC concepts for HDL cholesterol (`3023602`) or LDL cholesterol (`3001308` plain, and `42870529` by Direct assay for row 3995 `fp-kolesteroli,lowdensitylipoproteiinit,suora`). **Gap in the candidate list:** 13 rows (`3988`-`4000`) carry fasting prefixes (`fp-`, `fs-`) and `loinc_name_guess` requested `--fasting` concepts, but no `--fasting` HDL or LDL cholesterol concepts appeared in the candidate table (LOINC typically lacks standard fasting-specific HDL/LDL cholesterol concepts, or they were not retrieved/in target), so these rows were mapped to the plain concepts with `medium` certainty and a documented doubt. Even for rows with missing units (`3989`, `3991`, `4011`, `4013`, `4015`), the deciles or reference ranges cleanly confirmed `mmol/l` (`[Moles/volume]`)."
+  "reflection": "Most of the 90 rows in group 87 (routine proteins, apolipoproteins, calprotectin, AFP, CSF dementia markers, Protein C/S) mapped cleanly to standard `in_target` LOINC concepts, including `s-glykoproteiininasetylaatio` (`42528887` `GlycA [Moles/volume] in Serum or Plasma`). Three rows could not be mapped because the exact concept was missing from the candidate list: `b-mxa` (`3883`, `3884`, Myxovirus resistance protein A) had no MxA concept at all, and `s-lipoprota1,b,b/a1` (`3949`) lacked a matching Apo A-I + Apo B + B/A-I panel concept (`40758853` adds A-II and C). Several candidate gaps lowered certainty or forced fallback choices: `li-fostau` (`3911`, `3912`) had only `Phosphorylated tau 181 ... by Immunoassay` (`43055225`) without an unmethoded `Tau protein.phosphorylated` option; `f-kalprotektiini,feia` (`3900`) lacked `Calprotectin [Mass/mass] in Stool by Immunoassay`; `fs-lipo(a)`/`fs-lipoa1`/`fs-lipob` lacked `--fasting` variants; `p-pc`/`p-ps` lacked unmethoded functional activity concepts; and `proteiini(kval)` (`3933`) lacked a specimen-unspecified `Protein [Presence]` concept. Also note that `suffix_meaning` falsely decoded the `s` in `p-ps` as `Basic screening`."
 }

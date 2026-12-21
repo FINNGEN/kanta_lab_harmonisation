@@ -1,0 +1,439 @@
+{
+  "rows": [
+    {
+      "row_id": 7579,
+      "omop_concept_id": "3031478",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs chlamydiapneumoniae and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p NEG 99% ; in Specimen bcs leading dash prefix indicates unspecified specimen ; by NAA with probe detection bcs nukleiinihappo and in_target probe concept",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7580,
+      "omop_concept_id": "3031478",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs chpnnho and LongName -Chlamydia pneumoniae, nukleiinihappo (kval) ; [Presence] bcs nho suffix, (kval), and pos_neg_p NEG 90% ; in Specimen bcs leading dash prefix ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7581,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs legionellapneumophila and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p NEG 100% ; in Specimen bcs leading dash prefix ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7582,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs lepnnho and LongName -Legionella pneumophila, nukleiinihappo (kval) ; [Presence] bcs nho suffix, (kval), and pos_neg_p NEG 86% ; in Specimen bcs leading dash prefix ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7583,
+      "omop_concept_id": "3027467",
+      "omop_concept_name": "Mycoplasma sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma sp DNA bcs mycoplasma without species and nukleiinihaponosoitus in TEST_NAME ; [Presence] bcs osoitus qualitative detection ; in Specimen bcs leading dash prefix ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p is empty and no numeric values are present, though osoitus indicates qualitative detection."
+        }
+      ]
+    },
+    {
+      "row_id": 7584,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mycoplasmapneumoniae and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p POS 2%, NEG 95% ; in Specimen bcs leading dash prefix ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7585,
+      "omop_concept_id": "42868425",
+      "omop_concept_name": "Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma genitalium DNA bcs mygenho and LongName -Mycoplasma genitalium, nukleiinihappo (kval) ; [Presence] bcs nho, (kval), and pos_neg_p POS 6%, NEG 87% ; in Specimen bcs leading dash prefix ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7586,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mypnnho and LongName -Mycoplasma pneumoniae, nukleiinihappo (kval) ; [Presence] bcs nho, (kval), and pos_neg_p POS 2%, NEG 89% ; in Specimen bcs leading dash prefix ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7587,
+      "omop_concept_id": "3006695",
+      "omop_concept_name": "Toxoplasma gondii DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Toxoplasma gondii DNA bcs toxonho and LongName -Toxoplasma, nukleiinihappo (kval) ; [Presence] bcs nho, (kval), and pos_neg_p NEG 94% ; in Specimen bcs leading dash prefix ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7588,
+      "omop_concept_id": "3039962",
+      "omop_concept_name": "Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma urealyticum DNA bcs ururnho and LongName -Ureaplasma urealyticum, nukleiinihappo (kval) ; [Presence] bcs nho, (kval), and pos_neg_p POS 11%, NEG 74% ; in Specimen bcs leading dash prefix ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7589,
+      "omop_concept_id": "3031478",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs chlamydiapneumoniae and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p NEG 83% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7590,
+      "omop_concept_id": "3031478",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs chlamydiapneumoniae and nukleiinihappoosoitus in TEST_NAME ; [Presence] bcs osoitus qualitative detection ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p is empty and no specimen prefix is present in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 7591,
+      "omop_concept_id": "3031478",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs chlamydiapneumoniae and nukleiiniohaponosoitus in TEST_NAME ; [Presence] bcs osoitus and pos_neg_p NEG 35% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs (pcr) and nukleiiniohaponosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7592,
+      "omop_concept_id": "3031478",
+      "omop_concept_name": "Chlamydophila pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Chlamydophila pneumoniae DNA bcs chpnnho and analyte_meaning -Chlamydia pneumoniae, nukleiinihappo (kval) ; [Presence] bcs nho suffix and analyte_meaning (kval) ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p is empty and TEST_NAME omits a specimen prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 7593,
+      "omop_concept_id": "21493476",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Stool by NAA with non-probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giardialamblia and nukleiinihappo in TEST_NAME ; [Presence] bcs pos_neg_p NEG 98% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with non-probe detection bcs nukleiinihappo states NAA without probe/non-probe distinction and this concept has higher record_count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020937",
+          "reason": "Probe-based NAA is common for single-target Finnish PCR assays, though record_count is 0 compared to 69,620 for non-probe."
+        },
+        {
+          "omop_concept_id": "1092029",
+          "reason": "Methodless Giardia lamblia DNA in Stool avoids choosing between probe and non-probe NAA."
+        },
+        {
+          "omop_concept_id": "21493564",
+          "reason": "Giardia lamblia 18S rRNA target if the assay amplifies rRNA rather than genomic DNA."
+        }
+      ]
+    },
+    {
+      "row_id": 7594,
+      "omop_concept_id": "21493476",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Stool by NAA with non-probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giardialamblia and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p NEG 99% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with non-probe detection bcs nukleiinihappo states NAA without probe/non-probe distinction and this concept has higher record_count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020937",
+          "reason": "Probe-based NAA if the laboratory uses a probe PCR assay rather than non-probe melt/multiplex detection."
+        },
+        {
+          "omop_concept_id": "1092029",
+          "reason": "Methodless Giardia lamblia DNA in Stool avoids choosing between probe and non-probe NAA."
+        },
+        {
+          "omop_concept_id": "21493564",
+          "reason": "Giardia lamblia 18S rRNA target if the assay amplifies rRNA rather than DNA."
+        }
+      ]
+    },
+    {
+      "row_id": 7595,
+      "omop_concept_id": "21493476",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Stool by NAA with non-probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giardialamblia and nukleiinihappo in TEST_NAME ; [Presence] bcs osoitus qualitative detection ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with non-probe detection bcs nukleiinihappo states NAA without probe/non-probe distinction and this concept has higher record_count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020937",
+          "reason": "Probe-based NAA if a probe assay is used; pos_neg_p is empty here."
+        },
+        {
+          "omop_concept_id": "1092029",
+          "reason": "Methodless Giardia lamblia DNA in Stool avoids choosing between probe and non-probe NAA."
+        },
+        {
+          "omop_concept_id": "21493564",
+          "reason": "Giardia lamblia 18S rRNA target if the assay amplifies rRNA."
+        }
+      ]
+    },
+    {
+      "row_id": 7596,
+      "omop_concept_id": "21493476",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Stool by NAA with non-probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giardialamblia and nuk.hap in TEST_NAME ; [Presence] bcs osoitus and pos_neg_p NEG 98% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with non-probe detection bcs nuk.hapososoitus states NAA without probe/non-probe distinction and this concept has higher record_count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020937",
+          "reason": "Probe-based NAA if a probe assay is used."
+        },
+        {
+          "omop_concept_id": "1092029",
+          "reason": "Methodless Giardia lamblia DNA in Stool avoids choosing between probe and non-probe NAA."
+        },
+        {
+          "omop_concept_id": "21493564",
+          "reason": "Giardia lamblia 18S rRNA target if the assay amplifies rRNA."
+        }
+      ]
+    },
+    {
+      "row_id": 7597,
+      "omop_concept_id": "21493476",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Stool by NAA with non-probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giardialamblia and nukleiinihappo in TEST_NAME ; [Presence] bcs Giardia nucleic acid tests are qualitative screening assays ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with non-probe detection bcs nukleiinihappo states NAA without probe/non-probe distinction and this concept has higher record_count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020937",
+          "reason": "Probe-based NAA if a probe assay is used; pos_neg_p is empty."
+        },
+        {
+          "omop_concept_id": "1092029",
+          "reason": "Methodless Giardia lamblia DNA in Stool avoids choosing between probe and non-probe NAA."
+        },
+        {
+          "omop_concept_id": "21493564",
+          "reason": "Giardia lamblia 18S rRNA target if the assay amplifies rRNA."
+        }
+      ]
+    },
+    {
+      "row_id": 7598,
+      "omop_concept_id": "21493476",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Stool by NAA with non-probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giardialamblia and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p NEG 97% ; in Stool bcs f- prefix and prefix_meaning Feces ; by NAA with non-probe detection bcs nukleiinihappo states NAA without probe/non-probe distinction and this concept has higher record_count",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020937",
+          "reason": "Probe-based NAA if a probe assay is used."
+        },
+        {
+          "omop_concept_id": "1092029",
+          "reason": "Methodless Giardia lamblia DNA in Stool avoids choosing between probe and non-probe NAA."
+        },
+        {
+          "omop_concept_id": "21493564",
+          "reason": "Giardia lamblia 18S rRNA target if the assay amplifies rRNA."
+        }
+      ]
+    },
+    {
+      "row_id": 7599,
+      "omop_concept_id": "40763598",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giardialamblia and nukleiinihappo in TEST_NAME ; [Presence] bcs pos_neg_p NEG 99% ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7600,
+      "omop_concept_id": "40763598",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giardialamblia and nukleiinihappo in TEST_NAME ; [Presence] bcs osoitus qualitative detection ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p is empty and no specimen is stated in TEST_NAME."
+        }
+      ]
+    },
+    {
+      "row_id": 7601,
+      "omop_concept_id": "40763598",
+      "omop_concept_name": "Giardia lamblia DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Giardia lamblia DNA bcs giardialamblia and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p NEG 83% ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7602,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs legionellapneumoniaenukleiin is truncated typo for Legionella pneumophila nucleic acid ; [Presence] bcs qualitative pathogen nucleic acid test ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiin",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966625",
+          "reason": "Genus-level Legionella sp DNA if pneumoniae was not meant to specify pneumophila, though pneumoniae is a clear conflation with pneumophila."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME is truncated at nukleiin and lacks pos_neg_p or numeric values."
+        }
+      ]
+    },
+    {
+      "row_id": 7603,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs legionellapneumoniae is standard typo for Legionella pneumophila and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p NEG 77% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966625",
+          "reason": "Genus-level Legionella sp DNA if the test targets Legionella species broadly despite the pneumoniae typo."
+        }
+      ]
+    },
+    {
+      "row_id": 7604,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs legionellapneumophila and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo; osatutkimus indicates component of a panel",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p is empty and TEST_NAME omits a specimen prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 7605,
+      "omop_concept_id": "3020565",
+      "omop_concept_name": "Legionella pneumophila DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Legionella pneumophila DNA bcs lepnnho and analyte_meaning -Legionella pneumophila, nukleiinihappo (kval) ; [Presence] bcs nho suffix and analyte_meaning (kval) ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p is empty and TEST_NAME omits a specimen prefix."
+        }
+      ]
+    },
+    {
+      "row_id": 7606,
+      "omop_concept_id": "42868425",
+      "omop_concept_name": "Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma genitalium DNA bcs mycoplasmagenitalium and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p POS 6%, NEG 63% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7607,
+      "omop_concept_id": "42870504",
+      "omop_concept_name": "Mycoplasma hominis DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma hominis DNA bcs mycoplasmahominis and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p NEG 90% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7608,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mycoplasmapneumoniae and truncated nukleii in TEST_NAME ; [Presence] bcs pos_neg_p POS 3%, NEG 91% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleii[nihappo]",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7609,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mycoplasmapneumoniae and nukleiinihapon in TEST_NAME ; [Presence] bcs (kval), osoit[us], and pos_neg_p NEG 35% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihaponosoit",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7610,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mycoplasmapneumoniae and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p POS <1%, NEG 70% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7611,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mycoplasmapneumoniae and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval.) and pos_neg_p NEG 93% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7612,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mycoplasmapneumoniae and nukleiinihappo in TEST_NAME ; [Presence] bcs osoitus and pos_neg_p NEG 98% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappoosoitus",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7613,
+      "omop_concept_id": "42868425",
+      "omop_concept_name": "Mycoplasma genitalium DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma genitalium DNA bcs mygenho and analyte_meaning -Mycoplasma genitalium, nukleiinihappo (kval) ; [Presence] bcs nho, (kval), and pos_neg_p NEG 96% ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7614,
+      "omop_concept_id": "3002482",
+      "omop_concept_name": "Mycoplasma pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Mycoplasma pneumoniae DNA bcs mypnnho and analyte_meaning -Mycoplasma pneumoniae, nukleiinihappo (kval) ; [Presence] bcs nho, (kval), and pos_neg_p NEG 98% ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7615,
+      "omop_concept_id": "36306032",
+      "omop_concept_name": "Mycoplasma genitalium DNA [Presence] in Urine by NAA with probe detection",
+      "reasoning": "Mycoplasma genitalium DNA bcs u-mygenho and analyte_meaning -Mycoplasma genitalium, nukleiinihappo (kval) ; [Presence] bcs nho, (kval), and pos_neg_p POS 16%, NEG 81% ; in Urine bcs u- prefix and prefix_meaning Urine ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7616,
+      "omop_concept_id": "3039962",
+      "omop_concept_name": "Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma urealyticum DNA bcs ureaplasmaurealyticum and nukleiinihappo in TEST_NAME ; [Presence] bcs (kval) and pos_neg_p POS 7%, NEG 88% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7617,
+      "omop_concept_id": "3039962",
+      "omop_concept_name": "Ureaplasma urealyticum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Ureaplasma urealyticum DNA bcs ururnho and analyte_meaning -Ureaplasma urealyticum, nukleiinihappo (kval) ; [Presence] bcs nho, (kval), and pos_neg_p POS 11%, NEG 77% ; in Specimen bcs no specimen prefix in TEST_NAME ; by NAA with probe detection bcs nho nucleic acid detection",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 39 rows in group 174 were mapped to `in_target = TRUE` LOINC concepts for qualitative pathogen nucleic acid detection (`Chlamydophila pneumoniae`, `Legionella pneumophila`, `Mycoplasma sp`, `Mycoplasma pneumoniae`, `Mycoplasma genitalium`, `Mycoplasma hominis`, `Toxoplasma gondii`, `Ureaplasma urealyticum`, and `Giardia lamblia`). The earlier pass guesses were generally accurate for organism and specimen, though two notable edge cases stood out: rows 7602 and 7603 (`legionellapneumoniaenukleiin` and `legionellapneumoniaenukleiinihappo(kval)`) contain a Finnish spelling conflation (`pneumoniae` instead of `pneumophila`), which was resolved to `Legionella pneumophila` with lower certainty; and rows 7593-7598 (`f-giardialamblia` in Stool) present a candidate ambiguity between `by NAA with non-probe detection` (`21493476`, 69,620 records), `by NAA with probe detection` (`37020937`, 0 records), `18S rRNA` (`21493564`), and methodless `Giardia lamblia DNA [Presence] in Stool` (`1092029`), since Finnish `nukleiinihappo` does not specify probe vs non-probe detection. Several rows lacked `pos_neg_p` or had truncated test names (`7583`, `7590`, `7592`, `7595`, `7597`, `7600`, `7602`, `7604`, `7605`), lowering their certainty to `medium` or `low`."
+}

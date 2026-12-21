@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,35 +158,69 @@ Here is group 39 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1793 | -kor229e |  |  | 2946 | 2008 | 100% | name | 100 |  |  | N[11];A[8] | POS <1%, NEG 99% |  |  |  |  |
-| 1794 | -korhku1 |  |  | 790 | 586 | 100% | name | 100 |  |  | N[10] | NEG 99% |  |  |  |  |
-| 1795 | -kornl63 |  |  | 2910 | 1981 | 100% | name | 100 |  |  | N[13];A[12] | POS <1%, NEG 99% |  |  |  |  |
-| 1796 | -koroag |  |  | 538 | 478 | 100% | name | 100 |  |  | N[52] | NEG 96% |  |  |  |  |
-| 1797 | -koroc43 |  |  | 2944 | 2006 | 100% | name | 100 |  |  | N[11];A[13] | POS <1%, NEG 99% |  |  |  |  |
-| 1798 | -vkorc1 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
-| 1799 | b-ko/adp1 | s | s | 602 | 458 | 88% | name+unit+values | 0 | [73, 80, 87, 93, 100, 107, 116, 130, 151] | AF[62,100] | N[132];A[183];H[114] |  |  |  | Blood |  |
-| 1800 | b-ko/adp2 | s | s | 598 | 461 | 88% | name+unit+values | 0 | [75, 82, 88, 92, 100, 108, 118, 133, 154] | AF[62,100] | N[133];A[190];H[107] |  |  |  | Blood |  |
-| 1801 | b-ko/epi1 | s | s | 555 | 430 | 81% | name+unit+values | 0 | [90, 101, 110, 120, 129, 141, 157, 173, 201] | AF[82,150] | N[158];A[142];L[10];H[66] |  |  |  | Blood |  |
-| 1802 | b-ko/epi2 | s | s | 556 | 431 | 82% | name+unit+values | 0 | [89, 102, 112, 122, 132, 143, 154, 172, 208] | AF[82,150] | N[152];A[129];L[16];H[71] |  |  |  | Blood |  |
-| 1803 | corona229e |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1804 | coronahku1 |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 1805 | coronanl63 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1806 | coronaoc43 |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1807 | f-noroag |  |  | 1048 | 800 | 100% | name | 100 |  |  |  | POS 6%, NEG 84% |  |  | Feces |  |
-| 1808 | fp-kolhdl | mmol/l | mmol/l | 1223 | 406 | 100% | name+unit+values | 0 | [0.97, 1.1, 1.22, 1.33, 1.44, 1.55, 1.7, 1.88, 2.12] | AF[1,] AM[1,] | A[148] |  |  |  | Fasting plasma |  |
-| 1809 | kol/hdl-su |  | ratio | 980 | 739 | 100% | name+unit+values | 0.1 | [2.5, 2.7, 2.9, 3.1, 3.4, 3.6, 3.8, 4.3, 4.9] |  | H[249] |  |  |  |  |  |
-| 1810 | kol/hdlsuh |  | ratio | 67038 | 40389 | 100% | name+unit+values | 0.06 | [2.3, 2.6, 2.9, 3.1, 3.4, 3.7, 4, 4.5, 5.3] |  | N[12];A[10] |  |  |  |  |  |
-| 1811 | li-borrabl |  |  | 560 | 519 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
-| 1812 | mor/opi300 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1813 | norfloksas |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1814 | norfloxaci |  |  | 511 | 213 | 100% | name | 100 |  |  | N[511] |  |  |  |  |  |
-| 1815 | pt-konsul |  |  | 578 | 547 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1816 | s-borc6ab |  |  | 1957 | 1778 | 100% | name | 100 |  |  | N[238];A[239] | POS 13%, NEG 7% |  |  | Serum |  |
-| 1817 | s-cora14e | u/ml | u/ml | 832 | 746 | 85% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.01, 0.02, 0.06, 0.62] |  | N[265];A[47];H[50] |  |  |  | Serum |  |
-| 1818 | s-cora9e | u/ml | u/ml | 503 | 477 | 80% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.02, 0.06, 0.16, 1.19] |  | N[32];A[67];H[19] |  |  |  | Serum |  |
-| 1819 | s-goodpk |  |  | 570 | 493 | 77% | name | 94.91 |  | AF[,7] | N[114] | BELOW 92% |  |  | Serum |  |
-| 1820 | s-kol/hdl |  |  | 744 | 435 | 100% | name+values | 37.5 | [2.1, 2.3, 2.6, 2.7, 2.9, 3.1, 3.4, 3.8, 4.4] |  |  |  |  |  | Serum |  |
-| 1821 | s-kors/r | nmol/l | nmol/l | 1204 | 1030 | 81% | name+unit+values | 0 | [25, 31, 36, 42, 49, 60, 76, 106, 208] |  | N[7] |  |  |  | Serum |  |
-| 1822 | s-norklot | nmol/l | nmol/l | 27127 | 1140 | 98% | name+unit+values | 0 | [345, 488, 609, 731, 858, 997, 1160, 1380, 1709] |  | N[8927] |  |  |  | Serum |  |
-| 1823 | s-norklot |  |  | 665 | 276 | 2% | name | 100 |  |  | N[180] | BELOW 78% |  |  | Serum |  |
+| 1791 | -lab-läh |  |  | 167 | 153 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1792 | -tb-lh |  |  | 292 | 144 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1793 | -tbpvr |  |  | 395 | 161 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1794 | -tbvivr |  |  | 131 | 86 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1795 | -tbvrvi |  |  | 10031 | 6360 | 100% | name | 100 |  |  | N[2634];A[44] |  |  |  |  |  |
+| 1796 | ab-bio-0 |  |  | 688 | 632 | 100% | name | 100 |  |  | N[162] |  |  |  | Arterial blood |  |
+| 1797 | b-bio |  |  | 4573 | 3641 | 100% | name | 100 |  |  | N[1426] |  |  |  | Blood |  |
+| 1798 | b-bio-0 |  |  | 86377 | 81951 | 100% | name | 100 |  |  | N[15092] |  |  |  | Blood |  |
+| 1799 | b-biodna |  |  | 1564 | 1544 | 100% | name | 100 |  |  | N[662] |  |  |  | Blood |  |
+| 1800 | b-biomam |  |  | 1562 | 1489 | 100% | name | 100 |  |  | N[75] |  |  |  | Blood |  |
+| 1801 | b-biomamd |  |  | 1560 | 1486 | 100% | name | 100 |  |  | N[72] |  |  |  | Blood |  |
+| 1802 | bio-nla-b |  |  | 2708 | 2632 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1803 | bio-nla-p |  |  | 2699 | 2625 | 100% | name | 100 |  |  |  |  |  |  |  | Upright (standing) |
+| 1804 | bio-nla-s |  |  | 2694 | 2622 | 100% | name | 100 |  |  |  |  |  |  |  | Stimulation, stimulated |
+| 1805 | bioctdna |  |  | 257 | 247 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1806 | biopctdna |  |  | 486 | 470 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1807 | biopdna |  |  | 3205 | 3197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1808 | biopplasma |  |  | 111 | 110 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1809 | bla | % | % | 4769 | 1742 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | N[6];A[390] |  |  |  |  |  |
+| 1810 | bm-biopsia |  |  | 848 | 657 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
+| 1811 | bzd |  |  | 146 | 56 | 100% | name | 100 |  |  |  | POS 30%, NEG 70% |  |  |  |  |
+| 1812 | e-abo-rh |  |  | 19039 | 17822 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Erythrocyte | Releasing hormone |
+| 1813 | e-aborh-t |  |  | 803 | 415 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  |
+| 1814 | e-aborhab |  |  | 140 | 140 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  |
+| 1815 | e-aborhne |  |  | 374 | 273 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  |
+| 1816 | e-aborhsp |  |  | 12802 | 6254 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  |
+| 1817 | e-aborht |  |  | 132 | 71 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  |
+| 1818 | e-aborhvp |  |  | 2061 | 1465 | 100% | name | 100 |  |  | N[554] |  |  |  | Erythrocyte |  |
+| 1819 | e-abotark |  |  | 1658 | 1021 | 100% | name | 100 |  |  | N[70] |  |  |  | Erythrocyte |  |
+| 1820 | e-abovarm |  |  | 10069 | 4686 | 100% | name | 100 |  |  | N[613] |  |  |  | Erythrocyte |  |
+| 1821 | ex-tbvivr |  |  | 808 | 250 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  |
+| 1822 | ex-tbvrvi |  |  | 16995 | 4296 | 100% | name | 100 |  |  | N[5169];A[586] |  |  |  | Expectorate (sputum) |  |
+| 1823 | l-bla | % | % | 10971 | 3261 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | A[899] |  |  |  | Leukocyte |  |
+| 1824 | l:e-abo-rh |  |  | 670 | 634 | 100% | name | 100 |  |  | N[46] |  |  |  |  | Releasing hormone |
+| 1825 | li-bio |  |  | 199 | 188 | 100% | name | 100 |  |  | N[39] |  |  |  | Cerebrospinal fluid |  |
+| 1826 | ly-tbspota | spot/e6lymfos | spot/e6lymfos | 701 | 660 | 58% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 3, 10] |  | N[260];A[17];H[18] |  |  |  | Lymphocyte |  |
+| 1827 | ly-tbspota |  |  | 401 | 363 | 33% | name | 95.51 |  | AF[,25] AM[,25] | N[221] | BELOW 2% |  |  | Lymphocyte |  |
+| 1828 | ly-tbspotb | spot/e6lymfos | spot/e6lymfos | 701 | 660 | 60% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 2, 3, 16] |  | N[252];A[28];H[26] |  |  |  | Lymphocyte |  |
+| 1829 | ly-tbspotb |  |  | 361 | 325 | 31% | name | 95.01 |  | AF[,25] AM[,25] | N[219];H[8] | BELOW 2% |  |  | Lymphocyte |  |
+| 1830 | ly-tbspppd | spot/e6lymfos | spot/e6lymfos | 453 | 427 | 39% | name+unit+values | 0 | [0, 9, 23, 36, 66, 107, 161, 270, 531] |  | N[273] |  |  |  | Lymphocyte |  |
+| 1831 | ly-tbspppd |  |  | 607 | 558 | 52% | name+values | 57 | [0, 9, 19, 32, 59, 96, 132, 198, 330] |  | N[145];H[83] |  |  |  | Lymphocyte |  |
+| 1832 | p-aboabag | titre | titre | 366 | 38 | 76% | name+unit | 0 |  |  | N[166] |  |  |  | Plasma |  |
+| 1833 | p-aboabag |  |  | 114 | 23 | 24% | name | 100 |  |  | N[68] |  |  |  | Plasma |  |
+| 1834 | p-aboabam | titre | titre | 565 | 214 | 83% | name+unit+values | 0 | [0, 0, 0, 1, 2, 4, 4, 16, 32] |  | N[218] |  |  |  | Plasma |  |
+| 1835 | p-aboabam |  |  | 116 | 24 | 17% | name | 100 |  |  | N[69] |  |  |  | Plasma |  |
+| 1836 | p-aboabbg | titre | titre | 234 | 48 | 53% | name+unit | 0 |  |  | N[148] |  |  |  | Plasma |  |
+| 1837 | p-aboabbg |  |  | 211 | 21 | 47% | name | 100 |  |  | N[86] |  |  |  | Plasma |  |
+| 1838 | p-aboabbm | titre | titre | 437 | 225 | 67% | name+unit+values | 0 | [0, 0, 0, 2, 4, 8, 8, 16, 32] |  | N[201] |  |  |  | Plasma |  |
+| 1839 | p-aboabbm |  |  | 213 | 22 | 33% | name | 100 |  |  | N[87] |  |  |  | Plasma |  |
+| 1840 | p-bil-lap | umol/l | umol/l | 1420 | 378 | 36% | name+unit+values | 0 | [6, 13, 43, 67, 93, 127, 164, 200, 241] |  | N[857] |  |  |  | Plasma |  |
+| 1841 | p-bil-lap |  |  | 2488 | 159 | 64% | name | 100 |  |  | N[2446] | BELOW 99% |  |  | Plasma |  |
+| 1842 | p-hbcfdn |  |  | 3484 | 2816 | 100% | name | 100 |  |  | N[2732] |  |  |  | Plasma |  |
+| 1843 | p-hbcfdna |  |  | 340 | 244 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 1844 | p-laboratorio |  |  | 601 | 496 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 1845 | pt-biomam |  |  | 1496 | 1406 | 100% | name | 100 |  |  | N[211] |  |  |  | Patient |  |
+| 1846 | pt-biop |  |  | 10293 | 9942 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 1847 | s-bio |  |  | 11747 | 10248 | 100% | name | 100 |  |  | N[3355] |  |  |  | Serum |  |
+| 1848 | s-biol |  |  | 511 | 507 | 100% | name | 100 |  |  | N[190] |  |  |  | Serum |  |
+| 1849 | s-biomam |  |  | 1563 | 1486 | 100% | name | 100 |  |  | N[78] |  |  |  | Serum |  |
+| 1850 | s-tbetot |  |  | 604 | 547 | 87% | name | 100 |  |  | N[53] | POS 3%, NEG 19%, BELOW 71% |  |  | Serum |  |
+| 1851 | tbvrvi |  |  | 174 | 135 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1852 | u-bio |  |  | 2748 | 1792 | 100% | name | 100 |  |  | N[841] |  |  |  | Urine |  |
+| 1853 | u-bld-o |  |  | 209 | 147 | 100% | name+values | 30.14 | [0, 0, 0, 0, 0, 0, 1, 2, 3] |  | N[176] | POS 22%, NEG 13% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 1854 | u-blod-0 |  |  | 1793 | 437 | 100% | name+values | 91.41 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  | N[1793] | POS 10%, NEG 4% |  |  | Urine |  |
+| 1855 | u-bzd |  |  | 143 | 10 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
 

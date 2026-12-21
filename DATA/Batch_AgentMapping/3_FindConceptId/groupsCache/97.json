@@ -1,490 +1,386 @@
 {
   "rows": [
     {
-      "row_id": 4376,
-      "omop_concept_id": "3005745",
-      "omop_concept_name": "Bacteria identified in Blood by Aerobe culture",
-      "reasoning": "Bacteria identified bcs bakt (bakteeri) and POS 7%/NEG 93% ; in Blood bcs b- prefix ; by Aerobe culture bcs vi (viljely) and aerobi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4377,
-      "omop_concept_id": "3006673",
-      "omop_concept_name": "Bacteria identified in Blood by Anaerobe culture",
-      "reasoning": "Bacteria identified bcs bakt (bakteeri) and POS 7%/NEG 92% ; in Blood bcs b- prefix ; by Anaerobe culture bcs vi (viljely) and anaerobi",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4378,
-      "omop_concept_id": "3029080",
-      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
-      "reasoning": "Hemoglobin bcs hb-ekvivalentti ; [Entitic mass] bcs UNIT pg and values 27-37 matching AM[28,35] ; in Reticulocytes bcs retikulos in b-retikulos.hb-ekvivalentti ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4379,
-      "omop_concept_id": "3000012",
-      "omop_concept_name": "Reticulocyte production index",
-      "reasoning": "Reticulocyte production index bcs retikulosyytit,tuotantoindeksi in b- prefix (Blood) ; ratio/index property bcs UNIT osuus and values 0.4-1.8",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4380,
-      "omop_concept_id": "3000012",
-      "omop_concept_name": "Reticulocyte production index",
-      "reasoning": "Reticulocyte production index bcs retikulosyyttientuotantoindeksi in b- prefix (Blood) ; ratio/index property bcs UNIT osuus and values 0.4-2.4",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4381,
-      "omop_concept_id": "3031270",
-      "omop_concept_name": "Borrelia burgdorferi C6 Ab [Units/volume] in Serum",
-      "reasoning": "Borrelia burgdorferi C6 Ab bcs c6-indeksi ; [Units/volume] bcs closest quantitative candidate for values 0.19-9.34 and ref [,1.09] (no [Ratio] candidate available) ; in Serum bcs standard specimen though not stated in code ; no method stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3033987",
-          "reason": "Has target_unit [arb'U] matching index values better than 10*3.[arb'U]/L and 19,200 records, but adds unstated method 'by Immunoassay'."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Test is reported as an index/ratio (ref <1.09) rather than [Units/volume]; no [Ratio] concept for C6 Ab is in the candidate list."
-        }
-      ]
-    },
-    {
-      "row_id": 4382,
-      "omop_concept_id": "3026402",
-      "omop_concept_name": "Cephalexin [Susceptibility]",
-      "reasoning": "Cephalexin bcs cefalexin ; [Susceptibility] bcs antibiotic name with no numeric values and N[931] outcome flags",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 4383,
-      "omop_concept_id": "40764999",
-      "omop_concept_name": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",
-      "reasoning": "Glomerular filtration rate/1.73 sq M bcs ckd-epi-yhtälö and ref AF[59,] AM[59,] ; [Volume Rate/Area] bcs UNIT ml/min/173m2 and values 38-99 ; in Serum, Plasma or Blood bcs standard CKD-EPI specimen though not stated in code ; by Creatinine-based formula (CKD-EPI) bcs ckd-epi-yhtälö without 2021 or Cystatin C qualifiers",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "1619025",
-          "reason": "CKD-EPI 2021 creatinine-based formula if laboratories adopted the 2021 revision, though the code only states ckd-epi-yhtälö."
-        }
-      ]
-    },
-    {
-      "row_id": 4384,
-      "omop_concept_id": "3029080",
-      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
-      "reasoning": "Hemoglobin bcs hemoglobiininmäärä ; [Entitic mass] bcs UNIT pg, keskimääräinen (mean), and values 27-37 ; in Reticulocytes bcs e-retikulosyyttien ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4385,
-      "omop_concept_id": "1616554",
-      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
-      "reasoning": "Liver fibrosis score bcs fibrosis-4-indeksi ; dimensionless score bcs values 0.74-2.55 ; in Serum bcs standard LOINC representation though no specimen stated in code ; Calculated by FIB4 bcs fibrosis-4-indeksi",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "36714577",
-          "reason": "SNOMED 'Fibrosis-4 index' avoids specifying 'in Serum' when no specimen is stated in the code, though LOINC is preferred."
-        }
-      ]
-    },
-    {
-      "row_id": 4386,
-      "omop_concept_id": "1616554",
-      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
-      "reasoning": "Liver fibrosis score bcs fibrosis-4indeksi ; dimensionless score bcs values 0.54-2.53 ; in Serum bcs standard LOINC representation though no specimen stated in code ; Calculated by FIB4 bcs fibrosis-4indeksi",
-      "certainty": "high",
-      "alternatives": [
-        {
-          "omop_concept_id": "36714577",
-          "reason": "SNOMED 'Fibrosis-4 index' avoids specifying 'in Serum' when no specimen is stated in the code, though LOINC is preferred."
-        }
-      ]
-    },
-    {
-      "row_id": 4387,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned no candidate for FRAS (Free Radical Analytical System) oxidative stress / d-ROMs measurement; offered candidates are specific enzymes/antioxidants or urine oxidants.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 4388,
-      "omop_concept_id": "40758355",
-      "omop_concept_name": "Pancreatic polypeptide [Moles/volume] in Serum or Plasma",
-      "reasoning": "Pancreatic polypeptide bcs pp and LongName Haimaperäinen peptidi ; [Moles/volume] bcs UNIT pmol/l and values 17.2-161 matching ref [,100] ; in Serum or Plasma bcs fs- prefix (fasting serum, though no fasting [Moles/volume] candidate was returned)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36031546",
-          "reason": "Includes '--fasting' matching fs- prefix, but has [Mass/volume] (ng/L) which does not match UNIT pmol/l."
-        }
-      ]
-    },
-    {
-      "row_id": 4389,
-      "omop_concept_id": "3052851",
-      "omop_concept_name": "Hemolysis interference index of Serum or Plasma",
-      "reasoning": "Hemolysis interference index bcs hemolyysi-indeksi and numeric values 0-0.1 ; in Serum or Plasma bcs routine clinical chemistry specimen though no specimen is stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "37174475",
-          "reason": "SNOMED 'Haemolysis index' does not assume Serum or Plasma since no specimen is stated in the code."
-        }
-      ]
-    },
-    {
-      "row_id": 4390,
-      "omop_concept_id": "3026402",
-      "omop_concept_name": "Cephalexin [Susceptibility]",
-      "reasoning": "Cephalexin bcs kefaleks (kefaleksiini) ; [Susceptibility] bcs antibiotic name with no numeric values",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 4391,
-      "omop_concept_id": "3042086",
-      "omop_concept_name": "Cefuroxime [Susceptibility]",
-      "reasoning": "Cefuroxime bcs kefuksoks (likely typo for kefuroks / kefuroksiimi, paired with kefaleks at n=600) ; [Susceptibility] bcs antibiotic name with no numeric values",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code 'kefuksoks' is misspelled/garbled; could possibly represent another cephalosporin such as cefoxitin or cefotaxime."
-        }
-      ]
-    },
-    {
-      "row_id": 4392,
-      "omop_concept_id": "3041230",
-      "omop_concept_name": "Basic metabolic panel - Blood",
-      "reasoning": "Basic metabolic panel bcs kemiachem8 (8-analyte basic chemistry/metabolic panel) ; in Blood bcs standard panel specimen though not stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3022035",
-          "reason": "Basic metabolic 2000 panel - Serum or Plasma (LOINC), also represents an 8-analyte BMP."
-        }
-      ]
-    },
-    {
-      "row_id": 4393,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Not a laboratory test: 'kiirelisä' is an administrative urgent/stat surcharge billing code.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 4394,
-      "omop_concept_id": "3014133",
-      "omop_concept_name": "Dog dander IgE Ab [Units/volume] in Serum",
-      "reasoning": "Dog dander IgE Ab bcs koira,hils (koira = dog, hils = hilse = dander) and ref AF[,0.35] AM[,0.35] typical of specific IgE ; [Units/volume] bcs values 0.39-16 and BELOW 79% matching kU/L ; in Serum bcs standard allergen IgE specimen though not stated in code",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4395,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Not a laboratory test: 'linkkiweblabiin' is an IT/administrative link to the WebLab system.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 4396,
-      "omop_concept_id": "3051611",
-      "omop_concept_name": "Lipemic interference index of Serum or Plasma",
-      "reasoning": "Lipemic interference index bcs lipemia-indeksi and numeric values -0.04-0.17 ; in Serum or Plasma bcs routine clinical chemistry specimen though no specimen is stated in code",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 4397,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code 'np-päivinf' is too truncated/cryptic to identify a laboratory analyte (likely an administrative or emergency info flag, with 100% missing values and A[207]).",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 4398,
-      "omop_concept_id": "3000620",
-      "omop_concept_name": "Complement C3 [Mass/volume] in Serum or Plasma",
-      "reasoning": "Complement C3 bcs c3 and LongName P -Komplementti C3 ; [Mass/volume] bcs UNIT g/l and values 0.75-1.5 matching ref [0.71,1.41] ; in Serum or Plasma bcs p- prefix (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
       "row_id": 4399,
-      "omop_concept_id": "3000620",
-      "omop_concept_name": "Complement C3 [Mass/volume] in Serum or Plasma",
-      "reasoning": "Complement C3 bcs c3 and LongName P -Komplementti C3 ; [Mass/volume] bcs values 0.8-1.48 and ref [0.71,1.41] matching g/l ; in Serum or Plasma bcs p- prefix (Plasma)",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV panel bcs co+in+rsv in -coinrsv ; RNA by NAA with probe detection bcs only in_target 4-virus panel in candidates (not stated in code) ; in Respiratory system specimen bcs leading dash gives no specimen (respiratory implied by pathogens)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "646531",
+          "reason": "Covers the same four viruses as an antigen panel in Nose by Rapid immunoassay (out-of-target, FALSE), if -coinrsv were a rapid antigen test rather than PCR"
+        }
+      ]
     },
     {
       "row_id": 4400,
-      "omop_concept_id": "3017766",
-      "omop_concept_name": "Complement C4 [Mass/volume] in Serum or Plasma",
-      "reasoning": "Complement C4 bcs c4 and LongName P -Komplementti C4 ; [Mass/volume] bcs UNIT g/l and values 0.1-0.31 matching ref [0.12,0.34] ; in Serum or Plasma bcs p- prefix (Plasma)",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "36203320",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and RSV panel bcs inab+rsv in -inabrsv ; RNA by NAA with probe detection bcs no non-NAA 3-virus panel in candidates (not stated in code) ; in Upper respiratory specimen bcs in_target=TRUE with 13,580 records (leading dash states no specimen)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "648704",
+          "reason": "Same RNA panel in unspecified Specimen, matching the unstated specimen in -inabrsv better, though in_target=FALSE and record_count=0"
+        }
+      ]
     },
     {
       "row_id": 4401,
-      "omop_concept_id": "3017766",
-      "omop_concept_name": "Complement C4 [Mass/volume] in Serum or Plasma",
-      "reasoning": "Complement C4 bcs c4 and LongName P -Komplementti C4 ; [Mass/volume] bcs values 0.1-0.32 and ref [0.12,0.34] matching g/l ; in Serum or Plasma bcs p- prefix (Plasma)",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "40765199",
+      "omop_concept_name": "Influenza virus A+B RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A+B RNA bcs infab and nh (nucleic acid) in -infabnh ; [Presence] bcs qualitative detection with no values ; in Specimen bcs leading dash states no specimen ; by NAA with probe detection bcs nh suffix and highest record_count (54,600)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020181",
+          "reason": "Panel concept if -infabnh is an order bundle reporting A and B separately, though it narrows specimen to Upper respiratory"
+        },
+        {
+          "omop_concept_id": "1617384",
+          "reason": "Panel concept in unspecified Specimen, though it adds subtypes not stated in -infabnh"
+        }
+      ]
     },
     {
       "row_id": 4402,
-      "omop_concept_id": "37169095",
-      "omop_concept_name": "Copeptin molar concentration in plasma",
-      "reasoning": "Copeptin bcs kopept and LongName P -Kopeptiini ; molar concentration bcs UNIT pmol/l and values 1.99-33.2 matching ref [0.8,28.2] ; in plasma bcs p- prefix (Plasma) ; SNOMED chosen bcs no LOINC concept for Copeptin in candidates",
-      "certainty": "high",
+      "omop_concept_id": "3032731",
+      "omop_concept_name": "Influenza virus A H3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H3 RNA bcs infa+h03 in -infah03 ; [Presence] bcs subtyping assay with no numeric values ; in Specimen bcs leading dash states no specimen ; by NAA with probe detection bcs standard molecular subtyping method (no non-NAA in_target option)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4403,
-      "omop_concept_id": "3020717",
-      "omop_concept_name": "Zinc [Moles/volume] in Serum or Plasma",
-      "reasoning": "Zinc bcs zn and LongName P -Sinkki ; [Moles/volume] bcs UNIT umol/l and values 8.6-15.8 matching ref AF[9,22] AM[12,26] ; in Serum or Plasma bcs p- prefix (Plasma)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 4404,
-      "omop_concept_id": "1616554",
-      "omop_concept_name": "Liver fibrosis score in Serum Calculated by FIB4",
-      "reasoning": "Liver fibrosis score bcs fibrosis-4indeksi ; dimensionless score bcs UNIT 1 and values 0.65-2.52 matching ref [,2.67] ; in Serum bcs standard LOINC representation though code uses pt- prefix (Patient) ; Calculated by FIB4 bcs fibrosis-4indeksi",
-      "certainty": "high",
+      "omop_concept_id": "40758594",
+      "omop_concept_name": "Influenza virus A H1 2009 pandemic RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H1 2009 pandemic RNA bcs infa+h09 in -infah09 ; [Presence] bcs pos_neg_p NEG 97% ; in Specimen bcs leading dash states no specimen ; by NAA with probe detection bcs standard molecular subtyping method (not stated in code)",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "36714577",
-          "reason": "SNOMED 'Fibrosis-4 index' avoids specifying 'in Serum' against the pt- (Patient) prefix, though LOINC is preferred."
+          "omop_concept_id": "1091603",
+          "reason": "Uses broader method Molecular genetics method instead of NAA with probe detection, though record_count=0"
         }
       ]
     },
     {
+      "row_id": 4404,
+      "omop_concept_id": "3030120",
+      "omop_concept_name": "Influenza virus A H1 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H1 RNA bcs infa+h1 in -infah1 ; [Presence] bcs subtyping assay with no numeric values ; in Specimen bcs leading dash states no specimen ; by NAA with probe detection bcs standard molecular subtyping method (no non-NAA in_target option)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
       "row_id": 4405,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Search returned no candidate for diagnostic autopsy histology ('pt-obd-his' = obduktion histologia): offered autopsy concepts are only for teaching or conference review, and generic histopathology concepts omit autopsy.",
-      "certainty": "",
+      "omop_concept_id": "3032731",
+      "omop_concept_name": "Influenza virus A H3 RNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A H3 RNA bcs infa+h3 in -infah3 ; [Presence] bcs pos_neg_p NEG 97% ; in Specimen bcs leading dash states no specimen ; by NAA with probe detection bcs standard molecular subtyping method (not stated in code)",
+      "certainty": "medium",
       "alternatives": []
     },
     {
       "row_id": 4406,
-      "omop_concept_id": "3000012",
-      "omop_concept_name": "Reticulocyte production index",
-      "reasoning": "Reticulocyte production index bcs retikulosyytit,indeksi with values 0.4-1.7 ; ratio/index property bcs UNIT osuus ; no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
+      "omop_concept_id": "3002523",
+      "omop_concept_name": "Influenza virus A Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus A Ag bcs infa and vt (vieritesti, Finnish POC/rapid test, typically antigen) in -infavt ; [Presence] bcs POS 10% and NEG 89% ; in Specimen bcs leading dash states no specimen ; no method bcs code does not specify immunoassay vs molecular",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492988",
+          "reason": "Captures Rapid immunoassay if vt means rapid POC test, though narrows specimen to Upper respiratory specimen"
+        },
+        {
+          "omop_concept_id": "37020635",
+          "reason": "If -infavt is a point-of-care PCR/NAAT rather than an antigen test"
+        }
+      ]
     },
     {
       "row_id": 4407,
-      "omop_concept_id": "3000012",
-      "omop_concept_name": "Reticulocyte production index",
-      "reasoning": "Reticulocyte production index bcs retikulosyytit,tuotantoindeksi ; ratio/index property bcs UNIT osuus and values 0.4-2.4 ; no specimen stated in code",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "3003740",
+      "omop_concept_name": "Influenza virus B Ag [Presence] in Specimen",
+      "reasoning": "Influenza virus B Ag bcs infb and vt (vieritesti, Finnish POC/rapid test, typically antigen) in -infbvt ; [Presence] bcs NEG 99% ; in Specimen bcs leading dash states no specimen ; no method bcs code does not specify immunoassay vs molecular",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21492989",
+          "reason": "Captures Rapid immunoassay if vt means rapid POC test, though narrows specimen to Upper respiratory specimen"
+        },
+        {
+          "omop_concept_id": "37021252",
+          "reason": "If -infbvt is a point-of-care PCR/NAAT rather than an antigen test"
+        }
+      ]
     },
     {
       "row_id": 4408,
-      "omop_concept_id": "3000012",
-      "omop_concept_name": "Reticulocyte production index",
-      "reasoning": "Reticulocyte production index bcs retikulosyytit,tuotantoindeksi ; no unit or values present in extract ; no specimen stated in code",
-      "certainty": "medium",
-      "alternatives": []
+      "omop_concept_id": "37020635",
+      "omop_concept_name": "Influenza virus A RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A RNA bcs infl.a in -infl.a (RNA assumed by highest record_count 10.7M as PCR is standard; code does not state RNA vs Ag) ; [Presence] bcs POS 20% and NEG 80% ; in Respiratory system specimen bcs leading dash states no specimen ; by NAA with probe detection bcs not stated in code (highest record_count)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002523",
+          "reason": "If -infl.a is an antigen test rather than RNA PCR, and keeps Specimen unspecified"
+        },
+        {
+          "omop_concept_id": "1092044",
+          "reason": "RNA [Presence] in Specimen without adding Respiratory system specimen or NAA method, though record_count=0"
+        }
+      ]
     },
     {
       "row_id": 4409,
-      "omop_concept_id": "3029080",
-      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
-      "reasoning": "Hemoglobin bcs truncated retikulosyyttienkeskimääräine(n hemoglobiininmäärä) ; [Entitic mass] bcs UNIT pg, values 28-38, and ref AM[32,39] ; in Reticulocytes bcs retikulosyyttien ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "37021252",
+      "omop_concept_name": "Influenza virus B RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus B RNA bcs infl.b in -infl.b (RNA assumed by highest record_count 10.7M; code does not state RNA vs Ag) ; [Presence] bcs qualitative influenza test with no values ; in Respiratory system specimen bcs leading dash states no specimen ; by NAA with probe detection bcs not stated in code (highest record_count)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003740",
+          "reason": "If -infl.b is an antigen test rather than RNA PCR, and keeps Specimen unspecified"
+        }
+      ]
     },
     {
       "row_id": 4410,
-      "omop_concept_id": "3029080",
-      "omop_concept_name": "Hemoglobin [Entitic mass] in Reticulocytes",
-      "reasoning": "Hemoglobin bcs hemoglobiininmäärä ; [Entitic mass] bcs UNIT pg, keskimääräinen (mean), values 26-37, and ref [32,39] ; in Reticulocytes bcs retikulosyyttien ; no method stated in code",
-      "certainty": "high",
-      "alternatives": []
+      "omop_concept_id": "36203320",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and RSV RNA panel bcs inf+rsv in -infrsv (A and B and RNA assumed as no plain Influenza+RSV panel exists) ; in Upper respiratory specimen bcs in_target=TRUE with 13,580 records (leading dash states no specimen) ; by NAA with probe detection bcs not stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "648704",
+          "reason": "Same RNA panel in unspecified Specimen, matching the unstated specimen in -infrsv, though in_target=FALSE and record_count=0"
+        }
+      ]
     },
     {
       "row_id": 4411,
-      "omop_concept_id": "3052944",
-      "omop_concept_name": "ARIPiprazole [Moles/volume] in Serum or Plasma",
-      "reasoning": "ARIPiprazole bcs aripi and LongName S -Aripipratsoli ; [Moles/volume] bcs UNIT nmol/l and values 195-1010 matching ref AF[340,1100] ; in Serum or Plasma bcs s- prefix (Serum) ; no trough timing stated in code",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory reproductive medicine / IVF code (-ivf-bl, likely IVF blastocyst/transfer tracking); no IVF or embryology concepts exist in the candidate list",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4412,
-      "omop_concept_id": "3027923",
-      "omop_concept_name": "C peptide [Moles/volume] in Serum or Plasma",
-      "reasoning": "C peptide bcs c-pept and LongName S -C-peptidi ; [Moles/volume] bcs UNIT nmol/l and values 0.25-2.34 matching ref [0.25,0.7] ; in Serum or Plasma bcs s- prefix (Serum) ; no fasting stated in code",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory reproductive medicine / IVF code (-ivf-et, likely IVF embryo transfer; -et is not the special technique suffix); no IVF or embryology concepts exist in the candidate list",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4413,
-      "omop_concept_id": "3000620",
-      "omop_concept_name": "Complement C3 [Mass/volume] in Serum or Plasma",
-      "reasoning": "Complement C3 bcs c3 and LongName S -Komplementti C3 ; [Mass/volume] bcs UNIT g/l and values 0.78-1.57 matching ref [0.71,1.41] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "omop_concept_id": "3010464",
+      "omop_concept_name": "Parainfluenza virus 1 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 1 Ag bcs pinf1ag in -pinf1ag ; [Presence] bcs pos_neg_p NEG 94% ; in Specimen bcs leading dash states no specimen ; no method bcs code does not state immunofluorescence",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4414,
-      "omop_concept_id": "3017766",
-      "omop_concept_name": "Complement C4 [Mass/volume] in Serum or Plasma",
-      "reasoning": "Complement C4 bcs c4 and LongName S -Komplementti C4 ; [Mass/volume] bcs UNIT g/l and values 0.11-0.35 matching ref [0.12,0.34] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "omop_concept_id": "3021578",
+      "omop_concept_name": "Parainfluenza virus 2 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 2 Ag bcs pinf2ag in -pinf2ag ; [Presence] bcs pos_neg_p NEG 93% ; in Specimen bcs leading dash states no specimen ; no method bcs code does not state immunofluorescence",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4415,
-      "omop_concept_id": "3017766",
-      "omop_concept_name": "Complement C4 [Mass/volume] in Serum or Plasma",
-      "reasoning": "Complement C4 bcs c4 and LongName S -Komplementti C4 ; [Mass/volume] bcs values 0.11-0.31 and ref [0.12,0.34] matching g/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "omop_concept_id": "3005880",
+      "omop_concept_name": "Parainfluenza virus 3 Ag [Presence] in Specimen",
+      "reasoning": "Parainfluenza virus 3 Ag bcs pinf3ag in -pinf3ag ; [Presence] bcs pos_neg_p NEG 94% ; in Specimen bcs leading dash states no specimen ; no method bcs code does not state immunofluorescence",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4416,
-      "omop_concept_id": "3007164",
-      "omop_concept_name": "IgA [Mass/volume] in Serum or Plasma",
-      "reasoning": "IgA bcs igakeli (IgA for celiac deficiency screening) ; [Mass/volume] bcs ref [0.07,] g/L cut-off and ABOVE 21% ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "high",
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has the component Inflammation (candidates only cover bile, bile acids, leukocytes, cholesterol crystals, or Giardia in bile/stool); also unclear whether bi- denotes bile or biopsy",
+      "certainty": "",
       "alternatives": []
     },
     {
       "row_id": 4417,
-      "omop_concept_id": "3015616",
-      "omop_concept_name": "Isopropanol [Moles/volume] in Serum or Plasma",
-      "reasoning": "Isopropanol bcs ipro and LongName S -Isopropanoli ; [Moles/volume] bcs BELOW 77% indicating quantitative reporting at detection limit and Finnish SI convention (mmol/L) ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "low",
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and SARS-CoV-2 and RSV RNA panel bcs cv19+inf+rs in cv19infrs ; RNA by NAA with probe detection bcs only in_target 4-virus panel in candidates (not stated in code) ; in Respiratory system specimen bcs no specimen prefix in code",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3009710",
-          "reason": "Isopropanol [Mass/volume] in Serum or Plasma (mg/L) if the laboratory reports isopropanol in mass units rather than mmol/L; no unit or numeric values in row."
-        },
-        {
-          "omop_concept_id": "3036203",
-          "reason": "Isopropanol [Presence] in Serum or Plasma, given NEG 21% of records, though BELOW 77% indicates quantitative limit-censored reporting."
+          "omop_concept_id": "646531",
+          "reason": "Covers the same four viruses as an antigen panel in Nose by Rapid immunoassay (out-of-target, FALSE), if cv19infrs were a rapid antigen test"
         }
       ]
     },
     {
       "row_id": 4418,
+      "omop_concept_id": "36203320",
+      "omop_concept_name": "Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection",
+      "reasoning": "Influenza virus A and B and RSV RNA panel bcs infab and truncated /r (RSV) in ns-infab/r ; RNA by NAA with probe detection bcs no A+B+RSV Ag panel in candidates ; in Upper respiratory specimen bcs ns- (nasal secretion)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "648704",
+          "reason": "Same RNA panel in unspecified Specimen, though in_target=FALSE and ns- specifies nasal secretion (upper respiratory)"
+        }
+      ]
+    },
+    {
+      "row_id": 4419,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "Code 's-kemkäs' (kemiallinen käsittely?) cannot be identified as a specific laboratory analyte and no candidate matches.",
+      "reasoning": "Search returned no Influenza A and B and RSV Ag panel: ns-infab/rsv/maripoc is a MariPOC rapid antigen immunoassay panel in nasal secretion for Influenza A+B+RSV, but candidates either switch to RNA by NAA (36203320), drop RSV (21492987), or add SARS-CoV-2 (646531, out-of-target)",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 4419,
-      "omop_concept_id": "3046299",
-      "omop_concept_name": "Protein.monoclonal [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Protein.monoclonal bcs m-komponentti-2 ; [Mass/volume] bcs Finnish protein electrophoresis reporting convention (g/L) though no unit or values present ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs M-component definition and only quantitative candidate",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3046859",
-          "reason": "Protein.monoclonal/Protein.total (%) if this local code reports the M-component as a percentage rather than g/L."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Code specifies '-2' (second M-component), which is collapsed into generic Protein.monoclonal."
-        }
-      ]
-    },
-    {
       "row_id": 4420,
-      "omop_concept_id": "3038864",
-      "omop_concept_name": "risperiDONE [Moles/volume] in Serum or Plasma",
-      "reasoning": "risperiDONE bcs risper and LongName S -Risperidoni ; [Moles/volume] bcs Finnish SI drug concentration convention (nmol/L) and values 3.9-56.1 ; in Serum or Plasma bcs s- prefix (Serum)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3003195",
-          "reason": "risperiDONE [Mass/volume] in Serum or Plasma (ug/L) if the source laboratory reported in ug/L; unit is missing in this row."
-        }
-      ]
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Non-laboratory reproductive medicine / IVF code (pt-ivfal, likely IVF cycle start or embryo tracking in Patient); no IVF concepts exist in the candidate list",
+      "certainty": "",
+      "alternatives": []
     },
     {
       "row_id": 4421,
-      "omop_concept_id": "3050218",
-      "omop_concept_name": "Voriconazole [Mass/volume] in Serum or Plasma",
-      "reasoning": "Voriconazole bcs vorikon and LongName S -Vorikonatsoli ; [Mass/volume] bcs UNIT mg/l and values 0.6-5.5 ; in Serum or Plasma bcs s- prefix (Serum) ; no trough timing stated in code",
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs ifx in s-ifx ; [Mass/volume] bcs UNIT mg/l and value_deciles 2.1 to 16 ; in Serum or Plasma bcs prefix s- (Serum) ; no method bcs code states no method",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4422,
-      "omop_concept_id": "3020717",
-      "omop_concept_name": "Zinc [Moles/volume] in Serum or Plasma",
-      "reasoning": "Zinc bcs zn and analyte_meaning Sinkki ; [Moles/volume] bcs UNIT umol/l and values 10-15 matching ref [9,18] ; in Serum or Plasma bcs s- prefix (Serum)",
+      "omop_concept_id": "43055457",
+      "omop_concept_name": "inFLIXimab Ab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab Ab bcs ifx and suffix -ab in s-ifx-ab ; [Mass/volume] bcs quantitative censored results (BELOW 27%, no unit/values in row, highest record_count 8,210 and no unstated method) ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1175556",
+          "reason": "inFLIXimab Ab [Units/volume] in Serum by Immunoassay if this assay reports arbitrary units (e.g. AU/ml or kU/l) rather than mass concentration (ug/L), which cannot be told without UNIT or values"
+        }
+      ]
+    },
+    {
+      "row_id": 4423,
+      "omop_concept_id": "3018204",
+      "omop_concept_name": "Influenza virus A Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Influenza virus A Ab bcs infa and cf (serology) in s-infacf ; [Titer] bcs UNIT titre and power-of-2 deciles 8 to 32 ; in Serum bcs prefix s- (Serum) ; by Complement fixation bcs cf in s-infacf",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 4423,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Not a laboratory test: 'sprkiirlis' is an administrative urgent surcharge code (likely Finnish Red Cross Blood Service 'SPR kiirelisä').",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
       "row_id": 4424,
-      "omop_concept_id": "4271853",
-      "omop_concept_name": "Calculus analysis",
-      "reasoning": "Calculus analysis bcs kivi and LongName U -Kivianalyysi ; SNOMED chosen bcs no LOINC calculus analysis concept in candidates ; no urine qualifier in SNOMED concept",
+      "omop_concept_id": "3018204",
+      "omop_concept_name": "Influenza virus A Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Influenza virus A Ab bcs infa and cf (serology) in s-infacf ; [Titer] bcs pos_neg_p BELOW 91% (>=50% censored numeric titer, though UNIT is missing) ; in Serum bcs prefix s- (Serum) ; by Complement fixation bcs cf in s-infacf",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40479551",
-          "reason": "Quantitative chemical analysis of calculus (474,200 records), though U -Kivianalyysi does not state quantitative chemical method."
+          "omop_concept_id": "3041479",
+          "reason": "If the missing unit were arbitrary units ([Units/volume]) rather than titer, though CF serology with BELOW 91% is classically reported as titer"
         }
       ]
     },
     {
       "row_id": 4425,
-      "omop_concept_id": "3044943",
-      "omop_concept_name": "Nickel [Moles/volume] in Urine",
-      "reasoning": "Nickel bcs ni and LongName U -Nikkeli ; [Moles/volume] bcs UNIT umol/l and values 0.01-0.06 matching ref [,0.05] ; in Urine bcs u- prefix (Urine, not 24 hour)",
+      "omop_concept_id": "3013622",
+      "omop_concept_name": "Influenza virus B Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Influenza virus B Ab bcs infb and cf (serology) in s-infbcf ; [Titer] bcs UNIT titre and power-of-2 deciles 8 to 32 ; in Serum bcs prefix s- (Serum) ; by Complement fixation bcs cf in s-infbcf",
       "certainty": "high",
       "alternatives": []
     },
     {
       "row_id": 4426,
-      "omop_concept_id": "3017013",
-      "omop_concept_name": "Tricyclic antidepressants [Presence] in Urine",
-      "reasoning": "Tricyclic antidepressants bcs trisy and analyte_meaning Trisykliset antidepressantit ; [Presence] bcs -o suffix (qualitative) and POS 6%/NEG 89% ; in Urine bcs u- prefix (Urine) ; no method stated in code",
+      "omop_concept_id": "3013622",
+      "omop_concept_name": "Influenza virus B Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Influenza virus B Ab bcs infb and cf (serology) in s-infbcf ; [Titer] bcs pos_neg_p BELOW 84% (>=50% censored numeric titer, though UNIT is missing) ; in Serum bcs prefix s- (Serum) ; by Complement fixation bcs cf in s-infbcf",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040533",
+          "reason": "If the missing unit were arbitrary units ([Units/volume]) rather than titer, though CF serology with BELOW 84% is classically reported as titer"
+        }
+      ]
+    },
+    {
+      "row_id": 4427,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs infliks (Finnish spelling infliksimabi) in s-infliks ; [Mass/volume] bcs UNIT mg/l and value_deciles 1.8 to 19 ; in Serum or Plasma bcs prefix s- (Serum) ; no method bcs code states no method",
       "certainty": "high",
       "alternatives": []
+    },
+    {
+      "row_id": 4428,
+      "omop_concept_id": "3042299",
+      "omop_concept_name": "inFLIXimab [Mass/volume] in Serum or Plasma",
+      "reasoning": "inFLIXimab bcs infliks (Finnish spelling infliksimabi) in s-infliks ; [Mass/volume] bcs value_deciles 1.3 to 9.1 matching mg/L therapeutic levels despite empty UNIT ; in Serum or Plasma bcs prefix s- (Serum) ; no method bcs code states no method",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 4429,
+      "omop_concept_id": "1259853",
+      "omop_concept_name": "Infliximab and Infliximab Ab Panel - Serum or Plasma",
+      "reasoning": "Infliximab and Infliximab Ab Panel bcs infli (infliximab) and pa (paketti/panel) in s-inflipa with value_missing_p 100 and no unit ; in Serum or Plasma bcs prefix s- (Serum)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 4430,
+      "omop_concept_id": "3030125",
+      "omop_concept_name": "Parainfluenza virus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Parainfluenza virus Ab bcs pin and cf (serology) in s-pincf ; [Titer] bcs UNIT titre and power-of-2 deciles 8 to 64 ; in Serum bcs prefix s- (Serum) ; by Complement fixation bcs cf in s-pincf",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030796",
+          "reason": "If the Finnish CF assay explicitly pools types 1+2+3, though s-pincf does not state 1+2+3"
+        }
+      ]
+    },
+    {
+      "row_id": 4431,
+      "omop_concept_id": "3030125",
+      "omop_concept_name": "Parainfluenza virus Ab [Titer] in Serum by Complement fixation",
+      "reasoning": "Parainfluenza virus Ab bcs pin and cf (serology) in s-pincf ; [Titer] bcs pos_neg_p BELOW 75% (>=50% censored numeric titer, though UNIT is missing) ; in Serum bcs prefix s- (Serum) ; by Complement fixation bcs cf in s-pincf",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030796",
+          "reason": "If the Finnish CF assay explicitly pools types 1+2+3, though s-pincf does not state 1+2+3"
+        }
+      ]
+    },
+    {
+      "row_id": 4432,
+      "omop_concept_id": "3036941",
+      "omop_concept_name": "Urinalysis complete panel - Urine",
+      "reasoning": "Urinalysis complete panel bcs inf (urinary infection screen/panel) in u-inf with value_missing_p 100 and no plain Urinalysis panel in candidates ; in Urine bcs prefix u- (Urine)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760139",
+          "reason": "If u-inf orders a dipstick with reflex microscopy rather than a complete urinalysis"
+        },
+        {
+          "omop_concept_id": "3030688",
+          "reason": "Automated urinalysis panel without complete qualifier, though it adds by Automated"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "u-inf is a Finnish local UTI screening/package order (often bundling dipstick, particle count, and/or urine culture) and no exact UTI order panel or plain Urinalysis panel - Urine is in the candidates"
+        }
+      ]
     }
   ],
-  "reflection": "Out of 51 rows in group 97, 44 were mapped and 7 were left unmapped. Four unmapped rows are non-laboratory administrative or IT codes (`kiirelisä`, `linkkiweblabiin`, `sprkiirlis`, and likely `np-päivinf`), one (`s-kemkäs`) appears to be an unidentifiable sample-processing code, and two are genuine lab tests missing from the candidate list: `fras,oksidatiivinenstressi` (FRAS oxidative stress / d-ROMs) and `pt-obd-his` (autopsy histology, where the candidate search returned only teaching/conference autopsy reviews and generic histopathology). Several other candidate gaps required compromise: `fs-pp` had a `--fasting` candidate only in `[Mass/volume]` (`ng/L`) while the row is in `pmol/l`, forcing selection of the non-fasting `[Moles/volume]` concept (`40758355`); `c6-indeksi` lacked a `[Ratio]` candidate for Borrelia C6 index; and `p-kopept` (`37169095`) and `u-kivi` (`4271853`) required SNOMED concepts because no LOINC concepts for Copeptin or Calculus analysis were retrieved."
+  "reflection": "### Group 97 Mapping Summary\n\n- **Mapped confidently (`high` / `medium`)**:\n  - **Infliximab & panel (`s-ifx`, `s-infliks`, `s-inflipa`)**: `s-ifx` (4421) and both rows of `s-infliks` (4427, 4428) mapped cleanly to `3042299` (`inFLIXimab [Mass/volume] in Serum or Plasma`), supported by `mg/l` units and deciles (1.3–19 mg/L). `s-inflipa` (4429) mapped to `1259853` (`Infliximab and Infliximab Ab Panel - Serum or Plasma`).\n  - **Complement-fixation serology (`s-infacf`, `s-infbcf`, `s-pincf`)**: Both `titre`-unit rows (4423, 4425, 4430) and unitless `BELOW 75–91%` rows (4424, 4426, 4431) mapped cleanly to the corresponding `[Titer] in Serum by Complement fixation` concepts.\n  - **Parainfluenza antigens (`-pinf1ag`, `-pinf2ag`, `-pinf3ag`)**: All three (4413–4415) mapped to the method-free `Parainfluenza virus 1/2/3 Ag [Presence] in Specimen` concepts (`3010464`, `3021578`, `3005880`) backed by `NEG 93–94%`.\n  - **Influenza subtyping & multiplex PCR (`-coinrsv`, `-inabrsv`, `-infabnh`, `-infah03`, `-infah09`, `-infah1`, `-infah3`, `cv19infrs`, `ns-infab/r`)**: Mapped to the matching subtype or multiplex RNA panel concepts (`medium` certainty where specimen or NAA/RNA had to be inferred from an unprefixed `-` code).\n\n- **Mapped with `low` certainty**:\n  - `s-ifx-ab` (4422): No unit or numeric values were present (`BELOW 27%` only), leaving `[Mass/volume]` (`43055457`) vs `[Units/volume]` (`1175556`) unresolved.\n  - `-infavt` / `-infbvt` (4406, 4407) and `-infl.a` / `-infl.b` (4408, 4409): Codes do not state antigen vs RNA or specimen. `-Vt` (*vieritesti*) favors rapid antigen, while `-infl.a`/`-infl.b` defaulted to the high-count PCR concepts; no method-free `Influenza virus A/B [Presence] in Specimen` concept exists.\n  - `-infrsv` (4410): Truncated code mapped to the Influenza A+B+RSV RNA panel (`36203320`).\n  - `u-inf` (4432): Large Finnish UTI package/screening code (`n=51,643`) mapped provisionally to `Urinalysis complete panel - Urine` (`3036941`), as neither a plain `Urinalysis panel - Urine` nor a dipstick+culture UTI order panel was available.\n\n- **Left unmapped (`omop_concept_id` empty)**:\n  - `-ivf-bl` (4411), `-ivf-et` (4412), `pt-ivfal` (4420): Non-laboratory IVF clinical/embryology tracking codes with no candidates in the table (note also that the pipeline misdecoded `-et` in `-ivf-et` as `Special technique` instead of embryo transfer).\n  - `bi-inflamm` (4416): No concept for `Inflammation` exists in the candidate list (only bile/bile-acid/crystal/leukocyte concepts); `bi-` may also represent biopsy rather than bile.\n  - `ns-infab/rsv/maripoc` (4419): MariPOC is an automated rapid antigen immunoassay for Influenza A+B+RSV in nasal secretion, but the candidate list lacked an Influenza A+B+RSV Ag panel (offering only RNA by NAA `36203320`, Influenza A+B Ag without RSV `21492987`, or an out-of-target 4-virus Ag panel adding SARS-CoV-2 `646531`).\n\n- **Process / candidate gaps**:\n  - Unspecified-specimen RNA panels (e.g., `648704` for Influenza A+B+RSV) were marked `in_target=FALSE` while `Upper respiratory specimen` (`36203320`) was `in_target=TRUE`, forcing a slight specimen narrowing on `-inabrsv` and `-infrsv`.\n  - Semantic search for `ns-infab/rsv/maripoc` did not retrieve an Influenza A+B+RSV Ag panel, and `u-inf` lacked a plain `Urinalysis panel - Urine`."
 }

@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "row_id": 11817,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 11818,
+      "loinc_name_guess": "Nucleated erythrocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 11819,
+      "loinc_name_guess": "Neutrophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 11820,
+      "loinc_name_guess": "Basophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 11821,
+      "loinc_name_guess": "Basophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11822,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Blood"
+    },
+    {
+      "row_id": 11823,
+      "loinc_name_guess": "Erythrocyte distribution width [Ratio] in Blood"
+    },
+    {
+      "row_id": 11824,
+      "loinc_name_guess": "Eosinophils [#/volume] in Blood"
+    },
+    {
+      "row_id": 11825,
+      "loinc_name_guess": "Eosinophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11826,
+      "loinc_name_guess": "Cholesterol in HDL [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 11827,
+      "loinc_name_guess": "Cholesterol [Moles/volume] in Serum or Plasma --fasting"
+    },
+    {
+      "row_id": 11828,
+      "loinc_name_guess": "Neutrophils/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11829,
+      "loinc_name_guess": "Lymphocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 11830,
+      "loinc_name_guess": "Lymphocytes/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11831,
+      "loinc_name_guess": "Monocytes [#/volume] in Blood"
+    },
+    {
+      "row_id": 11832,
+      "loinc_name_guess": "Monocytes/100 leukocytes in Blood"
+    },
+    {
+      "row_id": 11833,
+      "loinc_name_guess": "Albumin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 11834,
+      "loinc_name_guess": "Alpha 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 11835,
+      "loinc_name_guess": "Alpha 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 11836,
+      "loinc_name_guess": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 11837,
+      "loinc_name_guess": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 11838,
+      "loinc_name_guess": "Gamma globulin [Mass/volume] in Serum or Plasma by Electrophoresis"
+    },
+    {
+      "row_id": 11839,
+      "loinc_name_guess": "Triglyceride [Moles/volume] in Serum or Plasma"
+    }
+  ],
+  "reflection": "This group consists entirely of sub-components (`osatutkimus`) extracted from panels (CBC/leukocyte differential, lipid panel, and serum protein electrophoresis `s-prot-fr`), with local naming conventions that concatenate the component name and the national numeric+mnemonic code (e.g., `(40b-baso)`, `osatutkimuss-prot-fr`). Because `LongName` and `analyte_meaning` are empty across all 23 rows and the prefix parser failed whenever the national code was embedded inside parentheses or after `osatutkimus`, decoding depended on reading the Finnish component names and parenthesized national codes directly. Ambiguities include whether `fp-` in `4516fp-hdl-kol` and `4515fp-kol` maps to LOINC terms with `--fasting` (as LOINC does not consistently maintain `--fasting` variants for all lipids, unlike `Triglyceride`), and whether `4568trigly` (row 11839) should carry `--fasting` since `4568` is the national code for `fP-Trigly` even though `fp-` was omitted from the string. Parsing embedded national 4-digit codes inside parentheses (like `4568`, `4515`, `4516`) to populate `LongName` and `prefix_meaning` would substantially improve metadata coverage for these composite local strings."
+}

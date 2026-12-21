@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,174 +142,178 @@ Here is group 80.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 1761492 | Campylobacter sp [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 1.000 | 0 |
-| 1092359 | Campylobacter sp DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 1.000 | 0 |
-| 3013139 | Helicobacter pylori Ag [Presence] in Stool | LOINC | TRUE |  | 1.000 | 78,460 |
-| 36306090 | Helicobacter pylori [Presence] in Tissue by Organism specific culture | LOINC | TRUE |  | 1.000 | 16,300 |
-| 3018195 | Helicobacter pylori IgA Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 90,710 |
-| 3004806 | Helicobacter pylori IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 1.000 | 45,800 |
-| 3015479 | Mycobacterium sp identified in Blood by Organism specific culture | LOINC | TRUE |  | 1.000 | 18,300 |
-| 3005702 | Mycobacterium sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 1.000 | 492,150 |
-| 40764129 | Campylobacter jejuni DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.959 | 1,550 |
-| 3016410 | Helicobacter pylori IgA Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.953 | 68,040 |
-| 3027491 | Helicobacter pylori IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.946 | 385,060 |
-| 3045304 | Campylobacter jejuni IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.945 | 0 |
-| 3017895 | Helicobacter pylori Ab [Units/volume] in Serum | LOINC | TRUE | 1 | 0.945 | 29,460 |
-| 3007894 | Helicobacter pylori IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.944 | 166,590 |
-| 3042731 | Campylobacter jejuni IgG Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.943 | 0 |
-| 42529011 | Campylobacter jejuni IgA Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.943 | 0 |
-| 42529408 | Campylobacter sp [Presence] in Stool by Culture | LOINC | TRUE |  | 0.943 | 0 |
-| 3011630 | Helicobacter pylori [Presence] in Stomach by urea breath test | LOINC | TRUE |  | 0.940 | 557,400 |
-| 1469649 | Campylobacter sp DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.940 | 0 |
-| 3016100 | Helicobacter pylori Ag [Presence] in Stool by Immunoassay | LOINC | TRUE |  | 0.938 | 263,890 |
-| 3029221 | Campylobacter sp DNA [Identifier] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.937 | 28,400 |
-| 3030526 | Mycobacterium sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.937 | 162,980 |
-| 3043183 | Mycobacterium sp # 2 identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.936 | 0 |
-| 3005462 | Campylobacter sp Ab [Presence] in Serum | LOINC | TRUE |  | 0.933 | 10,200 |
-| 1616369 | Campylobacter sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.931 | 0 |
-| 3044978 | Mycobacterium sp # 5 identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.930 | 0 |
-| 40767123 | Mycobacterium sp [Presence] in Blood by Organism specific culture | LOINC | TRUE |  | 0.928 | 0 |
-| 3045340 | Mycobacterium sp # 4 identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.926 | 0 |
-| 3047316 | Mycobacterium sp # 3 identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.925 | 0 |
-| 3013978 | Campylobacter sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.924 | 670,600 |
-| 3024901 | Mycobacterium sp identified in Bronchial specimen by Organism specific culture | LOINC | TRUE |  | 0.923 | 51,520 |
-| 3038177 | Helicobacter pylori Ab [Presence] in Serum | LOINC | TRUE |  | 0.922 | 349,210 |
-| 21492861 | Helicobacter pylori Ag [Presence] in Stool by Rapid immunoassay | LOINC | TRUE |  | 0.921 | 1,420 |
-| 42870368 | Campylobacter sp DNA.diarrheagenic [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.920 | 88,320 |
-| 3027544 | Mycobacterium sp identified in Sputum by Organism specific culture | LOINC | TRUE |  | 0.915 | 513,680 |
-| 3016649 | Mycobacterium sp identified in Tissue by Organism specific culture | LOINC | TRUE |  | 0.914 | 12,170 |
-| 3040454 | Campylobacter sp IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.911 | 0 |
-| 3021457 | Helicobacter pylori Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.910 | 27,120 |
-| 3010921 | Helicobacter pylori IgM Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.909 | 16,270 |
-| 3036814 | Helicobacter pylori [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.909 | 22,400 |
-| 1617249 | Fungus and Mycobacterium sp identified in Blood by Organism specific culture | LOINC | TRUE |  | 0.909 | 0 |
-| 3042631 | Mycobacterium sp identified in Specimen | LOINC | TRUE |  | 0.907 | 2,450 |
-| 1988374 | Campylobacter sp Ab panel - Serum | LOINC | TRUE |  | 0.907 | 0 |
-| 3966289 | Campylobacter jejuni DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.906 | 0 |
-| 3037650 | Campylobacter sp IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.904 | 0 |
-| 646872 | Helicobacter pylori IgA Ab [Measurement] in Serum | LOINC | FALSE |  | 0.901 | 0 |
-| 1092255 | Campylobacter sp DNA [Identifier] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.901 | 0 |
-| 40761882 | Campylobacter jejuni IgM Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.900 | 0 |
-| 3008258 | Mycobacterium sp identified in Body fluid by Organism specific culture | LOINC | TRUE |  | 0.900 | 11,000 |
-| 3965358 | Campylobacter coli DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.899 | 0 |
-| 40761883 | Campylobacter jejuni IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.897 | 0 |
-| 1175890 | Mycobacterium preliminary growth [Presence] in Sputum by Organism specific culture | LOINC | TRUE |  | 0.897 | 0 |
-| 3007161 | Mycobacterium sp identified in Bone marrow by Organism specific culture | LOINC | TRUE |  | 0.896 | 0 |
-| 649355 | Helicobacter pylori IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.895 | 0 |
-| 3041465 | Campylobacter sp IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.894 | 0 |
-| 3043654 | Campylobacter sp IgA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.891 | 0 |
-| 3966224 | Campylobacter upsaliensis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.889 | 0 |
-| 3027696 | Helicobacter pylori Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.887 | 0 |
-| 37158668 | Presence of Helicobacter pylori in stool | SNOMED | TRUE |  | 0.884 | 0 |
-| 645126 | Helicobacter pylori Ab [Measurement] in Serum | LOINC | FALSE |  | 0.883 | 0 |
-| 3047331 | Helicobacter pylori [Presence] in Gastric fluid by Organism specific culture | LOINC | TRUE |  | 0.883 | 0 |
-| 3006750 | Campylobacter jejuni Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.882 | 0 |
-| 3038846 | Helicobacter pylori IgA Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.881 | 0 |
-| 3004178 | Mycobacterium sp identified in Urine by Organism specific culture | LOINC | TRUE |  | 0.881 | 4,180 |
-| 3015241 | Mycobacterium sp identified in Aspirate by Organism specific culture | LOINC | TRUE |  | 0.881 | 4,080 |
-| 648272 | Helicobacter pylori Ag [Measurement] in Stool | LOINC | FALSE |  | 0.879 | 0 |
-| 3005425 | Helicobacter pylori Ab [Units/volume] in Serum by Immunofluorescence | LOINC | TRUE | 10*3.[arb'U]/L | 0.879 | 0 |
-| 37172206 | Campylobacter jejuni IgG antibody titre in serum | SNOMED | TRUE |  | 0.876 | 0 |
-| 1616367 | Campylobacter coli+jejuni+upsaliensis DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.876 | 0 |
-| 1988597 | Helicobacter pylori Ab panel - Serum | LOINC | TRUE |  | 0.874 | 0 |
-| 648468 | Mycobacterium preliminary growth [Presence] in Specimen by Organism specific culture | LOINC | FALSE |  | 0.872 | 0 |
-| 3013058 | Helicobacter pylori IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.870 | 135,490 |
-| 36304847 | Helicobacter pylori [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.869 | 0 |
-| 3016966 | Campylobacter fetus Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.861 | 0 |
-| 3026193 | Helicobacter pylori Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.859 | 4,800 |
-| 3012568 | Campylobacter sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.853 | 3,440 |
-| 1259757 | Campylobacter and Salmonella and Shigella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.850 | 0 |
-| 3028450 | Bacillus anthracis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.848 | 0 |
-| 42870575 | Campylobacter fetus Ab [Presence] in Serum | LOINC | TRUE |  | 0.847 | 0 |
-| 43054991 | Microscopic observation [Presence] in Specimen by Acid fast stain | LOINC | TRUE |  | 0.846 | 39,460 |
-| 1091758 | Aeromonas sp [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.846 | 0 |
-| 3035587 | Mycobacterium avium ss paratuberculosis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.845 | 0 |
-| 3013566 | Clostridioides difficile [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.845 | 60,350 |
-| 3022474 | Helicobacter pylori IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.844 | 9,400 |
-| 3035653 | Mycoplasma pneumoniae [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.844 | 9,960 |
-| 3011945 | Helicobacter pylori IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.842 | 4,720 |
-| 3013430 | Campylobacter sp identified in Body fluid by Organism specific culture | LOINC | TRUE |  | 0.841 | 0 |
-| 3028499 | Campylobacter fetus Ag [Presence] in Specimen | LOINC | TRUE |  | 0.840 | 1,150 |
-| 40763578 | Helicobacter pylori IgG Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.835 | 0 |
-| 1175949 | Helicobacter pylori DNA [Presence] in Stool by NAA with probe detection | LOINC | TRUE |  | 0.835 | 0 |
-| 1761890 | Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.834 | 0 |
-| 1175779 | Mycobacterium preliminary growth [Presence] in Tissue by Organism specific culture | LOINC | TRUE |  | 0.830 | 0 |
-| 42870574 | Campylobacter jejuni Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.824 | 0 |
-| 3053301 | Helicobacter pylori DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.818 | 6,860 |
-| 37021489 | Mycobacterium preliminary growth [Presence] in Body fluid by Organism specific culture | LOINC | TRUE |  | 0.817 | 0 |
-| 3043367 | Bordetella pertussis [Presence] in Sputum by Organism specific culture | LOINC | TRUE |  | 0.816 | 0 |
-| 3016829 | Helicobacter pylori [Quantitative] in Stomach by urea breath test | LOINC | TRUE |  | 0.813 | 1,260 |
-| 3024329 | Campylobacter sp rRNA [Presence] in Specimen by Probe | LOINC | TRUE |  | 0.812 | 0 |
-| 1246418 | Detection of Helicobacter pylori antigen in stool | SNOMED | TRUE |  | 0.809 | 0 |
-| 646264 | Mycobacterium preliminary growth [Presence] in Pleural fluid by Organism specific culture | LOINC | FALSE |  | 0.808 | 0 |
-| 3034361 | Cryptosporidium sp [Presence] in Specimen by Acid fast stain | LOINC | TRUE |  | 0.805 | 0 |
-| 3041463 | Helicobacter pylori IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.799 | 0 |
-| 3011878 | Mycoplasma sp+Ureaplasma sp [Presence] in Tissue by Organism specific culture | LOINC | TRUE |  | 0.794 | 0 |
-| 3018182 | Toxoplasma gondii [Presence] in Tissue by Organism specific culture | LOINC | TRUE |  | 0.793 | 0 |
-| 3018239 | Cytomegalovirus [Presence] in Tissue by Organism specific culture | LOINC | TRUE |  | 0.792 | 0 |
-| 4057320 | Helicobacter detected by breath test | SNOMED | TRUE |  | 0.792 | 0 |
-| 3011588 | Microscopic observation [Identifier] in Sputum by Acid fast stain | LOINC | TRUE |  | 0.792 | 417,360 |
-| 36660725 | Microscopic observation [Presence] in Sputum by Acid fast stain --3rd specimen | LOINC | TRUE |  | 0.788 | 0 |
-| 3015729 | Leptospira sp [Presence] in Tissue by Organism specific culture | LOINC | TRUE |  | 0.786 | 0 |
-| 36304271 | Microscopic observation [Presence] in Lower respiratory specimen by Acid fast stain.Kinyoun | LOINC | TRUE |  | 0.781 | 0 |
-| 36303760 | Microscopic observation [Presence] in Pleural fluid by Acid fast stain | LOINC | TRUE |  | 0.780 | 0 |
-| 3032502 | Helicobacter pylori Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.780 | 1,880 |
-| 40484957 | Helicobacter pylori isolated in gastric fluid by organism specific culture | SNOMED | TRUE |  | 0.779 | 0 |
-| 3005910 | Mycobacterium avium ss paratuberculosis [Presence] in Stool by Acid fast stain.Ziehl-Neelsen | LOINC | TRUE |  | 0.777 | 0 |
-| 36659990 | Microscopic observation [Presence] in Sputum by Acid fast stain --2nd specimen | LOINC | TRUE |  | 0.776 | 0 |
-| 3000450 | Mycobacterium avium ss paratuberculosis [Presence] in Tissue by Acid fast stain.Ziehl-Neelsen | LOINC | TRUE |  | 0.774 | 0 |
-| 443363 | Acid-fast bacilli in sputum | SNOMED | TRUE |  | 0.771 | 0 |
-| 36304858 | Microscopic observation [Presence] in Isolate by Acid fast stain | LOINC | TRUE |  | 0.770 | 0 |
-| 3027744 | Microscopic observation [Identifier] in Specimen by Acid fast stain | LOINC | TRUE |  | 0.767 | 123,230 |
-| 4145898 | Helicobacter pylori breath test finding | SNOMED | TRUE |  | 0.766 | 0 |
-| 3035662 | Isoniazid [Susceptibility] | LOINC | TRUE |  | 0.750 | 0 |
-| 4064762 | Helicobacter pylori breath test | SNOMED | TRUE |  | 0.748 | 23,830 |
-| 3003862 | Trimethoprim+Sulfamethoxazole [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.745 | 0 |
-| 3007039 | Tobramycin [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.744 | 0 |
-| 37392839 | Helicobacter breath test | SNOMED | TRUE |  | 0.736 | 7,290 |
-| 44790227 | Urea breath test | SNOMED | TRUE |  | 0.735 | 26,420 |
-| 3010213 | Para aminosalicylate [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.735 | 0 |
-| 3022242 | Isoniazid [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.735 | 3,840 |
-| 3015950 | Clofazimine [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.733 | 0 |
-| 3009916 | Ampicillin+Sulbactam [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.731 | 0 |
-| 1989363 | Rifapentine [Susceptibility] | LOINC | TRUE |  | 0.730 | 0 |
-| 3029356 | Cefotaxime [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.730 | 0 |
-| 3011071 | Ethambutol [Susceptibility] by Method for Slow-growing mycobacteria | LOINC | TRUE |  | 0.727 | 3,840 |
-| 44790165 | C14 urea helicobacter pylori breath test | SNOMED | TRUE |  | 0.701 | 0 |
+| 3023143 | Ciprofloxacin [Susceptibility] | LOINC | TRUE |  | 1.000 | 1,740,340 |
+| 3021440 | Promyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 7,261,480 |
+| 21493451 | Spirometry panel | LOINC | TRUE |  | 1.000 | 0 |
+| 3033319 | Streptococcus pyogenes Ag [Presence] in Throat | LOINC | TRUE |  | 1.000 | 993,040 |
+| 21491660 | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay | LOINC | TRUE |  | 1.000 | 174,950 |
+| 3024135 | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 1.000 | 60,470 |
+| 3023316 | Promyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.943 | 7,400 |
+| 3011587 | Promyelocytes/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.938 | 888,630 |
+| 3008607 | Semen analysis panel | LOINC | TRUE |  | 0.933 | 6,430 |
+| 3040897 | Promyelocytes/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.907 | 62,580 |
+| 40758897 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.905 | 19,000 |
+| 3022907 | Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.905 | 88,920 |
+| 3024740 | Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.903 | 1,086,600 |
+| 40758898 | Direct antiglobulin test.IgM specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.894 | 0 |
+| 3006770 | Pefloxacin [Susceptibility] | LOINC | TRUE |  | 0.893 | 0 |
+| 3023921 | Ofloxacin [Susceptibility] | LOINC | TRUE |  | 0.891 | 66,940 |
+| 3023581 | Promyelocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.890 | 11,410 |
+| 3008051 | Streptococcus pyogenes Ag [Presence] in Specimen | LOINC | TRUE |  | 0.890 | 33,370 |
+| 3014536 | Streptococcus agalactiae Ag [Presence] in Throat | LOINC | TRUE |  | 0.890 | 4,300 |
+| 3017364 | Streptococcus pyogenes Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.886 | 4,280 |
+| 1988906 | Fluoroquinolone [Susceptibility] | LOINC | TRUE |  | 0.886 | 0 |
+| 40758896 | Direct antiglobulin test.IgA specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.883 | 2,180 |
+| 3017181 | Myelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.883 | 7,261,480 |
+| 3029581 | Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.880 | 928,130 |
+| 3047233 | Neisseria sp identified in Throat by Organism specific culture | LOINC | TRUE |  | 0.880 | 0 |
+| 647010 | Streptococcus pyogenes Ag [Measurement] in Throat | LOINC | FALSE |  | 0.878 | 0 |
+| 3010475 | Direct antiglobulin test.complement specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.877 | 21,140 |
+| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.875 | 3,361,380 |
+| 3033320 | Enrofloxacin [Susceptibility] | LOINC | TRUE |  | 0.871 | 0 |
+| 3017906 | Streptococcus pyogenes Ag [Presence] in Specimen by Immunoassay | LOINC | TRUE |  | 0.871 | 5,070 |
+| 3002179 | Metamyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.869 | 8,706,620 |
+| 3010629 | Chlamydia sp identified in Throat by Organism specific culture | LOINC | TRUE |  | 0.868 | 0 |
+| 3014695 | Myeloblasts/Leukocytes in Blood | LOINC | TRUE | % | 0.867 | 0 |
+| 3036234 | Promyelocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.866 | 0 |
+| 3053028 | Streptococcus sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.866 | 5,980 |
+| 3006899 | Norfloxacin [Susceptibility] | LOINC | TRUE |  | 0.863 | 76,070 |
+| 37020272 | Bordetella sp identified in Throat by Organism specific culture | LOINC | TRUE |  | 0.862 | 0 |
+| 40762049 | Direct antiglobulin test.complement C3b+C4d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.862 | 6,500 |
+| 40758895 | Direct antiglobulin test.complement C3d specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.860 | 2,280 |
+| 3018121 | Streptococcus pyogenes Ag [Presence] in Serum | LOINC | TRUE |  | 0.858 | 0 |
+| 3036628 | Sparfloxacin [Susceptibility] | LOINC | TRUE |  | 0.858 | 0 |
+| 3009401 | levoFLOXacin [Susceptibility] | LOINC | TRUE |  | 0.857 | 1,671,670 |
+| 3037474 | Gatifloxacin [Susceptibility] | LOINC | TRUE |  | 0.855 | 5,200 |
+| 3019095 | Fleroxacin [Susceptibility] | LOINC | TRUE |  | 0.854 | 0 |
+| 1175791 | Direct antiglobulin test.IgG specific reagent [Presence] on Red Blood Cells --after transfusion reaction | LOINC | TRUE |  | 0.852 | 0 |
+| 40759592 | Direct antiglobulin test.complement C3c specific reagent [Presence] on Red Blood Cells | LOINC | TRUE |  | 0.851 | 0 |
+| 3013103 | Diphtheria identified in Throat by Organism specific culture | LOINC | TRUE |  | 0.851 | 0 |
+| 40757362 | Semen analysis fertility panel | LOINC | TRUE |  | 0.847 | 3,960 |
+| 3024936 | Metamyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.842 | 1,470 |
+| 3036007 | Streptococcus agalactiae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.842 | 41,320 |
+| 37173321 | Properdin mass concentration in serum | SNOMED | TRUE |  | 0.841 | 0 |
+| 3042975 | Streptococcus sp identified in Isolate by Organism specific culture | LOINC | TRUE |  | 0.835 | 3,100 |
+| 3012475 | Bacteria identified in Throat by Culture | LOINC | TRUE |  | 0.833 | 765,930 |
+| 3035799 | Herpes simplex virus identified in Throat by Organism specific culture | LOINC | TRUE |  | 0.833 | 0 |
+| 3002949 | Streptococcus pyogenes Ag [Presence] in Serum by Agglutination | LOINC | TRUE |  | 0.829 | 0 |
+| 3005214 | Streptococcus.beta-hemolytic [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.827 | 5,460 |
+| 3038101 | Streptococcus agalactiae Ag [Presence] in Throat by Immunofluorescence | LOINC | TRUE |  | 0.823 | 1,560 |
+| 40763543 | Streptococcus pyogenes DNA [Presence] in Throat by NAA with probe detection | LOINC | TRUE |  | 0.812 | 1,129,550 |
+| 3964796 | Streptococcus pyogenes DNA [Presence] in Throat by NAA with non-probe detection | LOINC | TRUE |  | 0.811 | 0 |
+| 3016782 | Immunoelectrophoresis panel - Serum | LOINC | TRUE |  | 0.810 | 76,720 |
+| 4106543 | Complete semen analysis | SNOMED | TRUE |  | 0.810 | 652,380 |
+| 4040728 | Semen analysis | SNOMED | TRUE |  | 0.807 | 7,670 |
+| 1091594 | Streptococcus.beta-hemolytic [Presence] in Specimen | LOINC | TRUE |  | 0.799 | 0 |
+| 1175857 | Donor blood study | LOINC | TRUE |  | 0.790 | 0 |
+| 3043277 | Bacterial Ag panel - Serum | LOINC | TRUE |  | 0.787 | 0 |
+| 3049683 | HLA Ab panel - Serum | LOINC | TRUE |  | 0.787 | 18,220 |
+| 3964861 | Semen and urine analysis fertility panel - Specimen | LOINC | TRUE |  | 0.781 | 0 |
+| 3022562 | Streptococcus pyogenes [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.780 | 96,860 |
+| 21492304 | Cold agglutinin panel - Serum | LOINC | TRUE |  | 0.778 | 0 |
+| 3011263 | Bordetella pertussis [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.776 | 0 |
+| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 0.770 | 0 |
+| 36305005 | Neisseria meningitidis [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.766 | 0 |
+| 3047566 | Complement C4b binding protein actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.766 | 0 |
+| 3965382 | Torch Ab.IgG panel - Serum | LOINC | TRUE |  | 0.765 | 0 |
+| 3026966 | Neisseria gonorrhoeae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.764 | 4,500 |
+| 44786689 | Arbovirus IgM panel - Serum | LOINC | TRUE |  | 0.764 | 0 |
+| 36660697 | Celiac disease serology panel - Serum | LOINC | TRUE |  | 0.758 | 0 |
+| 3037047 | Pigeon antibody panel - Serum | LOINC | TRUE |  | 0.757 | 0 |
+| 3012487 | Cardiolipin IgG and IgM panel - Serum | LOINC | TRUE |  | 0.756 | 11,570 |
+| 3011482 | Spermatozoa motility and count panel | LOINC | TRUE |  | 0.753 | 6,330 |
+| 3030970 | Complement C1s actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.753 | 0 |
+| 40758532 | Asthma tracking panel | LOINC | TRUE |  | 0.753 | 0 |
+| 21494996 | Respiratory assessment panel | LOINC | TRUE |  | 0.751 | 0 |
+| 3031850 | Echovirus Ab panel - Serum | LOINC | TRUE |  | 0.750 | 0 |
+| 3030682 | Semen analysis post vasectomy panel | LOINC | TRUE |  | 0.745 | 1,660 |
+| 3049801 | Complement C1 esterase inhibitor actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.733 | 6,300 |
+| 3040880 | Ceruloplasmin actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.731 | 0 |
+| 3049875 | Spermatozoa morphology panel | LOINC | TRUE |  | 0.730 | 0 |
+| 3000492 | Spirometry study | LOINC | TRUE |  | 0.727 | 0 |
+| 4211232 | Semen analysis, motility and count | SNOMED | TRUE |  | 0.720 | 113,630 |
+| 3044000 | Complement C1r actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.718 | 0 |
+| 21494998 | Respiratory assessment [Interpretation] | LOINC | TRUE |  | 0.717 | 0 |
+| 4294874 | FEV1 after bronchodilation | SNOMED | TRUE |  | 0.710 | 46,980 |
+| 4043595 | Semen examination - general | SNOMED | TRUE |  | 0.709 | 232,050 |
+| 21493223 | Uroflowmetry panel | LOINC | TRUE |  | 0.708 | 0 |
+| 3020287 | Protein C actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.707 | 80,090 |
+| 3023550 | FEV1 --post bronchodilation | LOINC | TRUE |  | 0.704 | 163,210 |
+| 3033688 | Peak flow meter device panel | LOINC | TRUE |  | 0.703 | 0 |
+| 738874 | Bronchodilatation test | OMOP Extension | TRUE |  | 0.702 | 0 |
+| 3022830 | FEV1 Predicted --post bronchodilation | LOINC | TRUE |  | 0.701 | 8,650 |
+| 42868459 | FEV1/FVC --post bronchodilation | LOINC | TRUE |  | 0.698 | 148,800 |
+| 3005025 | FEV1 --pre bronchodilation | LOINC | TRUE |  | 0.696 | 646,720 |
+| 3031800 | Alpha 1 antitrypsin actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.695 | 0 |
+| 3019601 | Blood group antibody investigation [Interpretation] in Plasma or RBC | LOINC | TRUE |  | 0.694 | 33,330 |
+| 3037384 | Protein C actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.693 | 29,520 |
+| 36031657 | Pulmonary vasodilator test panel | LOINC | TRUE |  | 0.691 | 0 |
+| 3019831 | Blood group antibody investigation [Interpretation] in Plasma or RBC by Senior review | LOINC | TRUE |  | 0.690 | 3,870 |
+| 3036669 | Protein S actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | % | 0.689 | 118,250 |
+| 4152369 | Hematology interpretation | SNOMED | TRUE |  | 0.675 | 0 |
+| 4158471 | Respiratory function interpretation | SNOMED | TRUE |  | 0.674 | 0 |
+| 1002224 | Polysomnography panel | LOINC | TRUE |  | 0.670 | 0 |
+| 3047312 | Blood group Ag [Interpretation] on Red Blood Cells from Blood product unit | LOINC | TRUE |  | 0.669 | 1,620 |
+| 3034937 | Oxygen saturation device panel | LOINC | TRUE |  | 0.665 | 0 |
+| 3047126 | Platelet crossmatch [Interpretation] | LOINC | TRUE |  | 0.657 | 0 |
+| 3008111 | Hemolytic disease of newborn screen [Interpretation] in Blood | LOINC | TRUE |  | 0.651 | 0 |
+| 4101778 | Blood transfusion test | SNOMED | TRUE |  | 0.649 | 0 |
+| 42528786 | Vital capacity [Volume] Respiratory system by Spirometry --post bronchodilation | LOINC | TRUE |  | 0.649 | 0 |
+| 3004592 | Major crossmatch [Interpretation] | LOINC | TRUE |  | 0.648 | 824,550 |
+| 3034112 | Fetal cell screen [Interpretation] in Blood | LOINC | TRUE |  | 0.646 | 13,630 |
+| 3036884 | Blood group antibody screen.autologous [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.644 | 2,300 |
+| 42528785 | Vital capacity [Volume] Respiratory system by Spirometry --pre bronchodilation | LOINC | TRUE |  | 0.642 | 0 |
+| 4219447 | Culture of blood bank product | SNOMED | TRUE |  | 0.635 | 0 |
+| 4101773 | Blood cell analysis | SNOMED | TRUE |  | 0.633 | 0 |
+| 3004625 | Vital capacity [Volume] Respiratory system by Spirometry | LOINC | TRUE |  | 0.627 | 0 |
+| 44783056 | Spirometric lung age | SNOMED | TRUE |  | 0.626 | 0 |
+| 3002777 | Forced vital capacity [Volume] Respiratory system by Spirometry --post bronchodilation | LOINC | TRUE |  | 0.626 | 0 |
+| 44805781 | Haemoglobin separation study | SNOMED | TRUE |  | 0.624 | 0 |
+| 1617281 | Inspiratory capacity by Spirometry --post bronchodilation | LOINC | TRUE |  | 0.618 | 0 |
+| 4132407 | Laboratory test related to immunohematology | SNOMED | TRUE |  | 0.600 | 0 |
+| 44805798 | Red blood cell membrane protein study | SNOMED | TRUE |  | 0.599 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3690 | -mycobacteriumtuberculossis,värjäys |  |  | 551 | 273 | 100% | name | 100 |  |  |  |  |  |  |  |  | Mycobacterium tuberculosis [Presence] in Specimen by Acid fast stain |
-| 3691 | -tbevi |  |  | 4581 | 3302 | 100% | name | 100 |  |  | A[12] | NEG 67% | -Mycobacterium, erikoisviljely |  |  |  | Mycobacterium sp identified in Specimen by Organism specific culture |
-| 3692 | -tbvi |  |  | 27084 | 9562 | 100% | name | 100 |  |  | N[186];A[511] | NEG 6% | -Mycobacterium tuberculosis, viljely |  |  |  | Mycobacterium tuberculosis [Presence] in Specimen by Organism specific culture |
-| 3693 | -tbvr |  |  | 15205 | 5687 | 100% | name | 100 |  |  | N[43] |  | -Mycobacterium tuberculosis, värjäys |  |  |  | Mycobacterium tuberculosis [Presence] in Specimen by Acid fast stain |
-| 3694 | b-tbevi |  |  | 1142 | 725 | 100% | name | 100 |  |  | N[115] | NEG 25% | B -Mycobacterium, erikoisviljely |  | Blood |  | Mycobacterium sp identified in Blood by Organism specific culture |
-| 3695 | campylobacter |  |  | 1334 | 1077 | 100% | name | 100 |  |  | N[423];A[31] | NEG 97% |  |  |  |  | Campylobacter sp [Presence] in Specimen |
-| 3696 | campylobakteerinho |  |  | 579 | 557 | 100% | name | 100 |  |  | A[22] | NEG 91% |  |  |  |  | Campylobacter sp DNA [Presence] in Specimen by NAA with probe detection |
-| 3697 | ex-tbvi |  |  | 8395 | 2069 | 100% | name | 100 |  |  | N[26] | NEG 61% | Ex-Mycobacterium tuberculosis, viljely |  | Expectorate (sputum) |  | Mycobacterium tuberculosis [Presence] in Sputum by Organism specific culture |
-| 3698 | ex-tbvr |  |  | 853 | 265 | 100% | name | 100 |  |  |  |  |  | -Mycobacterium tuberculosis, värjäys | Expectorate (sputum) |  | Mycobacterium tuberculosis [Presence] in Sputum by Acid fast stain |
-| 3699 | f-campvi |  |  | 14685 | 12588 | 100% | name | 100 |  |  | N[447];A[448] | NEG 5% | F -Campylobacter, viljely |  | Feces |  | Campylobacter sp [Presence] in Stool by Organism specific culture |
-| 3700 | f-helicobacterpylori,antigeeni |  |  | 2832 | 2495 | 100% | name | 100 |  |  | N[181];A[180] | POS 8%, NEG 65% |  |  | Feces |  | Helicobacter pylori Ag [Presence] in Stool |
-| 3701 | f-hepyag |  |  | 42181 | 33717 | 100% | name | 100 |  |  | N[7629];A[1857] | POS 10%, NEG 77% | F -Helicobacter pylori, antigeeni |  | Feces |  | Helicobacter pylori Ag [Presence] in Stool |
-| 3702 | helicobacterpylori,antigeeni |  |  | 595 | 495 | 100% | name | 100 |  |  | N[34];A[11] | POS 12%, NEG 65% |  |  |  |  | Helicobacter pylori Ag [Presence] in Specimen |
-| 3703 | mycobakteriumtuberculosis-her |  |  | 873 | 326 | 98% | name | 100 |  |  | N[131] | BELOW 74% |  |  |  |  | Mycobacterium tuberculosis [Susceptibility] in Isolate |
-| 3704 | pt-hepy-r |  |  | 1062 | 964 | 98% | name | 96.14 |  |  | N[32];A[12] | POS 10%, NEG 72% | Pt-Helicobacter pylori, ureakoe |  | Patient | Exercise / functional test | Helicobacter pylori [Presence] in Breath by Urea breath test |
-| 3705 | s-campab |  |  | 1826 | 1651 | 100% | name | 100 |  |  | N[372] |  | S -Campylobacter, vasta-aineet |  | Serum |  | Campylobacter sp Ab in Serum |
-| 3706 | s-campaba |  |  | 1146 | 1078 | 66% | name+values | 94.59 | [410, 500, 590, 670, 770, 900, 1100, 1300, 1900] | AF[0,2000] AM[,2000] | N[345];A[6] | NEG 11%, BELOW 79% | S -Campylobacter, IgA-vasta-aineet |  | Serum |  | Campylobacter sp IgA Ab [Titer] in Serum |
-| 3707 | s-campabg |  |  | 1205 | 1139 | 68% | name | 95.6 |  | AF[0,9000] AM[,9000] | N[339] | POS <1%, NEG 11%, BELOW 81% | S -Campylobacter, IgG-vasta-aineet |  | Serum |  | Campylobacter sp IgG Ab [Titer] in Serum |
-| 3708 | s-campabm | titre | titre | 555 | 518 | 42% | name+unit+values | 0 | [580, 750, 990, 1200, 1500, 1800, 2400, 3000, 4500] | AF[,4000] AM[,4000] | N[8];A[59];H[15] |  | S -Campylobacter, IgM-vasta-aineet |  | Serum |  | Campylobacter sp IgM Ab [Titer] in Serum |
-| 3709 | s-campabm |  |  | 761 | 716 | 58% | name+values | 90.54 | [470, 660, 840, 1100, 1400, 1800, 2100, 2800, 4200] | AF[,4000] AM[,4000] | N[190];H[8] | POS 2%, NEG 11%, BELOW 74% | S -Campylobacter, IgM-vasta-aineet |  | Serum |  | Campylobacter sp IgM Ab [Titer] in Serum |
-| 3710 | s-helicobacterpylori,iggvasta-aineet |  |  | 551 | 539 | 81% | name | 100 |  | AF[0,0.8] AM[,0.8] | N[124];A[10] | NEG 15%, BELOW 39% |  |  | Serum |  | Helicobacter pylori IgG Ab [Units/volume] in Serum |
-| 3711 | s-hepyab |  |  | 9938 | 8292 | 100% | name | 100 |  |  | N[1485] | NEG 3%, BELOW <1% | S -Helicobacter pylori, vasta-aineet |  | Serum |  | Helicobacter pylori Ab in Serum |
-| 3712 | s-hepyaba | u/ml | u/ml | 4518 | 4265 | 43% | name+unit+values | 0 | [0.1, 3.6, 10, 10.5, 11, 12, 13.7, 18, 33.8] | AF[,18] AM[,18] | N[1141];A[437];H[686] |  | S -Helicobacter pylori, IgA-vasta-aineet |  | Serum |  | Helicobacter pylori IgA Ab [Units/volume] in Serum |
-| 3713 | s-hepyaba |  |  | 5906 | 5590 | 56% | name+values | 91.23 | [10.1, 11, 12, 13.4, 16.6, 22, 30, 47, 72] | AF[,10] AM[,10] | N[520];A[214];H[250] | POS 1%, NEG 15%, ABOVE 1%, BELOW 73% | S -Helicobacter pylori, IgA-vasta-aineet |  | Serum |  | Helicobacter pylori IgA Ab [Units/volume] in Serum |
-| 3714 | s-hepyabg | index | index | 1202 | 1087 | 5% | name+unit+values | 16.14 | [0.9, 1.05, 1.3, 1.6, 2.1, 2.8, 4.1, 5.3, 6.94] | AF[0,0.8] AM[0,0.8] | A[439];H[562] |  | S -Helicobacter pylori, IgG-vasta-aineet |  | Serum |  | Helicobacter pylori IgG Ab [Ratio] in Serum |
-| 3715 | s-hepyabg | u/ml | u/ml | 5761 | 5297 | 26% | name+unit+values | 0 | [0.1, 0.1, 0.7, 10, 11, 12.4, 17.6, 56, 168] | AF[,18] AM[,18] | N[1191];A[1435];H[861] |  | S -Helicobacter pylori, IgG-vasta-aineet |  | Serum |  | Helicobacter pylori IgG Ab [Units/volume] in Serum |
-| 3716 | s-hepyabg |  |  | 14646 | 13591 | 67% | name | 100 |  | AF[0,0.8] AM[0,0.8] MF[,10] | N[3456];A[134];H[45] | POS <1%, NEG 29%, ABOVE 2%, BELOW 66% | S -Helicobacter pylori, IgG-vasta-aineet |  | Serum |  | Helicobacter pylori IgG Ab [Units/volume] in Serum |
-| 3717 | tbvi |  |  | 1012 | 545 | 100% | name | 100 |  |  |  |  |  | -Mycobacterium tuberculosis, viljely; Mycobacterium tuberculosis, viljely |  |  | Mycobacterium tuberculosis [Presence] in Specimen by Organism specific culture |
-| 3718 | tbvr |  |  | 863 | 481 | 100% | name | 100 |  |  |  |  |  | -Mycobacterium tuberculosis, värjäys |  |  | Mycobacterium tuberculosis [Presence] in Specimen by Acid fast stain |
-| 3719 | ts-hepyvi |  |  | 1910 | 1811 | 100% | name | 100 |  |  | N[345];A[238] | NEG 2% | Ts-Helicobacter pylori, viljely |  | Tissue |  | Helicobacter pylori [Presence] in Tissue by Organism specific culture |
-| 3720 | u-tbvi |  |  | 582 | 258 | 100% | name | 100 |  |  | N[155] |  |  | -Mycobacterium tuberculosis, viljely; Mycobacterium tuberculosis, viljely | Urine |  | Mycobacterium tuberculosis [Presence] in Urine by Organism specific culture |
+| 3551 | -straag-vt |  |  | 111 | 88 | 100% | name | 100 |  |  |  | POS 32%, NEG 68% |  |  |  |  | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay |
+| 3552 | e-sprcoom |  |  | 118 | 61 | 100% | name | 100 |  |  |  | POS 92% |  |  | Erythrocyte |  | Direct antiglobulin test [Presence] on Red Blood Cells |
+| 3553 | l-prom | % | % | 11801 | 3690 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,0] AM[,0] MF[,0] | N[118];A[1147];H[150] |  |  |  | Leukocyte |  | Promyelocytes/100 leukocytes in Blood |
+| 3554 | p-prop | % | % | 139 | 135 | 93% | name+unit+values | 0 | [85, 93, 98, 103, 111, 118, 125, 138, 151] |  | A[6] |  |  |  | Plasma |  | Properdin actual/normal in Serum or Plasma |
+| 3555 | prom | % | % | 5960 | 2101 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | N[51];A[293] |  |  |  |  |  | Promyelocytes/100 leukocytes in Blood |
+| 3556 | ps-str1vrk |  |  | 166 | 131 | 100% | name | 100 |  |  |  | NEG 41% |  |  | Pharyngeal secretion |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
+| 3557 | ps-stra-ag |  |  | 621 | 413 | 100% | name | 100 |  |  | A[36] | POS 11%, NEG 88% |  |  | Pharyngeal secretion | Antigen | Streptococcus pyogenes Ag [Presence] in Throat |
+| 3558 | ps-stra-o |  |  | 204 | 141 | 100% | name | 100 |  |  |  | POS 15%, NEG 78% |  |  | Pharyngeal secretion | Qualitative test (also semi-quantitative) | Streptococcus pyogenes Ag [Presence] in Throat |
+| 3559 | ps-straagp |  |  | 150 | 133 | 100% | name | 100 |  |  | N[28] | NEG 80% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay |
+| 3560 | ps-stragho |  |  | 583 | 477 | 100% | name | 100 |  |  | A[120] | NEG 79% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 3561 | ps-straohy |  |  | 1140 | 866 | 100% | name | 100 |  |  | A[125] | POS 14%, NEG 85% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 3562 | ps-straolb |  |  | 774 | 588 | 100% | name | 100 |  |  | A[91] | NEG 87% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 3563 | ps-stravt |  |  | 182 | 152 | 100% | name | 100 |  |  |  | NEG 57% |  |  | Pharyngeal secretion |  | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay |
+| 3564 | ps-strcult |  |  | 3207 | 2416 | 100% | name | 100 |  |  |  | POS 26%, NEG 68% |  |  | Pharyngeal secretion |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
+| 3565 | ps-strtunn |  |  | 170 | 138 | 100% | name | 100 |  |  | A[38] | NEG 41% |  |  | Pharyngeal secretion |  | Streptococcus identified in Throat by Organism specific culture |
+| 3566 | pt-sperma |  |  | 160 | 130 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Semen analysis panel - Semen |
+| 3567 | pt-spird-x |  |  | 9267 | 7226 | 100% | name | 100 |  |  | N[695] |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
+| 3568 | pt-spirlau |  |  | 493 | 447 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry [Interpretation] |
+| 3569 | pt-spiro-b |  |  | 103 | 95 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
+| 3570 | pt-spiro-x |  |  | 850 | 781 | 100% | name | 100 |  |  | N[23] |  |  |  | Patient |  | Spirometry panel |
+| 3571 | pt-spirob, |  |  | 746 | 586 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
+| 3572 | pt-spirob,tk |  |  | 986 | 724 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
+| 3573 | pt-spr/thl |  |  | 164 | 119 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry panel |
+| 3574 | s-serol-n |  |  | 190 | 182 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Serology panel - Serum |
+| 3575 | siproflok |  |  | 109 | 66 | 100% | name | 100 |  |  |  |  |  |  |  |  | Ciprofloxacin [Susceptibility] |
+| 3576 | spr-nla |  |  | 225 | 138 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood bank study [Interpretation] |
+| 3577 | sprkiirlis |  |  | 1318 | 714 | 100% | name | 100 |  |  | N[658] |  |  |  |  |  | Blood bank study |
+| 3578 | sprv-helau |  |  | 398 | 333 | 100% | name | 100 |  |  | N[9] |  |  |  |  |  | Blood bank study [Interpretation] |
+| 3579 | sprv-laus |  |  | 5452 | 3421 | 100% | name | 100 |  |  | N[650] |  |  |  |  |  | Blood bank study [Interpretation] |
+| 3580 | sprv-lelau |  |  | 7672 | 1743 | 100% | name | 100 |  |  | N[2496] |  |  |  |  |  | Blood bank study [Interpretation] |
+| 3581 | sprv-neula |  |  | 794 | 492 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood bank study [Interpretation] |
+| 3582 | sprvlaus |  |  | 226 | 156 | 100% | name | 100 |  |  |  |  |  |  |  |  | Blood bank study [Interpretation] |
+| 3583 | straag-vt |  |  | 212 | 184 | 100% | name | 100 |  |  |  | NEG 87% |  |  |  |  | Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay |
+| 3584 | strep-a |  |  | 1498 | 1068 | 100% | name | 100 |  |  |  | POS 13%, NEG 84% |  |  |  |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 3585 | strepa |  |  | 406 | 291 | 100% | name | 100 |  |  | N[167] | POS 8%, NEG 49% |  |  |  |  | Streptococcus pyogenes Ag [Presence] in Throat |
+| 3586 | strvi1.vrk |  |  | 508 | 312 | 100% | name | 100 |  |  |  | POS 7%, NEG 59% |  |  |  |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
+| 3587 | strvi1vrk |  |  | 1079 | 921 | 100% | name | 100 |  |  |  | NEG 82% |  |  |  |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
+| 3588 | strvi2.vrk |  |  | 490 | 307 | 100% | name | 100 |  |  |  | POS 4%, NEG 64% |  |  |  |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
+| 3589 | strvi2vrk |  |  | 977 | 840 | 100% | name | 100 |  |  |  | NEG 87% |  |  |  |  | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
 

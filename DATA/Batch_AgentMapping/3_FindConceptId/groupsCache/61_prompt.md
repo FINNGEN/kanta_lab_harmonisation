@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,243 +142,193 @@ Here is group 61.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3009008 | Bacteria identified in Burn by Culture | LOINC | TRUE |  | 1.000 | 0 |
-| 3023419 | Bacteria identified in Sputum by Culture | LOINC | TRUE |  | 1.000 | 992,120 |
-| 3004809 | Band form neutrophils/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 19,107,730 |
-| 3021447 | Carbon dioxide [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 1.000 | 1,584,440 |
-| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 6,720,790 |
-| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 1.000 | 1,537,530 |
-| 3004716 | Salmonella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 1.000 | 0 |
-| 1761890 | Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 1.000 | 0 |
-| 3024740 | Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 1.000 | 1,086,600 |
-| 3024135 | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 1.000 | 60,470 |
-| 3008486 | Thyroxine (T4) free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 1.000 | 1,747,240 |
-| 36032269 | Testosterone Free [Moles/volume] in Serum or Plasma by calculation | LOINC | TRUE | pmol/L | 0.983 | 3,660 |
-| 4087260 | Peak expiratory flow rate | SNOMED | TRUE |  | 0.951 | 1,465,220 |
-| 3035839 | Band form neutrophils/Leukocytes in Blood by Automated count | LOINC | TRUE | % | 0.951 | 325,230 |
-| 3008598 | Thyroxine (T4) free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.949 | 29,415,200 |
-| 3014620 | Thyroxine (T4) [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.948 | 16,320 |
-| 3025099 | Bacteria identified in Sputum by Respiratory culture | LOINC | TRUE |  | 0.945 | 835,070 |
-| 3023601 | Vancomycin resistant enterococcus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.943 | 68,020 |
-| 3042645 | Salmonella and Shigella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.937 | 547,870 |
-| 3017161 | Band form neutrophils/Leukocytes in Body fluid | LOINC | TRUE | % | 0.935 | 614,200 |
-| 42529232 | Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | pmol/L | 0.934 | 0 |
-| 36304115 | Bacteria identified in Burn by Aerobe culture | LOINC | TRUE |  | 0.933 | 0 |
-| 36659777 | Mycobacterial stain and culture panel - Specimen | LOINC | TRUE |  | 0.932 | 0 |
-| 46235783 | Chloride [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.931 | 1,125,480 |
-| 3007591 | Band form neutrophils/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.930 | 6,906,650 |
-| 3025073 | Bacteria # 2 identified in Burn by Culture | LOINC | TRUE |  | 0.930 | 0 |
-| 3024522 | Salmonella sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.929 | 0 |
-| 3039355 | Methicillin resistant Staphylococcus aureus [Presence] in Nose by Organism specific culture | LOINC | TRUE |  | 0.928 | 44,330 |
-| 3966536 | Testosterone Free [Mass/volume] in Serum or Plasma by Calculation | LOINC | TRUE | ng/L | 0.922 | 0 |
-| 3021513 | Carbon dioxide [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.921 | 278,560 |
-| 3025233 | Bacteria identified in Sputum by Aerobe culture | LOINC | TRUE |  | 0.921 | 29,730 |
-| 3025913 | Bacteria # 3 identified in Burn by Culture | LOINC | TRUE |  | 0.919 | 0 |
-| 1616989 | Carbon dioxide [Partial pressure] in Central venous blood | LOINC | TRUE | mm[Hg] | 0.918 | 0 |
-| 1259611 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen | LOINC | TRUE |  | 0.917 | 0 |
-| 3012147 | Bacteria # 4 identified in Burn by Culture | LOINC | TRUE |  | 0.916 | 0 |
-| 36304976 | Bacteria identified in Burn by Anaerobe culture | LOINC | TRUE |  | 0.915 | 0 |
-| 3006293 | Bacteria # 5 identified in Burn by Culture | LOINC | TRUE |  | 0.914 | 0 |
-| 3050388 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.910 | 1,001,130 |
-| 3022042 | Bacteria # 6 identified in Burn by Culture | LOINC | TRUE |  | 0.907 | 0 |
-| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.905 | 534,400 |
-| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.903 | 4,788,950 |
-| 3019902 | Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.900 | 5,977,360 |
-| 3026989 | Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.900 | 153,240 |
-| 1091594 | Streptococcus.beta-hemolytic [Presence] in Specimen | LOINC | TRUE |  | 0.899 | 0 |
-| 1761558 | Vancomycin resistant enterococcus [Identifier] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.899 | 0 |
-| 4106714 | Peak expiratory flow measurement | SNOMED | TRUE |  | 0.898 | 3,370,090 |
-| 3005214 | Streptococcus.beta-hemolytic [Presence] in Genital specimen by Organism specific culture | LOINC | TRUE |  | 0.897 | 5,460 |
-| 1092311 | SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen | LOINC | TRUE |  | 0.896 | 0 |
-| 40762244 | Vancomycin resistant enterococcus [Presence] in Urine by Organism specific culture | LOINC | TRUE |  | 0.896 | 0 |
-| 646156 | Thyroxine (T4) free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.895 | 0 |
-| 42528656 | Mycobacterium bovis tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 1 | 0.894 | 0 |
-| 42529524 | Mycobacterium avium tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 1 | 0.894 | 0 |
-| 1259757 | Campylobacter and Salmonella and Shigella sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.894 | 0 |
-| 3007696 | Carbon dioxide [Partial pressure] in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.893 | 149,390 |
-| 36304997 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.893 | 66,300 |
-| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.891 | 78,560 |
-| 3013194 | Chloride [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.889 | 350,670 |
-| 3023024 | Carbon dioxide [Partial pressure] in Capillary blood | LOINC | TRUE | mm[Hg] | 0.889 | 1,363,370 |
-| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.888 | 0 |
-| 1259916 | Salmonella and Shigella and Campylobacter and E. coli sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.888 | 0 |
-| 3018199 | Band form neutrophils [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.888 | 5,898,250 |
-| 3014576 | Chloride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.888 | 394,272,380 |
-| 3048446 | Mycobacterium tuberculosis tuberculin stimulated gamma interferon/Mitogen stimulated gamma interferon [Units/volume] in Control Blood | LOINC | TRUE | 10*3.[iU]/L | 0.887 | 686,690 |
-| 42868691 | Thyroxine (T4) free [Moles/volume] in Serum or Plasma by Dialysis | LOINC | TRUE | pmol/L | 0.887 | 0 |
-| 3032530 | Salmonella and Shigella sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.886 | 0 |
-| 3013290 | Carbon dioxide [Partial pressure] in Blood | LOINC | TRUE | mm[Hg] | 0.885 | 14,704,950 |
-| 3018301 | Testosterone Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.885 | 32,580 |
-| 40762243 | Vancomycin resistant enterococcus [Presence] in Anal by Organism specific culture | LOINC | TRUE |  | 0.884 | 0 |
-| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.883 | 409,190 |
-| 40761932 | Thyroxine (T4) free [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ng/L | 0.882 | 0 |
-| 3002032 | Base excess in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.882 | 1,178,870 |
-| 42529233 | Thyroxine (T4) free [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ng/L | 0.881 | 502,830 |
-| 42529231 | Thyroxine (T4) [Moles/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | nmol/L | 0.880 | 0 |
-| 1246791 | Identification of bacteria in sputum by culture | SNOMED | TRUE |  | 0.879 | 0 |
-| 1091341 | Vancomycin resistant enterococcus [Presence] in Specimen | LOINC | TRUE |  | 0.878 | 0 |
-| 1092049 | Bacteria identified in Bronchial specimen by Culture | LOINC | TRUE |  | 0.877 | 0 |
-| 3016800 | Salmonella sp identified in Egg by Organism specific culture | LOINC | TRUE |  | 0.876 | 0 |
-| 3042845 | Band form neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.876 | 0 |
-| 3040138 | Bacteria identified in Sputum tracheal aspirate by Culture | LOINC | TRUE |  | 0.875 | 0 |
-| 1617039 | Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.873 | 0 |
-| 3017339 | Salmonella sp identified in Tissue by Organism specific culture | LOINC | TRUE |  | 0.872 | 0 |
-| 3027190 | Salmonella enteritidis [Presence] in Stool by Organism specific culture | LOINC | TRUE |  | 0.872 | 0 |
-| 3027946 | Carbon dioxide [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.871 | 30,284,470 |
-| 3027215 | Base excess standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.869 | 24,690 |
-| 706163 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.868 | 16,821,960 |
-| 3014725 | Band form neutrophils/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.867 | 141,640 |
-| 3018086 | Chloride [Moles/volume] in Red Blood Cells | LOINC | TRUE | mmol/L | 0.865 | 28,740 |
-| 1259619 | Campylobacter and Salmonella and Shigella and Yersinia sp identified in Stool by Organism specific culture | LOINC | TRUE |  | 0.865 | 0 |
-| 43055557 | Base excess.100% oxygenated [Moles/volume] standard in Venous blood by calculation | LOINC | TRUE | mmol/L | 0.864 | 0 |
-| 36661377 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by Sequencing | LOINC | TRUE |  | 0.864 | 101,230 |
-| 3000924 | Streptococcus pyogenes [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.861 | 3,361,380 |
-| 40766800 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.861 | 1,258,310 |
-| 3000448 | Bacteria # 2 identified in Sputum by Aerobe culture | LOINC | TRUE |  | 0.858 | 0 |
-| 3038351 | Mycobacterium bovis tuberculin stimulated gamma interferon-control stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.857 | 0 |
-| 618886 | Peak expiratory flow rate after exercise | SNOMED | TRUE |  | 0.856 | 0 |
-| 42869528 | Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative | LOINC | TRUE |  | 0.856 | 754,360 |
-| 3042274 | Mycobacterium bovis tuberculin stimulated gamma interferon-Mycobacterium avium tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.855 | 0 |
-| 36305335 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.855 | 935,450 |
-| 3033385 | SARS coronavirus [Presence] in Specimen | LOINC | TRUE |  | 0.854 | 15,930 |
-| 36031238 | SARS-CoV-2 (COVID-19) RNA [Presence] in Respiratory system specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.853 | 127,870 |
-| 3004559 | Base deficit in Venous blood | LOINC | TRUE | mmol/L | 0.853 | 232,970 |
-| 4066034 | Peak expiratory pressure | SNOMED | TRUE |  | 0.852 | 0 |
-| 3023764 | Bacteria identified in Specimen by Respiratory culture | LOINC | TRUE |  | 0.852 | 1,460,670 |
-| 3022562 | Streptococcus pyogenes [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.852 | 96,860 |
-| 3002611 | Bacteria # 4 identified in Sputum by Aerobe culture | LOINC | TRUE |  | 0.851 | 0 |
-| 36031213 | SARS-CoV-2 (COVID-19) S gene [Presence] in Respiratory system specimen by Sequencing | LOINC | TRUE |  | 0.850 | 0 |
-| 3020072 | Bacteria # 6 identified in Sputum by Aerobe culture | LOINC | TRUE |  | 0.850 | 0 |
-| 1091122 | Band form neutrophils [Presence] in Blood | LOINC | TRUE |  | 0.850 | 0 |
-| 1989444 | Band form neutrophils/Leukocytes [Pure number fraction] in Blood by Automated count | LOINC | TRUE |  | 0.849 | 0 |
-| 4208965 | Expected peak expiratory flow rate | SNOMED | TRUE |  | 0.848 | 644,840 |
-| 1616406 | Base excess standard in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.848 | 0 |
-| 1091110 | SARS-CoV+SARS-CoV-2 (COVID-19) Ag [Presence] in Specimen | LOINC | TRUE |  | 0.847 | 0 |
-| 36032419 | SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay | LOINC | TRUE |  | 0.847 | 17,080 |
-| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.845 | 3,880,820 |
-| 3009024 | Chloride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.845 | 34,820 |
-| 3007733 | Chloride [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.844 | 1,267,800 |
-| 1092449 | Base excess in Venous cord blood | LOINC | TRUE | mmol/L | 0.844 | 0 |
-| 3022670 | pH of Venous cord blood | LOINC | TRUE | [pH] | 0.841 | 114,270 |
-| 723465 | SARS-CoV-2 (COVID-19) S gene [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.840 | 0 |
-| 21490848 | Carbon dioxide [Partial pressure] in Pulmonary artery | LOINC | TRUE |  | 0.839 | 0 |
-| 3041290 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.839 | 404,140 |
-| 3028450 | Bacillus anthracis [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.838 | 0 |
-| 46236183 | Bacillus cereus [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.837 | 0 |
-| 3036814 | Helicobacter pylori [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.834 | 22,400 |
-| 3003714 | Bacteria identified in Wound by Culture | LOINC | TRUE |  | 0.834 | 1,260,350 |
-| 3036007 | Streptococcus agalactiae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.834 | 41,320 |
-| 36306097 | Fungus identified in Burn by Culture | LOINC | TRUE |  | 0.832 | 0 |
-| 1091581 | Methicillin resistant Staphylococcus aureus [Presence] in Skin by Organism specific culture | LOINC | TRUE |  | 0.831 | 0 |
-| 3025722 | Staphylococcus sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.831 | 5,200 |
-| 3036664 | Testosterone Free [Moles/volume] in Serum or Plasma by Radioimmunoassay (RIA) | LOINC | TRUE | pmol/L | 0.830 | 7,350 |
-| 4090330 | Single peak expiratory flow rate | SNOMED | TRUE |  | 0.830 | 0 |
-| 1633488 | Minimal residual disease | Cancer Modifier | TRUE |  | 0.829 | 0 |
-| 3029742 | Clostridium botulinum [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.827 | 0 |
-| 1616922 | Base excess in Central venous blood by calculation | LOINC | TRUE | mmol/L | 0.825 | 0 |
-| 3016049 | Testosterone Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ng/L | 0.825 | 3,283,860 |
-| 4090327 | Maximum expiratory flow rate | SNOMED | TRUE |  | 0.821 | 0 |
-| 46235760 | Methicillin resistant Staphylococcus aureus [Presence] in Pharynx by Organism specific culture | LOINC | TRUE |  | 0.819 | 0 |
-| 4193576 | Peak expiratory flow rate after bronchodilation | SNOMED | TRUE |  | 0.814 | 163,440 |
-| 3023001 | Base excess in Mixed venous blood by calculation | LOINC | TRUE | mmol/L | 0.814 | 275,340 |
-| 44509509 | Measurement of peak expiratory flow rate | OPCS4 | TRUE |  | 0.814 | 0 |
-| 37170198 | Calculated free testosterone molar concentration in serum | SNOMED | TRUE |  | 0.814 | 0 |
-| 44806428 | pH of umbilical cord venous blood | SNOMED | TRUE |  | 0.811 | 0 |
-| 3007435 | Base excess in Venous cord blood by calculation | LOINC | TRUE | mmol/L | 0.811 | 114,250 |
-| 3017446 | Testosterone [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.810 | 67,010 |
-| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 0.806 | 3,403,090 |
-| 4304958 | Vancomycin resistant Enterococcus culture | SNOMED | TRUE |  | 0.803 | 0 |
-| 4328024 | Vancomycin resistant Enterococcus isolated by culture | SNOMED | TRUE |  | 0.802 | 0 |
-| 4193585 | Peak expiratory flow rate before bronchodilation | SNOMED | TRUE |  | 0.800 | 646,890 |
-| 4015191 | Sputum culture for mycobacterium | SNOMED | TRUE |  | 0.796 | 0 |
-| 37208932 | Kt/V (clearance multiplied by time divided by volume) for haemodialysis | SNOMED | TRUE |  | 0.795 | 0 |
-| 3038571 | Testosterone.free+weakly bound [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.794 | 0 |
-| 42868714 | Testosterone Free [Moles/volume] in Serum or Plasma by Detection limit <= 3.47 pmol/L | LOINC | TRUE | pmol/L | 0.793 | 0 |
-| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.791 | 28,990,570 |
-| 3001226 | Respiratory syncytial virus [Presence] in Nose by Organism specific culture | LOINC | TRUE |  | 0.791 | 6,820 |
-| 648106 | Testosterone Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.790 | 0 |
-| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.786 | 682,320 |
-| 3965536 | Acute myeloid leukemia minimal residual disease in Bone marrow by Flow cytometry (FC) Narrative | LOINC | TRUE |  | 0.784 | 0 |
-| 37021170 | Staphylococcus aureus DNA [Presence] in Nose by NAA with probe detection | LOINC | TRUE |  | 0.783 | 3,190 |
-| 3011263 | Bordetella pertussis [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.776 | 0 |
-| 37020002 | Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.775 | 2,250 |
-| 3036000 | Streptococcus agalactiae [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.775 | 196,250 |
-| 37208931 | Kt/V (clearance multiplied by time divided by volume) by combined peritoneal dialysate and urine method | SNOMED | TRUE |  | 0.772 | 0 |
-| 46235561 | Vancomycin resistance vanD gene [Presence] by Molecular method | LOINC | TRUE |  | 0.770 | 0 |
-| 1091253 | Methicillin resistant Staphylococcus aureus [Presence] in Axilla by Organism specific culture | LOINC | TRUE |  | 0.769 | 0 |
-| 1091032 | Multiple myeloma minimal residual disease analysis [Presence] in Bone marrow by NAA with non-probe detection | LOINC | TRUE |  | 0.769 | 0 |
-| 43055052 | Vancomycin resistance vanB gene [Presence] by Molecular method | LOINC | TRUE |  | 0.768 | 1,260 |
-| 4047151 | Beta-hemolytic Streptococcus culture | SNOMED | TRUE |  | 0.767 | 25,440 |
-| 36305005 | Neisseria meningitidis [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.766 | 0 |
-| 649098 | B-ALL minimal residual disease detection in Bone marrow by Flow cytometry (FC) Narrative | LOINC | FALSE |  | 0.766 | 0 |
-| 648479 | CLL minimal residual disease detection in Bone marrow by Flow cytometry (FC) Narrative | LOINC | FALSE |  | 0.766 | 0 |
-| 3026966 | Neisseria gonorrhoeae [Presence] in Throat by Organism specific culture | LOINC | TRUE |  | 0.764 | 4,500 |
-| 3049841 | Bordetella pertussis [Presence] in Nasopharynx by Organism specific culture | LOINC | TRUE |  | 0.762 | 63,730 |
-| 606776 | Finding of venous blood pH | SNOMED | TRUE |  | 0.756 | 0 |
-| 4015189 | Microbial culture of sputum | SNOMED | TRUE |  | 0.753 | 8,660 |
-| 21492788 | Serial sputum smears for diagnosing pulmonary tuberculosis panel - by Acid fast stain | LOINC | TRUE |  | 0.752 | 0 |
-| 645216 | T-ALL minimal residual disease detection in Bone marrow by Flow cytometry (FC) Narrative | LOINC | FALSE |  | 0.752 | 0 |
-| 3965853 | B-Cell lymphoblastic leukemia monitoring minimal residual disease detection in Blood or Marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.748 | 0 |
-| 4264337 | Mycobacteria culture | SNOMED | TRUE |  | 0.743 | 451,430 |
-| 3038999 | pH of Venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.743 | 404,160 |
-| 648549 | B-Cell lymphoblastic leukemia monitoring minimal residual disease detection in Bone marrow by Flow cytometry (FC) Narrative | LOINC | FALSE |  | 0.738 | 0 |
-| 4089853 | kt/V | SNOMED | TRUE |  | 0.733 | 0 |
-| 648844 | B-ALL minimal residual disease detection in Blood by Flow cytometry (FC) Narrative | LOINC | FALSE |  | 0.732 | 0 |
-| 36659890 | Mycobacterial identification panel - Specimen by Molecular genetics method | LOINC | TRUE |  | 0.731 | 0 |
-| 4231942 | Mycobacterium tuberculosis culture | SNOMED | TRUE |  | 0.715 | 78,690 |
-| 4270018 | Mycobacteria microscopy, culture and sensitivities | SNOMED | TRUE |  | 0.714 | 0 |
-| 1175890 | Mycobacterium preliminary growth [Presence] in Sputum by Organism specific culture | LOINC | TRUE |  | 0.713 | 0 |
-| 3027544 | Mycobacterium sp identified in Sputum by Organism specific culture | LOINC | TRUE |  | 0.711 | 513,680 |
-| 3037952 | Mycoplasma sp and Ureaplasma sp panel - Specimen by Organism specific culture | LOINC | TRUE |  | 0.709 | 0 |
-| 4039896 | Sputum smear examination | SNOMED | TRUE |  | 0.706 | 0 |
-| 3030526 | Mycobacterium sp [Presence] in Specimen by Organism specific culture | LOINC | TRUE |  | 0.700 | 162,980 |
-| 44792847 | Tuberculosis culture | SNOMED | TRUE |  | 0.697 | 0 |
-| 3042631 | Mycobacterium sp identified in Specimen | LOINC | TRUE |  | 0.694 | 2,450 |
-| 4092506 | kt/V - log ratio | SNOMED | TRUE |  | 0.689 | 0 |
-| 4090318 | kt/V - iteration | SNOMED | TRUE |  | 0.617 | 0 |
-| 4271754 | Measure of dialysis | SNOMED | TRUE |  | 0.600 | 0 |
-| 4166597 | Renal index | SNOMED | TRUE |  | 0.591 | 0 |
-| 36304044 | Isotopic Tubular extraction rate/1.73 sq M [Volume Rate/Area] in Serum or Blood | LOINC | TRUE | mL/min | 0.591 | 0 |
-| 40757510 | Cystatin C/Creatinine [Ratio] in Urine | LOINC | TRUE | g/mol | 0.584 | 0 |
-| 3022673 | Creatinine [Mass/volume] in Dialysis fluid | LOINC | TRUE | mg/L | 0.584 | 20,650 |
+| 3035995 | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 233,686,740 |
+| 3015916 | Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 103,590 |
+| 4076931 | Amphetamine in urine | SNOMED | TRUE |  | 1.000 | 0 |
+| 3007015 | Cashew nut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 189,160 |
+| 3005136 | Cladosporium herbarum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 508,870 |
+| 3012932 | Hazelnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 174,410 |
+| 3005629 | Inhaled oxygen flow rate | LOINC | TRUE |  | 1.000 | 172,450,490 |
+| 3013603 | Prostate specific Ag [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 64,853,740 |
+| 3006451 | Walnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 384,870 |
+| 3011841 | English Walnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.966 | 2,380 |
+| 40759848 | Cladosporium cladosporioides IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.964 | 0 |
+| 3042514 | Cladosporium sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.963 | 63,620 |
+| 3013004 | Penicillium sp IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.962 | 0 |
+| 3013101 | Penicillium notatum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.962 | 463,240 |
+| 3006832 | Cladosporium herbarum IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.960 | 5,000 |
+| 46235077 | Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.960 | 64,100 |
+| 3024774 | Black Walnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.955 | 5,070 |
+| 3019084 | Cladosporium sphaerospermum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.955 | 13,560 |
+| 3000978 | Cashew nut IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.954 | 0 |
+| 3010054 | Hazelnut Pollen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.954 | 18,760 |
+| 647643 | Cashew nut IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.954 | 0 |
+| 42529189 | Alpha-1-Fetoprotein [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.953 | 0 |
+| 647567 | Cladosporium herbarum IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.952 | 0 |
+| 3025355 | Hazelnut IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.952 | 0 |
+| 645361 | Hazelnut IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.950 | 0 |
+| 3023289 | California Walnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.945 | 11,490 |
+| 3038057 | Cladosporium herbarum IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.945 | 0 |
+| 3026868 | Penicillium brevicompactum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.945 | 0 |
+| 3020833 | Penicillium frequentans IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.945 | 0 |
+| 3012647 | Walnut IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.942 | 0 |
+| 3023355 | Cladosporium herbarum IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.942 | 0 |
+| 3038911 | Alpha-1-fetoprotein.tumor marker [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.939 | 61,060 |
+| 42529229 | Prostate specific Ag [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.934 | 470,000 |
+| 3002131 | Prostate specific Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.933 | 73,930 |
+| 3027505 | Alpha-1-Fetoprotein [Units/volume] in Amniotic fluid | LOINC | TRUE | 10*3.[iU]/L | 0.932 | 0 |
+| 3035400 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.930 | 16,160 |
+| 3009306 | Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.928 | 2,558,300 |
+| 1175777 | Alpha-1-Fetoprotein Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
+| 3025612 | Black Western Walnut IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.926 | 2,330 |
+| 3037249 | Prostate specific Ag [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.925 | 0 |
+| 3052099 | Cashew nut IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.923 | 0 |
+| 3003568 | Cladosporium cladosporioides IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.923 | 0 |
+| 40764010 | Cladosporium herbarum IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.922 | 0 |
+| 3045958 | Alpha-1-Fetoprotein [Units/volume] in Body fluid | LOINC | TRUE | 10*3.[iU]/L | 0.921 | 0 |
+| 3020013 | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.918 | 11,270 |
+| 40765841 | Cashew nut IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.918 | 1,260 |
+| 3001110 | Alkaline phosphatase [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.918 | 1,880,530 |
+| 647626 | Cashew nut IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.917 | 0 |
+| 3041778 | Walnut IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.916 | 0 |
+| 3021607 | Alpha-1-Fetoprotein [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.916 | 0 |
+| 647057 | Hazelnut Pollen IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.916 | 0 |
+| 646486 | English Walnut IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.915 | 0 |
+| 1091049 | Amphetamine [Presence] in Urine | LOINC | TRUE |  | 0.915 | 0 |
+| 3026744 | English Walnut Pollen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.914 | 0 |
+| 3015666 | Penicillium notatum IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.913 | 1,920 |
+| 3007970 | Alkaline phosphatase.bile [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.913 | 0 |
+| 3020233 | Acid phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.913 | 8,620 |
+| 3039998 | Platelet aggregation arachidonate induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.913 | 28,290 |
+| 3041451 | Hazelnut IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.912 | 0 |
+| 40759329 | Cashew nut IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.912 | 0 |
+| 3026187 | Black Walnut Pollen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.912 | 2,460 |
+| 3001467 | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.911 | 17,390 |
+| 40765812 | Hazelnut IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.910 | 0 |
+| 645233 | Penicillium mold IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.910 | 0 |
+| 3041293 | ARIPiprazole [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.908 | 0 |
+| 3002214 | Alkaline phosphatase.renal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.905 | 0 |
+| 648629 | Hazelnut IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.905 | 0 |
+| 1617524 | Alpha-1-Fetoprotein [Units/volume] in Aspirate | LOINC | TRUE | 10*3.[iU]/L | 0.904 | 0 |
+| 3003860 | Alkaline phosphatase.regan [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U | 0.903 | 0 |
+| 3042793 | Prostate specific Ag.protein bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.903 | 35,240 |
+| 42529191 | Alpha-1-Fetoprotein [Units/volume] in Amniotic fluid by Immunoassay | LOINC | TRUE | 10*3.[iU]/L | 0.903 | 0 |
+| 1617143 | Penicillium expansum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.901 | 0 |
+| 36304010 | Dehydroaripiprazole [Mass/volume] in Serum or Plasma by Confirmatory method | LOINC | TRUE | ug/L | 0.900 | 0 |
+| 1617442 | Penicillium digitatum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.900 | 0 |
+| 3021891 | Penicillium roqueforti IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.898 | 0 |
+| 40768453 | Hazelnut native (nCor a) 9 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.898 | 13,850 |
+| 40759404 | Hazelnut IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.896 | 0 |
+| 3025145 | Paecilomyces sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.896 | 0 |
+| 37170763 | Cashew nut specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.894 | 0 |
+| 646862 | Prostate specific Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.894 | 0 |
+| 3005013 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.894 | 1,397,470 |
+| 3042234 | Platelet aggregation ADP induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.893 | 6,530 |
+| 3032915 | Prostate specific Ag [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.892 | 0 |
+| 648501 | Amphetamine [Measurement] in Urine | LOINC | FALSE |  | 0.891 | 0 |
+| 40767662 | Cashew nut recombinant (rAna o) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 0 |
+| 3038011 | Prostate specific Ag [Mass/volume] in Semen | LOINC | TRUE | ug/L | 0.884 | 0 |
+| 3052038 | Prostate specific Ag [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.884 | 385,950 |
+| 42528717 | Cashew nut recombinant (rAna o) 3 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.884 | 9,050 |
+| 3000571 | Amphetamine [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.882 | 1,120,370 |
+| 21491244 | Platelet aggregation adenosine diphosphate+prostaglandin E1 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.880 | 0 |
+| 3027944 | Amphetamines [Presence] in Urine | LOINC | TRUE |  | 0.870 | 9,018,420 |
+| 3007771 | Amphetamines [Presence] in Specimen | LOINC | TRUE |  | 0.866 | 51,190 |
+| 3044552 | Amphetamine+Methamphetamine [Presence] in Urine | LOINC | TRUE |  | 0.864 | 634,720 |
+| 648527 | Amphetamines [Measurement] in Urine | LOINC | FALSE |  | 0.859 | 0 |
+| 42869590 | Oxygen/Gas total [Pure volume fraction] Inhaled gas | LOINC | TRUE |  | 0.854 | 12,950,830 |
+| 44788837 | Urine amphetamine positive | SNOMED | TRUE |  | 0.853 | 0 |
+| 648476 | Amphetamine+Methamphetamine [Measurement] in Urine | LOINC | FALSE |  | 0.851 | 0 |
+| 40759128 | Platelet aggregation arachidonate induced in Blood --500 umol/L | LOINC | TRUE |  | 0.850 | 0 |
+| 4141684 | Delivered oxygen flow rate | SNOMED | TRUE |  | 0.845 | 20,019,860 |
+| 3013990 | Amphetamines [Presence] in Unknown substance | LOINC | TRUE |  | 0.843 | 0 |
+| 4273557 | Amphetamine measurement | SNOMED | TRUE |  | 0.842 | 2,574,380 |
+| 3050758 | Platelet aggregation arachidonate induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.841 | 32,370 |
+| 44816822 | ARIPiprazole [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.837 | 0 |
+| 3052944 | ARIPiprazole [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 0.836 | 0 |
+| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.831 | 0 |
+| 3042111 | Morphology [Interpretation] in Bone marrow Narrative | LOINC | TRUE |  | 0.829 | 1,820 |
+| 1761539 | Cariprazine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.827 | 0 |
+| 3048603 | Platelet aggregation ADP induced [Units/volume] in Platelet rich plasma | LOINC | TRUE | [arb'U] | 0.827 | 33,770 |
+| 21491453 | ARIPiprazole [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.824 | 0 |
+| 3023022 | Amphetaminil [Presence] in Urine | LOINC | TRUE |  | 0.824 | 0 |
+| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.822 | 0 |
+| 3013120 | Amphetamines [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.820 | 44,050 |
+| 3041440 | Amphetamine+Methamphetamine [Presence] in Specimen | LOINC | TRUE |  | 0.819 | 13,700 |
+| 40759134 | Platelet aggregation arachidonate induced ATP secretion in Blood --500 umol/L | LOINC | TRUE |  | 0.818 | 0 |
+| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.815 | 1,655,540 |
+| 3023194 | 9-Hydroxyrisperidone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.814 | 3,560 |
+| 21491241 | Platelet aggregation collagen induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.813 | 0 |
+| 1092039 | Platelet aggregation arachidonate induced in Plasma --1 umol/L | LOINC | TRUE | % | 0.812 | 0 |
+| 1761365 | Brexpiprazole [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.812 | 0 |
+| 21492422 | ARIPiprazole [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.810 | 0 |
+| 3020716 | Inhaled oxygen concentration | LOINC | TRUE |  | 0.808 | 527,455,540 |
+| 40760874 | Microscopic exam [Interpretation] of Bone marrow by Cytology | LOINC | TRUE |  | 0.807 | 2,770 |
+| 646343 | ARIPiprazole [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.806 | 0 |
+| 3021002 | Oxygen [Partial pressure] in Inhaled gas | LOINC | TRUE | mm[Hg] | 0.803 | 0 |
+| 40759126 | Platelet aggregation ADP induced in Blood --5 umol/L | LOINC | TRUE |  | 0.802 | 0 |
+| 3038163 | Amphetamines [Presence] in Meconium | LOINC | TRUE |  | 0.799 | 7,180 |
+| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.795 | 0 |
+| 4015594 | Platelet aggregation with arachidonate test | SNOMED | TRUE |  | 0.792 | 0 |
+| 40759127 | Platelet aggregation ADP induced in Blood --10 umol/L | LOINC | TRUE |  | 0.791 | 3,830 |
+| 21491008 | Platelet aggregation arachidonate induced in Platelet rich plasma --1.6 mmol/L | LOINC | TRUE | % | 0.791 | 0 |
+| 3042190 | Amphetamines [Presence] in Hair | LOINC | TRUE |  | 0.790 | 0 |
+| 21491243 | Platelet aggregation thrombin receptor activating peptide-6 induced [Units/volume] in Blood | LOINC | TRUE | 10*3.[arb'U]/L | 0.781 | 0 |
+| 3024882 | Oxygen/Total gas setting [Volume Fraction] Ventilator | LOINC | TRUE |  | 0.780 | 80,358,120 |
+| 4353936 | Inspired oxygen concentration | SNOMED | TRUE |  | 0.777 | 8,620,020 |
+| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.774 | 0 |
+| 21491344 | Platelet aggregation ristocetin induced [Units/volume] in Blood --Low dose | LOINC | TRUE | 10*3.[arb'U]/L | 0.772 | 0 |
+| 44782836 | Delivered oxygen flow rate to non ventilated lung | SNOMED | TRUE |  | 0.771 | 0 |
+| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.766 | 48,240 |
+| 3008199 | Leukocytes [Morphology] in Bone marrow | LOINC | TRUE |  | 0.764 | 0 |
+| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.762 | 5,934,010 |
+| 40484930 | Inspired oxygen tension | SNOMED | TRUE |  | 0.762 | 0 |
+| 4064992 | Respiratory flow rate | SNOMED | TRUE |  | 0.758 | 0 |
+| 4081838 | Blood gas analysis | SNOMED | TRUE |  | 0.757 | 2,300,850 |
+| 3020213 | Oxygen gas flow setting Oxymiser | LOINC | TRUE |  | 0.756 | 10,080 |
+| 3042095 | Gas panel - Arterial cord blood | LOINC | TRUE |  | 0.750 | 3,770 |
+| 44786887 | Cellularity assessment in Bone marrow Narrative | LOINC | TRUE |  | 0.740 | 1,390 |
+| 3014080 | Oxygen gas flow Oxygen delivery system | LOINC | TRUE |  | 0.739 | 16,422,080 |
+| 4042746 | Blood gas measurement | SNOMED | TRUE |  | 0.734 | 1,095,870 |
+| 3044243 | Oxygen gas flow Oxygen delivery system --resting | LOINC | TRUE |  | 0.725 | 0 |
+| 4143609 | Blood cell morphology | SNOMED | TRUE |  | 0.717 | 0 |
+| 3003246 | Oxygen [Partial pressure] in Exhaled gas | LOINC | TRUE | mm[Hg] | 0.717 | 0 |
+| 3002142 | Oxygen [Partial pressure] in Gas | LOINC | TRUE | mm[Hg] | 0.713 | 0 |
+| 44786879 | Disease category [Interpretation] in Bone marrow | LOINC | TRUE |  | 0.713 | 1,290 |
+| 3964706 | Oxygen/Gas total [Partial pressure] in Arterial blood and Inhaled gas | LOINC | TRUE | mm[Hg] | 0.712 | 0 |
+| 3001553 | Platelets [Morphology] in Bone marrow | LOINC | TRUE |  | 0.710 | 30,240 |
+| 3006818 | Oxygen/Gas total Inhaled gas by Helium single breath | LOINC | TRUE |  | 0.709 | 0 |
+| 3025524 | Oxygen/Gas total Inhaled gas by Gas dilution.rebreath | LOINC | TRUE |  | 0.708 | 594,420 |
+| 3023668 | Erythrocytes [Morphology] in Bone marrow | LOINC | TRUE |  | 0.706 | 8,360 |
+| 4089495 | Extracorporeal gas exchange flow rate | SNOMED | TRUE |  | 0.705 | 0 |
+| 36303746 | Microscopic observation [Identifier] in Bone marrow by Giemsa stain | LOINC | TRUE |  | 0.702 | 0 |
+| 3014837 | Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain | LOINC | TRUE |  | 0.701 | 46,710 |
+| 3966462 | Oxygen/Gas total Gas delivery system --during inspiration | LOINC | TRUE |  | 0.700 | 0 |
+| 4353613 | Respired oxygen concentration | SNOMED | TRUE |  | 0.698 | 0 |
+| 3000022 | Inhaled oxygen mechanism Dose | LOINC | TRUE |  | 0.690 | 36,200 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2829 | -palovvi |  |  | 715 | 174 | 100% | name | 100 |  |  | N[199];A[89] |  |  |  |  |  | Bacteria identified in Burn by Culture |
-| 2830 | -stauvi |  |  | 681 | 635 | 100% | name | 100 |  |  | A[123] | NEG 9% |  |  |  |  | Staphylococcus aureus [Presence] in Specimen by Organism specific culture |
-| 2831 | -tbvrvi |  |  | 10031 | 6360 | 100% | name | 100 |  |  | N[2634];A[44] |  |  |  |  |  | Mycobacterium smear and culture panel - Specimen |
-| 2832 | b-cl-vt | mmol/l | mmol/l | 26055 | 3633 | 100% | name+unit+values | 0 | [98, 102, 104, 105, 106, 108, 109, 110, 112] | AF[99,111] AM[99,111] MM[99,111] | N[20046];L[2712];H[3297] |  |  |  | Blood |  | Chloride [Moles/volume] in Blood |
-| 2833 | b-tb1 |  |  | 5401 | 4790 | 100% | name | 100 |  |  | N[2356] | BELOW 5% |  |  | Blood |  | Mycobacterium tuberculosis TB1 antigen stimulated gamma interferon [Units/volume] in Blood |
-| 2834 | b-tb2 |  |  | 5402 | 4791 | 100% | name | 100 |  |  | N[2356] | BELOW 5% |  |  | Blood |  | Mycobacterium tuberculosis TB2 antigen stimulated gamma interferon [Units/volume] in Blood |
-| 2835 | bm-mrd-vs |  |  | 666 | 185 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Minimal residual disease [Presence] in Bone marrow by Flow cytometry |
-| 2836 | ex-kolonvi |  |  | 2250 | 997 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  | Bacteria identified in Sputum by Culture |
-| 2837 | ex-tbvivr |  |  | 808 | 250 | 100% | name | 100 |  |  |  |  |  |  | Expectorate (sputum) |  | Mycobacterium smear and culture panel - Sputum |
-| 2838 | ex-tbvrvi |  |  | 16995 | 4296 | 100% | name | 100 |  |  | N[5169];A[586] |  |  |  | Expectorate (sputum) |  | Mycobacterium smear and culture panel - Sputum |
-| 2839 | f-salm-vi |  |  | 607 | 410 | 100% | name | 100 |  |  |  | NEG 18% |  |  | Feces | Culture | Salmonella sp identified in Stool by Organism specific culture |
-| 2840 | kt/v |  |  | 1964 | 191 | 100% | name+values | 0.36 | [1.15, 1.26, 1.32, 1.37, 1.42, 1.46, 1.51, 1.57, 1.64] |  |  |  |  |  |  |  | Kt/V [Ratio] |
-| 2841 | l-sauv | % | % | 4062 | 1063 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 3, 6] | AF[0,5] AM[0,5] | A[464] |  |  |  | Leukocyte |  | Band form neutrophils/100 leukocytes in Blood |
-| 2842 | l-sauva | % | % | 4828 | 1346 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 2, 3.5, 6] | AF[1,6] AM[1,6] MM[1,5] | N[63];A[1648] |  |  |  | Leukocyte |  | Band form neutrophils/100 leukocytes in Blood |
-| 2843 | l-sauvat | % | % | 3143 | 1179 | 93% | name+unit+values | 0.03 | [0, 0, 0, 0, 1, 1, 2, 3, 4] | AF[1,6] AM[1,6] | A[1334] |  |  |  | Leukocyte |  | Band form neutrophils/100 leukocytes in Blood |
-| 2844 | nottocovid |  |  | 1701 | 945 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2845 | ns-staurvi |  |  | 1641 | 1211 | 100% | name | 100 |  |  | A[73] |  |  |  | Nasal secretion |  | Staphylococcus aureus [Presence] in Nose by Organism specific culture |
-| 2846 | oma-covid-o |  |  | 1412 | 975 | 100% | name | 100 |  |  |  | POS 19%, NEG 78% |  |  |  | Qualitative test (also semi-quantitative) | SARS-CoV-2 (COVID-19) [Presence] in Respiratory specimen |
-| 2847 | p-t4v | pmol/l | pmol/l | 110932 | 30444 | 95% | name+unit+values | 0 | [12.6, 13.7, 14.5, 15.2, 15.9, 16.6, 17.4, 18.4, 20] | AF[11,22] AM[11,22] MF[11.4,21] MM[11.4,21] | N[630];A[1939];L[1526];LL[14];H[2842] |  |  |  | Plasma |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 2848 | p-t4v |  |  | 5757 | 4154 | 5% | name | 100 |  | AF[11,22] AM[11,22] | A[19] | ABOVE <1%, BELOW <1% |  |  | Plasma |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 2849 | ps-str-vi |  |  | 2795 | 1824 | 100% | name | 100 |  |  | A[84] | POS <1%, NEG 3% |  |  | Pharyngeal secretion | Culture | Streptococcus.beta-hemolytic [Presence] in Throat by Organism specific culture |
-| 2850 | pt-kt/v |  |  | 2375 | 150 | 100% | name+values | 4.17 | [1.18, 1.28, 1.32, 1.36, 1.39, 1.41, 1.45, 1.49, 1.53] |  | N[6];A[48] |  |  |  | Patient |  | Kt/V [Ratio] |
-| 2851 | pt-kt/v1 |  |  | 6200 | 635 | 100% | name+values | 5.34 | [1.107, 1.28, 1.398, 1.487, 1.568, 1.655, 1.744, 1.853, 2.025] |  | N[1925] |  |  |  | Patient |  | Kt/V [Ratio] |
-| 2852 | pt-pef-vrk |  |  | 1075 | 865 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Peak expiratory flow |
-| 2853 | s-t4v | pmol/l | pmol/l | 1087 | 647 | 100% | name+unit+values | 0 | [13, 13, 14, 14, 15, 16, 16, 17, 18] | AF[10.2,21] AM[10.2,21] MF[10.2,21] | A[37] |  |  |  | Serum |  | Thyroxine (T4) free [Moles/volume] in Serum or Plasma |
-| 2854 | s-tes-vlik | pmol/l | pmol/l | 3054 | 2284 | 98% | name+unit+values | 0 | [132, 163, 184, 200, 217, 234, 255, 280, 327] | AM[220,800] | L[1402];H[13] |  |  |  | Serum |  | Testosterone.free [Moles/volume] in Serum or Plasma by calculation |
-| 2855 | strvi1.vrk |  |  | 508 | 312 | 100% | name | 100 |  |  |  | POS 7%, NEG 59% |  |  |  |  | Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture |
-| 2856 | strvi1vrk |  |  | 1079 | 921 | 100% | name | 100 |  |  |  | NEG 82% |  |  |  |  | Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture |
-| 2857 | strvi2vrk |  |  | 977 | 840 | 100% | name | 100 |  |  |  | NEG 87% |  |  |  |  | Streptococcus.beta-hemolytic [Presence] in Specimen by Organism specific culture |
-| 2858 | tb1 |  |  | 5855 | 5165 | 98% | name+values | 98.26 | [0.43, 0.61, 0.77, 0.84, 1.37, 1.93, 2.81, 3.85, 6.35] | AF[,0.35] AM[,0.35] | A[104] | BELOW 80% |  |  |  |  | Mycobacterium tuberculosis TB1 antigen stimulated gamma interferon [Units/volume] in Blood |
-| 2859 | tb2 |  |  | 5800 | 5126 | 98% | name+values | 98.09 | [0.4, 0.47, 0.59, 0.84, 1.11, 1.74, 2.68, 3.62, 5.12] | AF[,0.35] AM[,0.35] | A[113] | BELOW 81% |  |  |  |  | Mycobacterium tuberculosis TB2 antigen stimulated gamma interferon [Units/volume] in Blood |
-| 2860 | vb-be-vt |  |  | 649 | 422 | 62% | name+values | 0.92 | [-3.3, -2, -1.2, -0.6, -0.2, 0.4, 1.2, 1.8, 3.2] |  | A[159] |  |  |  | Venous blood |  | Base excess [Moles/volume] in Venous blood |
-| 2861 | vb-pco2-vt |  |  | 817 | 605 | 70% | name+values | 1.47 | [4.42, 4.83, 5.17, 5.45, 5.66, 5.93, 6.38, 7.17, 24] |  | A[187] |  |  |  | Venous blood |  | Carbon dioxide [Partial pressure] in Venous blood |
-| 2862 | vb-ph-vt |  |  | 1058 | 647 | 98% | name+values | 0.38 | [7.345, 7.368, 7.379, 7.39, 7.4, 7.413, 7.422, 7.438, 7.457] |  | N[30];A[219] |  |  |  | Venous blood |  | pH of Venous blood |
-| 2863 | vre-vi |  |  | 1349 | 498 | 100% | name | 100 |  |  |  | NEG 1% |  |  |  | Culture | Enterococcus sp.vancomycin resistant [Presence] in Specimen by Organism specific culture |
+| 2845 | ab-laaj-he |  |  | 951 | 548 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood | Antibiotic sensitivity | Blood gas panel - Arterial blood |
+| 2846 | amp |  |  | 238 | 81 | 100% | name | 100 |  |  |  | POS 11%, NEG 79% |  |  |  |  | Amphetamine [Presence] |
+| 2847 | b-adp | auc | auc | 392 | 103 | 100% | name+unit+values | 0 | [9, 14, 18, 24, 30, 36, 47, 61, 83] |  | N[111];A[6];L[243] |  |  |  | Blood |  | Platelet aggregation.adenosine diphosphate induced [Units] in Blood |
+| 2848 | b-aspi | auc | auc | 392 | 103 | 100% | name+unit+values | 0 | [7, 11, 17, 24, 35, 50, 62, 80, 105] |  | N[62];A[9];L[284];H[18] |  |  |  | Blood |  | Platelet aggregation.arachidonic acid induced [Units] in Blood |
+| 2849 | bm-aspir |  |  | 2021 | 1112 | 100% | name | 98.66 |  |  |  |  |  |  | Bone marrow |  | Cell morphology [Interpretation] in Bone marrow |
+| 2850 | cladosp.he |  |  | 680 | 650 | 89% | name | 93.82 |  | AF[,0.35] AM[,0.35] | N[12];A[14] | BELOW 94% |  |  |  |  | Cladosporium herbarum IgE Ab [Units/volume] in Serum |
+| 2851 | happi | % | % | 838 | 168 | 48% | name+unit+values | 0.24 | [26, 30, 35, 40, 45, 50, 55, 65, 85] |  |  |  |  |  |  |  | Oxygen/Total gas [Volume Fraction] in Inspired gas |
+| 2852 | happi | l | l | 132 | 107 | 8% | name+unit+values | 0 | [1, 1.5, 2, 2, 2, 3, 3, 4, 6] |  |  |  |  |  |  |  | Inhaled oxygen flow rate |
+| 2853 | happi |  |  | 774 | 418 | 44% | name | 93.54 |  |  |  |  |  |  |  |  | Oxygen in Inspired gas |
+| 2854 | p-psasäde | ug/l | ug/l | 1491 | 327 | 63% | name+unit+values | 0 | [0.08, 0.11, 0.16, 0.23, 0.31, 0.4, 0.57, 0.88, 1.73] |  | A[27] |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
+| 2855 | p-psasäde |  |  | 876 | 207 | 37% | name | 100 |  |  |  | BELOW 99% |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
+| 2856 | s-afospit | u/l | u/l | 179 | 157 | 96% | name+unit+values | 0 | [96, 105, 113, 118, 128, 140, 153, 190, 324] | AF[35,105] AM[40,130] | N[7];A[79];H[48] |  |  |  | Serum |  | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma |
+| 2857 | s-afp/d | u/ml | u/ml | 236 | 232 | 83% | name+unit+values | 0 | [15.1, 17.2, 19.4, 21.7, 23.7, 26.2, 29.3, 33.2, 39.4] |  | N[76] |  |  |  | Serum |  | Alpha-1-fetoprotein [Units/volume] in Serum or Plasma |
+| 2858 | s-caspähe | u/ml | u/ml | 972 | 892 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 0.01, 0.01, 0.04, 0.12, 1.29] |  | N[590];A[60];H[85] |  |  |  | Serum |  | Cashew nut IgE Ab [Units/volume] in Serum |
+| 2859 | s-caspähe |  |  | 113 | 110 | 10% | name | 79.65 |  |  | N[13];A[11];H[6] | ABOVE 5%, BELOW 65% |  |  | Serum |  | Cashew nut IgE Ab [Units/volume] in Serum |
+| 2860 | s-dharipi | ug/l | ug/l | 107 | 89 | 68% | name+unit+values | 0 | [38, 59, 76, 83, 100, 114, 123, 147, 175] |  | N[50] |  |  |  | Serum |  | Dehydroaripiprazole [Mass/volume] in Serum or Plasma |
+| 2861 | s-hasspäe | u/ml | u/ml | 476 | 453 | 87% | name+unit+values | 1.05 | [0, 0.01, 0.03, 0.3, 1.09, 3.33, 6.57, 13.3, 30.5] | AF[,0.35] | N[61];A[202];H[50] |  |  |  | Serum |  | Hazelnut IgE Ab [Units/volume] in Serum |
+| 2862 | s-pensppe | u/ml | u/ml | 160 | 150 | 80% | name+unit+values | 0 | [0.01, 0.02, 0.02, 0.02, 0.02, 0.03, 0.03, 0.04, 0.07] |  | N[13] |  |  |  | Serum |  | Penicillium sp IgE Ab [Units/volume] in Serum |
+| 2863 | s-sakspäe | u/ml | u/ml | 961 | 889 | 91% | name+unit+values | 0 | [0, 0, 0, 0.01, 0.01, 0.02, 0.06, 0.19, 1.39] |  | N[574];A[56];H[93] |  |  |  | Serum |  | Walnut IgE Ab [Units/volume] in Serum |
+| 2864 | u-amp |  |  | 158 | 21 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Amphetamine in Urine |
 

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,41 +158,23 @@ Here is group 40 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1824 | ab-bio-0 |  |  | 688 | 632 | 100% | name | 100 |  |  | N[162] |  |  |  | Arterial blood |  |
-| 1825 | b-bio |  |  | 4573 | 3641 | 100% | name | 100 |  |  | N[1426] |  |  |  | Blood |  |
-| 1826 | b-bio-0 |  |  | 86377 | 81951 | 100% | name | 100 |  |  | N[15092] |  |  |  | Blood |  |
-| 1827 | b-biodna |  |  | 1564 | 1544 | 100% | name | 100 |  |  | N[662] |  |  |  | Blood |  |
-| 1828 | b-biomam |  |  | 1562 | 1489 | 100% | name | 100 |  |  | N[75] |  |  |  | Blood |  |
-| 1829 | b-biomamd |  |  | 1560 | 1486 | 100% | name | 100 |  |  | N[72] |  |  |  | Blood |  |
-| 1830 | bio-nla-b |  |  | 2708 | 2632 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1831 | bio-nla-p |  |  | 2699 | 2625 | 100% | name | 100 |  |  |  |  |  |  |  | Upright (standing) |
-| 1832 | bio-nla-s |  |  | 2694 | 2622 | 100% | name | 100 |  |  |  |  |  |  |  | Stimulation, stimulated |
-| 1833 | biopdna |  |  | 3205 | 3197 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1834 | bm-biopsia |  |  | 848 | 657 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  |
-| 1835 | bup |  |  | 644 | 77 | 100% | name | 100 |  |  |  | NEG 33% |  |  |  |  |
-| 1836 | bup10 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1837 | e-abo-rh |  |  | 19039 | 17822 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Erythrocyte | Releasing hormone |
-| 1838 | e-abo/xko |  |  | 2216 | 1222 | 100% | name | 100 |  |  | N[234] | NEG 1% |  |  | Erythrocyte |  |
-| 1839 | e-aborh-t |  |  | 803 | 415 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  |
-| 1840 | e-aborhsp |  |  | 12802 | 6254 | 100% | name | 100 |  |  |  |  |  |  | Erythrocyte |  |
-| 1841 | e-aborhvp |  |  | 2061 | 1465 | 100% | name | 100 |  |  | N[554] |  |  |  | Erythrocyte |  |
-| 1842 | e-abotark |  |  | 1658 | 1021 | 100% | name | 100 |  |  | N[70] |  |  |  | Erythrocyte |  |
-| 1843 | e-abovarm |  |  | 10069 | 4686 | 100% | name | 100 |  |  | N[613] |  |  |  | Erythrocyte |  |
-| 1844 | fs-mbopak7 |  |  | 531 | 334 | 100% | name | 100 |  |  | N[391] |  |  |  | Fasting serum |  |
-| 1845 | fs-mbopak9 |  |  | 1196 | 917 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 1846 | l:e-abo-rh |  |  | 670 | 634 | 100% | name | 100 |  |  | N[46] |  |  |  |  | Releasing hormone |
-| 1847 | mbopak-7 |  |  | 1842 | 1494 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 1848 | p-aboabam | titre | titre | 565 | 214 | 83% | name+unit+values | 0 | [0, 0, 0, 1, 2, 4, 4, 16, 32] |  | N[218] |  |  |  | Plasma |  |
-| 1849 | p-bil-lap | umol/l | umol/l | 1420 | 378 | 36% | name+unit+values | 0 | [6, 13, 43, 67, 93, 127, 164, 200, 241] |  | N[857] |  |  |  | Plasma |  |
-| 1850 | p-bil-lap |  |  | 2488 | 159 | 64% | name | 100 |  |  | N[2446] | BELOW 99% |  |  | Plasma |  |
-| 1851 | p-laboratorio |  |  | 601 | 496 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 1852 | pt-biomam |  |  | 1496 | 1406 | 100% | name | 100 |  |  | N[211] |  |  |  | Patient |  |
-| 1853 | pt-biop |  |  | 10293 | 9942 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 1854 | s-bio |  |  | 11747 | 10248 | 100% | name | 100 |  |  | N[3355] |  |  |  | Serum |  |
-| 1855 | s-biofmc |  |  | 971 | 892 | 100% | name | 100 |  |  | N[91] |  |  |  | Serum |  |
-| 1856 | s-biol |  |  | 511 | 507 | 100% | name | 100 |  |  | N[190] |  |  |  | Serum |  |
-| 1857 | s-biomam |  |  | 1563 | 1486 | 100% | name | 100 |  |  | N[78] |  |  |  | Serum |  |
-| 1858 | u-bio |  |  | 2748 | 1792 | 100% | name | 100 |  |  | N[841] |  |  |  | Urine |  |
-| 1859 | u-blod-0 |  |  | 1793 | 437 | 100% | name+values | 91.41 | [1, 1, 1, 2, 2, 2, 3, 3, 3] |  | N[1793] | POS 10%, NEG 4% |  |  | Urine |  |
-| 1860 | u-bupre-0 |  |  | 642 | 391 | 100% | name | 100 |  |  |  | POS 1%, NEG 97% |  |  | Urine |  |
+| 1856 | b-gluk(vo.hoitaja) |  |  | 292 | 161 | 90% | name | 78.77 |  |  |  |  |  |  | Blood |  |
+| 1857 | crp(hoitaja) | mg/l | mg/l | 1228 | 568 | 69% | name+unit+values | 0.08 | [7, 9, 13, 21, 29, 40, 54, 78, 110] |  |  |  |  |  |  |  |
+| 1858 | crp(hoitaja) |  |  | 540 | 387 | 31% | name | 100 |  |  |  | BELOW 96% |  |  |  |  |
+| 1859 | crp(päiv.hoitaja) | mg/l | mg/l | 3291 | 1179 | 58% | name+unit+values | 0 | [6, 8, 10, 14, 18, 26, 38, 55, 90] |  |  |  |  |  |  |  |
+| 1860 | crp(päiv.hoitaja) |  |  | 2390 | 1023 | 42% | name | 100 |  |  |  | ABOVE 2%, BELOW 98% |  |  |  |  |
+| 1861 | crp(vo.hoitaja) | mg/l | mg/l | 134 | 91 | 50% | name+unit+values | 0 | [6, 8, 10, 14, 19, 24, 32, 48, 74] |  |  |  |  |  |  |  |
+| 1862 | crp(vo.hoitaja) |  |  | 134 | 108 | 50% | name | 100 |  |  |  |  |  |  |  |  |
+| 1863 | ekg(hoitaja) |  |  | 156 | 128 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1864 | ekg(päiv.hoitaja) |  |  | 2449 | 970 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1865 | ghb-a1c(vo.hoitaja) | mmol/mol | mmol/mol | 471 | 229 | 67% | name+unit+values | 0 | [40, 43, 45, 47, 48, 50, 55, 59, 65] |  |  |  |  |  |  |  |
+| 1866 | ghb-a1c(vo.hoitaja) |  |  | 192 | 122 | 27% | name | 72.4 |  |  |  |  |  |  |  |  |
+| 1867 | glukoosi(hoitaja) | mmol/l | mmol/l | 976 | 112 | 90% | name+unit+values | 0 | [5.5, 6, 6.4, 6.8, 7.3, 8.1, 9.1, 10.5, 13.5] |  |  |  |  |  |  |  |
+| 1868 | glukoosi(hoitaja) |  |  | 105 | 45 | 10% | name | 100 |  |  |  |  |  |  |  |  |
+| 1869 | glukoosi(päiv.hoitaja) |  |  | 643 | 392 | 92% | name+values | 3.58 | [4.8, 5.3, 5.6, 6, 6.5, 7.2, 8.1, 9.3, 12.5] |  |  |  |  |  |  |  |
+| 1870 | hb(hoitaja) | g/l | g/l | 131 | 95 | 100% | name+unit+values | 0 | [82, 87, 93, 101, 106, 117, 125, 135, 149] |  |  |  |  |  |  |  |
+| 1871 | hb(päiv.hoitaja) |  |  | 820 | 494 | 94% | name+values | 0 | [101, 112, 119, 125, 131, 135, 139, 146, 152] |  |  |  |  |  |  |  |
+| 1872 | strepa(päiv.hoitaja) |  |  | 272 | 218 | 100% | name | 100 |  |  |  | NEG 75% |  |  |  |  |
+| 1873 | tnt(päiv.hoitaja) |  |  | 848 | 447 | 99% | name | 89.98 |  |  |  | BELOW 89% |  |  |  |  |
+| 1874 | u-ketoaineet(päiv.hoitaja) |  |  | 1521 | 736 | 100% | name+values | 85.54 | [1, 1, 1, 1, 1, 1, 2, 2, 2] |  |  | POS 16%, NEG 82% |  |  | Urine |  |
 

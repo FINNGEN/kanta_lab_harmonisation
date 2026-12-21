@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,70 +142,166 @@ Here is group 135.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 40758731 | Microscopic observation [Identifier] in Pleural fluid by Cyto stain | LOINC | TRUE |  | 1.000 | 0 |
-| 3031354 | Microscopic observation [Identifier] in Cerebral spinal fluid by Cyto stain | LOINC | TRUE |  | 1.000 | 0 |
-| 3025156 | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain | LOINC | TRUE |  | 1.000 | 17,230 |
-| 40758729 | Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain | LOINC | TRUE |  | 1.000 | 0 |
-| 3035004 | Microscopic observation [Identifier] in Urine by Cyto stain | LOINC | TRUE |  | 1.000 | 12,620 |
-| 3025991 | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain Narrative | LOINC | TRUE |  | 0.955 | 47,800 |
-| 3031677 | Microscopic observation [Identifier] in Bronchial specimen by Cyto stain | LOINC | TRUE |  | 0.954 | 0 |
-| 1176175 | Microscopic observation [Identifier] in Peritoneal fluid by Giemsa stain | LOINC | TRUE |  | 0.952 | 0 |
-| 3025378 | Microscopic observation [Identifier] in Cervix by Cyto stain | LOINC | TRUE |  | 0.952 | 2,280,550 |
-| 36304856 | Microscopic observation [Identifier] in Cerebral spinal fluid by Giemsa stain | LOINC | TRUE |  | 0.950 | 0 |
-| 36303718 | Microscopic observation [Identifier] in Pleural fluid by Giemsa stain | LOINC | TRUE |  | 0.949 | 0 |
-| 3025428 | Microscopic observation [Identifier] in Cerebral spinal fluid | LOINC | TRUE |  | 0.942 | 0 |
-| 3001886 | Microscopic observation [Identifier] in Cerebral spinal fluid by Gram stain | LOINC | TRUE |  | 0.936 | 712,310 |
-| 3033336 | Microscopic observation [Identifier] in Peritoneal fluid by Gram stain | LOINC | TRUE |  | 0.933 | 0 |
-| 3018006 | Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep | LOINC | TRUE |  | 0.928 | 2,172,990 |
-| 3005384 | Microscopic observation [Identifier] in Pleural fluid by Gram stain | LOINC | TRUE |  | 0.925 | 0 |
-| 3012512 | Microscopic observation [Identifier] in Sputum by Cyto stain | LOINC | TRUE |  | 0.916 | 0 |
-| 3035330 | Microscopic observation [Identifier] in Cervix by Other stain | LOINC | TRUE |  | 0.914 | 17,760 |
-| 3012625 | Microscopic observation [Identifier] in Cerebral spinal fluid by Acid fast stain | LOINC | TRUE |  | 0.910 | 9,160 |
-| 3049840 | Microscopic observation [Identifier] in Endocervical brush by Cyto stain | LOINC | TRUE |  | 0.908 | 0 |
-| 40762536 | Microscopic observation [Identifier] in Cerebral spinal fluid by Acridine orange stain | LOINC | TRUE |  | 0.907 | 0 |
-| 36305563 | Microscopic observation [Identifier] in Peritoneal fluid by Acid fast stain | LOINC | TRUE |  | 0.899 | 11,870 |
-| 40758730 | Microscopic observation [Identifier] in Pericardial fluid by Cyto stain | LOINC | TRUE |  | 0.898 | 0 |
-| 3030406 | Microscopic observation [Identifier] in Bronchial brush by Cyto stain.thin prep | LOINC | TRUE |  | 0.897 | 0 |
-| 3039493 | Microscopic observation [Identifier] in Peritoneal fluid by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.897 | 0 |
-| 3038636 | Microscopic observation [Identifier] in Cerebral spinal fluid by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.895 | 0 |
-| 3022667 | Microscopic observation [Identifier] in Cervix by Wet preparation | LOINC | TRUE |  | 0.889 | 0 |
-| 1091494 | Microscopic observation [Identifier] in Cervix by Cyto stain.thin prep.computer assisted | LOINC | TRUE |  | 0.887 | 0 |
-| 40762036 | Microscopic observation [Identifier] in Cerebral spinal fluid by Acid fast stain.Ziehl-Neelsen | LOINC | TRUE |  | 0.886 | 0 |
-| 3039496 | Microscopic observation [Identifier] in Pleural fluid by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.885 | 0 |
-| 3016825 | Microscopic observation [Identifier] in Body fluid by Cyto stain | LOINC | TRUE |  | 0.885 | 2,530 |
-| 1091073 | Microscopic observation [Identifier] in Bronchoalveolar lavage by Gram stain | LOINC | TRUE |  | 0.883 | 0 |
-| 3025346 | Microscopic observation [Identifier] in Bronchial specimen by Gram stain | LOINC | TRUE |  | 0.882 | 931,410 |
-| 3001529 | Microscopic observation [Identifier] in Cervix by Gram stain | LOINC | TRUE |  | 0.881 | 179,440 |
-| 36305744 | Microscopic observation [Identifier] in Peritoneal dialysis fluid by Gram stain | LOINC | TRUE |  | 0.881 | 0 |
-| 40758732 | Microscopic observation [Identifier] in Synovial fluid by Cyto stain | LOINC | TRUE |  | 0.880 | 0 |
-| 3018559 | Microscopic observation [Identifier] in Buccal smear by Cyto stain | LOINC | TRUE |  | 0.880 | 0 |
-| 46235761 | Microscopic observation [Identifier] in Bronchoalveolar lavage by Methenamine silver nitrate stain | LOINC | TRUE |  | 0.878 | 0 |
-| 3016485 | Microscopic observation [Identifier] in Bronchial specimen by Acid fast stain | LOINC | TRUE |  | 0.875 | 43,210 |
-| 3021641 | Microscopic observation [Identifier] in Cerebral spinal fluid by India ink prep | LOINC | TRUE |  | 0.873 | 6,760 |
-| 3014739 | Microscopic observation [Identifier] in Lung fine needle aspirate by Cyto stain | LOINC | TRUE |  | 0.872 | 0 |
-| 3025986 | Microscopic observation [Identifier] in Specimen by Cyto stain | LOINC | TRUE |  | 0.872 | 43,000 |
-| 3040034 | Microscopic observation [Identifier] in Urine by Wright stain | LOINC | TRUE |  | 0.860 | 0 |
-| 3038224 | Microscopic observation [Identifier] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.854 | 15,257,480 |
-| 3003745 | Microscopic observation [Identifier] in Urine by Gram stain | LOINC | TRUE |  | 0.847 | 545,280 |
-| 3026439 | Microscopic observation [Identifier] in Tissue by Cyto stain | LOINC | TRUE |  | 0.845 | 0 |
+| 3016650 | Hepatitis A virus Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 637,090 |
+| 3006631 | Hepatitis A virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 505,620 |
+| 3013327 | Hepatitis A virus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 847,290 |
+| 3006922 | Hepatitis E virus Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 0 |
+| 3003867 | Hepatitis E virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 3,790 |
+| 3017979 | Hepatitis C virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 254,950 |
+| 3002222 | Hepatitis E virus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 5,580 |
+| 3013527 | Hepatitis B virus core IgM Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 3,411,940 |
+| 3021879 | Hepatitis B virus core Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 2,588,590 |
+| 3019284 | Hepatitis B virus surface Ag [Presence] in Serum | LOINC | TRUE |  | 1.000 | 13,563,770 |
+| 3027974 | Hepatitis B virus e Ag [Presence] in Serum | LOINC | TRUE |  | 1.000 | 238,660 |
+| 46234931 | Hepatitis B virus surface Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 1.000 | 0 |
+| 3017143 | Hepatitis C virus Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 11,539,260 |
+| 43055007 | Hepatitis C virus Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 1.000 | 13,340 |
+| 3004347 | Hepatitis D virus Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 7,440 |
+| 46237023 | Hepatitis B virus core and surface Ab and surface Ag panel - Serum | LOINC | TRUE |  | 0.976 | 0 |
+| 46234930 | Hepatitis B virus surface Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.973 | 15,810 |
+| 36306041 | Hepatitis C virus IgG Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.972 | 0 |
+| 3045115 | Hepatitis B virus core IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.971 | 146,190 |
+| 3013945 | Hepatitis B virus e Ab [Presence] in Serum | LOINC | TRUE |  | 0.966 | 184,960 |
+| 3025267 | Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Neutralization test | LOINC | TRUE |  | 0.964 | 54,370 |
+| 3030579 | Hepatitis D virus IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.962 | 0 |
+| 3039319 | Hepatitis A virus IgG+IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.957 | 256,030 |
+| 3040363 | Hepatitis A virus IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.955 | 35,720 |
+| 3038726 | Hepatitis D virus Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.954 | 1,480 |
+| 3029023 | Hepatitis E virus IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.954 | 1,850 |
+| 3017797 | Hepatitis B virus surface Ab [Presence] in Serum | LOINC | TRUE |  | 0.952 | 2,521,900 |
+| 3042118 | Hepatitis B virus core IgG+IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.951 | 86,640 |
+| 3038575 | Hepatitis B virus e Ag [Presence] in Specimen | LOINC | TRUE |  | 0.950 | 11,740 |
+| 3035456 | Hepatitis A virus Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.948 | 1,345,810 |
+| 3023378 | Hepatitis B virus e Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.947 | 249,570 |
+| 3019510 | Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.947 | 5,099,370 |
+| 3013801 | Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.947 | 5,576,950 |
+| 40762029 | Hepatitis E virus Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.947 | 0 |
+| 46234899 | Hepatitis B virus core Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.945 | 0 |
+| 3032886 | Hepatitis D virus IgM Ab [Presence] in Serum | LOINC | TRUE |  | 0.939 | 0 |
+| 3022560 | Hepatitis B virus core IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.939 | 1,650,260 |
+| 3028867 | Hepatitis D virus Ag [Presence] in Serum | LOINC | TRUE |  | 0.939 | 1,720 |
+| 1469755 | Hepatitis D virus Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.934 | 0 |
+| 36304328 | Hepatitis E virus IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.932 | 0 |
+| 3043974 | Hepatitis B virus core IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.932 | 0 |
+| 3041870 | Hepatitis C virus IgG Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.932 | 332,110 |
+| 3020316 | Hepatitis A virus IgM Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.931 | 1,533,400 |
+| 3036282 | Hepatitis B virus core Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.929 | 2,115,360 |
+| 46234929 | Hepatitis B virus e Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.924 | 0 |
+| 3031786 | Hepatitis D virus IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.923 | 0 |
+| 3039949 | Hepatitis D virus Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.923 | 0 |
+| 3018883 | Hepatitis C virus 100-3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.921 | 0 |
+| 3011724 | Hepatitis B virus e Ag [Presence] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE |  | 0.921 | 109,990 |
+| 3038787 | Hepatitis B virus core IgM Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.919 | 9,990 |
+| 3040941 | Hepatitis B virus e IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.919 | 0 |
+| 3049865 | Hepatitis B virus surface IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.918 | 0 |
+| 3004563 | Hepatitis B virus surface Ag [Presence] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE |  | 0.917 | 496,700 |
+| 3014801 | Hepatitis C virus 22-3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.915 | 0 |
+| 3029434 | Hepatitis C virus IgG Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.914 | 0 |
+| 3022659 | Hepatitis C virus c33c Ab [Presence] in Serum | LOINC | TRUE |  | 0.914 | 0 |
+| 646410 | Hepatitis B virus e Ag [Measurement] in Serum | LOINC | FALSE |  | 0.913 | 0 |
+| 37020905 | Hepatitis B virus core Ab and surface and little e Ab and Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.912 | 0 |
+| 3041520 | Hepatitis E virus Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.911 | 0 |
+| 3042075 | Hepatitis A virus IgM Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.911 | 14,180 |
+| 3042397 | Hepatitis B virus surface Ag [Presence] in Body fluid | LOINC | TRUE |  | 0.910 | 24,450 |
+| 3040257 | Hepatitis A virus Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.910 | 0 |
+| 3006453 | Hepatitis B virus surface Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.910 | 1,970,780 |
+| 21492332 | Hepatitis C virus core Ag [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.909 | 0 |
+| 646719 | Hepatitis D virus Ab [Measurement] in Serum | LOINC | FALSE |  | 0.909 | 0 |
+| 40768325 | Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Confirmatory method | LOINC | TRUE |  | 0.908 | 36,640 |
+| 3036806 | Hepatitis B virus e Ab [Presence] in Serum or Plasma by Immunoassay | LOINC | TRUE |  | 0.907 | 201,370 |
+| 3045824 | Hepatitis D virus IgM Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.906 | 0 |
+| 36660125 | Hepatitis B virus surface Ag and Hepatitis B virus e Ab and Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.906 | 0 |
+| 646215 | Hepatitis A virus Ab [Measurement] in Serum | LOINC | FALSE |  | 0.905 | 0 |
+| 1259865 | Hepatitis A virus IgM Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.905 | 0 |
+| 37208994 | Hepatitis B virus surface antigen presence in serum | SNOMED | TRUE |  | 0.904 | 0 |
+| 36660550 | Hepatitis B virus surface Ag [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.904 | 0 |
+| 3028755 | Hepatitis B virus e Ag [Titer] in Serum | LOINC | TRUE | 1 | 0.903 | 2,810 |
+| 646648 | Hepatitis E virus Ab [Measurement] in Serum | LOINC | FALSE |  | 0.901 | 0 |
+| 3002302 | Hepatitis C virus Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.900 | 261,620 |
+| 648017 | Hepatitis A virus IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.900 | 0 |
+| 3039218 | Hepatitis A virus Ab [Interpretation] in Serum | LOINC | TRUE |  | 0.897 | 67,970 |
+| 46234928 | Hepatitis B virus e Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE |  | 0.897 | 0 |
+| 3003980 | Hepatitis C virus 5-1-1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.897 | 0 |
+| 36659788 | Hepatitis C virus Ab [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.894 | 29,280 |
+| 3965717 | Hepatitis E virus IgM Ab [Presence] in Serum or Plasma by Line blot | LOINC | TRUE |  | 0.894 | 0 |
+| 649586 | Hepatitis B virus surface Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.893 | 0 |
+| 21494565 | Hepatitis C virus core Ab+Ag [Presence] in Serum | LOINC | TRUE |  | 0.893 | 0 |
+| 3966021 | Hepatitis E virus IgG Ab [Presence] in Serum or Plasma by Line blot | LOINC | TRUE |  | 0.893 | 0 |
+| 3044442 | Hepatitis C virus c100p+5-1-1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.892 | 0 |
+| 36660717 | Hepatitis B virus surface Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.890 | 0 |
+| 46235425 | Hepatitis B virus little e Ag and Ab panel - Serum | LOINC | TRUE |  | 0.887 | 0 |
+| 3030174 | Hepatitis B virus surface Ag [Presence] in Blood from Donor by Neutralization test | LOINC | TRUE |  | 0.887 | 6,540 |
+| 36660589 | Hepatitis B virus core Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.886 | 0 |
+| 3038841 | Hepatitis B virus surface Ab [Presence] in Serum by Radioimmunoassay (RIA) | LOINC | TRUE |  | 0.881 | 0 |
+| 36660435 | Hepatitis E virus Ab [Interpretation] in Serum or Plasma | LOINC | TRUE |  | 0.876 | 0 |
+| 36660732 | Hepatitis B virus DNA panel - Serum or Plasma | LOINC | TRUE |  | 0.874 | 0 |
+| 36660011 | Hepatitis B virus surface Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.873 | 0 |
+| 3052822 | Hepatitis C virus Ab [Presence] in Serum from Donor by Immunoassay | LOINC | TRUE |  | 0.867 | 6,980 |
+| 3050932 | Hepatitis A virus Ab panel - Serum | LOINC | TRUE |  | 0.851 | 6,280 |
+| 36660489 | Hepatitis B virus core IgM panel - Serum or Plasma | LOINC | TRUE |  | 0.848 | 0 |
+| 3038141 | Acute hepatitis 2000 panel - Serum | LOINC | TRUE |  | 0.841 | 0 |
+| 3052372 | Hepatitis B virus surface IgG Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.840 | 0 |
+| 36659717 | Hepatitis A virus IgM panel - Serum | LOINC | TRUE |  | 0.839 | 0 |
+| 3021125 | Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection | LOINC | TRUE |  | 0.838 | 723,080 |
+| 36660121 | Hepatitis D virus Ab panel - Serum | LOINC | TRUE |  | 0.827 | 0 |
+| 3033735 | Hepatitis A and B and C 7a panel - Serum | LOINC | TRUE |  | 0.791 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5854 | as-syto |  |  | 5451 | 4725 | 100% | name | 100 |  |  | N[974];A[33];AA[804] |  | As-Peritoneaalinesteen irtosolututkimus |  | Ascitic fluid |  | Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain |
-| 5855 | bf-syto |  |  | 5928 | 5183 | 100% | name | 100 |  |  | N[393];A[34];AA[244] |  | Bf-Bronkuseritteen irtosolututkimus |  | Bronchial fluid |  | Microscopic observation [Identifier] in Bronchial fluid by Cyto stain |
-| 5856 | gynekologinenirtosolututkimus |  |  | 2705 | 1897 | 100% | name | 100 |  |  | N[124] |  |  |  |  |  | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain |
-| 5857 | gynekologinenirtosolututkimus,seulonta |  |  | 3799 | 3739 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain |
-| 5858 | li-syto |  |  | 1186 | 975 | 100% | name | 100 |  |  | N[198];AA[20] |  | Li-Likvorin irtosolututkimus |  | Cerebrospinal fluid |  | Microscopic observation [Identifier] in Cerebral spinal fluid by Cyto stain |
-| 5859 | pf-syto |  |  | 6855 | 4500 | 100% | name | 100 |  |  | N[919];A[33];AA[958] |  | Pf-Pleuranesteen irtosolututkimus |  | Pleural fluid |  | Microscopic observation [Identifier] in Pleural fluid by Cyto stain |
-| 5860 | pt-gynegologinenirtosolututkimus |  |  | 663 | 400 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain |
-| 5861 | pt-gynekologinenirtosolututkimus |  |  | 2982 | 2234 | 100% | name | 100 |  |  | N[261];A[72] |  |  |  | Patient |  | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain |
-| 5862 | pt-gynekologinenirtosolututkimus,seulonta |  |  | 942 | 787 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain |
-| 5863 | pt-papa-1 |  |  | 118611 | 76497 | 100% | name | 100 |  |  | N[11419];A[95];AA[792] |  | Pt-Gynekologinen irtosolututkimus |  | Patient |  | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain |
-| 5864 | pt-papa-2 |  |  | 16134 | 10484 | 100% | name | 100 |  |  |  |  | Pt-Gynekologinen irtosolututkimus, seulonta |  | Patient |  | Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain |
-| 5865 | sytologinenirtosolututkimus,virtsasta |  |  | 715 | 251 | 100% | name | 100 |  |  |  |  |  |  |  |  | Microscopic observation [Identifier] in Urine by Cyto stain |
-| 5866 | u-syto |  |  | 31936 | 12050 | 100% | name | 100 |  |  | N[6847];A[45];AA[330] |  | U -Virtsan irtosolututkimus |  | Urine |  | Microscopic observation [Identifier] in Urine by Cyto stain |
-| 5867 | u-virtsanirtosolututkimus |  |  | 1284 | 642 | 100% | name | 100 |  |  | N[76];A[14] |  |  |  | Urine |  | Microscopic observation [Identifier] in Urine by Cyto stain |
-| 5868 | virtsanirtosolututkimus |  |  | 1773 | 917 | 100% | name | 100 |  |  | N[11];A[13];AA[8] |  |  |  |  |  | Microscopic observation [Identifier] in Urine by Cyto stain |
+| 6161 | hepatiittia-virus,kokonaisvasta-aineet |  |  | 151 | 150 | 100% | name | 100 |  |  | A[49] | POS 55%, NEG 45% |  |  |  |  | Hepatitis A virus Ab [Presence] in Serum or Plasma |
+| 6162 | hepatiittib-virus,s-antigeeni |  |  | 992 | 664 | 100% | name | 100 |  |  | N[36] | NEG 6% |  |  |  |  | Hepatitis B virus surface Ag [Presence] in Serum or Plasma |
+| 6163 | hepatiittibvirus,pinta-antigeeni,seerumista |  |  | 166 | 133 | 100% | name | 100 |  |  |  |  |  |  |  |  | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6164 | hepatiittic-virus,antigeeni |  |  | 1059 | 918 | 100% | name | 100 |  |  |  | POS 3%, NEG 95% |  |  |  |  | Hepatitis C virus Ag [Presence] in Serum or Plasma |
+| 6165 | hepatiitticvirus,vasta-aineet |  |  | 416 | 347 | 100% | name | 100 |  |  | N[32] | NEG 43% |  |  |  |  | Hepatitis C virus Ab [Presence] in Serum or Plasma |
+| 6166 | hepatitisbvirus,s-antigeeni |  |  | 257 | 224 | 100% | name | 100 |  |  | N[80] | NEG 100% |  |  |  |  | Hepatitis B virus surface Ag [Presence] in Serum or Plasma |
+| 6167 | s-akuutinhepatiittib-viruksentutkimuspaketti |  |  | 164 | 153 | 100% | name | 100 |  |  |  | NEG 52% |  |  | Serum |  | Hepatitis B acute panel - Serum |
+| 6168 | s-havab |  |  | 9755 | 8800 | 100% | name | 100 |  |  | N[1694];A[377] | POS 11%, NEG 10% | S -Hepatiitti A -virus, vasta-aineet |  | Serum |  | Hepatitis A virus Ab [Presence] in Serum |
+| 6169 | s-havabg |  |  | 4273 | 3976 | 100% | name | 100 |  |  | N[198];A[879] | POS 49%, NEG 46% | S -Hepatiitti A -virus, IgG-vasta-aineet |  | Serum |  | Hepatitis A virus IgG Ab [Presence] in Serum |
+| 6170 | s-havabm |  |  | 9690 | 8775 | 100% | name | 100 |  |  | N[1827] | POS <1%, NEG 89% | S -Hepatiitti A -virus, IgM-vasta-aineet |  | Serum |  | Hepatitis A virus IgM Ab [Presence] in Serum |
+| 6171 | s-hbeag |  |  | 523 | 325 | 100% | name | 100 |  |  | N[72];A[35] | POS 17%, NEG 78% | S -Hepatiitti B -virus, e-antigeeni |  | Serum |  | Hepatitis B virus e Ag [Presence] in Serum |
+| 6172 | s-hbsag |  |  | 153750 | 86844 | 100% | name | 100 |  |  | N[26942];A[266] | POS <1%, NEG 96% | S -Hepatiitti B -virus, s-antigeeni |  | Serum |  | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6173 | s-hbsag-o |  |  | 1341 | 947 | 100% | name | 100 |  |  |  |  |  |  | Serum | Qualitative test (also semi-quantitative) | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6174 | s-hcvab |  |  | 106060 | 62407 | 100% | name | 100 |  |  | N[23477];A[1239] | POS 2%, NEG 91% | S -Hepatiitti C -virus, vasta-aineet |  | Serum |  | Hepatitis C virus Ab [Presence] in Serum |
+| 6175 | s-hcvab-o |  |  | 1405 | 999 | 100% | name | 100 |  |  |  | NEG 98% |  |  | Serum | Qualitative test (also semi-quantitative) | Hepatitis C virus Ab [Presence] in Serum |
+| 6176 | s-hdvab |  |  | 156 | 151 | 100% | name | 100 |  |  | N[35] |  | S -Hepatiitti D -virus, vasta-aineet |  | Serum |  | Hepatitis D virus Ab [Presence] in Serum |
+| 6177 | s-hepatiittia-virus,iggvasta-aineet |  |  | 107 | 96 | 100% | name | 100 |  |  | A[54] | POS 14%, NEG 41% |  |  | Serum |  | Hepatitis A virus IgG Ab [Presence] in Serum |
+| 6178 | s-hepatiittia-virus,igmvasta-aineet |  |  | 248 | 240 | 100% | name | 100 |  |  | N[39] | NEG 81% |  |  | Serum |  | Hepatitis A virus IgM Ab [Presence] in Serum |
+| 6179 | s-hepatiittia-virus,vasta-aineet |  |  | 312 | 302 | 100% | name | 100 |  |  | A[8] | POS 29%, NEG 28% |  |  | Serum |  | Hepatitis A virus Ab [Presence] in Serum |
+| 6180 | s-hepatiittiavirus,kokonaisvasta-aineet |  |  | 194 | 190 | 100% | name | 100 |  |  | N[14];A[133] | POS 72%, NEG 28% |  |  | Serum |  | Hepatitis A virus Ab [Presence] in Serum |
+| 6181 | s-hepatiittib-virus,igmvasta-aineetcore-antige |  |  | 165 | 146 | 100% | name | 100 |  |  |  | NEG 5% |  |  | Serum |  | Hepatitis B virus core IgM Ab [Presence] in Serum |
+| 6182 | s-hepatiittib-virus,pinta-antigeeni |  |  | 1728 | 1200 | 100% | name | 100 |  |  | N[651] | NEG 98% |  |  | Serum |  | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6183 | s-hepatiittib-virus,s-antigeeni |  |  | 2903 | 2486 | 100% | name | 100 |  |  | N[298] | NEG 82% |  |  | Serum |  | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6184 | s-hepatiittib-virus,vasta-aineetcore-antigeeni |  |  | 105 | 81 | 100% | name | 100 |  |  |  | NEG 88% |  |  | Serum |  | Hepatitis B virus core Ab [Presence] in Serum |
+| 6185 | s-hepatiittib-virus,vasta-aineetcore-antigeenia |  |  | 175 | 152 | 100% | name | 100 |  |  |  | NEG 94% |  |  | Serum |  | Hepatitis B virus core Ab [Presence] in Serum |
+| 6186 | s-hepatiittib-virustutkimus |  |  | 201 | 180 | 100% | name | 100 |  |  | N[37] |  |  |  | Serum |  | Hepatitis B virus panel - Serum |
+| 6187 | s-hepatiittib-virustutkimus,hbsab+hbcabjatarv.hbca |  |  | 475 | 466 | 100% | name | 100 |  |  | N[429] |  |  |  | Serum |  | Hepatitis B virus surface Ab and core Ab panel - Serum |
+| 6188 | s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm |  |  | 268 | 153 | 100% | name | 100 |  |  | N[205] |  |  |  | Serum |  | Hepatitis B virus surface Ag and core Ab and core IgM Ab panel - Serum |
+| 6189 | s-hepatiittib-virustutkimus,hbsag,hbcab,hbcab |  |  | 478 | 442 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Hepatitis B virus surface Ag and core Ab panel - Serum |
+| 6190 | s-hepatiittibvirus,pinta-antigeeni |  |  | 272 | 251 | 100% | name | 100 |  |  | N[28] | NEG 97% |  |  | Serum |  | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6191 | s-hepatiittibvirus,s-antigeeni |  |  | 1638 | 1509 | 100% | name | 100 |  |  | N[253] |  |  |  | Serum |  | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6192 | s-hepatiittic-virus,iggvasta-aineet |  |  | 670 | 570 | 100% | name | 100 |  |  | N[135];A[14] | POS 3%, NEG 95% |  |  | Serum |  | Hepatitis C virus IgG Ab [Presence] in Serum |
+| 6193 | s-hepatiittic-virus,vasta-aineet |  |  | 1696 | 1055 | 100% | name | 100 |  |  | N[848];A[24] | POS 1%, NEG 92% |  |  | Serum |  | Hepatitis C virus Ab [Presence] in Serum |
+| 6194 | s-hepatiitticvirus,vasta-aineet |  |  | 101 | 81 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Hepatitis C virus Ab [Presence] in Serum |
+| 6195 | s-hepatiittie-virus,igg-vasta-aineet |  |  | 465 | 433 | 100% | name | 100 |  |  | N[35];A[11] | POS 10%, NEG 88% |  |  | Serum |  | Hepatitis E virus IgG Ab [Presence] in Serum |
+| 6196 | s-hepatiittie-virus,iggvasta-aineet |  |  | 120 | 119 | 100% | name | 100 |  |  | N[36];A[11] | POS 9%, NEG 91% |  |  | Serum |  | Hepatitis E virus IgG Ab [Presence] in Serum |
+| 6197 | s-hepatiittie-virus,igm-vasta-aineet |  |  | 440 | 419 | 100% | name | 100 |  |  | N[35];A[7] | POS 3%, NEG 95% |  |  | Serum |  | Hepatitis E virus IgM Ab [Presence] in Serum |
+| 6198 | s-hepatiittie-virus,igmvasta-aineet |  |  | 120 | 119 | 100% | name | 100 |  |  | N[37];A[6] | POS 5%, NEG 95% |  |  | Serum |  | Hepatitis E virus IgM Ab [Presence] in Serum |
+| 6199 | s-hepatiittie-virus,vasta-aineet |  |  | 104 | 102 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Hepatitis E virus Ab [Presence] in Serum |
+| 6200 | s-hepatitisavirus,igmvasta-aineet |  |  | 377 | 360 | 100% | name | 100 |  |  |  | NEG 60% |  |  | Serum |  | Hepatitis A virus IgM Ab [Presence] in Serum |
+| 6201 | s-hepatitisavirus,vasta-aineet |  |  | 544 | 504 | 100% | name | 100 |  |  |  | POS 6%, NEG 6% |  |  | Serum |  | Hepatitis A virus Ab [Presence] in Serum |
+| 6202 | s-hepatitisb-virus,s-antigeeni |  |  | 317 | 272 | 100% | name | 100 |  |  | N[19] |  |  |  | Serum |  | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6203 | s-hepatitisbvirus,igmvasta-aineet,ydinantige |  |  | 223 | 190 | 100% | name | 100 |  |  |  | NEG 9% |  |  | Serum |  | Hepatitis B virus core IgM Ab [Presence] in Serum |
+| 6204 | s-hepatitisbvirus,pinta-antigeeni |  |  | 549 | 457 | 100% | name | 100 |  |  |  | NEG 95% |  |  | Serum |  | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6205 | s-hepatitisbvirus,s-antigeeni |  |  | 2954 | 2297 | 100% | name | 100 |  |  | N[109] | NEG 28% |  |  | Serum |  | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6206 | s-hepatitisc-virus,vasta-aineet |  |  | 185 | 135 | 100% | name | 100 |  |  | N[14] | NEG 66% |  |  | Serum |  | Hepatitis C virus Ab [Presence] in Serum |
+| 6207 | s-hepatitiscvirus,vasta-aineet |  |  | 1484 | 1086 | 100% | name | 100 |  |  | N[50];A[28] | POS 2%, NEG 86% |  |  | Serum |  | Hepatitis C virus Ab [Presence] in Serum |
+| 6208 | s-hevab |  |  | 4652 | 4222 | 100% | name | 100 |  |  | N[898];A[8] | NEG <1% | S -Hepatiitti E -virus, vasta-aineet |  | Serum |  | Hepatitis E virus Ab [Presence] in Serum |
+| 6209 | tilaatämä,hepatiittib-virus,core-antigeenivasta-aineet,seerumista |  |  | 227 | 208 | 100% | name | 100 |  |  |  | NEG 83% |  |  |  |  | Hepatitis B virus core Ab [Presence] in Serum |
+| 6210 | tilaatämähepatiittib-virus,pinta-antigeeni,osoitusseerumista |  |  | 730 | 555 | 100% | name | 100 |  |  |  |  |  |  |  |  | Hepatitis B virus surface Ag [Presence] in Serum |
+| 6211 | tilaatämähepatiittic-virus,vasta-aineet,osoitus |  |  | 739 | 559 | 100% | name | 100 |  |  | A[10] | NEG 73% |  |  |  |  | Hepatitis C virus Ab [Presence] in Serum or Plasma |
+| 6212 | varmistustutkimushepatiittib-virus,pinta-antigeeni,seerumista |  |  | 379 | 326 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  | Hepatitis B virus surface Ag [Presence] in Serum by Neutralization |
+| 6213 | vt-hbsag |  |  | 627 | 593 | 100% | name | 100 |  |  |  |  |  | Hepatiitti B -virus, s-antigeeni; Hepatiitti B -viruksen s-antigeeni | Point-of-care test |  | Hepatitis B virus surface Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay |
+| 6214 | vt-hcvab |  |  | 764 | 690 | 100% | name | 100 |  |  | N[108];A[14] | NEG 97% |  | Hepatiitti C -virus, vasta-aineet | Point-of-care test |  | Hepatitis C virus Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay |
 

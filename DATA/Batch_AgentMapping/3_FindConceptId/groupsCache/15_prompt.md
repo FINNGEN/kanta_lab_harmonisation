@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,280 +142,155 @@ Here is group 15.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3013803 | Aspergillus fumigatus IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 5,170 |
-| 3000850 | Epithelial cells [#/volume] in Urine | LOINC | TRUE | 10*6/L | 1.000 | 667,050 |
-| 3020716 | Inhaled oxygen concentration | LOINC | TRUE |  | 1.000 | 527,455,540 |
-| 3026051 | Granulocytes/Leukocytes in Pleural fluid | LOINC | TRUE | % | 1.000 | 48,290 |
-| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 1.000 | 8,120 |
-| 21493451 | Spirometry panel | LOINC | TRUE |  | 1.000 | 0 |
-| 3006665 | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 65,290 |
-| 36204005 | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 65,180 |
-| 36204094 | Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 64,960 |
-| 3000899 | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 63,760 |
-| 40764134 | Human papilloma virus 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.992 | 331,840 |
-| 40764133 | Human papilloma virus 16 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.992 | 332,100 |
-| 40759301 | Aspergillus fumigatus IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.977 | 1,970 |
-| 3041896 | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.974 | 22,420 |
-| 3039571 | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.970 | 22,520 |
-| 36204002 | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.970 | 22,450 |
-| 36204091 | Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.969 | 23,040 |
-| 3041354 | Potassium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.968 | 4,832,210 |
-| 36204003 | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.968 | 0 |
-| 3018048 | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.966 | 0 |
-| 37020511 | Human papilloma virus 18 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.966 | 0 |
-| 37020661 | Human papilloma virus 16 DNA [Presence] in Genital specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 0 |
-| 36204092 | Streptococcus pneumoniae Danish serotype 23F IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.963 | 0 |
-| 3024832 | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.963 | 0 |
-| 42868547 | Human papilloma virus 16 and 18 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.963 | 5,960 |
-| 3032017 | Streptococcus pneumoniae Danish serotype 19B IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.963 | 0 |
-| 3035285 | Chloride [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.961 | 4,788,950 |
-| 3026908 | Streptococcus pneumoniae Danish serotype 18C Ab [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.960 | 11,140 |
-| 3043409 | Potassium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.959 | 4,817,960 |
-| 36203997 | Streptococcus pneumoniae Danish serotype 18F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.958 | 0 |
-| 3044549 | Streptococcus pneumoniae Danish serotype 19A IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.957 | 46,020 |
-| 36204029 | Streptococcus pneumoniae Danish serotype 22F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.957 | 17,890 |
-| 36204001 | Streptococcus pneumoniae Danish serotype 19F Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.956 | 13,400 |
-| 3026606 | Streptococcus pneumoniae Danish serotype 7F Ab [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.956 | 7,690 |
-| 36204090 | Streptococcus pneumoniae Danish serotype 23F Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.956 | 10,800 |
-| 3041473 | Sodium [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.954 | 118,510 |
-| 3019805 | Aspergillus fumigatus IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.951 | 6,010 |
-| 646031 | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.948 | 0 |
-| 3038232 | Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.948 | 17,700 |
-| 3043706 | Sodium [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.946 | 2,453,870 |
-| 36203231 | Streptococcus pneumoniae Danish serotype 12F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.946 | 62,290 |
-| 36203990 | Streptococcus pneumoniae Danish serotype 17F IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.945 | 17,660 |
-| 646760 | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.944 | 0 |
-| 649217 | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.941 | 0 |
-| 3013509 | Granulocytes/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.940 | 25,690 |
-| 46236100 | Human papilloma virus 16 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.940 | 1,887,370 |
-| 3025980 | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.940 | 0 |
-| 3029511 | Human papilloma virus DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.939 | 170,440 |
-| 46236101 | Human papilloma virus 18 DNA [Presence] in Cervix by NAA with probe detection | LOINC | TRUE |  | 0.938 | 1,887,060 |
-| 40764157 | Human papilloma virus 56 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.936 | 0 |
-| 36303746 | Microscopic observation [Identifier] in Bone marrow by Giemsa stain | LOINC | TRUE |  | 0.936 | 0 |
-| 3002425 | Aspergillus fumigatus IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.936 | 0 |
-| 36203821 | Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.934 | 63,060 |
-| 36203998 | Streptococcus pneumoniae Danish serotype 18F IgG Ab [Mass/volume] in Serum by Immunoassay | LOINC | TRUE | mg/L | 0.934 | 0 |
-| 3021098 | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.934 | 0 |
-| 40764135 | Human papilloma virus 26 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.933 | 0 |
-| 3036468 | Granulocytes/Leukocytes in Pleural fluid by Manual count | LOINC | TRUE | % | 0.932 | 19,520 |
-| 42868526 | Granulocytes/Leukocytes in Synovial fluid by Automated count | LOINC | TRUE | % | 0.932 | 0 |
-| 3023238 | Streptococcus pneumoniae Danish serotype 7F Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.931 | 0 |
-| 36204250 | Human papilloma virus 16 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
-| 645339 | Human papilloma virus 16 E6+E7 mRNA [Presence] in Specimen by NAA with probe detection | LOINC | FALSE |  | 0.929 | 0 |
-| 36204252 | Human papilloma virus 18 DNA [Presence] in Tissue by NAA with probe detection | LOINC | TRUE |  | 0.929 | 0 |
-| 3031544 | Aspergillus fumigatus IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.925 | 0 |
-| 647450 | Aspergillus fumigatus IgG Ab [Measurement] in Serum | LOINC | FALSE |  | 0.923 | 0 |
-| 21494697 | CYP3A5 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.923 | 1,100 |
-| 42868550 | Granulocytes/Leukocytes in Pleural fluid by Automated count | LOINC | TRUE | % | 0.923 | 0 |
-| 3014837 | Microscopic observation [Identifier] in Bone marrow by Wright Giemsa stain | LOINC | TRUE |  | 0.923 | 46,710 |
-| 40765901 | Aspergillus nidulans IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.922 | 0 |
-| 40765898 | Aspergillus terreus IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.922 | 0 |
-| 3011951 | Aspergillus fumigatus IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.921 | 510,120 |
-| 40764147 | Human papilloma virus 66 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.920 | 0 |
-| 40764145 | Human papilloma virus 58 DNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.919 | 0 |
-| 36303442 | Epithelial cells [#/volume] in Urine by Automated | LOINC | TRUE | 10*6/L | 0.919 | 211,150 |
-| 3049082 | CYP2C9 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.917 | 5,770 |
-| 43534056 | CYP2B6 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.916 | 0 |
-| 40762473 | Aspergillus versicolor IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.916 | 0 |
-| 3004391 | Epithelial cells [#/volume] in Urine by Manual count | LOINC | TRUE | 10*6/L | 0.915 | 139,050 |
-| 3966568 | Human papilloma virus 18 DNA [Presence] in Urine by NAA with probe detection | LOINC | TRUE |  | 0.909 | 0 |
-| 3023103 | Potassium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.908 | 421,865,550 |
-| 3019550 | Sodium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.907 | 410,617,930 |
-| 3000919 | Neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.906 | 79,580 |
-| 645864 | Human papilloma virus 18+45 E6+E7 mRNA [Presence] in Specimen by NAA with probe detection | LOINC | FALSE |  | 0.904 | 0 |
-| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.902 | 1,537,530 |
-| 21493421 | Microscopic observation [Identifier] in Bone marrow by Toluidine blue O stain | LOINC | TRUE |  | 0.901 | 0 |
-| 3014576 | Chloride [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.901 | 394,272,380 |
-| 3028941 | Granulocytes/Leukocytes in Pericardial fluid | LOINC | TRUE | % | 0.899 | 3,280 |
-| 3013166 | Neutrophils/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.897 | 20,710 |
-| 36304954 | Microscopic observation [Identifier] in Bone marrow by Gram stain | LOINC | TRUE |  | 0.896 | 0 |
-| 3008838 | Granulocytes/Leukocytes in Peritoneal fluid | LOINC | TRUE | % | 0.896 | 88,370 |
-| 3042168 | TPMT gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.893 | 2,030 |
-| 40759285 | CYP2C9 gene allele 2 [Identifier] in Blood by Molecular genetics method Nominal | LOINC | TRUE |  | 0.891 | 2,230 |
-| 3025450 | Polymorphonuclear cells/100 leukocytes in Body fluid | LOINC | FALSE |  | 0.890 | 67,960 |
-| 21494696 | CYP3A4 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.888 | 0 |
-| 3051274 | Microscopic observation [Identifier] in Bone marrow by Rhodamine-auramine fluorochrome stain | LOINC | TRUE |  | 0.888 | 0 |
-| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.888 | 0 |
-| 3011668 | Microscopic observation [Identifier] in Bone marrow by Myeloperoxidase stain | LOINC | TRUE |  | 0.885 | 2,850 |
-| 36303378 | Microscopic observation [Identifier] in Bone marrow by Acid fast stain | LOINC | TRUE |  | 0.884 | 0 |
-| 3005456 | Potassium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.883 | 7,525,580 |
-| 46235784 | Sodium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.883 | 35,200 |
-| 3032035 | Polymorphonuclear cells/100 leukocytes in Blood | LOINC | FALSE |  | 0.882 | 13,205,110 |
-| 46235078 | Potassium [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.881 | 3,040,140 |
-| 21493422 | Microscopic observation [Identifier] in Bone marrow by Oil red O stain | LOINC | TRUE |  | 0.880 | 0 |
-| 3018572 | Chloride [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.879 | 6,720,790 |
-| 3022356 | Polymorphonuclear cells/100 leukocytes in Cerebral spinal fluid | LOINC | FALSE |  | 0.879 | 102,610 |
-| 3000285 | Sodium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.879 | 15,852,820 |
-| 40759286 | CYP2C9 gene allele 3 [Identifier] in Blood by Molecular genetics method Nominal | LOINC | TRUE |  | 0.879 | 2,230 |
-| 3034459 | Mononuclear cells/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.878 | 36,910 |
-| 3032512 | TPMT gene c.460G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.878 | 0 |
-| 3009220 | Epithelial cells.squamous [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.874 | 4,177,890 |
-| 43055531 | CYP3A5 gene c.6986A>G(*3) [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.872 | 0 |
-| 1761323 | Chloride [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.871 | 0 |
-| 3033735 | Hepatitis A and B and C 7a panel - Serum | LOINC | TRUE |  | 0.871 | 0 |
-| 42870298 | TPMT gene c.238G>C+460G>A+719A>G [Identifier] in Blood or Tissue by Molecular genetics method Narrative | LOINC | TRUE |  | 0.871 | 0 |
-| 3020297 | Epithelial cells.renal [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.870 | 71,820 |
-| 3031219 | Potassium [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.870 | 228,640 |
-| 3031579 | Sodium [Moles/volume] in Mixed venous blood | LOINC | TRUE | mmol/L | 0.868 | 229,070 |
-| 3964707 | CYP2C Cluster Allele [Genotype] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.867 | 0 |
-| 43533706 | CYP2D6 gene allele 2 [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.867 | 0 |
-| 3040893 | Potassium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.866 | 544,310 |
-| 3029879 | Epithelial cells.squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.866 | 208,750 |
-| 21491851 | CYP2C8 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.865 | 0 |
-| 3033015 | TPMT gene c.238G>C [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.865 | 0 |
-| 3030112 | TPMT gene c.719A>G [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.863 | 0 |
-| 3038702 | Sodium [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.863 | 544,340 |
-| 46235783 | Chloride [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.862 | 1,125,480 |
-| 43533707 | CYP2D6 gene allele 1 [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.862 | 0 |
-| 3030924 | Segmented neutrophils/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.861 | 0 |
-| 1761632 | TPMT gene c.460G>A and c.719A>G [Presence] in Blood by Molecular genetics method | LOINC | TRUE |  | 0.858 | 0 |
-| 21493420 | Microscopic observation [Identifier] in Bone marrow by Acetate esterase stain | LOINC | TRUE |  | 0.857 | 0 |
-| 1001906 | CYP4F2 gene c.1297G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.856 | 0 |
-| 3031248 | Chloride [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.855 | 534,400 |
-| 3041162 | CYP2D6 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.854 | 3,940 |
-| 3039964 | Chloride [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.854 | 78,560 |
-| 3037060 | TPMT gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.854 | 9,200 |
-| 3030306 | Epithelial cells.non-squamous [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.854 | 33,740 |
-| 40766184 | TPMT gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.853 | 0 |
-| 3017994 | Microscopic observation [Identifier] in Bone marrow by Butyrate esterase stain | LOINC | TRUE |  | 0.852 | 0 |
-| 43534058 | CYP1A2 gene allele [Genotype] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.849 | 0 |
-| 21493707 | TPMT gene mutations found [Identifier] in Blood or Tissue by Sequencing Nominal | LOINC | TRUE |  | 0.845 | 0 |
-| 3047166 | Epithelial cells [#/area] in Urine sediment by Automated count | LOINC | TRUE | /[HPF] | 0.844 | 162,840 |
-| 21493567 | CYP2C9 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.844 | 0 |
-| 1616438 | pH of Central venous blood | LOINC | TRUE | [pH] | 0.843 | 0 |
-| 3022810 | Sodium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.841 | 1,226,520 |
-| 3029058 | Nuclear matrix protein 22 [Presence] in Urine | LOINC | TRUE |  | 0.840 | 20,130 |
-| 3042547 | Nuclear matrix Ab pattern [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.839 | 0 |
-| 3013194 | Chloride [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.835 | 350,670 |
-| 647537 | Epithelial cells [Measurement] in Urine sediment | LOINC | FALSE |  | 0.833 | 0 |
-| 3004616 | Nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.833 | 7,356,980 |
-| 3018418 | pH of Serum or Plasma | LOINC | TRUE | [pH] | 0.830 | 2,714,570 |
-| 36204154 | AST to platelet ratio index in Serum and Blood by calculation | LOINC | TRUE | % | 0.830 | 2,900 |
-| 3036243 | Potassium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.830 | 9,793,470 |
-| 3005396 | Chloride [Moles/volume] in Vitreous fluid | LOINC | TRUE | mmol/L | 0.829 | 0 |
-| 46237023 | Hepatitis B virus core and surface Ab and surface Ag panel - Serum | LOINC | TRUE |  | 0.825 | 0 |
-| 1002341 | TPMT gene and NUDT15 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.825 | 0 |
-| 3013098 | Potassium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.823 | 33,200 |
-| 1001778 | Sodium [Moles/volume] in Serum or Plasma --1 hour post dose vasopressin | LOINC | TRUE | mmol/L | 0.822 | 0 |
-| 3009024 | Chloride [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.822 | 34,820 |
-| 4353613 | Respired oxygen concentration | SNOMED | TRUE |  | 0.821 | 0 |
-| 1002415 | Sodium [Moles/volume] in Serum or Plasma --2 hours post dose vasopressin | LOINC | TRUE | mmol/L | 0.821 | 0 |
-| 3012388 | pH of Mixed venous blood | LOINC | TRUE | [pH] | 0.819 | 409,190 |
-| 3010825 | Potassium [Moles/volume] in Vitreous fluid | LOINC | TRUE | mmol/L | 0.817 | 0 |
-| 36660125 | Hepatitis B virus surface Ag and Hepatitis B virus e Ab and Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.813 | 0 |
-| 3010683 | Neuronal nuclear type 2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.812 | 4,390 |
-| 3005629 | Inhaled oxygen flow rate | LOINC | TRUE |  | 0.808 | 172,450,490 |
-| 3026681 | Sodium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.805 | 34,440 |
-| 3042232 | Nuclear matrix Ab pattern [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.804 | 0 |
-| 3039651 | Potassium [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 0.804 | 5,800 |
-| 3041395 | Nucleosome Ab [Presence] in Serum | LOINC | TRUE |  | 0.803 | 0 |
-| 4353612 | Oxygen concentration | SNOMED | TRUE |  | 0.803 | 0 |
-| 3011339 | Nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.803 | 7,730 |
-| 46235425 | Hepatitis B virus little e Ag and Ab panel - Serum | LOINC | TRUE |  | 0.802 | 0 |
-| 4353936 | Inspired oxygen concentration | SNOMED | TRUE |  | 0.802 | 8,620,020 |
-| 36660732 | Hepatitis B virus DNA panel - Serum or Plasma | LOINC | TRUE |  | 0.801 | 0 |
-| 3050945 | Nuclear pore protein gp210 Ab [Presence] in Serum | LOINC | TRUE |  | 0.801 | 0 |
-| 36660717 | Hepatitis B virus surface Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.800 | 0 |
-| 3966606 | Prenatal hepatitis B and C panel - Serum or Plasma | LOINC | TRUE |  | 0.798 | 0 |
-| 3022670 | pH of Venous cord blood | LOINC | TRUE | [pH] | 0.797 | 114,270 |
-| 36660589 | Hepatitis B virus core Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.797 | 0 |
-| 36660011 | Hepatitis B virus surface Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.795 | 0 |
-| 3032987 | Sodium [Moles/volume] corrected for glucose in Serum or Plasma | LOINC | TRUE | mmol/L | 0.794 | 18,220 |
-| 3050932 | Hepatitis A virus Ab panel - Serum | LOINC | TRUE |  | 0.794 | 6,280 |
-| 3029103 | Nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.793 | 1,077,500 |
-| 3050002 | Nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.790 | 242,680 |
-| 1617420 | DNA mismatch repair in Cancer specimen by Immune stain Narrative | LOINC | TRUE |  | 0.781 | 0 |
-| 21493450 | Pulmonary function test panel | LOINC | TRUE |  | 0.770 | 0 |
-| 36031181 | DNA mismatch repair protein Msh3 [Presence] in Cancer specimen by Immune stain | LOINC | TRUE |  | 0.767 | 0 |
-| 3009343 | pH of Capillary blood | LOINC | TRUE | [pH] | 0.766 | 682,320 |
-| 36031552 | DNA mismatch repair protein Mlh3 [Presence] in Cancer specimen by Immune stain | LOINC | TRUE |  | 0.765 | 0 |
-| 3010421 | pH of Blood | LOINC | TRUE | [pH] | 0.763 | 3,403,090 |
-| 4137378 | Delivered oxygen concentration | SNOMED | TRUE |  | 0.759 | 0 |
-| 44806428 | pH of umbilical cord venous blood | SNOMED | TRUE |  | 0.758 | 0 |
-| 4108437 | Oxygen concentration in equipment | SNOMED | TRUE |  | 0.753 | 0 |
-| 40758532 | Asthma tracking panel | LOINC | TRUE |  | 0.753 | 0 |
-| 21494996 | Respiratory assessment panel | LOINC | TRUE |  | 0.751 | 0 |
-| 4315792 | pH measurement, venous | SNOMED | TRUE |  | 0.751 | 959,590 |
-| 40482644 | Oxygen percentage delivered | SNOMED | TRUE |  | 0.747 | 0 |
-| 3021002 | Oxygen [Partial pressure] in Inhaled gas | LOINC | TRUE | mm[Hg] | 0.745 | 0 |
-| 646654 | Melanoma-associated antigen 4 panel - Tissue by Immune stain | LOINC | FALSE |  | 0.737 | 0 |
-| 606776 | Finding of venous blood pH | SNOMED | TRUE |  | 0.735 | 0 |
-| 4353937 | Expired oxygen concentration | SNOMED | TRUE |  | 0.731 | 0 |
-| 3000492 | Spirometry study | LOINC | TRUE |  | 0.727 | 0 |
-| 1076796 | GPR - gamma glutamyl transpeptidase to platelet ratio | SNOMED | TRUE |  | 0.726 | 0 |
-| 3022893 | Aspartate aminotransferase/Alanine aminotransferase [Enzymatic activity ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.711 | 4,675,240 |
-| 4294874 | FEV1 after bronchodilation | SNOMED | TRUE |  | 0.710 | 46,980 |
-| 21493223 | Uroflowmetry panel | LOINC | TRUE |  | 0.708 | 0 |
-| 4019456 | Aspartate amino transferase/alanine amino transferase ratio measurement | SNOMED | TRUE |  | 0.707 | 0 |
-| 3031903 | MSH-2 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.706 | 3,600 |
-| 3023550 | FEV1 --post bronchodilation | LOINC | TRUE |  | 0.704 | 163,210 |
-| 3033688 | Peak flow meter device panel | LOINC | TRUE |  | 0.703 | 0 |
-| 738874 | Bronchodilatation test | OMOP Extension | TRUE |  | 0.702 | 0 |
-| 3022830 | FEV1 Predicted --post bronchodilation | LOINC | TRUE |  | 0.701 | 8,650 |
-| 42868459 | FEV1/FVC --post bronchodilation | LOINC | TRUE |  | 0.698 | 148,800 |
-| 44806062 | Aspartate transaminase/alanine transaminase ratio measurement | SNOMED | TRUE |  | 0.697 | 0 |
-| 3005025 | FEV1 --pre bronchodilation | LOINC | TRUE |  | 0.696 | 646,720 |
-| 3019056 | Alanine aminotransferase/Aspartate aminotransferase [Enzymatic activity ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.695 | 20,710 |
-| 4307179 | Activated partial thromboplastin time ratio | SNOMED | TRUE |  | 0.694 | 6,090 |
-| 42870571 | ERCC1 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.694 | 0 |
-| 3029042 | MSH-6 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.693 | 3,600 |
-| 44790105 | Simple lung function exercise test | SNOMED | TRUE |  | 0.692 | 0 |
-| 36031657 | Pulmonary vasodilator test panel | LOINC | TRUE |  | 0.691 | 0 |
-| 4094433 | Platelet aggregation ratio measurement | SNOMED | TRUE |  | 0.685 | 0 |
-| 40765594 | Microsatellite instability [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.680 | 0 |
-| 3031597 | MLH-1 Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.679 | 3,650 |
-| 37165156 | AST/ALT (aspartate aminotransferase/alanine aminotransferase) arbitrary concentration ratio in serum | SNOMED | TRUE |  | 0.671 | 0 |
-| 1002224 | Polysomnography panel | LOINC | TRUE |  | 0.670 | 0 |
-| 3034937 | Oxygen saturation device panel | LOINC | TRUE |  | 0.665 | 0 |
-| 37174395 | Presence of DNA mismatch repair protein Mlh1 in primary malignant neoplasm of colon by immunohistochemistry | SNOMED | TRUE |  | 0.664 | 0 |
-| 44790104 | Complex lung function exercise test | SNOMED | TRUE |  | 0.627 | 0 |
-| 40768344 | Test challenge type Respiratory system | LOINC | TRUE |  | 0.613 | 0 |
+| 3007463 | Buprenorphine [Presence] in Urine | LOINC | TRUE |  | 1.000 | 3,135,670 |
+| 1091888 | Epithelial cells.renal [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 1.000 | 0 |
+| 3015023 | Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 1.000 | 3,211,370 |
+| 3022761 | Ku Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 30,750 |
+| 3008401 | Mugwort IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.973 | 184,260 |
+| 40768023 | Ku Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.958 | 2,160 |
+| 3011760 | Epithelial cells.extrarenal [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.943 | 50,240 |
+| 3046825 | Epithelial cells.renal [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.941 | 0 |
+| 3052141 | Buprenorphine+Norbuprenorphine [Presence] in Urine | LOINC | TRUE |  | 0.937 | 132,200 |
+| 646444 | Mugwort IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.933 | 0 |
+| 3020297 | Epithelial cells.renal [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.931 | 71,820 |
+| 3033827 | Mugwort IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.930 | 0 |
+| 40768471 | Mugwort native (nArt v) 3 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.926 | 0 |
+| 3010189 | Epithelial cells [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.925 | 71,435,870 |
+| 3040902 | Mugwort IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.917 | 0 |
+| 3013797 | California Mugwort IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.916 | 0 |
+| 40766188 | Mugwort native (nArt v) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.914 | 0 |
+| 3001008 | Epithelial cells.squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.912 | 11,910,750 |
+| 1001926 | Buprenorphine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.911 | 30,570 |
+| 1091601 | Epithelial cells [#/area] in Urine sediment | LOINC | TRUE | /[LPF] | 0.910 | 0 |
+| 3014603 | Buprenorphine [Presence] in Urine by Confirmatory method | LOINC | TRUE |  | 0.903 | 745,350 |
+| 40765940 | Mugwort IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.902 | 0 |
+| 40759446 | Mugwort IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.895 | 0 |
+| 3042062 | Epithelial cells.non-squamous [#/area] in Urine sediment by Microscopy high power field | LOINC | TRUE | /[HPF] | 0.893 | 4,094,730 |
+| 42870555 | Ku Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.892 | 0 |
+| 1092204 | Epithelial cells.squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.889 | 0 |
+| 1176420 | Epithelial cells.renal [Presence] in Urine sediment | LOINC | TRUE |  | 0.888 | 54,990 |
+| 647935 | Buprenorphine [Measurement] in Urine | LOINC | FALSE |  | 0.887 | 0 |
+| 1002341 | TPMT gene and NUDT15 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.887 | 0 |
+| 3043138 | Epithelial cells.renal [#/area] in Urine by Computer assisted method | LOINC | TRUE | /[HPF] | 0.881 | 66,010 |
+| 40761460 | Buprenorphine+Norbuprenorphine [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.872 | 19,000 |
+| 37170857 | Mugwort pollen specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.872 | 0 |
+| 1092420 | Epithelial cells.non-squamous [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.872 | 0 |
+| 1092378 | Norbuprenorphine [Presence] in Urine | LOINC | TRUE |  | 0.869 | 0 |
+| 42529510 | Buprenorphine [Presence] in Specimen by Screen method | LOINC | TRUE |  | 0.869 | 39,530 |
+| 3043366 | Epithelial cells [#/area] in Urine sediment by Microscopy low power field | LOINC | TRUE | /[LPF] | 0.866 | 463,900 |
+| 1469855 | Buprenorphine [Presence] in Hair | LOINC | TRUE |  | 0.863 | 0 |
+| 40757291 | Ki Ab [Presence] in Serum | LOINC | TRUE |  | 0.862 | 0 |
+| 646972 | Ku Ab [Measurement] in Serum | LOINC | FALSE |  | 0.854 | 0 |
+| 1175818 | Buprenorphine-3-glucuronide [Presence] in Urine by Screen method | LOINC | TRUE |  | 0.851 | 3,480 |
+| 3966317 | NAT2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.849 | 0 |
+| 3966791 | NDUFAF5 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.834 | 0 |
+| 40768021 | He Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.832 | 0 |
+| 3049683 | HLA Ab panel - Serum | LOINC | TRUE |  | 0.832 | 18,220 |
+| 3038834 | MUTYH gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.831 | 0 |
+| 3005386 | K Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.830 | 2,180 |
+| 42528660 | NBN gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.830 | 3,510 |
+| 1002050 | NUDT15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.829 | 3,000 |
+| 40763551 | SLC22A5 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.829 | 3,480 |
+| 3049410 | CYP2D6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.828 | 2,060 |
+| 1001873 | DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.828 | 0 |
+| 3045231 | UGT1A1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.828 | 2,320 |
+| 3002134 | U Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.825 | 0 |
+| 3034859 | Tissue transglutaminase Ab panel - Serum | LOINC | TRUE |  | 0.824 | 10,660 |
+| 40766001 | Ku Ab [Presence] in Body fluid by Immunoassay | LOINC | TRUE |  | 0.823 | 0 |
+| 36305393 | Pure tone threshold audiometry panel | LOINC | TRUE |  | 0.822 | 0 |
+| 1091317 | Ku Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.817 | 0 |
+| 1617160 | Diagnostic audiology results panel | LOINC | TRUE |  | 0.806 | 0 |
+| 3031964 | Paraneoplastic Ab panel - Serum | LOINC | TRUE |  | 0.804 | 1,370 |
+| 36303714 | Connective tissue autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.788 | 0 |
+| 3965382 | Torch Ab.IgG panel - Serum | LOINC | TRUE |  | 0.776 | 0 |
+| 1761861 | Pure tone bone conduction threshold audiometry panel | LOINC | TRUE |  | 0.769 | 0 |
+| 4071702 | Audiometric test | SNOMED | TRUE |  | 0.764 | 511,750 |
+| 1259690 | Tick-borne Ab panel - Serum | LOINC | TRUE |  | 0.761 | 0 |
+| 3029075 | Extractable nuclear Ab panel - Serum | LOINC | TRUE |  | 0.759 | 0 |
+| 40758856 | Tissue transglutaminase IgA and IgG panel - Serum | LOINC | TRUE |  | 0.758 | 0 |
+| 40759267 | Fungal Ab panel - Serum | LOINC | TRUE |  | 0.754 | 0 |
+| 42528600 | Ganglioside Ab panel - Serum | LOINC | TRUE |  | 0.754 | 0 |
+| 36674484 | Alcohol Use Disorders Identification Test for Primary Care score | SNOMED | TRUE |  | 0.752 | 0 |
+| 1616467 | Auditory brainstem response panel | LOINC | TRUE |  | 0.750 | 0 |
+| 4217958 | Histocompatibility crossmatch | SNOMED | TRUE |  | 0.738 | 0 |
+| 4202350 | Basic comprehensive audiometry testing | SNOMED | TRUE |  | 0.735 | 0 |
+| 3050943 | Newborn hearing screening panel | LOINC | TRUE |  | 0.725 | 0 |
+| 3965290 | Total score (0 to 7) | LOINC | TRUE |  | 0.709 | 0 |
+| 37208713 | Adapted ASSIST-Lite (Alcohol, Smoking and Substance Involvement Screening Test Lite) - Alcohol total score | SNOMED | TRUE |  | 0.707 | 0 |
+| 1988459 | Total score NRS_2002 | LOINC | TRUE |  | 0.696 | 0 |
+| 4091138 | Speech audiometry | SNOMED | TRUE |  | 0.696 | 239,540 |
+| 4105236 | Special audiometric function test | SNOMED | TRUE |  | 0.694 | 0 |
+| 43533765 | Newborn hearing screen panel of Ear - left | LOINC | TRUE |  | 0.694 | 0 |
+| 37208716 | Adapted ASSIST-Lite (Alcohol, Smoking and Substance Involvement Screening Test Lite) - Sedative total score | SNOMED | TRUE |  | 0.689 | 0 |
+| 4018610 | HLA typing, mixed lymphocyte culture | SNOMED | TRUE |  | 0.680 | 6,030 |
+| 4058764 | HLA tissue typing | SNOMED | TRUE |  | 0.680 | 0 |
+| 1988902 | Total score age adjusted | LOINC | TRUE |  | 0.679 | 0 |
+| 37208714 | Adapted ASSIST-Lite (Alcohol, Smoking and Substance Involvement Screening Test Lite) - Cannabis total score | SNOMED | TRUE |  | 0.677 | 0 |
+| 37208712 | Adapted ASSIST-Lite (Alcohol, Smoking and Substance Involvement Screening Test Lite) - Tobacco total score | SNOMED | TRUE |  | 0.670 | 0 |
+| 1002345 | Substance use disorder score | LOINC | TRUE |  | 0.669 | 0 |
+| 37208715 | Adapted ASSIST-Lite (Alcohol, Smoking and Substance Involvement Screening Test Lite) - Stimulant total score | SNOMED | TRUE |  | 0.666 | 0 |
+| 4101791 | Human leukocyte antigen gene test | SNOMED | TRUE |  | 0.663 | 0 |
+| 4094296 | Human leukocyte antigen genotype determination | SNOMED | TRUE |  | 0.662 | 171,380 |
+| 3002256 | Pathology report gross observation | LOINC | TRUE |  | 0.662 | 57,870 |
+| 37021251 | Total score ORT | LOINC | TRUE |  | 0.661 | 0 |
+| 4262296 | Human leukocyte antigen phenotyping | SNOMED | TRUE |  | 0.661 | 0 |
+| 649445 | Total score Reported.MNA-SF | LOINC | FALSE |  | 0.659 | 0 |
+| 2213280 | Level I - Surgical pathology, gross examination only | CPT4 | TRUE |  | 0.658 | 5,702,030 |
+| 37208717 | Adapted ASSIST-Lite (Alcohol, Smoking and Substance Involvement Screening Test Lite) - Opioid total score | SNOMED | TRUE |  | 0.657 | 0 |
+| 4095323 | Human leukocyte antigen isotype determination | SNOMED | TRUE |  | 0.656 | 0 |
+| 647564 | Total score Reported.SARC-F | LOINC | FALSE |  | 0.656 | 0 |
+| 40758359 | Immunophenotyping study | LOINC | TRUE |  | 0.652 | 31,640 |
+| 3964745 | Pathology report microscopic observation in Specimen | LOINC | TRUE |  | 0.648 | 0 |
+| 1259585 | Total score Hendrich II | LOINC | TRUE |  | 0.647 | 0 |
+| 36684305 | Assessment score | SNOMED | TRUE |  | 0.644 | 0 |
+| 4014770 | HLA typing, primed lymphocyte culture | SNOMED | TRUE |  | 0.642 | 3,570 |
+| 1175343 | PESI Total score | LOINC | TRUE |  | 0.640 | 0 |
+| 42529483 | Pathology report intraoperative observation in Specimen Document | LOINC | TRUE |  | 0.637 | 0 |
+| 3045178 | Pathology report final diagnosis | LOINC | TRUE |  | 0.637 | 247,690 |
+| 4018612 | HLA serotyping | SNOMED | TRUE |  | 0.636 | 0 |
+| 4098214 | Histopathology test | SNOMED | TRUE |  | 0.631 | 2,719,960 |
+| 3028879 | Pathologic findings | LOINC | TRUE |  | 0.628 | 0 |
+| 3007597 | Pathology report gross observation Narrative | LOINC | TRUE |  | 0.626 | 2,926,940 |
+| 4154953 | Histopathology interpretation | SNOMED | TRUE |  | 0.621 | 0 |
+| 2213281 | Level II - Surgical pathology, gross and microscopic examination Appendix, incidental Fallopian tube, sterilization Fingers/toes, amputation, traumatic Foreskin, newborn Hernia sac, any location Hydrocele sac Nerve Skin, plastic repair Sympathetic gang... | CPT4 | TRUE |  | 0.614 | 4,487,300 |
+| 4091748 | PUVA test | SNOMED | TRUE |  | 0.584 | 0 |
+| 44791396 | Diagnostic ultraviolet skin test | SNOMED | TRUE |  | 0.567 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 574 | -cyp2b6 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | CYP2B6 gene allele [Identifier] in Blood or Tissue by Molecular genetics method |
-| 575 | -cyp2c9 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | CYP2C9 gene allele [Identifier] in Blood or Tissue by Molecular genetics method |
-| 576 | -cyp3a5 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | CYP3A5 gene allele [Identifier] in Blood or Tissue by Molecular genetics method |
-| 577 | -cyp4f2 |  |  | 3121 | 3016 | 100% | name+values | 46.78 | [11, 11, 11, 11, 11, 11, 13, 13, 13] |  | N[1450] |  |  |  |  |  | CYP4F2 gene allele [Identifier] in Blood or Tissue by Molecular genetics method |
-| 578 | -nxp2 |  |  | 874 | 765 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  | Nuclear matrix protein 2 Ab [Presence] in Serum |
-| 579 | -tpmt |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  | TPMT gene allele [Identifier] in Blood or Tissue by Molecular genetics method |
-| 580 | ap-k | mmol/l | mmol/l | 50273 | 10798 | 100% | name+unit+values | 0.04 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.6] | AF[3.4,4.7] AM[3.4,4.7] MF[3.4,4.7] MM[3.4,4.7] | A[6416];L[916];H[633];HH[66] |  |  | Kalium |  |  | Potassium [Moles/volume] in Arterial plasma |
-| 581 | ap-na | mmol/l | mmol/l | 50288 | 10809 | 100% | name+unit+values | 0.07 | [131, 133, 135, 136, 137, 138, 139, 140, 142] | AF[137,144] AM[137,144] MF[137,144] MM[137,144] | N[16];A[18534];L[4460];LL[632];H[452] |  |  | Natrium |  | Native preparation | Sodium [Moles/volume] in Arterial plasma |
-| 582 | b-tpmt-d |  |  | 616 | 588 | 95% | name | 100 |  |  | N[40] |  |  |  | Blood | DNA test | TPMT gene allele [Identifier] in Blood by Molecular genetics method |
-| 583 | bm-aspir |  |  | 2021 | 1112 | 100% | name | 98.66 |  |  |  |  |  |  | Bone marrow |  | Microscopic observation [Identifier] in Bone marrow |
-| 584 | fs-tp-1 |  |  | 1698 | 1432 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
-| 585 | fs-tp-3 |  |  | 868 | 693 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
-| 586 | fs-tp-4 |  |  | 927 | 845 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |  |
-| 587 | happi | % | % | 838 | 168 | 48% | name+unit+values | 0.24 | [26, 30, 35, 40, 45, 50, 55, 65, 85] |  |  |  |  |  |  |  | Inhaled oxygen concentration |
-| 588 | happi |  |  | 774 | 418 | 44% | name | 93.54 |  |  |  |  |  |  |  |  | Inhaled oxygen concentration |
-| 589 | nxp2 |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  |  | Nuclear matrix protein 2 Ab [Presence] in Serum |
-| 590 | pf-pmn | % | % | 562 | 398 | 92% | name+unit+values | 0 | [2, 3, 5, 8, 11, 16, 25, 39, 64] |  |  |  |  |  | Pleural fluid |  | Polymorphonuclear cells/100 leukocytes in Pleural fluid |
-| 591 | pt-apri |  |  | 1030 | 809 | 100% | name+values | 5.05 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.5, 0.7, 0.9, 1.5] | AF[,0.5] AM[,0.5] | N[173];A[187];H[173] |  |  |  | Patient |  | Aspartate aminotransferase to Platelet ratio index [Ratio] |
-| 592 | pt-spird-x |  |  | 9267 | 7226 | 100% | name | 100 |  |  | N[695] |  |  |  | Patient |  | Spirometry panel |
-| 593 | pt-spiro-x |  |  | 850 | 781 | 100% | name | 100 |  |  | N[23] |  |  |  | Patient |  | Spirometry panel |
-| 594 | pt-spirob, |  |  | 746 | 586 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
-| 595 | pt-spirob,tk |  |  | 986 | 724 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Spirometry pre and post bronchodilation panel |
-| 596 | pt-spr |  |  | 752 | 437 | 100% | name | 100 |  |  | N[148] |  |  |  | Patient |  | Spirometry exercise challenge panel |
-| 597 | pt-utp-1 |  |  | 3450 | 3164 | 100% | name | 100 |  |  | N[362];A[75];AA[1548] |  |  |  | Patient |  |  |
-| 598 | s-aspfumg | mg/l | mg/l | 745 | 580 | 89% | name+unit+values | 0 | [8, 12.7, 18.1, 24.7, 32.6, 43.2, 56.7, 78.8, 120] |  | N[151] |  |  |  | Serum |  | Aspergillus fumigatus IgG Ab [Mass/volume] in Serum |
-| 599 | s-hephiv |  |  | 965 | 635 | 100% | name | 100 |  |  | N[181];A[26] |  |  |  | Serum |  | Hepatitis B and C and HIV panel - Serum |
-| 600 | s-nxp2-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) | Nuclear matrix protein 2 Ab [Presence] in Serum |
-| 601 | s-stpn18c | mg/l | mg/l | 547 | 363 | 71% | name+unit+values | 0 | [0.054, 0.11, 0.22, 0.37, 0.6, 0.86, 1.5, 3, 7] |  | N[148] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum |
-| 602 | s-stpn19f | mg/l | mg/l | 506 | 340 | 66% | name+unit+values | 0 | [0.1, 0.17, 0.27, 0.52, 0.85, 1.3, 2.6, 4.5, 9.5] |  | N[128] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum |
-| 603 | s-stpn23f | mg/l | mg/l | 526 | 348 | 68% | name+unit+values | 0 | [0.046, 0.1, 0.19, 0.36, 0.53, 0.91, 1.6, 2.9, 8.7] |  | N[140] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum |
-| 604 | s-stpn7f | mg/l | mg/l | 542 | 355 | 70% | name+unit+values | 0 | [0.071, 0.15, 0.26, 0.48, 0.7, 1.2, 1.9, 2.8, 5.1] |  | N[140] |  |  |  | Serum |  | Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum |
-| 605 | sy-pmn | % | % | 1206 | 793 | 78% | name+unit+values | 0 | [8, 19, 33, 49, 62, 73, 81, 88, 92] |  |  |  |  |  | Synovial fluid |  | Polymorphonuclear cells/100 leukocytes in Synovial fluid |
-| 606 | ts-hnpccih |  |  | 1515 | 1419 | 100% | name | 100 |  |  | N[84];A[25];AA[641] |  |  |  | Tissue |  | DNA mismatch repair protein panel - Tissue by Immune stain |
-| 607 | tyyppi16hpv |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[9] | POS 2%, NEG 98% |  |  |  |  | Human papillomavirus 16 DNA [Presence] in Specimen by NAA with probe detection |
-| 608 | tyyppi18hpv |  |  | 1348 | 1291 | 100% | name | 100 |  |  | A[7] | POS <1%, NEG 99% |  |  |  |  | Human papillomavirus 18 DNA [Presence] in Specimen by NAA with probe detection |
-| 609 | u-epi | e6/l | e6/l | 8723 | 2678 | 98% | name+unit+values | 0 | [0.2, 0.8, 1, 1.7, 2.2, 3.4, 5, 8.8, 18.4] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] |  |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
-| 610 | u-epit | e6/l | e6/l | 189498 | 74467 | 94% | name+unit+values | 0.13 | [0.2, 1, 1, 1.8, 2, 3.1, 5, 8, 16.3] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[3511];A[19793];H[2070] |  |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
-| 611 | u-epit |  |  | 10746 | 7848 | 5% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] MM[0,10] | N[1072];A[112];H[18] | NEG <1%, ABOVE 1% |  |  | Urine |  | Epithelial cells [#/volume] in Urine |
-| 612 | vp-cl | mmol/l | mmol/l | 10891 | 4603 | 98% | name+unit+values | 0 | [100, 102, 104, 105, 106, 107, 108, 110, 111] | AF[100,110] AM[100,110] MF[96,107] MM[100,110] | A[3297] |  |  | Kloridi |  | Clearance | Chloride [Moles/volume] in Venous plasma |
-| 613 | vp-k | mmol/l | mmol/l | 10892 | 4606 | 98% | name+unit+values | 0 | [3.6, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 4.5, 4.7] | AF[3.5,4.8] AM[3.5,4.8] | A[1524] |  |  | Kalium |  |  | Potassium [Moles/volume] in Venous plasma |
-| 614 | vp-na | mmol/l | mmol/l | 10895 | 4607 | 98% | name+unit+values | 0 | [133, 135, 137, 138, 139, 140, 140, 141, 143] | AF[137,145] AM[137,145] MF[137,145] MM[137,145] | A[3165] |  |  | Natrium |  | Native preparation | Sodium [Moles/volume] in Venous plasma |
-| 615 | vp-ph |  |  | 5129 | 1015 | 100% | name+values | 1.38 | [7.27, 7.3, 7.32, 7.33, 7.35, 7.36, 7.37, 7.39, 7.42] | AF[7.32,7.42] AM[7.32,7.42] | A[2027] | BELOW <1% |  | Happamuusaste; Esofaguksen ja kardian pH-mittaus; Maha, pH:n pitkäaikaisrekisteröinti |  |  | pH of Venous plasma |
+| 675 | -ku72/86 |  |  | 1000 | 857 | 100% | name | 100 |  |  | A[13] | POS 2%, NEG 98% |  |  |  |  | Ku Ab [Presence] in Serum |
+| 676 | -nudt15 |  |  | 3128 | 3023 | 100% | name+values | 97.63 | [16, 16, 16, 16, 16, 16, 16, 16, 16] |  | N[1450] |  |  |  |  |  | NUDT15 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
+| 677 | -tupa15 |  |  | 118 | 108 | 89% | name | 100 |  |  |  |  |  |  |  |  | Surgical pathology study |
+| 678 | audit | form | form | 399 | 398 | 33% | name+unit+values | 0 | [0, 1, 2, 2, 3, 4, 5, 7, 9] |  |  |  |  |  |  |  | Total score [AUDIT] |
+| 679 | audit |  |  | 826 | 730 | 67% | name+values | 4.12 | [0, 1, 1, 2, 3, 4, 4, 6, 8] |  | N[132] | BELOW <1% |  |  |  |  | Total score [AUDIT] |
+| 680 | audit-c |  |  | 187 | 163 | 100% | name+values | 0 | [1, 1, 2, 2, 3, 3, 3, 4, 5] |  |  |  |  |  |  |  | Total score [AUDIT-C] |
+| 681 | auditkysely | form | form | 414 | 411 | 100% | name+unit+values | 0 | [0, 1, 1, 2, 3, 3, 4, 6, 7] |  |  |  |  |  |  |  | Total score [AUDIT] |
+| 682 | bup |  |  | 644 | 77 | 100% | name | 100 |  |  |  | NEG 33% |  |  |  |  | Buprenorphine [Presence] in Urine |
+| 683 | bup10 |  |  | 507 | 22 | 100% | name | 100 |  |  |  |  |  |  |  |  | Buprenorphine [Presence] in Urine |
+| 684 | ku72/86 |  |  | 1514 | 1335 | 100% | name | 100 |  |  |  | POS <1%, NEG 90% |  |  |  |  | Ku Ab [Presence] in Serum |
+| 685 | pt-aud-koj |  |  | 121 | 37 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Audiometry panel |
+| 686 | pt-audio |  |  | 661 | 601 | 100% | name | 100 |  |  | N[60] |  |  |  | Patient |  | Audiometry panel |
+| 687 | pt-audio, |  |  | 249 | 238 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Audiometry panel |
+| 688 | pt-audio,tk |  |  | 446 | 407 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Audiometry panel |
+| 689 | pt-audio-1 |  |  | 1337 | 1181 | 98% | name | 97.31 |  |  |  |  |  |  | Patient |  | Audiometry panel |
+| 690 | pt-audio/i |  |  | 442 | 399 | 100% | name+values | 4.07 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  |  |  |  |  | Patient |  | Audiometry panel |
+| 691 | pt-audit |  |  | 116 | 111 | 100% | name+values | 5.17 | [0, 1, 1, 2, 3, 3, 4, 5, 8] |  |  |  |  |  | Patient |  | Total score [AUDIT] |
+| 692 | pt-kudsop |  |  | 614 | 604 | 100% | name | 100 |  |  | N[442] |  |  |  | Patient |  | Histocompatibility study |
+| 693 | pt-uvb |  |  | 831 | 43 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Ultraviolet B phototherapy |
+| 694 | pujo | u/ml | u/ml | 120 | 117 | 15% | name+unit+values | 0 | [0.05, 0.35, 0.45, 0.56, 0.82, 1.2, 1.7, 4.6, 7.4] |  | A[96] |  |  |  |  |  | Mugwort (Artemisia vulgaris) IgE Ab [Units/volume] in Serum |
+| 695 | pujo |  |  | 649 | 625 | 80% | name+values | 81.51 | [0, 0.4, 0.49, 0.63, 0.81, 1, 1.4, 2.3, 4] | AF[,0.35] AM[,0.35] | N[14];A[104] | BELOW 82% |  |  |  |  | Mugwort (Artemisia vulgaris) IgE Ab [Units/volume] in Serum |
+| 696 | s-kb-lop |  |  | 192 | 190 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
+| 697 | s-kuab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 1%, NEG 98% |  |  | Serum | Qualitative test (also semi-quantitative) | Ku Ab [Presence] in Serum |
+| 698 | s-kudosab |  |  | 1068 | 989 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Serum |  | Tissue Ab panel - Serum |
+| 699 | s-pujospe | u/ml | u/ml | 646 | 624 | 67% | name+unit+values | 12.85 | [0.01, 0.02, 0.04, 0.1, 0.16, 0.29, 0.52, 1.06, 2.28] |  | A[136] |  |  |  | Serum |  | Mugwort (Artemisia vulgaris) IgE Ab [Units/volume] in Serum |
+| 700 | s-pujospe |  |  | 313 | 300 | 33% | name | 83.39 |  |  | N[12];A[7] | BELOW 78% |  |  | Serum |  | Mugwort (Artemisia vulgaris) IgE Ab [Units/volume] in Serum |
+| 701 | ts-tupa15 | form | form | 238 | 225 | 29% | name+unit | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 702 | ts-tupa15 |  |  | 583 | 526 | 71% | name | 100 |  |  |  |  |  |  | Tissue |  | Surgical pathology study |
+| 703 | u-bup |  |  | 145 | 12 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Buprenorphine [Presence] in Urine |
+| 704 | u-bupre-0 |  |  | 642 | 391 | 100% | name | 100 |  |  |  | POS 1%, NEG 97% |  |  | Urine |  | Buprenorphine [Presence] in Urine |
+| 705 | u-tub.ep | u/field | u/field | 128 | 96 | 6% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[128] |  |  |  | Urine |  | Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field |
+| 706 | u-tub.ep |  |  | 2024 | 585 | 94% | name | 100 |  |  | N[2024] |  |  |  | Urine |  | Epithelial cells.renal [#/area] in Urine sediment |
+| 707 | u-tubulep | u/field | u/field | 123 | 112 | 68% | name+unit+values | 7.32 | [0, 1, 1, 1, 1, 1, 1, 1, 2] |  |  |  |  |  | Urine |  | Epithelial cells.renal [#/area] in Urine sediment by Microscopy high power field |
 

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,223 +142,208 @@ Here is group 124.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3005322 | IgE [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 1.000 | 6,386,470 |
-| 3007164 | IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 4,188,400 |
-| 3007368 | IgG [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 1.000 | 25,880 |
-| 3007798 | IgG/Albumin [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 1.000 | 28,440 |
-| 3005719 | IgG [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 2,866,830 |
-| 3028026 | IgM [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 2,325,670 |
-| 3027135 | IgG subclass 1 [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 120,460 |
-| 3024980 | IgG subclass 4 [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 133,420 |
-| 3024139 | IgG subclass 3 [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 119,340 |
-| 3028192 | IgG subclass 2 [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 119,360 |
-| 3004269 | Kappa light chains [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 1.000 | 3,360 |
-| 3034860 | Kappa light chains.free [Mass/volume] in Serum | LOINC | TRUE | mg/L | 1.000 | 705,000 |
-| 3053209 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum | LOINC | TRUE | 1 | 1.000 | 651,890 |
-| 3002067 | Lambda light chains [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 1.000 | 3,060 |
-| 3007778 | Kappa light chains/Lambda light chains [Mass Ratio] in Serum | LOINC | TRUE | 1 | 1.000 | 325,930 |
-| 1091281 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.986 | 0 |
-| 1091621 | Kappa light chains.free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.986 | 0 |
-| 3047169 | Lambda light chains.free [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.983 | 745,680 |
-| 3017831 | Lambda light chains [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.971 | 12,920 |
-| 3004677 | Kappa light chains [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.971 | 13,080 |
-| 21493215 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum by Nephelometry | LOINC | TRUE | 1 | 0.968 | 6,660 |
-| 21493214 | Lambda light chains.free [Mass/volume] in Serum by Nephelometry | LOINC | TRUE | mg/L | 0.960 | 37,830 |
-| 21493213 | Kappa light chains.free [Mass/volume] in Serum by Nephelometry | LOINC | TRUE | mg/L | 0.959 | 3,420 |
-| 3036727 | Kappa light chains.free [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.959 | 5,020 |
-| 3017855 | Kappa light chains/Lambda light chains [Mass Ratio] in Serum by Immunoassay | LOINC | TRUE | 1 | 0.950 | 111,330 |
-| 3037010 | Lambda light chains.free [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.948 | 10,590 |
-| 42529219 | IgE [Units/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | [iU]/L | 0.944 | 158,440 |
-| 3005006 | IgA subclass 2 [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.942 | 6,750 |
-| 3019812 | Kappa light chains [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.941 | 189,920 |
-| 3046475 | Kappa light chains.free [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.939 | 1,000 |
-| 3017626 | IgA.secretory [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.936 | 0 |
-| 1617638 | IgG subclass 4 [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.936 | 0 |
-| 3002182 | Oligoclonal bands [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.935 | 9,520 |
-| 3028684 | IgA subclass 1 [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.932 | 7,210 |
-| 3031501 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Urine | LOINC | TRUE |  | 0.932 | 32,790 |
-| 3040323 | Lambda light chains.free [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.931 | 0 |
-| 46234774 | IgG [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | umol/L | 0.930 | 0 |
-| 37160008 | Kappa light chain/lambda light chain mass concentration ratio in serum | SNOMED | TRUE |  | 0.930 | 0 |
-| 3006969 | Lambda light chains [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.929 | 27,060 |
-| 46234776 | IgM [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.927 | 0 |
-| 1617596 | IgG subclass 2 [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.926 | 0 |
-| 3034597 | Kappa light chains.free [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.924 | 53,540 |
-| 3035082 | Kappa light chains [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.923 | 170,960 |
-| 44816758 | IgM.kappa [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.923 | 1,930 |
-| 46234772 | IgA [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.922 | 0 |
-| 3032480 | Kappa light chains/Lambda light chains [Mass Ratio] in 24 hour Urine | LOINC | TRUE | 1 | 0.921 | 0 |
-| 3032461 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in 24 hour Urine | LOINC | TRUE |  | 0.920 | 3,390 |
-| 3047175 | Kappa light chains/Lambda light chains [Mass Ratio] in Urine | LOINC | TRUE | 1 | 0.919 | 26,160 |
-| 44816756 | IgA.kappa [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.918 | 2,270 |
-| 3004640 | Lambda light chains [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.917 | 184,340 |
-| 3048227 | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE |  | 0.915 | 0 |
-| 37172908 | Kappa free light chains mass concentration in serum | SNOMED | TRUE |  | 0.915 | 0 |
-| 3037043 | Lambda light chains.free [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.915 | 76,090 |
-| 3046340 | Immune complex IgE [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.911 | 28,190 |
-| 3048569 | Kappa light chains.free [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | g/L | 0.910 | 0 |
-| 37174509 | IgG antibody/albumin mass concentration ratio in CSF | SNOMED | TRUE |  | 0.909 | 0 |
-| 3006706 | IgM [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.908 | 1,390 |
-| 40760888 | Immunoglobulin light chains.free panel - Serum | LOINC | TRUE |  | 0.907 | 39,850 |
-| 646723 | Lambda light chains [Measurement] in Urine | LOINC | FALSE |  | 0.907 | 0 |
-| 36031523 | Indoor respiratory allergen IgE panel - Serum | LOINC | TRUE |  | 0.907 | 0 |
-| 648652 | Kappa light chains [Measurement] in Urine | LOINC | FALSE |  | 0.906 | 0 |
-| 3053300 | Lambda light chains.free [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | g/L | 0.906 | 0 |
-| 648002 | Kappa light chains [Measurement] in Serum | LOINC | FALSE |  | 0.906 | 0 |
-| 3028829 | Immunoglobulin light chains panel - 24 hour Urine | LOINC | TRUE |  | 0.906 | 0 |
-| 3001151 | Sole IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.905 | 2,350 |
-| 46235426 | IgG [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.903 | 0 |
-| 3049500 | Kappa light chains/Lambda light chains [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE |  | 0.901 | 0 |
-| 37171704 | IgG antibody subclass 1 mass concentration in serum | SNOMED | TRUE |  | 0.901 | 0 |
-| 44816757 | IgA.lambda [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.901 | 2,270 |
-| 44816759 | IgM.lambda [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.900 | 1,940 |
-| 3045582 | Kappa light chains [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.900 | 0 |
-| 37172937 | Free kappa/lambda light chain ratio in serum | SNOMED | TRUE |  | 0.899 | 0 |
-| 3050153 | Food allergen panel - Serum | LOINC | TRUE |  | 0.899 | 31,430 |
-| 3013765 | Hay IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.897 | 0 |
-| 40759883 | Oligoclonal Bands IgG [Presence] in Cerebral spinal fluid by Isoelectric focusing | LOINC | TRUE |  | 0.897 | 138,810 |
-| 645702 | IgE [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.895 | 0 |
-| 3024218 | Fig IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.894 | 0 |
-| 3008278 | IgA [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.894 | 2,310 |
-| 37169927 | IgG mass concentration in CSF | SNOMED | TRUE |  | 0.894 | 0 |
-| 3002670 | Multiple inhalant allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.894 | 42,560 |
-| 37171515 | IgG antibody subclass 4 mass concentration in serum | SNOMED | TRUE |  | 0.893 | 0 |
-| 3050039 | IgG subclass panel [Mass/volume] - Serum | LOINC | TRUE |  | 0.893 | 2,760 |
-| 21492784 | Miscellaneous allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.893 | 8,190 |
-| 3023949 | Allscale IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.892 | 0 |
-| 46234773 | IgE [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.892 | 0 |
-| 3042702 | Immunoglobulin light chains [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.892 | 0 |
-| 37170755 | IgG antibody subclass 3 mass concentration in serum | SNOMED | TRUE |  | 0.891 | 0 |
-| 3016604 | IgE [Mass/volume] in Serum | LOINC | TRUE | ug/L | 0.891 | 334,980 |
-| 3045741 | Immune complex IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.890 | 0 |
-| 1091526 | Gamma globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.888 | 0 |
-| 3000911 | Albumin/Globulin [Mass Ratio] in Cerebral spinal fluid | LOINC | TRUE | 1 | 0.888 | 0 |
-| 3019406 | Latex IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.888 | 42,290 |
-| 3005184 | Globulin [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | g/L | 0.886 | 0 |
-| 3047220 | Lambda light chains [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.886 | 0 |
-| 44816755 | IgG.lambda [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.886 | 2,280 |
-| 646158 | Fig IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.882 | 0 |
-| 37173971 | IgG antibody subclass 2 mass concentration in serum | SNOMED | TRUE |  | 0.881 | 0 |
-| 3047712 | IgA [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.881 | 9,720 |
-| 4027681 | Cerebrospinal fluid IgG ratio and IgG index | SNOMED | TRUE |  | 0.879 | 0 |
-| 3013708 | Smelt IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.879 | 0 |
-| 1091698 | Immunoglobulin light chains.free panel - Serum or Plasma | LOINC | TRUE |  | 0.879 | 0 |
-| 1469695 | IgG subclass 3 [Mass/volume] in Cord blood by Nephelometry | LOINC | TRUE | g/L | 0.875 | 0 |
-| 3050996 | IgG and IgG subclass panel [Mass/volume] - Serum | LOINC | TRUE |  | 0.875 | 0 |
-| 3014599 | Egg white IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.875 | 414,710 |
-| 1469561 | IgG subclass 4 [Mass/volume] in Cord blood by Nephelometry | LOINC | TRUE | g/L | 0.873 | 0 |
-| 44816754 | IgG.kappa [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.873 | 2,450 |
-| 40759884 | Oligoclonal Bands IgM [Presence] in Cerebral spinal fluid by Isoelectric focusing | LOINC | TRUE |  | 0.873 | 0 |
-| 3025467 | IgA.secretory [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[arb'U]/L | 0.872 | 0 |
-| 37172973 | Lambda free light chains mass concentration in serum | SNOMED | TRUE |  | 0.870 | 0 |
-| 3021479 | IgA [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.869 | 14,020 |
-| 1469490 | IgG subclass 1 [Mass/volume] in Cord blood by Nephelometry | LOINC | TRUE | g/L | 0.868 | 0 |
-| 40759242 | IgA [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.867 | 0 |
-| 37208788 | IgM (immunoglobulin M) mass concentration in serum | SNOMED | TRUE |  | 0.865 | 0 |
-| 3034046 | IgD [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.864 | 0 |
-| 3045714 | Immune complex.IgM [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.864 | 0 |
-| 21493862 | Immunoglobulin light chains.free panel - Serum by Nephelometry | LOINC | TRUE |  | 0.863 | 0 |
-| 3016475 | IgM [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.862 | 149,740 |
-| 1092321 | Egg White IgE Panel - Serum | LOINC | TRUE |  | 0.861 | 0 |
-| 3021492 | IgG/Albumin [Mass Ratio] in Serum | LOINC | TRUE | 1 | 0.861 | 7,700 |
-| 1469926 | IgG subclass 2 [Mass/volume] in Cord blood by Nephelometry | LOINC | TRUE | g/L | 0.860 | 0 |
-| 3024516 | IgM.monoclonal [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.860 | 0 |
-| 40759046 | IgM [Mass/volume] in Serum by Electrophoresis | LOINC | TRUE | mg/L | 0.857 | 0 |
-| 40766216 | Nut allergen panel - Serum | LOINC | TRUE |  | 0.856 | 0 |
-| 3045091 | Immunoglobulin light chains panel - Urine | LOINC | TRUE |  | 0.856 | 0 |
-| 3015390 | IgG [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.855 | 10,800 |
-| 3022852 | IgG/Protein.total in Cerebral spinal fluid | LOINC | TRUE | % | 0.855 | 0 |
-| 40759881 | Oligoclonal Bands IgG [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.855 | 0 |
-| 3047387 | IgG [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.854 | 485,610 |
-| 3022932 | Gamma globulin [Mass/volume] in Cerebral spinal fluid by Electrophoresis | LOINC | TRUE | mg/L | 0.853 | 1,460 |
-| 3047350 | Kappa light chains.free [Presence] in Serum by Immunofixation | LOINC | TRUE |  | 0.848 | 0 |
-| 3041250 | Core respiratory allergens panel - Serum | LOINC | TRUE |  | 0.846 | 0 |
-| 3045431 | Immune complex.IgG [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.845 | 0 |
-| 3048484 | Oligoclonal bands [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.843 | 1,720 |
-| 40771471 | Albumin/Globulin [Mass Ratio] in Cerebral spinal fluid by Electrophoresis | LOINC | TRUE | % | 0.838 | 0 |
-| 36031555 | Immunoglobulin light chains.free panel - Urine | LOINC | TRUE |  | 0.837 | 0 |
-| 3018743 | IgA subclass 2 [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.831 | 0 |
-| 37171558 | IgG antibody subclass mass concentration in serum | SNOMED | TRUE |  | 0.831 | 0 |
-| 36304086 | Kappa light chains [Presence] in 24 hour Urine by Immunofixation | LOINC | TRUE |  | 0.829 | 0 |
-| 3050740 | Protein fractions.oligoclonal bands.intrathecal [Presence] in Serum and CSF | LOINC | TRUE |  | 0.827 | 2,050 |
-| 3020222 | IgG clearance/Albumin clearance [Ratio] in Serum and CSF | LOINC | TRUE |  | 0.826 | 15,800 |
-| 4013963 | Cerebrospinal fluid oligoclonal bands | SNOMED | TRUE |  | 0.820 | 52,530 |
-| 1469657 | Peanut components allergen IgE panel - Serum by Immunoassay | LOINC | TRUE |  | 0.819 | 0 |
-| 40760776 | Oligoclonal Bands IgG [Presence] in Serum or Plasma by Isoelectric focusing | LOINC | TRUE |  | 0.817 | 0 |
-| 3034292 | Oligoclonal bands [#] in Cerebral spinal fluid by Electrophoresis | LOINC | TRUE | 1 | 0.817 | 9,640 |
-| 3017024 | Kappa light chains [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.816 | 0 |
-| 3041582 | Gamma globulin/Beta globulin [Mass Ratio] in Cerebral spinal fluid by Electrophoresis | LOINC | TRUE |  | 0.816 | 0 |
-| 3033455 | IgG in CSF/IgG in serum | LOINC | TRUE | 1 | 0.814 | 1,500 |
-| 3012901 | Oligoclonal bands [Interpretation] in Cerebral spinal fluid by Electrophoresis | LOINC | TRUE |  | 0.811 | 17,480 |
-| 3024474 | Albumin [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.811 | 109,580 |
-| 3050426 | Respiratory allergen panel, US - Southern Florida - Serum | LOINC | TRUE |  | 0.799 | 0 |
-| 44787052 | MICA IgG panel - Serum | LOINC | TRUE |  | 0.794 | 0 |
-| 1091832 | Egg Comprehensive IgE Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.793 | 0 |
-| 3049219 | Respiratory allergen panel, US - Central Florida - Serum | LOINC | TRUE |  | 0.792 | 0 |
-| 3048238 | Respiratory allergen panel, US - California central valley - Serum | LOINC | TRUE |  | 0.792 | 0 |
-| 4098560 | Immunoglobulin G subclass measurement | SNOMED | TRUE |  | 0.782 | 5,090 |
-| 40758424 | Protein electrophoresis and Immunoglobulins panel - Serum | LOINC | TRUE |  | 0.775 | 0 |
-| 3016782 | Immunoelectrophoresis panel - Serum | LOINC | TRUE |  | 0.765 | 76,720 |
-| 3012487 | Cardiolipin IgG and IgM panel - Serum | LOINC | TRUE |  | 0.765 | 11,570 |
-| 3052861 | Borrelia burgdorferi IgG Ab index [Units/volume] in Serum and CSF | LOINC | TRUE | 10*3.[arb'U]/L | 0.762 | 5,040 |
-| 3046513 | Cardiolipin IgA and IgG and IgM panel - Serum | LOINC | TRUE |  | 0.761 | 26,040 |
-| 21492770 | IgM clearance/Albumin clearance [Ratio] in Serum and CSF | LOINC | TRUE | 1 | 0.761 | 0 |
-| 4060130 | Immunoglobulin G subclass, G4 measurement | SNOMED | TRUE |  | 0.759 | 19,350 |
-| 4209157 | Immunoglobulin G subclass, G2 measurement | SNOMED | TRUE |  | 0.752 | 9,790 |
+| 3006511 | Appearance of Amniotic fluid | LOINC | TRUE |  | 1.000 | 0 |
+| 3015421 | Appearance of Peritoneal fluid | LOINC | TRUE |  | 1.000 | 128,660 |
+| 3014429 | Appearance of Body fluid | LOINC | TRUE |  | 1.000 | 2,701,720 |
+| 3024263 | Appearance of Synovial fluid | LOINC | TRUE |  | 1.000 | 114,780 |
+| 3014891 | Appearance of Pleural fluid | LOINC | TRUE |  | 1.000 | 117,490 |
+| 3023410 | Appearance of Cerebral spinal fluid | LOINC | TRUE |  | 1.000 | 117,320 |
+| 40760944 | Appearance of Dialysis fluid | LOINC | TRUE |  | 1.000 | 0 |
+| 3041209 | Appearance of Peritoneal dialysis fluid | LOINC | TRUE |  | 1.000 | 6,240 |
+| 3046572 | Appearance of Specimen | LOINC | TRUE |  | 1.000 | 208,260 |
+| 3007876 | Appearance of Urine | LOINC | TRUE |  | 1.000 | 72,146,970 |
+| 3020891 | Body temperature | LOINC | TRUE |  | 1.000 | 1,936,061,220 |
+| 3029473 | pH of Arterial blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 1.000 | 3,062,840 |
+| 40761781 | Temperature of Urine | LOINC | TRUE | Cel | 1.000 | 81,410 |
+| 4237318 | Vision screening | SNOMED | TRUE |  | 1.000 | 11,219,410 |
+| 3045156 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 0.975 | 3,062,850 |
+| 3022803 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 0.974 | 3,062,860 |
+| 3033203 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Blood | LOINC | TRUE | mm[Hg] | 0.942 | 2,067,450 |
+| 3013702 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Blood | LOINC | TRUE | mm[Hg] | 0.941 | 3,226,740 |
+| 3019240 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Capillary blood | LOINC | TRUE | mm[Hg] | 0.935 | 63,360 |
+| 3042462 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Capillary blood | LOINC | TRUE | mm[Hg] | 0.927 | 0 |
+| 3030109 | pH of Arterial cord blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.923 | 0 |
+| 3041290 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.913 | 404,140 |
+| 3033254 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial cord blood | LOINC | TRUE | mm[Hg] | 0.912 | 13,990 |
+| 3030091 | pH of Blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.908 | 2,047,740 |
+| 3004529 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.907 | 194,680 |
+| 3032759 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial cord blood | LOINC | TRUE | mm[Hg] | 0.906 | 19,920 |
+| 4056982 | Synovial fluid appearance | SNOMED | TRUE |  | 0.903 | 0 |
+| 4057151 | Amniotic fluid appearance | SNOMED | TRUE |  | 0.901 | 0 |
+| 3038999 | pH of Venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.896 | 404,160 |
+| 3019464 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.895 | 87,190 |
+| 21490769 | Venous blood temperature | LOINC | TRUE |  | 0.895 | 0 |
+| 3029306 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.892 | 85,140 |
+| 3052598 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Cord blood | LOINC | TRUE | mm[Hg] | 0.891 | 0 |
+| 3040135 | pH of Capillary blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.890 | 0 |
+| 1617238 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Central venous blood | LOINC | TRUE | mm[Hg] | 0.890 | 0 |
+| 21490587 | Arterial blood temperature | LOINC | TRUE |  | 0.889 | 0 |
+| 4065661 | Cerebrospinal fluid appearance | SNOMED | TRUE |  | 0.888 | 0 |
+| 4056999 | Pleural fluid appearance | SNOMED | TRUE |  | 0.888 | 0 |
+| 4143063 | Urine appearance | SNOMED | TRUE |  | 0.882 | 1,027,580 |
+| 1617447 | pH of Central venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.881 | 0 |
+| 1616289 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Central venous blood | LOINC | TRUE | mm[Hg] | 0.881 | 0 |
+| 3053227 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Cord blood | LOINC | TRUE | mm[Hg] | 0.878 | 0 |
+| 3966585 | Oxygen/Gas total [Partial pressure] adjusted to patient's actual temperature in Arterial blood and Inhaled gas | LOINC | TRUE | mm[Hg] | 0.876 | 0 |
+| 3030238 | pH of Mixed venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.874 | 84,960 |
+| 3039862 | Appearance of Spun Dialysis fluid | LOINC | TRUE |  | 0.873 | 0 |
+| 3039637 | Appearance of Spun Peritoneal fluid | LOINC | TRUE |  | 0.870 | 0 |
+| 3030441 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.869 | 22,460 |
+| 3029246 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.865 | 0 |
+| 3033870 | Appearance of Spun Cerebral spinal fluid | LOINC | TRUE |  | 0.856 | 91,940 |
+| 3038529 | Appearance of Spun Synovial fluid | LOINC | TRUE |  | 0.854 | 0 |
+| 40768505 | Medication [Mass/volume] Dose | LOINC | TRUE |  | 0.854 | 358,470 |
+| 21490586 | Blood temperature | LOINC | TRUE |  | 0.851 | 0 |
+| 46235778 | Appearance of Cerebral spinal fluid--2nd tube | LOINC | TRUE |  | 0.851 | 0 |
+| 3032186 | pH of Venous cord blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.850 | 0 |
+| 3040784 | Appearance of Spun Pleural fluid | LOINC | TRUE |  | 0.849 | 0 |
+| 46235777 | Appearance of Cerebral spinal fluid--1st tube | LOINC | TRUE |  | 0.849 | 0 |
+| 46235779 | Appearance of Cerebral spinal fluid--3rd tube | LOINC | TRUE |  | 0.846 | 0 |
+| 3049451 | pH of Cord blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.842 | 0 |
+| 21492966 | Color of Peritoneal dialysis fluid | LOINC | TRUE |  | 0.839 | 22,960 |
+| 46235780 | Appearance of Cerebral spinal fluid--4th tube | LOINC | TRUE |  | 0.838 | 0 |
+| 3007636 | Appearance of Pericardial fluid | LOINC | TRUE |  | 0.832 | 2,790 |
+| 3041816 | Color of Dialysis fluid | LOINC | TRUE |  | 0.828 | 0 |
+| 3001729 | Color of Synovial fluid | LOINC | TRUE |  | 0.826 | 149,080 |
+| 3027162 | Color of Urine | LOINC | TRUE |  | 0.824 | 145,418,810 |
+| 3010437 | Character of Cerebral spinal fluid | LOINC | TRUE |  | 0.817 | 6,990 |
+| 3029810 | Clarity of Cerebral spinal fluid | LOINC | TRUE |  | 0.816 | 84,710 |
+| 3022890 | Cocaine [Presence] in Blood | LOINC | TRUE |  | 0.812 | 21,010 |
+| 3038077 | Color of Cerebral spinal fluid | LOINC | TRUE |  | 0.812 | 162,900 |
+| 4057617 | Ascitic fluid appearance | SNOMED | TRUE |  | 0.808 | 0 |
+| 4094450 | Color of specimen | SNOMED | TRUE |  | 0.802 | 0 |
+| 3021660 | Color of Peritoneal fluid | LOINC | TRUE |  | 0.800 | 170,480 |
+| 4254074 | Children's vision screening | SNOMED | TRUE |  | 0.794 | 0 |
+| 3025926 | Body temperature - Core | LOINC | TRUE |  | 0.792 | 0 |
+| 4167406 | Eye disorder screening | SNOMED | TRUE |  | 0.787 | 3,747,370 |
+| 3015213 | Urine output [Appearance] | LOINC | TRUE |  | 0.786 | 0 |
+| 3049927 | Color of Amniotic fluid | LOINC | TRUE |  | 0.783 | 0 |
+| 40480857 | Evaluation of peritoneal fluid | SNOMED | TRUE |  | 0.783 | 0 |
+| 3000809 | Color of Pleural fluid | LOINC | TRUE |  | 0.780 | 120,830 |
+| 3041112 | Appearance of Spun Pericardial fluid | LOINC | TRUE |  | 0.779 | 0 |
+| 37019573 | Body temperature - Brain | LOINC | TRUE |  | 0.779 | 0 |
+| 1469660 | pH of Arterial cord blood by calculation adjusted to eucapnic level | LOINC | TRUE | [pH] | 0.779 | 0 |
+| 3012027 | Character of Synovial fluid | LOINC | TRUE |  | 0.776 | 0 |
+| 4090652 | Peritoneal dialysis observable | SNOMED | TRUE |  | 0.766 | 0 |
+| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.763 | 0 |
+| 3015579 | Color of Body fluid | LOINC | TRUE |  | 0.763 | 1,978,170 |
+| 4260778 | Dialysis fluid examination | SNOMED | TRUE |  | 0.762 | 0 |
+| 3040237 | Opiates [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.761 | 41,420 |
+| 3031951 | Benzodiazepines [Presence] in Blood | LOINC | TRUE |  | 0.760 | 35,930 |
+| 3028632 | Character of Urine | LOINC | TRUE |  | 0.759 | 745,320 |
+| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.756 | 0 |
+| 3038183 | Appearance of Spun Body fluid | LOINC | TRUE |  | 0.754 | 25,780 |
+| 3039691 | Amphetamines [Presence] in Blood by Screen method | LOINC | TRUE |  | 0.749 | 24,500 |
+| 44792701 | School entrant vision screening | SNOMED | TRUE |  | 0.747 | 0 |
+| 21490688 | Body surface temperature | LOINC | TRUE |  | 0.747 | 0 |
+| 3034157 | Drugs identified in Blood by Screen method Nominal | LOINC | TRUE |  | 0.746 | 306,530 |
+| 1091069 | Medication maximum dose [Dosage] Medication | LOINC | TRUE |  | 0.744 | 0 |
+| 3008204 | Clarity of Urine | LOINC | TRUE |  | 0.742 | 13,394,490 |
+| 3025557 | Narcotics and opioids [Identifier] in Blood | LOINC | TRUE |  | 0.742 | 1,920 |
+| 3037955 | Cannabinoids [Presence] in Blood | LOINC | TRUE |  | 0.741 | 4,140 |
+| 44786712 | Dose form of Medication | LOINC | TRUE |  | 0.739 | 0 |
+| 4174894 | Core body temperature | SNOMED | TRUE |  | 0.738 | 1,367,330 |
+| 3031353 | Carboxy tetrahydrocannabinol [Presence] in Blood | LOINC | TRUE |  | 0.738 | 1,990 |
+| 3004750 | Body temperature 10 hour | LOINC | TRUE |  | 0.735 | 0 |
+| 3046312 | Clarity of Specimen | LOINC | TRUE |  | 0.732 | 4,140,490 |
+| 1988377 | Body temperature - Hand surface | LOINC | TRUE |  | 0.731 | 0 |
+| 4057464 | Synovial fluid examination | SNOMED | TRUE |  | 0.730 | 0 |
+| 40771023 | Appearance of Vitreous fluid | LOINC | TRUE |  | 0.729 | 0 |
+| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.728 | 2,069,150 |
+| 4082632 | Body temperature medium | SNOMED | TRUE |  | 0.727 | 0 |
+| 1001880 | Clarity of Body fluid | LOINC | TRUE |  | 0.725 | 0 |
+| 4057149 | Amniotic fluid examination | SNOMED | TRUE |  | 0.723 | 90,800 |
+| 3038359 | Dose form Current medication | LOINC | TRUE |  | 0.723 | 0 |
+| 4133662 | Peritoneal dialysis fluid cell count | SNOMED | TRUE |  | 0.722 | 0 |
+| 44809207 | Target body temperature | SNOMED | TRUE |  | 0.720 | 0 |
+| 3009663 | Fluid output [Appearance] | LOINC | TRUE |  | 0.718 | 0 |
+| 21492967 | Volume of Peritoneal dialysis fluid | LOINC | TRUE | mL | 0.716 | 2,800 |
+| 40771453 | Erythrocytes [Presence] in Dialysis fluid | LOINC | TRUE |  | 0.714 | 0 |
+| 4062495 | Glaucoma screening | SNOMED | TRUE |  | 0.713 | 633,590 |
+| 4305715 | Retinal screening | SNOMED | TRUE |  | 0.713 | 0 |
+| 1092016 | Medication maximum dose allowed period Medication | LOINC | TRUE |  | 0.710 | 0 |
+| 3029925 | Color of Urine by Auto | LOINC | TRUE |  | 0.706 | 3,711,250 |
+| 3043748 | Appearance of Bronchial specimen | LOINC | TRUE |  | 0.705 | 9,410 |
+| 1092036 | Medication total daily effective dose [Dosage] Medication | LOINC | TRUE |  | 0.703 | 0 |
+| 4057154 | Amniotic fluid microscopy | SNOMED | TRUE |  | 0.703 | 0 |
+| 37175377 | Urinalysis observable | SNOMED | TRUE |  | 0.702 | 0 |
+| 4266626 | Appearance of stool | SNOMED | TRUE |  | 0.701 | 368,160 |
+| 3011648 | Oxygen content in Venous blood | LOINC | TRUE | mol/L | 0.699 | 1,080,290 |
+| 4271759 | Urine observable | SNOMED | TRUE |  | 0.698 | 0 |
+| 1092369 | Medication maximum dose amount [#] Medication | LOINC | TRUE |  | 0.698 | 0 |
+| 4269440 | Dialysis observable | SNOMED | TRUE |  | 0.697 | 0 |
+| 3024928 | Oxygen saturation in Venous blood | LOINC | TRUE |  | 0.693 | 3,100,570 |
+| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.691 | 28,990,570 |
+| 3005439 | General appearance | LOINC | TRUE |  | 0.690 | 269,540 |
+| 4217570 | Microscopic specimen observable | SNOMED | TRUE |  | 0.686 | 0 |
+| 3005616 | Methadone [Mass] of Dose | LOINC | TRUE | mg | 0.686 | 0 |
+| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.686 | 1,537,530 |
+| 4064922 | Cataract screening | SNOMED | TRUE |  | 0.685 | 0 |
+| 4149385 | Neurological/special sense screening | SNOMED | TRUE |  | 0.684 | 65,970 |
+| 4021679 | Consistency of specimen | SNOMED | TRUE |  | 0.682 | 0 |
+| 3043591 | Medication route [Identifier] of Dose | LOINC | TRUE |  | 0.682 | 622,780 |
+| 4062496 | Congenital eye disorder screening | SNOMED | TRUE |  | 0.681 | 0 |
+| 3016502 | Oxygen saturation in Arterial blood | LOINC | TRUE | % | 0.679 | 52,179,580 |
+| 3001368 | Midazolam [Mass] of Dose | LOINC | TRUE | mg | 0.679 | 0 |
+| 3012196 | Lidocaine [Mass] of Dose | LOINC | TRUE | mg | 0.676 | 3,510 |
+| 3035665 | Morphine [Mass] of Dose | LOINC | TRUE | mg | 0.674 | 0 |
+| 3033634 | Methylphenidate [Mass] of Dose | LOINC | TRUE | mg | 0.672 | 0 |
+| 3025704 | Body temperature - Urinary bladder | LOINC | TRUE |  | 0.671 | 32,240 |
+| 1259463 | Views screening for diabetic retinopathy of Eyes | LOINC | TRUE |  | 0.668 | 0 |
+| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.667 | 30,240,600 |
+| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.666 | 3,880,820 |
+| 1091842 | Medication dosage justification Medication Narrative | LOINC | TRUE |  | 0.664 | 0 |
+| 1091735 | Medication administration method Medication | LOINC | TRUE |  | 0.663 | 0 |
+| 44817246 | Macroscopic observation [Interpretation] in Specimen Narrative | LOINC | TRUE |  | 0.658 | 0 |
+| 40769406 | Specimen type | LOINC | TRUE |  | 0.655 | 2,876,440 |
+| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 0.651 | 15,315,560 |
+| 40761009 | Age of Specimen | LOINC | TRUE | d | 0.647 | 0 |
+| 1617445 | Oxygen content in Central venous blood | LOINC | TRUE | mol/L | 0.641 | 0 |
+| 4298391 | Arterial blood pressure | SNOMED | TRUE |  | 0.637 | 415,320 |
+| 3046698 | Temperature of Semen | LOINC | TRUE | Cel | 0.634 | 0 |
+| 44782835 | Core body temperature measured at urinary bladder | SNOMED | TRUE |  | 0.621 | 0 |
+| 40761501 | Specimen pH acceptable of Urine | LOINC | TRUE |  | 0.616 | 150,700 |
+| 3026782 | Osmolality of Urine | LOINC | TRUE | mmol/kg | 0.612 | 1,849,520 |
+| 3033543 | Specific gravity of Urine | LOINC | TRUE | 1 | 0.609 | 92,125,400 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5398 | du-iglc |  |  | 752 | 295 | 100% | name | 100 |  |  |  |  | dU-Immunoglobuliini, kevyet ketjut |  | 24-hour urine |  | Kappa and Lambda light chains panel - 24 hour Urine |
-| 5399 | du-iglck |  |  | 1773 | 565 | 73% | name+values | 83.47 | [0.017, 0.025, 0.03, 0.04, 0.053, 0.079, 0.132, 0.258, 0.989] |  | N[16];A[617] | BELOW 39% | dU-Immunoglobuliini, kevyet ketjut, Kappa |  | 24-hour urine |  | Kappa light chains [Mass/time] in 24 hour Urine |
-| 5400 | du-iglcl |  |  | 1921 | 649 | 80% | name+values | 90.63 | [0.009, 0.014, 0.021, 0.028, 0.036, 0.051, 0.067, 0.107, 0.484] |  | N[28];A[645] | BELOW 48% | dU-Immunoglobuliini, kevyet ketjut, Lambda |  | 24-hour urine |  | Lambda light chains [Mass/time] in 24 hour Urine |
-| 5401 | immunoglobuliini,kevyetketjut,vapaat,seerumista |  |  | 981 | 286 | 100% | name | 100 |  |  |  |  |  |  |  |  | Kappa and Lambda light chains.free panel - Serum |
-| 5402 | immunoglobuliinia,plasma | g/l | g/l | 646 | 544 | 94% | name+unit+values | 0 | [1.05, 1.4, 1.62, 1.95, 2.19, 2.48, 2.94, 3.52, 4.88] |  | A[112] |  |  |  |  |  | IgA [Mass/volume] in Serum or Plasma |
-| 5403 | immunoglobuliinig,plasma | g/l | g/l | 567 | 311 | 98% | name+unit+values | 0 | [5.6, 6.8, 8.1, 8.9, 9.8, 10.6, 11.8, 12.9, 15.3] |  | A[171] |  |  |  |  |  | IgG [Mass/volume] in Serum or Plasma |
-| 5404 | li-igg | mg/l | mg/l | 4132 | 3561 | 84% | name+unit+values | 0 | [14, 18, 22, 26, 31, 36, 44, 55, 82] | AF[13,36] | N[400];A[1207];L[77];H[234];HH[6] |  | Li-Immunoglobuliini G |  | Cerebrospinal fluid |  | IgG [Mass/volume] in Cerebral spinal fluid |
-| 5405 | li-igg |  |  | 737 | 679 | 15% | name+values | 30.66 | [0.02, 0.026, 0.035, 0.054, 0.134, 18, 26.9, 36, 51.4] | AF[0,40] AM[,40] | A[229];L[20] | BELOW 7% | Li-Immunoglobuliini G |  | Cerebrospinal fluid |  | IgG [Mass/volume] in Cerebral spinal fluid |
-| 5406 | li-igg-ind | osuus | ratio | 3723 | 3481 | 77% | name+unit+values | 0 | [0.41, 0.45, 0.47, 0.49, 0.51, 0.54, 0.58, 0.67, 0.96] | AF[0.2,0.6] AM[,0.6] | N[439];A[708];L[29];H[199] |  | Li-Immunoglobuliini G, indeksi |  | Cerebrospinal fluid | Index | IgG index [Ratio] in Cerebral spinal fluid and Serum |
-| 5407 | li-igg-ind |  |  | 866 | 759 | 18% | name | 100 |  |  | N[15];A[18] |  | Li-Immunoglobuliini G, indeksi |  | Cerebrospinal fluid | Index | IgG index [Ratio] in Cerebral spinal fluid and Serum |
-| 5408 | li-igg-oc |  |  | 4077 | 3757 | 100% | name | 100 |  |  | N[463] |  | Li-Immunoglobuliini G, oligoklonaalinen |  | Cerebrospinal fluid | Oligoclonal | IgG.oligoclonal bands [Presence] in Cerebral spinal fluid |
-| 5409 | li-igg/alb | osuus | osuus | 2136 | 1992 | 98% | name+unit+values | 0 | [0.09, 0.1, 0.11, 0.12, 0.13, 0.15, 0.16, 0.19, 0.26] | AF[,0.21] AM[,0.21] | N[489];A[277];L[43];H[114] |  | Li-Immunoglobuliini G:n ja albumiinin suhde |  | Cerebrospinal fluid |  | IgG/Albumin [Mass Ratio] in Cerebral spinal fluid |
-| 5410 | p-iga | g/l | g/l | 66484 | 43229 | 97% | name+unit+values | 0.09 | [0.8, 1.2, 1.5, 1.76, 2.04, 2.37, 2.77, 3.33, 4.48] | AF[0.52,4.02] AM[0.88,4.84] MF[0.52,4.02] MM[0.88,4.84] | N[13055];A[7438];L[2212];H[2437] |  | P -Immunoglobuliini A |  | Plasma |  | IgA [Mass/volume] in Serum or Plasma |
-| 5411 | p-iga |  |  | 1973 | 897 | 3% | name | 100 |  | AF[0.52,4.02] AM[0.88,4.84] MM[0.88,4.84] | N[18];A[758];L[818] | BELOW 81% | P -Immunoglobuliini A |  | Plasma |  | IgA [Mass/volume] in Serum or Plasma |
-| 5412 | p-ige | u/ml | u/ml | 6133 | 4642 | 94% | name+unit+values | 0.34 | [6.2, 12.1, 21, 34, 51, 82, 136, 241, 618] | AF[0,100] AM[0,100] MF[0,100] MM[0,100] | N[740];A[1337];H[838] |  | P -Immunoglobuliini E |  | Plasma |  | IgE [Units/volume] in Serum or Plasma |
-| 5413 | p-igg | g/l | g/l | 84759 | 28258 | 100% | name+unit+values | 0 | [5.1, 6.6, 7.8, 8.8, 9.7, 10.7, 11.8, 13.4, 16.6] | AF[6.8,15] AM[6.8,15] MF[6.8,15] MM[6.8,15] | N[17307];A[18306];L[6657];H[4000] |  | P -Immunoglobuliini G |  | Plasma |  | IgG [Mass/volume] in Serum or Plasma |
-| 5414 | p-igm | g/l | g/l | 44276 | 23073 | 97% | name+unit+values | 0.01 | [0.27, 0.41, 0.57, 0.71, 0.9, 1.1, 1.38, 1.86, 3.62] | AF[0.47,2.84] AM[0.36,2.59] MF[0.47,2.84] MM[0.36,2.59] | N[9143];A[8082];L[4067];H[2242] |  | P -Immunoglobuliini M |  | Plasma |  | IgM [Mass/volume] in Serum or Plasma |
-| 5415 | p-igm |  |  | 1396 | 592 | 3% | name | 100 |  | AF[0.47,2.84] AM[0.36,2.59] | A[878];L[396] | ABOVE 1%, BELOW 90% | P -Immunoglobuliini M |  | Plasma |  | IgM [Mass/volume] in Serum or Plasma |
-| 5416 | p-immunoglobuliinig | g/l | g/l | 892 | 472 | 100% | name+unit+values | 0 | [5.3, 6.9, 8.1, 9.1, 10, 11.1, 12.2, 13.6, 15.8] |  | A[281] |  |  |  | Plasma |  | IgG [Mass/volume] in Serum or Plasma |
-| 5417 | s-iga | g/l | g/l | 40973 | 33665 | 98% | name+unit+values | 0.05 | [1.05, 1.35, 1.56, 1.77, 1.99, 2.23, 2.53, 2.94, 3.68] | AF[0.52,4] AM[0.88,4.8] MF[0.5,4.02] MM[0.5,4.1] | N[11510];A[2514];L[257];H[1011] |  | S -Immunoglobuliini A |  | Serum |  | IgA [Mass/volume] in Serum or Plasma |
-| 5418 | s-iga |  |  | 860 | 655 | 2% | name | 100 |  | AF[0.52,4.02] AM[0.88,4.84] | N[32];A[243];L[115] | BELOW 36% | S -Immunoglobuliini A |  | Serum |  | IgA [Mass/volume] in Serum or Plasma |
-| 5419 | s-ige | u/ml | u/ml | 38087 | 28989 | 96% | name+unit+values | 0.01 | [8, 15, 23.2, 36, 54, 84, 137, 247, 599] | AF[0,110] AM[0,110] MF[0,110] MM[0,110] | N[8047];A[9136];H[3935];HH[33] |  | S -Immunoglobuliini E |  | Serum |  | IgE [Units/volume] in Serum or Plasma |
-| 5420 | s-ige |  |  | 1461 | 1186 | 4% | name | 100 |  | AF[0,110] AM[0,110] | N[319];A[141] | ABOVE 3%, BELOW 61% | S -Immunoglobuliini E |  | Serum |  | IgE [Units/volume] in Serum or Plasma |
-| 5421 | s-ige-ps |  |  | 656 | 628 | 100% | name | 100 |  |  | N[89] |  | S -Immunoglobuliini E, perusseulonta |  | Serum | Basic screening | Allergen specific IgE panel - Serum |
-| 5422 | s-ige-pse |  |  | 5344 | 5134 | 100% | name | 100 |  |  | N[778];A[95] | BELOW <1% | S -Immunoglobuliini E, perusseulonta ja erittely |  | Serum | Basic screening with specified follow-up | Allergen specific IgE panel - Serum |
-| 5423 | s-ige-sse | u/ml | u/ml | 735 | 558 | 27% | name+unit+values | 0 | [0.12, 0.17, 0.26, 0.44, 0.91, 2.08, 4.1, 8.3, 19.8] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | H[294] |  | S -Immunoglobuliini E, suunnattu seulonta ja erittely |  | Serum | Targeted screening with specified follow-up | Allergen specific IgE Ab [Units/volume] in Serum |
-| 5424 | s-ige-sse |  |  | 1991 | 1939 | 73% | name | 100 |  | AF[,0.35] AM[,0.35] MF[,0.35] | N[21] | BELOW 36% | S -Immunoglobuliini E, suunnattu seulonta ja erittely |  | Serum | Targeted screening with specified follow-up | Allergen specific IgE Ab [Units/volume] in Serum |
-| 5425 | s-igg | g/l | g/l | 23733 | 12806 | 96% | name+unit+values | 0.01 | [5.6, 7.2, 8.22, 9.1, 9.96, 10.8, 11.8, 13.2, 16] | AF[6.77,15] AM[6.77,15] MF[6.77,15] MM[6.77,15] | N[2777];A[5930];L[494];H[340] |  | S -Immunoglobuliini G |  | Serum |  | IgG [Mass/volume] in Serum or Plasma |
-| 5426 | s-igg |  |  | 887 | 588 | 4% | name | 100 |  | AF[6.77,15] AM[6.77,15] | N[6];A[237] | BELOW 2% | S -Immunoglobuliini G |  | Serum |  | IgG [Mass/volume] in Serum or Plasma |
-| 5427 | s-igg-oc | g/l | g/l | 999 | 936 | 82% | name+unit+values | 0 | [6.9, 7.8, 8.5, 9.2, 9.8, 10.3, 11, 11.8, 13.3] |  |  |  |  | Immunoglobuliini G, oligoklonaalinen | Serum | Oligoclonal | IgG [Mass/volume] in Serum or Plasma |
-| 5428 | s-igg-sc |  |  | 7377 | 5248 | 100% | name | 100 |  |  | N[540];A[18] |  | S -Immunoglobuliini G, alaluokat |  | Serum | Classification, subclasses | IgG subclasses panel - Serum |
-| 5429 | s-igg1 | g/l | g/l | 7183 | 5173 | 99% | name+unit+values | 0 | [3.84, 4.65, 5.2, 5.72, 6.26, 6.81, 7.45, 8.33, 9.88] | AF[4.9,11.4] AM[4.9,11.4] | N[1011];A[1466];L[265];H[116] |  | S -Immunoglobuliini G, alaluokka 1 |  | Serum |  | IgG subclass 1 [Mass/volume] in Serum |
-| 5430 | s-igg2 | g/l | g/l | 7169 | 5167 | 99% | name+unit+values | 0 | [1.3, 1.77, 2.1, 2.39, 2.69, 3.05, 3.41, 3.97, 4.8] | AF[1.5,6.4] AM[1.5,6.4] | N[1123];A[868];L[234];H[41] |  | S -Immunoglobuliini G, alaluokka 2 |  | Serum |  | IgG subclass 2 [Mass/volume] in Serum |
-| 5431 | s-igg3 | g/l | g/l | 7138 | 5141 | 99% | name+unit+values | 0 | [0.13, 0.17, 0.21, 0.25, 0.29, 0.34, 0.42, 0.52, 0.69] | AF[0.2,1.1] AM[0.2,1.1] | N[968];A[1054];L[410];H[33] |  | S -Immunoglobuliini G, alaluokka 3 |  | Serum |  | IgG subclass 3 [Mass/volume] in Serum |
-| 5432 | s-igg4 | g/l | g/l | 13137 | 8248 | 98% | name+unit+values | 0 | [0.11, 0.21, 0.317, 0.44, 0.583, 0.786, 1.07, 1.58, 2.72] | AF[0.08,1.4] AM[0.08,1.4] | N[3168];A[2248];L[277];H[966] |  | S -Immunoglobuliini G, alaluokka 4 |  | Serum |  | IgG subclass 4 [Mass/volume] in Serum |
-| 5433 | s-iglc-v |  |  | 33523 | 9790 | 100% | name | 99.9 |  |  | N[111] |  | S -Immunoglobuliini, kevytketjut, vapaat |  | Serum | Free or unconjugated | Kappa and Lambda light chains.free panel - Serum |
-| 5434 | s-iglck-v | mg/l | mg/l | 52345 | 15736 | 98% | name+unit+values | 0 | [8, 12.3, 16.6, 21.4, 27.5, 36.1, 50.7, 80.3, 172] | AF[6.9,25.6] AM[6.9,25.6] | N[6745];A[22591];L[1128];H[9072] |  | S -Immunoglobuliini, kevytketjut, Kappa, vapaat |  | Serum | Free or unconjugated | Kappa light chains.free [Mass/volume] in Serum |
-| 5435 | s-iglck-v |  |  | 1011 | 294 | 2% | name | 100 |  | AF[6.7,22] AM[6.9,25.6] | N[10];A[633];L[126] | BELOW 52% | S -Immunoglobuliini, kevytketjut, Kappa, vapaat |  | Serum | Free or unconjugated | Kappa light chains.free [Mass/volume] in Serum |
-| 5436 | s-iglcl-v | mg/l | mg/l | 51893 | 15708 | 97% | name+unit+values | 0 | [6.1, 9.3, 12.3, 15.5, 19.3, 24.4, 32.4, 48.9, 117] | AF[8.6,26.5] AM[8.6,26.5] | N[8183];A[18379];L[2349];H[6233] |  | S -Immunoglobuliini, kevytketjut, Lambda, vapaat |  | Serum | Free or unconjugated | Lambda light chains.free [Mass/volume] in Serum |
-| 5437 | s-iglcl-v |  |  | 1332 | 351 | 3% | name | 100 |  | AF[8.6,26.5] AM[8.6,26.5] | N[7];A[846];L[180] | BELOW 61% | S -Immunoglobuliini, kevytketjut, Lambda, vapaat |  | Serum | Free or unconjugated | Lambda light chains.free [Mass/volume] in Serum |
-| 5438 | s-igm | g/l | g/l | 11497 | 7764 | 89% | name+unit+values | 0.03 | [0.31, 0.48, 0.63, 0.78, 0.94, 1.12, 1.36, 1.72, 2.54] | AF[0.47,2.84] AM[0.36,2.59] MF[0.47,2.84] MM[0.6,2.7] | N[1648];A[2492];L[397];H[186] |  | S -Immunoglobuliini M |  | Serum |  | IgM [Mass/volume] in Serum or Plasma |
-| 5439 | s-igm |  |  | 1415 | 923 | 11% | name+values | 45.51 | [0.31, 0.48, 0.65, 0.82, 0.99, 1.2, 1.51, 2.33, 5.5] | AF[0.47,2.84] AM[0.36,2.59] | A[624];L[10] | ABOVE 5%, BELOW 16% | S -Immunoglobuliini M |  | Serum |  | IgM [Mass/volume] in Serum or Plasma |
-| 5440 | s-immunoglobuliini,kevyetketjut,kappa-lambda-suhde |  |  | 1164 | 356 | 100% | name+values | 66.15 | [0.42, 0.81, 0.97, 1.08, 1.2, 1.35, 1.67, 2.59, 6.39] |  | N[196];A[475];L[48];H[149] |  |  |  | Serum |  | Kappa light chains/Lambda light chains [Mass Ratio] in Serum |
-| 5441 | s-immunoglobuliini,kevyetketjut,vapaat |  |  | 658 | 339 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Kappa and Lambda light chains.free panel - Serum |
-| 5442 | s-immunoglobuliini,kevyetketjut,vapaat,kappa-lambda-suhde | 1 | 1 | 4033 | 1434 | 98% | name+unit+values | 0 | [0.23, 0.65, 0.79, 0.9, 1.04, 1.2, 1.46, 2.25, 9.41] | AF[0.31,1.56] AM[0.31,1.56] | N[2143];A[1468];L[85];H[131] |  |  |  | Serum |  | Kappa light chains.free/Lambda light chains.free [Mass Ratio] in Serum |
-| 5443 | s-immunoglobuliini,kevytketjut,kappa,vapaat | mg/l | mg/l | 867 | 274 | 100% | name+unit+values | 0 | [5.4, 10.7, 15, 18.8, 23, 29.7, 39.8, 72.5, 120] |  | A[511] |  |  |  | Serum |  | Kappa light chains.free [Mass/volume] in Serum |
-| 5444 | s-immunoglobuliini,kevytketjut,kappa-lambdasu |  |  | 872 | 273 | 100% | name+values | 1.26 | [0.25, 0.81, 1.02, 1.18, 1.35, 1.51, 1.75, 2.66, 9.74] |  | A[531] |  |  |  | Serum |  | Kappa light chains/Lambda light chains [Mass Ratio] in Serum |
-| 5445 | s-immunoglobuliini,kevytketjut,lambda,vapaat | mg/l | mg/l | 869 | 275 | 100% | name+unit+values | 0 | [4.8, 7.3, 11.2, 15.7, 19.5, 22.8, 28.7, 40.3, 87.3] |  | A[487] |  |  |  | Serum |  | Lambda light chains.free [Mass/volume] in Serum |
-| 5446 | s-immunoglobuliini,kevytketjut,vapaat |  |  | 2106 | 706 | 100% | name | 100 |  |  | N[8] |  |  |  | Serum |  | Kappa and Lambda light chains.free panel - Serum |
-| 5447 | s-immunoglobuliinia/osatutkimusaitkeli |  |  | 1207 | 1165 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | IgA [Mass/volume] in Serum or Plasma |
-| 5448 | s-immunoglobuliinie | u/ml | u/ml | 504 | 463 | 94% | name+unit+values | 0 | [7, 13.1, 20, 29, 41, 60, 102, 198, 429] | AF[0,100] AM[0,100] | N[133];A[123];H[17] |  |  |  | Serum |  | IgE [Units/volume] in Serum or Plasma |
+| 5661 | -unäkö-n |  |  | 789 | 675 | 100% | name | 100 |  |  | N[364] |  |  |  |  |  | Appearance of Body fluid |
+| 5662 | ab-happamuusaste,lämpötilakorjattu |  |  | 664 | 404 | 100% | name+values | 0.9 | [7.32, 7.37, 7.39, 7.41, 7.42, 7.44, 7.45, 7.47, 7.49] |  | A[21];L[87];H[187] |  |  |  | Arterial blood |  | pH of Arterial blood adjusted to patient's actual temperature |
+| 5663 | ab-happiosapaine,lämpötilakorjattu | kpa | kpa | 655 | 404 | 99% | name+unit+values | 0 | [7.4, 8.2, 8.8, 9.3, 9.9, 10.6, 11.3, 12.3, 14.4] |  | L[454];H[89] |  |  |  | Arterial blood |  | Oxygen [Partial pressure] in Arterial blood adjusted to patient's actual temperature |
+| 5664 | ab-hiilidioksidiosapaine,lämpötilakorjattu | kpa | kpa | 658 | 404 | 99% | name+unit+values | 0 | [3.73, 4.13, 4.39, 4.63, 4.84, 5.08, 5.37, 5.75, 6.65] |  | L[267];H[97] |  |  |  | Arterial blood |  | Carbon dioxide [Partial pressure] in Arterial blood adjusted to patient's actual temperature |
+| 5665 | ab-lämpö | °c | °c | 1072 | 605 | 100% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37.7] |  |  |  |  |  | Arterial blood |  | Temperature of Arterial blood |
+| 5666 | ab-lämpöti | °c | °c | 942 | 358 | 99% | name+unit+values | 0 | [36.4, 36.8, 37, 37, 37, 37, 37, 37, 37.4] |  |  |  |  |  | Arterial blood |  | Temperature of Arterial blood |
+| 5667 | am-unäkö |  |  | 233 | 153 | 100% | name | 100 |  |  | N[52] |  |  |  | Amniotic fluid |  | Appearance of Amniotic fluid |
+| 5668 | as-unäkö-n |  |  | 194 | 97 | 100% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  | Appearance of Peritoneal fluid |
+| 5669 | as-unäkö-o |  |  | 1894 | 1014 | 100% | name | 100 |  |  | N[626] |  | As-Ulkonäkö (kval) |  | Ascitic fluid | Qualitative test (also semi-quantitative) | Appearance of Peritoneal fluid |
+| 5670 | b-lääk-hu |  |  | 169 | 123 | 100% | name | 100 |  |  | N[72] |  |  |  | Blood |  | Drugs of abuse [Presence] in Blood |
+| 5671 | di-unäkö-o |  |  | 189 | 11 | 100% | name | 100 |  |  |  |  |  | Ulkonäkö (kval) | Dialysis fluid | Qualitative test (also semi-quantitative) | Appearance of Dialysis fluid |
+| 5672 | li-unäkö |  |  | 106 | 98 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  | Appearance of Cerebral spinal fluid |
+| 5673 | li-unäkö-n |  |  | 7696 | 4807 | 100% | name | 100 |  |  | N[2436] |  |  |  | Cerebrospinal fluid |  | Appearance of Cerebral spinal fluid |
+| 5674 | li-unäkö-o |  |  | 9608 | 6075 | 100% | name | 100 |  |  | N[2294] |  | Li-Ulkonäkö (kval) |  | Cerebrospinal fluid | Qualitative test (also semi-quantitative) | Appearance of Cerebral spinal fluid |
+| 5675 | li-unäkö-s |  |  | 219 | 201 | 100% | name | 100 |  |  | N[6] |  |  |  | Cerebrospinal fluid | Stimulation, stimulated | Appearance of Cerebral spinal fluid |
+| 5676 | lämpöt. | °c | °c | 103 | 75 | 100% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  | Body temperature |
+| 5677 | lääkmää | mg/24h | mg/24h | 489 | 169 | 33% | name+unit+values | 0 | [150, 150, 250, 300, 350, 400, 450, 500, 700] |  |  |  |  |  |  |  | Medication dose [Mass/time] |
+| 5678 | lääkmää |  |  | 1015 | 286 | 67% | name | 100 |  |  |  |  |  |  |  |  | Medication dose |
+| 5679 | pd-unäkö-o |  |  | 279 | 36 | 100% | name | 100 |  |  |  |  |  | Ulkonäkö (kval) | Peritoneal dialysis fluid | Qualitative test (also semi-quantitative) | Appearance of Peritoneal dialysis fluid |
+| 5680 | pf-unäkö-n |  |  | 356 | 282 | 100% | name | 100 |  |  |  |  |  |  | Pleural fluid |  | Appearance of Pleural fluid |
+| 5681 | pf-unäkö-o |  |  | 5106 | 3352 | 100% | name | 100 |  |  | N[1675] |  | Pf-Ulkonäkö (kval) |  | Pleural fluid | Qualitative test (also semi-quantitative) | Appearance of Pleural fluid |
+| 5682 | poikkeavalämpötila | °c | °c | 21354 | 2714 | 100% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  | Body temperature |
+| 5683 | potilaanlämpötila | °c | °c | 10187 | 4794 | 95% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  | Body temperature |
+| 5684 | potilaanlämpötila |  |  | 586 | 485 | 5% | name | 100 |  |  |  |  |  |  |  |  | Body temperature |
+| 5685 | pt-lämpöt | °c | °c | 66463 | 12750 | 100% | name+unit+values | 0 | [36.3, 36.7, 37, 37, 37, 37, 37, 37.3, 37.7] |  |  |  |  |  | Patient |  | Body temperature |
+| 5686 | pt-lämpöt |  |  | 298 | 248 | 0% | name+values | 59.73 | [36.3, 36.9, 37, 37, 37, 37, 37, 37, 37.2] |  |  |  |  |  | Patient |  | Body temperature |
+| 5687 | pt-lämpötila | °c | °c | 23035 | 7270 | 100% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37] |  | N[23] |  |  |  | Patient |  | Body temperature |
+| 5688 | pt-näkös |  |  | 112 | 105 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Vision screening |
+| 5689 | sy-ulkonäkö(kval) |  |  | 406 | 351 | 100% | name | 100 |  |  | N[6] |  |  |  | Synovial fluid |  | Appearance of Synovial fluid |
+| 5690 | sy-unäkö-0 |  |  | 147 | 123 | 100% | name | 100 |  |  | N[24] |  |  |  | Synovial fluid |  | Appearance of Synovial fluid |
+| 5691 | sy-unäkö-n |  |  | 923 | 762 | 100% | name | 100 |  |  | N[26] |  |  |  | Synovial fluid |  | Appearance of Synovial fluid |
+| 5692 | sy-unäkö-o |  |  | 9388 | 5793 | 100% | name | 100 |  |  | N[2719] |  | Sy-Ulkonäkö (kval) |  | Synovial fluid | Qualitative test (also semi-quantitative) | Appearance of Synovial fluid |
+| 5693 | u-huum-10,lämpötila |  |  | 141 | 6 | 100% | name | 7.8 |  |  |  |  |  |  | Urine |  | Temperature of Urine |
+| 5694 | u-unäkö-o |  |  | 120 | 93 | 100% | name | 100 |  |  | N[23] |  | U -Ulkonäkö (kval) |  | Urine | Qualitative test (also semi-quantitative) | Appearance of Urine |
+| 5695 | ulkonäkö |  |  | 107 | 76 | 100% | name | 100 |  |  |  |  |  |  |  |  | Appearance of Specimen |
+| 5696 | vb-lämpöti | °c | °c | 545 | 84 | 93% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  | Venous blood |  | Temperature of Venous blood |
 

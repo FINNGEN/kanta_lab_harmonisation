@@ -1,0 +1,222 @@
+{
+  "rows": [
+    {
+      "row_id": 7704,
+      "omop_concept_id": "3965492",
+      "omop_concept_name": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Epidermophyton floccosum DNA bcs epidermophytonfloccosum and nukleiinihappo ; [Presence] bcs pos_neg_p NEG 100% and N[21] with no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7705,
+      "omop_concept_id": "3965492",
+      "omop_concept_name": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Epidermophyton floccosum DNA bcs epidermophytonfloccosum and nho ; [Presence] bcs nho qualitative suffix and pos_neg_p NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7706,
+      "omop_concept_id": "3965812",
+      "omop_concept_name": "Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton benhamiae (yellow) DNA bcs trichophytonbenhamiae and nukleiinihappo with yellow clade as default European strain ; [Presence] bcs pos_neg_p NEG 100% and N[21] ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966285",
+          "reason": "TEST_NAME does not specify (yellow) vs (Afr.) clade of Trichophyton benhamiae"
+        }
+      ]
+    },
+    {
+      "row_id": 7707,
+      "omop_concept_id": "3965812",
+      "omop_concept_name": "Trichophyton benhamiae (yellow) DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton benhamiae (yellow) DNA bcs trichophytonbenhamiaenho with yellow clade as default European strain ; [Presence] bcs nho qualitative suffix and N[71] with no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3966285",
+          "reason": "TEST_NAME does not specify (yellow) vs (Afr.) clade of Trichophyton benhamiae"
+        }
+      ]
+    },
+    {
+      "row_id": 7708,
+      "omop_concept_id": "3964938",
+      "omop_concept_name": "Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton interdigitale DNA bcs trichophytoninterdigitale and nukleiinihappo ; [Presence] bcs N[21] and value_missing_p 100 (no kval/o suffix or pos_neg_p) ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7709,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME tests for two species simultaneously (trichophytoninterdigitale/mentagrophytesnho); candidate list only contains single-species NAA concepts (3964938, 3965321), an overly broad Dermatophytes concept (3965975), and a wrong SNOMED pair (37206834)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7710,
+      "omop_concept_id": "3964938",
+      "omop_concept_name": "Trichophyton interdigitale DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton interdigitale DNA bcs trichophytoninterdigitale and nho ; [Presence] bcs nho qualitative suffix and pos_neg_p NEG 93% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7711,
+      "omop_concept_id": "3965321",
+      "omop_concept_name": "Trichophyton mentagrophytes DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton mentagrophytes DNA bcs trichophytonmentagrophytes and nho ; [Presence] bcs nho qualitative suffix and pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7712,
+      "omop_concept_id": "3965727",
+      "omop_concept_name": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton rubrum DNA bcs trichophytonrubrum (DNA component unstated in code, only NAA candidate available) ; [Presence] bcs pos_neg_p NEG 55% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs no method-free candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME does not state nucleic acid or NAA method (could be fungal culture or another method); no method-free LOINC candidate in list"
+        }
+      ]
+    },
+    {
+      "row_id": 7713,
+      "omop_concept_id": "3965727",
+      "omop_concept_name": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton rubrum DNA bcs trichophytonrubrum and nukleiinihappo ; [Presence] bcs pos_neg_p POS 24%, NEG 52% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7714,
+      "omop_concept_id": "3965727",
+      "omop_concept_name": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton rubrum DNA bcs trichophytonrubrum and nho ; [Presence] bcs nho qualitative suffix and pos_neg_p POS 40%, NEG 57% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7715,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME tests for two species simultaneously (trichophytonschoenleinii/quinckeanumnho); candidate list only contains single-species NAA concepts (3964624, 3966334) and an overly broad Dermatophytes concept (3965975)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7716,
+      "omop_concept_id": "3965648",
+      "omop_concept_name": "Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton tonsurans DNA bcs trichophytontonsurans and nukleiinihappo ; [Presence] bcs pos_neg_p NEG 100% and N[21] ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7717,
+      "omop_concept_id": "3965648",
+      "omop_concept_name": "Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton tonsurans DNA bcs trichophytontonsurans and nho ; [Presence] bcs nho qualitative suffix and N[64] with no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7718,
+      "omop_concept_id": "3966760",
+      "omop_concept_name": "Trichophyton verrucosum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton verrucosum DNA bcs trichophytonverrucosum and nukleiinihappo ; [Presence] bcs pos_neg_p NEG 100% and N[21] ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7719,
+      "omop_concept_id": "3966760",
+      "omop_concept_name": "Trichophyton verrucosum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton verrucosum DNA bcs trichophytonverrucosum and nho ; [Presence] bcs nho qualitative suffix and N[34] with no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7720,
+      "omop_concept_id": "3964786",
+      "omop_concept_name": "Trichophyton violaceum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton violaceum DNA bcs trichophytonviolaceum and nukleiinihappo ; [Presence] bcs pos_neg_p NEG 100% and N[21] ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7721,
+      "omop_concept_id": "3964786",
+      "omop_concept_name": "Trichophyton violaceum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton violaceum DNA bcs trichophytonviolaceum and nho ; [Presence] bcs nho qualitative suffix and N[71] with no numeric values ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nho",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7722,
+      "omop_concept_id": "3965492",
+      "omop_concept_name": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Epidermophyton floccosum DNA bcs epidermophytonfloccosum (DNA component unstated in code, only NAA candidate available) ; [Presence] bcs pos_neg_p NEG 99% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs no method-free candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME does not state nucleic acid or NAA method (could be fungal culture or another method); no method-free LOINC candidate in list"
+        }
+      ]
+    },
+    {
+      "row_id": 7723,
+      "omop_concept_id": "3965492",
+      "omop_concept_name": "Epidermophyton floccosum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Epidermophyton floccosum DNA bcs epidermophytonfloccosum and nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p NEG 100% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7724,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME targets the Trichophyton mentagrophytes species complex (multiple species including T. mentagrophytes and T. interdigitale) and states no method; candidate list contains no species-complex or method-free concept, only single-species DNA by NAA concepts (3965321, 3964938)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7725,
+      "omop_concept_id": "3965727",
+      "omop_concept_name": "Trichophyton rubrum DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton rubrum DNA bcs trichophytonrubrum and nukleiinihappo ; [Presence] bcs (kval) and pos_neg_p POS 38%, NEG 62% ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs nukleiinihappo",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7726,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME targets the Trichophyton rubrum species complex (multiple species including T. rubrum and T. violaceum) and states no method; candidate list contains no species-complex or method-free concept, only single-species DNA by NAA concepts (3965727, 3964786)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7727,
+      "omop_concept_id": "3965648",
+      "omop_concept_name": "Trichophyton tonsurans DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Trichophyton tonsurans DNA bcs trichophytontonsurans (DNA component unstated in code, only NAA candidate available) ; [Presence] bcs N[501] and value_missing_p 100 ; in Specimen bcs no specimen stated in TEST_NAME ; by NAA with probe detection bcs no method-free candidate in list",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME does not state nucleic acid, NAA method, or qualitative scale (could be fungal culture); no method-free LOINC candidate in list"
+        }
+      ]
+    }
+  ],
+  "reflection": "In group 177 (24 dermatophyte rows), 20 rows could be mapped and 4 could not. All 15 explicit single-species nucleic acid tests (`nukleiinihappo`, `nho`, `nukleiinihappo(kval)`) mapped cleanly to LOINC `... DNA [Presence] in Specimen by NAA with probe detection` concepts, except `Trichophyton benhamiae` (7706, 7707), where LOINC only offered clade-qualified concepts (`(yellow)` and `(Afr.)`) so `(yellow)` was selected with `medium` certainty and `(Afr.)` noted as an alternative. Three bare species codes without a method suffix (7712, 7722, 7727) were mapped with `low` certainty to the corresponding NAA concepts because no method-free organism concepts appeared in the candidate list, though in Kanta these sub-codes could originate from fungal culture rather than PCR. Four rows were left unmapped due to missing multi-species concepts in the candidate list: two paired NAA probes (`-trichophytoninterdigitale/mentagrophytesnho` 7709 and `-trichophytonschoenleinii/quinckeanumnho` 7715) and two species-complex codes (`trichophytonmentagrophytescomplex` 7724 and `trichophytonrubrumcomplex` 7726), as mapping any of these to a single species would drop the other member(s) of the target."
+}

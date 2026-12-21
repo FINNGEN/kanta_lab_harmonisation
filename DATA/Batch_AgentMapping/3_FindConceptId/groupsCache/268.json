@@ -1,0 +1,430 @@
+{
+  "rows": [
+    {
+      "row_id": 11626,
+      "omop_concept_id": "3004437",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Peritoneal fluid",
+      "reasoning": "Lymphocytes bcs analyte_meaning Lymfosyytit and -ly in as-ly ; /Leukocytes bcs UNIT % and deciles 8-84 ; in Peritoneal fluid bcs prefix as- (Ascitic fluid)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11627,
+      "omop_concept_id": "3000060",
+      "omop_concept_name": "B lymphocytes [#/volume] in Blood",
+      "reasoning": "B lymphocytes bcs -b-lymfosyytit in b-b-lymfosyytit ; [#/volume] bcs UNIT e6/l and deciles 0-399 ; in Blood bcs leading b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11628,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs -ly and LongName B -Lymfosyytit ; /Leukocytes bcs UNIT %, deciles 18-43 and reference_ranges [20,45] ; in Blood bcs prefix b- and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11629,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs -ly and LongName B -Lymfosyytit ; [#/volume] bcs UNIT e9/l, deciles 0.86-2.94 and reference_ranges [1.3,3.6] ; in Blood bcs prefix b- and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11630,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs -ly and LongName B -Lymfosyytit ; [#/volume] bcs reference_ranges [1.2,3.5] matching 10*9/L ; in Blood bcs prefix b- and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11631,
+      "omop_concept_id": "4293725",
+      "omop_concept_name": "Lymphocyte subsets",
+      "reasoning": "Lymphocyte subsets bcs -ly-tyyps (lymphocyte typing/subsets, suppea) ; no system in SNOMED concept while b- indicates Blood ; no plain LOINC Lymphocyte subset panel - Blood in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "21493690",
+          "reason": "LOINC panel in Blood if B-Ly-TyypS specifically covers T-, B-, and NK-cell subsets."
+        },
+        {
+          "omop_concept_id": "40768448",
+          "reason": "LOINC panel in Blood if B-Ly-TyypS (suppea) only covers CD4 and CD8 T-cell subsets."
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Candidate list lacks a plain LOINC Lymphocyte subset panel - Blood without specific subset qualifiers."
+        }
+      ]
+    },
+    {
+      "row_id": 11632,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs -lymfosyytit in b-lymfosyytit ; /Leukocytes bcs UNIT % and reference_ranges AF[20,45] (lower deciles reported as fractions 0.276-0.433) ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11633,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs -lymfosyytit in b-lymfosyytit ; [#/volume] bcs UNIT e9/l, deciles 0.93-3 and reference_ranges [1.2,3.5] ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11634,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs -lymfosyytit in b-lymfosyytit ; [#/volume] bcs reference_ranges [1.2,3.5] matching 10*9/L ; in Blood bcs prefix b-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11635,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs -ly and analyte_meaning Lymfosyytit ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 12.6-45 and reference_ranges [18,52] ; in Blood bcs standard L- blood diff",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11636,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs -ly and analyte_meaning Lymfosyytit ; [#/volume] bcs UNIT e9/l, deciles 1.1-2.9 and reference_ranges [1.2,3.5] overriding l- prefix ; in Blood bcs standard leukocyte/blood count",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11637,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs -ly and analyte_meaning Lymfosyytit ; /Leukocytes bcs prefix l- (Leukocyte diff) and reference_ranges [18,52] ; in Blood bcs standard L- blood diff",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11638,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs -lymfosyytit in l-lymfosyytit ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 12-44 and reference_ranges [20,45] ; in Blood bcs standard L- blood diff",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11639,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs -lymfosyytit in l-lymfosyytit ; /Leukocytes bcs prefix l- (Leukocyte diff) and reference_ranges [20,45] ; in Blood bcs standard L- blood diff",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11640,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs -lymfosyytti in l-lymfosyytti ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 14-44 and reference_ranges [23,53] ; in Blood bcs standard L- blood diff",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11641,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes bcs -metamyelosyytit ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 0-3 and reference_ranges [,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11642,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes bcs -metamyelosyytit ; /Leukocytes bcs prefix l- (Leukocyte diff) and reference_ranges [,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11643,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes bcs -metamyelosyytti ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 0-5 and reference_ranges [0,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11644,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes bcs -metamyelosyytti ; /Leukocytes bcs prefix l- (Leukocyte diff) and reference_ranges [0,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11645,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes bcs -myelosyytit ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 0-3 and reference_ranges [,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11646,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes bcs -myelosyytit ; /Leukocytes bcs prefix l- (Leukocyte diff) and reference_ranges [,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11647,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes bcs -myelosyytti ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 0-4 and reference_ranges [0,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11648,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes bcs -myelosyytti ; /Leukocytes bcs prefix l- (Leukocyte diff) and reference_ranges [0,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11649,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes bcs -promyelosyytit ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 0-1 and reference_ranges [,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11650,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes bcs -promyelosyytit ; /Leukocytes bcs prefix l- (Leukocyte diff) and reference_ranges [,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11651,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes bcs -promyelosyytti ; /Leukocytes bcs prefix l- (Leukocyte diff), UNIT %, deciles 0-1 and reference_ranges [0,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11652,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes bcs -promyelosyytti ; /Leukocytes bcs prefix l- (Leukocyte diff) and reference_ranges [0,0] ; in Blood bcs standard L- blood diff and no method stated",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11653,
+      "omop_concept_id": "3020951",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Lymphocytes bcs -ly and analyte_meaning Lymfosyytit ; /Leukocytes bcs UNIT % and deciles 6-91 ; in Cerebral spinal fluid bcs prefix li- and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11654,
+      "omop_concept_id": "3020951",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Cerebral spinal fluid",
+      "reasoning": "Lymphocytes bcs -ly and analyte_meaning Lymfosyytit ; /Leukocytes bcs standard Finnish body-fluid differential naming for Li-Ly (no unit/values present) ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004560",
+          "reason": "Could be absolute lymphocyte count [#/volume] in CSF if unit was omitted."
+        }
+      ]
+    },
+    {
+      "row_id": 11655,
+      "omop_concept_id": "40759057",
+      "omop_concept_name": "Lysozyme [Mass/volume] in Cerebral spinal fluid",
+      "reasoning": "Lysozyme bcs -lzm and LongName Li-Lysotsyymi ; [Mass/volume] bcs UNIT mg/l and deciles 0.02-0.1 ; in Cerebral spinal fluid bcs prefix li-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11656,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs ly and analyte_meaning Lymfosyytit ; /Leukocytes bcs UNIT %, deciles 13.3-41.9 and reference_ranges [20,45] ; in Blood inferred from blood diff range (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11657,
+      "omop_concept_id": "1092118",
+      "omop_concept_name": "CD19 cells/Lymphocytes in Blood",
+      "reasoning": "CD19 cells bcs -cd19lymfosyytit ; /Lymphocytes bcs prefix ly- (Lymphocyte) and reference_ranges [6,24] matching CD19% of lymphocytes ; in Blood inferred from lymphocyte subset testing (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016228",
+          "reason": "Higher record count in OHDSI and some labs map CD19 percentage to CD19 cells/cells in Blood, though prefix ly- and range [6,24] fit /Lymphocytes."
+        }
+      ]
+    },
+    {
+      "row_id": 11658,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes bcs UNIT %, deciles 13-44 and reference_ranges [23,53] ; in Blood inferred from blood diff range (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11659,
+      "omop_concept_id": "3019198",
+      "omop_concept_name": "Lymphocytes [#/volume] in Blood",
+      "reasoning": "Lymphocytes bcs lymfosyytit ; [#/volume] bcs UNIT e9/l, deciles 1.3-2.88 and reference_ranges [1.2,3.5] ; in Blood inferred from blood lymphocyte range (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11660,
+      "omop_concept_id": "3002030",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood",
+      "reasoning": "Lymphocytes bcs lymfosyytit ; /Leukocytes in Blood inferred as standard differential component when bare lymfosyytit appears without unit or values (no specimen or unit stated)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019198",
+          "reason": "Could be absolute lymphocyte count [#/volume] in Blood if unit e9/l was omitted."
+        }
+      ]
+    },
+    {
+      "row_id": 11661,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes bcs metamyelosyytit ; /Leukocytes bcs UNIT %, deciles 0-3 and reference_ranges [0,0] ; in Blood inferred from standard blood diff (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11662,
+      "omop_concept_id": "3002179",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood",
+      "reasoning": "Metamyelocytes bcs metamyelosyytit ; /Leukocytes bcs reference_ranges [0,0] and standard diff naming (no unit/values) ; in Blood inferred from standard blood diff (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 11663,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes bcs myelosyytit ; /Leukocytes bcs UNIT %, deciles 0-3 and reference_ranges [0,0] ; in Blood inferred from standard blood diff (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11664,
+      "omop_concept_id": "3017181",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood",
+      "reasoning": "Myelocytes bcs myelosyytit ; /Leukocytes bcs reference_ranges [0,0] and standard diff naming (no unit/values) ; in Blood inferred from standard blood diff (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 11665,
+      "omop_concept_id": "3041920",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Peritoneal dialysis fluid by Manual count",
+      "reasoning": "Lymphocytes bcs -ly and analyte_meaning Lymfosyytit ; /Leukocytes bcs UNIT % ; in Peritoneal dialysis fluid bcs prefix pd- ; by Manual count bcs only candidate for Peritoneal dialysis fluid includes method",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762526",
+          "reason": "Has no method qualifier (by Manual count), though its specimen is broader (Dialysis fluid rather than Peritoneal dialysis fluid)."
+        }
+      ]
+    },
+    {
+      "row_id": 11666,
+      "omop_concept_id": "3005532",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Pleural fluid",
+      "reasoning": "Lymphocytes bcs -ly and analyte_meaning Lymfosyytit ; /Leukocytes bcs UNIT % and deciles 8-93 ; in Pleural fluid bcs prefix pf- and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11667,
+      "omop_concept_id": "40758047",
+      "omop_concept_name": "Lysozyme [Mass/volume] in Pleural fluid",
+      "reasoning": "Lysozyme bcs -lzm and LongName Pf-Lysotsyymi ; [Mass/volume] bcs UNIT mg/l and deciles 1.1-20.1 ; in Pleural fluid bcs prefix pf-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11668,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes bcs promyelosyytit ; /Leukocytes bcs UNIT %, deciles 0-1 and reference_ranges [0,0] ; in Blood inferred from standard blood diff (no specimen stated in code)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 11669,
+      "omop_concept_id": "3021440",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood",
+      "reasoning": "Promyelocytes bcs promyelosyytit ; /Leukocytes bcs reference_ranges [0,0] and standard diff naming (no unit/values) ; in Blood inferred from standard blood diff (no specimen stated in code)",
+      "certainty": "low",
+      "alternatives": []
+    },
+    {
+      "row_id": 11670,
+      "omop_concept_id": "3012110",
+      "omop_concept_name": "Lysozyme [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lysozyme bcs -lysotsyymi in s-lysotsyymi ; [Mass/volume] bcs UNIT mg/l, deciles 11-24 and reference_ranges [,12] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11671,
+      "omop_concept_id": "3012110",
+      "omop_concept_name": "Lysozyme [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lysozyme bcs -lzm and LongName S -Lysotsyymi ; [Mass/volume] bcs UNIT mg/l, deciles 1.9-20 and reference_ranges [0,12] ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11672,
+      "omop_concept_id": "3012110",
+      "omop_concept_name": "Lysozyme [Mass/volume] in Serum or Plasma",
+      "reasoning": "Lysozyme bcs -lzm and LongName S -Lysotsyymi ; [Mass/volume] bcs reference_ranges [0,12] and pos_neg_p ABOVE 48% indicating quantitative mg/l values ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11673,
+      "omop_concept_id": "3003329",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Lymphocytes bcs -ly and LongName Sy-Lymfosyytit ; /Leukocytes bcs UNIT % and deciles 2-75 ; in Synovial fluid bcs prefix sy- and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11674,
+      "omop_concept_id": "3003329",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Synovial fluid",
+      "reasoning": "Lymphocytes bcs -ly and LongName Sy-Lymfosyytit ; /Leukocytes bcs deciles 2-76 indicating percentage ; in Synovial fluid bcs prefix sy- and no method stated",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 49 rows in group 268 could be mapped, covering lymphocyte counts and differentials across blood and body fluids (ascitic, CSF, peritoneal dialysis, pleural, synovial), immature myeloid differential cells (metamyelocytes, myelocytes, promyelocytes), and lysozyme in CSF, pleural fluid, and serum. Two candidate-list gaps stood out: (1) row 11631 (`b-ly-tyyps`, limited lymphocyte subset typing) had no plain LOINC `Lymphocyte subset panel - Blood` candidate, leaving only a generic SNOMED concept (`4293725`) or more specific LOINC panels (`21493690`, `40768448`); and (2) row 11665 (`pd-ly`) had no method-free LOINC candidate for `Peritoneal dialysis fluid` (only `by Manual count`, `3041920`, versus method-free `Dialysis fluid`, `40762526`). For row 11657 (`ly-cd19lymfosyytit`), the earlier guess (`CD19 cells/100 cells in Blood`) pointed toward `3016228`, whereas both the `ly-` prefix (denominator = Lymphocytes) and the `[6,24]` reference range indicate `1092118` (`CD19 cells/Lymphocytes in Blood`). Finally, unprefixed differential names (`lymfosyytit`, `metamyelosyytit`, `myelosyytit`, `promyelosyytit`) and unitless rows (`11654`, `11660`) required lowered certainty because the specimen or unit is not explicit in the row."
+}

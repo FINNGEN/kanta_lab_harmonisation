@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,50 +158,47 @@ Here is group 105 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4718 | b-rdw | % | % | 848 | 735 | 100% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 13, 14, 14] | AF[0,15] AM[0,14] | N[788];A[22] |  |  | Punasolujen kokojakauma | Blood |  |
-| 4719 | e-kokojakauma | % | % | 33553 | 8740 | 100% | name+unit+values | 0 | [12.5, 12.9, 13.2, 13.4, 13.7, 14.1, 14.6, 15.4, 16.8] | AF[0,15] AM[0,15] MF[0,15] MM[0,14] | N[13160];A[6307];H[2662] |  |  |  | Erythrocyte |  |
-| 4720 | e-punasolujenkokojakaum | % | % | 83929 | 47733 | 100% | name+unit+values | 0 | [12.2, 12.6, 12.9, 13.2, 13.6, 14.1, 14.5, 15, 15.7] | AF[,15] AM[,14] | N[6442];H[2848] |  |  |  | Erythrocyte |  |
-| 4721 | e-punasolujenkokojakauma | % | % | 293622 | 63502 | 99% | name+unit+values | 0 | [12, 13, 13, 13, 14, 14, 14, 15, 17] | AF[0,15] AM[0,14] MF[0,15] MM[0,15] | N[46898];A[68426];H[4161] |  |  |  | Erythrocyte |  |
-| 4722 | e-punasolujenkokojakauma |  |  | 2195 | 1193 | 1% | name+values | 58.45 | [15, 15, 16, 16, 16, 16, 17, 18, 20] | AF[0,15] AM[0,14] | N[159];A[874] |  |  |  | Erythrocyte |  |
-| 4723 | e-rdw | % | % | 6598517 | 357832 | 99% | name+unit+values | 0.05 | [12.6, 13, 13, 13.6, 14, 14, 15, 16, 17] | AF[0,15] AM[0,14] MF[0,15] MM[0,14] | N[1507634];A[1136173];H[893620] |  | E -Punasolujen kokojakauma |  | Erythrocyte |  |
-| 4724 | e-rdw |  |  | 85296 | 32476 | 1% | name | 100 |  | AF[0,15] AM[0,14] MF[0,15] MM[0,14] | N[3231];A[20673];H[61] |  | E -Punasolujen kokojakauma |  | Erythrocyte |  |
-| 4725 | e-rdw,punasolujenkokojakauma | % | % | 41163 | 6119 | 100% | name+unit+values | 0 | [12, 13, 13, 13, 14, 14, 15, 16, 17] | AF[,15] AM[,14] | N[239];A[12991] |  |  |  | Erythrocyte |  |
-| 4726 | fvspido |  |  | 38060 | 24547 | 100% | name | 99.97 |  |  | N[1994] |  | Virtaustilavuus-spirometria ja bronkodilataatiokoe ilman lausuntoa |  |  |  |
-| 4727 | fvspio |  |  | 10055 | 5022 | 100% | name | 100 |  |  | N[255] |  | Virtaustilavuus-spirometria ilman lausuntoa |  |  |  |
-| 4728 | fvspird |  |  | 33624 | 25551 | 100% | name | 99.98 |  |  | N[3358];A[21] |  | Virtaustilavuus-spirometria ja bronkodilaatiokoe |  |  |  |
-| 4729 | fvspiro |  |  | 10388 | 8738 | 100% | name | 100 |  |  | N[556] |  | Virtaustilavuus-spirometria, sisältää lausunnon |  |  |  |
-| 4730 | kalsium,albumiinikorjattu | mmol/l | mmol/l | 5880 | 4429 | 92% | name+unit+values | 0 | [2.34, 2.38, 2.41, 2.43, 2.46, 2.48, 2.51, 2.55, 2.61] | AF[2.15,2.51] AM[2.15,2.51] | N[770];A[1735] |  |  |  |  |  |
-| 4731 | kalsium,albumiinikorjattu |  |  | 520 | 461 | 8% | name | 100 |  | AF[2.15,2.51] | N[301] |  |  |  |  |  |
-| 4732 | kalsium,albumiinikorjattu,plasma | mmol/l | mmol/l | 4253 | 1825 | 90% | name+unit+values | 0 | [2.33, 2.37, 2.4, 2.43, 2.46, 2.48, 2.51, 2.55, 2.62] | AF[2.15,2.51] AM[2.15,2.51] | N[53];A[966];H[313] |  |  |  |  |  |
-| 4733 | kalsium,albumiinikorjattu,plasmasta | mmol/l | mmol/l | 3664 | 1825 | 100% | name+unit+values | 0 | [2.34, 2.38, 2.41, 2.44, 2.47, 2.5, 2.53, 2.57, 2.63] | AF[2.15,2.51] AM[2.15,2.51] | N[68];A[1240] |  |  |  |  |  |
-| 4734 | kalsium,albumiinikorjattu,plasmasta␤(huom.alb-pitoisuus) | mmol/l | mmol/l | 2007 | 1156 | 100% | name+unit+values | 0 | [2.22, 2.26, 2.29, 2.32, 2.34, 2.37, 2.4, 2.45, 2.51] | AF[2.15,2.51] AM[2.15,2.51] | A[246] |  |  |  |  |  |
-| 4735 | p-ca-albk | mmol/l | mmol/l | 184971 | 69034 | 84% | name+unit+values | 0 | [2.33, 2.38, 2.41, 2.44, 2.47, 2.5, 2.53, 2.57, 2.63] | AF[2.15,2.51] AM[2.15,2.51] MF[2.15,2.65] MM[2.15,2.65] | N[32412];A[26508];L[389];H[34840];HH[195] |  | P -Kalsium, albumiinikorjattu |  | Plasma |  |
-| 4736 | p-ca-albk |  |  | 36341 | 21592 | 16% | name | 100 |  | AF[2.15,2.51] AM[2.15,2.51] | N[364];A[17];H[6] |  | P -Kalsium, albumiinikorjattu |  | Plasma |  |
-| 4737 | p-kalsium,alb.korjattu | mmol/l | mmol/l | 2188 | 1809 | 100% | name+unit+values | 0 | [2.16, 2.21, 2.24, 2.27, 2.3, 2.32, 2.35, 2.38, 2.44] | AF[2.15,2.51] | N[1943];L[177];H[68] |  |  |  | Plasma |  |
-| 4738 | p-kalsium,albumiinikorjattu | mmol/l | mmol/l | 9229 | 6809 | 98% | name+unit+values | 0 | [2.32, 2.37, 2.4, 2.43, 2.46, 2.48, 2.52, 2.56, 2.62] | AF[2.15,2.51] AM[2.15,2.51] | N[3163];A[1524];L[15];H[1331] |  |  |  | Plasma |  |
-| 4739 | p-kalsium-ioni,aktuaali | mmol/l | mmol/l | 21998 | 6794 | 100% | name+unit+values | 0 | [1.04, 1.08, 1.1, 1.12, 1.14, 1.16, 1.18, 1.2, 1.23] |  | N[23] |  |  |  | Plasma |  |
-| 4740 | p-kalsiumioni,aktuaali | mmol/l | mmol/l | 1798 | 678 | 100% | name+unit+values | 0 | [1.06, 1.1, 1.12, 1.15, 1.17, 1.18, 1.2, 1.22, 1.25] |  |  |  |  |  | Plasma |  |
-| 4741 | paastoplasmankalsium-ioni,aktuaali | mmol/l | mmol/l | 759 | 389 | 100% | name+unit+values | 0 | [1.12, 1.15, 1.17, 1.19, 1.2, 1.22, 1.23, 1.25, 1.29] |  | N[10] |  |  |  |  |  |
-| 4742 | paastoseeruminkalsium-ioni. | mmol/l | mmol/l | 1249 | 786 | 99% | name+unit+values | 0 | [1.14, 1.17, 1.19, 1.2, 1.22, 1.23, 1.25, 1.28, 1.33] | AF[1.16,1.3] AM[1.16,1.3] | N[887];H[168] |  |  |  |  |  |
-| 4743 | paastoseeruminkalsium.ioni.aktuaali | mmol/l | mmol/l | 1937 | 833 | 100% | name+unit+values | 0 | [1.14, 1.17, 1.19, 1.2, 1.21, 1.23, 1.24, 1.27, 1.31] |  |  |  |  |  |  |  |
-| 4744 | pt-fvspido |  |  | 18561 | 13545 | 100% | name+values | 98.36 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  | N[500] |  |  | Virtaustilavuus-spirometria ja bronkodilataatiokoe ilman lausuntoa | Patient |  |
-| 4745 | pt-fvspio |  |  | 1419 | 1236 | 100% | name | 100 |  |  |  |  |  | Virtaustilavuus-spirometria ilman lausuntoa | Patient |  |
-| 4746 | pt-fvspird |  |  | 8140 | 6584 | 100% | name | 100 |  |  |  |  |  | Virtaustilavuus-spirometria ja bronkodilaatiokoe | Patient |  |
-| 4747 | pt-fvspiro |  |  | 1694 | 1429 | 98% | name+values | 82.94 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  | N[25] |  |  | Virtaustilavuus-spirometria, sisältää lausunnon | Patient |  |
-| 4748 | pt-spiromd |  |  | 547 | 436 | 100% | name | 100 |  |  |  |  |  | Aika-tilavuusspirometria ja bronkodilaatiokoe | Patient |  |
-| 4749 | pt-virtaustilavuus-spirometriajabronkod.koeilmanlausuntoa |  |  | 910 | 643 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 4750 | pt-virtaustilavuus-spirometriajabronkodilaatiokoe,eilausuntoa |  |  | 1055 | 967 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 4751 | pt-virtaustilavuus-spirometriajabronkodilataatio |  |  | 1025 | 946 | 100% | name | 100 |  |  | N[164] |  |  |  | Patient |  |
-| 4752 | pt-virtaustilavuus-spirometriajabronkodilataatiokoeilmanlausuntoa |  |  | 2093 | 1907 | 100% | name | 100 |  |  | N[719] |  |  |  | Patient |  |
-| 4753 | punasolojenkokojakauma | % | % | 1147 | 1091 | 99% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 14, 14, 14] | AF[,15] AM[,14] | N[968];H[179] |  |  |  |  |  |
-| 4754 | punasolujenkokojakauma | % | % | 302256 | 79052 | 99% | name+unit+values | 0 | [12, 13, 13, 13, 14, 14, 15, 15, 17] | AF[0,15] AM[0,14] MF[0,15] MM[0,15] | N[153988];A[37432];H[45114] |  |  |  |  |  |
-| 4755 | punasolujenkokojakauma |  |  | 4224 | 2849 | 1% | name | 99.55 |  | AF[0,15] AM[0,14] | N[119] |  |  |  |  |  |
-| 4756 | punasolujenkokojakautuma | % | % | 683 | 372 | 100% | name+unit+values | 0 | [13, 13, 13, 13, 13, 14, 14, 14, 15] |  | N[622];A[61] |  |  |  |  |  |
-| 4757 | punasolujenkoonvaihtelu | % | % | 3872 | 2220 | 100% | name+unit+values | 0 | [12.5, 12.9, 13.1, 13.3, 13.6, 13.9, 14.3, 14.9, 16] | AF[0,15] AM[0,14] | N[2944] |  |  |  |  |  |
-| 4758 | rdw | % | % | 6278 | 2826 | 98% | name+unit+values | 0 | [12, 13, 13, 13, 13, 13, 14, 14, 15] | AF[,14] | N[5750] |  |  | Punasolujen kokojakauma |  |  |
-| 4759 | s-ca-albk | mmol/l | mmol/l | 11291 | 8750 | 91% | name+unit+values | 0 | [2.24, 2.28, 2.31, 2.34, 2.37, 2.39, 2.42, 2.45, 2.51] | AF[2.15,2.51] AM[2.15,2.51] | N[5992];A[377];L[69];H[637] |  | S -Kalsium, albumiinikorjattu |  | Serum |  |
-| 4760 | s-ca-albk |  |  | 1063 | 827 | 9% | name | 98.31 |  | AF[2.15,2.51] | N[399];A[15];L[15] |  | S -Kalsium, albumiinikorjattu |  | Serum |  |
-| 4761 | s-kalsium-ioni.aktuaali | mmol/l | mmol/l | 13654 | 3901 | 99% | name+unit+values | 0 | [1.13, 1.16, 1.18, 1.2, 1.21, 1.23, 1.24, 1.26, 1.3] |  | N[24] |  |  |  | Serum |  |
-| 4762 | s-papmom,korjattumom | mom | mom | 526 | 503 | 100% | name+unit+values | 0 | [0.49, 0.62, 0.75, 0.87, 1.02, 1.2, 1.4, 1.73, 2.16] |  |  |  |  |  | Serum |  |
-| 4763 | seeruminkalsium-ioni.aktuaali | mmol/l | mmol/l | 1233 | 783 | 99% | name+unit+values | 0 | [1.14, 1.17, 1.19, 1.21, 1.22, 1.24, 1.25, 1.28, 1.33] |  |  |  |  |  |  |  |
+| 4737 | -mono | % | ratio | 1159 | 333 | 100% | name+unit+values | 0 | [0.069, 0.078, 0.084, 0.089, 0.096, 0.102, 0.11, 0.119, 0.139] |  | A[495] |  |  |  |  |  |
+| 4738 | as-mononuk | % | % | 343 | 200 | 56% | name+unit+values | 11.66 | [21, 41, 57, 68, 75, 80, 84, 89, 93] |  |  |  |  |  | Ascitic fluid |  |
+| 4739 | as-mononuk |  |  | 217 | 115 | 35% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  |
+| 4740 | b-mon | e9/l | e9/l | 1247 | 521 | 98% | name+unit+values | 0 | [0.37, 0.42, 0.47, 0.51, 0.56, 0.61, 0.66, 0.77, 0.91] |  | N[600];A[89];H[113] |  |  |  | Blood |  |
+| 4741 | b-mon,tmd | e3/ul | e3/ul | 146 | 139 | 100% | name+unit+values | 0 | [0.2, 0.2, 0.3, 0.3, 0.4, 0.4, 0.5, 0.6, 0.7] |  |  |  |  |  | Blood |  |
+| 4742 | b-mono | % | % | 4619 | 1317 | 6% | name+unit+values | 0 | [6, 7, 8, 9, 9.3, 10, 11, 12, 14] | AF[1,11] AM[1,11] MF[1,11] | A[625] |  |  |  | Blood |  |
+| 4743 | b-mono | e9/l | e9/l | 69738 | 13435 | 94% | name+unit+values | 0 | [0.33, 0.4, 0.49, 0.5, 0.6, 0.62, 0.7, 0.8, 0.94] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] MM[0.2,0.8] | N[12097];A[10880];L[18];H[737] |  |  |  | Blood |  |
+| 4744 | b-mono |  |  | 184 | 143 | 0% | name | 100 |  | AF[0.1,1] AM[0.16,1] | N[19] |  |  |  | Blood |  |
+| 4745 | di-ly+mono |  |  | 315 | 16 | 77% | name | 100 |  |  |  |  |  |  | Dialysis fluid |  |
+| 4746 | l-lmono | % | % | 124 | 94 | 57% | name+unit+values | 0 | [5.8, 6.5, 6.9, 7.3, 7.9, 8.3, 9.3, 9.7, 10.6] | AF[2,9] AM[2,9] | N[93];A[31] |  |  |  | Leukocyte |  |
+| 4747 | l-mon | % | % | 14839 | 4101 | 90% | name+unit+values | 0 | [5.8, 7, 7.7, 8.1, 9, 9.7, 10.4, 11.4, 13] | AF[1,11] AM[1,11] MF[1,11] | A[1884] |  |  |  | Leukocyte |  |
+| 4748 | l-mon | e9/l | e9/l | 1709 | 614 | 10% | name+unit+values | 0 | [0.4, 0.4, 0.5, 0.5, 0.6, 0.6, 0.7, 0.8, 1] | AF[0.2,0.8] AM[0.2,0.8] | A[365] |  |  |  | Leukocyte |  |
+| 4749 | l-mono | % | % | 65566 | 14530 | 97% | name+unit+values | 0 | [4, 6, 7, 8, 9, 9.2, 10, 11.6, 14] | AF[3,11] AM[3,11] MF[3,10] MM[3,10] | N[7418];A[19187];H[134] |  |  |  | Leukocyte |  |
+| 4750 | l-mono | e9/l | e9/l | 1397 | 432 | 2% | name+unit+values | 0 | [0.38, 0.45, 0.5, 0.55, 0.6, 0.67, 0.76, 0.89, 1.07] | AF[0.2,0.8] AM[0.2,0.8] | A[378] |  |  |  | Leukocyte |  |
+| 4751 | l-mono |  |  | 348 | 193 | 1% | name | 100 |  | AF[2,11] AM[2,11] | N[33] |  |  |  | Leukocyte |  |
+| 4752 | l-mono+muu | % | % | 1440 | 1221 | 100% | name+unit+values | 0 | [4.6, 5.9, 6.9, 7.9, 8.7, 9.7, 10.7, 11.9, 13.9] | AF[2,12] AM[2,12] MF[2,12] MM[2,12] | L[6];H[279] |  |  |  | Leukocyte |  |
+| 4753 | l-mono-hy | % | % | 144 | 121 | 96% | name+unit+values | 1.39 | [3, 4, 5, 5, 5, 6, 7, 7, 8] |  | A[7] |  |  |  | Leukocyte |  |
+| 4754 | l-mono-kd | % | % | 111 | 56 | 100% | name+unit | 0 |  | AM[1,8] | N[34];H[77] |  |  |  | Leukocyte |  |
+| 4755 | l-mono-m | % | % | 297 | 92 | 100% | name+unit+values | 0 | [1, 2.5, 3, 4, 5, 6, 7.5, 9.5, 12] |  | A[130] |  |  |  | Leukocyte | Supine (lying down) |
+| 4756 | l-monos-m | % | % | 6557 | 2000 | 89% | name+unit+values | 0 | [1.5, 3, 4, 5, 6, 7, 8, 10, 14] | AF[4,12] AM[4,12] | N[18];A[2701] |  |  |  | Leukocyte | Supine (lying down) |
+| 4757 | l-monos-m |  |  | 773 | 354 | 11% | name+values | 47.22 | [1, 2, 3, 4, 5, 6, 8, 10, 15] | AF[4,12] AM[4,12] | N[60];A[363] |  |  |  | Leukocyte | Supine (lying down) |
+| 4758 | li-limonho |  |  | 229 | 215 | 100% | name | 100 |  |  |  | NEG 94% |  |  | Cerebrospinal fluid |  |
+| 4759 | li-lmonnho |  |  | 685 | 585 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 4760 | li-mononuk | % | % | 632 | 489 | 38% | name+unit+values | 63.13 | [19, 33, 42, 60, 73, 90, 97, 99, 100] | AF[94,100] AM[94,100] | A[139] |  |  |  | Cerebrospinal fluid |  |
+| 4761 | li-mononuk |  |  | 1049 | 907 | 62% | name | 100 |  | AF[94,100] AM[94,100] |  |  |  |  | Cerebrospinal fluid |  |
+| 4762 | mon | % | % | 685 | 113 | 50% | name+unit+values | 0 | [3.7, 4.3, 4.6, 4.9, 5.2, 5.5, 5.8, 6.2, 6.9] |  | A[92] |  |  |  |  |  |
+| 4763 | mon | e9/l | e9/l | 690 | 113 | 50% | name+unit+values | 0 | [0.2, 0.3, 0.3, 0.3, 0.4, 0.4, 0.4, 0.5, 0.5] |  |  |  |  |  |  |  |
+| 4764 | mono | % | % | 55481 | 16824 | 69% | name+unit+values | 0 | [5.9, 7, 8, 8, 9, 10, 11, 12, 14] | AF[1,11] AM[1,11] MF[1,11] MM[1,11] | N[610];A[13832];L[11];H[43] |  |  |  |  |  |
+| 4765 | mono | e9/l | e9/l | 24494 | 9206 | 31% | name+unit+values | 0 | [0.38, 0.44, 0.5, 0.55, 0.6, 0.67, 0.73, 0.82, 1] | AF[0.2,0.8] AM[0.2,0.8] MF[0.2,0.8] MM[0.2,0.8] | A[5586] |  |  |  |  |  |
+| 4766 | mono |  |  | 189 | 122 | 0% | name | 100 |  |  |  |  |  |  |  |  |
+| 4767 | mononuk | osuus | osuus | 181 | 148 | 73% | name+unit+values | 0 | [0.18, 0.37, 0.58, 0.75, 0.83, 0.87, 0.91, 0.95, 0.97] |  |  |  |  |  |  |  |
+| 4768 | pd-mononuk | % | % | 443 | 48 | 58% | name+unit | 19.86 |  |  |  |  |  |  | Peritoneal dialysis fluid |  |
+| 4769 | pd-mononuk |  |  | 253 | 59 | 33% | name | 100 |  |  |  |  |  |  | Peritoneal dialysis fluid |  |
+| 4770 | pf-ly+mono | % | % | 135 | 102 | 87% | name+unit+values | 0 | [27.7, 45.6, 67, 76.6, 85.1, 91, 93.9, 96.4, 97.7] |  |  |  |  |  | Pleural fluid |  |
+| 4771 | pf-mononuk | % | % | 836 | 618 | 81% | name+unit+values | 5.14 | [23, 45, 63, 74, 82, 89, 93, 96, 98] |  |  |  |  |  | Pleural fluid |  |
+| 4772 | pf-mononuk |  |  | 202 | 163 | 19% | name | 92.08 |  |  |  |  |  |  | Pleural fluid |  |
+| 4773 | sy-ly+mono | % | % | 338 | 206 | 74% | name+unit+values | 0 | [6.8, 11.4, 16.5, 24, 33, 42.6, 58.3, 80.4, 91.3] |  | N[7] |  |  |  | Synovial fluid |  |
+| 4774 | sy-ly+mono |  |  | 118 | 86 | 26% | name | 60.17 |  |  |  |  |  |  | Synovial fluid |  |
+| 4775 | sy-monon | % | % | 165 | 128 | 96% | name+unit+values | 0 | [5, 8, 13, 18, 31, 43, 61, 79, 92] |  | A[129] |  |  |  | Synovial fluid |  |
+| 4776 | sy-mononuk | % | % | 2080 | 1359 | 55% | name+unit+values | 15.34 | [6, 10, 14, 20, 28, 39, 53, 72, 89] |  | N[12] |  |  |  | Synovial fluid |  |
+| 4777 | sy-mononuk | osuus | osuus | 274 | 188 | 7% | name+unit+values | 0 | [0.06, 0.09, 0.13, 0.2, 0.27, 0.38, 0.52, 0.65, 0.86] |  |  |  |  |  | Synovial fluid |  |
+| 4778 | sy-mononuk |  |  | 1403 | 1113 | 37% | name+values | 85.82 | [0.18, 0.38, 0.75, 4, 11, 18, 27, 50, 66] |  | N[11] |  |  |  | Synovial fluid |  |
+| 4779 | xxmono | % | % | 199 | 161 | 100% | name+unit+values | 0 | [6, 6, 7, 7, 8, 8, 9, 10, 11] | AF[1,11] AM[1,11] | N[187];A[12] |  |  |  |  |  |
 

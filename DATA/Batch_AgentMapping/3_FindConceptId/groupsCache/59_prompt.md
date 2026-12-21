@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,455 +142,335 @@ Here is group 59.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3001467 | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 17,390 |
-| 42870589 | Drugs of abuse panel - Urine by Screen method | LOINC | TRUE |  | 1.000 | 71,900 |
-| 3002385 | Erythrocyte [DistWidth] in Red Blood Cells | LOINC | TRUE | % | 1.000 | 361,155,380 |
-| 3022761 | Ku Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 30,750 |
-| 3021466 | Microscopic observation [Identifier] in Vaginal fluid by Wet preparation | LOINC | TRUE |  | 1.000 | 17,550 |
-| 3017324 | Toxicology panel - Blood | LOINC | TRUE |  | 1.000 | 4,180 |
-| 3037467 | Urinalysis macro (dipstick) panel - Urine | LOINC | TRUE |  | 1.000 | 282,360 |
-| 3012565 | Volume of 24 hour Urine | LOINC | TRUE | mL | 1.000 | 1,170,300 |
-| 646597 | MDA5 Ab [Presence] in Serum or Plasma | LOINC | FALSE |  | 0.975 | 0 |
-| 3008401 | Mugwort IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.973 | 184,260 |
-| 42868674 | Cholesterol in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma | LOINC | TRUE | /10*3 | 0.971 | 0 |
-| 40768023 | Ku Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.958 | 2,160 |
-| 36031861 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.944 | 3,940 |
-| 40768439 | Drugs of abuse 5 panel - Urine by Screen method | LOINC | TRUE |  | 0.941 | 13,290 |
-| 36661384 | Influenza virus A and B and SARS-CoV-2 (COVID-19) and SARS-related CoV RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.939 | 1,380 |
-| 46234831 | Other cells/Leukocytes in Synovial fluid by Manual count | LOINC | TRUE | % | 0.937 | 2,190 |
-| 648852 | MDA5 Ab [Measurement] in Serum | LOINC | FALSE |  | 0.936 | 0 |
-| 3016087 | Cholesterol.total/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.936 | 1,334,960 |
-| 3022667 | Microscopic observation [Identifier] in Cervix by Wet preparation | LOINC | TRUE |  | 0.936 | 0 |
-| 706164 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.934 | 0 |
-| 40766216 | Nut allergen panel - Serum | LOINC | TRUE |  | 0.934 | 0 |
-| 646444 | Mugwort IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.933 | 0 |
-| 3003007 | Microscopic observation [Identifier] in Vaginal fluid by KOH preparation | LOINC | TRUE |  | 0.932 | 2,520 |
-| 36661376 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 2,160 |
-| 3033827 | Mugwort IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.930 | 0 |
-| 37021116 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.930 | 0 |
-| 3023884 | Cholesterol in HDL/Cholesterol.total [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.928 | 5,105,590 |
-| 40768471 | Mugwort native (nArt v) 3 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.926 | 0 |
-| 1761840 | Influenza virus A and B and SARS-CoV-2 (COVID-19) RNA panel - Specimen by NAA with probe detection | LOINC | TRUE |  | 0.926 | 0 |
-| 706159 | SARS-related coronavirus+MERS coronavirus RNA [Presence] in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.924 | 0 |
-| 37020753 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Lower respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.922 | 0 |
-| 43533384 | Drugs of abuse panel - Blood by Screen method | LOINC | TRUE |  | 0.922 | 0 |
-| 3006595 | Microscopic observation [Identifier] in Genital specimen by Wet preparation | LOINC | TRUE |  | 0.922 | 50,450 |
-| 36203320 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Upper respiratory specimen by NAA with probe detection | LOINC | TRUE |  | 0.921 | 13,580 |
-| 42529582 | MDA5 Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.919 | 4,740 |
-| 3016846 | Oxygen content in Mixed venous blood | LOINC | TRUE | mol/L | 0.919 | 55,160 |
-| 648704 | Influenza virus A and B and Respiratory syncytial virus RNA panel - Specimen by NAA with probe detection | LOINC | FALSE |  | 0.918 | 0 |
-| 3040902 | Mugwort IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.917 | 0 |
-| 3013797 | California Mugwort IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.916 | 0 |
-| 3017768 | Volume [Flow] of 24 hour Urine | LOINC | TRUE | L/(24.h) | 0.914 | 200,510 |
-| 3049783 | Cholesterol in HDL/Cholesterol in HDL+VLDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.914 | 0 |
-| 3000855 | Microscopic observation [Identifier] in Vaginal fluid by Gram stain | LOINC | TRUE |  | 0.914 | 0 |
-| 40766188 | Mugwort native (nArt v) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.914 | 0 |
-| 3018910 | Alkaline phosphatase.bone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.912 | 55,160 |
-| 3035995 | Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.911 | 233,686,740 |
-| 37021547 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Lower respiratory specimen by NAA with non-probe detection | LOINC | TRUE |  | 0.910 | 0 |
-| 647635 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Specimen by NAA with non-probe detection | LOINC | FALSE |  | 0.910 | 0 |
-| 3007970 | Alkaline phosphatase.bile [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.909 | 0 |
-| 1091126 | MDA5 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.U/L | 0.908 | 0 |
-| 42528737 | Food Allergen Mix 75 (Cow milk+Egg white+Cod+Wheat) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.907 | 0 |
-| 40762366 | Oxygen capacity [Volume Fraction] in Arterial blood | LOINC | TRUE | % | 0.904 | 98,620 |
-| 3011648 | Oxygen content in Venous blood | LOINC | TRUE | mol/L | 0.903 | 1,080,290 |
-| 3034708 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood | LOINC | TRUE | % | 0.902 | 9,465,980 |
-| 40765940 | Mugwort IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.902 | 0 |
-| 3011163 | Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.898 | 75,064,970 |
-| 36303657 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Nasopharynx by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
-| 44787116 | Middle East respiratory syndrome coronavirus (MERS-CoV) N2 gene RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.898 | 0 |
-| 3049383 | Erythrocyte [DistWidth] in Red Blood Cells from Cord blood | LOINC | TRUE | % | 0.896 | 1,963,280 |
-| 40759446 | Mugwort IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.895 | 0 |
-| 44787115 | Middle East respiratory syndrome coronavirus (MERS-CoV) N3 gene RNA [Presence] in Specimen by NAA with probe detection | LOINC | TRUE |  | 0.895 | 0 |
-| 3029037 | Other cells/Leukocytes [Identifier] in Synovial fluid | LOINC | TRUE |  | 0.893 | 0 |
-| 42870555 | Ku Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.892 | 0 |
-| 46235077 | Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.891 | 64,100 |
-| 3045001 | Cholesterol in LDL/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.890 | 71,410 |
-| 3040595 | Microscopic observation [Identifier] in Vaginal fluid by Cyto stain.thin prep | LOINC | TRUE |  | 0.889 | 0 |
-| 3035400 | Alkaline phosphatase.liver [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.888 | 16,160 |
-| 645900 | Alkaline phosphatase.bone [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.888 | 0 |
-| 1002341 | TPMT gene and NUDT15 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.887 | 0 |
-| 36305830 | Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Aspirate by NAA with probe detection | LOINC | TRUE |  | 0.887 | 0 |
-| 42869601 | Oxygen saturation [Pure mass fraction] in Mixed venous blood | LOINC | TRUE | % | 0.885 | 0 |
-| 36033643 | Influenza virus A and B and SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.885 | 0 |
-| 36031949 | Influenza virus A and B and SARS-CoV+SARS-CoV-2 (COVID-19) Ag panel - Upper respiratory specimen by Rapid immunoassay | LOINC | TRUE |  | 0.885 | 0 |
-| 4227850 | Timed urine volume | SNOMED | TRUE |  | 0.884 | 0 |
-| 3034773 | Microscopic observation [Identifier] in Vaginal fluid by Non-gynecological cytology method | LOINC | TRUE |  | 0.881 | 0 |
-| 3020013 | Alkaline phosphatase.intestinal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.881 | 11,270 |
-| 3012236 | Microscopic observation [Identifier] in Specimen by Wet preparation | LOINC | TRUE |  | 0.881 | 175,490 |
-| 3025472 | Microscopic observation [Identifier] in Body fluid by Wet preparation | LOINC | TRUE |  | 0.881 | 0 |
-| 1469657 | Peanut components allergen IgE panel - Serum by Immunoassay | LOINC | TRUE |  | 0.879 | 0 |
-| 21492784 | Miscellaneous allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.878 | 8,190 |
-| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.877 | 2,069,150 |
-| 3002214 | Alkaline phosphatase.renal [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.877 | 0 |
-| 3027939 | Cholesterol in HDL/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.877 | 142,360 |
-| 40760960 | Microscopic observation [Identifier] in Urethra by Wet preparation | LOINC | TRUE |  | 0.876 | 0 |
-| 3032908 | Unidentified cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.875 | 13,430 |
-| 646531 | Influenza virus A and Influenza virus B and SARS coronavirus 2 and Respiratory syncytial virus Ag panel - Nose by Rapid immunoassay | LOINC | FALSE |  | 0.873 | 0 |
-| 37170857 | Mugwort pollen specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.872 | 0 |
-| 42528691 | MDA5 IgG Ab [Presence] in Serum by Line blot | LOINC | TRUE |  | 0.871 | 0 |
-| 3050153 | Food allergen panel - Serum | LOINC | TRUE |  | 0.871 | 31,430 |
-| 3010132 | Cholesterol in LDL/Cholesterol.total [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.870 | 111,830 |
-| 36661375 | Influenza virus A and B and SARS-CoV-2 (COVID-19) identified in Respiratory system specimen by NAA with probe detection | LOINC | TRUE |  | 0.869 | 0 |
-| 3035870 | Volume of 24 hour Specimen | LOINC | TRUE | mL | 0.868 | 18,700 |
-| 3038463 | Food Allergen Mix 74 (Herring+Cod+Plaice+Mackerel) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.867 | 0 |
-| 3028622 | Alkaline phosphatase.lung [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.867 | 0 |
-| 40761514 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Automated count | LOINC | TRUE | % | 0.866 | 71,043,200 |
-| 3017835 | Volume of 4 hour Urine | LOINC | TRUE | mL | 0.866 | 0 |
-| 1988185 | Stimulants drug panel - Urine by Screen method | LOINC | TRUE |  | 0.866 | 0 |
-| 3003311 | Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Manual count | LOINC | TRUE | % | 0.864 | 16,986,780 |
-| 3013794 | Leukocytes other/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.864 | 11,570 |
-| 40757291 | Ki Ab [Presence] in Serum | LOINC | TRUE |  | 0.862 | 0 |
-| 3053291 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid | LOINC | TRUE | % | 0.862 | 2,380,050 |
-| 3038071 | Oxygen [Partial pressure] in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.861 | 416,130 |
-| 42869600 | Oxygen saturation [Pure mass fraction] in Venous blood | LOINC | TRUE | % | 0.861 | 32,190 |
-| 1260067 | MDA5 Ab [Units/volume] in Serum by Immunoassay | LOINC | TRUE | 10*3.[arb'U]/L | 0.860 | 0 |
-| 3020979 | Major crossmatch.re-crossmatch [Interpretation] | LOINC | TRUE |  | 0.860 | 0 |
-| 3012215 | Mononuclear cells/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.860 | 8,420 |
-| 3026434 | Volume of 12 hour Urine | LOINC | TRUE | mL | 0.859 | 0 |
-| 40758736 | Triglyceride/Cholesterol in HDL [Molar ratio] in Serum or Plasma | LOINC | TRUE |  | 0.859 | 13,170 |
-| 3021257 | Drugs of abuse 5 panel - Urine | LOINC | TRUE |  | 0.858 | 83,690 |
-| 4192939 | Drugs of abuse urine screening test | SNOMED | TRUE |  | 0.858 | 295,160 |
-| 46235833 | Other cells/Leukocytes in Body fluid | LOINC | TRUE | % | 0.858 | 4,090 |
-| 40769422 | Nucleated erythrocytes/Leukocytes [Ratio] in Cord blood | LOINC | TRUE | % | 0.856 | 0 |
-| 3013104 | Cholesterol.total/Cholesterol in LDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE |  | 0.856 | 9,710 |
-| 646972 | Ku Ab [Measurement] in Serum | LOINC | FALSE |  | 0.854 | 0 |
-| 42529473 | Bone density quantitative measurement by DXA panel | LOINC | TRUE |  | 0.854 | 799,930 |
-| 3042009 | Drugs identified in Urine by Confirmatory method | LOINC | TRUE |  | 0.854 | 340,180 |
-| 3039059 | Drugs of abuse 7 and Alcohol and Tricyclics panel - Urine by Screen method | LOINC | TRUE |  | 0.853 | 0 |
-| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.853 | 3,880,820 |
-| 3021387 | Prolactin [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*-3.[iU]/L | 0.851 | 79,800 |
-| 3004817 | Food Allergen Mix 5 (Peanut+Cow milk+Egg white+Cod+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.850 | 0 |
-| 3030225 | Food Allergen Mix 26 (Peanut+Cow milk+Egg white+Mustard) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.850 | 0 |
-| 42868413 | Food Allergen Mix fx73 (Beef+Chicken+Pork) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.849 | 0 |
-| 3966317 | NAT2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.849 | 0 |
-| 3037945 | Nucleated erythrocytes/cells in Bone marrow by Manual count | LOINC | TRUE | % | 0.849 | 2,100 |
-| 42868644 | Nucleated erythrocytes/cells in Pleural fluid | LOINC | TRUE | % | 0.848 | 0 |
-| 3002670 | Multiple inhalant allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.848 | 42,560 |
-| 40765008 | Erythrocyte [DistWidth] in Red Blood Cells from Fetus by Automated count | LOINC | TRUE | % | 0.847 | 0 |
-| 40760091 | Prolactin [Mass/volume] in Serum or Plasma --post precipitation | LOINC | TRUE | ug/L | 0.847 | 0 |
-| 3006571 | Granulocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.847 | 8,120 |
-| 3002109 | Cholesterol in LDL/Cholesterol in HDL [Mass Ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.846 | 11,690,630 |
-| 3053315 | Nucleated erythrocytes/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.846 | 0 |
-| 3003329 | Lymphocytes/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.845 | 50,660 |
-| 36306115 | MDA5 Ab [Units/volume] in Serum by Line blot | LOINC | TRUE | [arb'U]/L | 0.845 | 11,590 |
-| 3018465 | Oxygen saturation in Mixed venous blood | LOINC | TRUE |  | 0.844 | 2,218,670 |
-| 3034891 | Synovial lining cells/cells in Synovial fluid | LOINC | TRUE | % | 0.844 | 28,280 |
-| 42869607 | Oxygen saturation [Pure mass fraction] in Arterial blood | LOINC | TRUE | % | 0.843 | 417,580 |
-| 3042353 | Volume of 72 hour Urine | LOINC | TRUE | mL | 0.842 | 0 |
-| 3017427 | Lupus anticoagulant neutralization dilute phospholipid [Presence] in Platelet poor plasma | LOINC | TRUE |  | 0.841 | 16,880 |
-| 44816894 | Food Allergen Mix 7A (Peanut+Cow milk+Egg white+Soybean+Wheat+Rice) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.840 | 0 |
-| 40765177 | Nucleated erythrocytes/Leukocytes [Ratio] in Body fluid by Automated count | LOINC | TRUE | % | 0.840 | 0 |
-| 3004592 | Major crossmatch [Interpretation] | LOINC | TRUE |  | 0.840 | 824,550 |
-| 3002888 | Erythrocyte distribution width [Entitic volume] | LOINC | FALSE |  | 0.839 | 11,134,140 |
-| 43533736 | Food Allergen Mix 18 (Peanut+Soybean+Peas) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.839 | 0 |
-| 3034037 | Hematocrit [Volume Fraction] of Mixed venous blood by calculation | LOINC | TRUE | % | 0.839 | 2,510 |
-| 3030714 | Food Allergen Mix 27 (Hazelnut+Codfish+Soybean+Wheat) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.839 | 0 |
-| 3024925 | Prolactin [Mass/volume] in Serum or Plasma --post XXX challenge | LOINC | TRUE | ug/L | 0.838 | 0 |
-| 1616954 | Amphetamines panel - Urine by Confirmatory method | LOINC | TRUE |  | 0.838 | 0 |
-| 36660149 | OxyCODONE and metabolites panel - Urine by Confirmatory method | LOINC | TRUE |  | 0.837 | 0 |
-| 3022345 | Volume of 8 hour Urine | LOINC | TRUE | mL | 0.837 | 0 |
-| 3032663 | Fractional oxyhemoglobin in Mixed venous blood | LOINC | TRUE | % | 0.836 | 97,900 |
-| 40771130 | Nucleated erythrocytes/Leukocytes [Ratio] in Synovial fluid | LOINC | TRUE | % | 0.836 | 0 |
-| 40767502 | Oxygen content in Mixed venous blood by calculation | LOINC | TRUE | % | 0.836 | 0 |
-| 36032057 | Opioids panel - Urine by Screen method | LOINC | TRUE |  | 0.835 | 0 |
-| 3023602 | Cholesterol in HDL [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.835 | 3,073,020 |
-| 46235808 | Reticulocyte distribution width [Ratio] in Blood by calculation | LOINC | TRUE | % | 0.834 | 0 |
-| 3966791 | NDUFAF5 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.834 | 0 |
-| 36305828 | Drugs of abuse screen W Reflex confirm panel - Urine | LOINC | TRUE |  | 0.833 | 0 |
-| 40768021 | He Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.832 | 0 |
-| 1175703 | Drugs of abuse panel - Body fluid | LOINC | TRUE |  | 0.831 | 0 |
-| 3038834 | MUTYH gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.831 | 0 |
-| 3011288 | Drugs identified in Urine by Screen method Nominal | LOINC | TRUE |  | 0.831 | 817,190 |
-| 3005386 | K Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.830 | 2,180 |
-| 42528660 | NBN gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.830 | 3,510 |
-| 1002050 | NUDT15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.829 | 3,000 |
-| 40763551 | SLC22A5 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.829 | 3,480 |
-| 40759617 | Prolactin [Units/volume] in Serum or Plasma --2 hours post XXX challenge | LOINC | TRUE | 10*-3.[iU]/L | 0.829 | 0 |
-| 3049410 | CYP2D6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.828 | 2,060 |
-| 1001873 | DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.828 | 0 |
-| 3045231 | UGT1A1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.828 | 2,320 |
-| 3040847 | Prolactin [Mass/volume] in Serum or Plasma --1 hour post dose triple bolus | LOINC | TRUE | ug/L | 0.828 | 0 |
-| 3007302 | Hemoglobin [Mass/volume] in Mixed venous blood | LOINC | TRUE | g/L | 0.827 | 156,950 |
-| 3038697 | Lupus anticoagulant neutralization platelet [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.826 | 2,790 |
-| 3002134 | U Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.825 | 0 |
-| 3036932 | Minor crossmatch [Interpretation] | LOINC | TRUE |  | 0.825 | 0 |
-| 1001557 | Synthetic opioids panel - Urine by Confirmatory method | LOINC | TRUE |  | 0.825 | 0 |
-| 3024928 | Oxygen saturation in Venous blood | LOINC | TRUE |  | 0.824 | 3,100,570 |
-| 3042904 | Prolactin [Units/volume] in Serum or Plasma --pre dose TRH IV | LOINC | TRUE | 10*-3.[iU]/L | 0.824 | 0 |
-| 3020381 | Volume of 2 hour Urine | LOINC | TRUE | mL | 0.824 | 0 |
-| 40766001 | Ku Ab [Presence] in Body fluid by Immunoassay | LOINC | TRUE |  | 0.823 | 0 |
-| 3029376 | Prolactin [Mass/volume] in Serum or Plasma --pre or post XXX challenge | LOINC | TRUE | ug/L | 0.822 | 0 |
-| 36305393 | Pure tone threshold audiometry panel | LOINC | TRUE |  | 0.822 | 0 |
-| 3004722 | Prolactin [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.822 | 1,509,540 |
-| 3014553 | Volume of 10 hour Urine | LOINC | TRUE | mL | 0.821 | 0 |
-| 3035140 | Volume of 24 hour Stool | LOINC | TRUE | mL | 0.821 | 0 |
-| 3042199 | Prolactin [Mass/volume] in Serum or Plasma --15 minutes post dose triple bolus | LOINC | TRUE | ug/L | 0.820 | 0 |
-| 3000162 | Prolactin [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ug/L | 0.820 | 14,250 |
-| 3027184 | Lupus anticoagulant [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.818 | 113,720 |
-| 3039417 | Platelet distribution width [Ratio] in Blood | LOINC | TRUE | % | 0.818 | 18,125,380 |
-| 1091317 | Ku Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.817 | 0 |
-| 3041414 | Tissue transglutaminase Ab [Presence] in Serum | LOINC | TRUE |  | 0.816 | 9,020 |
-| 43054905 | Erythrocytes [Presence] in Specimen by Gram stain | LOINC | TRUE |  | 0.814 | 46,080 |
-| 1092321 | Egg White IgE Panel - Serum | LOINC | TRUE |  | 0.814 | 0 |
-| 36031523 | Indoor respiratory allergen IgE panel - Serum | LOINC | TRUE |  | 0.813 | 0 |
-| 37397924 | Red blood cell distribution width | SNOMED | TRUE |  | 0.811 | 5,390,340 |
-| 3015182 | Erythrocyte distribution width [Entitic volume] by Automated count | LOINC | FALSE |  | 0.810 | 39,847,170 |
-| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.809 | 30,240,600 |
-| 40763791 | Oxygen content in Venous blood by calculation | LOINC | TRUE | % | 0.807 | 7,280 |
-| 1617160 | Diagnostic audiology results panel | LOINC | TRUE |  | 0.806 | 0 |
-| 3005932 | Smooth muscle Ab [Presence] in Serum | LOINC | TRUE |  | 0.805 | 190,210 |
-| 3023230 | Hematocrit [Volume Fraction] of Arterial blood by calculation | LOINC | TRUE | % | 0.805 | 3,170,000 |
-| 1092008 | Casts [#/area] in Urine sediment | LOINC | TRUE | /[HPF] | 0.804 | 0 |
-| 3042733 | HLA Ab [Presence] in Serum | LOINC | TRUE |  | 0.803 | 12,760 |
-| 1091059 | Erythrocytes [Presence] in Urine sediment | LOINC | TRUE |  | 0.802 | 0 |
-| 3034976 | Hematocrit [Volume Fraction] of Venous blood by calculation | LOINC | TRUE | % | 0.802 | 232,970 |
-| 3037225 | Intercellular substance Ab [Presence] in Serum | LOINC | TRUE |  | 0.802 | 13,030 |
-| 3041250 | Core respiratory allergens panel - Serum | LOINC | TRUE |  | 0.800 | 0 |
-| 42868607 | Erythrocytes [Presence] in Specimen by Wet preparation | LOINC | TRUE |  | 0.800 | 0 |
-| 3029361 | Urinalysis dipstick panel - Urine by Automated test strip | LOINC | TRUE |  | 0.800 | 2,371,690 |
-| 3002717 | M1 Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.799 | 0 |
-| 1175629 | Drugs of abuse panel - Hair | LOINC | TRUE |  | 0.799 | 0 |
-| 3036603 | Volume of Urine | LOINC | TRUE | mL | 0.799 | 621,310 |
-| 3019230 | Fractional oxyhemoglobin in Venous blood | LOINC | TRUE | % | 0.798 | 855,820 |
-| 3044637 | Erythrocytes [Presence] in Body fluid | LOINC | TRUE |  | 0.798 | 2,430 |
-| 3039071 | Ependymal cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.796 | 0 |
-| 3052990 | Drugs of abuse panel - Meconium | LOINC | TRUE |  | 0.796 | 0 |
-| 3046030 | Erythrocytes [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.795 | 827,210 |
-| 44810401 | Lupus anticoagulant positive | SNOMED | TRUE |  | 0.794 | 0 |
-| 3045424 | Erythrocytes [Presence] in Urine | LOINC | TRUE |  | 0.793 | 10,082,680 |
-| 3036941 | Urinalysis complete panel - Urine | LOINC | TRUE |  | 0.792 | 1,136,100 |
-| 3046961 | Epidermis Ab [Presence] in Serum | LOINC | TRUE |  | 0.792 | 0 |
-| 3013055 | A Ab [Presence] in Serum or Plasma | LOINC | TRUE |  | 0.792 | 0 |
-| 3030555 | Tissue transglutaminase IgA Ab [Presence] in Serum | LOINC | TRUE |  | 0.791 | 72,570 |
-| 1469562 | Drug toxicology panel - Specimen | LOINC | TRUE |  | 0.791 | 0 |
-| 3017800 | H Ab [Presence] in Serum | LOINC | TRUE |  | 0.791 | 0 |
-| 1617445 | Oxygen content in Central venous blood | LOINC | TRUE | mol/L | 0.791 | 0 |
-| 3044904 | Oxygen content in Blood | LOINC | TRUE | mol/L | 0.790 | 655,970 |
-| 1761394 | Routine prenatal assessment panel | LOINC | TRUE |  | 0.789 | 0 |
-| 3041421 | Tissue transglutaminase IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.789 | 20,350 |
-| 40762365 | Oxygen content in Arterial blood by calculation | LOINC | TRUE | % | 0.789 | 3,191,940 |
-| 3050937 | sp100 Ab [Presence] in Serum | LOINC | TRUE |  | 0.788 | 0 |
-| 4014026 | Specimen volume measurement for timed urine collection | SNOMED | TRUE |  | 0.787 | 1,795,890 |
-| 3003488 | Major crossmatch [Interpretation] by Immediate spin | LOINC | TRUE |  | 0.787 | 18,646,360 |
-| 4018612 | HLA serotyping | SNOMED | TRUE |  | 0.786 | 0 |
-| 42869587 | Hematocrit [Pure volume fraction] of Arterial blood by calculation | LOINC | TRUE |  | 0.784 | 0 |
-| 3002453 | Volume of 6 hour Urine | LOINC | TRUE | mL | 0.783 | 0 |
-| 3014007 | Fractional oxyhemoglobin in Arterial blood | LOINC | TRUE | % | 0.783 | 6,721,360 |
-| 40760139 | Urinalysis dipstick W Reflex Microscopic panel - Urine | LOINC | TRUE |  | 0.780 | 267,200 |
-| 3043714 | Erythrocytes [Presence] in Stool | LOINC | TRUE |  | 0.780 | 15,200 |
-| 40758562 | Immature cells/Leukocytes in Blood | LOINC | TRUE | % | 0.779 | 7,261,480 |
-| 1469521 | Opiates panel - Urine by LC/MS/MS | LOINC | TRUE |  | 0.779 | 0 |
-| 3031314 | Other cells/Leukocytes [Identifier] in Cerebral spinal fluid | LOINC | TRUE |  | 0.779 | 2,200 |
-| 3003160 | Major crossmatch [Interpretation] --post immediate spin | LOINC | TRUE |  | 0.778 | 0 |
-| 40762495 | Oxygen capacity [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.777 | 28,970 |
-| 3004775 | Volume in Urine collected for unspecified duration | LOINC | TRUE | mL | 0.776 | 540,620 |
-| 3014366 | Food Allergen Mix 1 (Peanut+Brazil nut+Coconut+Hazelnut+Almond) IgE Ab [Presence] in Serum by Multidisk | LOINC | TRUE |  | 0.774 | 0 |
-| 36304468 | Casts [Presence] in Urine | LOINC | TRUE |  | 0.774 | 11,270 |
-| 3020368 | Nut Allergen Mix (Cashew+Pecan or Hickory nut+English walnut) IgE Ab [Presence] in Serum by Multidisk | LOINC | TRUE |  | 0.774 | 0 |
-| 36031573 | HLA-A and B and C (class I) typing panel - Blood or Tissue by Low resolution | LOINC | TRUE |  | 0.774 | 0 |
-| 46236964 | Erythrocytes.ghost cells [Presence] in Blood by Light microscopy | LOINC | TRUE |  | 0.773 | 0 |
-| 3004123 | Eosinophils [Presence] in Blood by Wright stain | LOINC | TRUE |  | 0.773 | 538,720 |
-| 3047222 | HLA typing for narcolepsy panel - Blood | LOINC | TRUE |  | 0.772 | 1,400 |
-| 3053155 | Food Allergen Mix 1 (Peanut+Brazil nut+Coconut+Hazelnut+Almond) IgE Ab [Units/volume] in Serum by Multidisk | LOINC | TRUE | 10*3.[iU]/L | 0.771 | 0 |
-| 3034065 | Myeloid cells/cells in Blood | LOINC | TRUE | % | 0.771 | 0 |
-| 3017534 | Background stain [Presence] in Blood by Light microscopy | LOINC | TRUE |  | 0.771 | 1,070 |
-| 40763980 | Peanut IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.770 | 0 |
-| 1761861 | Pure tone bone conduction threshold audiometry panel | LOINC | TRUE |  | 0.769 | 0 |
-| 4268621 | Lupus anticoagulant assay | SNOMED | TRUE |  | 0.769 | 62,750 |
-| 4195512 | Toxicology screening test | SNOMED | TRUE |  | 0.769 | 468,850 |
-| 42870557 | Ma1 Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.768 | 0 |
-| 3042209 | Waxy casts [#/volume] in Urine sediment | LOINC | TRUE | 10*3/L | 0.768 | 560,830 |
-| 3012528 | Ribosomal Ab [Presence] in Serum | LOINC | TRUE |  | 0.767 | 190,160 |
-| 3007666 | Histiocytes/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.767 | 2,800 |
-| 3049997 | Major crossmatch [Interpretation] --after transfusion reaction | LOINC | TRUE |  | 0.766 | 0 |
-| 4058764 | HLA tissue typing | SNOMED | TRUE |  | 0.766 | 0 |
-| 3022113 | Urinalysis microscopic panel - Urine sediment | LOINC | TRUE |  | 0.766 | 3,119,440 |
-| 3050129 | First trimester maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.765 | 7,160 |
-| 4071702 | Audiometric test | SNOMED | TRUE |  | 0.764 | 511,750 |
-| 3030467 | Casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.763 | 211,150 |
-| 1092319 | Casts [Presence] in Urine sediment | LOINC | TRUE |  | 0.763 | 0 |
-| 3001997 | Major crossmatch [Interpretation] by Prewarmed | LOINC | TRUE |  | 0.763 | 0 |
-| 36031724 | HLA-A and B and C (class I) typing panel - Blood or Tissue from Donor by Low resolution | LOINC | TRUE |  | 0.762 | 0 |
-| 46236490 | Tumor morphology panel Cancer | LOINC | TRUE |  | 0.762 | 0 |
-| 3018148 | Heavy metals panel - Blood | LOINC | TRUE |  | 0.762 | 1,430 |
-| 4281085 | Red cell distribution width determination | SNOMED | TRUE |  | 0.761 | 59,584,140 |
-| 1259917 | HLA-DPB1+DPA1 Typing panel - Blood or Tissue | LOINC | TRUE |  | 0.761 | 0 |
-| 1175815 | Drugs of abuse panel - Tissue | LOINC | TRUE |  | 0.761 | 0 |
-| 1092199 | Hyaline casts [#/volume] in Urine | LOINC | TRUE | 10*6/L | 0.760 | 0 |
-| 3003542 | Nonhematic cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.759 | 0 |
-| 3039353 | Urinalysis microscopic panel - Urine Qualitative by Automated | LOINC | TRUE |  | 0.758 | 225,450 |
-| 3029318 | Maternal screen for fetal abnormalities such as Open Neural Tube Defects, Trisomy 21 or Trisomy 18 panel - Serum or Plasma | LOINC | TRUE |  | 0.757 | 44,370 |
-| 3017181 | Myelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.757 | 7,261,480 |
-| 3049518 | Second trimester penta maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.756 | 1,300 |
-| 3041694 | Casts type not specified [#/volume] in Urine by Computer assisted method | LOINC | TRUE | 10*6/L | 0.756 | 0 |
-| 3033521 | Obstetric 1996 panel - Serum and Blood | LOINC | TRUE |  | 0.756 | 11,350 |
-| 36032168 | HLA-A and B and C (class I) typing panel - Blood or Tissue by High resolution | LOINC | TRUE |  | 0.756 | 0 |
-| 36032108 | HLA-DP and DQ and DR (class II) typing panel - Blood or Tissue by Low resolution | LOINC | TRUE |  | 0.755 | 0 |
-| 4245394 | HLA class I serotyping | SNOMED | TRUE |  | 0.755 | 0 |
-| 3030688 | Urinalysis panel - Urine by Automated | LOINC | TRUE |  | 0.755 | 989,750 |
-| 3011271 | Mesothelial cells/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.754 | 68,730 |
-| 4338230 | HLA class II serotyping | SNOMED | TRUE |  | 0.754 | 0 |
-| 4339534 | Obstetric panel | SNOMED | TRUE |  | 0.754 | 0 |
-| 3031371 | Myeloid cells/cells in Body fluid | LOINC | TRUE | % | 0.754 | 0 |
-| 3029692 | CD61 cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.753 | 0 |
-| 3051807 | B cell crossmatch [Interpretation] | LOINC | TRUE |  | 0.753 | 49,260 |
-| 3034689 | CD3 cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.752 | 0 |
-| 3039189 | Lupus anticoagulant neutralization dilute phospholipid [Time] in Platelet poor plasma | LOINC | TRUE |  | 0.750 | 28,000 |
-| 3024394 | Myelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.750 | 754,790 |
-| 1616467 | Auditory brainstem response panel | LOINC | TRUE |  | 0.750 | 0 |
-| 3030283 | CD81 cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.749 | 0 |
-| 3047126 | Platelet crossmatch [Interpretation] | LOINC | TRUE |  | 0.749 | 0 |
-| 3009299 | Lupus anticoagulant neutralization platelet [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.748 | 58,100 |
-| 3038350 | Major crossmatch [Interpretation] by Electronic | LOINC | TRUE |  | 0.747 | 13,187,150 |
-| 3029053 | CD9 cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.747 | 0 |
-| 3030186 | CD42 cells/cells in Cerebral spinal fluid | LOINC | TRUE | % | 0.747 | 0 |
-| 3027627 | Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.744 | 2,440 |
-| 3032340 | Malignant cells/Leukocytes in Blood | LOINC | TRUE | % | 0.743 | 0 |
-| 3041543 | Other cells/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.742 | 4,215,980 |
-| 3024936 | Metamyelocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.740 | 1,470 |
-| 3002179 | Metamyelocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.736 | 8,706,620 |
-| 3032628 | Second trimester triple maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.736 | 4,420 |
-| 4202350 | Basic comprehensive audiometry testing | SNOMED | TRUE |  | 0.735 | 0 |
-| 40760138 | Urinalysis dipstick W Reflex Culture panel - Urine | LOINC | TRUE |  | 0.734 | 13,740 |
-| 3021583 | Cardiolipin Ab [Presence] in Serum | LOINC | TRUE |  | 0.734 | 14,030 |
-| 3051343 | DXA Bone [Mass/Area] Bone density | LOINC | TRUE |  | 0.734 | 9,132,640 |
-| 3028333 | Cardiolipin IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.733 | 13,040 |
-| 21491346 | Pathologic casts [#/volume] in Urine by Automated count | LOINC | TRUE | 10*6/L | 0.731 | 0 |
-| 3966606 | Prenatal hepatitis B and C panel - Serum or Plasma | LOINC | TRUE |  | 0.730 | 0 |
-| 4195803 | Bone density scan | SNOMED | TRUE |  | 0.730 | 182,390 |
-| 37174523 | DXA (dual energy x-ray photon absorptiometry) scan Z score | SNOMED | TRUE |  | 0.727 | 0 |
-| 646344 | Bone marrow failure multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.727 | 0 |
-| 3050943 | Newborn hearing screening panel | LOINC | TRUE |  | 0.725 | 0 |
-| 40761537 | Casts [Type] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.724 | 633,130 |
-| 3050489 | Study report Skeletal system DXA | LOINC | TRUE |  | 0.723 | 0 |
-| 3053322 | Second trimester quad maternal screen panel - Serum or Plasma | LOINC | TRUE |  | 0.722 | 4,920 |
-| 3040799 | Casts [Presence] in Urine by Automated | LOINC | TRUE |  | 0.721 | 31,820 |
-| 3050032 | Hemoglobin distribution width [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.721 | 2,795,540 |
-| 3048596 | Maternal screen clinical predictors panel | LOINC | TRUE |  | 0.720 | 0 |
-| 4318967 | CT bone density | SNOMED | TRUE |  | 0.718 | 5,000 |
-| 1091363 | DXA Spine [T-score] Bone density | LOINC | TRUE |  | 0.707 | 0 |
-| 36305093 | Veterinary toxicology panel [Presence] - Specimen | LOINC | TRUE |  | 0.706 | 0 |
-| 3965290 | Total score (0 to 7) | LOINC | TRUE |  | 0.704 | 0 |
-| 1616370 | Osteoporosis Index of Risk panel | LOINC | TRUE |  | 0.700 | 0 |
-| 4253036 | Toxicology substance measurement | SNOMED | TRUE |  | 0.698 | 0 |
-| 1260049 | CD34 recipient derived/CD34 cells in Bone marrow by Molecular genetics method --post stem cell transplant | LOINC | TRUE | % | 0.697 | 0 |
-| 3049581 | DXA Calcaneus [T-score] Bone density | LOINC | TRUE |  | 0.697 | 0 |
-| 36204417 | DXA Lumbar spine [Z-score] Bone density | LOINC | TRUE |  | 0.697 | 0 |
-| 1988459 | Total score NRS_2002 | LOINC | TRUE |  | 0.696 | 0 |
-| 42527794 | Cancer pathology panel - Prostate cancer | LOINC | TRUE |  | 0.696 | 0 |
-| 1091656 | Hereditary multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.696 | 0 |
-| 4091138 | Speech audiometry | SNOMED | TRUE |  | 0.696 | 239,540 |
-| 4105236 | Special audiometric function test | SNOMED | TRUE |  | 0.694 | 0 |
-| 43533765 | Newborn hearing screen panel of Ear - left | LOINC | TRUE |  | 0.694 | 0 |
-| 40757578 | FLT3 gene targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.694 | 1,840 |
-| 40763629 | HC gene rearrangements [Presence] in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.689 | 7,310 |
-| 1259483 | Plasma cell myeloma multigene analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.686 | 0 |
-| 3004752 | Heavy metals panel - Urine | LOINC | TRUE |  | 0.685 | 0 |
-| 3966328 | TCRB gene and TCRG gene rearrangements in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.685 | 0 |
-| 3043821 | Protein and Glucose panel - Urine by Test strip | LOINC | TRUE |  | 0.684 | 0 |
-| 37175376 | Toxicology laboratory observable | SNOMED | TRUE |  | 0.684 | 0 |
-| 42527793 | Cancer pathology panel - Colorectal cancer specimen | LOINC | TRUE |  | 0.683 | 0 |
-| 1091264 | Cells.recipient derived/cells in Bone marrow by Molecular genetics method --post stem cell transplant | LOINC | TRUE | % | 0.682 | 0 |
-| 36304971 | Veterinary toxicology quantitative panel - Unspecified specimen | LOINC | TRUE |  | 0.682 | 0 |
-| 1988902 | Total score age adjusted | LOINC | TRUE |  | 0.679 | 0 |
-| 1092115 | Hereditary thrombosis disorders multigene analysis in Blood by Molecular genetics method | LOINC | TRUE |  | 0.678 | 0 |
-| 3965814 | Lung cancer panel | LOINC | TRUE |  | 0.672 | 0 |
-| 44816439 | Oncology (tissue of origin), microarray gene expression profiling of > 2000 genes, utilizing formalin-fixed paraffin-embedded tissue, algorithm reported as tissue similarity scores | CPT4 | TRUE |  | 0.671 | 0 |
-| 646654 | Melanoma-associated antigen 4 panel - Tissue by Immune stain | LOINC | FALSE |  | 0.671 | 0 |
-| 36203729 | Whole genome sequence analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.670 | 0 |
-| 3965879 | Gastrointestinal stromal tumor multigene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.669 | 0 |
-| 3966100 | ESR1 gene mutation panel - Tissue by Molecular genetics method | LOINC | TRUE |  | 0.668 | 0 |
-| 3024717 | Tumor marker Cancer | LOINC | TRUE |  | 0.665 | 1,150 |
-| 3035792 | Gene XXX targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.664 | 5,740 |
-| 37021251 | Total score ORT | LOINC | TRUE |  | 0.661 | 0 |
-| 21494434 | Karyotype in Bone marrow | LOINC | TRUE |  | 0.660 | 17,050 |
-| 4233623 | Molecular genetic test | SNOMED | TRUE |  | 0.659 | 337,930 |
-| 21494669 | JAK2 gene exon 12 targeted mutation analysis in Bone marrow by Molecular genetics method | LOINC | TRUE |  | 0.659 | 18,000 |
-| 649445 | Total score Reported.MNA-SF | LOINC | FALSE |  | 0.659 | 0 |
-| 40769162 | HBA1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.658 | 0 |
-| 36031843 | Gene XXX mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.657 | 0 |
-| 36674484 | Alcohol Use Disorders Identification Test for Primary Care score | SNOMED | TRUE |  | 0.657 | 0 |
-| 645944 | Hereditary hemolytic anemia multigene analysis in Blood or Tissue by Molecular genetics method | LOINC | FALSE |  | 0.656 | 0 |
-| 647564 | Total score Reported.SARC-F | LOINC | FALSE |  | 0.656 | 0 |
-| 3032866 | BBS1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.652 | 3,480 |
-| 46235747 | MBL2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.649 | 0 |
-| 1259585 | Total score Hendrich II | LOINC | TRUE |  | 0.647 | 0 |
-| 36684305 | Assessment score | SNOMED | TRUE |  | 0.644 | 0 |
-| 1175343 | PESI Total score | LOINC | TRUE |  | 0.640 | 0 |
-| 4091748 | PUVA test | SNOMED | TRUE |  | 0.584 | 0 |
-| 44791396 | Diagnostic ultraviolet skin test | SNOMED | TRUE |  | 0.567 | 0 |
+| 3006923 | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 1.000 | 246,945,240 |
+| 3025159 | Blasts/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 7,261,480 |
+| 3023643 | Blasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 1.000 | 903,970 |
+| 3016481 | Chlamydia sp Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 1.000 | 0 |
+| 3001218 | Citrate [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 1.000 | 99,790 |
+| 3012989 | Citrate [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 0 |
+| 3000876 | Codfish IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 373,340 |
+| 3026610 | Fish IgE Ab [Units/volume] in Serum | LOINC | TRUE |  | 1.000 | 6,420 |
+| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 1.000 | 622,250 |
+| 3025886 | Oxalate [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 1.000 | 100,770 |
+| 3027570 | Oxalate [Moles/time] in 24 hour Urine | LOINC | TRUE | umol/(24.h) | 1.000 | 5,760 |
+| 3038458 | Plasmodium sp [Presence] in Blood by Light microscopy | LOINC | TRUE |  | 1.000 | 0 |
+| 3011048 | Pyruvate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3028714 | Urate [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 3,060 |
+| 3027874 | Urate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 1.000 | 27,490 |
+| 3026493 | Urate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 1,228,620 |
+| 46236949 | Alanine aminotransferase [Enzymatic activity/volume] in Serum, Plasma or Blood | LOINC | TRUE | U/L | 0.975 | 12,980 |
+| 3024765 | Citrate [Moles/volume] in 24 hour Urine | LOINC | TRUE | nmol/L | 0.959 | 0 |
+| 3045207 | Oxalate [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.956 | 0 |
+| 647346 | Codfish IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.955 | 0 |
+| 40760457 | Citrate [Mass/time] in 12 hour Urine | LOINC | TRUE | mg/(24.h) | 0.954 | 0 |
+| 40760489 | Oxalate [Mass/time] in 12 hour Urine | LOINC | TRUE | mg/(24.h) | 0.953 | 0 |
+| 3036931 | Citrate [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.952 | 24,320 |
+| 3012713 | Urate [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.952 | 0 |
+| 3038056 | Oxalate [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.952 | 9,480 |
+| 3016358 | Codfish IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.948 | 0 |
+| 3007786 | Chlamydia trachomatis Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.939 | 0 |
+| 3007708 | Blasts/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.937 | 25,430 |
+| 3042400 | Pyruvate [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.935 | 0 |
+| 46235106 | Alanine aminotransferase [Enzymatic activity/volume] in Blood | LOINC | TRUE | U/L | 0.933 | 3,050,320 |
+| 3021960 | Folate [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.930 | 172,080 |
+| 3040192 | Pyruvate [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.929 | 0 |
+| 46235544 | Chlamydia sp Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.928 | 0 |
+| 3006270 | Folate [Moles/volume] in Blood | LOINC | TRUE | nmol/L | 0.927 | 0 |
+| 3003458 | Phosphate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.923 | 2,606,590 |
+| 3035201 | Calcium oxalate [Mass/time] in 24 hour Urine | LOINC | TRUE |  | 0.923 | 20,250 |
+| 3021835 | Urate [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.922 | 139,910 |
+| 3037556 | Urate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.921 | 38,093,470 |
+| 3019309 | Folate [Moles/volume] in Red Blood Cells | LOINC | TRUE | nmol/L | 0.920 | 5,340 |
+| 3026596 | Blasts/Leukocytes in Body fluid | LOINC | TRUE | % | 0.919 | 1,060 |
+| 3013319 | Chlamydia sp Ab [Units/volume] in Serum by Complement fixation | LOINC | TRUE | 10*3.[arb'U]/L | 0.916 | 0 |
+| 645137 | Codfish IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.912 | 0 |
+| 3004446 | Plasmodium sp identified in Blood by Light microscopy | LOINC | TRUE |  | 0.912 | 6,780 |
+| 40760487 | Oxalate [Mass/volume] in 12 hour Urine | LOINC | TRUE | mg/L | 0.910 | 0 |
+| 40760455 | Citrate [Mass/volume] in 12 hour Urine | LOINC | TRUE | mg/L | 0.909 | 0 |
+| 3052018 | Alanine aminotransferase.macromolecular [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.908 | 0 |
+| 3005755 | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma by With P-5'-P | LOINC | TRUE | U/L | 0.907 | 5,494,120 |
+| 3043915 | Codfish IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.907 | 0 |
+| 3005011 | Chlamydia sp Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.904 | 0 |
+| 3013721 | Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.903 | 244,847,400 |
+| 1091321 | Hemoglobin [Mass/volume] in Venous blood by calculation | LOINC | TRUE | g/L | 0.903 | 0 |
+| 3016447 | Pyruvate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.903 | 49,610 |
+| 40766203 | Codfish recombinant (rGad c) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.902 | 0 |
+| 3017310 | Chlamydia sp Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.901 | 0 |
+| 3049220 | Codfish IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.901 | 4,730 |
+| 3024471 | HLA-A [Type] | LOINC | TRUE |  | 0.900 | 34,740 |
+| 40760456 | Citrate [Mass/volume] in 2 hour Urine | LOINC | TRUE | mg/L | 0.900 | 0 |
+| 40760488 | Oxalate [Mass/volume] in 2 hour Urine | LOINC | TRUE | mg/L | 0.899 | 0 |
+| 1002216 | Hemoglobin [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.899 | 0 |
+| 3013888 | Pyruvate [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.897 | 8,180 |
+| 40759349 | Codfish IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.897 | 0 |
+| 3038881 | HLA-DQB1 [Type] | LOINC | TRUE |  | 0.896 | 11,070 |
+| 3026777 | HLA-C [Type] | LOINC | TRUE |  | 0.894 | 33,690 |
+| 3033526 | Urate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.894 | 603,590 |
+| 3027019 | Chlamydia sp Ab [Titer] in Cerebral spinal fluid by Complement fixation | LOINC | TRUE | 1 | 0.893 | 0 |
+| 40764029 | Codfish IgG Ab/IgE total in Serum | LOINC | TRUE | % | 0.893 | 0 |
+| 3044319 | Citrate [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.891 | 0 |
+| 3033554 | Citrate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.890 | 5,680 |
+| 3044194 | HLA-A2 panel - Blood | LOINC | TRUE |  | 0.890 | 0 |
+| 3019056 | Alanine aminotransferase/Aspartate aminotransferase [Enzymatic activity ratio] in Serum or Plasma | LOINC | TRUE | 1 | 0.890 | 20,710 |
+| 46235392 | Hemoglobin [Mass/volume] in Venous blood by Oximetry | LOINC | TRUE | g/L | 0.889 | 97,550 |
+| 3025311 | HLA-B [Type] | LOINC | TRUE |  | 0.888 | 35,120 |
+| 37160120 | Citrate molar concentration in 24 hr urine | SNOMED | TRUE |  | 0.887 | 0 |
+| 3028566 | Urate [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.887 | 0 |
+| 3019808 | Fish Feed IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.884 | 0 |
+| 3000784 | Alanine aminotransferase [Enzymatic activity/volume] in Body fluid | LOINC | TRUE | U/L | 0.884 | 6,111,260 |
+| 40760417 | HLA-DRB1 [Type] | LOINC | TRUE |  | 0.884 | 12,440 |
+| 645672 | Alanine aminotransferase [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.883 | 0 |
+| 40758046 | Angler IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.882 | 0 |
+| 3007302 | Hemoglobin [Mass/volume] in Mixed venous blood | LOINC | TRUE | g/L | 0.881 | 156,950 |
+| 3042733 | HLA Ab [Presence] in Serum | LOINC | TRUE |  | 0.881 | 12,760 |
+| 37168947 | Oxalate molar concentration in 24 hr urine | SNOMED | TRUE |  | 0.879 | 0 |
+| 3012870 | Urate [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.879 | 37,540 |
+| 43055362 | Blasts/Leukocytes [Pure number fraction] in Blood by Manual count | LOINC | TRUE |  | 0.879 | 0 |
+| 3042676 | Chlamydia trachomatis Ab [Presence] in Serum by Complement fixation | LOINC | TRUE |  | 0.879 | 0 |
+| 3027388 | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma by No addition of P-5'-P | LOINC | TRUE | U/L | 0.878 | 3,425,910 |
+| 3005936 | Oxalate [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.878 | 25,130 |
+| 3001204 | Oxalate [Moles/volume] in Urine | LOINC | TRUE | umol/L | 0.877 | 0 |
+| 3016640 | Chlamydophila psittaci Ab [Titer] in Serum by Complement fixation | LOINC | TRUE | 1 | 0.876 | 0 |
+| 3014372 | Whitefish IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.874 | 3,230 |
+| 3043580 | Citrate/Creatinine [Mass Ratio] in 24 hour Urine | LOINC | TRUE | /10*9 | 0.873 | 5,800 |
+| 3036987 | Folate [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.871 | 15,426,500 |
+| 647936 | Urate [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.870 | 0 |
+| 3007245 | HLA-A+B [Type] | LOINC | TRUE |  | 0.869 | 0 |
+| 3009859 | Flounder IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.869 | 14,210 |
+| 3007310 | Grayfish IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.869 | 0 |
+| 649284 | Hemoglobin [Measurement] in Venous blood | LOINC | FALSE |  | 0.868 | 0 |
+| 3024218 | Fig IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.868 | 0 |
+| 3030988 | Plasmodium sp Ag [Presence] in Blood | LOINC | TRUE |  | 0.868 | 0 |
+| 3008534 | Eel IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.867 | 0 |
+| 3034138 | Urate [Mass/time] in 2 hour Urine | LOINC | TRUE | g/(24.h) | 0.867 | 0 |
+| 3008520 | Urate [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.867 | 1,860 |
+| 37169259 | Urate molar concentration in 24 hr urine | SNOMED | TRUE |  | 0.867 | 0 |
+| 3027626 | Tilapia IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.862 | 3,820 |
+| 3003606 | Chlamydia sp IgG Ab [Titer] in Serum by Immunofluorescence | LOINC | TRUE | 1 | 0.862 | 0 |
+| 3022422 | Urate [Mass/time] in 4 hour Urine | LOINC | TRUE | g/(24.h) | 0.861 | 0 |
+| 40760499 | Urate [Mass/time] in 12 hour Urine | LOINC | TRUE | g/(24.h) | 0.858 | 0 |
+| 36659999 | Blasts/Leukocytes in Stem cell product by Manual count | LOINC | TRUE | % | 0.858 | 0 |
+| 647081 | HLA-A and B and C (class I) and HLA-DP and DQ and DR (class II) Ab.IgG donor specific [Presence] in Serum or Plasma | LOINC | FALSE |  | 0.858 | 0 |
+| 3008833 | Blasts/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.858 | 53,160 |
+| 3005357 | Urate [Mass/time] in 6 hour Urine | LOINC | TRUE | g/(24.h) | 0.857 | 0 |
+| 44816743 | Blasts/cells in Lymph node by Manual count | LOINC | TRUE | % | 0.856 | 0 |
+| 3034043 | HLA-Cw [Type] | LOINC | TRUE |  | 0.855 | 7,290 |
+| 3009992 | Blasts/cells in Bone marrow | LOINC | TRUE | % | 0.855 | 79,400 |
+| 3026820 | Hemoglobin [Mass/volume] in Venous cord blood | LOINC | TRUE | g/L | 0.852 | 0 |
+| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.852 | 404,041,080 |
+| 3011904 | Phosphate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.850 | 54,640,470 |
+| 3016988 | Pyruvate [Mass/volume] in Arterial blood | LOINC | TRUE | mg/L | 0.849 | 0 |
+| 3000705 | Pyruvate [Mass/volume] in Blood --baseline | LOINC | TRUE | mg/L | 0.847 | 0 |
+| 3042301 | Urate [Moles/volume] in Synovial fluid | LOINC | TRUE | umol/L | 0.846 | 0 |
+| 3041314 | Citrate [Molar amount] in Urine collected for unspecified duration | LOINC | TRUE | mmol | 0.845 | 0 |
+| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.845 | 0 |
+| 40759093 | Phosphate [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.844 | 0 |
+| 3035569 | Folate [Mass/volume] in Red Blood Cells | LOINC | TRUE | ug/L | 0.844 | 903,400 |
+| 3002112 | Folate [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.842 | 9,457,600 |
+| 44787098 | Blasts/Leukocytes in Cord blood | LOINC | TRUE | % | 0.842 | 0 |
+| 3012898 | Urea [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.841 | 5,310 |
+| 37019529 | Parasite [Presence] in Blood by Light microscopy | LOINC | TRUE |  | 0.840 | 0 |
+| 44787103 | Blasts/Leukocytes in Blood from Fetus | LOINC | TRUE | % | 0.839 | 0 |
+| 3032298 | Plasmodium stage [Identifier] in Blood by Light microscopy | LOINC | TRUE |  | 0.839 | 0 |
+| 37171426 | Urate molar concentration in urine | SNOMED | TRUE |  | 0.839 | 0 |
+| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.838 | 10,283,980 |
+| 3043889 | HLA Ab in Serum | LOINC | TRUE | % | 0.838 | 35,540 |
+| 3014971 | Pyruvate [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | mmol/L | 0.834 | 1,950 |
+| 646693 | Folate [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.833 | 0 |
+| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.833 | 545,330 |
+| 37170994 | Pyruvate molar concentration in whole blood | SNOMED | TRUE |  | 0.832 | 0 |
+| 3018913 | Phosphate [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.831 | 0 |
+| 3028765 | HLA-DR [Type] | LOINC | TRUE |  | 0.830 | 39,060 |
+| 3052599 | HLA Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.830 | 26,800 |
+| 3035516 | HLA Ab [Presence] | LOINC | TRUE |  | 0.829 | 3,710 |
+| 36031489 | HLA-A [Type] in Donor | LOINC | TRUE |  | 0.828 | 0 |
+| 21491327 | Allopurinol [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.828 | 0 |
+| 3047319 | Plasmodium sp Ag [Presence] in Blood by Immunoassay | LOINC | TRUE |  | 0.828 | 0 |
+| 3031349 | 5-Methyltetrahydrofolate [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.828 | 0 |
+| 36659966 | HLA-DQA1 [Type] | LOINC | TRUE |  | 0.828 | 0 |
+| 3028880 | Blasts/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.827 | 0 |
+| 3019631 | Plasmodium sp identified in Blood by Thick film | LOINC | TRUE |  | 0.826 | 3,400 |
+| 40762110 | HLA-DPB1 [Type] by High resolution | LOINC | TRUE |  | 0.826 | 1,920 |
+| 36031803 | HLA-C [Type] in Donor | LOINC | TRUE |  | 0.825 | 0 |
+| 36031750 | HLA-DQB1 [Type] in Donor | LOINC | TRUE |  | 0.823 | 0 |
+| 40762115 | HLA-DRB3 [Type] | LOINC | TRUE |  | 0.822 | 11,140 |
+| 36032264 | HLA-Bw [Type] | LOINC | TRUE |  | 0.821 | 0 |
+| 3018390 | Pyruvate [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.818 | 2,780 |
+| 3049552 | Phosphate [Mass/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mg/L | 0.818 | 0 |
+| 36032349 | HLA-DRB1 [Type] in Donor | LOINC | TRUE |  | 0.816 | 0 |
+| 4212065 | Erythrocyte sedimentation rate measurement | SNOMED | TRUE |  | 0.816 | 9,435,020 |
+| 646132 | HLA-A and B and C (class I) and HLA-DP and DQ and DR (class II) Ab.IgG donor specific [Identifier] in Serum or Plasma | LOINC | FALSE |  | 0.815 | 0 |
+| 1616853 | HLA-A and B and C (class I) IgG donor specific [Identifier] in Serum or Plasma | LOINC | TRUE |  | 0.814 | 0 |
+| 3002978 | Plasmodium sp identified in Blood by Thin film | LOINC | TRUE |  | 0.813 | 0 |
+| 3024389 | HLA-DQ [Type] | LOINC | TRUE |  | 0.812 | 38,300 |
+| 43055127 | Homocyst(e)ine [Moles/volume] in Serum or Plasma --fasting | LOINC | TRUE | umol/L | 0.811 | 0 |
+| 649431 | Phosphate [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.810 | 0 |
+| 40760418 | HLA-DQB1 [Type] by High resolution | LOINC | TRUE |  | 0.810 | 4,220 |
+| 3013294 | Phosphate [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.810 | 3,840 |
+| 36031232 | HLA-B [Type] in Donor | LOINC | TRUE |  | 0.809 | 0 |
+| 40762648 | HLA IgG Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.808 | 0 |
+| 434481 | Erythrocyte sedimentation rate - finding | SNOMED | TRUE |  | 0.808 | 0 |
+| 42870522 | Lymphocyte proliferation antigen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.807 | 0 |
+| 3029285 | HLA Ab [Type] in Serum | LOINC | TRUE |  | 0.807 | 9,140 |
+| 3015183 | Erythrocyte sedimentation rate [Velocity] in Red Blood Cells | LOINC | TRUE | mm/h | 0.804 | 20,843,310 |
+| 3049683 | HLA Ab panel - Serum | LOINC | TRUE |  | 0.803 | 18,220 |
+| 40763590 | HLA-DQ beta [Type] | LOINC | TRUE |  | 0.802 | 2,080 |
+| 3039364 | Plasmodium sp lactate dehydrogenase [Presence] in Blood | LOINC | TRUE |  | 0.802 | 0 |
+| 3038478 | HLA-A+B+Bw+DR [Type] | LOINC | TRUE |  | 0.801 | 0 |
+| 3044076 | HLA-DQB1 [Presence] | LOINC | TRUE |  | 0.801 | 33,470 |
+| 40760409 | HLA-A [Type] by High resolution | LOINC | TRUE |  | 0.800 | 3,250 |
+| 3006143 | HLA-A+B+Bw [Type] | LOINC | TRUE |  | 0.800 | 0 |
+| 645985 | Folate [Measurement] in Blood | LOINC | FALSE |  | 0.800 | 0 |
+| 46236302 | HLA-C [Type] by High resolution typing | LOINC | TRUE |  | 0.799 | 3,220 |
+| 36031588 | HLA-DPB1 [Type] in Donor by High resolution | LOINC | TRUE |  | 0.798 | 0 |
+| 3000800 | HLA-DR+DQ [Type] | LOINC | TRUE |  | 0.797 | 3,350 |
+| 3045592 | Acute leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.796 | 1,250 |
+| 40762113 | HLA-DRB5 [Type] | LOINC | TRUE |  | 0.794 | 12,730 |
+| 36031581 | HLA-DPB1 [Type] in Donor by Low resolution | LOINC | TRUE |  | 0.793 | 0 |
+| 3029295 | HPA-1a [Type] in Blood | LOINC | TRUE |  | 0.790 | 0 |
+| 648009 | HLA Ab [Measurement] in Serum | LOINC | FALSE |  | 0.789 | 0 |
+| 3050655 | Plasmodium sp DNA [Presence] in Blood by NAA with probe detection | LOINC | TRUE |  | 0.789 | 0 |
+| 40762114 | HLA-DRB4 [Type] | LOINC | TRUE |  | 0.789 | 12,640 |
+| 3024932 | HLA-DR beta [Type] | LOINC | TRUE |  | 0.788 | 9,850 |
+| 40757357 | Lymphoma panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.788 | 66,260 |
+| 3043016 | HLA-DRB1 [Presence] | LOINC | TRUE |  | 0.788 | 74,530 |
+| 3047142 | Chronic leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.787 | 0 |
+| 36031457 | HLA-DPB1 [Type] by Low resolution | LOINC | TRUE |  | 0.787 | 0 |
+| 3966204 | Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC) | LOINC | TRUE |  | 0.786 | 0 |
+| 36031724 | HLA-A and B and C (class I) typing panel - Blood or Tissue from Donor by Low resolution | LOINC | TRUE |  | 0.786 | 0 |
+| 3031536 | HLA-Cw locus [Type] | LOINC | TRUE |  | 0.786 | 8,390 |
+| 36031384 | HLA-C [Type] by Low resolution | LOINC | TRUE |  | 0.785 | 0 |
+| 40760410 | HLA-B [Type] by High resolution | LOINC | TRUE |  | 0.785 | 4,580 |
+| 46236612 | HLA-DQB1 [Type] by Low resolution | LOINC | TRUE |  | 0.784 | 11,830 |
+| 36031573 | HLA-A and B and C (class I) typing panel - Blood or Tissue by Low resolution | LOINC | TRUE |  | 0.784 | 0 |
+| 37172678 | Folate molar concentration in whole blood | SNOMED | TRUE |  | 0.783 | 0 |
+| 3010841 | HLA-DQ alpha [Type] | LOINC | TRUE |  | 0.783 | 2,120 |
+| 40760412 | HLA-DRB1 [Type] by High resolution | LOINC | TRUE |  | 0.782 | 3,250 |
+| 3049406 | HLA-B*51 [Type] in Leukocytes | LOINC | TRUE |  | 0.781 | 0 |
+| 3050450 | Phosphate [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.780 | 0 |
+| 40757359 | Lymphoma - CLL screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.780 | 2,190 |
+| 3022229 | Phosphate [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.778 | 16,340 |
+| 3026160 | Phosphate [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.777 | 0 |
+| 46236981 | HLA-A and B and DRB and DQB1 panel [Type] - Blood or Tissue by Low resolution | LOINC | TRUE |  | 0.776 | 0 |
+| 36660484 | Platelet and HLA glycoprotein antibody panel - Blood | LOINC | TRUE |  | 0.776 | 0 |
+| 3005794 | Folate [Presence] in Blood | LOINC | TRUE |  | 0.775 | 0 |
+| 37208755 | Folate mass concentration in red blood cells | SNOMED | TRUE |  | 0.775 | 0 |
+| 36031258 | HLA-A and B and C (class I) typing panel - Blood or Tissue from Donor by High resolution | LOINC | TRUE |  | 0.775 | 0 |
+| 3047222 | HLA typing for narcolepsy panel - Blood | LOINC | TRUE |  | 0.775 | 1,400 |
+| 40760416 | HLA-Cw [Type] by High resolution | LOINC | TRUE |  | 0.774 | 1,700 |
+| 36031353 | HLA-DP and DQ and DR (class II) typing panel - Blood or Tissue from Donor by Low resolution | LOINC | TRUE |  | 0.774 | 0 |
+| 36032108 | HLA-DP and DQ and DR (class II) typing panel - Blood or Tissue by Low resolution | LOINC | TRUE |  | 0.772 | 0 |
+| 37208756 | Folate mass concentration in serum | SNOMED | TRUE |  | 0.772 | 0 |
+| 4016246 | Erythrocyte sedimentation rate, automated | SNOMED | TRUE |  | 0.771 | 24,936,950 |
+| 40757360 | Lymphoma - T-cell screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.769 | 0 |
+| 3030105 | 5-Methyltetrahydrofolate/Folate in Serum or Plasma | LOINC | TRUE | % | 0.767 | 0 |
+| 40757358 | Lymphoma - acute screen panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.767 | 0 |
+| 36032168 | HLA-A and B and C (class I) typing panel - Blood or Tissue by High resolution | LOINC | TRUE |  | 0.767 | 0 |
+| 3013862 | HLA-DP [Type] | LOINC | TRUE |  | 0.766 | 29,660 |
+| 4021679 | Consistency of specimen | SNOMED | TRUE |  | 0.765 | 0 |
+| 1989097 | Urate [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.765 | 0 |
+| 3033826 | Folate [Interpretation] in Blood | LOINC | TRUE |  | 0.764 | 0 |
+| 36031422 | HLA-DP and DQ and DR (class II) typing panel - Blood or Tissue from Donor by High resolution | LOINC | TRUE |  | 0.764 | 0 |
+| 1259917 | HLA-DPB1+DPA1 Typing panel - Blood or Tissue | LOINC | TRUE |  | 0.764 | 0 |
+| 3044481 | Immunodeficiency panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.761 | 0 |
+| 1176291 | B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.759 | 0 |
+| 40769406 | Specimen type | LOINC | TRUE |  | 0.754 | 2,876,440 |
+| 4015181 | Erythrocyte sedimentation rate, non-automated | SNOMED | TRUE |  | 0.751 | 15,837,600 |
+| 3030515 | HPA-1 [Type] in Blood | LOINC | TRUE |  | 0.748 | 3,380 |
+| 3013707 | Erythrocyte sedimentation rate [Velocity] in Red Blood Cells by Westergren method | LOINC | TRUE | mm/h | 0.746 | 9,827,300 |
+| 4013851 | Erythrocyte sedimentation rate within reference range | SNOMED | TRUE |  | 0.744 | 0 |
+| 37020002 | Multiple myeloma minimal residual disease panel - Bone marrow by Flow cytometry (FC) | LOINC | TRUE |  | 0.740 | 2,250 |
+| 3044045 | Cell count and Differential panel - Body fluid | LOINC | TRUE |  | 0.738 | 130,020 |
+| 42870519 | Lymphocyte proliferation mitogen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.724 | 0 |
+| 3046312 | Clarity of Specimen | LOINC | TRUE |  | 0.723 | 4,140,490 |
+| 3044039 | Cell count panel - Body fluid | LOINC | TRUE |  | 0.723 | 35,050 |
+| 4013526 | Erythrocyte sedimentation rate above reference range | SNOMED | TRUE |  | 0.722 | 2,573,400 |
+| 3019251 | Erythrocyte sedimentation rate [Relative Velocity] in Red Blood Cells by Zetafuge | LOINC | TRUE |  | 0.717 | 1,150 |
+| 3046572 | Appearance of Specimen | LOINC | TRUE |  | 0.700 | 208,260 |
+| 37021329 | Specimen condition [Type] | LOINC | TRUE |  | 0.683 | 9,000 |
+| 3045711 | Specimen length | LOINC | TRUE | cm | 0.678 | 0 |
+| 3003891 | Specimen preparation [Type] | LOINC | TRUE |  | 0.678 | 92,200 |
+| 36660247 | Specimen Processing comment | LOINC | TRUE |  | 0.660 | 5,360 |
+| 4094450 | Color of specimen | SNOMED | TRUE |  | 0.655 | 0 |
+| 3035258 | Number of specimens obtained | LOINC | TRUE |  | 0.649 | 14,100 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2721 | -hdl/kol | % | % | 5342 | 3622 | 100% | name+unit+values | 0 | [21, 25, 28, 31, 34, 37, 40, 44, 49] |  | N[912] |  |  |  |  |  | Cholesterol.in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma |
-| 2722 | -hdl/kol. | % | % | 6937 | 4436 | 100% | name+unit+values | 0 | [21, 25, 29, 32, 35, 38, 41, 46, 51] |  | N[1234] |  |  |  |  |  | Cholesterol.in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma |
-| 2723 | -inrscov |  |  | 3062 | 2109 | 100% | name | 100 |  |  | N[46];A[6] | POS <1%, NEG 3% |  |  |  |  | Influenza virus A and B and Respiratory syncytial virus and SARS-CoV-2 panel - Respiratory specimen by NAA with probe detection |
-| 2724 | -ku72/86 |  |  | 1000 | 857 | 100% | name | 100 |  |  | A[13] | POS 2%, NEG 98% |  |  |  |  | Ku Ab [Presence] in Serum |
-| 2725 | -mda5 |  |  | 874 | 765 | 100% | name | 100 |  |  |  |  |  |  |  |  | MDA5 Ab [Presence] in Serum |
-| 2726 | -neuvola1 |  |  | 593 | 420 | 100% | name | 100 |  |  |  |  |  |  |  |  | Prenatal panel - Serum |
-| 2727 | -nudt15 |  |  | 3128 | 3023 | 100% | name+values | 97.63 | [16, 16, 16, 16, 16, 16, 16, 16, 16] |  | N[1450] |  |  |  |  |  | NUDT15 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 2728 | ab-o2-vol | % | % | 266987 | 26383 | 96% | name+unit+values | 0 | [11.7, 12.6, 13.3, 14, 14.8, 15.6, 16.4, 17.4, 18.8] | AF[18,23] AM[18,23] MF[18,23] MM[18,23] | N[29317];A[38823];L[170923];H[499] |  |  |  | Arterial blood |  | Oxygen content [Volume Fraction] in Arterial blood |
-| 2729 | ab-o2-vol | vol% | vol% | 1492 | 427 | 1% | name+unit+values | 0 | [11.9, 13.1, 14.1, 15, 15.7, 16.5, 17.4, 18.4, 19.7] | AF[16,23] AM[16,23] | A[795] |  |  |  | Arterial blood |  | Oxygen content [Volume Fraction] in Arterial blood |
-| 2730 | ab-o2-vol |  |  | 9286 | 1920 | 3% | name | 99.5 |  | AF[15,23] AM[15,23] | N[28];A[4867] |  |  |  | Arterial blood |  | Oxygen content [Volume Fraction] in Arterial blood |
-| 2731 | audit |  |  | 826 | 730 | 67% | name+values | 4.12 | [0, 1, 1, 2, 3, 4, 4, 6, 8] |  | N[132] | BELOW <1% |  |  |  |  | Total score [AUDIT] |
-| 2732 | b-auria10 |  |  | 1807 | 1774 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |  |
-| 2733 | b-molbiol |  |  | 592 | 380 | 100% | name | 100 |  |  | N[30] |  |  |  | Blood |  | Molecular genetics study in Blood |
-| 2734 | b-myrkkyv |  |  | 653 | 478 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Toxicology panel - Blood |
-| 2735 | b-nrbc | /100leuk | /100leuk | 1164 | 349 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  | Blood |  | Nucleated erythrocytes/100 leukocytes in Blood |
-| 2736 | b-sopkoe |  |  | 707 | 293 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Crossmatch [Interpretation] in Blood |
-| 2737 | bioneuvola |  |  | 2832 | 2695 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 2738 | bm-molbiol |  |  | 2435 | 1084 | 100% | name | 100 |  |  | N[151] |  |  |  | Bone marrow |  | Molecular genetics study in Bone marrow |
-| 2739 | cu-vm | ml | ml | 2756 | 1051 | 77% | name+unit+values | 0.07 | [297, 375, 450, 524, 604, 682, 783, 909, 1100] |  | N[461] |  |  |  | Collected urine |  | Volume of Timed Urine |
-| 2740 | cu-vm |  |  | 828 | 599 | 23% | name+values | 11.47 | [282, 375, 448, 517, 596, 673, 789, 938, 1165] |  | N[710] |  |  |  | Collected urine |  | Volume of Timed Urine |
-| 2741 | du-vm | ml | ml | 866 | 478 | 92% | name+unit+values | 0 | [1036, 1280, 1530, 1739, 1930, 2161, 2399, 2690, 3031] |  | N[62] |  |  |  | 24-hour urine |  | Volume of 24 hour Urine |
-| 2742 | e-luov-vr |  |  | 538 | 416 | 100% | name | 100 |  |  | N[197] |  |  |  | Erythrocyte | Staining | Erythrocytes [Presence] in Blood by Stain |
-| 2743 | e-rdw(ko) | % | % | 509 | 414 | 100% | name+unit+values | 0 | [12, 12, 13, 13, 13, 13, 13, 14, 14] |  | N[488];A[21] |  |  |  | Erythrocyte |  | Erythrocyte distribution width [Ratio] |
-| 2744 | fl-fluor |  |  | 2060 | 1445 | 100% | name | 100 |  |  |  |  |  |  | Vaginal discharge |  | Microscopic observation [Identifier] in Vaginal fluid by Wet preparation |
-| 2745 | hdl/kol | % | % | 229219 | 49629 | 99% | name+unit+values | 0 | [21, 25, 28, 30, 33, 35, 38, 42, 47] |  | N[23298] |  |  |  |  |  | Cholesterol.in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma |
-| 2746 | hdl/kol |  |  | 2193 | 2047 | 1% | name | 100 |  |  | N[7] |  |  |  |  |  | Cholesterol.in HDL/Cholesterol.total [Ratio] in Serum or Plasma |
-| 2747 | hdl/kol. | % | % | 20997 | 15359 | 99% | name+unit+values | 0 | [23, 27, 30, 33, 36, 39, 42, 45, 50] |  |  |  |  |  |  |  | Cholesterol.in HDL/Cholesterol.total [Molar ratio] in Serum or Plasma |
-| 2748 | ku72/86 |  |  | 1514 | 1335 | 100% | name | 100 |  |  |  | POS <1%, NEG 90% |  |  |  |  | Ku Ab [Presence] in Serum |
-| 2749 | li-muutsol |  |  | 944 | 819 | 70% | name | 100 |  | AF[0,1] AM[0,1] |  |  |  |  | Cerebrospinal fluid |  | Other cells in Cerebral spinal fluid |
-| 2750 | luusto-is | u/l | u/l | 1056 | 929 | 94% | name+unit+values | 0 | [25, 31, 37, 43, 49, 57, 66, 79, 105] | AF[,66] AM[,77] | A[294] |  |  |  |  | Isoenzymes | Alkaline phosphatase.bone [Enzymatic activity/volume] in Serum or Plasma |
-| 2751 | mda5 |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  |  | MDA5 Ab [Presence] in Serum |
-| 2752 | mers-cov |  |  | 619 | 441 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  | MERS coronavirus RNA [Presence] in Respiratory specimen by NAA with probe detection |
-| 2753 | muut,3-osa | % | % | 3042 | 2440 | 100% | name+unit+values | 0 | [3.4, 3.8, 4.2, 4.5, 4.8, 5.2, 5.6, 6.1, 7.1] | AF[2,17] AM[2,17] MF[2,17] | N[2976];L[6];H[21] |  |  |  |  |  | Mid cells/100 leukocytes in Blood |
-| 2754 | neuvola1 |  |  | 12334 | 7694 | 100% | name | 100 |  |  |  |  |  |  |  |  | Prenatal panel - Serum |
-| 2755 | neuvolanäy |  |  | 1938 | 1258 | 100% | name | 100 |  |  |  |  |  |  |  |  | Prenatal panel - Serum |
-| 2756 | p-lupusak. |  |  | 6637 | 5093 | 100% | name | 100 |  |  | N[2639];A[27] | POS 8%, NEG 75% |  |  | Plasma |  | Lupus anticoagulant [Presence] in Plasma |
-| 2757 | pt-audio |  |  | 661 | 601 | 100% | name | 100 |  |  | N[60] |  |  |  | Patient |  | Audiometry panel |
-| 2758 | pt-audio-1 |  |  | 1337 | 1181 | 98% | name | 97.31 |  |  |  |  |  |  | Patient |  | Audiometry panel |
-| 2759 | pt-kudsop |  |  | 614 | 604 | 100% | name | 100 |  |  | N[442] |  |  |  | Patient |  | HLA typing panel |
-| 2760 | pt-luustog |  |  | 1368 | 902 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | NM Bone scan |
-| 2761 | pt-luutih2 |  |  | 1701 | 1419 | 100% | name | 100 |  |  | N[201] |  |  |  | Patient |  | DXA Bone density panel |
-| 2762 | pt-luutil2 |  |  | 1790 | 1495 | 100% | name | 100 |  |  | N[97] |  |  |  | Patient |  | DXA Bone density panel |
-| 2763 | pt-uvb |  |  | 831 | 43 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Ultraviolet B phototherapy |
-| 2764 | pujo |  |  | 649 | 625 | 80% | name+values | 81.51 | [0, 0.4, 0.49, 0.63, 0.81, 1, 1.4, 2.3, 4] | AF[,0.35] AM[,0.35] | N[14];A[104] | BELOW 82% |  |  |  |  | Mugwort (Artemisia vulgaris) IgE Ab [Units/volume] in Serum |
-| 2765 | s-kuab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 1%, NEG 98% |  |  | Serum | Qualitative test (also semi-quantitative) | Ku Ab [Presence] in Serum |
-| 2766 | s-kubico |  |  | 571 | 495 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |  |
-| 2767 | s-kudosab |  |  | 1068 | 989 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Serum |  | Tissue Ab [Presence] in Serum |
-| 2768 | s-mda5-o |  |  | 851 | 800 | 100% | name | 100 |  |  | N[423] | NEG 99% |  |  | Serum | Qualitative test (also semi-quantitative) | MDA5 Ab [Presence] in Serum |
-| 2769 | s-prlbio | mu/l | mu/l | 2635 | 1850 | 94% | name+unit+values | 0 | [126, 173, 214, 264, 328, 422, 544, 727, 1284] |  | N[617] |  |  |  | Serum |  | Prolactin [Units/volume] in Serum or Plasma --post PEG |
-| 2770 | s-pujospe | u/ml | u/ml | 646 | 624 | 67% | name+unit+values | 12.85 | [0.01, 0.02, 0.04, 0.1, 0.16, 0.29, 0.52, 1.06, 2.28] |  | A[136] |  |  |  | Serum |  | Mugwort (Artemisia vulgaris) IgE Ab [Units/volume] in Serum |
-| 2771 | s-pähcome |  |  | 842 | 798 | 100% | name | 100 |  |  | N[455] |  |  |  | Serum |  | Nut allergen component IgE Ab panel - Serum |
-| 2772 | s-ruocome | u/ml | u/ml | 803 | 764 | 71% | name+unit+values | 0 | [0.02, 0.03, 0.04, 0.05, 0.08, 0.12, 0.2, 0.36, 1.26] |  | N[548];A[13];H[150] |  |  |  | Serum |  | Food allergen mix IgE Ab [Units/volume] in Serum |
-| 2773 | s-ruokaer | u/ml | u/ml | 1309 | 1256 | 60% | name+unit+values | 0 | [0.03, 0.03, 0.04, 0.06, 0.08, 0.11, 0.17, 0.29, 0.69] | AF[,0.35] AM[0,0.35] MF[,0.35] MM[,0.35] | N[111];A[155];H[80] |  |  |  | Serum |  | Food allergen mix IgE Ab [Units/volume] in Serum |
-| 2774 | s-ruokaer |  |  | 870 | 825 | 40% | name+values | 72.87 | [0.02, 0.03, 0.04, 0.07, 0.09, 0.14, 0.2, 0.42, 1.26] | AF[0,0.35] AM[0,0.35] MF[0,0.35] | N[35];A[17];H[47] | ABOVE 1%, BELOW 64% |  |  | Serum |  | Food allergen mix IgE Ab [Units/volume] in Serum |
-| 2775 | sy-muutsol | % | % | 994 | 701 | 31% | name+unit+values | 33.4 | [0, 0, 0, 1, 2, 3, 4, 7, 12] |  |  |  |  |  | Synovial fluid |  | Other cells/100 leukocytes in Synovial fluid |
-| 2776 | sy-muutsol |  |  | 2247 | 1629 | 69% | name+values | 94.26 | [0, 0, 1, 1, 2, 3, 4, 7, 11] |  | N[10] |  |  |  | Synovial fluid |  | Other cells/100 leukocytes in Synovial fluid |
-| 2777 | ts-tupa15 |  |  | 583 | 526 | 71% | name | 100 |  |  |  |  |  |  | Tissue |  | Tumor panel - Tissue |
-| 2778 | u-huum-ct |  |  | 1657 | 230 | 100% | name | 100 |  |  |  |  |  |  | Urine | Confirmation, confirmatory test | Drugs of abuse panel - Urine by Confirmatory method |
-| 2779 | u-huum-su |  |  | 1135 | 132 | 100% | name | 100 |  |  | N[381] |  |  |  | Urine |  | Drugs of abuse panel - Urine by Screen method |
-| 2780 | u-huumoct |  |  | 1578 | 862 | 100% | name | 100 |  |  | N[761] |  |  |  | Urine |  | Drugs of abuse panel - Urine by Confirmatory method |
-| 2781 | u-huumtof |  |  | 2561 | 691 | 100% | name | 100 |  |  | N[232] | NEG 23% |  |  | Urine |  | Drugs of abuse panel - Urine by Mass spectrometry |
-| 2782 | u-liuskakokeet |  |  | 11368 | 6654 | 100% | name | 100 |  |  | N[8] |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
-| 2783 | u-muulier | e6/l | e6/l | 11538 | 4271 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.13, 0.14, 0.41] | AF[,1] AM[,1] | N[1277];A[850] |  |  |  | Urine |  | Casts.other [#/volume] in Urine |
-| 2784 | u-muulier |  |  | 846 | 607 | 7% | name+values | 36.52 | [0, 0, 0, 0, 0, 0, 0, 0, 0.13] | AF[,1] AM[,1] | N[477];A[78] |  |  |  | Urine |  | Casts.other [#/volume] in Urine |
-| 2785 | u-seulonta(liuskakoe) |  |  | 10775 | 4775 | 100% | name | 100 |  |  |  |  |  |  | Urine |  | Urinalysis macro (dipstick) panel - Urine |
-| 2786 | vb-o2-vol | % | % | 17383 | 5626 | 100% | name+unit+values | 0.01 | [7, 8.4, 9.3, 10.1, 10.8, 11.5, 12.4, 13.6, 15.7] | AF[13,18] AM[13,18] MM[13,18] | N[3442];A[252];L[12847];H[636] |  |  |  | Venous blood |  | Oxygen content [Volume Fraction] in Venous blood |
-| 2787 | zb-o2-vol | % | % | 4877 | 736 | 80% | name+unit+values | 0 | [7.3, 8.3, 9, 9.6, 10.2, 10.9, 11.5, 12.4, 13.5] | AF[13,18] AM[13,18] | N[73];A[3771];L[80] |  |  |  | Central blood |  | Oxygen content [Volume Fraction] in Mixed venous blood |
-| 2788 | zb-o2-vol |  |  | 1067 | 145 | 18% | name | 100 |  |  |  |  |  |  | Central blood |  | Oxygen content [Volume Fraction] in Mixed venous blood |
+| 2738 | b-blamark |  |  | 403 | 339 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Leukemia lymphoma immunophenotyping panel - Blood by Flow cytometry |
+| 2739 | b-hla-bw |  |  | 611 | 603 | 93% | name | 100 |  |  | N[117] |  |  |  | Blood |  | HLA-B [Type] in Blood |
+| 2740 | b-hla1pk |  |  | 325 | 320 | 100% | name | 100 |  |  | N[68] |  |  |  | Blood |  | HLA class I panel - Blood |
+| 2741 | b-hla2frk |  |  | 128 | 120 | 100% | name | 100 |  |  | N[33] |  |  |  | Blood |  | HLA class II panel - Blood |
+| 2742 | b-hla2prk |  |  | 160 | 150 | 100% | name | 100 |  |  | N[19] |  |  |  | Blood |  | HLA class II panel - Blood |
+| 2743 | b-hlaag |  |  | 199 | 194 | 100% | name | 100 |  |  | N[26] |  |  |  | Blood |  | HLA-A [Type] in Blood |
+| 2744 | b-hlabg |  |  | 199 | 194 | 100% | name | 100 |  |  | N[26] |  |  |  | Blood |  | HLA-B [Type] in Blood |
+| 2745 | b-hlacg |  |  | 182 | 182 | 100% | name | 100 |  |  | N[24] |  |  |  | Blood |  | HLA-C [Type] in Blood |
+| 2746 | b-hladpb1g |  |  | 182 | 182 | 100% | name | 100 |  |  | N[24] |  |  |  | Blood |  | HLA-DPB1 [Type] in Blood |
+| 2747 | b-hladqb1g |  |  | 182 | 182 | 100% | name | 100 |  |  | N[24] |  |  |  | Blood |  | HLA-DQB1 [Type] in Blood |
+| 2748 | b-hladrb1g |  |  | 197 | 192 | 100% | name | 100 |  |  | N[25] |  |  |  | Blood |  | HLA-DRB1 [Type] in Blood |
+| 2749 | b-hlamaks |  |  | 293 | 274 | 100% | name | 100 |  |  | N[106] |  |  |  | Blood |  | HLA class I and II panel - Blood |
+| 2750 | b-hlasyke |  |  | 363 | 342 | 100% | name | 100 |  |  | N[96] |  |  |  | Blood |  | HLA class I and II panel - Blood |
+| 2751 | b-hlatrb |  |  | 147 | 123 | 100% | name | 100 |  |  | N[65] |  |  |  | Blood |  | HLA class I and II panel - Blood |
+| 2752 | b-la | form | form | 155 | 153 | 0% | name+unit+values | 0 | [2, 2, 3, 5, 6, 7, 8, 13, 16] | AF[0,20] AM[0,13] | H[7] |  | B -Lasko |  | Blood |  | Erythrocyte sedimentation rate |
+| 2753 | b-la | mm/h | mm/h | 1479880 | 333692 | 98% | name+unit+values | 0.01 | [2, 4, 5, 7, 9, 12, 17, 25, 38] | AF[0,30] AM[0,20] MF[1,15] MM[1,15] | N[323495];A[205793];AA[63];H[83286];HH[7] |  | B -Lasko |  | Blood |  | Erythrocyte sedimentation rate |
+| 2754 | b-la | mmol | mmol | 365 | 118 | 0% | name+unit+values | 0 | [3, 6, 7, 10, 11, 15, 21, 26, 40] | AF[1,20] | N[12];A[126] |  | B -Lasko |  | Blood |  | Erythrocyte sedimentation rate |
+| 2755 | b-la |  |  | 24062 | 17356 | 2% | name | 100 |  | AF[0,25] AM[1,16] MF[0,20] MM[1,15] | N[1296];A[1640];L[56];H[83] | ABOVE <1%, BELOW 3% | B -Lasko |  | Blood |  | Erythrocyte sedimentation rate |
+| 2756 | b-lasko | mm/h | mm/h | 26117 | 14381 | 93% | name+unit+values | 0 | [2, 5, 5, 8, 10, 14, 20, 27, 41] | AF[0,30] AM[0,25] | N[6449];A[3037];H[1760] |  |  |  | Blood |  | Erythrocyte sedimentation rate |
+| 2757 | b-lasko |  |  | 2076 | 1636 | 7% | name | 100 |  | AF[0,30] AM[0,20] | N[19];A[19] | ABOVE <1%, BELOW <1% |  |  | Blood |  | Erythrocyte sedimentation rate |
+| 2758 | b-malarv |  |  | 130 | 57 | 100% | name | 100 |  |  |  | NEG 84% |  |  | Blood |  | Plasmodium sp [Presence] in Blood by Light microscopy |
+| 2759 | b-pyruv | umol/l | umol/l | 407 | 305 | 90% | name+unit+values | 1.23 | [44, 58, 69, 76, 84, 91, 99, 108, 128] |  | A[229];H[25] |  | B -Pyruvaatti |  | Blood |  | Pyruvate [Moles/volume] in Blood |
+| 2760 | blankko |  |  | 174 | 152 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 2761 | blasti | % | % | 1162 | 349 | 96% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[66] |  |  |  |  |  | Blasts/100 leukocytes in Blood |
+| 2762 | bm-blamark |  |  | 998 | 786 | 100% | name | 100 |  |  |  |  |  |  | Bone marrow |  | Leukemia lymphoma immunophenotyping panel - Bone marrow by Flow cytometry |
+| 2763 | du-oksal | mg/24h | mg/24h | 169 | 139 | 17% | name+unit+values | 1.18 | [13.4, 18.5, 23.1, 27.9, 31.7, 36, 39.8, 49, 63.2] |  | N[7];A[71] |  | dU-Oksalaatti |  | 24-hour urine |  | Oxalate [Mass/time] in 24 hour Urine |
+| 2764 | du-oksal | umol/24h | umol/24h | 794 | 535 | 78% | name+unit+values | 0 | [157, 212, 253, 290, 330, 371, 429, 504, 636] | AF[46,353] AM[80,502] | N[252];A[177];H[78] |  | dU-Oksalaatti |  | 24-hour urine |  | Oxalate [Moles/time] in 24 hour Urine |
+| 2765 | du-sitraat | mg/24h | mg/24h | 227 | 140 | 33% | name+unit+values | 0 | [77, 129, 205, 277, 344, 404, 466, 530, 722] |  | N[55];A[76];L[20];H[19] |  | dU-Sitraatti |  | 24-hour urine |  | Citrate [Mass/time] in 24 hour Urine |
+| 2766 | du-sitraat | mmol | mmol | 162 | 104 | 23% | name+unit+values | 6.79 | [0.36, 0.7, 0.91, 1.26, 1.55, 1.97, 2.5, 3.01, 3.83] |  | N[24];A[58];L[8] |  | dU-Sitraatti |  | 24-hour urine |  | Citrate [Moles/time] in 24 hour Urine |
+| 2767 | du-sitraat | mmol/24h | mmol/24h | 175 | 116 | 25% | name+unit+values | 0 | [0.6, 0.8, 1.4, 1.6, 1.9, 2.2, 2.6, 3.1, 3.7] |  | N[23];A[76] |  | dU-Sitraatti |  | 24-hour urine |  | Citrate [Moles/time] in 24 hour Urine |
+| 2768 | du-sitraat |  |  | 131 | 85 | 19% | name | 87.79 |  |  | A[47] | BELOW 37% | dU-Sitraatti |  | 24-hour urine |  | Citrate [Moles/time] in 24 hour Urine |
+| 2769 | du-uraat | mmol | mmol | 246 | 224 | 59% | name+unit+values | 0 | [1.6, 2.1, 2.5, 2.8, 3.1, 3.4, 3.9, 4.3, 5] | AF[3,6] AM[3,6] | N[34];A[91];L[28] |  | dU-Uraatti |  | 24-hour urine |  | Urate [Moles/time] in 24 hour Urine |
+| 2770 | f-uloste |  |  | 174 | 105 | 100% | name | 100 |  |  | N[40] |  |  |  | Feces |  |  |
+| 2771 | fb-folaat | nmol/l | nmol/l | 2987 | 2572 | 84% | name+unit+values | 0.03 | [138, 182, 234, 297, 359, 419, 481, 547, 647] | AF[150,] AM[280,] | N[156];A[10];L[13] |  | fB-Folaatti |  | Fasting blood; Foreign body / implant |  | Folate [Moles/volume] in Blood --fasting |
+| 2772 | fb-folaat |  |  | 581 | 533 | 16% | name+values | 54.04 | [233, 280, 323, 359, 386, 419, 470, 544, 641] |  | N[255];A[9] | ABOVE 2%, BELOW 5% | fB-Folaatti |  | Fasting blood; Foreign body / implant |  | Folate [Moles/volume] in Blood --fasting |
+| 2773 | fe-folaat | nmol/l | nmol/l | 103929 | 69609 | 83% | name+unit+values | 0.17 | [342, 435, 540, 687.5, 910, 1220, 1518, 1799, 2234] | AF[285,1475] AM[285,1475] MF[285,1475] MM[640,2854] | N[4382];A[11569];AA[48];L[352];H[2593];HH[166] |  | fE-Folaatti |  | Fasting erythrocyte |  | Folate [Moles/volume] in Red Blood Cells --fasting |
+| 2774 | fe-folaat |  |  | 21403 | 15148 | 17% | name | 100 |  | AF[285,1475] AM[285,1475] | N[572];A[1646];L[43];H[121];HH[26] | ABOVE 8%, BELOW <1% | fE-Folaatti |  | Fasting erythrocyte |  | Folate [Moles/volume] in Red Blood Cells --fasting |
+| 2775 | fe-folaatt | nmol/l | nmol/l | 173 | 154 | 100% | name+unit+values | 0 | [1045, 1127, 1208, 1331, 1453, 1567, 1823, 2041, 2545] |  | A[34] |  |  |  | Fasting erythrocyte |  | Folate [Moles/volume] in Red Blood Cells --fasting |
+| 2776 | fp-folaat | nmol/l | nmol/l | 855 | 701 | 97% | name+unit+values | 0 | [7.5, 10.4, 12.6, 14.9, 18.1, 22, 28.5, 36, 45.4] | AF[7,40] AM[7,40] | N[39];A[270] |  | fP-Folaatti |  | Fasting plasma |  | Folate [Moles/volume] in Serum or Plasma --fasting |
+| 2777 | fp-fosfaatti | mmol/l | mmol/l | 1954 | 515 | 91% | name+unit+values | 0 | [0.81, 0.93, 1.02, 1.1, 1.18, 1.28, 1.4, 1.53, 1.74] | AM[0.71,1.23] | A[816] |  |  |  | Fasting plasma |  | Phosphate [Moles/volume] in Serum or Plasma --fasting |
+| 2778 | fp-fosfaatti |  |  | 183 | 165 | 9% | name+values | 27.87 | [0.8, 0.91, 0.94, 1, 1.04, 1.08, 1.12, 1.19, 1.29] | AF[0.76,1.41] AM[0.71,1.23] | N[115];A[18] |  |  |  | Fasting plasma |  | Phosphate [Moles/volume] in Serum or Plasma --fasting |
+| 2779 | fp-uraat | umol/l | umol/l | 136 | 80 | 100% | name+unit+values | 0 | [295, 344, 384, 422, 453, 479, 508, 549, 628] |  | A[57] |  |  | Uraatti | Fasting plasma |  | Urate [Moles/volume] in Serum or Plasma --fasting |
+| 2780 | fs-folaat | nmol/l | nmol/l | 222038 | 131118 | 93% | name+unit+values | 0.05 | [7.4, 9.6, 11.7, 14, 16.9, 20.8, 26.1, 33.5, 43.6] | AF[7,46] AM[7,42.4] MF[8,40] MM[8,40] | N[82438];A[13733];L[8108];H[777];HH[10] |  | fS-Folaatti |  | Fasting serum |  | Folate [Moles/volume] in Serum or Plasma --fasting |
+| 2781 | fs-folaat |  |  | 16017 | 12769 | 7% | name | 100 |  | AF[8,] AM[8,42.4] MF[8,] MM[8,] | N[5944];A[1519];L[981];H[171] | ABOVE 64%, BELOW 12% | fS-Folaatti |  | Fasting serum |  | Folate [Moles/volume] in Serum or Plasma --fasting |
+| 2782 | fs-folaatti | nmol/l | nmol/l | 12083 | 10199 | 91% | name+unit+values | 0 | [6.9, 8.9, 11, 13.4, 16.6, 21, 27.7, 36.8, 48.5] | AF[7,] AM[7,] | N[5521];A[911];L[426] |  |  |  | Fasting serum |  | Folate [Moles/volume] in Serum or Plasma --fasting |
+| 2783 | fs-folaatti |  |  | 1244 | 1084 | 9% | name | 100 |  | AF[7,] AM[7,] | N[256];A[252] | ABOVE 60%, BELOW 20% |  |  | Fasting serum |  | Folate [Moles/volume] in Serum or Plasma --fasting |
+| 2784 | l-blas-m | % | % | 297 | 92 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 4] |  |  |  |  |  | Leukocyte | Supine (lying down) | Blasts/100 leukocytes in Blood by Manual count |
+| 2785 | l-blast | % | % | 5234 | 1673 | 89% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AF[0,0] AM[0,0] MF[,0] MM[,0] | N[140];A[942];H[200];HH[21] |  |  |  | Leukocyte |  | Blasts/100 leukocytes in Blood |
+| 2786 | l-blast |  |  | 670 | 360 | 11% | name+values | 75.67 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,0] AM[,0] | N[542];A[17] |  |  |  | Leukocyte |  | Blasts/100 leukocytes in Blood |
+| 2787 | l-blast-m | % | % | 1522 | 513 | 68% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 1.5, 6] | AF[,0] AM[,0] MF[,0] | N[15];A[586] |  |  |  | Leukocyte | Supine (lying down) | Blasts/100 leukocytes in Blood by Manual count |
+| 2788 | l-blast-m |  |  | 711 | 324 | 32% | name+values | 48.8 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | N[80];A[64] |  |  |  | Leukocyte | Supine (lying down) | Blasts/100 leukocytes in Blood by Manual count |
+| 2789 | l-blasti |  |  | 153 | 100 | 85% | name+values | 8.5 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[95] |  |  |  | Leukocyte |  | Blasts/100 leukocytes in Blood |
+| 2790 | lasko | mm/h | mm/h | 461 | 353 | 63% | name+unit+values | 0 | [2, 2, 5, 5, 8, 10, 14, 20, 34] | AF[0,30] AM[0,20] | N[394];A[53] |  |  |  |  |  | Erythrocyte sedimentation rate |
+| 2791 | lasko |  |  | 272 | 76 | 37% | name | 100 |  |  | N[101] |  |  |  |  |  | Erythrocyte sedimentation rate |
+| 2792 | ln-blamark |  |  | 545 | 453 | 100% | name | 100 |  |  |  |  |  |  | Lymph node |  | Leukemia lymphoma immunophenotyping panel - Lymph node by Flow cytometry |
+| 2793 | nlaatu |  |  | 36739 | 9338 | 100% | name | 100 |  |  |  |  |  |  |  |  | Specimen quality |
+| 2794 | p-alat. | u/l | u/l | 896 | 626 | 99% | name+unit+values | 0 | [12, 15, 18, 20, 22, 25, 29, 36, 47] |  | A[125] |  |  |  | Plasma |  | Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma |
+| 2795 | p-laite | ug/l | ug/l | 106 | 85 | 100% | name+unit+values | 0 | [2.9, 3.2, 3.5, 3.7, 4, 4.4, 5.3, 6.2, 8] |  |  |  |  |  | Plasma |  |  |
+| 2796 | p-uraat | mmol/l | mmol/l | 2952 | 1329 | 1% | name+unit+values | 0 | [244, 281, 311, 339, 363, 389, 418, 451, 503] | AF[155,400] AM[230,480] | N[1312];A[468];L[31];H[195] |  | P -Uraatti |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
+| 2797 | p-uraat | umol/l | umol/l | 277115 | 96885 | 97% | name+unit+values | 0.01 | [227, 268, 300, 329, 358, 389, 423, 466, 529] | AF[155,400] AM[230,480] MF[120,330] MM[120,330] | N[51270];A[54357];L[3937];H[24435] |  | P -Uraatti |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
+| 2798 | p-uraat |  |  | 4785 | 3083 | 2% | name | 100 |  | AF[155,400] AM[230,480] MF[120,330] MM[120,330] | N[101];A[860];L[134] | BELOW 10% | P -Uraatti |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
+| 2799 | p-uraatti | umol/l | umol/l | 9913 | 6108 | 88% | name+unit+values | 0.03 | [232, 269, 298, 324, 351, 380, 411, 453, 512] | AF[155,400] AM[230,480] | N[881];A[2340];L[23];H[242] |  |  |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
+| 2800 | p-uraatti |  |  | 1325 | 1139 | 12% | name+values | 49.43 | [229, 259, 288, 318, 343, 368, 398, 430, 495] | AF[155,400] AM[230,480] | N[522];A[143];H[16] |  |  |  | Plasma |  | Urate [Moles/volume] in Serum or Plasma |
+| 2801 | pn-blamark |  |  | 135 | 116 | 100% | name | 100 |  |  |  |  |  |  |  |  | Leukemia lymphoma immunophenotyping panel - Body fluid by Flow cytometry |
+| 2802 | pt-ttlaite |  |  | 589 | 130 | 100% | name | 100 |  |  | N[208] |  |  |  | Patient |  |  |
+| 2803 | s-chlacf |  |  | 1093 | 943 | 98% | name | 100 |  |  | N[30] | BELOW 74% |  |  | Serum |  | Chlamydia sp Ab [Titer] in Serum by Complement fixation |
+| 2804 | s-hladsa |  |  | 913 | 480 | 100% | name | 100 |  |  | N[342] |  |  |  | Serum |  | HLA donor specific Ab [Presence] in Serum |
+| 2805 | s-kalatue |  |  | 177 | 176 | 100% | name | 100 |  |  |  | BELOW 100% |  |  | Serum |  | Codfish IgE Ab [Units/volume] in Serum |
+| 2806 | s-kolaige |  |  | 181 | 181 | 93% | name | 100 |  |  |  |  |  |  | Serum |  | Fish IgE Ab [Units/volume] in Serum |
+| 2807 | s-uraat | umol/l | umol/l | 39564 | 25316 | 99% | name+unit+values | 0 | [237, 269, 293, 316, 340, 363, 390, 425, 474] | AF[155,400] AM[230,480] | N[9160];A[261];L[470];H[5551] |  | S -Uraatti |  | Serum |  | Urate [Moles/volume] in Serum or Plasma |
+| 2808 | s-uraat |  |  | 344 | 295 | 1% | name+values | 38.95 | [208, 248, 289, 308, 335, 360, 396, 434, 484] | AF[155,400] AM[230,480] | N[39];A[11];L[55];H[9] |  | S -Uraatti |  | Serum |  | Urate [Moles/volume] in Serum or Plasma |
+| 2809 | s-uraatti | umol/l | umol/l | 625 | 547 | 94% | name+unit+values | 0 | [233, 258, 279, 298, 318, 345, 368, 403, 449] | AF[155,400] AM[230,480] | N[536];A[89] |  |  |  | Serum |  | Urate [Moles/volume] in Serum or Plasma |
+| 2810 | u-uraat | mmol/l | mmol/l | 123 | 109 | 59% | name+unit+values | 0.81 | [0.57, 0.81, 1.07, 1.36, 1.7, 2, 2.5, 2.8, 3.5] |  | N[14] |  | U -Uraatti |  | Urine |  | Urate [Moles/volume] in Urine |
+| 2811 | uraatti | umol/l | umol/l | 5308 | 3142 | 100% | name+unit+values | 0 | [230, 266, 295, 322, 349, 379, 410, 452, 512] | AF[155,400] AM[230,480] | N[1488];A[954];L[71];H[340] |  |  |  |  |  | Urate [Moles/volume] in Serum or Plasma |
+| 2812 | vb-hblask | g/l | g/l | 444 | 339 | 100% | name+unit+values | 0 | [105, 116, 126, 133, 139, 143, 150, 156, 163] |  | N[94] |  |  |  | Venous blood |  | Hemoglobin [Mass/volume] in Venous blood |
 

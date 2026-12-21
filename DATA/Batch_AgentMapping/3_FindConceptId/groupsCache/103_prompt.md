@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,345 +142,267 @@ Here is group 103.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3020891 | Body temperature | LOINC | TRUE |  | 1.000 | 1,936,061,220 |
-| 3045156 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 1.000 | 3,062,850 |
-| 3022803 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood | LOINC | TRUE | mm[Hg] | 1.000 | 3,062,860 |
-| 3023430 | Cat dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 487,440 |
-| 3014133 | Dog dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 483,290 |
-| 3005136 | Cladosporium herbarum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 508,870 |
-| 3010726 | Horse dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 38,510 |
-| 3005719 | IgG [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 2,866,830 |
-| 43533584 | Insulin-like growth factor-I [Z-score] in Serum or Plasma | LOINC | TRUE | 1 | 1.000 | 156,640 |
-| 3019198 | Lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 1.000 | 267,765,170 |
-| 3012110 | Lysozyme [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 1.000 | 16,840 |
-| 3017937 | Magnesium [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 19,690 |
-| 3012095 | Magnesium [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 4,765,280 |
-| 3008401 | Mugwort IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 184,260 |
-| 3011423 | Mycobacterium sp identified in Isolate | LOINC | TRUE |  | 1.000 | 9,020 |
-| 3004616 | Nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 7,356,980 |
-| 3029473 | pH of Arterial blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 1.000 | 3,062,840 |
-| 3013603 | Prostate specific Ag [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 64,853,740 |
-| 3027300 | Silver Birch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 1.000 | 214,120 |
-| 3042602 | Urea [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3039815 | Urea [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
-| 3016848 | Dog dander IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.971 | 0 |
-| 3003557 | Cat dander IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.970 | 90,660 |
-| 3033203 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Blood | LOINC | TRUE | mm[Hg] | 0.968 | 2,067,450 |
-| 40759848 | Cladosporium cladosporioides IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.964 | 0 |
-| 3013702 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Blood | LOINC | TRUE | mm[Hg] | 0.964 | 3,226,740 |
-| 3033827 | Mugwort IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.963 | 0 |
-| 3042514 | Cladosporium sp IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.963 | 63,620 |
-| 3006832 | Cladosporium herbarum IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.960 | 5,000 |
-| 3035633 | Horse hair+Horse dander IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.955 | 8,200 |
-| 3019084 | Cladosporium sphaerospermum IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.955 | 13,560 |
-| 648276 | Silver Birch IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.954 | 0 |
-| 3042462 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Capillary blood | LOINC | TRUE | mm[Hg] | 0.954 | 0 |
-| 646444 | Mugwort IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.952 | 0 |
-| 647567 | Cladosporium herbarum IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.952 | 0 |
-| 3025734 | Magnesium [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.951 | 1,830 |
-| 3019240 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Capillary blood | LOINC | TRUE | mm[Hg] | 0.951 | 63,360 |
-| 40759832 | Dog dander+Dog epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.948 | 0 |
-| 3038057 | Cladosporium herbarum IgM Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.945 | 0 |
-| 3041290 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.942 | 404,140 |
-| 3023355 | Cladosporium herbarum IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.942 | 0 |
-| 3050002 | Nuclear Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.939 | 242,680 |
-| 40759577 | Horse dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.938 | 0 |
-| 3016901 | Lambda lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.936 | 0 |
-| 3010973 | Magnesium [Moles/time] in 4 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.936 | 0 |
-| 3013561 | Magnesium [Moles/time] in 2 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.935 | 0 |
-| 42529229 | Prostate specific Ag [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.934 | 470,000 |
-| 3002131 | Prostate specific Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.933 | 73,930 |
-| 40765809 | Dog dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.932 | 0 |
-| 3022529 | Lysozyme [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.932 | 0 |
-| 3004529 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Venous blood | LOINC | TRUE | mm[Hg] | 0.931 | 194,680 |
-| 3040612 | Horse dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.931 | 0 |
-| 3029103 | Nuclear Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.930 | 1,077,500 |
-| 40765808 | Cat dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.930 | 0 |
-| 3022101 | Horse epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.930 | 8,380 |
-| 3034683 | White Birch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.928 | 33,280 |
-| 3035624 | Silver Birch IgG4 Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
-| 3027065 | Silver Birch IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.927 | 0 |
-| 3013797 | California Mugwort IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.927 | 0 |
-| 3032759 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial cord blood | LOINC | TRUE | mm[Hg] | 0.926 | 19,920 |
-| 3037249 | Prostate specific Ag [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.925 | 0 |
-| 40759331 | Cat dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.925 | 0 |
-| 3018601 | Magnesium [Mass/time] in 24 hour Urine | LOINC | TRUE | mg/(24.h) | 0.924 | 88,550 |
-| 3034104 | Urea nitrogen [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.923 | 133,530 |
-| 3033254 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial cord blood | LOINC | TRUE | mm[Hg] | 0.923 | 13,990 |
-| 40759369 | Dog dander IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.923 | 0 |
-| 3030109 | pH of Arterial cord blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.923 | 0 |
-| 3003568 | Cladosporium cladosporioides IgG Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.923 | 0 |
-| 3029306 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.923 | 85,140 |
-| 40764010 | Cladosporium herbarum IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.922 | 0 |
-| 3050388 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.920 | 1,001,130 |
-| 3035514 | Cat dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.920 | 0 |
-| 40765940 | Mugwort IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.920 | 0 |
-| 3040902 | Mugwort IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.919 | 0 |
-| 40763989 | Silver Birch IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.919 | 0 |
-| 36304322 | Mycobacterium sp identified in Isolate by Sequencing | LOINC | TRUE |  | 0.919 | 0 |
-| 3022164 | Urea nitrogen [Mass/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mg/L | 0.918 | 35,780 |
-| 3019464 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Mixed venous blood | LOINC | TRUE | mm[Hg] | 0.917 | 87,190 |
-| 3001420 | Magnesium [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.917 | 79,472,720 |
-| 3004740 | Lysozyme [Enzymatic activity/volume] in Serum or Plasma | LOINC | TRUE | U/L | 0.917 | 0 |
-| 40764094 | Dog dander IgE Ab/IgE total in Serum | LOINC | TRUE | % | 0.915 | 0 |
-| 3035562 | Horse serum proteins IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.915 | 0 |
-| 40759446 | Mugwort IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.913 | 0 |
-| 46236724 | Urea [Molar ratio] in Serum or Plasma --post dialysis/pre dialysis | LOINC | TRUE | 1 | 0.912 | 0 |
-| 1616289 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Central venous blood | LOINC | TRUE | mm[Hg] | 0.911 | 0 |
-| 1617238 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Central venous blood | LOINC | TRUE | mm[Hg] | 0.911 | 0 |
-| 3021197 | Magnesium Ionized [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.908 | 249,540 |
-| 40768471 | Mugwort native (nArt v) 3 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.908 | 0 |
-| 3030091 | pH of Blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.908 | 2,047,740 |
-| 3966585 | Oxygen/Gas total [Partial pressure] adjusted to patient's actual temperature in Arterial blood and Inhaled gas | LOINC | TRUE | mm[Hg] | 0.907 | 0 |
-| 3003888 | Timothy IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.906 | 340,140 |
-| 21492476 | Cat dander native (nFel d) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.903 | 1,600 |
-| 46235426 | IgG [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.903 | 0 |
-| 3042793 | Prostate specific Ag.protein bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.903 | 35,240 |
-| 3004327 | Lymphocytes [#/volume] in Blood by Automated count | LOINC | TRUE | 10*9/L | 0.903 | 158,057,640 |
-| 36304997 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.902 | 66,300 |
-| 3005199 | Silver Birch recombinant (rBet v) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.902 | 0 |
-| 21492784 | Miscellaneous allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.900 | 8,190 |
-| 3037522 | Nuclear Ab [Titer] in Serum | LOINC | TRUE | 1 | 0.899 | 280,910 |
-| 1988587 | Horse hair+Horse dander IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.899 | 0 |
-| 649009 | Nuclear Ab [Measurement] in Serum | LOINC | FALSE |  | 0.899 | 0 |
-| 3053227 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Cord blood | LOINC | TRUE | mm[Hg] | 0.898 | 0 |
-| 649456 | Horse IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.898 | 0 |
-| 44816594 | Magnesium [Moles/volume] in 12 hour Urine | LOINC | TRUE | mmol/L | 0.898 | 0 |
-| 3000214 | Silver Birch recombinant (rBet v) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.898 | 2,700 |
-| 3052598 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Cord blood | LOINC | TRUE | mm[Hg] | 0.897 | 0 |
-| 3011777 | Horse meat IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.897 | 0 |
-| 649285 | Lysozyme [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.897 | 0 |
-| 3032360 | Lymphocytes+Monocytes [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.897 | 0 |
-| 3038999 | pH of Venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.896 | 404,160 |
-| 21490769 | Venous blood temperature | LOINC | TRUE |  | 0.895 | 0 |
-| 3014947 | Horse Fly IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.894 | 0 |
-| 646862 | Prostate specific Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.894 | 0 |
-| 3005013 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.894 | 1,397,470 |
-| 3017683 | Nuclear Ab [Presence] in Body fluid | LOINC | TRUE |  | 0.894 | 2,700 |
-| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.893 | 0 |
-| 42528656 | Mycobacterium bovis tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 1 | 0.893 | 0 |
-| 3029246 | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.893 | 0 |
-| 3048446 | Mycobacterium tuberculosis tuberculin stimulated gamma interferon/Mitogen stimulated gamma interferon [Units/volume] in Control Blood | LOINC | TRUE | 10*3.[iU]/L | 0.893 | 686,690 |
-| 40766188 | Mugwort native (nArt v) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.892 | 0 |
-| 42528750 | Silver Birch recombinant (rBet v) 6 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.892 | 0 |
-| 3032915 | Prostate specific Ag [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.892 | 0 |
-| 3003467 | Lymphocytes [#/volume] in Body fluid | LOINC | TRUE | 10*9/L | 0.892 | 2,008,570 |
-| 1989008 | Silver Birch IgG Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.891 | 0 |
-| 3007755 | Magnesium [Moles/time] in 24 hour Stool | LOINC | TRUE | mmol/(24.h) | 0.891 | 0 |
-| 3040135 | pH of Capillary blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.890 | 0 |
-| 3003215 | Lymphocytes [#/volume] in Blood by Manual count | LOINC | TRUE | 10*9/L | 0.890 | 1,990,990 |
-| 42529524 | Mycobacterium avium tuberculin stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 1 | 0.890 | 0 |
-| 3019999 | Cat serum albumin IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.889 | 1,620 |
-| 21490587 | Arterial blood temperature | LOINC | TRUE |  | 0.889 | 0 |
-| 1091526 | Gamma globulin [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.888 | 0 |
-| 40770335 | Mycobacterium sp identified in Isolate by HPLC | LOINC | TRUE |  | 0.888 | 0 |
-| 3006828 | Magnesium [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.887 | 11,350 |
-| 40762162 | Nuclear Ab [Presence] in Serum by Hep2 substrate | LOINC | TRUE |  | 0.887 | 76,260 |
-| 44816755 | IgG.lambda [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.886 | 2,280 |
-| 3018469 | Dog Fennel IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 38,270 |
-| 649237 | Dog IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.886 | 0 |
-| 3008136 | Dog epithelium IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.886 | 97,180 |
-| 3000060 | B lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.885 | 412,020 |
-| 1091665 | Lymphocytes [#/volume] in Specimen | LOINC | TRUE | 10*9/L | 0.885 | 0 |
-| 3038011 | Prostate specific Ag [Mass/volume] in Semen | LOINC | TRUE | ug/L | 0.884 | 0 |
-| 3052038 | Prostate specific Ag [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.884 | 385,950 |
-| 1617039 | Mycobacterium tuberculosis stimulated gamma interferon release by T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.884 | 0 |
-| 37170334 | Timothy grass pollen specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.883 | 0 |
-| 3033836 | Magnesium [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.882 | 312,000 |
-| 3002670 | Multiple inhalant allergen IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.882 | 42,560 |
-| 1617447 | pH of Central venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.881 | 0 |
-| 3032946 | Lymphoblasts [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.881 | 0 |
-| 3031729 | Lymphocytes Immunoblastic [#/volume] in Blood | LOINC | TRUE | 10*9/L | 0.880 | 0 |
-| 3030441 | Oxygen [Partial pressure] adjusted to patient's actual temperature in Venous cord blood | LOINC | TRUE | mm[Hg] | 0.879 | 22,460 |
-| 3028026 | IgM [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.878 | 2,325,670 |
-| 40760482 | Magnesium [Mass/time] in 12 hour Urine | LOINC | TRUE | mg/(24.h) | 0.878 | 0 |
-| 37170500 | Cat dander specific IgE antibody arbitrary concentration in serum | SNOMED | TRUE |  | 0.877 | 0 |
-| 3013293 | Extractable nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.877 | 76,040 |
-| 37169906 | Magnesium molar concentration in 24 hr urine | SNOMED | TRUE |  | 0.877 | 0 |
-| 3030238 | pH of Mixed venous blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.874 | 84,960 |
-| 1175938 | Lymphocyte subset and B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.874 | 0 |
-| 44816754 | IgG.kappa [Mass/volume] in Serum or Plasma | LOINC | TRUE | g/L | 0.873 | 2,450 |
-| 40766800 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.871 | 1,258,310 |
-| 3011492 | Wormwood IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.870 | 26,820 |
-| 3043203 | Urea [Moles/volume] in Dialysis fluid | LOINC | TRUE | mmol/L | 0.869 | 0 |
-| 21493690 | Lymphocyte T-cell and B-cell and Natural killer subsets panel - Blood | LOINC | TRUE |  | 0.868 | 0 |
-| 1616911 | Urea [Moles/volume] in Dialysis fluid --1 hour specimen | LOINC | TRUE | mmol/L | 0.868 | 0 |
-| 3023949 | Allscale IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.868 | 0 |
-| 3012689 | House dust Allergopharma IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.866 | 0 |
-| 3011339 | Nuclear IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.866 | 7,730 |
-| 3042631 | Mycobacterium sp identified in Specimen | LOINC | TRUE |  | 0.865 | 2,450 |
-| 36305335 | Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.865 | 935,450 |
-| 3044105 | Urea [Moles/volume] in Dialysis fluid --2 hour specimen | LOINC | TRUE | mmol/L | 0.863 | 0 |
-| 40768058 | Magnesium [Moles/volume] corrected for albumin in Serum or Plasma | LOINC | TRUE | mmol/L | 0.862 | 0 |
-| 3038351 | Mycobacterium bovis tuberculin stimulated gamma interferon-control stimulated gamma interferon [Units/volume] in Blood | LOINC | TRUE | 10*3.[iU]/L | 0.861 | 0 |
-| 3024641 | Urea nitrogen [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.861 | 1,499,880 |
-| 42869528 | Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative | LOINC | TRUE |  | 0.860 | 754,360 |
-| 3053158 | Urea [Moles/volume] in Dialysis fluid --overnight | LOINC | TRUE | mmol/L | 0.859 | 0 |
-| 46235781 | Urea [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.859 | 0 |
-| 645764 | Timothy IgE Ab [Units/volume] in Serum or Plasma by Immunoassay | LOINC | FALSE |  | 0.858 | 0 |
-| 42528737 | Food Allergen Mix 75 (Cow milk+Egg white+Cod+Wheat) IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*6.[iU]/L | 0.857 | 0 |
-| 3013960 | Nuclear Ab [Presence] in Synovial fluid | LOINC | TRUE |  | 0.857 | 0 |
-| 3007164 | IgA [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.856 | 4,188,400 |
-| 3015390 | IgG [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.855 | 10,800 |
-| 3047387 | IgG [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.854 | 485,610 |
-| 646694 | Magnesium [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.853 | 0 |
-| 3025665 | Magnesium [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.852 | 7,170 |
-| 21490586 | Blood temperature | LOINC | TRUE |  | 0.851 | 0 |
-| 3032186 | pH of Venous cord blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.850 | 0 |
-| 3001151 | Sole IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.848 | 2,350 |
-| 4213300 | Timothy grass specific IgE antibody measurement | SNOMED | TRUE |  | 0.847 | 0 |
-| 3012683 | Lysozyme [Mass/volume] in Body fluid | LOINC | TRUE | kg/L | 0.847 | 1,040 |
-| 3024218 | Fig IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.847 | 0 |
-| 3045431 | Immune complex.IgG [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.845 | 0 |
-| 3042811 | Magnesium Ionized [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.844 | 2,808,100 |
-| 3001389 | Timothy recombinant (rPhl p) 1 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.843 | 0 |
-| 3049451 | pH of Cord blood adjusted to patient's actual temperature | LOINC | TRUE | [pH] | 0.842 | 0 |
-| 3014551 | Thyme IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.842 | 0 |
-| 3007438 | Timothy recombinant (rPhl p) 11 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.842 | 0 |
-| 3044591 | Timothy recombinant (rPhl p) 12 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.842 | 0 |
-| 21493687 | Lymphocyte TCR gamma delta and alpha beta subsets panel - Blood | LOINC | TRUE |  | 0.841 | 0 |
-| 3013708 | Smelt IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.840 | 0 |
-| 647581 | Insulin-like growth factor-I [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.839 | 0 |
-| 3013902 | Perch IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.838 | 2,340 |
-| 3019708 | Timothy recombinant (rPhl p) 2 IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.837 | 0 |
-| 3044598 | Timothy recombinant (rPhl p) 1 + 5b IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.837 | 0 |
-| 3013765 | Hay IgE Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[iU]/L | 0.837 | 0 |
-| 3008343 | Lysozyme [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.836 | 0 |
-| 40759058 | Magnesium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.836 | 0 |
-| 40768448 | T-cell subsets CD4 and CD8 panel - Blood | LOINC | TRUE |  | 0.834 | 21,710 |
-| 3052427 | Insulin-like growth factor-I [Units/volume] in Serum or Plasma | LOINC | TRUE | 10*3.[iU]/L | 0.832 | 4,600 |
-| 40758226 | Nocardia sp identified in Isolate | LOINC | TRUE |  | 0.832 | 0 |
-| 3015711 | Magnesium [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.828 | 18,910 |
-| 3013273 | Insulin-like growth factor-I [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.823 | 397,450 |
-| 3033284 | Insulin-like growth factor-I [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | ug/L | 0.821 | 0 |
-| 3014326 | Insulin-like growth factor-I [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.821 | 17,620 |
-| 1176291 | B-cell phenotyping panel - Blood | LOINC | TRUE |  | 0.818 | 0 |
-| 1175764 | Mycobacterium sp identified in Specimen by Sequencing | LOINC | TRUE |  | 0.817 | 0 |
-| 40762156 | Lymphocyte proliferation panel - Blood | LOINC | TRUE |  | 0.814 | 0 |
-| 4293725 | Lymphocyte subsets | SNOMED | TRUE |  | 0.814 | 0 |
-| 3044506 | Streptococcus sp identified in Isolate | LOINC | TRUE |  | 0.813 | 0 |
-| 3005702 | Mycobacterium sp identified in Specimen by Organism specific culture | LOINC | TRUE |  | 0.809 | 492,150 |
-| 40758047 | Lysozyme [Mass/volume] in Pleural fluid | LOINC | TRUE | mg/L | 0.806 | 0 |
-| 4044967 | Mycobacterium identification | SNOMED | TRUE |  | 0.799 | 4,810 |
-| 3044293 | Lysozyme [Mass/volume] in 24 hour Urine | LOINC | TRUE | mg/L | 0.798 | 0 |
-| 1617210 | Lysozyme IgG4 Ab [Mass/volume] in Serum | LOINC | TRUE | mg/L | 0.797 | 0 |
-| 3011007 | Insulin-like growth factor-II [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.797 | 42,820 |
-| 44816886 | Osteocalcin [Z-score] in Serum or Plasma | LOINC | TRUE | 1 | 0.796 | 0 |
-| 37208932 | Kt/V (clearance multiplied by time divided by volume) for haemodialysis | SNOMED | TRUE |  | 0.795 | 0 |
-| 40768447 | T-cell helper (CD4) subset panel - Blood | LOINC | TRUE |  | 0.795 | 14,730 |
-| 3025926 | Body temperature - Core | LOINC | TRUE |  | 0.792 | 0 |
-| 3016649 | Mycobacterium sp identified in Tissue by Organism specific culture | LOINC | TRUE |  | 0.791 | 12,170 |
-| 3019083 | Insulin-like growth factor [Moles/volume] in Serum or Plasma | LOINC | TRUE | pmol/L | 0.787 | 3,940 |
-| 40759160 | Lysozyme [Units/volume] in Urine | LOINC | TRUE | [arb'U]/L | 0.785 | 0 |
-| 37473904 | Insulin-like growth factor 1 mass concentration in serum | SNOMED | FALSE |  | 0.781 | 0 |
-| 37019573 | Body temperature - Brain | LOINC | TRUE |  | 0.779 | 0 |
-| 1469660 | pH of Arterial cord blood by calculation adjusted to eucapnic level | LOINC | TRUE | [pH] | 0.779 | 0 |
-| 3964960 | Lymphocyte TCR alpha beta double negative subsets panel - Blood | LOINC | TRUE |  | 0.776 | 0 |
-| 1001526 | Blood group antigens panel - Red Blood Cells | LOINC | TRUE |  | 0.772 | 0 |
-| 37208931 | Kt/V (clearance multiplied by time divided by volume) by combined peritoneal dialysate and urine method | SNOMED | TRUE |  | 0.772 | 0 |
-| 3050452 | Leukogram panel - Blood | LOINC | TRUE |  | 0.771 | 0 |
-| 44806758 | Red cell phenotyping | SNOMED | TRUE |  | 0.771 | 0 |
-| 3966204 | Leukemia and lymphoma immunophenotyping in Specimen Document by Flow cytometry (FC) | LOINC | TRUE |  | 0.768 | 0 |
-| 1175604 | T-cell regulatory (Treg) subsets panel - Blood | LOINC | TRUE |  | 0.761 | 0 |
-| 36031400 | T-cell naive and memory and activated subsets panel - Blood | LOINC | TRUE |  | 0.759 | 0 |
-| 40761508 | Leukocyte morphology panel - Blood | LOINC | TRUE |  | 0.756 | 0 |
-| 21490688 | Body surface temperature | LOINC | TRUE |  | 0.747 | 0 |
-| 42870522 | Lymphocyte proliferation antigen panel - Blood by Flow cytometry (FC) | LOINC | TRUE |  | 0.743 | 0 |
-| 3044630 | ABO and Rh group panel - Blood | LOINC | TRUE |  | 0.742 | 519,720 |
-| 4174894 | Core body temperature | SNOMED | TRUE |  | 0.738 | 1,367,330 |
-| 3004750 | Body temperature 10 hour | LOINC | TRUE |  | 0.735 | 0 |
-| 4089853 | kt/V | SNOMED | TRUE |  | 0.733 | 0 |
-| 1988377 | Body temperature - Hand surface | LOINC | TRUE |  | 0.731 | 0 |
-| 3045592 | Acute leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.729 | 1,250 |
-| 3017569 | Oxygen content in Arterial blood | LOINC | TRUE | mol/L | 0.728 | 2,069,150 |
-| 4082632 | Body temperature medium | SNOMED | TRUE |  | 0.727 | 0 |
-| 40761509 | Erythrocyte morphology panel - Blood | LOINC | TRUE |  | 0.721 | 87,200 |
-| 1175525 | PNH GPI-Linked WBC and RBC Ag Panel - Blood | LOINC | TRUE |  | 0.720 | 0 |
-| 44809207 | Target body temperature | SNOMED | TRUE |  | 0.720 | 0 |
-| 1001651 | Rh antigens and K Ag panel - Blood | LOINC | TRUE |  | 0.718 | 0 |
-| 44806458 | Leukaemia/lymphoma cell marker test | SNOMED | TRUE |  | 0.713 | 0 |
-| 37398156 | Rhesus blood group phenotyping | SNOMED | TRUE |  | 0.703 | 0 |
-| 4016084 | Red cell antigen phenotyping, blood product unit | SNOMED | TRUE |  | 0.701 | 0 |
-| 3051861 | Differential panel - Bone marrow | LOINC | TRUE |  | 0.700 | 3,040 |
-| 3047142 | Chronic leukemia panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.699 | 0 |
-| 3011648 | Oxygen content in Venous blood | LOINC | TRUE | mol/L | 0.699 | 1,080,290 |
-| 40757357 | Lymphoma panel - Specimen by Flow cytometry (FC) | LOINC | TRUE |  | 0.698 | 66,260 |
-| 40762372 | US Heart Transthoracic | LOINC | TRUE |  | 0.697 | 11,020 |
-| 36203319 | US Heart Transesophageal | LOINC | TRUE |  | 0.694 | 0 |
-| 3024928 | Oxygen saturation in Venous blood | LOINC | TRUE |  | 0.693 | 3,100,570 |
-| 3019977 | pH of Arterial blood | LOINC | TRUE | [pH] | 0.691 | 28,990,570 |
-| 4092506 | kt/V - log ratio | SNOMED | TRUE |  | 0.689 | 0 |
-| 36769336 | Heart | Cancer Modifier | TRUE |  | 0.689 | 0 |
-| 3012544 | pH of Venous blood | LOINC | TRUE | [pH] | 0.686 | 1,537,530 |
-| 3016502 | Oxygen saturation in Arterial blood | LOINC | TRUE | % | 0.679 | 52,179,580 |
-| 3027801 | Oxygen [Partial pressure] in Arterial blood | LOINC | TRUE | mm[Hg] | 0.667 | 30,240,600 |
-| 3024354 | Oxygen [Partial pressure] in Venous blood | LOINC | TRUE | mm[Hg] | 0.666 | 3,880,820 |
-| 1617445 | Oxygen content in Central venous blood | LOINC | TRUE | mol/L | 0.641 | 0 |
-| 4298391 | Arterial blood pressure | SNOMED | TRUE |  | 0.637 | 415,320 |
-| 4090318 | kt/V - iteration | SNOMED | TRUE |  | 0.617 | 0 |
-| 36768345 | Heart / mediastinum | Cancer Modifier | TRUE |  | 0.602 | 0 |
-| 4271754 | Measure of dialysis | SNOMED | TRUE |  | 0.600 | 0 |
-| 4166597 | Renal index | SNOMED | TRUE |  | 0.591 | 0 |
-| 36304044 | Isotopic Tubular extraction rate/1.73 sq M [Volume Rate/Area] in Serum or Blood | LOINC | TRUE | mL/min | 0.591 | 0 |
-| 40757510 | Cystatin C/Creatinine [Ratio] in Urine | LOINC | TRUE | g/mol | 0.584 | 0 |
-| 3022673 | Creatinine [Mass/volume] in Dialysis fluid | LOINC | TRUE | mg/L | 0.584 | 20,650 |
-| 1988187 | Weight of Heart | LOINC | TRUE | g | 0.583 | 0 |
-| 4051958 | Heart sound | SNOMED | TRUE |  | 0.577 | 0 |
-| 40762168 | Heart Cross-sectional, transverse [Area] by US | LOINC | TRUE |  | 0.556 | 0 |
-| 40762216 | Heart valve Jet cross-section [Area] by US | LOINC | TRUE |  | 0.549 | 0 |
-| 3006978 | Fetal Heart Activity US | LOINC | TRUE |  | 0.539 | 0 |
-| 40762169 | Heart cross-sectional, transverse/Thorax, transverse by US | LOINC | TRUE |  | 0.535 | 0 |
+| 3041293 | ARIPiprazole [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 0 |
+| 3052944 | ARIPiprazole [Moles/volume] in Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
+| 607590 | Body height | SNOMED | TRUE |  | 1.000 | 7,489,310 |
+| 3006804 | Neuronal Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 1.000 | 0 |
+| 3024869 | Neuronal Ab [Presence] in Serum | LOINC | TRUE |  | 1.000 | 0 |
+| 1469793 | Spermatozoa [#] in Semen | LOINC | TRUE | 10*6 | 1.000 | 0 |
+| 3000606 | Spermatozoa [#/volume] in Semen | LOINC | TRUE | 10*9/L | 1.000 | 52,490 |
+| 3012565 | Volume of 24 hour Urine | LOINC | TRUE | mL | 1.000 | 1,170,300 |
+| 3001894 | Volume of Semen | LOINC | TRUE | mL | 1.000 | 73,370 |
+| 3025879 | Neuronal nuclear Ab [Presence] in Serum | LOINC | TRUE |  | 0.938 | 9,620 |
+| 3027260 | Neuronal nuclear Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.936 | 0 |
+| 3012767 | Neuronal Ab [Presence] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE |  | 0.936 | 0 |
+| 3026240 | Neuronal Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.935 | 0 |
+| 44816822 | ARIPiprazole [Mass/volume] in Serum or Plasma --trough | LOINC | TRUE | ug/L | 0.929 | 0 |
+| 3017768 | Volume [Flow] of 24 hour Urine | LOINC | TRUE | L/(24.h) | 0.914 | 200,510 |
+| 21491453 | ARIPiprazole [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.913 | 0 |
+| 646969 | Neuronal Ab [Measurement] in Cerebral spinal fluid | LOINC | FALSE |  | 0.913 | 0 |
+| 646079 | Neuronal Ab [Measurement] in Serum | LOINC | FALSE |  | 0.913 | 0 |
+| 3025275 | Neuronal Ab [Units/volume] in Serum | LOINC | TRUE | 10*3.[arb'U]/L | 0.904 | 0 |
+| 3046854 | Neuronal IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.904 | 0 |
+| 3029083 | Spermatozoa Motile [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.898 | 44,440 |
+| 36659620 | Liver diseases autoimmune Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.897 | 0 |
+| 646343 | ARIPiprazole [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.896 | 0 |
+| 3032065 | Neuronal nuclear Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.895 | 2,420 |
+| 3030628 | Neuronal nuclear type 1 Ab [Presence] in Serum | LOINC | TRUE |  | 0.889 | 5,380 |
+| 3026305 | Neuronal nuclear Ab [Presence] in Cerebral spinal fluid by Immunofluorescence | LOINC | TRUE |  | 0.889 | 0 |
+| 21492422 | ARIPiprazole [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.888 | 0 |
+| 3007902 | Neuronal Ab [Units/volume] in Cerebral spinal fluid | LOINC | TRUE | 10*3.[arb'U]/L | 0.888 | 0 |
+| 3964621 | Neuronal nuclear Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.888 | 0 |
+| 4227850 | Timed urine volume | SNOMED | TRUE |  | 0.887 | 0 |
+| 3032813 | Neuronal nuclear type 3 Ab [Presence] in Serum | LOINC | TRUE |  | 0.887 | 6,720 |
+| 43055144 | Spermatozoa [#] in Semen --post ejaculate | LOINC | TRUE | 10*6 | 0.885 | 14,940 |
+| 3040432 | Spermatozoa [#/volume] in Semen --post concentration | LOINC | TRUE | 10*9/L | 0.879 | 0 |
+| 3013435 | Neuronal nuclear type 2 Ab [Presence] in Cerebral spinal fluid | LOINC | TRUE |  | 0.876 | 0 |
+| 645540 | Spermatozoa Motile [#] in Semen | LOINC | FALSE |  | 0.874 | 0 |
+| 21494110 | Neuronal nuclear Ab [Presence] in Cerebral spinal fluid by Line blot | LOINC | TRUE |  | 0.871 | 0 |
+| 3044947 | aPTT.lupus sensitive in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.870 | 11,420 |
+| 3051230 | Paraneoplastic Ab [Presence] in Cerebral spinal fluid by Immunoblot | LOINC | TRUE |  | 0.869 | 0 |
+| 3035870 | Volume of 24 hour Specimen | LOINC | TRUE | mL | 0.868 | 18,700 |
+| 3050238 | Crystals [Presence] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.867 | 29,520 |
+| 3017835 | Volume of 4 hour Urine | LOINC | TRUE | mL | 0.866 | 0 |
+| 1617607 | Gastrointestinal dysmotility autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.864 | 0 |
+| 3015514 | Body height --standing | LOINC | TRUE |  | 0.859 | 0 |
+| 3026434 | Volume of 12 hour Urine | LOINC | TRUE | mL | 0.859 | 0 |
+| 3031705 | Inflammatory bowel disease Ab panel - Serum | LOINC | TRUE |  | 0.857 | 1,120 |
+| 3000515 | Antithrombin actual/normal in Platelet poor plasma by Chromogenic method | LOINC | TRUE | % | 0.856 | 142,730 |
+| 3008919 | Primary Spermatocytes [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.856 | 0 |
+| 3036684 | Cells other than spermatozoa [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.855 | 0 |
+| 3022981 | Spermatogonia [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.854 | 0 |
+| 1761539 | Cariprazine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.854 | 0 |
+| 3048015 | Spermatozoa [#/volume] in Semen --pre washing | LOINC | TRUE | 10*9/L | 0.853 | 0 |
+| 36304010 | Dehydroaripiprazole [Mass/volume] in Serum or Plasma by Confirmatory method | LOINC | TRUE | ug/L | 0.850 | 0 |
+| 4177340 | Body height measure | SNOMED | TRUE |  | 0.849 | 6,959,870 |
+| 3044009 | aPTT.lupus sensitive (LA screen) | LOINC | TRUE | s | 0.849 | 285,390 |
+| 3047671 | Spermatozoa [#/volume] in Semen --post washing | LOINC | TRUE | 10*9/L | 0.847 | 0 |
+| 40761995 | Spermatozoa Progressive [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.847 | 0 |
+| 4093975 | Standing height | SNOMED | TRUE |  | 0.844 | 0 |
+| 3023540 | Body height Measured | LOINC | TRUE |  | 0.843 | 10,059,280 |
+| 3019448 | Volume of Seminal plasma | LOINC | TRUE | mL | 0.843 | 0 |
+| 3038606 | aPTT.lupus insensitive in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.843 | 0 |
+| 3042353 | Volume of 72 hour Urine | LOINC | TRUE | mL | 0.842 | 0 |
+| 3003771 | Antithrombin Ag actual/normal in Platelet poor plasma by Immunoassay | LOINC | TRUE | % | 0.842 | 114,000 |
+| 3017427 | Lupus anticoagulant neutralization dilute phospholipid [Presence] in Platelet poor plasma | LOINC | TRUE |  | 0.841 | 16,880 |
+| 40763938 | Paraneoplastic Ab [Presence] in Serum by Immunofluorescence | LOINC | TRUE |  | 0.841 | 3,100 |
+| 36031617 | aPTT.lupus sensitive.factor substitution in Platelet poor plasma by Coagulation assay --1H post incubation with 1:1 normal plasma | LOINC | TRUE | s | 0.841 | 0 |
+| 1988361 | Dysautonomia autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.839 | 0 |
+| 36032410 | aPTT.lupus sensitive.factor substitution in Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE | s | 0.838 | 0 |
+| 3022345 | Volume of 8 hour Urine | LOINC | TRUE | mL | 0.837 | 0 |
+| 3019171 | Body height Stated | LOINC | TRUE |  | 0.835 | 506,340 |
+| 3044609 | Paraneoplastic Ab [Presence] in Serum by Immunoblot | LOINC | TRUE |  | 0.834 | 3,040 |
+| 1761365 | Brexpiprazole [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.833 | 0 |
+| 1988420 | Gas and electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.831 | 0 |
+| 3010683 | Neuronal nuclear type 2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.830 | 4,390 |
+| 3038697 | Lupus anticoagulant neutralization platelet [Presence] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.826 | 2,790 |
+| 3020381 | Volume of 2 hour Urine | LOINC | TRUE | mL | 0.824 | 0 |
+| 3003195 | risperiDONE [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.823 | 4,360 |
+| 42527659 | Body height method | LOINC | TRUE |  | 0.822 | 0 |
+| 1259511 | Gas and Lactate panel - Arterial blood | LOINC | TRUE |  | 0.822 | 0 |
+| 4268541 | Semen volume - finding | SNOMED | TRUE |  | 0.822 | 0 |
+| 3014553 | Volume of 10 hour Urine | LOINC | TRUE | mL | 0.821 | 0 |
+| 3035140 | Volume of 24 hour Stool | LOINC | TRUE | mL | 0.821 | 0 |
+| 3027184 | Lupus anticoagulant [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.818 | 113,720 |
+| 46235123 | aPTT.lupus sensitive with 1:1 PNP (LA mix) | LOINC | TRUE | s | 0.818 | 90,980 |
+| 3036603 | Volume of Urine | LOINC | TRUE | mL | 0.818 | 621,310 |
+| 40758705 | QUEtiapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.816 | 0 |
+| 3019060 | Gas panel - Arterial blood | LOINC | TRUE |  | 0.815 | 1,655,540 |
+| 40762152 | Inflammatory bowel disease Ab 7 panel - Serum | LOINC | TRUE |  | 0.812 | 0 |
+| 37174447 | Patient height | SNOMED | TRUE |  | 0.812 | 0 |
+| 3035463 | Body height Estimated | LOINC | TRUE |  | 0.810 | 18,930 |
+| 4055560 | Semen volume measurement | SNOMED | TRUE |  | 0.809 | 0 |
+| 3038864 | risperiDONE [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.807 | 0 |
+| 3050452 | Leukogram panel - Blood | LOINC | TRUE |  | 0.807 | 0 |
+| 1002269 | aPTT.lupus sensitive in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | s | 0.805 | 61,100 |
+| 46235799 | aPTT.lupus sensitive W excess phospholipid (LA confirm) | LOINC | TRUE | s | 0.805 | 10,040 |
+| 42870326 | Spermatozoa Motile [#] in Semen --post ejaculate | LOINC | TRUE | 10*6 | 0.805 | 3,630 |
+| 40765090 | Chromosome analysis panel - Blood from Fetus by G-banded | LOINC | TRUE |  | 0.804 | 0 |
+| 3041578 | Trifluoperazine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.804 | 0 |
+| 1002376 | aPTT.lupus sensitive.excess phospholipid actual/normal in Platelet poor plasma by Coagulation assay --post heparin neutralization | LOINC | TRUE | % | 0.803 | 0 |
+| 46235122 | aPTT.lupus sensitive with 1:1 PNP actual/Normal (normalized LA mix) | LOINC | TRUE | % | 0.803 | 2,050 |
+| 3040370 | OLANZapine [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.802 | 0 |
+| 21495040 | Spermatozoa Motile [#] in Semen by Automated count | LOINC | TRUE | 10*6 | 0.802 | 0 |
+| 37172998 | Antithrombin III percent activity in plasma | SNOMED | TRUE |  | 0.799 | 0 |
+| 3002453 | Volume of 6 hour Urine | LOINC | TRUE | mL | 0.796 | 0 |
+| 36303714 | Connective tissue autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.795 | 0 |
+| 1761597 | Gas and ammonia panel - Arterial blood | LOINC | TRUE |  | 0.795 | 0 |
+| 3004775 | Volume in Urine collected for unspecified duration | LOINC | TRUE | mL | 0.795 | 540,620 |
+| 44810401 | Lupus anticoagulant positive | SNOMED | TRUE |  | 0.794 | 0 |
+| 36660028 | Movement disorder autoimmune Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.794 | 0 |
+| 3022683 | Crystals [type] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.792 | 158,900 |
+| 646145 | Sexually transmitted blood borne infections panel - Serum by Immunoassay | LOINC | FALSE |  | 0.792 | 0 |
+| 3036363 | Urate crystals [Presence] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.791 | 24,490 |
+| 3015227 | Volume of 5 hour Urine | LOINC | TRUE | mL | 0.789 | 0 |
+| 46257465 | Fetal chromosomal aneuploidy (eg, trisomy 21, monosomy X) genomic sequence analysis panel, circulating cell-free fetal DNA in maternal blood, must include analysis of chromosomes 13, 18, and 21 | CPT4 | TRUE |  | 0.786 | 1,998,680 |
+| 3014149 | Body height --lying | LOINC | TRUE |  | 0.786 | 0 |
+| 43533989 | Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free DNA | LOINC | TRUE |  | 0.784 | 11,590 |
+| 3000430 | Pyrophosphate crystals [Presence] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.784 | 11,990 |
+| 3005020 | Calcium carbonate crystals [Presence] in Synovial fluid by Light microscopy | LOINC | TRUE |  | 0.782 | 0 |
+| 4268295 | Plasma antithrombin III activity | SNOMED | TRUE |  | 0.781 | 1,162,770 |
+| 3039557 | Volume of Semen--post washing | LOINC | TRUE | mL | 0.780 | 0 |
+| 3022519 | Antithrombin [Interpretation] in Platelet poor plasma | LOINC | TRUE |  | 0.780 | 5,430 |
+| 40761508 | Leukocyte morphology panel - Blood | LOINC | TRUE |  | 0.780 | 0 |
+| 3002082 | risperiDONE+9-Hydroxyrisperidone [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.779 | 2,870 |
+| 42527969 | Liver diseases autoimmune IgG panel - Serum or Plasma by Line blot | LOINC | TRUE |  | 0.779 | 0 |
+| 40760554 | Volume of Semen--post concentration | LOINC | TRUE | mL | 0.778 | 0 |
+| 3030992 | aPTT in Pooled Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.776 | 0 |
+| 1001509 | Gas and Carbon monoxide and Electrolytes panel - Arterial blood | LOINC | TRUE |  | 0.774 | 0 |
+| 3036551 | Spermatozoa [Morphology] in Semen | LOINC | TRUE |  | 0.774 | 79,420 |
+| 3041348 | Volume of Semen--pre washing | LOINC | TRUE | mL | 0.774 | 0 |
+| 40771561 | Enterocyte Ab panel - Serum | LOINC | TRUE |  | 0.772 | 0 |
+| 37394218 | Plasma antithrombin III level | SNOMED | TRUE |  | 0.771 | 0 |
+| 3031160 | Spermatozoa Immotile [#/volume] in Semen | LOINC | TRUE | 10*9/L | 0.771 | 0 |
+| 3050932 | Hepatitis A virus Ab panel - Serum | LOINC | TRUE |  | 0.770 | 6,280 |
+| 4268621 | Lupus anticoagulant assay | SNOMED | TRUE |  | 0.769 | 62,750 |
+| 42870499 | Thrombin time actual/Normal | LOINC | TRUE | % | 0.767 | 0 |
+| 3018929 | Gas and Carbon monoxide panel - Arterial blood | LOINC | TRUE |  | 0.766 | 48,240 |
+| 3031964 | Paraneoplastic Ab panel - Serum | LOINC | TRUE |  | 0.766 | 1,370 |
+| 46236733 | Noninvasive prenatal fetal 18 and 21 aneuploidy panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.765 | 0 |
+| 40760140 | CBC W Auto Differential panel - Blood | LOINC | TRUE |  | 0.765 | 613,875,770 |
+| 40765085 | Chromosome analysis.metaphase panel - Blood by FISH | LOINC | TRUE |  | 0.765 | 0 |
+| 1617363 | Noninvasive prenatal fetal aneuploidy panel - Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE |  | 0.765 | 0 |
+| 3044045 | Cell count and Differential panel - Body fluid | LOINC | TRUE |  | 0.763 | 130,020 |
+| 36660106 | Myelopathy autoimmune Ab panel - Serum | LOINC | TRUE |  | 0.762 | 0 |
+| 4239236 | Blood gases, arterial measurement | SNOMED | TRUE |  | 0.762 | 5,934,010 |
+| 3018677 | aPTT in Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.760 | 30,113,660 |
+| 21493693 | Estimated Non-liquefied volume [Volume Fraction] in Semen | LOINC | TRUE | % | 0.757 | 0 |
+| 3038102 | aPTT in Control Platelet poor plasma by Coagulation assay | LOINC | TRUE | s | 0.757 | 702,620 |
+| 4081838 | Blood gas analysis | SNOMED | TRUE |  | 0.757 | 2,300,850 |
+| 37020081 | Noninvasive prenatal fetal aneuploidy and microdeletion panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.756 | 0 |
+| 3031800 | Alpha 1 antitrypsin actual/normal in Serum or Plasma | LOINC | TRUE | % | 0.755 | 0 |
+| 43055243 | Volume of Prostatic fluid | LOINC | TRUE | mL | 0.755 | 0 |
+| 40760142 | Auto Differential panel - Blood | LOINC | TRUE |  | 0.753 | 0 |
+| 40765089 | Chromosome analysis panel - Blood by G-banded | LOINC | TRUE |  | 0.752 | 9,650 |
+| 1617152 | Noninvasive prenatal fetal aneuploidy and 22q11.2 deletion panel - Plasma cell-free+WBC DNA by Dosage of chromosome-specific cfDNA | LOINC | TRUE |  | 0.752 | 0 |
+| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.752 | 41,598,930 |
+| 46236732 | Noninvasive prenatal fetal 13 and 18 and 21 aneuploidy panel - Plasma cell-free DNA by Sequencing | LOINC | TRUE |  | 0.752 | 3,640 |
+| 1091453 | Primary biliary cholangitis comprehensive Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.751 | 0 |
+| 40766287 | aPTT actual/normal in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.751 | 0 |
+| 646647 | Antithrombin Ag [Measurement] in Platelet poor plasma | LOINC | FALSE |  | 0.751 | 0 |
+| 3039189 | Lupus anticoagulant neutralization dilute phospholipid [Time] in Platelet poor plasma | LOINC | TRUE |  | 0.750 | 28,000 |
+| 3042095 | Gas panel - Arterial cord blood | LOINC | TRUE |  | 0.750 | 3,770 |
+| 40760892 | CBC W Ordered Manual Differential panel - Blood | LOINC | TRUE |  | 0.750 | 237,200 |
+| 3009299 | Lupus anticoagulant neutralization platelet [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.748 | 58,100 |
+| 1092350 | aPTT.factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE |  | 0.748 | 0 |
+| 3032249 | Soluble liver Ab [Presence] in Serum by Immunoassay | LOINC | TRUE |  | 0.748 | 0 |
+| 42870588 | Differential panel, method unspecified - Blood | LOINC | TRUE |  | 0.745 | 684,850 |
+| 3027627 | Lupus anticoagulant neutralization high phospholipid [Time] in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.744 | 2,440 |
+| 1091208 | aPTT.factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --immediately after addition of normal plasma | LOINC | TRUE |  | 0.743 | 0 |
+| 3040997 | Urate crystals [Presence] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.743 | 1,170 |
+| 3052968 | aPTT in Platelet poor plasma by Coagulation assay --after addition of APC | LOINC | TRUE | s | 0.742 | 10,610 |
+| 3016005 | Antithrombin Ag [Mass/volume] in Platelet poor plasma by Immunoassay | LOINC | TRUE | mg/L | 0.742 | 15,100 |
+| 36660717 | Hepatitis B virus surface Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.741 | 0 |
+| 3042436 | aPTT in Platelet poor plasma by Coagulation assay --baseline | LOINC | TRUE | s | 0.741 | 0 |
+| 3035484 | aPTT in Pooled Platelet poor plasma by Coagulation assay --1 hour post incubation | LOINC | TRUE | s | 0.739 | 1,530 |
+| 3030572 | Parvovirus B19 IgG and IgM panel - Serum | LOINC | TRUE |  | 0.737 | 2,090 |
+| 40758309 | Sodium urate crystals [Presence] in Specimen by Light microscopy | LOINC | TRUE |  | 0.736 | 5,810 |
+| 3031587 | Crystals [Presence] in Urine sediment by Light microscopy | LOINC | TRUE |  | 0.736 | 76,000 |
+| 36660011 | Hepatitis B virus surface Ag panel - Serum or Plasma | LOINC | TRUE |  | 0.736 | 0 |
+| 4042746 | Blood gas measurement | SNOMED | TRUE |  | 0.734 | 1,095,870 |
+| 3021583 | Cardiolipin Ab [Presence] in Serum | LOINC | TRUE |  | 0.734 | 14,030 |
+| 3013176 | aPTT normal/actual in Platelet poor plasma by Coagulation assay | LOINC | TRUE |  | 0.734 | 1,148,610 |
+| 3050687 | CBC WO Differential panel - Cord blood | LOINC | TRUE |  | 0.733 | 2,670 |
+| 3028333 | Cardiolipin IgG Ab [Presence] in Serum | LOINC | TRUE |  | 0.733 | 13,040 |
+| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.733 | 48,490 |
+| 3015149 | Testosterone [Mass/volume] in Semen | LOINC | TRUE | ng/L | 0.732 | 0 |
+| 36660732 | Hepatitis B virus DNA panel - Serum or Plasma | LOINC | TRUE |  | 0.731 | 0 |
+| 44787055 | CBC W Differential panel - Cord blood | LOINC | TRUE |  | 0.731 | 1,890 |
+| 40762900 | Urate crystals [Presence] in Tissue by Light microscopy | LOINC | TRUE |  | 0.729 | 0 |
+| 36660589 | Hepatitis B virus core Ab panel - Serum or Plasma | LOINC | TRUE |  | 0.728 | 0 |
+| 3021223 | Hemogram without Platelets and with Manual Differential panel - Blood | LOINC | TRUE |  | 0.727 | 142,340 |
+| 3019347 | Crystals [type] in Body fluid by Light microscopy | LOINC | TRUE |  | 0.726 | 58,630 |
+| 3044037 | Mitochondria M9 Ab [Presence] in Serum | LOINC | TRUE |  | 0.723 | 0 |
+| 1259690 | Tick-borne Ab panel - Serum | LOINC | TRUE |  | 0.723 | 0 |
+| 3044036 | Mitochondria M4 Ab [Presence] in Serum | LOINC | TRUE |  | 0.722 | 0 |
+| 3018517 | Mitochondria Ab [Presence] in Serum | LOINC | TRUE |  | 0.718 | 190,160 |
+| 3043277 | Bacterial Ag panel - Serum | LOINC | TRUE |  | 0.718 | 0 |
+| 3966606 | Prenatal hepatitis B and C panel - Serum or Plasma | LOINC | TRUE |  | 0.716 | 0 |
+| 1091858 | Prothrombin time (PT) factor substitution [Time Ratio] in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:1 normal plasma | LOINC | TRUE |  | 0.712 | 0 |
+| 46237023 | Hepatitis B virus core and surface Ab and surface Ag panel - Serum | LOINC | TRUE |  | 0.712 | 0 |
+| 3016156 | Mitochondria M2 Ab [Presence] in Serum | LOINC | TRUE |  | 0.707 | 190,200 |
+| 3965145 | Mitochondria M2-3E Ab [Presence] in Serum | LOINC | TRUE |  | 0.705 | 0 |
+| 3049132 | MT-ND4 gene c.G15257A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.698 | 0 |
+| 3021679 | MT-TL1 gene m.3243A>G [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.695 | 0 |
+| 3010362 | MT-ND4 gene m.11696G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.684 | 0 |
+| 3041626 | MT-TL1 gene m.3271T>C [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.683 | 0 |
+| 3045356 | aPTT.factor substitution in Control Platelet poor plasma by Coagulation assay --1H post incubation with normal plasma | LOINC | TRUE | s | 0.682 | 7,890 |
+| 3040522 | Hemoglobin M [Presence] in Blood | LOINC | TRUE |  | 0.682 | 0 |
+| 3045994 | aPTT.factor substitution in Control Platelet poor plasma by Coagulation assay --2H post incubation with 1:4 normal plasma | LOINC | TRUE | s | 0.682 | 0 |
+| 3038179 | aPTT.factor substitution in Control Platelet poor plasma by Coagulation assay --1 hour post incubation | LOINC | TRUE | s | 0.682 | 0 |
+| 3046304 | aPTT.factor substitution in Control Platelet poor plasma by Coagulation assay --1H post incubation with 1:4 normal plasma | LOINC | TRUE | s | 0.679 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4633 | -genläh |  |  | 812 | 750 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 4634 | -genpyy |  |  | 835 | 761 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
-| 4635 | -mycoty |  |  | 540 | 342 | 100% | name | 100 |  |  | N[52] |  | -Mycobacterium, tyypitys |  |  |  | Mycobacterium sp identified in Isolate |
-| 4636 | ab-happamuusaste,lämpötilakorjattu |  |  | 664 | 404 | 100% | name+values | 0.9 | [7.32, 7.37, 7.39, 7.41, 7.42, 7.44, 7.45, 7.47, 7.49] |  | A[21];L[87];H[187] |  |  |  | Arterial blood |  | pH of Arterial blood adjusted to patient's actual temperature |
-| 4637 | ab-happiosapaine,lämpötilakorjattu | kpa | kpa | 655 | 404 | 99% | name+unit+values | 0 | [7.4, 8.2, 8.8, 9.3, 9.9, 10.6, 11.3, 12.3, 14.4] |  | L[454];H[89] |  |  |  | Arterial blood |  | Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood |
-| 4638 | ab-hiilidioksidiosapaine,lämpötilakorjattu | kpa | kpa | 658 | 404 | 99% | name+unit+values | 0 | [3.73, 4.13, 4.39, 4.63, 4.84, 5.08, 5.37, 5.75, 6.65] |  | L[267];H[97] |  |  |  | Arterial blood |  | Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood |
-| 4639 | ab-lämpö | °c | °c | 1072 | 605 | 100% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37.7] |  |  |  |  |  | Arterial blood |  | Temperature of Arterial blood |
-| 4640 | ab-lämpöti | °c | °c | 942 | 358 | 99% | name+unit+values | 0 | [36.4, 36.8, 37, 37, 37, 37, 37, 37, 37.4] |  |  |  |  |  | Arterial blood |  | Temperature of Arterial blood |
-| 4641 | b-ly-tyyps |  |  | 3886 | 1249 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Lymphocyte subsets panel - Blood |
-| 4642 | b-lydiff-t |  |  | 2267 | 1104 | 100% | name | 100 |  |  | N[738] |  |  |  | Blood |  | Lymphocyte subsets panel - Blood |
-| 4643 | b-lydikll |  |  | 737 | 589 | 100% | name | 100 |  |  | N[265] |  |  |  | Blood |  | Leukemia and lymphoma immunophenotyping panel - Blood |
-| 4644 | bm-lydikll |  |  | 521 | 450 | 100% | name | 100 |  |  | N[166] |  |  |  | Bone marrow |  | Leukemia and lymphoma immunophenotyping panel - Bone marrow |
-| 4645 | dialysointiteho |  |  | 1069 | 82 | 100% | name+values | 7.48 | [1.2, 1.3, 1.4, 1.4, 1.4, 1.4, 1.5, 1.5, 1.5] |  | A[382] |  |  |  |  |  | Kt/V [Ratio] |
-| 4646 | dialyysiaedeltäväp-urea | mmol/l | mmol/l | 798 | 43 | 97% | name+unit | 0 |  |  |  |  |  |  |  |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
-| 4647 | dialyysinjälkeinenp-urea | mmol/l | mmol/l | 768 | 43 | 92% | name+unit | 0 |  |  |  |  |  |  |  |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
-| 4648 | du-mg | mmol | mmol | 609 | 556 | 79% | name+unit+values | 0.33 | [2.1, 2.6, 3.1, 3.5, 4, 4.4, 5, 5.7, 7] | AF[1,12] AM[1,12] | N[197];A[20] |  | dU-Magnesium |  | 24-hour urine |  | Magnesium [Moles/time] in 24 hour Urine |
-| 4649 | e-fenoty |  |  | 5197 | 1528 | 100% | name | 100 |  |  | N[744] |  | E -Fenotyypitys |  | Erythrocyte |  | RBC phenotyping panel - Blood |
-| 4650 | e-fenotyypitys |  |  | 554 | 232 | 100% | name | 100 |  |  | N[28] |  |  |  | Erythrocyte |  | RBC phenotyping panel - Blood |
-| 4651 | lymängd | e9/l | e9/l | 10719 | 1993 | 100% | name+unit+values | 0 | [1, 1.3, 1.5, 1.68, 1.85, 2.03, 2.26, 2.56, 3.01] | AF[1.3,3.6] AM[1.3,3.6] | N[8211];A[2508] |  |  |  |  |  | Lymphocytes [#/volume] in Blood |
-| 4652 | p-magnesium | mmol/l | mmol/l | 3339 | 1668 | 95% | name+unit+values | 0 | [0.63, 0.7, 0.74, 0.77, 0.8, 0.82, 0.85, 0.88, 0.93] | AF[0.71,0.94] AM[0.71,0.94] | N[384];A[912];L[70];H[46] |  |  |  | Plasma |  | Magnesium [Moles/volume] in Serum or Plasma |
-| 4653 | p-mg | mmol/l | mmol/l | 278449 | 73965 | 99% | name+unit+values | 0.03 | [0.64, 0.7, 0.74, 0.77, 0.8, 0.83, 0.86, 0.89, 0.94] | AF[0.71,0.94] AM[0.71,0.94] MF[0.7,1] MM[0.7,1] | N[56509];A[53948];L[21250];LL[231];H[8795];HH[36] |  | P -Magnesium |  | Plasma |  | Magnesium [Moles/volume] in Serum or Plasma |
-| 4654 | p-mg |  |  | 2373 | 1508 | 1% | name | 100 |  | AF[0.71,0.94] AM[0.71,0.94] MF[0.71,0.94] MM[0.71,0.94] | N[24];A[442];L[12];LL[35] | BELOW 4% | P -Magnesium |  | Plasma |  | Magnesium [Moles/volume] in Serum or Plasma |
-| 4655 | p-psa,leikattupotilas | ug/l | ug/l | 825 | 224 | 40% | name+unit+values | 0 | [0.007, 0.008, 0.01, 0.012, 0.015, 0.018, 0.023, 0.031, 0.046] |  |  |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 4656 | p-psa,leikattupotilas |  |  | 1227 | 290 | 60% | name | 100 |  |  |  | BELOW 100% |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 4657 | p-psa,sädehoidettupotilas |  |  | 1498 | 268 | 100% | name+values | 19.83 | [0.016, 0.033, 0.055, 0.087, 0.12, 0.16, 0.22, 0.301, 0.47] |  | N[10] | BELOW 20% |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 4658 | poikkeavalämpötila | °c | °c | 21354 | 2714 | 100% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  | Body temperature |
-| 4659 | potilaanlämpötila | °c | °c | 10187 | 4794 | 95% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  |  |  | Body temperature |
-| 4660 | potilaanlämpötila |  |  | 586 | 485 | 5% | name | 100 |  |  |  |  |  |  |  |  | Body temperature |
-| 4661 | pt-lämpöt | °c | °c | 66463 | 12750 | 100% | name+unit+values | 0 | [36.3, 36.7, 37, 37, 37, 37, 37, 37.3, 37.7] |  |  |  |  |  | Patient |  | Body temperature |
-| 4662 | pt-lämpötila | °c | °c | 23035 | 7270 | 100% | name+unit+values | 0 | [36.8, 37, 37, 37, 37, 37, 37, 37, 37] |  | N[23] |  |  |  | Patient |  | Body temperature |
-| 4663 | pt-sydänuä |  |  | 3203 | 2652 | 100% | name | 100 |  |  | N[116] |  |  |  | Patient |  | US Heart |
-| 4664 | s-allige,cladosporiumherbarum,home/mögel |  |  | 730 | 725 | 96% | name | 100 |  |  | N[608] | NEG 5%, BELOW 82% |  |  | Serum |  | Cladosporium herbarum IgE Ab [Units/volume] in Serum |
-| 4665 | s-allige,hevonen(hilse)/häst(mjäll) |  |  | 615 | 609 | 87% | name | 100 |  |  | N[516] | NEG 4%, BELOW 81% |  |  | Serum |  | Horse dander IgE Ab [Units/volume] in Serum |
-| 4666 | s-allige,kissa(hilse)/katt(mjäll) |  |  | 518 | 513 | 78% | name | 100 |  |  | N[448] | NEG 75%, BELOW 6% |  |  | Serum |  | Cat dander IgE Ab [Units/volume] in Serum |
-| 4667 | s-allige,koira(hilse)/hund(mjäl) |  |  | 510 | 505 | 77% | name | 100 |  |  | N[442] | NEG 75%, BELOW 6% |  |  | Serum |  | Dog dander IgE Ab [Units/volume] in Serum |
-| 4668 | s-allige,koivu/björk |  |  | 519 | 513 | 67% | name | 100 |  |  | N[471] | NEG 2%, ABOVE 1%, BELOW 79% |  |  | Serum |  | Silver birch IgE Ab [Units/volume] in Serum |
-| 4669 | s-allige,pujo/grabo |  |  | 651 | 645 | 83% | name | 100 |  |  | N[564] | NEG 4%, BELOW 81% |  |  | Serum |  | Mugwort IgE Ab [Units/volume] in Serum |
-| 4670 | s-allige,timotei/timotej |  |  | 544 | 538 | 70% | name | 100 |  |  | N[499] | NEG 3%, BELOW 80% |  |  | Serum |  | Timothy grass IgE Ab [Units/volume] in Serum |
-| 4671 | s-ana-ty |  |  | 8293 | 6160 | 100% | name | 100 |  | AF[0,7] | N[733];A[819] | POS 17%, NEG 62%, BELOW <1% | S -Tuma, vasta-aineet, tyypitys |  | Serum | Typing | Nuclear Ab [Presence] in Serum |
-| 4672 | s-ige2pöl | u/ml | u/ml | 504 | 460 | 77% | name+unit+values | 0 | [0.01, 0.02, 0.03, 0.04, 0.07, 0.16, 0.77, 3.6, 10] |  | N[18];A[170] |  |  |  | Serum |  | Allergen mix IgE Ab [Units/volume] in Serum |
-| 4673 | s-igf1sds | nmol/l | nmol/l | 1410 | 857 | 100% | name+unit+values | 0 | [-2.3, -1.4, -0.9, -0.4, 0, 0.4, 0.9, 1.4, 2.3] | AF[-2,2] AM[-2,2] MF[-2,2] MM[-2,2] | A[351] |  |  |  | Serum |  | Insulin-like growth factor-I [Z-score] in Serum or Plasma |
-| 4674 | s-igg-sum | g/l | g/l | 1912 | 1318 | 99% | name+unit+values | 0 | [7.06, 8.28, 9.14, 9.9, 10.77, 11.67, 12.78, 14.31, 17.39] |  |  |  |  |  | Serum |  | IgG [Mass/volume] in Serum or Plasma |
-| 4675 | s-lzm | mg/l | mg/l | 27437 | 12861 | 99% | name+unit+values | 0.02 | [1.9, 8.3, 10, 11.3, 12.6, 14, 15, 17, 20] | AF[0,12] AM[0,12] MF[0.4,12] MM[,12] | N[1729];A[11287];H[4759] |  | S -Lysotsyymi |  | Serum |  | Lysozyme [Mass/volume] in Serum or Plasma |
-| 4676 | s-mg | mmol/l | mmol/l | 7304 | 5834 | 100% | name+unit+values | 0 | [0.77, 0.8, 0.83, 0.85, 0.86, 0.88, 0.9, 0.92, 0.95] | AF[0.71,0.94] AM[0.71,0.94] MF[0.71,0.94] | N[3288];A[209];L[152];H[642] |  | S -Magnesium |  | Serum |  | Magnesium [Moles/volume] in Serum or Plasma |
-| 4677 | s-pölyerittely |  |  | 778 | 724 | 73% | name | 100 |  | AF[0,0.35] AM[0,0.35] | N[586] | BELOW 98% |  |  | Serum |  | Allergen mix IgE Ab [Units/volume] in Serum |
-| 4678 | tb1antigen-putki |  |  | 944 | 895 | 97% | name | 100 |  |  |  | BELOW 96% |  |  |  |  | Mycobacterium tuberculosis TB1 stimulated gamma interferon [Units/volume] in Blood |
-| 4679 | tb2antigen-putki |  |  | 947 | 898 | 97% | name | 100 |  |  |  | BELOW 96% |  |  |  |  | Mycobacterium tuberculosis TB2 stimulated gamma interferon [Units/volume] in Blood |
-| 4680 | vb-lämpöti | °c | °c | 545 | 84 | 93% | name+unit+values | 0 | [37, 37, 37, 37, 37, 37, 37, 37, 37] |  |  |  |  |  | Venous blood |  | Temperature of Venous blood |
+| 4642 | -diagn. |  |  | 1487 | 1124 | 100% | name | 100 |  |  | N[709] |  |  |  |  |  |  |
+| 4643 | -diagn.. |  |  | 311 | 216 | 100% | name | 100 |  |  | N[99] |  |  |  |  |  |  |
+| 4644 | -s.yht. | e6 | e6 | 1580 | 1182 | 94% | name+unit+values | 0 | [1.75, 9.8, 23.2, 45, 69, 95, 132, 173.8, 260] | AM[39,] MM[39,] | N[529];A[217];L[368] |  |  |  |  |  | Spermatozoa [#] in Semen |
+| 4645 | -siitt. | e6/ml | e6/ml | 3162 | 1458 | 95% | name+unit+values | 0 | [1.8, 6.2, 15, 23, 31, 40, 51, 68, 96] | AM[15,] MM[15,] | N[1331];A[330];L[610] |  |  |  |  |  | Spermatozoa [#/volume] in Semen |
+| 4646 | -siitt. |  |  | 184 | 115 | 5% | name | 100 |  | AM[15,] | N[21];A[115];L[24] | BELOW 76% |  |  |  |  | Spermatozoa [#/volume] in Semen |
+| 4647 | -tilav. | ml | ml | 1937 | 1317 | 100% | name+unit+values | 0 | [1, 1.5, 2, 2.2, 2.5, 3, 3.5, 4, 4.8] | AM[1.5,] MM[1.5,] | N[998];A[104];L[180] |  |  |  |  |  | Volume of Semen |
+| 4648 | ab-artkaas |  |  | 698 | 421 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  | Blood gas panel - Arterial blood |
+| 4649 | b-diflave |  |  | 1310 | 141 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | WBC differential panel - Blood |
+| 4650 | b-mito |  |  | 1191 | 978 | 100% | name | 100 |  |  | N[12] |  |  |  | Blood |  | Mitochondrial DNA [Presence] in Blood |
+| 4651 | b-mito. |  |  | 4095 | 3713 | 100% | name | 100 |  |  | N[2343] |  |  |  | Blood |  | Mitochondrial DNA [Presence] in Blood |
+| 4652 | b-niptseu |  |  | 215 | 208 | 100% | name | 100 |  |  |  |  |  |  | Blood |  | Fetal chromosome aneuploidy panel - Blood |
+| 4653 | cu-tilav | ml | ml | 2549 | 1068 | 71% | name+unit+values | 0.04 | [340, 440, 550, 630, 710, 800, 950, 1100, 1350] |  | N[14] |  |  |  | Collected urine |  | Volume of timed Urine |
+| 4654 | cu-tilav |  |  | 1023 | 703 | 29% | name+values | 22.58 | [320, 430, 500, 580, 665, 760, 870, 990, 1260] |  |  |  |  |  | Collected urine |  | Volume of timed Urine |
+| 4655 | diabetes | form | form | 187 | 187 | 76% | name+unit+values | 0 | [3, 6, 7, 9, 10, 11, 13, 15, 17] |  |  |  |  |  |  |  |  |
+| 4656 | diabetes-p |  |  | 477 | 390 | 100% | name | 100 |  |  |  |  |  |  |  | Upright (standing) |  |
+| 4657 | du-tilav | ml | ml | 3559 | 1921 | 89% | name+unit+values | 0.93 | [800, 1150, 1400, 1650, 1900, 2150, 2400, 2700, 3150] |  |  |  |  |  | 24-hour urine |  | Volume of 24 hour Urine |
+| 4658 | du-tilav |  |  | 462 | 335 | 11% | name+values | 22.08 | [1150, 1400, 1620, 1810, 2010, 2200, 2400, 2720, 3500] |  |  |  |  |  | 24-hour urine |  | Volume of 24 hour Urine |
+| 4659 | du-tilavu | ml | ml | 611 | 317 | 96% | name+unit+values | 0 | [1200, 1500, 1770, 2000, 2200, 2400, 2550, 2860, 3200] |  |  |  |  |  | 24-hour urine |  | Volume of 24 hour Urine |
+| 4660 | li-aitneu |  |  | 469 | 449 | 100% | name | 100 |  |  | N[185];A[7] | POS 6%, NEG 91% |  |  | Cerebrospinal fluid |  | Neuronal Ab [Presence] in Cerebral spinal fluid |
+| 4661 | li-aitpara |  |  | 318 | 310 | 100% | name | 100 |  |  | N[131] | POS 6%, NEG 70% |  |  | Cerebrospinal fluid |  | Paraneoplastic neuronal Ab [Presence] in Cerebral spinal fluid |
+| 4662 | mittaustulos(mg/l) |  |  | 467 | 349 | 100% | name+values | 14.56 | [62.75, 79.01, 114, 156.7, 233.8, 344.7, 558, 985.6, 2003] |  |  | BELOW 15% |  |  |  |  |  |
+| 4663 | mittaustulos(mmol/l) |  |  | 727 | 450 | 100% | name+values | 0.69 | [1.285, 2.011, 2.47, 3.02, 3.821, 5.13, 8.645, 31.46, 62.89] |  |  |  |  |  |  |  |  |
+| 4664 | p-aptt-l |  |  | 1906 | 1521 | 100% | name | 100 |  |  | N[34] | POS 3%, NEG 88% |  |  | Plasma |  | Lupus anticoagulant [Presence] in Plasma |
+| 4665 | p-aptt. | s | s | 829 | 761 | 96% | name+unit+values | 0 | [25, 26, 28, 29, 30, 31, 32, 34, 39] | AF[28,37] | N[204];A[171];L[74];H[42] |  |  |  | Plasma |  | aPTT in Plasma |
+| 4666 | p-apttm/m |  |  | 1907 | 1520 | 100% | name+values | 95.6 | [0.9, 0.93, 0.95, 0.96, 0.97, 1, 1.04, 1.06, 1.11] |  | N[33] |  |  |  | Plasma |  | aPTT.patient/aPTT.control [Relative time] in Plasma |
+| 4667 | p-apttspr | s | s | 146 | 137 | 78% | name+unit+values | 0.68 | [31.4, 32.3, 33.4, 34.9, 35.8, 36.3, 37.3, 38.5, 43.4] | AF[32,39] |  |  |  |  | Plasma |  | aPTT.lupus sensitive in Plasma |
+| 4668 | p-at3. | % | % | 4852 | 4357 | 95% | name+unit+values | 0 | [83, 91, 96, 100, 104, 108, 112, 117, 124] | AF[85,125] AM[85,125] MF[85,125] MM[85,125] | N[1515];A[658];L[246];H[221] |  |  |  | Plasma |  | Antithrombin actual/normal in Plasma |
+| 4669 | p-at3. |  |  | 272 | 260 | 5% | name+values | 21.32 | [88, 93, 98, 100, 105, 109, 113, 118, 123] | AF[84,108] AM[85,125] | N[15];A[36];L[8];H[46] |  |  |  | Plasma |  | Antithrombin actual/normal in Plasma |
+| 4670 | p-sit3.1 |  |  | 774 | 694 | 100% | name | 100 |  |  | N[23] |  |  |  | Plasma |  |  |
+| 4671 | p-sitr3.8 |  |  | 1063 | 790 | 100% | name | 100 |  |  | N[104] |  |  |  | Plasma |  |  |
+| 4672 | pituus | cm | cm | 2089 | 2016 | 98% | name+unit+values | 0 | [160, 162, 165, 168, 170, 173, 176, 179, 183] |  |  |  |  |  |  |  | Body height |
+| 4673 | pituus(cm) |  |  | 4193 | 3439 | 100% | name+values | 0.02 | [158, 161, 163, 165, 166, 168, 170, 172, 174.5] |  |  |  |  |  |  |  | Body height |
+| 4674 | pt-diabet |  |  | 135 | 114 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |  |
+| 4675 | pt-pituus | cm | cm | 348 | 334 | 100% | name+unit+values | 0.29 | [160, 163, 165, 167, 169.5, 172, 175, 179, 183] |  |  |  |  |  | Patient |  | Body height |
+| 4676 | s-aitma |  |  | 2064 | 1741 | 100% | name | 100 |  |  | N[861] |  |  |  | Serum |  | Autoimmune liver disease Ab panel - Serum |
+| 4677 | s-aitneu |  |  | 1009 | 875 | 100% | name | 100 |  |  | N[481];A[33] | POS 9%, NEG 85% |  |  | Serum |  | Neuronal Ab [Presence] in Serum |
+| 4678 | s-aitpara |  |  | 897 | 789 | 100% | name | 100 |  |  | N[304];A[23] | POS 6%, NEG 71% |  |  | Serum |  | Paraneoplastic neuronal Ab [Presence] in Serum |
+| 4679 | s-aitsu |  |  | 248 | 227 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Autoimmune gastrointestinal disease Ab panel - Serum |
+| 4680 | s-aridhas | ug/l | ug/l | 106 | 89 | 67% | name+unit+values | 0 | [141, 203, 233, 284, 324, 360, 420, 485, 645] |  | N[37];A[17];H[7] |  |  |  | Serum |  | Aripiprazole+Dehydroaripiprazole [Mass/volume] in Serum or Plasma |
+| 4681 | s-aripi | nmol/l | nmol/l | 778 | 381 | 69% | name+unit+values | 0.13 | [195, 272.1, 341, 403, 481, 562, 636, 771, 1010] | AF[340,1100] | N[70];A[158];L[26];H[47] |  | S -Aripipratsoli |  | Serum |  | Aripiprazole [Moles/volume] in Serum or Plasma |
+| 4682 | s-aripi | ug/l | ug/l | 131 | 95 | 12% | name+unit+values | 0 | [75.9, 115, 138, 176, 199, 221, 258, 317, 475] |  | N[47] |  | S -Aripipratsoli |  | Serum |  | Aripiprazole [Mass/volume] in Serum or Plasma |
+| 4683 | s-aripi |  |  | 216 | 137 | 19% | name+values | 46.3 | [162, 238, 370, 500, 584, 649, 776, 963, 1220] | AF[340,1100] AM[340,1100] | N[21];A[39] | BELOW 10% | S -Aripipratsoli |  | Serum |  | Aripiprazole [Moles/volume] in Serum or Plasma |
+| 4684 | s-aripipr | nmol/l | nmol/l | 316 | 174 | 65% | name+unit+values | 0 | [234, 358, 426, 515, 602, 669, 774, 890, 1170] |  | N[195];L[29];H[92] |  |  |  | Serum |  | Aripiprazole [Moles/volume] in Serum or Plasma |
+| 4685 | s-aripipr | ug/l | ug/l | 156 | 91 | 32% | name+unit+values | 0 | [79.3, 121, 153, 180, 226, 261, 318, 444, 580] |  | N[92] |  |  |  | Serum |  | Aripiprazole [Mass/volume] in Serum or Plasma |
+| 4686 | s-pisto1 |  |  | 533 | 426 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Bloodborne pathogen screening panel - Serum |
+| 4687 | s-pisto2 |  |  | 912 | 358 | 100% | name | 100 |  |  |  |  |  |  | Serum |  | Bloodborne pathogen screening panel - Serum |
+| 4688 | sitrver3.8 |  |  | 650 | 637 | 100% | name | 100 |  |  |  |  |  |  |  |  |  |
+| 4689 | sy-alitsvr |  |  | 181 | 133 | 100% | name | 100 |  |  |  |  |  |  | Synovial fluid |  | Crystals [Presence] in Synovial fluid by Alizarin red stain |
+| 4690 | til.yks. |  |  | 253 | 250 | 100% | name+values | 73.91 | [2143000, 2435000, 7835000, 7835000, 7835000, 7835000, 7835000, 7835000, 21160000] |  |  |  |  |  |  |  |  |
 

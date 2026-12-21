@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,58 +158,42 @@ Here is group 55 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2557 | -kskäynt |  |  | 14378 | 1410 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2558 | -nt | mm | mm | 16998 | 11640 | 95% | name+unit+values | 0 | [0.8, 1, 1.03, 1.1, 1.2, 1.3, 1.4, 1.6, 1.8] |  | N[4071] |  |  |  |  |  |
-| 2559 | -nt |  |  | 988 | 945 | 5% | name | 100 |  |  | N[180] |  |  |  |  |  |
-| 2560 | -xkoenäy |  |  | 852 | 540 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2561 | ab-t | °c | °c | 4064 | 938 | 98% | name+unit+values | 0 | [36.2, 36.5, 36.7, 37, 37, 37, 37.2, 37.5, 37.9] |  |  |  |  |  | Arterial blood |  |
-| 2562 | aika/ed.virt | h | h | 4668 | 3309 | 96% | name+unit+values | 0.04 | [2, 3, 3, 4, 4, 5, 5, 6.5, 8] |  | N[1621] |  |  |  |  |  |
-| 2563 | b-k-pt | mmol/l | mmol/l | 525 | 425 | 82% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.6] | AF[3.5,4.8] AM[3.5,4.8] | N[419];A[60] |  |  |  | Blood |  |
-| 2564 | b-karyot |  |  | 686 | 612 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2565 | b-lt | e9/l | e9/l | 1314 | 534 | 100% | name+unit+values | 0 | [1.93, 2.34, 2.74, 3.1, 3.51, 3.92, 4.42, 5.25, 6.61] |  | N[672];A[65];L[26];H[70] |  |  |  | Blood |  |
-| 2566 | b-na-pt | mmol/l | mmol/l | 514 | 415 | 82% | name+unit+values | 0 | [133, 135, 137, 138, 139, 140, 140, 141, 142] | AF[137,144] AM[137,144] | N[354];A[128] |  |  |  | Blood |  |
-| 2567 | b-sopivuuskoenäyte |  |  | 833 | 453 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2568 | b-sopnäyt |  |  | 2063 | 804 | 100% | name | 100 |  |  | N[293] |  |  |  | Blood |  |
-| 2569 | b-tnt-pt |  |  | 1523 | 1196 | 93% | name | 95.4 |  | AF[0,50] AM[0,50] | N[465];A[33];H[8] | BELOW 92% |  |  | Blood |  |
-| 2570 | b-verensopivuuskoe |  |  | 2230 | 1294 | 100% | name | 100 |  |  | N[301] |  |  |  | Blood |  |
-| 2571 | b-verensopivuuskoenäyte |  |  | 590 | 310 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 2572 | b-xkoe | form | form | 2985 | 2561 | 1% | name+unit | 100 |  |  |  |  | B -Veren sopivuuskoe |  | Blood |  |
-| 2573 | b-xkoe |  |  | 379116 | 150588 | 99% | name | 100 |  |  | N[81898] |  | B -Veren sopivuuskoe |  | Blood |  |
-| 2574 | b.parapert |  |  | 619 | 441 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2575 | gyn.notto |  |  | 1754 | 1400 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2576 | huumn.otto |  |  | 1041 | 1008 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2577 | l-nlt | % | % | 9646 | 3084 | 100% | name+unit+values | 0 | [22, 35, 44, 51, 57, 63, 69, 76, 83] | AF[41,81] AM[41,81] | N[128];A[3592] |  |  |  | Leukocyte |  |
-| 2578 | l-nst | % | % | 9164 | 2985 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 1, 1, 1, 2, 5] | AF[0,5] AM[0,5] | N[125];A[761] |  |  |  | Leukocyte |  |
-| 2579 | li-l/yksit |  |  | 1176 | 935 | 89% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
-| 2580 | nlt | % | % | 5883 | 2213 | 100% | name+unit+values | 0 | [21, 36, 45, 50.7, 55.9, 60.7, 66, 72, 80] | AF[41,81] AM[41,81] | N[7];A[1946] |  |  |  |  |  |
-| 2581 | nst | % | % | 4683 | 1713 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 2, 5] | AF[0,5] AM[0,5] | N[8];A[437] |  |  |  |  |  |
-| 2582 | näyt.käsit |  |  | 520 | 271 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2583 | näyte |  |  | 2563 | 468 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2584 | p-bilit |  |  | 2754 | 2034 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 2585 | p-k-pt | mmol/l | mmol/l | 530 | 309 | 100% | name+unit+values | 0 | [3.5, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.3, 4.4] |  | A[60] |  |  |  | Plasma |  |
-| 2586 | p-na-pt | mmol/l | mmol/l | 530 | 309 | 100% | name+unit+values | 0 | [135, 137, 138, 139, 139, 140, 141, 141, 142] |  | A[99] |  |  |  | Plasma |  |
-| 2587 | p-nest-pt |  |  | 530 | 308 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 2588 | p-nest-vt |  |  | 2207 | 936 | 100% | name | 99.09 |  |  | N[453] |  |  |  | Plasma |  |
-| 2589 | p-tnt-pt |  |  | 1476 | 1102 | 89% | name | 100 |  | AF[,50] AM[,50] |  | BELOW 97% |  |  | Plasma |  |
-| 2590 | p-varmtr | s | s | 1488 | 1152 | 93% | name+unit+values | 0 | [17, 18, 19, 19, 20, 20, 21, 22, 23] |  | N[948] |  |  |  | Plasma |  |
-| 2591 | p-varmtt | % | % | 1494 | 1154 | 93% | name+unit+values | 0 | [41, 74, 84, 92, 99, 104, 111, 119, 131] |  | N[955] |  |  |  | Plasma |  |
-| 2592 | patonäyte |  |  | 1431 | 1003 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2593 | plt | e9/l | e9/l | 3108 | 564 | 100% | name+unit+values | 0 | [172, 196, 213, 227, 243, 260, 280, 305, 350] | AF[150,360] AM[150,360] | A[412] |  |  |  |  |  |
-| 2594 | pt-biopankkinäyte |  |  | 609 | 604 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2595 | pt-fdg-pet |  |  | 2425 | 1831 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2596 | pt-fdgvpet |  |  | 735 | 432 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2597 | pt-psmapet |  |  | 509 | 411 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2598 | pt-selvit |  |  | 589 | 548 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 2599 | pt-syn |  |  | 947 | 594 | 100% | name | 100 |  |  | N[947] |  |  |  | Patient |  |
-| 2600 | s-apot |  |  | 755 | 557 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2601 | s-nt | mm | mm | 987 | 857 | 100% | name+unit+values | 0 | [1, 1.2, 1.3, 1.39, 1.42, 1.5, 1.6, 1.79, 1.9] |  |  |  |  |  | Serum |  |
-| 2602 | s-parprot |  |  | 1578 | 288 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2603 | s-prkäsit |  |  | 767 | 217 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 2604 | s-trypt | ug/l | ug/l | 3752 | 2416 | 91% | name+unit+values | 0.08 | [2.7, 3.5, 4.2, 4.9, 5.9, 7.6, 12, 18.5, 44.4] | AF[,13.5] AM[,13.5] MF[,13.5] MM[,13.5] | N[675];A[718];H[328] |  |  |  | Serum |  |
-| 2605 | sopivuuskoe,verestä |  |  | 7482 | 3351 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2606 | sy-l/yksit | % | % | 683 | 518 | 65% | name+unit+values | 0 | [5, 9, 13, 19, 26, 38, 55, 77, 90] |  | A[59] |  |  |  | Synovial fluid |  |
-| 2607 | työt |  |  | 534 | 326 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2608 | u-valvott |  |  | 1377 | 1004 | 100% | name | 100 |  |  | N[680] |  |  |  | Urine |  |
-| 2609 | valv.notto |  |  | 535 | 271 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2610 | verensopivuuskoe,verestä |  |  | 577 | 392 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2541 | -mikrx |  |  | 1664 | 908 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2542 | -mirc |  |  | 148 | 148 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 2543 | b-pakk-e |  |  | 249 | 10 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 2544 | f-pakkasl |  |  | 108 | 63 | 100% | name | 100 |  |  | N[19] |  |  |  | Feces |  |
+| 2545 | fs-pak-1 |  |  | 1304 | 1064 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 2546 | fs-pak-3 |  |  | 754 | 568 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 2547 | fs-pak-4 |  |  | 1224 | 1084 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 2548 | fs-pak-8 |  |  | 263 | 224 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 2549 | fs-pak7 |  |  | 252 | 213 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 2550 | fs-ttpak11 |  |  | 153 | 121 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 2551 | fs-ttpaka |  |  | 5425 | 4680 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 2552 | fs-ttpakmu |  |  | 138 | 124 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 2553 | li-mikrobx |  |  | 247 | 211 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 2554 | maksa-1-is | u/l | u/l | 1048 | 923 | 94% | name+unit+values | 0 | [35, 46, 53, 61, 70, 78, 89, 109, 158] | AF[,68] AM[,67] | A[547] |  |  |  |  | Isoenzymes |
+| 2555 | maksa-2-is | u/l | u/l | 1051 | 927 | 94% | name+unit+values | 0 | [4, 5, 6, 7, 9, 12, 18, 28, 56] | AF[,12] AM[,12] | A[432] |  |  |  |  | Isoenzymes |
+| 2556 | p-pakk-si |  |  | 268 | 52 | 100% | name | 100 |  |  | N[29] |  |  |  | Plasma |  |
+| 2557 | s-maksa |  |  | 108 | 91 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2558 | s-maksa-1 | u/l | u/l | 116 | 105 | 95% | name+unit+values | 0 | [30.2, 43, 51.1, 61.1, 65.3, 70.4, 79.4, 87.5, 100.3] |  | H[43] |  |  |  | Serum |  |
+| 2559 | s-maksa-2 | u/l | u/l | 111 | 100 | 90% | name+unit+values | 0 | [4, 5, 6, 6.9, 7.3, 8.1, 9.5, 13, 18.2] |  | H[21] |  |  |  | Serum |  |
+| 2560 | s-maksa1 | u/l | u/l | 172 | 162 | 95% | name+unit+values | 0 | [35, 43, 52, 58, 67, 81, 90, 101, 154] |  | A[86] |  |  |  | Serum |  |
+| 2561 | s-maksa2 | u/l | u/l | 170 | 159 | 94% | name+unit+values | 0 | [4, 5, 6, 8, 9, 11, 15, 22, 46] |  | A[64] |  |  |  | Serum |  |
+| 2562 | s-maksaab |  |  | 1129 | 712 | 100% | name | 100 |  |  | N[171] | NEG <1% |  |  | Serum |  |
+| 2563 | s-maksap |  |  | 149 | 124 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2564 | s-makspak |  |  | 778 | 587 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2565 | s-mikrobx |  |  | 358 | 307 | 100% | name | 100 |  |  | N[103] |  |  |  | Serum |  |
+| 2566 | s-pakkas |  |  | 1479 | 749 | 100% | name | 100 |  |  | N[386] |  |  |  | Serum |  |
+| 2567 | s-pakkase |  |  | 264 | 103 | 100% | name | 100 |  |  | N[82] |  |  |  | Serum |  |
+| 2568 | s-pakkask |  |  | 1070 | 147 | 100% | name | 100 |  |  | N[113] |  |  |  | Serum |  |
+| 2569 | s-pakkasl |  |  | 927 | 241 | 100% | name | 100 |  |  | N[124] |  |  |  | Serum |  |
+| 2570 | s-pakkasn |  |  | 563 | 204 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2571 | s-pakkasv |  |  | 366 | 130 | 100% | name | 100 |  |  | N[35] |  |  |  | Serum |  |
+| 2572 | s-ttpaka |  |  | 407 | 403 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 2573 | sp-pakd |  |  | 140 | 21 | 100% | name | 100 |  |  | N[71] |  |  |  | Sperm / semen |  |
+| 2574 | tupakka | u/24h | u/24h | 599 | 593 | 85% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 10] |  |  |  |  |  |  |  |
+| 2575 | tupakka |  |  | 104 | 103 | 15% | name | 100 |  |  |  |  |  |  |  |  |
+| 2576 | u-makrof | u/field | u/field | 130 | 113 | 58% | name+unit+values | 6.92 | [0, 1, 1, 1, 1, 1, 1, 1, 2] |  |  |  |  |  | Urine |  |
+| 2577 | u-makrof. | u/field | u/field | 194 | 143 | 9% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 1] |  | N[194] |  |  |  | Urine |  |
+| 2578 | u-makrof. |  |  | 1958 | 577 | 91% | name | 100 |  |  | N[1958] |  |  |  | Urine |  |
 

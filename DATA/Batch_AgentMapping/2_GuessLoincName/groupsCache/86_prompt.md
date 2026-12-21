@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,35 +158,53 @@ Here is group 86 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3957 | b-perusverenkuva+trombosyytit |  |  | 181476 | 47780 | 100% | name | 100 |  |  | N[15841] |  |  |  | Blood |  |
-| 3958 | b-perusverenkuva,leuk.erittelylaskentakoneella |  |  | 7550 | 1760 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 3959 | b-perusverenkuva,leukos.kon.eritt.,trombos.jaretikulos. |  |  | 875 | 518 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 3960 | b-perusverenkuva,leukosyyttienerittelylaskenta,koneellinen |  |  | 14549 | 5019 | 100% | name | 100 |  |  | N[24] |  |  |  | Blood |  |
-| 3961 | b-perusverenkuva,paikallisanalytiikka |  |  | 1868 | 1193 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 3962 | b-perusverenkuva,tromb+neutr |  |  | 2128 | 695 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 3963 | b-perusverenkuva,trombosyytit |  |  | 1472 | 632 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 3964 | b-perusverenkuva,trombosyytitjaeosinofiilit |  |  | 1151 | 961 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 3965 | b-perusverenkuva,trombosyytitjakonediffi |  |  | 4338 | 1256 | 100% | name | 100 |  |  | N[24] |  |  |  | Blood |  |
-| 3966 | b-perusverenkuva,trombosyytitjaneutrofiilit |  |  | 34879 | 7648 | 100% | name | 100 |  |  | N[11] |  |  |  | Blood |  |
-| 3967 | b-perusverenkuva,trombosyytitjaneutrofiilit,pvk+neut |  |  | 11874 | 3180 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
-| 3968 | b-perusverenkuvajatrombosyytit |  |  | 186864 | 52523 | 100% | name | 100 |  |  | N[3753] |  |  |  | Blood |  |
-| 3969 | b-perusverenkuvajatrombosyytit,osatutk. |  |  | 5504 | 2063 | 100% | name | 100 |  |  | N[5504] |  |  |  | Blood |  |
-| 3970 | b-perusverenkuvajatrombosyytit,osavastausleuk |  |  | 682 | 672 | 100% | name | 100 |  |  | A[13] |  |  |  | Blood |  |
-| 3971 | b-pvk+t | % | % | 16803 | 6664 | 0% | name+unit+values | 0 | [1, 1, 1, 1, 6, 12, 13, 30, 52] | AF[0,15] AM[20,45] | N[10480];A[73];L[191];H[247] |  | B -Perusverenkuva ja trombosyytit |  | Blood |  |
-| 3972 | b-pvk+t | e9/l | e9/l | 5192 | 2524 | 0% | name+unit+values | 0 | [0, 0, 0, 0, 4.4, 5.1, 5.8, 6.6, 7.9] | AF[3.4,8.2] AM[3.4,8.2] | N[2772];L[90];H[411] |  | B -Perusverenkuva ja trombosyytit |  | Blood |  |
-| 3973 | b-pvk+t | g/l | g/l | 3042 | 1097 | 0% | name+unit+values | 0 | [322, 327, 330, 333, 335, 338, 341, 344, 349] | AF[320,355] AM[320,355] | N[711];L[193];H[56] |  | B -Perusverenkuva ja trombosyytit |  | Blood |  |
-| 3974 | b-pvk+t | pg | pg | 3065 | 1108 | 0% | name+unit+values | 0 | [29, 30, 30, 31, 31, 31, 32, 32, 33.5] | AF[27,33] | N[712];L[56];H[313] |  | B -Perusverenkuva ja trombosyytit |  | Blood |  |
-| 3975 | b-pvk+t |  |  | 4812991 | 418254 | 99% | name | 100 |  | AF[20,45] AM[20,45] | N[264703];A[51574];L[16] |  | B -Perusverenkuva ja trombosyytit |  | Blood |  |
-| 3976 | b-pvk+tkd | % | % | 567 | 157 | 0% | name+unit+values | 0 | [7.1, 8.6, 10.9, 25.1, 32.1, 38, 46.4, 52, 59.5] |  | L[28] |  | B -Perusverenkuva, leukosyyttien erittelylaskenta koneella, solujakauma, trombosyytit |  | Blood |  |
-| 3977 | b-pvk+tkd |  |  | 348491 | 62318 | 100% | name+values | 99.78 | [1, 1, 1, 1, 1, 1, 1, 1, 1] |  | N[4953];A[14] |  | B -Perusverenkuva, leukosyyttien erittelylaskenta koneella, solujakauma, trombosyytit |  | Blood |  |
-| 3978 | b-pvk+tmd |  |  | 32630 | 14922 | 100% | name | 100 |  |  | N[5011] |  | B -Perusverenkuva, minidiffi, trombosyytit (erytrosyytit, Hb, leukosyytit, 2-3 leukosyyttiryhmää) |  | Blood |  |
-| 3979 | b-retikulosyytit,perusverenkuvajatrombosyytit |  |  | 1061 | 903 | 100% | name | 100 |  |  | N[77] |  |  |  | Blood |  |
-| 3980 | perusverenkuva+trombosyytit |  |  | 3721 | 1523 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3981 | perusverenkuva,trombosyytitjaneutrofiilit,verestä |  |  | 4749 | 1349 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3982 | perusverenkuvajatrombosyytit |  |  | 107781 | 18454 | 100% | name | 100 |  |  | N[5121] |  |  |  |  |  |
-| 3983 | perusverenkuvajatrombosyytit(2474b-pvk) |  |  | 702 | 575 | 100% | name | 100 |  |  | N[702] |  |  |  |  |  |
-| 3984 | perusverenkuvajatrombosyytit(b-pvk) |  |  | 2619 | 1613 | 100% | name | 100 |  |  | N[2619] |  |  |  |  |  |
-| 3985 | perusverenkuvajatrombosyytit(pvk) |  |  | 2213 | 1533 | 100% | name | 100 |  |  | N[2213] |  |  |  |  |  |
-| 3986 | perusverenkuvajatrombosyytit,verestä |  |  | 27884 | 7457 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 3987 | pieniverenkuvajatrombosyytit(k) |  |  | 3429 | 866 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3830 | amfetamiini |  |  | 127 | 74 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  |
+| 3831 | b12-vitamiini | pmol/l | pmol/l | 245 | 231 | 97% | name+unit+values | 0 | [278, 327, 385, 422, 460, 501, 574, 655, 812] | AF[145,570] AM[145,570] | N[169];A[76] |  |  |  |  |  |
+| 3832 | d-vitamiini-25-oh | nmol/l | nmol/l | 3477 | 2710 | 98% | name+unit+values | 0 | [49, 58, 65, 72, 79, 85, 93, 103, 119] | AF[50,] AM[50,] | N[467];A[394] |  |  |  |  |  |
+| 3833 | d-vitamiini-25-oh,d3-jad2-muodot | nmol/l | nmol/l | 219 | 200 | 100% | name+unit+values | 0 | [48, 56, 62, 69, 74, 79, 84, 90, 107] | AF[50,] | N[194];A[25] |  |  |  |  |  |
+| 3834 | d-vitamiini-25-oh,plasmasta | nmol/l | nmol/l | 694 | 485 | 100% | name+unit+values | 0 | [45, 53, 59, 65, 70, 76, 82, 92, 105] |  | N[592];A[102] |  |  |  |  |  |
+| 3835 | fb-b1-vit | nmol/l | nmol/l | 3260 | 2578 | 72% | name+unit+values | 0.06 | [94, 106, 115, 125, 132, 141, 150, 165, 186] | AF[60,230] AM[60,230] MF[60,230] MM[60,230] | N[764];A[118];L[9];H[26] |  | B1-vitamiini |  | Fasting blood; Foreign body / implant | Vitamin |
+| 3836 | fb-b1-vit | ug/l | ug/l | 862 | 721 | 19% | name+unit+values | 0 | [44, 50, 54, 57, 59, 63, 67, 74, 82] | AF[28,85] AM[28,85] | N[221];A[52];H[10] |  | B1-vitamiini |  | Fasting blood; Foreign body / implant | Vitamin |
+| 3837 | fb-b1-vit |  |  | 397 | 353 | 9% | name+values | 47.1 | [50, 65, 85, 101, 113, 129, 143, 155, 174] | AF[60,230] AM[60,230] | N[41];H[6] |  | B1-vitamiini |  | Fasting blood; Foreign body / implant | Vitamin |
+| 3838 | fb-b1-vitamiini | nmol/l | nmol/l | 138 | 121 | 67% | name+unit+values | 0 | [99, 113, 122, 127, 134, 141, 148, 157, 176] | AF[60,230] | N[37] |  |  |  | Fasting blood; Foreign body / implant |  |
+| 3839 | fb-b6-vit | nmol/l | nmol/l | 832 | 640 | 76% | name+unit+values | 0 | [66, 80, 91, 101, 112, 126, 144, 170, 233] | AF[35,110] AM[35,110] | N[9];A[258];H[76] |  |  | B6-vitamiini | Fasting blood; Foreign body / implant | Vitamin |
+| 3840 | fb-b6-vit |  |  | 264 | 226 | 24% | name+values | 11.74 | [69, 83, 92, 106, 118, 135, 170, 207, 350] | AF[35,110] AM[35,110] | N[14];A[90];H[10] | ABOVE 5% |  | B6-vitamiini | Fasting blood; Foreign body / implant | Vitamin |
+| 3841 | fb-b6-vitamiini | nmol/l | nmol/l | 155 | 125 | 90% | name+unit+values | 0 | [72, 83, 96, 106, 120, 127, 150, 195, 321] | AF[51,183] | N[102];A[29];H[9] |  |  |  | Fasting blood; Foreign body / implant |  |
+| 3842 | fe-b2-vit | ug/l | ug/l | 144 | 127 | 100% | name+unit+values | 0 | [158, 169, 175, 182, 186, 199, 204, 213, 230] | AF[136,370] AM[136,370] |  |  | fE-B2-vitamiini |  | Fasting erythrocyte | Vitamin |
+| 3843 | fp-a-vit | umol/l | umol/l | 548 | 272 | 91% | name+unit+values | 0 | [0.9, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.6] |  | N[23];A[92] |  | fP-A-vitamiini |  | Fasting plasma | Vitamin |
+| 3844 | fp-b6-vit | nmol/l | nmol/l | 829 | 684 | 61% | name+unit+values | 0.72 | [28, 39, 50, 60, 77, 96, 130, 178, 347] | AF[20,120] AM[20,120] | N[223];A[135];L[13];H[117] |  | fP-B6-vitamiini |  | Fasting plasma | Vitamin |
+| 3845 | fp-b6-vit |  |  | 539 | 416 | 39% | name+values | 16.51 | [53, 73, 89, 100, 111, 128, 149, 195, 342] | AF[20,120] | N[281];A[91];L[27];H[64] | ABOVE 2%, BELOW 4% | fP-B6-vitamiini |  | Fasting plasma | Vitamin |
+| 3846 | fp-c-vit |  |  | 132 | 67 | 100% | name | 71.97 |  |  |  | BELOW 67% | fP-C-vitamiini |  | Fasting plasma | Vitamin |
+| 3847 | fp-e-vit | umol/l | umol/l | 236 | 122 | 90% | name+unit+values | 0 | [16.8, 19.6, 20.7, 22.5, 23.6, 25.3, 27.9, 30.9, 35.6] |  | A[15] |  |  | E-Vitamiini | Fasting plasma | Vitamin |
+| 3848 | fs-a-vit | umol/l | umol/l | 4959 | 2424 | 96% | name+unit+values | 0.06 | [1, 1.2, 1.4, 1.6, 1.76, 1.9, 2.17, 2.4, 2.9] | AF[0.7,4.2] AM[0.7,4.2] | N[2142];A[342];L[49];H[112] |  | fS-A-vitamiini |  | Fasting serum | Vitamin |
+| 3849 | fs-a-vit |  |  | 215 | 175 | 4% | name+values | 9.77 | [1, 1.3, 1.5, 1.6, 1.8, 2, 2, 2.3, 2.9] | AF[0.7,4.2] AM[0.7,4.2] | N[10];A[17] |  | fS-A-vitamiini |  | Fasting serum | Vitamin |
+| 3850 | fs-b12-vit | pmol/l | pmol/l | 159 | 143 | 100% | name+unit+values | 0 | [219, 270, 317, 351, 378, 408, 477, 565, 684] |  | A[18] |  |  | B12-vitamiini; B-12-Vitamiini | Fasting serum | Vitamin |
+| 3851 | fs-e-vit | umol/l | umol/l | 4694 | 2299 | 98% | name+unit+values | 0.06 | [15, 19, 22, 24, 26, 28.79, 31, 34, 40] | AF[12,37] AM[12,37] | N[1561];A[884];L[39];H[367] |  | fS-E-Vitamiini |  | Fasting serum | Vitamin |
+| 3852 | fs-e-vit |  |  | 103 | 70 | 2% | name | 29.13 |  | AF[12,37] AM[12,37] | A[27] |  | fS-E-Vitamiini |  | Fasting serum | Vitamin |
+| 3853 | metamfetamiini |  |  | 116 | 53 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 3854 | p-b-12-vitamiini | pmol/l | pmol/l | 594 | 561 | 100% | name+unit+values | 0 | [230, 277, 339, 381, 445, 516, 587, 697, 968] | AF[145,570] AM[145,570] | N[389];L[10];H[195] |  |  |  | Plasma |  |
+| 3855 | p-b12-vit | pmol/l | pmol/l | 46783 | 30755 | 98% | name+unit+values | 0 | [205, 256, 296, 337, 379, 428, 490, 577, 744] | AF[145,570] AM[145,570] MF[145,570] MM[145,570] | N[7319];A[8604];L[179];H[2197];HH[450] |  | P -B-12-Vitamiini |  | Plasma | Vitamin |
+| 3856 | p-b12-vit |  |  | 1135 | 1012 | 2% | name | 100 |  | AF[145,570] AM[145,570] | N[23];A[619];L[8];H[12];HH[25] | ABOVE 53%, BELOW 5% | P -B-12-Vitamiini |  | Plasma | Vitamin |
+| 3857 | p-d-25 | nmol/l | nmol/l | 110291 | 59484 | 99% | name+unit+values | 0 | [48, 58, 65, 72, 79, 86, 94, 105, 122] | AF[50,] AM[50,] MF[50,] MM[50,] | N[18855];A[9963];L[1018];H[1889] |  | P -D-vitamiini-25-OH |  | Plasma |  |
+| 3858 | p-d-25 |  |  | 1219 | 1140 | 1% | name | 100 |  | AF[50,12] AM[50,12] | N[24];A[85];H[8] | BELOW 9% | P -D-vitamiini-25-OH |  | Plasma |  |
+| 3859 | p-d-vitamiini-25-oh | nmol/l | nmol/l | 1647 | 1524 | 100% | name+unit+values | 0.06 | [51, 59, 66, 71, 77, 84, 91, 100, 114] | AF[50,] AM[50,] | N[1177];A[150] |  |  |  | Plasma |  |
+| 3860 | pt-v |  |  | 910 | 909 | 100% | name | 100 |  |  |  |  |  | Vanadiini | Patient | Free or unconjugated |
+| 3861 | s-alaniini | mmol/l | mmol/l | 267 | 245 | 100% | name+unit+values | 0 | [0.279, 0.309, 0.331, 0.345, 0.365, 0.387, 0.412, 0.454, 0.496] | AF[0.2,0.58] AM[0.2,0.58] | N[261] |  |  |  | Serum |  |
+| 3862 | s-ami | mg/l | mg/l | 323 | 87 | 50% | name+unit+values | 0 | [1.3, 1.5, 1.7, 2.3, 2.9, 3.7, 5.6, 8, 14.8] |  | N[50] |  | S -Amikasiini |  | Serum |  |
+| 3863 | s-ami |  |  | 326 | 56 | 50% | name | 100 |  |  | N[49] |  | S -Amikasiini |  | Serum |  |
+| 3864 | s-b12-vit | pmol/l | pmol/l | 101930 | 59920 | 97% | name+unit+values | 0.07 | [231, 281, 322, 362, 406, 456, 520, 611, 782] | AF[145,570] AM[145,570] MF[140,652] MM[138,652] | N[19733];A[16489];AA[30];L[353];H[6530] |  | S -B12-vitamiini |  | Serum | Vitamin |
+| 3865 | s-b12-vit |  |  | 3375 | 2962 | 3% | name | 100 |  | AF[145,652] AM[145,652] | N[61];A[772];L[169];H[92] | ABOVE 23%, BELOW 8% | S -B12-vitamiini |  | Serum | Vitamin |
+| 3866 | s-b12-vitamiini | pmol/l | pmol/l | 1030 | 946 | 96% | name+unit+values | 0.39 | [231, 289, 329, 371, 424, 490, 565, 681, 862] | AF[180,700] AM[145,570] | N[115];A[291];H[20] |  |  |  | Serum |  |
+| 3867 | s-b6-vit | nmol/l | nmol/l | 623 | 550 | 95% | name+unit+values | 0 | [39, 61, 76, 88, 102, 119, 148, 202, 338] | AF[51,183] AM[51,183] | N[86];A[190];H[39] |  | S -B6-vitamiini |  | Serum | Vitamin |
+| 3868 | s-d-1,25 | pmol/l | pmol/l | 5788 | 4851 | 87% | name+unit+values | 0.03 | [55, 72, 86, 96, 107, 118, 130, 146, 170] | AF[48,190] AM[48,190] MF[48,190] MM[48,190] | N[1703];A[500];L[93];H[75] |  | S -D-vitamiini-1,25-OH |  | Serum |  |
+| 3869 | s-d-1,25 |  |  | 846 | 751 | 13% | name+values | 14.3 | [54, 70, 82, 94, 103, 114, 125, 142, 168] | AF[48,190] AM[48,190] | N[46];A[106];L[15] | BELOW 3% | S -D-vitamiini-1,25-OH |  | Serum |  |
+| 3870 | s-d-25 | nmol/l | nmol/l | 441144 | 183517 | 99% | name+unit+values | 0.01 | [47, 56, 63, 70, 76, 83, 90, 101, 117] | AF[50,] AM[50,] MF[50,] MM[50,] | N[156653];A[27932];L[32700];H[906] |  | S -D-vitamiini-25-OH |  | Serum |  |
+| 3871 | s-d-25 |  |  | 5601 | 4920 | 1% | name | 100 |  | AF[50,] AM[50,] MF[50,] MM[50,] | N[98];A[408];L[105] | ABOVE <1%, BELOW 4% | S -D-vitamiini-25-OH |  | Serum |  |
+| 3872 | s-d-vitamiini-25-oh | nmol/l | nmol/l | 10069 | 6741 | 99% | name+unit+values | 0.02 | [49, 59, 67, 73, 79, 85, 93, 103, 120] | AF[50,] AM[50,] MF[50,] MM[50,] | N[2204];A[897];L[159] |  |  |  | Serum |  |
+| 3873 | s-d-vitamiini-oh | nmol/l | nmol/l | 337 | 317 | 100% | name+unit+values | 0 | [43, 56, 64, 72, 78, 88, 94, 103, 126] |  | N[286];L[51] |  |  |  | Serum |  |
+| 3874 | s-d2-25 | nmol/l | nmol/l | 143 | 104 | 23% | name+unit+values | 0 | [10, 11, 12, 14, 16, 18, 21, 26, 34] |  | N[34] |  | S -D2-vitamiini-25-OH |  | Serum |  |
+| 3875 | s-d2-25 |  |  | 478 | 342 | 77% | name | 100 |  |  | N[136] | BELOW 77% | S -D2-vitamiini-25-OH |  | Serum |  |
+| 3876 | s-d3-25 | nmol/l | nmol/l | 2314 | 1510 | 93% | name+unit+values | 0 | [41, 52, 59, 66, 72, 78, 85, 93, 108] |  | N[494] |  | S -D3-vitamiini-25-OH |  | Serum |  |
+| 3877 | s-d3-25 |  |  | 184 | 167 | 7% | name+values | 53.26 | [44, 51, 58, 64, 70, 76, 85, 91, 101] | AF[20,100] AM[20,100] |  |  | S -D3-vitamiini-25-OH |  | Serum |  |
+| 3878 | s-valiini | mmol/l | mmol/l | 267 | 245 | 100% | name+unit+values | 0 | [0.189, 0.204, 0.214, 0.224, 0.233, 0.245, 0.254, 0.278, 0.31] | AF[0.13,0.31] AM[0.13,0.31] | N[245];H[22] |  |  |  | Serum |  |
 

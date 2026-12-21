@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,58 +158,61 @@ Here is group 9 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 291 | -agglut |  |  | 1534 | 1124 | 100% | name | 100 |  |  | N[693] |  |  |  |  |  |
-| 292 | 0hp-gluk | mmol/l | mmol/l | 837 | 614 | 100% | name+unit+values | 0 | [5.3, 5.7, 5.8, 6, 6.2, 6.3, 6.5, 6.7, 7.1] |  | N[793] |  |  |  |  |  |
-| 293 | 0mgluk | mmol/l | mmol/l | 2715 | 1831 | 96% | name+unit+values | 0 | [4.5, 4.7, 4.8, 5, 5.1, 5.3, 5.5, 5.9, 6.3] |  | N[556] |  |  |  |  |  |
-| 294 | 120mgluk | mmol/l | mmol/l | 1309 | 816 | 98% | name+unit+values | 0 | [4.8, 5.3, 5.7, 6.1, 6.5, 6.8, 7.3, 7.8, 8.8] |  | N[595] |  |  |  |  |  |
-| 295 | 120mp-gluk | mmol/l | mmol/l | 508 | 397 | 100% | name+unit+values | 0 | [5, 5.8, 6.3, 6.9, 7.5, 8.4, 9.2, 10.5, 12] |  | N[508] |  |  |  |  |  |
-| 296 | 2hgluk | mmol/l | mmol/l | 1465 | 1090 | 93% | name+unit+values | 0 | [4.6, 5.4, 5.9, 6.4, 6.9, 7.6, 8.5, 9.6, 11.4] |  | N[15] |  |  |  |  |  |
-| 297 | 60mgluk | mmol/l | mmol/l | 1173 | 708 | 98% | name+unit+values | 0 | [5.5, 6.2, 6.8, 7.2, 7.6, 8.1, 8.6, 9.3, 10.2] |  | N[526] |  |  |  |  |  |
-| 298 | alfa1-glob | g/l | g/l | 2875 | 728 | 90% | name+unit+values | 0 | [1.3, 1.4, 1.5, 1.6, 1.8, 1.9, 2.2, 2.7, 3.1] | AF[1,2] AM[1,2] | N[29];A[516] |  |  |  |  |  |
-| 299 | alfa2-glob | g/l | g/l | 2875 | 727 | 90% | name+unit+values | 0 | [5.5, 6, 6.3, 6.6, 6.9, 7.2, 7.6, 8.1, 8.8] | AF[5,7] AM[5,7] | N[18];A[1194] |  |  |  |  |  |
-| 300 | ap-gluk | mmol/l | mmol/l | 1509 | 778 | 93% | name+unit+values | 0 | [5.1, 5.6, 6, 6.3, 6.8, 7.5, 8.4, 10, 12.6] |  | A[118] |  |  | Glukoosi; -Glukoosi |  |  |
-| 301 | beta1-glob | g/l | g/l | 2866 | 719 | 90% | name+unit+values | 0 | [3.4, 3.7, 3.8, 4, 4.2, 4.3, 4.5, 4.8, 5.1] | AF[4,6] AM[4,6] | N[26];A[912] |  |  |  |  |  |
-| 302 | beta2-glob | g/l | g/l | 2874 | 727 | 90% | name+unit+values | 0 | [1.7, 1.9, 2, 2.1, 2.3, 2.5, 2.7, 3.1, 3.8] | AF[1,3] AM[1,3] | N[28];A[479] |  |  |  |  |  |
-| 303 | cfp-glucos | mmol/l | mmol/l | 1305 | 616 | 98% | name+unit+values | 0 | [5.8, 6.2, 6.6, 6.9, 7.2, 7.6, 8, 8.7, 9.7] | AF[0,6] AM[0,6] | N[191];A[1114] |  |  |  |  |  |
-| 304 | cp-glucos | mmol/l | mmol/l | 3565 | 651 | 82% | name+unit+values | 0 | [5.9, 6.5, 7.2, 7.8, 8.5, 9.3, 10.4, 11.6, 13.4] |  | N[3565] |  |  |  |  |  |
-| 305 | cp-glucos |  |  | 793 | 397 | 18% | name | 100 |  |  | N[793] |  |  |  |  |  |
-| 306 | cp-gluk | mmol/l | mmol/l | 5060 | 536 | 98% | name+unit+values | 0.02 | [5.6, 6.6, 7.8, 9, 10.4, 12.2, 14.1, 16.2, 19.2] | AF[4,6] AM[4,6] | A[2296];H[309] |  |  | Glukoosi; -Glukoosi |  |  |
-| 307 | cp-gluk-hy | mmol/l | mmol/l | 16015 | 1019 | 100% | name+unit+values | 0.04 | [5.3, 6.5, 7.5, 8.5, 9.5, 10.5, 11.8, 13.3, 15.6] | AF[4,11] AM[4,11] MF[4,11] | A[6053] |  |  |  |  |  |
-| 308 | cp-gluk-lb | mmol/l | mmol/l | 10492 | 591 | 97% | name+unit+values | 0 | [5, 5.6, 6.2, 6.8, 7.4, 8.4, 9.7, 11.3, 14] | AF[4,11] AM[4,11] | A[2375] |  |  |  |  |  |
-| 309 | cp-gluk-po | mmol/l | mmol/l | 2528 | 172 | 100% | name+unit+values | 0 | [4.7, 5.9, 7, 8.2, 9.3, 10.7, 12.2, 14.5, 18.1] | AF[4,11] AM[4,11] | A[1074] |  |  |  |  |  |
-| 310 | gamma-glob | g/l | g/l | 2898 | 745 | 90% | name+unit+values | 0 | [2.5, 3.5, 4.8, 6.3, 7.6, 8.9, 10.5, 13, 17.9] | AF[5,11] AM[5,11] | N[29];A[1732] |  |  |  |  |  |
-| 311 | mb-gluk | mmol/l | mmol/l | 2504 | 51 | 96% | name+unit | 0 |  |  |  |  |  | Glukoosi; -Glukoosi |  |  |
-| 312 | oma-fp-glu |  |  | 538 | 228 | 100% | name+values | 0.37 | [5.2, 5.6, 5.8, 6, 6.2, 6.5, 6.9, 7.3, 8.2] |  |  |  |  |  |  |  |
-| 313 | oma-fp-gluk |  |  | 1667 | 427 | 100% | name+values | 0.42 | [5.1, 5.4, 5.7, 6, 6.3, 6.6, 7, 7.7, 8.9] |  |  |  |  |  |  |  |
-| 314 | oma-gluk | mmol/l | mmol/l | 18900 | 3038 | 98% | name+unit+values | 0 | [5.4, 6.1, 6.8, 7.5, 8.3, 9.3, 10.5, 12, 14.6] |  |  |  |  | Glukoosi; -Glukoosi |  |  |
-| 315 | oma-p-gluk |  |  | 6012 | 1556 | 100% | name+values | 21.32 | [5.4, 5.9, 6.4, 7.1, 7.7, 8.6, 9.6, 11.1, 13.2] |  |  |  |  |  |  |  |
-| 316 | p-omagluk | mmol/l | mmol/l | 1464 | 1043 | 11% | name+unit+values | 0 | [5.5, 6, 6.4, 6.8, 7.3, 7.8, 8.5, 9.5, 12] |  |  |  |  |  | Plasma |  |
-| 317 | p-omagluk |  |  | 11398 | 4352 | 89% | name | 100 |  |  |  |  |  |  | Plasma |  |
-| 318 | pt-ekg,tk |  |  | 1990 | 1324 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 319 | pt-ekg-12 |  |  | 497331 | 161117 | 100% | name+values | 99.6 | [0, 0, 0, 0, 0, 0, 1, 1, 1] |  | N[25968] |  |  |  | Patient |  |
-| 320 | pt-ekg-15 |  |  | 2021 | 1595 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 321 | pt-ekg-24a |  |  | 1020 | 923 | 100% | name | 100 |  |  | N[8] |  |  |  | Patient |  |
-| 322 | pt-ekg-24h |  |  | 2419 | 2278 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 323 | pt-ekg-6tk |  |  | 2466 | 646 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 324 | pt-ekg-atk |  |  | 112629 | 37352 | 100% | name | 100 |  |  | N[25244] |  |  |  | Patient |  |
-| 325 | pt-ekg-mon |  |  | 4596 | 2248 | 100% | name | 100 |  |  | N[4590] |  |  |  | Patient |  |
-| 326 | pt-ekg-oma |  |  | 91525 | 29994 | 100% | name+values | 99.93 | [0, 0, 0, 0, 0, 0, 1, 1, 1] |  | N[1301] |  |  |  | Patient |  |
-| 327 | pt-ekg-os |  |  | 1784 | 1165 | 100% | name | 96.19 |  |  |  |  |  |  | Patient |  |
-| 328 | pt-ekg-pa |  |  | 9285 | 7750 | 100% | name | 100 |  |  | N[169] |  |  |  | Patient | Long-term / prolonged |
-| 329 | pt-ekg-te |  |  | 549 | 305 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 330 | pt-ekg-tk |  |  | 3004 | 2064 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 331 | pt-ekg/päi |  |  | 1564 | 991 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 332 | pt-ekg/päiv |  |  | 753 | 587 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 333 | pt-ekg12os |  |  | 2657 | 1177 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 334 | pt-ekg15 |  |  | 1636 | 1172 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 335 | pt-ekghoi |  |  | 14150 | 4665 | 100% | name | 100 |  |  | N[89] |  |  |  | Patient |  |
-| 336 | pt-ekgkons |  |  | 1232 | 1013 | 100% | name | 100 |  |  | N[24] |  |  |  | Patient |  |
-| 337 | s-a1glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [1.4, 1.6, 1.7, 1.9, 2.2, 2.5, 2.7, 3, 3.5] |  | A[83] |  |  |  | Serum |  |
-| 338 | s-a2glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [5.6, 6, 6.4, 6.7, 7.1, 7.5, 7.8, 8.3, 9.2] |  | A[71] |  |  |  | Serum |  |
-| 339 | s-b1glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [3.4, 3.7, 3.9, 4.2, 4.4, 4.6, 4.8, 5.1, 5.6] |  | A[138] |  |  |  | Serum |  |
-| 340 | s-b2glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [1.9, 2.1, 2.4, 2.7, 2.9, 3.1, 3.5, 4.1, 5.1] |  | A[149] |  |  |  | Serum |  |
-| 341 | s-gglobul | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [3.6, 5.2, 6.5, 7.5, 8.4, 9.3, 10.5, 12.3, 16.2] |  | A[407] |  |  |  | Serum |  |
-| 342 | vp-gluk | mmol/l | mmol/l | 10892 | 4604 | 98% | name+unit+values | 0 | [5.3, 5.8, 6.2, 6.6, 7.1, 7.8, 8.7, 10.2, 12.9] | AF[3,10] AM[3,10] MF[3,10] MM[3,10] | A[2282] |  |  | Glukoosi; -Glukoosi |  |  |
-| 343 | vp-gluk-0h | mmol/l | mmol/l | 715 | 574 | 62% | name+unit+values | 0 | [4.7, 4.9, 5.3, 5.6, 5.9, 6.1, 6.4, 6.8, 7.2] |  | N[574] |  |  |  |  |  |
-| 344 | vp-gluk-2h | mmol/l | mmol/l | 710 | 569 | 62% | name+unit+values | 0 | [5, 5.6, 6, 6.6, 7.2, 8, 8.7, 10.1, 12.5] |  | N[574] |  |  |  |  |  |
+| 383 | u-kemse-o |  |  | 535 | 289 | 100% | name | 100 |  |  |  | POS 14%, NEG 9% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 384 | u-kemseu |  |  | 15299 | 4663 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 385 | u-kemseu,eryt |  |  | 294 | 151 | 100% | name | 100 |  | AF[5,7] AM[5,7] |  | POS 22%, NEG 9% |  |  | Urine |  |
+| 386 | u-kemseu,gluk |  |  | 298 | 154 | 100% | name | 100 |  |  |  | POS 5%, NEG 11% |  |  | Urine |  |
+| 387 | u-kemseu,ket |  |  | 263 | 125 | 100% | name | 100 |  |  |  | POS 6% |  |  | Urine |  |
+| 388 | u-kemseu,leuk |  |  | 291 | 151 | 100% | name | 100 |  |  |  | POS 29%, NEG 9% |  |  | Urine |  |
+| 389 | u-kemseu,nit |  |  | 260 | 124 | 100% | name | 100 |  |  |  | POS 9% |  |  | Urine |  |
+| 390 | u-kemseu,op |  |  | 262 | 124 | 100% | name+values | 11.07 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025] |  |  |  |  |  | Urine |  |
+| 391 | u-kemseu,ph |  |  | 295 | 151 | 100% | name+values | 4.07 | [5, 5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
+| 392 | u-kemseu,prot |  |  | 261 | 124 | 100% | name | 100 |  |  |  | POS 8% |  |  | Urine |  |
+| 393 | u-kemseul, |  |  | 257 | 216 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 394 | u-kemseul,bil |  |  | 415 | 186 | 100% | name | 100 |  |  |  | POS 4% |  |  | Urine |  |
+| 395 | u-kemseul,bld |  |  | 3949 | 1209 | 100% | name | 99.34 |  |  |  | POS 28%, NEG 71% |  |  | Urine |  |
+| 396 | u-kemseul,eryt |  |  | 6369 | 2187 | 100% | name+values | 82.68 | [1, 1, 1, 1, 2, 2, 2, 3, 3] | AF[5,7] AM[5,7] |  | POS 21%, NEG 49% |  |  | Urine |  |
+| 397 | u-kemseul,glu |  |  | 3993 | 1216 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  | Urine |  |
+| 398 | u-kemseul,gluk |  |  | 11618 | 4763 | 100% | name+values | 97.75 | [1, 1, 2, 3, 3, 3, 3, 3, 4] |  | N[3256] | POS 3%, NEG 35% |  |  | Urine |  |
+| 399 | u-kemseul,ket |  |  | 4814 | 1595 | 100% | name | 99.83 |  |  |  | POS 5%, NEG 79% |  |  | Urine |  |
+| 400 | u-kemseul,keto |  |  | 1299 | 825 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 401 | u-kemseul,leu |  |  | 3936 | 1208 | 100% | name | 99.19 |  |  |  | POS 27%, NEG 72% |  |  | Urine |  |
+| 402 | u-kemseul,leuk |  |  | 6355 | 2186 | 100% | name+values | 78.73 | [1, 1, 2, 2, 2, 3, 3, 3, 4] |  |  | POS 26%, NEG 46% |  |  | Urine |  |
+| 403 | u-kemseul,nit |  |  | 4375 | 1405 | 100% | name | 100 |  |  |  | POS 11%, NEG 81% |  |  | Urine |  |
+| 404 | u-kemseul,nitr |  |  | 5947 | 1991 | 100% | name | 100 |  |  |  | POS 7%, NEG 65% |  |  | Urine |  |
+| 405 | u-kemseul,omin.p |  |  | 4066 | 962 | 100% | name+values | 15.27 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.02, 1.025] |  |  | ABOVE 4%, BELOW 2% |  |  | Urine |  |
+| 406 | u-kemseul,op |  |  | 392 | 187 | 100% | name+values | 11.99 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  | Urine |  |
+| 407 | u-kemseul,ph |  |  | 9754 | 3191 | 100% | name+values | 15.59 | [5.5, 5.5, 6, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
+| 408 | u-kemseul,pro |  |  | 3972 | 1211 | 100% | name | 99.67 |  |  |  | POS 6%, NEG 94% |  |  | Urine |  |
+| 409 | u-kemseul,prot |  |  | 6363 | 2188 | 100% | name+values | 89.56 | [1, 1, 1, 1, 1, 2, 2, 2, 2] |  |  | POS 12%, NEG 56% |  |  | Urine |  |
+| 410 | u-kemseul,u-alb-o |  |  | 185 | 85 | 100% | name | 72.43 |  |  |  | NEG 72% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 411 | u-kemseul,u-eryt |  |  | 184 | 69 | 100% | name | 83.7 |  |  |  | POS 16%, NEG 75% |  |  | Urine |  |
+| 412 | u-kemseul,u-gluk |  |  | 184 | 69 | 100% | name | 89.67 |  |  |  | NEG 89% |  |  | Urine |  |
+| 413 | u-kemseul,u-gluk-o |  |  | 1845 | 539 | 100% | name | 92.68 |  |  |  | POS 7%, NEG 91% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 414 | u-kemseul,u-hb-o |  |  | 1652 | 454 | 100% | name+values | 85.23 | [1, 1, 1, 2, 2, 2, 2, 2, 3] |  |  | POS 17%, NEG 68% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 415 | u-kemseul,u-keto |  |  | 184 | 69 | 100% | name | 94.57 |  |  |  | NEG 94% |  |  | Urine |  |
+| 416 | u-kemseul,u-keto-o |  |  | 1842 | 539 | 100% | name | 96.53 |  |  |  | POS 4%, NEG 95% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 417 | u-kemseul,u-leuc |  |  | 184 | 69 | 100% | name | 84.78 |  |  |  | NEG 84% |  |  | Urine |  |
+| 418 | u-kemseul,u-leuk-o |  |  | 1817 | 539 | 100% | name+values | 77.49 | [1, 1, 2, 2, 2, 3, 3, 3, 4] |  |  | POS 25%, NEG 74% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 419 | u-kemseul,u-nitr |  |  | 184 | 69 | 100% | name | 100 |  |  |  | NEG 91% |  |  | Urine |  |
+| 420 | u-kemseul,u-nitr-o |  |  | 1822 | 539 | 100% | name | 100 |  |  |  | POS 12%, NEG 87% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 421 | u-kemseul,u-ph |  |  | 2019 | 605 | 100% | name+values | 0.74 | [5.5, 6, 6.5, 6.5, 7, 7, 7, 7, 7.5] |  |  |  |  |  | Urine |  |
+| 422 | u-kemseul,u-prot |  |  | 184 | 69 | 100% | name | 83.7 |  |  |  | POS 16%, NEG 78% |  |  | Urine |  |
+| 423 | u-kemseul,u-prot-o |  |  | 1642 | 454 | 100% | name+values | 88.12 | [1, 1, 1, 1, 1, 2, 2, 2, 3] |  |  | POS 13%, NEG 79% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 424 | u-kemseul,u-sg |  |  | 184 | 69 | 100% | name+values | 8.7 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.02, 1.025] |  |  |  |  |  | Urine |  |
+| 425 | u-kemseul,u-suhti |  |  | 1659 | 458 | 100% | name+values | 11.15 | [1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.02, 1.025, 1.025] |  |  | ABOVE <1% |  |  | Urine |  |
+| 426 | u-kemseul,u-suhtih |  |  | 176 | 77 | 100% | name+values | 4.55 | [1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.02, 1.025, 1.025] | AF[1.01,1.04] AM[1.01,1.04] | N[169];L[7] |  |  |  | Urine |  |
+| 427 | u-kemseul,u-veri-o |  |  | 181 | 81 | 100% | name | 76.24 |  |  |  | POS 25%, NEG 75% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 428 | u-kemseul,urobil |  |  | 415 | 186 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 429 | u-kemseula |  |  | 124 | 82 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 430 | u-kemseula,u-alb-o |  |  | 327 | 112 | 100% | name | 85.02 |  |  |  | POS 15%, NEG 85% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 431 | u-kemseula,u-gluk-o |  |  | 327 | 112 | 100% | name | 89.91 |  |  |  | POS 10%, NEG 90% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 432 | u-kemseula,u-keto-o |  |  | 328 | 112 | 100% | name | 95.43 |  |  |  | POS 5%, NEG 95% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 433 | u-kemseula,u-leuk-o |  |  | 326 | 112 | 100% | name | 73.93 |  |  |  | NEG 73% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 434 | u-kemseula,u-nitr-o |  |  | 326 | 112 | 100% | name | 100 |  |  |  | POS 12%, NEG 88% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 435 | u-kemseula,u-ph |  |  | 328 | 112 | 100% | name+values | 0.61 | [5.5, 5.5, 5.5, 6, 6.5, 7, 7, 7, 7.5] |  |  |  |  |  | Urine |  |
+| 436 | u-kemseula,u-suhtih |  |  | 328 | 112 | 100% | name+values | 5.49 | [1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025, 1.03] | AF[1.01,1.04] AM[1.01,1.04] | N[320] | ABOVE 5% |  |  | Urine |  |
+| 437 | u-kemseula,u-veri-o |  |  | 328 | 112 | 100% | name | 71.04 |  |  |  | POS 31%, NEG 69% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 438 | u-kemseulosatut |  |  | 343 | 297 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 439 | u-kemseup |  |  | 5481 | 4170 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
 

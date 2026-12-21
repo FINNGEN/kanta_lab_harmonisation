@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "row_id": 11440,
+      "omop_concept_id": "3003311",
+      "omop_concept_name": "Nucleated erythrocytes/Leukocytes [Ratio] in Blood by Manual count",
+      "reasoning": "Nucleated erythrocytes/Leukocytes bcs erytrosyytit,normoblastit and unit u/100l (per 100 leukocytes) ; [Ratio] bcs u/100l and deciles 1 to 9 ; in Blood bcs b- prefix ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11441,
+      "omop_concept_id": "3023643",
+      "omop_concept_name": "Blasts/Leukocytes in Blood by Manual count",
+      "reasoning": "Blasts/Leukocytes bcs l-blastit and unit % with deciles 0 to 17 ; in Blood bcs Finnish L- leukocyte differential convention (no other fluid named) ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11442,
+      "omop_concept_id": "3009797",
+      "omop_concept_name": "Basophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Basophils/Leukocytes bcs l-leukosyytit,basofiiliset and unit % with ref range [,1] and deciles 0 to 2 ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11443,
+      "omop_concept_id": "3015956",
+      "omop_concept_name": "Eosinophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Eosinophils/Leukocytes bcs l-leukosyytit,eosinofiiliset and unit % with ref range [1,6] and deciles 0 to 5 ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11444,
+      "omop_concept_id": "3038058",
+      "omop_concept_name": "Lymphocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Lymphocytes/Leukocytes bcs l-lymfosyytit and unit % with ref range [18,52] and deciles 9 to 69 ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11445,
+      "omop_concept_id": "3000666",
+      "omop_concept_name": "Metamyelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Metamyelocytes/Leukocytes bcs l-metamyelosyytit and unit % with deciles 0 to 4 ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11446,
+      "omop_concept_id": "3022407",
+      "omop_concept_name": "Monocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Monocytes/Leukocytes bcs l-monosyytit and unit % with ref range [4,12] and deciles 2 to 16 ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11447,
+      "omop_concept_id": "3018229",
+      "omop_concept_name": "Myelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Myelocytes/Leukocytes bcs l-myelosyytit and unit % with deciles 1 to 4 ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11448,
+      "omop_concept_id": "3027368",
+      "omop_concept_name": "Neutrophils/Leukocytes in Blood by Manual count",
+      "reasoning": "Neutrophils/Leukocytes bcs l-neutrofiilit and unit % with ref range [35,72] and deciles 20 to 80 ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11449,
+      "omop_concept_id": "3011587",
+      "omop_concept_name": "Promyelocytes/Leukocytes in Blood by Manual count",
+      "reasoning": "Promyelocytes/Leukocytes bcs l-promyelosyytit and unit % with deciles 0 to 2 ; in Blood bcs Finnish L- leukocyte differential convention ; by Manual count bcs mikroskopointi",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 10 rows in group 265 mapped cleanly with high certainty to in-target LOINC manual leukocyte differential concepts in Blood. Every row explicitly specified `mikroskopointi` (manual microscopy), had `name+unit+values` evidence, and had value distributions and reference ranges matching blood leukocyte percentages (or `/100 leukocytes` via `u/100l` for normoblasts in row 11440). No candidate gaps or misleading guesses occurred in this group."
+}

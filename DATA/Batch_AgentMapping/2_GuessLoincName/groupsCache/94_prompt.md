@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,43 +158,64 @@ Here is group 94 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4270 | (alv)huumeseulonta6a |  |  | 821 | 752 | 100% | name | 100 |  |  | N[388] |  |  |  |  |  |
-| 4271 | b-non-invasiivinenprenataalitutkimus,seulonta |  |  | 1324 | 1220 | 100% | name | 100 |  |  | N[142];A[41] | POS <1% |  |  | Blood |  |
-| 4272 | huumeseulonta(kval) |  |  | 969 | 315 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4273 | ikäriski/sikiönkehityshäiriöidenseulonta |  |  | 603 | 584 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4274 | keliakiatutkimus,seulonta |  |  | 672 | 661 | 100% | name | 100 |  |  | N[99] |  |  |  |  |  |
-| 4275 | kemiallinenseulonta |  |  | 6151 | 3658 | 100% | name | 100 |  |  | N[749] |  |  |  |  |  |
-| 4276 | kemiallinenseulonta,virtsasta |  |  | 21131 | 6176 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4277 | p-vrab-o | estimate | estimate | 10637 | 8201 | 3% | name+unit | 100 |  |  |  |  | P -Punasoluvasta-aineet, seulonta (kval) |  | Plasma | Qualitative test (also semi-quantitative) |
-| 4278 | p-vrab-o |  |  | 302881 | 120027 | 97% | name | 100 |  |  | N[3510];A[4048] | POS 3%, NEG 65% | P -Punasoluvasta-aineet, seulonta (kval) |  | Plasma | Qualitative test (also semi-quantitative) |
-| 4279 | s-keliakia,seulonta |  |  | 883 | 860 | 100% | name | 100 |  |  | N[99] |  |  |  | Serum |  |
-| 4280 | s-keliakiapakseulonta |  |  | 1411 | 1398 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 4281 | s-keliakiaseulonta |  |  | 3501 | 3253 | 100% | name | 100 |  |  | N[1096] |  |  |  | Serum |  |
-| 4282 | s-s-keliakia,seulonta |  |  | 1411 | 1350 | 100% | name | 100 |  |  | N[235] |  |  |  | Serum |  |
-| 4283 | s-sikiönkehityshäiriäidenseulonta,ensimmäinen |  |  | 504 | 450 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 4284 | s-sikiönkehityshäiriöidenseulonta,1.trimesteri |  |  | 706 | 625 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 4285 | s-sikiönkehityshäiriöidenseulonta,ensim.trimesteri |  |  | 608 | 563 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 4286 | s-tr1seul |  |  | 27216 | 18496 | 100% | name | 100 |  |  | N[553] |  | S -Sikiön kehityshäiriöiden seulonta, ensimmäinen trimesteri |  | Serum |  |
-| 4287 | s-tr2seul |  |  | 528 | 451 | 100% | name | 100 |  |  | N[79];A[8] |  | S -Sikiön kehityshäiriöiden seulonta, toinen trimesteri |  | Serum |  |
-| 4288 | s-äitiysneuvoloideninfektioseulontapaketti |  |  | 973 | 919 | 100% | name | 100 |  |  | N[47] |  |  |  | Serum |  |
-| 4289 | u-bakteerit,virtsatieinfektionseulonta | e6/l | e6/l | 1610 | 932 | 95% | name+unit+values | 0 | [1, 2, 5, 7, 15, 40, 154, 1564, 16370] |  | N[6] |  |  |  | Urine |  |
-| 4290 | u-fensy-o |  |  | 1152 | 638 | 100% | name | 100 |  |  | N[26] | NEG 89% | U -Fensyklidiini, seulonta (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 4291 | u-huum-o |  |  | 38099 | 15889 | 100% | name | 100 |  |  | N[3504];A[391] | POS <1%, NEG 5% | U -Huumeseulonta (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 4292 | u-huuml-o |  |  | 1814 | 614 | 100% | name | 100 |  |  | N[270] | POS <1%, NEG 15% | U -Huume- ja lääkeaineseulonta (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 4293 | u-kemiallinenseulonta |  |  | 54048 | 24478 | 100% | name | 100 |  |  | N[5072] |  |  |  | Urine |  |
-| 4294 | u-kemseul | form | form | 1659 | 458 | 0% | name+unit+values | 0 | [0, 0, 1, 1.015, 1.02, 2, 5, 6, 6.5] |  | N[122];A[37];L[48];H[15] | POS 17% | U -Kemiallinen seulonta |  | Urine |  |
-| 4295 | u-kemseul |  |  | 1411145 | 307918 | 100% | name | 100 |  |  | N[162994];A[9117];L[98];IND[23] | POS <1%, NEG <1%, ABOVE <1%, BELOW <1% | U -Kemiallinen seulonta |  | Urine |  |
-| 4296 | u-leukosyytit,virtsatieinfektionseulonta | e6/l | e6/l | 1619 | 937 | 95% | name+unit+values | 0 | [1, 1, 2, 4, 8, 18, 46, 154, 818] |  | N[6] |  |  |  | Urine |  |
-| 4297 | u-metad-o |  |  | 32513 | 10853 | 100% | name | 100 |  |  | N[5386];A[532] | POS 6%, NEG 91% | U -Metadoni, seulonta (kval); U -Metadoni (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 4298 | u-opiaa-o |  |  | 55113 | 26154 | 100% | name | 100 |  |  | N[7550];A[319] | POS 2%, NEG 95% | U -Opiaatit, seulonta (kval); U -Opiaatit (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 4299 | u-seulonta |  |  | 6348 | 2029 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
-| 4300 | u-seulonta,bld |  |  | 782 | 420 | 100% | name+values | 67.39 | [1, 1, 2, 2, 2, 3, 3, 3, 3] |  |  | POS 35%, NEG 45% |  |  | Urine |  |
-| 4301 | u-seulonta,glu |  |  | 791 | 426 | 100% | name | 92.92 |  |  |  | POS 7%, NEG 92% |  |  | Urine |  |
-| 4302 | u-seulonta,ket |  |  | 790 | 425 | 100% | name+values | 85.7 | [1, 1, 1, 1, 1, 2, 2, 2, 3] |  |  | POS 15%, NEG 82% |  |  | Urine |  |
-| 4303 | u-seulonta,leu |  |  | 779 | 419 | 100% | name+values | 58.92 | [1, 1, 2, 2, 2, 2, 3, 3, 4] |  |  | POS 43%, NEG 52% |  |  | Urine |  |
-| 4304 | u-seulonta,nit |  |  | 783 | 420 | 100% | name | 100 |  |  |  | POS 12%, NEG 87% |  |  | Urine |  |
-| 4305 | u-seulonta,ph |  |  | 789 | 425 | 100% | name+values | 0.63 | [5, 5.5, 5.5, 5.5, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
-| 4306 | u-seulonta,pro |  |  | 786 | 423 | 100% | name+values | 74.68 | [1, 1, 1, 1, 2, 2, 2, 2, 3] |  |  | POS 27%, NEG 65% |  |  | Urine |  |
-| 4307 | virtsankemiallinenseulonta |  |  | 19343 | 8530 | 100% | name | 100 |  |  | N[66] |  |  |  |  |  |
-| 4308 | äitiysneuvoloidenseulontatutkimus |  |  | 1073 | 988 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4279 | b-cya | ug/l | ug/l | 26833 | 1238 | 95% | name+unit+values | 0.15 | [61, 72, 82, 90, 99, 111, 129, 162, 223] |  | N[241] |  | B -Syklosporiini A |  | Blood |  |
+| 4280 | b-cya |  |  | 1532 | 509 | 5% | name+values | 78.59 | [62, 73, 79, 87, 95, 105, 118, 152, 199] |  |  | BELOW 38% | B -Syklosporiini A |  | Blood |  |
+| 4281 | b-syklosporiinia | ug/l | ug/l | 108 | 21 | 86% | name+unit | 0 |  |  |  |  |  |  | Blood |  |
+| 4282 | b-tcr-d |  |  | 187 | 158 | 100% | name | 100 |  |  | N[26] |  | B -T-solureseptorigeenit |  | Blood | DNA test |
+| 4283 | b-tnt |  |  | 2359 | 1306 | 96% | name+values | 94.4 | [42, 46, 49, 57, 66, 84, 144, 246, 439] | AF[0,50] AM[0,50] | N[407];A[81] | BELOW 91% |  | Troponiini T | Blood |  |
+| 4284 | b-tnt-o | ng/l | ng/l | 1257 | 822 | 8% | name+unit+values | 0.4 | [0, 41, 45, 50, 56, 65, 85, 129, 225] | AF[0,50] AM[0,50] | N[75];A[313];H[11] |  |  | Troponiini T (kval) | Blood | Qualitative test (also semi-quantitative) |
+| 4285 | b-tnt-o |  |  | 14295 | 8892 | 92% | name+values | 97.34 | [40, 40, 40, 42, 50, 56, 70, 106, 161] | AF[0,50] AM[0,50] | N[2468];A[172] | POS <1%, NEG 5%, ABOVE <1%, BELOW 86% |  | Troponiini T (kval) | Blood | Qualitative test (also semi-quantitative) |
+| 4286 | fs-ct | pmol/l | pmol/l | 660 | 116 | 60% | name+unit+values | 2.42 | [1.5, 3.8, 8.6, 18.8, 38.9, 80, 173.1, 298, 1121] |  | N[16];A[409];H[112] |  | fS-Kalsitoniini |  | Fasting serum | Confirmation, confirmatory test |
+| 4287 | fs-ct |  |  | 444 | 243 | 40% | name | 94.37 |  | AF[,1.5] | N[82];A[24] | BELOW 90% | fS-Kalsitoniini |  | Fasting serum | Confirmation, confirmatory test |
+| 4288 | oma-troponiini |  |  | 213 | 163 | 100% | name | 87.32 |  |  |  | BELOW 86% |  |  |  |  |
+| 4289 | omap-troponiinit |  |  | 866 | 642 | 100% | name+values | 86.03 | [41, 43, 44, 46, 49, 49, 54, 63, 91] |  |  | BELOW 86% |  |  |  |  |
+| 4290 | p-acth | ng/l | ng/l | 10871 | 6800 | 87% | name+unit+values | 0.39 | [8, 11, 14, 17, 21, 25, 31, 40, 66] | AF[7,46] AM[7,46] MF[,46] MM[,46] | N[2706];A[1189];L[14];H[447] |  | P -Adrenokortikotropiini |  | Plasma |  |
+| 4291 | p-acth |  |  | 1593 | 1219 | 13% | name+values | 78.84 | [9.5, 12.6, 16, 19, 24, 27, 32, 39, 59] | AF[7,46] AM[7,46] MF[,46] MM[,46] | N[292];A[194];L[25];H[21] | ABOVE 1%, BELOW 64% | P -Adrenokortikotropiini |  | Plasma |  |
+| 4292 | p-adrenokortikotropiini | ng/l | ng/l | 575 | 452 | 87% | name+unit+values | 0 | [9, 12, 14, 18, 21, 25, 31, 40, 59] | AF[0,46] AM[0,46] | N[37];A[72];H[6] |  |  |  | Plasma |  |
+| 4293 | p-pct | ng/ml | ng/ml | 1499 | 842 | 5% | name+unit+values | 0 | [0.1, 0.1, 0.2, 0.3, 0.4, 0.6, 1.2, 2.7, 9.2] | AF[0,0.5] AM[0,0.5] | A[563] |  | P -Prokalsitoniini |  | Plasma |  |
+| 4294 | p-pct | ug/l | ug/l | 27026 | 14028 | 91% | name+unit+values | 0.87 | [0.07, 0.1, 0.13, 0.18, 0.26, 0.39, 0.66, 1.35, 4.91] | AF[0,0.05] AM[0,0.05] MF[0,0.05] MM[,0.05] | N[184];A[16846];H[5003] |  | P -Prokalsitoniini |  | Plasma |  |
+| 4295 | p-pct |  |  | 1156 | 925 | 4% | name | 100 |  | AF[0,0.05] AM[0,0.05] | N[100];A[61];H[65] | ABOVE 2%, BELOW 76% | P -Prokalsitoniini |  | Plasma |  |
+| 4296 | p-prokalsitoniini | ng/ml | ng/ml | 158 | 112 | 6% | name+unit+values | 0 | [0.09, 0.12, 0.2, 0.3, 0.6, 1.49, 2.93, 9.62, 25.07] |  | A[66];H[16] |  |  |  | Plasma |  |
+| 4297 | p-prokalsitoniini | ug/l | ug/l | 2400 | 1480 | 93% | name+unit+values | 0 | [0.07, 0.1, 0.14, 0.19, 0.27, 0.42, 0.68, 1.38, 4.48] | AF[0,0.05] AM[0,0.05] | N[26];A[1470];H[812] |  |  |  | Plasma |  |
+| 4298 | p-tni | ng/l | ng/l | 237473 | 59301 | 70% | name+unit+values | 0 | [4, 5, 7, 10, 15, 24, 45, 114, 706] | AF[,45] AM[,45] MF[,45] MM[,45] | N[76977];A[38699];H[37294] |  | P -Troponiini I |  | Plasma |  |
+| 4299 | p-tni | ug/l | ug/l | 26726 | 8120 | 8% | name+unit+values | 0 | [0.01, 0.013, 0.02, 0.024, 0.031, 0.05, 0.077, 0.156, 0.68] | AF[,0.04] AM[,0.04] | N[239];A[13396] |  | P -Troponiini I |  | Plasma |  |
+| 4300 | p-tni |  |  | 75603 | 35446 | 22% | name | 100 |  | AF[,25] AM[,0.04] MF[,25] MM[,45] | N[19176];A[2058];H[10] | NEG <1%, ABOVE <1%, BELOW 94% | P -Troponiini I |  | Plasma |  |
+| 4301 | p-tnt | ng/l | ng/l | 462943 | 114713 | 85% | name+unit+values | 0.91 | [7, 9, 12, 15, 19, 25, 34, 50, 102] | AF[0,15] AM[0,15] MF[0,15] MM[0,15] | N[27048];A[228280];H[40907] |  | P -Troponiini T |  | Plasma |  |
+| 4302 | p-tnt |  |  | 83057 | 50186 | 15% | name | 100 |  | AF[0,15] AM[0,15] MF[0,15] MM[0,15] | N[8716];A[153] | NEG <1%, ABOVE <1%, BELOW 93% | P -Troponiini T |  | Plasma |  |
+| 4303 | p-troponiinii | ng/l | ng/l | 10955 | 4699 | 77% | name+unit+values | 0 | [4, 6, 8, 10, 14, 20, 33, 69, 234] | AF[,45] AM[,45] | A[2917] |  |  |  | Plasma |  |
+| 4304 | p-troponiinii |  |  | 3236 | 2151 | 23% | name | 99.38 |  | AF[,45] AM[,34] | N[16];H[8] | BELOW 79% |  |  | Plasma |  |
+| 4305 | p-troponiinit | ng/l | ng/l | 13376 | 5980 | 90% | name+unit+values | 0 | [8, 10, 13, 16, 21, 26, 35, 51, 95] | AF[0,14] AM[0,14] | N[568];A[8212];H[163] |  |  |  | Plasma |  |
+| 4306 | p-troponiinit |  |  | 1544 | 1242 | 10% | name | 100 |  | AF[0,14] AM[0,15] | N[265];A[160] | BELOW 91% |  |  | Plasma |  |
+| 4307 | p-tsh | miu/l | miu/l | 32583 | 9284 | 2% | name+unit+values | 0 | [0.71, 1.13, 1.46, 1.75, 2.07, 2.43, 2.87, 3.47, 4.56] | AF[0.3,4.2] AM[0.3,4.2] MM[0.5,3.6] | N[15259];A[5448] |  | P -Tyreotropiini |  | Plasma |  |
+| 4308 | p-tsh | mlu/l | miu/l | 4706 | 1285 | 0% | name+unit+values | 0 | [0.58, 1.02, 1.39, 1.7, 2.08, 2.5, 3, 3.67, 4.91] | AF[0.3,4.2] | N[3762];A[944] |  | P -Tyreotropiini |  | Plasma |  |
+| 4309 | p-tsh | mu/l | mu/l | 1802992 | 354755 | 95% | name+unit+values | 0.06 | [0.52, 0.92, 1.21, 1.5, 1.8, 2.11, 2.53, 3.11, 4.23] | AF[0.4,4.2] AM[0.4,4.2] MF[0.5,4.3] MM[0.5,5] | N[438341];A[199756];L[53017];LL[24];H[58583];HH[85] |  | P -Tyreotropiini |  | Plasma |  |
+| 4310 | p-tsh |  |  | 59520 | 29725 | 3% | name | 100 |  | AF[0.4,4.2] AM[0.5,4.2] MF[0.5,4.2] MM[0.4,5] | N[918];A[18199];L[7341];LL[69];H[6] | ABOVE <1%, BELOW 40% | P -Tyreotropiini |  | Plasma |  |
+| 4311 | p-tyreotropiini | miu/l | miu/l | 328 | 189 | 1% | name+unit+values | 0 | [0.62, 0.99, 1.21, 1.46, 1.72, 1.94, 2.33, 2.81, 3.58] | AF[0.3,4.2] AM[0.3,4.2] | N[298];A[30] |  |  |  | Plasma |  |
+| 4312 | p-tyreotropiini | mu/l | mu/l | 52250 | 28486 | 98% | name+unit+values | 0 | [0.61, 0.98, 1.27, 1.53, 1.82, 2.16, 2.58, 3.16, 4.3] | AF[0.5,4.4] AM[0.5,4.5] MF[0.5,4] MM[0.5,4] | N[16278];A[5445];L[818];H[1397] |  |  |  | Plasma |  |
+| 4313 | p-tyreotropiini |  |  | 940 | 520 | 2% | name+values | 62.98 | [0.069, 0.19, 0.37, 4.4, 4.9, 5.3, 5.9, 6.8, 9.6] | AF[0.4,4.2] AM[0.5,4.2] | A[674];L[99] | BELOW 45% |  |  | Plasma |  |
+| 4314 | p-tyreotropiini(ko) | mu/l | mu/l | 236 | 172 | 100% | name+unit+values | 0 | [0.48, 0.92, 1.16, 1.41, 1.59, 1.9, 2.21, 2.67, 3.42] | AF[0.3,4.5] AM[0.3,4.5] | N[208];A[28] |  |  |  | Plasma |  |
+| 4315 | p-tyreotropiini(pi) | mu/l | mu/l | 170 | 132 | 100% | name+unit+values | 0 | [0.64, 0.98, 1.21, 1.44, 1.73, 1.96, 2.44, 2.89, 3.64] | AF[0.4,4] AM[0.4,4] | N[143];A[27] |  |  |  | Plasma |  |
+| 4316 | poliklinikkatroponiinit |  |  | 392 | 262 | 100% | name | 88.27 |  |  |  | BELOW 88% |  |  |  |  |
+| 4317 | pt-acth-r1 |  |  | 741 | 387 | 100% | name | 100 |  |  | N[14] |  | Pt-Adrenokortikotropiini-koe, lyhyt |  | Patient |  |
+| 4318 | s-pct | ug/l | ug/l | 4513 | 2740 | 77% | name+unit+values | 0 | [0.06, 0.09, 0.12, 0.17, 0.23, 0.34, 0.54, 1, 3.05] | AF[,0.05] AM[,0.05] MF[,0.05] | N[8];A[3267];H[655] |  | S -Prokalsitoniini |  | Serum |  |
+| 4319 | s-pct |  |  | 1382 | 588 | 23% | name+values | 91.53 | [1.4, 2, 10.1, 11.9, 16, 23.7, 28.7, 42.9, 69.5] | AF[,0.05] AM[,0.05] | N[42];A[544] | ABOVE 1%, BELOW 25% | S -Prokalsitoniini |  | Serum |  |
+| 4320 | s-tni |  |  | 171 | 164 | 70% | name | 100 |  |  | N[35] | NEG 15%, BELOW 82% | S -Troponiini I |  | Serum |  |
+| 4321 | s-tnt | ng/l | ng/l | 164 | 150 | 2% | name+unit+values | 0 | [40, 42, 46, 52, 67, 91, 131, 206, 383] | AF[0,40] AM[0,40] | N[6];H[148] |  | S -Troponiini T |  | Serum |  |
+| 4322 | s-tnt |  |  | 8477 | 6963 | 98% | name | 99.46 |  | AF[0,40] AM[0,40] MF[,40] | N[630];H[18] | NEG <1%, BELOW 98% | S -Troponiini T |  | Serum |  |
+| 4323 | s-tsh | miu/l | miu/l | 95437 | 51397 | 23% | name+unit+values | 0 | [0.57, 0.91, 1.16, 1.38, 1.62, 1.89, 2.23, 2.71, 3.6] | AF[0.4,4] AM[0.4,4] | N[4431];A[1328];L[6343];H[6670] |  | S -Tyreotropiini |  | Serum |  |
+| 4324 | s-tsh | mu/l | mu/l | 305661 | 151981 | 75% | name+unit+values | 0 | [0.61, 0.91, 1.13, 1.39, 1.6, 1.852, 2.2, 2.66, 3.5] | AF[0.4,4] AM[0.5,4] MF[0.4,4.5] MM[0.4,4.5] | N[114633];A[13834];L[15016];LL[36];H[12739];HH[22] |  | S -Tyreotropiini |  | Serum |  |
+| 4325 | s-tsh | mlu/l | mu/l | 113 | 87 | 0% | name+unit+values | 0 | [0.33, 0.69, 1, 1.2, 1.4, 1.6, 2, 2.3, 2.9] | AF[0.4,4] AM[0.4,4] | N[51];A[14] |  | S -Tyreotropiini |  | Serum |  |
+| 4326 | s-tsh | u/l | u/l | 142 | 86 | 0% | name+unit+values | 0 | [0.46, 0.88, 1.18, 1.48, 1.7, 2, 2.2, 2.58, 3.74] |  | N[57] |  | S -Tyreotropiini |  | Serum |  |
+| 4327 | s-tsh |  |  | 5350 | 3571 | 1% | name | 100 |  | AF[0.4,4] AM[0.4,4] | N[122];A[842];L[2164];LL[85] | ABOVE <1%, BELOW 57% | S -Tyreotropiini |  | Serum |  |
+| 4328 | s-tyreotropiini | miu/l | miu/l | 403 | 302 | 38% | name+unit+values | 0 | [0.62, 0.97, 1.18, 1.32, 1.59, 1.82, 2.09, 2.5, 3.51] | AF[0.4,4] | N[346] |  |  |  | Serum |  |
+| 4329 | s-tyreotropiini | mu/l | mu/l | 643 | 471 | 61% | name+unit+values | 0.31 | [0.7, 0.97, 1.21, 1.46, 1.7, 2, 2.31, 2.98, 4] | AF[0.4,4] AM[0.4,4] | N[552];A[91] |  |  |  | Serum |  |
+| 4330 | troponiini | ng/l | ng/l | 2933 | 1961 | 91% | name+unit+values | 0 | [7, 8, 10, 12, 14, 17, 22, 31, 46] | AF[0,15] AM[0,15] | N[1615];H[1318] |  |  |  |  |  |
+| 4331 | troponiini |  |  | 273 | 228 | 9% | name | 100 |  | AF[0,15] AM[0,15] | N[266] |  |  |  |  |  |
+| 4332 | troponiinit | ng/l | ng/l | 7766 | 3544 | 90% | name+unit+values | 0 | [7, 9, 12, 15, 18, 24, 32, 47, 88] | AF[0,14] AM[0,14] | N[33];A[4700] |  |  |  |  |  |
+| 4333 | troponiinit |  |  | 904 | 667 | 10% | name | 100 |  | AF[0,14] AM[0,14] | N[10] | BELOW 80% |  |  |  |  |
+| 4334 | ts-tcr-d |  |  | 276 | 223 | 95% | name | 100 |  |  | N[25] |  | Ts-T-solureseptorigeenit |  | Tissue | DNA test |
+| 4335 | tyreotropiini | mu/l | mu/l | 852 | 751 | 54% | name+unit+values | 0 | [0.47, 0.84, 1.2, 1.4, 1.6, 1.9, 2.2, 2.7, 3.4] | AF[0.27,4.2] AM[0.27,4.2] | N[751];A[101] |  |  |  |  |  |
+| 4336 | tyreotropiini |  |  | 721 | 277 | 46% | name | 100 |  | AF[0.27,4.2] | N[307];A[15] | BELOW 2% |  |  |  |  |
+| 4337 | tyreotropiini(tsh) | mu/l | mu/l | 614 | 515 | 91% | name+unit+values | 0 | [0.56, 0.95, 1.2, 1.5, 1.7, 1.9, 2.2, 2.7, 3.6] | AF[0.27,4.2] AM[0.27,4.2] | N[536];A[78] |  |  |  |  |  |
+| 4338 | us-tsh | mu/l | mu/l | 417 | 417 | 84% | name+unit+values | 0.72 | [3.6, 4.7, 5.5, 6.3, 7.09, 7.9, 9.5, 12, 17] |  | N[66] |  | uS-Tyreotropiini |  | Umbilical (blood) serum |  |
 

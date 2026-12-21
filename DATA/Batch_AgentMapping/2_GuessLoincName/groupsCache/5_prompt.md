@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,31 +158,19 @@ Here is group 5 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 152 | b-mpadp | u | u | 874 | 675 | 97% | name+unit+values | 0.46 | [15, 20, 25, 30, 37, 43, 52, 65, 80] |  | A[653] |  |  |  | Blood |  |
-| 153 | fs-pak-1 |  |  | 1304 | 1064 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 154 | fs-pak-3 |  |  | 754 | 568 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 155 | fs-pak-4 |  |  | 1224 | 1084 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
-| 156 | pad1 |  |  | 2804 | 1540 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 157 | papa |  |  | 1138 | 625 | 100% | name | 100 |  |  | N[1120] |  |  |  |  |  |
-| 158 | pappakmom |  | ratio | 22332 | 14901 | 100% | name+unit+values | 5.31 | [0.5, 0.65, 0.79, 0.92, 1.07, 1.24, 1.45, 1.74, 2.22] |  | N[4344] |  |  |  |  |  |
-| 159 | pt-papa |  |  | 6414 | 4827 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 160 | pt-papa-tk |  |  | 15247 | 12296 | 100% | name | 100 |  |  | N[724];A[116];AA[9] |  |  |  | Patient |  |
-| 161 | pt-papa1 |  |  | 4531 | 3409 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
-| 162 | s-pakast5 |  |  | 915 | 228 | 100% | name | 100 |  |  | N[240] |  |  |  | Serum |  |
-| 163 | ts-pad-0 |  |  | 1205 | 1119 | 100% | name | 100 |  |  | N[245];AA[287] |  |  |  | Tissue |  |
-| 164 | ts-pad-1co |  |  | 3927 | 2861 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 165 | ts-pad-1tk |  |  | 525 | 453 | 100% | name | 100 |  |  | N[145];A[40] |  |  |  | Tissue |  |
-| 166 | ts-pad-1tu |  |  | 1838 | 1645 | 100% | name | 100 |  |  | N[83];AA[41] |  |  |  | Tissue |  |
-| 167 | ts-pad-3tu |  |  | 1602 | 1477 | 100% | name | 100 |  |  | N[238];AA[114] |  |  |  | Tissue |  |
-| 168 | ts-pad-4tu |  |  | 4674 | 4229 | 100% | name | 100 |  |  | N[1005];AA[434] |  |  |  | Tissue |  |
-| 169 | ts-pad-5tu |  |  | 11308 | 10089 | 100% | name | 100 |  |  | N[890];A[35];AA[2669] |  |  |  | Tissue |  |
-| 170 | ts-pad-bio |  |  | 7108 | 6810 | 100% | name | 100 |  |  | N[2342] |  |  |  | Tissue |  |
-| 171 | ts-pad-ev |  |  | 9104 | 7233 | 100% | name | 100 |  |  | N[524];AA[99] |  |  |  | Tissue |  |
-| 172 | ts-pad-lau |  |  | 536 | 383 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 173 | ts-pad-tk |  |  | 20920 | 15674 | 100% | name | 100 |  |  | N[660];A[533];AA[132] |  |  |  | Tissue |  |
-| 174 | ts-pad-y |  |  | 16029 | 10519 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 175 | ts-pad1 |  |  | 831 | 577 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 176 | ts-padgas2 |  |  | 1497 | 1388 | 100% | name | 100 |  |  | N[283];AA[25] |  |  |  | Tissue |  |
-| 177 | ts-padmakr |  |  | 2840 | 2639 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
-| 178 | ts-padpak2 |  |  | 1435 | 1342 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 203 | gluk0min |  |  | 368 | 352 | 100% | name+values | 0 | [4.9, 5.3, 5.6, 5.8, 5.9, 6, 6.2, 6.6, 7.2] |  |  |  |  |  |  |  |
+| 204 | gluk120min |  |  | 349 | 334 | 100% | name+values | 0 | [4.2, 5.1, 5.9, 6.5, 7.1, 7.6, 8.6, 10.6, 13.3] |  |  |  |  |  |  |  |
+| 205 | gluk30min |  |  | 362 | 348 | 100% | name+values | 0 | [7, 7.8, 8.5, 8.9, 9.4, 9.7, 10.3, 11.2, 12.5] |  |  |  |  |  |  |  |
+| 206 | gluk60min |  |  | 359 | 345 | 100% | name+values | 0 | [5.9, 6.9, 7.6, 8.5, 9.3, 10.2, 11.2, 12.5, 14.7] |  |  |  |  |  |  |  |
+| 207 | glukoosi-0min |  |  | 290 | 260 | 100% | name+values | 0 | [4.6, 4.8, 4.9, 5.1, 5.3, 5.5, 5.9, 6.2, 6.7] |  |  |  |  |  |  |  |
+| 208 | glukoosi-120min |  |  | 290 | 260 | 100% | name+values | 0 | [4.6, 5.2, 5.7, 6.1, 6.4, 6.7, 7.4, 8.1, 9.5] |  |  |  |  |  |  |  |
+| 209 | glukoosi-60min |  |  | 158 | 135 | 100% | name+values | 0 | [5.8, 6.3, 6.9, 7.2, 7.6, 7.9, 8.4, 9.4, 10.3] |  |  |  |  |  |  |  |
+| 210 | glukoosi120min | mmol/l | mmol/l | 119 | 113 | 100% | name+unit+values | 0 | [4.6, 5.1, 5.5, 5.8, 6.6, 7.3, 8.2, 9.8, 12.5] |  | N[88] |  |  |  |  |  |
+| 211 | p-gluk-0min |  |  | 17457 | 11482 | 100% | name+values | 0 | [4.5, 4.7, 4.9, 5.1, 5.4, 5.7, 6, 6.3, 6.7] |  | N[199];A[66] |  |  |  | Plasma |  |
+| 212 | p-gluk-120min |  |  | 19838 | 13038 | 100% | name+values | 0 | [4.7, 5.3, 5.7, 6.1, 6.5, 7, 7.7, 8.6, 10.3] |  | N[198];A[44] |  |  |  | Plasma |  |
+| 213 | p-gluk-60min |  |  | 9049 | 5697 | 100% | name+values | 0 | [5.4, 6.1, 6.6, 7.1, 7.6, 8.1, 8.6, 9.3, 10.3] |  | N[126] |  |  |  | Plasma |  |
+| 214 | p-gluk-vt-0min |  |  | 2452 | 1489 | 100% | name+values | 0 | [4.3, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.2, 5.3] |  |  |  |  |  | Plasma |  |
+| 215 | p-gluk.-0min |  |  | 413 | 374 | 100% | name+values | 0 | [4.5, 4.8, 4.9, 5.1, 5.3, 5.5, 5.8, 6.1, 6.7] |  |  |  |  |  | Plasma |  |
+| 216 | p-gluk.-120min |  |  | 412 | 373 | 100% | name+values | 0 | [4.6, 5.1, 5.5, 5.8, 6.3, 6.6, 7.1, 7.9, 9.5] |  |  |  |  |  | Plasma |  |
+| 217 | p-gluk.-60min |  |  | 218 | 186 | 100% | name+values | 0 | [5.2, 5.9, 6.4, 7, 7.4, 7.9, 8.4, 8.8, 9.6] |  |  |  |  |  | Plasma |  |
 

@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,77 +142,179 @@ Here is group 133.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 43055138 | CYP2B6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 1.000 | 0 |
-| 3049410 | CYP2D6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 1.000 | 2,060 |
-| 21493567 | CYP2C9 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 1.000 | 0 |
-| 1001873 | DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 1.000 | 0 |
-| 1001710 | SLCO1B1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 1.000 | 0 |
-| 3037060 | TPMT gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 1.000 | 9,200 |
-| 43055139 | VKORC1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 1.000 | 0 |
-| 21494702 | CYP3A4 and CYP3A5 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.973 | 0 |
-| 40769150 | CYP2C19 gene targeted mutation analysis in Blood by Molecular genetics method | LOINC | TRUE |  | 0.967 | 2,450 |
-| 44786665 | CYP3A4 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.965 | 3,940 |
-| 1002341 | TPMT gene and NUDT15 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.955 | 0 |
-| 37020147 | CYP3A7 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.944 | 0 |
-| 40761064 | DPYD2A gene targeted mutation analysis [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.938 | 0 |
-| 43534060 | CYP2D6 gene and CYP2C19 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.932 | 0 |
-| 21493661 | CYP1A2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.930 | 0 |
-| 21493868 | CYP3A4 and CYP3A5 gene targeted mutation analysis panel - Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.927 | 0 |
-| 3029003 | ABCB4 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.924 | 0 |
-| 37020770 | ABCB1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.904 | 0 |
-| 40763551 | SLC22A5 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.902 | 3,480 |
-| 36659909 | DPYD gene full mutation analysis in Blood or Tissue by Sequencing | LOINC | TRUE |  | 0.899 | 0 |
-| 3038996 | ABCC8 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.897 | 0 |
-| 3044604 | SLC22A18 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.889 | 0 |
-| 21494297 | SLC37A4 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.888 | 3,480 |
-| 3050324 | ABCA3 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.888 | 0 |
-| 3038894 | ABCD1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.886 | 0 |
-| 40766184 | TPMT gene mutations tested for in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.881 | 0 |
-| 3965408 | SLC35A3 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.879 | 0 |
-| 40763868 | SLC25A13 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.873 | 0 |
-| 3964870 | SLC1A4 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.868 | 0 |
-| 3051222 | SLC25A4 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.867 | 0 |
-| 21494293 | SLC12A6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.865 | 3,480 |
-| 1259496 | DPYD gene.c.2846A>T [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.863 | 0 |
-| 21494281 | TPP1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.861 | 3,480 |
-| 3032512 | TPMT gene c.460G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.856 | 0 |
-| 1091265 | DPYD gene.c.1236G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.855 | 0 |
-| 1259714 | DPYD gene.c.1679T>G [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.853 | 0 |
-| 1259589 | DPYD gene.c.1905+1G>A [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.853 | 0 |
-| 43055134 | VKORC1 gene c.1173C>T [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.852 | 0 |
-| 3966043 | MTTP gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.850 | 0 |
-| 3037063 | GBA gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.850 | 0 |
-| 3966317 | NAT2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.849 | 0 |
-| 3053234 | MVK gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.848 | 0 |
-| 3033015 | TPMT gene c.238G>C [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.844 | 0 |
-| 3044283 | MT-TK gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.843 | 0 |
-| 3051963 | DYS gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.839 | 0 |
-| 3030112 | TPMT gene c.719A>G [Presence] in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.838 | 0 |
-| 3028789 | VWF gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.836 | 0 |
-| 3029661 | DMD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.834 | 0 |
-| 3032949 | MTM1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.834 | 0 |
-| 3966791 | NDUFAF5 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.834 | 0 |
-| 3038834 | MUTYH gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.831 | 0 |
-| 42528660 | NBN gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.830 | 3,510 |
-| 1002050 | NUDT15 gene mutations found [Identifier] in Blood or Tissue by Molecular genetics method Nominal | LOINC | TRUE |  | 0.829 | 3,000 |
-| 3045231 | UGT1A1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.828 | 2,320 |
-| 3047756 | MTHFR gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.820 | 5,260 |
-| 3050276 | COL5A1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method | LOINC | TRUE |  | 0.817 | 0 |
+| 3025159 | Blasts/Leukocytes in Blood | LOINC | TRUE | % | 1.000 | 7,261,480 |
+| 3025698 | Blasts/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 1.000 | 1,010 |
+| 3010503 | CD19 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 1.000 | 208,520 |
+| 3011412 | CD3 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 1.000 | 521,710 |
+| 1175426 | CD3 cells/Lymphocytes in Blood | LOINC | TRUE | % | 1.000 | 0 |
+| 3016228 | CD19 cells/cells in Blood | LOINC | TRUE | % | 0.963 | 204,270 |
+| 3022533 | CD3 cells/cells in Blood | LOINC | TRUE | % | 0.956 | 793,800 |
+| 1092118 | CD19 cells/Lymphocytes in Blood | LOINC | TRUE | % | 0.941 | 0 |
+| 3008833 | Blasts/Leukocytes in Cerebral spinal fluid by Manual count | LOINC | TRUE | % | 0.937 | 53,160 |
+| 36303864 | CD3+CD45+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.935 | 0 |
+| 36305673 | CD3-CD45+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.927 | 0 |
+| 36304682 | CD19+IgM+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.922 | 0 |
+| 36304345 | CD19+21- cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.920 | 0 |
+| 3026596 | Blasts/Leukocytes in Body fluid | LOINC | TRUE | % | 0.919 | 1,060 |
+| 3032382 | CD3+TCR alpha beta+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.918 | 24,740 |
+| 40762240 | CD19+CD38+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.913 | 0 |
+| 3023643 | Blasts/Leukocytes in Blood by Manual count | LOINC | TRUE | % | 0.912 | 903,970 |
+| 40763489 | CD19+CD103+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.912 | 0 |
+| 3028167 | CD3+CD4+ (T4 helper) cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.911 | 1,335,590 |
+| 3010993 | CD3 cells [#/volume] in Specimen | LOINC | TRUE | 10*6/L | 0.910 | 5,610 |
+| 36303696 | CD19+CD27+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.908 | 0 |
+| 3019424 | CD4+CD45+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.908 | 0 |
+| 3025815 | CD19 cells [#/volume] in Specimen | LOINC | TRUE | 10*6/L | 0.907 | 187,610 |
+| 3034793 | CD19 cells [#/volume] in Bone marrow | LOINC | TRUE | 10*6/L | 0.905 | 0 |
+| 3965484 | CD3 cells [#/volume] in Blood from Donor | LOINC | TRUE | 10*6/L | 0.905 | 0 |
+| 3013936 | CD3+HLA-DR+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.905 | 14,500 |
+| 40760026 | CD3+CD45+ cells/cells in Blood | LOINC | TRUE | % | 0.901 | 0 |
+| 3047173 | CD3+TCR cells/cells in Blood | LOINC | TRUE | % | 0.901 | 0 |
+| 37174054 | CD4/CD8 ratio in blood | SNOMED | TRUE |  | 0.901 | 0 |
+| 3011065 | CD19+Lambda+ cells/cells in Blood | LOINC | TRUE | % | 0.901 | 7,240 |
+| 36305810 | CD19+CD27+IgD+IgM+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.901 | 0 |
+| 1761654 | CD3 cells/cells in Blood mononuclear cells | LOINC | TRUE |  | 0.900 | 0 |
+| 36303232 | CD19+CD38+IgM- cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.899 | 0 |
+| 36306113 | CD3-CD45+ cells/cells in Blood | LOINC | TRUE | % | 0.896 | 0 |
+| 3026471 | CD8+CD11b+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.896 | 0 |
+| 3018500 | CD3-CD16+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.894 | 0 |
+| 3013191 | CD2 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.890 | 15,270 |
+| 3000713 | CD3+IL2R1+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.888 | 0 |
+| 40757349 | CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood | LOINC | TRUE | % | 0.886 | 1,059,540 |
+| 3000599 | CD19+CD23+ cells/cells in Blood | LOINC | TRUE | % | 0.883 | 0 |
+| 3035479 | CD8+CD95+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.882 | 0 |
+| 3013368 | CD19 cells/cells in Body fluid | LOINC | TRUE | % | 0.881 | 6,220 |
+| 3010226 | CD19+Kappa+ cells/cells in Blood | LOINC | TRUE | % | 0.880 | 7,310 |
+| 3017295 | CD8+CD38+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.880 | 9,240 |
+| 3029929 | CD19+CD43+ cells/cells in Blood | LOINC | TRUE | % | 0.879 | 0 |
+| 40763883 | CD8-CD57+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.878 | 29,500 |
+| 3006178 | CD8+CD25+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.876 | 0 |
+| 3035854 | CD4+CD45+ cells/cells in Blood | LOINC | TRUE | % | 0.876 | 2,340 |
+| 3002234 | CD8+HLA-DR+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.876 | 3,720 |
+| 21494814 | CD8 cells/Lymphocytes in Specimen | LOINC | TRUE | % | 0.875 | 74,250 |
+| 3014144 | CD3+HLA-DR+ cells/cells in Blood | LOINC | TRUE | % | 0.875 | 14,330 |
+| 40762236 | CD19+CD38+ cells/cells in Blood | LOINC | TRUE | % | 0.874 | 0 |
+| 3040665 | CD19+CD103+ cells/cells in Blood | LOINC | TRUE | % | 0.873 | 0 |
+| 3032371 | CD3+TCR alpha beta+ cells/cells in Blood | LOINC | TRUE | % | 0.872 | 0 |
+| 3016761 | CD8+CD57+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.872 | 2,960 |
+| 3026022 | CD4+HLA-DR+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.872 | 0 |
+| 3007300 | CD1 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.868 | 0 |
+| 3003410 | CD8+CD28+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.868 | 0 |
+| 21494815 | CD4 cells/Lymphocytes in Specimen | LOINC | TRUE | % | 0.865 | 10,020 |
+| 3045776 | CD4+CD45RO+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.864 | 1,500 |
+| 3034226 | Lambda lymphocytes/Lymphocytes in Blood | LOINC | TRUE | % | 0.864 | 11,540 |
+| 3014037 | CD3+CD4+ (T4 helper) cells/cells in Blood | LOINC | TRUE | % | 0.858 | 1,379,560 |
+| 3009992 | Blasts/cells in Bone marrow | LOINC | TRUE | % | 0.855 | 79,400 |
+| 3007708 | Blasts/Leukocytes in Body fluid by Manual count | LOINC | TRUE | % | 0.854 | 25,430 |
+| 3025271 | CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.853 | 105,780 |
+| 3035166 | CD4+CD95+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.853 | 0 |
+| 3036482 | CD8+CD11b+ cells/cells in Blood | LOINC | TRUE | % | 0.852 | 0 |
+| 36203592 | CD3+CD4+CD45RO+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.850 | 0 |
+| 43055349 | Blasts/Leukocytes [Pure number fraction] in Cerebral spinal fluid by Manual count | LOINC | TRUE |  | 0.850 | 0 |
+| 40763512 | CD4+ CD26- Cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.849 | 0 |
+| 3025183 | CD4+CD25+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.848 | 6,570 |
+| 3035607 | CD8+CD56+ cells/cells in Blood | LOINC | TRUE | % | 0.847 | 0 |
+| 3034458 | CD4+CD45RA+ cells/CD8 Cells [# Ratio] in Blood | LOINC | TRUE |  | 0.847 | 0 |
+| 3034801 | CD8+HLA-DR+ cells/cells in Blood | LOINC | TRUE | % | 0.846 | 15,560 |
+| 3026340 | CD5+CD8+ cells/cells in Blood | LOINC | TRUE | % | 0.846 | 0 |
+| 44787098 | Blasts/Leukocytes in Cord blood | LOINC | TRUE | % | 0.842 | 0 |
+| 37021413 | CD3+CD4+ (T4 helper) cells [#/volume] in Blood by Rapid immunoassay | LOINC | TRUE | 10*6/L | 0.842 | 0 |
+| 3035441 | CD4+HLA-DR+ cells/cells in Blood | LOINC | TRUE | % | 0.841 | 0 |
+| 3037816 | CD4+CD8+ cells/cells in Blood | LOINC | TRUE | % | 0.839 | 33,660 |
+| 44787103 | Blasts/Leukocytes in Blood from Fetus | LOINC | TRUE | % | 0.839 | 0 |
+| 3001728 | CD8+CD25+ cells/cells in Blood | LOINC | TRUE | % | 0.838 | 0 |
+| 40762014 | CD4+CD45RO+ cells/CD3+CD4+ (T4 helper) cells [# Ratio] in Blood | LOINC | TRUE | % | 0.836 | 0 |
+| 3036234 | Promyelocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.836 | 0 |
+| 3042847 | Granulocytes/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.834 | 4,810 |
+| 40763882 | CD8-CD57+ cells/cells in Blood | LOINC | TRUE | % | 0.832 | 29,450 |
+| 3035314 | CD8+CD57+ cells/cells in Blood | LOINC | TRUE | % | 0.832 | 3,060 |
+| 21493682 | TCR alpha beta cells/Cells.CD3 in Blood | LOINC | TRUE | % | 0.831 | 0 |
+| 3028907 | Blasts/Leukocytes in Synovial fluid | LOINC | TRUE | % | 0.830 | 0 |
+| 3035506 | CD8+CD95+ cells/cells in Blood | LOINC | TRUE | % | 0.830 | 0 |
+| 3018562 | Neutrophils/Leukocytes in Cerebral spinal fluid | LOINC | TRUE | % | 0.828 | 68,730 |
+| 3028880 | Blasts/Leukocytes in Pleural fluid | LOINC | TRUE | % | 0.827 | 0 |
+| 3034660 | CD4+CD45RO+ cells/cells in Blood | LOINC | TRUE | % | 0.825 | 4,280 |
+| 1761320 | CD3+CD4+ (T4 helper) cells/cells in Blood mononuclear cells | LOINC | TRUE |  | 0.824 | 0 |
+| 3002030 | Lymphocytes/Leukocytes in Blood | LOINC | TRUE | % | 0.823 | 280,827,340 |
+| 3014859 | CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Body fluid | LOINC | TRUE |  | 0.819 | 0 |
+| 3026757 | CD56 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.818 | 29,340 |
+| 3020358 | CD16+CD56+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.816 | 206,390 |
+| 3000810 | CD4+CD25+ cells/cells in Blood | LOINC | TRUE | % | 0.816 | 0 |
+| 3036131 | CD4+CD95+ cells/cells in Blood | LOINC | TRUE | % | 0.815 | 0 |
+| 37392800 | CD4/CD8 ratio | SNOMED | TRUE |  | 0.813 | 0 |
+| 3041326 | CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Tissue | LOINC | TRUE |  | 0.809 | 0 |
+| 3039219 | CD3-CD56+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.809 | 1,330 |
+| 3045467 | Natural killer cell function [Units/volume] in Blood | LOINC | TRUE | [arb'U] | 0.808 | 1,890 |
+| 3019082 | CD3+CD56+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.806 | 0 |
+| 3012302 | CD16C+CD56+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.802 | 1,380 |
+| 3032842 | CD3+CD16+CD56+ cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.800 | 13,460 |
+| 3027831 | CD3-CD16+CD56+ (Natural killer) cells/cells in Blood | LOINC | TRUE | % | 0.796 | 115,280 |
+| 3018718 | Plasma cells/Leukocytes in Blood | LOINC | TRUE | % | 0.795 | 5,924,140 |
+| 3020073 | CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Specimen | LOINC | TRUE |  | 0.792 | 71,700 |
+| 3036099 | CD158 cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.790 | 0 |
+| 3028079 | Lymphocytes/Leukocytes in Body fluid | LOINC | TRUE | % | 0.790 | 1,809,660 |
+| 3010083 | CD3-CD16+CD56+ (Natural killer) cells [#/volume] in Specimen | LOINC | TRUE | 10*6/L | 0.784 | 29,130 |
+| 3031759 | Lymphoblasts/Leukocytes in Blood | LOINC | TRUE | % | 0.783 | 0 |
+| 3000060 | B lymphocytes [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.781 | 412,020 |
+| 3022878 | CD20 cells/cells in Blood | LOINC | TRUE | % | 0.779 | 37,980 |
+| 3007357 | Lymphoma cells/Leukocytes in Blood | LOINC | TRUE | % | 0.778 | 0 |
+| 1260044 | Lambda lymphocytes/Lymphocytes in Bone marrow | LOINC | TRUE | % | 0.776 | 0 |
+| 40762135 | TCR gamma delta cells/cells in Tissue | LOINC | TRUE | % | 0.772 | 0 |
+| 3005460 | CD56 cells/cells in Blood | LOINC | TRUE | % | 0.770 | 73,510 |
+| 40758220 | CD3-CD56+ cells/cells in Blood | LOINC | TRUE | % | 0.767 | 2,240 |
+| 3030157 | CD56+CD57+ cells/cells in Blood | LOINC | TRUE | % | 0.767 | 0 |
+| 3003466 | CD3+CD56+ cells/cells in Blood | LOINC | TRUE | % | 0.766 | 18,590 |
+| 3015455 | CD16+CD56+ cells/cells in Blood | LOINC | TRUE | % | 0.763 | 206,110 |
+| 3002095 | CD94 cells/cells in Blood | LOINC | TRUE | % | 0.759 | 0 |
+| 3007672 | Kappa lymphocytes/Lymphocytes in Blood | LOINC | TRUE | % | 0.753 | 13,510 |
+| 3009722 | CD16C+CD56+ cells/cells in Blood | LOINC | TRUE | % | 0.750 | 0 |
+| 21493683 | TCR gamma delta cells/Cells.CD3 in Blood | LOINC | TRUE | % | 0.744 | 0 |
+| 3046045 | TCR gamma delta cells/cells in Specimen | LOINC | TRUE | % | 0.712 | 0 |
+| 40760541 | CD3+TCR gamma delta+ cells/cells in Body fluid | LOINC | TRUE | % | 0.697 | 0 |
+| 3052184 | TCR gamma delta Ag [Presence] in Tissue by Immune stain | LOINC | TRUE |  | 0.676 | 0 |
+| 3036444 | CD3+TCR gamma delta+ cells/cells in Specimen | LOINC | TRUE | % | 0.654 | 0 |
+| 3029686 | TCR gamma delta cells [#/volume] in Blood | LOINC | TRUE | 10*6/L | 0.642 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 5811 | abcg2-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 925 | 861 | 100% | name | 100 |  |  | N[74] |  |  |  |  |  | ABCG2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5812 | cyp2b6-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 951 | 875 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  | CYP2B6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5813 | cyp2c19-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 941 | 877 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  | CYP2C19 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5814 | cyp2c9-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 939 | 875 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  | CYP2C9 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5815 | cyp2d6-geeninvariaatiot,dna-tutkimus |  |  | 915 | 858 | 100% | name | 100 |  |  | N[74] |  |  |  |  |  | CYP2D6 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5816 | cyp3a5-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 929 | 866 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  | CYP3A5 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5817 | cyp4f2-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 939 | 875 | 100% | name+values | 20.45 | [11, 11, 11, 11, 11, 11, 13, 13, 13] |  | N[75] |  |  |  |  |  | CYP4F2 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5818 | dpyd-geeninnuleotidivariaatiot,dna-tutkimus |  |  | 534 | 502 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  | DPYD gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5819 | nudt15-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 941 | 877 | 100% | name | 97.34 |  |  | N[75] |  |  |  |  |  | NUDT15 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5820 | slco1b1-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 941 | 877 | 100% | name | 97.56 |  |  | N[75] |  |  |  |  |  | SLCO1B1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5821 | tpmt-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 939 | 875 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  | TPMT gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
-| 5822 | vkorc1-geeninnukleotidivariaatiot,dna-tutkimus |  |  | 941 | 877 | 100% | name | 100 |  |  | N[75] |  |  |  |  |  | VKORC1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method |
+| 6087 | b-b-cd19,b-solut | e9/l | e9/l | 130 | 100 | 94% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.03, 0.13, 0.25] |  | N[17];A[89];L[14] |  |  |  | Blood |  | CD19 cells [#/volume] in Blood |
+| 6088 | b-nk | e6/l | e6/l | 6324 | 2178 | 67% | name+unit+values | 0 | [59, 99, 134, 167, 202, 243, 293, 363, 504] | AF[90,590] AM[90,590] MM[84,724] | N[737];A[1475];L[26] |  | B -NK-solut |  | Blood |  | NK cells [#/volume] in Blood |
+| 6089 | b-nk | e9/l | e9/l | 2764 | 1217 | 29% | name+unit+values | 0 | [0.05, 0.08, 0.11, 0.14, 0.18, 0.22, 0.27, 0.34, 0.46] |  | N[806];A[216];L[99];H[12] |  | B -NK-solut |  | Blood |  | NK cells [#/volume] in Blood |
+| 6090 | b-nk |  |  | 376 | 293 | 4% | name+values | 73.4 | [0.06, 0.15, 0.21, 0.31, 0.47, 0.73, 87, 153, 233] | AF[84,724] AM[84,724] | N[12];A[71] |  | B -NK-solut |  | Blood |  | NK cells [#/volume] in Blood |
+| 6091 | b-nk,nk-solut | e9/l | e9/l | 131 | 101 | 100% | name+unit+values | 0 | [0.09, 0.12, 0.16, 0.2, 0.23, 0.28, 0.36, 0.42, 0.59] |  | N[81];A[24] |  |  |  | Blood |  | NK cells [#/volume] in Blood |
+| 6092 | b-solujenosuus | % | % | 1037 | 471 | 100% | name+unit+values | 0 | [0, 0, 0, 2, 5, 9, 12, 16, 25] |  | N[339];A[668] |  |  |  | Blood |  | B cells/100 lymphocytes in Blood |
+| 6093 | b-t-cd3,t-solut | e9/l | e9/l | 135 | 103 | 100% | name+unit+values | 0 | [0.64, 0.96, 1.17, 1.29, 1.47, 1.7, 2, 2.23, 2.5] |  | N[72];A[34];L[7];H[8] |  |  |  | Blood |  | CD3 cells [#/volume] in Blood |
+| 6094 | b-t-cd4 | e6/l | e6/l | 1652 | 762 | 19% | name+unit+values | 0 | [168, 248, 331, 427, 547, 668, 813, 956, 1243] | AF[404,1612] AM[404,1612] MM[404,1612] | A[687] |  |  | Lymfosyytit, T-auttajasolujen osuus | Blood |  | CD4 cells [#/volume] in Blood |
+| 6095 | b-t-cd4 | e9/l | e9/l | 6350 | 2605 | 75% | name+unit+values | 0 | [0.168, 0.26, 0.354, 0.45, 0.559, 0.679, 0.815, 0.991, 1.306] | AF[0.4,1.61] AM[0.4,1.61] | N[1506];A[1314];L[598];H[91] |  |  | Lymfosyytit, T-auttajasolujen osuus | Blood |  | CD4 cells [#/volume] in Blood |
+| 6096 | b-t-cd4 |  |  | 478 | 362 | 6% | name+values | 70.29 | [0.203, 0.258, 0.333, 0.429, 0.565, 0.688, 0.804, 0.961, 1.247] | AF[404,1612] AM[404,1612] | N[19];A[119];L[9] |  |  | Lymfosyytit, T-auttajasolujen osuus | Blood |  | CD4 cells [#/volume] in Blood |
+| 6097 | b-t-cd4,t-auttajasolut | e9/l | e9/l | 359 | 244 | 97% | name+unit+values | 0 | [0.19, 0.28, 0.38, 0.48, 0.61, 0.72, 0.85, 1.07, 1.4] |  | N[213];A[100];L[12];H[9] |  |  |  | Blood |  | CD4 cells [#/volume] in Blood |
+| 6098 | b-t-cd8 | e6/l | e6/l | 1195 | 616 | 27% | name+unit+values | 0 | [142, 210, 285, 364, 448, 526, 636, 792, 1174] | AF[220,1129] AM[220,1129] MM[220,1129] | A[378] |  |  | Lymfosyytit, T-estäjäsolujen osuus | Blood |  | CD8 cells [#/volume] in Blood |
+| 6099 | b-t-cd8 | e9/l | e9/l | 2861 | 1249 | 65% | name+unit+values | 0 | [0.15, 0.23, 0.3, 0.37, 0.46, 0.56, 0.69, 0.87, 1.14] |  | N[759];A[332];L[102];H[86] |  |  | Lymfosyytit, T-estäjäsolujen osuus | Blood |  | CD8 cells [#/volume] in Blood |
+| 6100 | b-t-cd8 |  |  | 312 | 240 | 7% | name | 79.49 |  | AF[220,1129] AM[220,1129] | N[9];A[54] |  |  | Lymfosyytit, T-estäjäsolujen osuus | Blood |  | CD8 cells [#/volume] in Blood |
+| 6101 | b-t-cd8,t-estäjäsolut | e9/l | e9/l | 135 | 103 | 100% | name+unit+values | 0 | [0.19, 0.27, 0.33, 0.37, 0.47, 0.56, 0.74, 0.9, 1.17] |  | N[74];A[32];L[7] |  |  |  | Blood |  | CD8 cells [#/volume] in Blood |
+| 6102 | blastit | % | % | 2042 | 779 | 7% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] | N[1595];A[37];H[370] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä |  |  | Blasts/100 leukocytes in Blood |
+| 6103 | blastit |  |  | 26508 | 9314 | 93% | name | 99.92 |  | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[1281] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä |  |  | Blasts/100 leukocytes in Blood |
+| 6104 | l-blastit | % | % | 28141 | 7760 | 15% | name+unit+values | 1.06 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[4263];A[3466];H[488] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä | Leukocyte |  | Blasts/100 leukocytes in Blood |
+| 6105 | l-blastit |  |  | 165520 | 35492 | 85% | name+values | 99.68 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[1770];A[13];H[12] |  |  | Blastisolut; Blastiosuus morfologisesti arvioituna luuytimestä | Leukocyte |  | Blasts/100 leukocytes in Blood |
+| 6106 | la-t-solut |  |  | 160 | 133 | 100% | name | 100 |  |  | N[61] |  |  | T-solureseptori gamma/delta-positiiviset solut ohutsuolen pintaepiteelissä |  |  | T cells.gamma delta in Small intestine |
+| 6107 | li-blastit |  |  | 1401 | 548 | 100% | name | 100 |  |  | N[367] | NEG 3% | Li-Blastisolut |  | Cerebrospinal fluid |  | Blasts/100 leukocytes in Cerebral spinal fluid |
+| 6108 | ly-b-cd19,b-solujenosuus | % | % | 129 | 102 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 4, 11] |  | N[11];A[91];L[17] |  |  |  | Lymphocyte |  | CD19 cells/100 lymphocytes in Blood |
+| 6109 | ly-lymfosyytit,b-cd19-solujenosuus | % | % | 218 | 162 | 56% | name+unit+values | 0 | [2, 3, 5, 7, 9, 12, 15, 19, 24] |  | N[41];A[65];L[17] |  |  |  | Lymphocyte |  | CD19 cells/100 lymphocytes in Blood |
+| 6110 | ly-lymfosyytit,b-cd19-solujenosuus |  |  | 172 | 93 | 44% | name | 100 |  |  | A[62] | BELOW 36% |  |  | Lymphocyte |  | CD19 cells/100 lymphocytes in Blood |
+| 6111 | ly-lymfosyytit,nk-solujenosuus | % | % | 385 | 217 | 96% | name+unit+values | 0 | [4, 7, 9, 11, 12, 15, 18, 22, 28] |  | N[79];A[59];L[10];H[9] |  |  |  | Lymphocyte |  | NK cells/100 lymphocytes in Blood |
+| 6112 | ly-lymfosyytit,t-cd3-solujenosuus | % | % | 377 | 209 | 96% | name+unit+values | 0 | [58, 66, 72, 76, 80, 84, 87, 89, 92] |  | N[55];A[123];L[11];H[34] |  |  |  | Lymphocyte |  | CD3 cells/100 lymphocytes in Blood |
+| 6113 | ly-lymfosyytit,t-estäjäsolujenosuus | % | % | 291 | 175 | 97% | name+unit+values | 0 | [16, 20, 24, 28, 31, 34, 39, 46, 57] |  | A[96] |  |  |  | Lymphocyte |  | CD8 cells/100 lymphocytes in Blood |
+| 6114 | ly-nk | % | % | 4021 | 1860 | 94% | name+unit+values | 0 | [4, 6, 8, 9, 11, 14, 17, 21, 29] | AF[5,26] AM[5,26] MM[5,26] | N[779];A[603];L[88];H[52] |  |  | NK-solut | Lymphocyte |  | NK cells/100 lymphocytes in Blood |
+| 6115 | ly-nk |  |  | 252 | 190 | 6% | name | 97.22 |  | AF[5,26] AM[5,26] | N[10];A[48] |  |  | NK-solut | Lymphocyte |  | NK cells/100 lymphocytes in Blood |
+| 6116 | ly-nk,nk-solujenosuus | % | % | 132 | 102 | 95% | name+unit+values | 0 | [5, 7, 9, 13, 14, 17, 19, 21, 30] |  | N[69];A[34] |  |  |  | Lymphocyte |  | NK cells/100 lymphocytes in Blood |
+| 6117 | ly-t-auttajasojenosuus | % | % | 353 | 243 | 98% | name+unit+values | 0 | [17, 24, 32, 36, 42, 47, 50, 55, 63] |  | N[183];A[124];L[12];H[12] |  |  |  | Lymphocyte |  | CD4 cells/100 lymphocytes in Blood |
+| 6118 | ly-t-cd3,t-solujenosuus | % | % | 135 | 103 | 100% | name+unit+values | 0 | [63, 73, 77, 79, 82, 83, 86, 89, 93] |  | N[53];A[55];H[7] |  |  |  | Lymphocyte |  | CD3 cells/100 lymphocytes in Blood |
+| 6119 | ly-t-cd4 | % | % | 2121 | 976 | 34% | name+unit+values | 0.05 | [19, 25, 30, 34.6, 39, 43, 48, 52, 58] | AF[33,58] AM[33,58] MM[33,58] | N[93];A[887];L[32] |  | Ly-Lymfosyytit, T-auttajasolujen osuus |  | Lymphocyte |  | CD4 cells/100 lymphocytes in Blood |
+| 6120 | ly-t-cd4 |  |  | 4093 | 1815 | 66% | name | 100 |  | AF[33,58] AM[33,58] | N[849];A[110] |  | Ly-Lymfosyytit, T-auttajasolujen osuus |  | Lymphocyte |  | CD4 cells/100 lymphocytes in Blood |
+| 6121 | ly-t-cd4/cd8,t-auttaja/estäjäsolujensuhde |  |  | 130 | 100 | 100% | name+values | 3.08 | [0.9, 1.2, 1.3, 1.6, 1.9, 2.1, 2.7, 3.1, 4.3] |  | N[72];A[30];H[6] |  |  |  | Lymphocyte |  | CD4 cells/CD8 cells [Ratio] in Blood |
+| 6122 | ly-t-cd8 | % | % | 3097 | 1451 | 93% | name+unit+values | 0 | [15, 19, 23, 27, 30, 34, 38, 44, 53] | AF[13,39] AM[13,39] MM[13,39] | N[877];A[552];L[36];H[210] |  | Ly-Lymfosyytit, T-estäjäsolujen osuus |  | Lymphocyte |  | CD8 cells/100 lymphocytes in Blood |
+| 6123 | ly-t-cd8 |  |  | 249 | 186 | 7% | name | 100 |  | AF[13,39] AM[13,39] | N[10];A[75] |  | Ly-Lymfosyytit, T-estäjäsolujen osuus |  | Lymphocyte |  | CD8 cells/100 lymphocytes in Blood |
+| 6124 | t-solujenosuus | % | % | 1037 | 471 | 100% | name+unit+values | 0 | [47, 56, 65, 70, 75, 80, 83, 87, 92] |  | N[439];A[546] |  |  |  | Thrombocyte |  | T cells/100 lymphocytes in Blood |
 

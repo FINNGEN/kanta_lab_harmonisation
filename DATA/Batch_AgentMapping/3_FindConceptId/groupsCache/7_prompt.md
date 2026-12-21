@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,162 +142,181 @@ Here is group 7.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3029937 | Albumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 535,060 |
-| 3014051 | Protein [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 73,560,830 |
-| 3011397 | Hemoglobin [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 39,235,080 |
+| 3018251 | Fasting glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 622,780 |
+| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 1,504,690 |
 | 3020491 | Glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 3,902,940 |
+| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3001501 | Glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 1.000 | 15,729,290 |
+| 3007821 | Glucose [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | mmol/L | 1.000 | 30,130 |
+| 3015024 | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 14,270 |
+| 3016701 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 13,640 |
+| 3012413 | Glucose [Moles/volume] in Serum or Plasma --2 hours post meal | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3008799 | Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3005570 | Glucose [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 72,710 |
+| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 1.000 | 4,910 |
 | 3009261 | Glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 19,218,720 |
-| 3000963 | Hemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 1.000 | 404,041,080 |
-| 3032080 | INR in Blood by Coagulation assay | LOINC | TRUE | 1 | 1.000 | 116,475,150 |
-| 3035350 | Ketones [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 23,396,520 |
-| 3000348 | Leukocyte esterase [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 121,712,060 |
-| 3021601 | Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 1.000 | 124,044,480 |
-| 3022621 | pH of Urine by Test strip | LOINC | TRUE | [pH] | 1.000 | 125,016,930 |
-| 3048529 | Troponin T.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 1.000 | 11,465,700 |
-| 40763086 | Leukocyte esterase [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.970 | 754,820 |
-| 3030758 | Nitrite [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.952 | 3,676,940 |
-| 3033745 | Troponin I.cardiac [Mass/volume] in Blood | LOINC | TRUE | ug/L | 0.951 | 38,655,570 |
-| 40760861 | Hemoglobin [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.949 | 754,820 |
-| 3019800 | Troponin T.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.948 | 2,507,330 |
-| 1091414 | Leukocyte esterase [Presence] in Urine | LOINC | TRUE |  | 0.947 | 0 |
-| 40760844 | Ketones [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.945 | 3,680,570 |
-| 3019077 | Protein [Presence] in 24 hour Urine by Test strip | LOINC | TRUE |  | 0.943 | 1,410 |
-| 3019572 | Troponin T.cardiac [Mass/volume] in Venous blood | LOINC | TRUE | ug/L | 0.942 | 562,590 |
+| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 1.000 | 38,093,470 |
+| 43054914 | Glucose tolerance 2 hours panel - Serum or Plasma | LOINC | TRUE |  | 1.000 | 0 |
+| 46236367 | Glucose [Moles/volume] in Serum, Plasma or Blood --2 hours post meal | LOINC | TRUE | mmol/L | 0.987 | 0 |
+| 3019047 | Glucose [Moles/volume] in Serum or Plasma --2.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.971 | 0 |
+| 3034101 | Glucose [Moles/volume] in Serum or Plasma --2.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.970 | 0 |
+| 3036895 | Glucose [Moles/volume] in Serum or Plasma --1.5 hours post dose glucose | LOINC | TRUE | mmol/L | 0.969 | 0 |
+| 46236950 | Fasting glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.965 | 0 |
+| 3006520 | Glucose [Moles/volume] in Serum or Plasma --2.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.965 | 0 |
+| 3007619 | Glucose [Moles/volume] in Serum or Plasma --1.6 hours post dose glucose | LOINC | TRUE | mmol/L | 0.963 | 0 |
+| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.963 | 0 |
+| 3003912 | Glucose [Moles/volume] in Serum or Plasma --1.3 hours post dose glucose | LOINC | TRUE | mmol/L | 0.962 | 0 |
+| 3040659 | Glucose [Moles/volume] in Serum or Plasma --1 hour post meal | LOINC | TRUE | mmol/L | 0.960 | 0 |
+| 3014194 | Glucose [Moles/volume] in Serum or Plasma --40 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.958 | 0 |
+| 3009154 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.955 | 0 |
+| 3018582 | Glucose [Moles/volume] in Serum or Plasma --20 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.954 | 0 |
+| 3042995 | Glucose [Moles/volume] in Serum or Plasma --1.5 hours post meal | LOINC | TRUE | mmol/L | 0.953 | 3,350 |
+| 3023228 | Glucose [Moles/volume] in Serum or Plasma --45 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.952 | 0 |
+| 3028247 | Glucose [Mass/volume] in Serum or Plasma --30 minutes post dose glucose | LOINC | TRUE | mg/L | 0.951 | 26,230 |
+| 3009877 | Glucose [Moles/volume] in Serum or Plasma --15 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.950 | 0 |
+| 3037432 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 100 g glucose PO | LOINC | TRUE | mmol/L | 0.950 | 0 |
+| 40757389 | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose insulin IV | LOINC | TRUE | mmol/L | 0.948 | 0 |
+| 3017538 | Glucose [Moles/volume] in Serum or Plasma --2 hours post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.948 | 17,160 |
+| 3030997 | Glucose tolerance 3 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.948 | 0 |
+| 40757394 | Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose insulin IV | LOINC | TRUE | mmol/L | 0.948 | 0 |
+| 3021737 | Glucose [Mass/volume] in Serum or Plasma --2 hours post meal | LOINC | TRUE | mg/L | 0.948 | 527,660 |
+| 3039422 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.947 | 0 |
+| 3026300 | Glucose [Mass/volume] in Serum or Plasma --2 hours post dose glucose | LOINC | TRUE | mg/L | 0.947 | 435,380 |
+| 3010300 | Glucose [Mass/volume] in Serum or Plasma --1 hour post dose glucose | LOINC | TRUE | mg/L | 0.947 | 2,348,200 |
+| 3041930 | Glucose [Moles/volume] in Serum or Plasma --post meal | LOINC | TRUE | mmol/L | 0.947 | 0 |
+| 1002388 | Glucose tolerance and insulin sensitivity 2 hour panel - Serum or Plasma | LOINC | TRUE |  | 0.946 | 0 |
+| 3020869 | Glucose [Moles/volume] in Serum or Plasma --1 hour post 50 g glucose PO | LOINC | TRUE | mmol/L | 0.946 | 0 |
+| 3001022 | Glucose [Moles/volume] in Serum or Plasma --10 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.946 | 0 |
+| 40762249 | Glucose [Moles/volume] in Urine by Automated test strip | LOINC | TRUE | mmol/L | 0.945 | 251,660 |
+| 3029335 | Glucose tolerance 4 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.944 | 0 |
+| 3049428 | Glucose [Moles/volume] in Serum or Plasma --5 minutes post dose glucose | LOINC | TRUE | mmol/L | 0.943 | 0 |
+| 3030737 | Glucose tolerance 5 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.942 | 0 |
 | 3030260 | Glucose [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.942 | 3,683,640 |
-| 40760845 | Protein [Presence] in Urine by Automated test strip | LOINC | TRUE |  | 0.935 | 3,715,660 |
-| 1091617 | C reactive protein [Mass/volume] in Serum, Plasma or Blood | LOINC | TRUE | mg/L | 0.931 | 0 |
-| 3042804 | Leukocyte esterase+Nitrite [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.931 | 167,470 |
-| 46236251 | Leukocyte esterase [Presence] in Body fluid by Automated test strip | LOINC | TRUE |  | 0.925 | 999,210 |
-| 3020460 | C reactive protein [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.914 | 19,578,100 |
-| 46236948 | Glucose [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.912 | 0 |
+| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.938 | 130,388,900 |
+| 3002666 | Glucose [Mass/volume] in Serum or Plasma --baseline | LOINC | TRUE | mg/L | 0.936 | 29,890 |
+| 21492888 | Glucose tolerance 2 hours gestational panel - Serum or Plasma | LOINC | TRUE |  | 0.935 | 0 |
+| 40758510 | Glucose [Moles/volume] in Serum or Plasma --2.5 hours post 75 g glucose PO | LOINC | TRUE | mmol/L | 0.933 | 0 |
+| 3029596 | Glucose tolerance 6 hours panel - Serum or Plasma | LOINC | TRUE |  | 0.930 | 0 |
+| 3037110 | Fasting glucose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.926 | 15,534,510 |
+| 3017703 | Fasting glucose [Moles/volume] in Capillary blood by Glucometer | LOINC | TRUE | mmol/L | 0.919 | 0 |
 | 3014305 | Glucose [Presence] in Blood by Test strip | LOINC | TRUE |  | 0.912 | 3,340 |
-| 3028893 | Ketones [Presence] in Urine | LOINC | TRUE |  | 0.910 | 11,820,360 |
-| 3042812 | Nitrite [Presence] in Urine | LOINC | TRUE |  | 0.910 | 8,603,460 |
+| 3035381 | Glucose [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.912 | 0 |
+| 3034962 | Glucose [Mass/volume] in Capillary blood by Glucometer | LOINC | TRUE | mg/L | 0.910 | 105,889,160 |
 | 3002574 | Fasting glucose [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.910 | 596,910 |
-| 3051387 | C reactive protein [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.906 | 164,060 |
-| 3009531 | Nitrite [Mass/volume] in Urine by Test strip | LOINC | TRUE | g/L | 0.904 | 6,760,160 |
-| 3021337 | Troponin I.cardiac [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.902 | 16,525,740 |
-| 3029305 | pH of Urine by Automated test strip | LOINC | TRUE | [pH] | 0.901 | 4,841,100 |
-| 3040151 | Glucose [Moles/volume] in Capillary blood | LOINC | TRUE | mmol/L | 0.901 | 0 |
-| 3024629 | Glucose [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.901 | 130,388,900 |
-| 3035320 | C reactive protein [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.899 | 3,540,080 |
-| 3003344 | Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.899 | 11,072,790 |
-| 3031015 | pH of 24 hour Urine by Test strip | LOINC | TRUE | [pH] | 0.898 | 2,700 |
-| 3025987 | Albumin [Presence] in Urine | LOINC | TRUE |  | 0.896 | 1,355,120 |
+| 3004501 | Glucose [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.905 | 740,310,710 |
+| 3004077 | Glucose [Mass/volume] in Capillary blood | LOINC | TRUE | mg/L | 0.904 | 14,238,870 |
+| 3030753 | Glucose tolerance 3 hours gestational panel - Serum or Plasma | LOINC | TRUE |  | 0.901 | 7,100 |
+| 3006669 | Glucose [Moles/volume] in Serum or Plasma --pre 12 hour fast | LOINC | TRUE | mmol/L | 0.899 | 0 |
+| 3007308 | Glucose [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.895 | 0 |
 | 3044242 | Glucose [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.894 | 98,080 |
-| 3049185 | Hemoglobin [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.894 | 83,500 |
 | 3038515 | Glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.894 | 14,910 |
-| 1469858 | Troponin T.cardiac [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | ug/L | 0.893 | 0 |
-| 42870365 | C reactive protein [Mass/volume] in Blood by High sensitivity method | LOINC | TRUE | mg/L | 0.890 | 2,422,920 |
-| 40769783 | Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.890 | 1,516,890 |
-| 3043688 | Hemoglobin [Mass/volume] in Body fluid | LOINC | TRUE | g/L | 0.888 | 10,571,510 |
-| 36660607 | Microalbumin [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.888 | 0 |
-| 3027484 | Hemoglobin [Mass/volume] in Blood by calculation | LOINC | TRUE | g/L | 0.887 | 8,657,930 |
-| 3005897 | Protein [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.886 | 129,934,090 |
-| 3023539 | Ketones [Mass/volume] in Urine by Test strip | LOINC | TRUE | mg/L | 0.884 | 123,481,110 |
-| 3037185 | Protein [Presence] in Urine | LOINC | TRUE |  | 0.883 | 38,093,470 |
-| 3020650 | Glucose [Presence] in Urine | LOINC | TRUE |  | 0.882 | 38,093,470 |
-| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.882 | 1,444,360 |
+| 46235168 | Fasting glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.893 | 0 |
+| 3020399 | Glucose [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.890 | 12,905,940 |
+| 44816585 | Glucose [Moles/volume] in 12 hour Urine | LOINC | TRUE | mmol/L | 0.889 | 0 |
 | 3035729 | Glucose [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 0.881 | 22,960 |
-| 3002173 | Hemoglobin [Mass/volume] in Arterial blood | LOINC | TRUE | g/L | 0.880 | 10,283,980 |
-| 3965306 | Troponin T.cardiac [Mass/volume] in 6 hour Serum or Plasma | LOINC | TRUE | ng/L | 0.877 | 0 |
-| 3013826 | Glucose [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.873 | 1,504,690 |
+| 3039896 | Glucose [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.880 | 754,820 |
+| 3043536 | Glucose [Moles/volume] in Serum or Plasma --12 AM specimen | LOINC | TRUE | mmol/L | 0.880 | 0 |
+| 3966401 | Fasting glucose [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 40762876 | Glucose [Moles/volume] in Serum or Plasma --3 PM specimen | LOINC | TRUE | mmol/L | 0.877 | 0 |
+| 3025791 | Fasting glucose [Presence] in Urine | LOINC | TRUE |  | 0.876 | 3,060 |
+| 3003169 | Glucose tolerance 2 hours gestational panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.876 | 71,900 |
+| 3045291 | Glucose [Moles/volume] in Serum or Plasma --12 PM specimen | LOINC | TRUE | mmol/L | 0.874 | 0 |
 | 3003453 | Glucose [Presence] in Urine by Test strip --30 minutes post dose glucose | LOINC | TRUE |  | 0.873 | 414,910 |
-| 3008770 | Glucose [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.873 | 4,910 |
+| 3030783 | Glucose tolerance gestational panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.872 | 0 |
 | 3000483 | Glucose [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.871 | 61,133,820 |
 | 3019493 | Glucose [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.871 | 8,430 |
-| 46235168 | Fasting glucose [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.870 | 0 |
-| 40762353 | Leukocyte esterase [Presence] in Cerebral spinal fluid by Test strip | LOINC | TRUE |  | 0.870 | 0 |
-| 40766103 | Ketones [Presence] in Urine by Test strip --1 hour post dose glucose | LOINC | TRUE |  | 0.868 | 0 |
-| 1469828 | Troponin I.cardiac [Mass/volume] in Serum, Plasma or Blood by High sensitivity method | LOINC | TRUE | ng/L | 0.867 | 0 |
-| 37208989 | Nitrite presence in urine | SNOMED | TRUE |  | 0.866 | 0 |
+| 43055143 | Glucose [Moles/volume] in Blood by Automated test strip | LOINC | TRUE | mmol/L | 0.866 | 14,810 |
+| 44786994 | Glucose [Moles/volume] in Urine collected for unspecified duration | LOINC | TRUE | mmol/L | 0.866 | 0 |
+| 37020480 | Glucose post glucagon stimulation panel - Serum or Plasma | LOINC | TRUE |  | 0.866 | 0 |
 | 3005589 | Glucose [Presence] in Urine by Test strip --1.5 hours post dose glucose | LOINC | TRUE |  | 0.865 | 0 |
-| 40758903 | Hemoglobin [Mass/volume] in Blood by Oximetry | LOINC | TRUE | g/L | 0.861 | 18,540 |
-| 648594 | Leukocyte esterase [Measurement] in Urine | LOINC | FALSE |  | 0.861 | 0 |
-| 3022493 | Free Hemoglobin [Mass/volume] in Plasma | LOINC | TRUE | mg/L | 0.859 | 126,150 |
-| 3006184 | Hemoglobin [Mass/volume] in Capillary blood | LOINC | TRUE | g/L | 0.858 | 545,330 |
-| 3038248 | Deoxyhemoglobin [Mass/volume] in Blood | LOINC | TRUE | g/L | 0.858 | 100,680 |
-| 40766104 | Ketones [Presence] in Urine by Test strip --3 hours post dose glucose | LOINC | TRUE |  | 0.853 | 0 |
-| 3051593 | INR in Capillary blood by Coagulation assay | LOINC | TRUE |  | 0.853 | 220,360 |
-| 3004119 | Hemoglobin [Mass/volume] in Venous blood | LOINC | TRUE | g/L | 0.852 | 622,250 |
-| 36306105 | Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | ng/L | 0.852 | 1,614,860 |
-| 3030830 | pH of Body fluid by Test strip | LOINC | TRUE | [pH] | 0.851 | 0 |
-| 40766105 | Ketones [Presence] in Urine by Test strip --4 hours post dose glucose | LOINC | TRUE |  | 0.849 | 6,950 |
-| 3043088 | Ketones [Presence] in 24 hour Urine | LOINC | TRUE |  | 0.847 | 16,700 |
-| 40762351 | Hemoglobin [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.846 | 4,612,970 |
-| 3030267 | Hemoglobin [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.843 | 604,640 |
-| 3006462 | Nitrate [Presence] in Urine | LOINC | TRUE |  | 0.842 | 102,610 |
+| 3041651 | Fasting glucose [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.863 | 0 |
+| 3048522 | Glucose [Moles/volume] in Serum or Plasma --pre dose glucose | LOINC | TRUE | mmol/L | 0.859 | 0 |
+| 40762874 | Glucose [Moles/volume] in Capillary blood by Glucometer --7 AM specimen | LOINC | TRUE | mmol/L | 0.858 | 0 |
+| 3042469 | Glucose [Moles/volume] in Serum or Plasma --pre-meal | LOINC | TRUE | mmol/L | 0.857 | 0 |
+| 3045498 | Galactose [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.852 | 0 |
+| 1091284 | Glucose [Moles/volume] in Interstitial fluid | LOINC | TRUE | mmol/L | 0.851 | 0 |
+| 3000361 | Glucose [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.847 | 0 |
+| 3008116 | Ketones [Moles/volume] in Urine by Test strip | LOINC | TRUE | mmol/L | 0.847 | 1,444,360 |
+| 645854 | Glucose [Measurement] in Urine | LOINC | FALSE |  | 0.846 | 0 |
+| 37173107 | Fasting glucose molar concentration in serum | SNOMED | TRUE |  | 0.841 | 0 |
+| 3028016 | Galactose [Presence] in Urine | LOINC | TRUE |  | 0.841 | 0 |
 | 3006893 | Glucose [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.841 | 29,300 |
-| 3013171 | Leukocyte esterase [Units/volume] in Urine | LOINC | TRUE |  | 0.840 | 7,897,610 |
-| 3029490 | Free Hemoglobin [Presence] in Urine | LOINC | TRUE |  | 0.839 | 45,060 |
-| 43055234 | pH of Vaginal fluid by Test strip | LOINC | TRUE | [pH] | 0.836 | 0 |
-| 3015736 | pH of Urine | LOINC | TRUE | [pH] | 0.833 | 15,315,560 |
-| 46234770 | C reactive protein [Moles/volume] in Serum or Plasma | LOINC | TRUE | nmol/L | 0.829 | 0 |
-| 3029872 | Protein [Mass/volume] in Urine by Automated test strip | LOINC | TRUE | mg/L | 0.828 | 1,383,240 |
-| 1469985 | C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay | LOINC | TRUE | mg/L | 0.827 | 0 |
-| 37208988 | Haemoglobin presence in urine | SNOMED | TRUE |  | 0.825 | 0 |
-| 1616736 | Protein/Creatinine Qualitative in Urine by Test strip | LOINC | TRUE |  | 0.824 | 0 |
-| 1988606 | C reactive protein [Units/volume] in Body fluid | LOINC | TRUE | [arb'U]/L | 0.822 | 0 |
-| 3010156 | C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method | LOINC | TRUE | mg/L | 0.822 | 6,953,000 |
-| 4198266 | Nitrite detected in urine | SNOMED | TRUE |  | 0.819 | 0 |
-| 3044417 | C reactive protein [Mass/volume] in Cerebral spinal fluid | LOINC | TRUE | mg/L | 0.815 | 0 |
-| 3036634 | Albumin [Presence] in 24 hour Urine by Electrophoresis | LOINC | TRUE |  | 0.809 | 29,280 |
-| 645998 | Albumin [Measurement] in Urine | LOINC | FALSE |  | 0.808 | 0 |
-| 4098200 | Urine dipstick for leukocyte esterase | SNOMED | TRUE |  | 0.808 | 16,970 |
-| 3042605 | INR in Platelet poor plasma or blood by Coagulation assay | LOINC | TRUE | 1 | 0.808 | 1,518,890 |
-| 3010169 | Leukocyte esterase [Enzymatic activity/volume] in Leukocytes | LOINC | TRUE |  | 0.807 | 3,140 |
-| 3000330 | Specific gravity of Urine by Test strip | LOINC | TRUE | 1 | 0.805 | 125,271,600 |
-| 40771046 | pH of Peritoneal fluid by Test strip | LOINC | TRUE | [pH] | 0.800 | 0 |
-| 1469687 | pH of Urine by pH-metry | LOINC | TRUE | [pH] | 0.798 | 0 |
-| 3046055 | Albumin [Presence] in Body fluid | LOINC | TRUE |  | 0.796 | 0 |
-| 4065777 | Urine nitrite | SNOMED | TRUE |  | 0.789 | 15,320 |
-| 3037242 | Nitrite [Mass/volume] in Urine | LOINC | TRUE | g/L | 0.786 | 2,313,390 |
-| 40761558 | Sulfites [Presence] in Urine by Test strip | LOINC | TRUE |  | 0.784 | 0 |
-| 40770969 | pH of Synovial fluid by Test strip | LOINC | TRUE | [pH] | 0.772 | 0 |
-| 3022217 | INR in Platelet poor plasma by Coagulation assay | LOINC | TRUE | 1 | 0.771 | 72,776,170 |
-| 3013466 | aPTT in Blood by Coagulation assay | LOINC | TRUE | s | 0.768 | 41,598,930 |
-| 3002417 | Prothrombin time (PT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.754 | 7,019,740 |
-| 3016290 | aPTT in Control Blood by Coagulation assay | LOINC | TRUE | s | 0.720 | 48,490 |
-| 40758476 | Ecarin clotting time (ECT) in Blood by Coagulation assay | LOINC | TRUE | s | 0.712 | 0 |
-| 40763950 | INR in Platelet poor plasma from Fetus by Coagulation assay | LOINC | TRUE | 1 | 0.697 | 0 |
-| 3053181 | Prothrombin time (PT) in Capillary blood by Coagulation assay | LOINC | TRUE | s | 0.695 | 192,170 |
+| 1092005 | Glucose [Mass/volume] in Venous blood by Glucometer | LOINC | TRUE | mg/L | 0.838 | 0 |
+| 647347 | Glucose [Measurement] in Capillary blood | LOINC | FALSE |  | 0.835 | 0 |
+| 3039379 | Sucrose [Presence] in Urine | LOINC | TRUE |  | 0.834 | 0 |
+| 1091312 | Glucose [Mass/volume] in Arterial blood by Glucometer | LOINC | TRUE | mg/L | 0.833 | 0 |
+| 3035250 | Fasting glucose [Mass/volume] in Capillary blood by Glucometer | LOINC | TRUE | mg/L | 0.832 | 9,060 |
+| 3040980 | Glucose [Presence] in Stool | LOINC | TRUE |  | 0.816 | 0 |
+| 1989265 | Glucose [Mass/volume] in Interstitial fluid | LOINC | TRUE | mg/L | 0.807 | 0 |
+| 648169 | Glucose [Measurement] in Interstitial fluid | LOINC | FALSE |  | 0.801 | 0 |
+| 1091681 | Glucose [Moles/volume] in Reporting Period mean Interstitial fluid by calculation | LOINC | TRUE | mmol/L | 0.771 | 0 |
+| 1091739 | Glucose standard deviation/Glucose mean in Reporting Period Interstitial fluid by calculation | LOINC | TRUE | % | 0.770 | 0 |
+| 37174353 | Percentage of time in target glucose range to total glucose monitoring time using minimally-invasive continuous glucose monitoring device | SNOMED | TRUE |  | 0.760 | 0 |
+| 1617103 | Glucose standard deviation Calculated | LOINC | TRUE | mg/L | 0.757 | 0 |
+| 1617169 | Average glucose [Mass/volume] in Interstitial fluid during Reporting Period | LOINC | TRUE | mg/L | 0.753 | 0 |
+| 3040806 | Glucose [Moles/volume] in Nonbiological fluid | LOINC | TRUE | mmol/L | 0.727 | 0 |
+| 3020044 | Glucose [Moles/volume] in Cerebral spinal fluid | LOINC | TRUE | mmol/L | 0.724 | 7,120 |
+| 1469878 | Time below range, low in Reporting Period Interstitial fluid by calculation | LOINC | TRUE | % | 0.706 | 0 |
+| 37174357 | Percentage of time below level 2 hypoglycaemic threshold to total continuous glucose monitoring time using minimally-invasive continuous glucose monitoring device | SNOMED | TRUE |  | 0.695 | 0 |
+| 37174358 | Percentage of time below level 1 hypoglycaemic threshold to total continuous glucose monitoring time using minimally-invasive continuous glucose monitoring device | SNOMED | TRUE |  | 0.691 | 0 |
+| 1469495 | Continuous glucose monitoring time in ranges panel | LOINC | TRUE |  | 0.690 | 0 |
+| 37174356 | Percentage of time above level 1 hyperglycaemic threshold to total continuous glucose monitoring time using minimally-invasive continuous glucose monitoring device | SNOMED | TRUE |  | 0.676 | 0 |
+| 37174355 | Percentage of time above level 2 hyperglycaemic threshold to total continuous glucose monitoring time using minimally-invasive continuous glucose monitoring device | SNOMED | TRUE |  | 0.674 | 0 |
+| 1469666 | Time below range, very low in Reporting Period Interstitial fluid by calculation | LOINC | TRUE | % | 0.666 | 0 |
+| 1470024 | Time above range, high in Reporting Period Interstitial fluid by calculation | LOINC | TRUE | % | 0.648 | 0 |
+| 37174373 | Percentage of readings in target range to total point-of-care capillary blood glucose readings using blood glucose meter | SNOMED | TRUE |  | 0.647 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 230 | (pikacrp) |  |  | 853 | 521 | 98% | name+values | 54.04 | [13, 17, 22, 26, 31, 38, 47, 64, 88] |  |  | ABOVE <1%, BELOW 51% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 231 | b-pikacrp | mg/l | mg/l | 2727 | 1102 | 69% | name+unit+values | 0 | [6, 8, 11, 16, 22, 30, 43, 61, 94] | AF[0,8] AM[0,8] MF[0,8] | N[584];H[2143] |  |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 232 | b-pikacrp |  |  | 1239 | 737 | 31% | name | 100 |  | AF[0,8] AM[0,8] | N[1207] | BELOW 97% |  |  | Blood |  | C reactive protein [Mass/volume] in Blood |
-| 233 | oma-u-tutk,u-alb |  |  | 1592 | 865 | 100% | name+values | 78.14 | [0, 0, 1, 1, 1, 1, 2, 2, 3] |  |  | POS 28%, NEG 6% |  |  |  |  | Albumin [Presence] in Urine by Test strip |
-| 234 | oma-u-tutk,u-alb-o |  |  | 962 | 640 | 100% | name+values | 32.74 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  |  | POS 15%, NEG 3% |  |  |  | Qualitative test (also semi-quantitative) | Albumin [Presence] in Urine by Test strip |
-| 235 | oma-u-tutk,u-eryt |  |  | 1589 | 866 | 100% | name+values | 67.59 | [0, 1, 1, 2, 2, 3, 3, 3, 4] |  |  | POS 40%, NEG 5% |  |  |  |  | Hemoglobin [Presence] in Urine by Test strip |
-| 236 | oma-u-tutk,u-eryt-o |  |  | 958 | 639 | 100% | name+values | 31.11 | [0, 0, 0, 0, 0, 1, 2, 3, 3] |  |  | POS 20%, NEG 3% |  |  |  | Qualitative test (also semi-quantitative) | Hemoglobin [Presence] in Urine by Test strip |
-| 237 | oma-u-tutk,u-gluk |  |  | 1602 | 866 | 100% | name+values | 86.52 | [0, 0, 0, 0, 0, 0, 1, 2, 4] |  |  | POS 4%, NEG 9% |  |  |  |  | Glucose [Presence] in Urine by Test strip |
-| 238 | oma-u-tutk,u-gluk-o |  |  | 961 | 640 | 100% | name+values | 24.77 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | POS 2%, NEG 5% |  |  |  | Qualitative test (also semi-quantitative) | Glucose [Presence] in Urine by Test strip |
-| 239 | oma-u-tutk,u-keto-o |  |  | 962 | 641 | 100% | name+values | 25.68 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  | POS 5%, NEG 5% |  |  |  | Qualitative test (also semi-quantitative) | Ketones [Presence] in Urine by Test strip |
-| 240 | oma-u-tutk,u-leuk |  |  | 1604 | 869 | 100% | name+values | 68.64 | [0, 1, 1, 2, 2, 3, 3, 3, 3] |  |  | POS 38%, NEG 5% |  |  |  |  | Leukocyte esterase [Presence] in Urine by Test strip |
-| 241 | oma-u-tutk,u-leuk-o |  |  | 970 | 643 | 100% | name+values | 28.66 | [0, 0, 0, 0, 0, 1, 2, 3, 3] |  |  | POS 19%, NEG 3% |  |  |  | Qualitative test (also semi-quantitative) | Leukocyte esterase [Presence] in Urine by Test strip |
-| 242 | oma-u-tutk,u-nitr |  |  | 1599 | 867 | 100% | name+values | 89.12 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  | POS 12%, NEG 10% |  |  |  |  | Nitrite [Presence] in Urine by Test strip |
-| 243 | oma-u-tutk,u-nitr-o |  |  | 968 | 642 | 100% | name+values | 30.68 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  | POS 7%, NEG 5% |  |  |  | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine by Test strip |
-| 244 | oma-u-tutk,u-ph |  |  | 2541 | 1480 | 100% | name+values | 2.44 | [5, 5, 5, 5, 6, 6, 6, 7, 7] |  |  |  |  |  |  |  | pH of Urine by Test strip |
-| 245 | pika-crp | mg/l | mg/l | 4919 | 2231 | 64% | name+unit+values | 0 | [6, 8, 11, 16, 22, 31, 44, 63, 95] | AF[0,10] AM[0,10] MF[0,10] | N[378];A[145];H[1038] |  |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 246 | pika-crp |  |  | 2772 | 1618 | 36% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] | N[610];H[15] | ABOVE 2%, BELOW 95% |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 247 | pika-crp-o | mg/l | mg/l | 1103 | 473 | 61% | name+unit+values | 0 | [6, 8, 11, 16, 23, 31, 49, 72, 107] | AF[,8] AM[,8] | H[857] |  |  |  |  | Qualitative test (also semi-quantitative) | C reactive protein [Mass/volume] in Blood |
-| 248 | pika-crp-o |  |  | 709 | 466 | 39% | name+values | 86.18 | [5, 8.7, 12, 17, 24, 28, 42, 59, 103] | AF[,8] AM[,8] | N[557];A[23];H[21] | ABOVE 2%, BELOW 84% |  |  |  | Qualitative test (also semi-quantitative) | C reactive protein [Mass/volume] in Blood |
-| 249 | pika-gluk | mmol/l | mmol/l | 1899 | 740 | 97% | name+unit+values | 0 | [5.3, 5.8, 6.2, 6.7, 7.3, 8.2, 9.2, 10.8, 13.8] |  | N[26] |  |  |  |  |  | Glucose [Moles/volume] in Blood |
-| 250 | pika-hb | g/l | g/l | 1101 | 710 | 88% | name+unit+values | 0 | [99, 112, 119, 126, 130, 134, 139, 144, 152] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 251 | pika-inr |  |  | 4491 | 162 | 100% | name+values | 0.38 | [1.8, 2, 2.1, 2.3, 2.4, 2.5, 2.7, 2.9, 3.3] | AF[2,3] AM[1.4,3] | N[196];L[23];H[16] |  |  |  |  |  | INR in Blood by Coagulation assay |
-| 252 | pika-tropt |  |  | 1014 | 644 | 100% | name | 92.6 |  |  |  | BELOW 88% |  |  |  |  | Troponin T.cardiac [Mass/volume] in Blood |
-| 253 | pikacrp | mg/l | mg/l | 574 | 198 | 95% | name+unit+values | 0 | [8, 8, 8, 8, 8, 8, 8, 14, 28] | AF[0,9] AM[0,9] | N[480];A[94] |  |  |  |  |  | C reactive protein [Mass/volume] in Blood |
-| 254 | pikagluk |  |  | 503 | 289 | 100% | name+values | 0.2 | [5.1, 5.4, 5.8, 6, 6.4, 6.9, 7.6, 8.4, 10.7] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood |
-| 255 | pikahb |  |  | 1111 | 621 | 100% | name+values | 0.09 | [111, 119, 124, 128, 133, 137, 141, 147, 154] |  |  |  |  |  |  |  | Hemoglobin [Mass/volume] in Blood |
-| 256 | pikainr |  |  | 1043 | 166 | 100% | name+values | 2.01 | [1.5, 1.8, 1.9, 2.1, 2.2, 2.4, 2.7, 2.9, 3.4] | AF[3.5,5.5] | L[21] |  |  |  |  |  | INR in Blood by Coagulation assay |
-| 257 | pikau-stix,u-eryt-o |  |  | 1496 | 948 | 100% | name+values | 0.53 | [0, 0, 0, 0, 1, 1, 1, 2, 3] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Hemoglobin [Presence] in Urine by Test strip |
-| 258 | pikau-stix,u-gluk-o |  |  | 1503 | 952 | 100% | name+values | 0.53 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Glucose [Presence] in Urine by Test strip |
-| 259 | pikau-stix,u-keto-o |  |  | 1500 | 949 | 100% | name+values | 0.6 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Ketones [Presence] in Urine by Test strip |
-| 260 | pikau-stix,u-leuk-o |  |  | 1482 | 940 | 100% | name+values | 0.54 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Leukocyte esterase [Presence] in Urine by Test strip |
-| 261 | pikau-stix,u-nitr-o |  |  | 1486 | 942 | 100% | name+values | 0.54 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Nitrite [Presence] in Urine by Test strip |
-| 262 | pikau-stix,u-ph |  |  | 1494 | 946 | 100% | name+values | 0.74 | [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  |  |  | pH of Urine by Test strip |
-| 263 | pikau-stix,u-prot-o |  |  | 1490 | 945 | 100% | name+values | 0.54 | [0, 0, 0, 0, 0, 0, 1, 1, 2] |  |  |  |  |  |  | Qualitative test (also semi-quantitative) | Protein [Presence] in Urine by Test strip |
+| 271 | -gluk-tbr | % | % | 160 | 77 | 100% | name+unit+values | 0 | [0, 0, 0, 1, 1, 2, 2, 4, 6] |  |  |  |  |  |  |  | Time below target glucose range [Time Fraction] in Interstitial fluid |
+| 272 | -gluk-tir | % | % | 164 | 79 | 100% | name+unit+values | 0 | [27, 38, 45, 50, 59, 66, 72, 75, 80] |  |  |  |  |  |  |  | Time in target glucose range [Time Fraction] in Interstitial fluid |
+| 273 | b-gluk-vt | mmol/l | mmol/l | 26387 | 3812 | 99% | name+unit+values | 0 | [5.3, 5.8, 6.4, 6.9, 7.4, 8, 8.8, 9.8, 11.9] | AF[4,6] AM[4,6] MF[4,6] MM[4,6] | N[6008];L[200];H[20122] |  |  |  | Blood |  | Glucose [Moles/volume] in Blood by Glucometer |
+| 274 | b-gluk-vt |  |  | 232 | 210 | 1% | name+values | 13.79 | [5.2, 5.6, 5.9, 6.4, 6.9, 7.6, 8.6, 9.9, 12.4] |  |  |  |  |  | Blood |  | Glucose [Moles/volume] in Blood by Glucometer |
+| 275 | b-gluk/tt |  |  | 114 | 30 | 100% | name | 0 |  |  |  |  |  |  | Blood |  | Glucose [Moles/volume] in Blood |
+| 276 | cb-gluk-v |  |  | 182 | 155 | 100% | name+values | 0 | [5.2, 5.7, 6.1, 6.4, 6.7, 7.4, 8.3, 9.9, 12] |  | A[108] |  |  |  | Capillary blood | Free or unconjugated | Glucose [Moles/volume] in Capillary blood |
+| 277 | cb-gluk-vt | mmol/l | mmol/l | 147 | 65 | 37% | name+unit+values | 0 | [5.6, 6.1, 6.8, 7.3, 8.2, 9.9, 12.2, 16, 20.1] |  | A[115] |  |  |  | Capillary blood |  | Glucose [Moles/volume] in Capillary blood by Glucometer |
+| 278 | cb-gluk-vt |  |  | 249 | 35 | 63% | name | 1.2 |  |  | A[219] |  |  |  | Capillary blood |  | Glucose [Moles/volume] in Capillary blood by Glucometer |
+| 279 | fp-gluk,t |  |  | 773 | 566 | 100% | name+values | 2.98 | [5.6, 6, 6.3, 6.7, 7.1, 7.5, 7.9, 8.8, 10.4] | AF[,6.1] AM[,6.1] |  |  |  |  | Fasting plasma |  | Fasting glucose [Moles/volume] in Serum or Plasma |
+| 280 | fp-gluk,tk |  |  | 1207 | 1054 | 100% | name+values | 0 | [4.8, 5, 5.3, 5.5, 5.9, 6.4, 7.1, 7.9, 9.3] | AF[,6.1] AM[,6.1] | N[657];H[540] |  |  |  | Fasting plasma |  | Fasting glucose [Moles/volume] in Serum or Plasma |
+| 281 | fp-gluk-0h | mmol/l | mmol/l | 156 | 132 | 41% | name+unit+values | 0 | [5.6, 5.9, 6, 6.2, 6.3, 6.4, 6.7, 6.9, 7.2] |  | A[88] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 282 | fp-gluk-0h |  |  | 229 | 130 | 59% | name+values | 5.68 | [4.5, 4.7, 4.8, 5, 5.1, 5.3, 5.5, 5.9, 6.4] |  |  |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 283 | fp-gluk-1 | mmol/l | mmol/l | 108 | 83 | 100% | name+unit+values | 0 | [5.5, 6.2, 6.8, 7.4, 7.9, 8.4, 8.8, 9.5, 10.2] |  | A[6] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 284 | fp-gluk-2 | mmol/l | mmol/l | 168 | 135 | 95% | name+unit+values | 0 | [4.7, 5.3, 5.7, 6.2, 6.8, 7.1, 7.7, 8.8, 10.2] | AF[0,7.8] AM[3,7.8] | N[74];A[8];H[30] |  |  |  | Fasting plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 285 | fp-gluk-p | mmol/l | mmol/l | 391 | 273 | 88% | name+unit+values | 0 | [4.8, 5.2, 5.6, 5.9, 6.1, 6.3, 6.5, 6.7, 7.2] | AF[4,6.1] AM[4,6.1] | N[203];H[188] |  |  |  | Fasting plasma | Upright (standing) | Fasting glucose [Moles/volume] in Serum or Plasma |
+| 286 | fp-gluk-sn | mmol/l | mmol/l | 1398 | 180 | 98% | name+unit+values | 0 | [5, 5.7, 6.2, 6.7, 7.2, 7.7, 8.3, 9.1, 10.8] |  |  |  |  |  | Fasting plasma |  | Fasting glucose [Moles/volume] in Serum or Plasma |
+| 287 | gluk-vieri |  |  | 310 | 195 | 100% | name+values | 0 | [5.1, 5.4, 5.8, 6.2, 6.7, 7.1, 8, 9, 11.3] | AF[3.5,5.5] | N[72];H[238] |  |  |  |  |  | Glucose [Moles/volume] in Blood by Glucometer |
+| 288 | glukbel-vp | mmol/l | mmol/l | 664 | 216 | 76% | name+unit+values | 0 | [4.8, 5.3, 5.8, 6.1, 6.4, 6.9, 7.3, 8.2, 10.2] | AF[0,8.6] AM[0,7.7] | N[649];A[15] |  |  |  |  |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 289 | glukbel-vp |  |  | 209 | 169 | 24% | name | 100 |  |  | N[209] |  |  |  |  |  | Glucose tolerance panel - Serum or Plasma |
+| 290 | glukvieri | mmol/l | mmol/l | 823 | 431 | 77% | name+unit+values | 0 | [5.3, 5.7, 6.1, 6.4, 6.9, 7.6, 8.6, 10.2, 12.3] |  |  |  |  |  |  |  | Glucose [Moles/volume] in Blood by Glucometer |
+| 291 | glukvieri |  |  | 251 | 224 | 23% | name+values | 1.59 | [5.2, 5.5, 5.8, 6, 6.3, 6.8, 7.3, 8.6, 10.5] | AF[4,6] AM[4,6] | N[19];H[25] |  |  |  |  |  | Glucose [Moles/volume] in Blood by Glucometer |
+| 292 | p-gluk,tk |  | mmol/l | 7423 | 2698 | 100% | name+unit+values | 1.75 | [5.6, 6.2, 6.7, 7.3, 8.1, 9, 10.2, 11.8, 14.5] | AF[,6.1] AM[,6.1] | N[630];H[2768] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 293 | p-gluk-0 | mmol/l | mmol/l | 264 | 197 | 91% | name+unit+values | 0 | [4.6, 4.8, 5, 5.1, 5.3, 5.6, 5.9, 6.3, 7] | AF[0,5.3] | N[61] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 294 | p-gluk-0h | mmol/l | mmol/l | 761 | 548 | 99% | name+unit+values | 0 | [4.5, 4.7, 5, 5.2, 5.4, 5.8, 6.1, 6.3, 6.7] |  | A[138] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 295 | p-gluk-1t | mmol/l | mmol/l | 167 | 104 | 91% | name+unit+values | 0 | [5.3, 5.9, 6.4, 6.7, 7.3, 7.7, 8.3, 8.9, 10.1] | AF[4,11.1] AM[4,11.1] | N[155];H[12] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose |
+| 296 | p-gluk-2t | mmol/l | mmol/l | 462 | 316 | 89% | name+unit+values | 0 | [4.6, 5.3, 5.8, 6.2, 6.6, 7.2, 7.9, 9, 11] | AF[4,7.7] AM[4,7.7] | N[306];L[15];H[141] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose |
+| 297 | p-gluk-a2 | mmol/l | mmol/l | 1644 | 1311 | 85% | name+unit+values | 0.06 | [6.1, 7.4, 8.8, 10.1, 11.3, 12.7, 14.3, 16.7, 19.4] |  | N[711] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post meal |
+| 298 | p-gluk-a2 |  |  | 284 | 226 | 15% | name+values | 5.99 | [6.4, 7.8, 9.3, 10.2, 11.3, 12.6, 13.7, 15.8, 18.4] |  | N[106] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma --2 hours post meal |
+| 299 | p-gluk-po | mmol/l | mmol/l | 820 | 282 | 75% | name+unit+values | 0 | [5.7, 6.4, 7.2, 7.8, 8.6, 9.4, 10.2, 11.5, 13.5] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 300 | p-gluk-po |  |  | 267 | 142 | 25% | name+values | 67.04 | [5.3, 6.1, 6.6, 7.1, 7.7, 8.4, 9.3, 11.4, 12.6] |  |  |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 301 | p-gluk-sn | mmol/l | mmol/l | 1252 | 343 | 32% | name+unit+values | 0 | [5.6, 6.2, 6.9, 7.6, 8.7, 10.1, 11.5, 13.6, 16.4] |  | N[1252] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 302 | p-gluk-sn |  |  | 2688 | 413 | 68% | name | 100 |  |  | N[2688] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma |
+| 303 | p-gluk-vt | 1 | 1 | 3378 | 1431 | 62% | name+unit+values | 0 | [5, 5.7, 6.3, 7.2, 8.2, 9.4, 11, 12.8, 15.9] | AF[4.2,6.3] AM[4.2,6] | N[247];A[792];H[30] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma by Glucometer |
+| 304 | p-gluk-vt | mmol/l | mmol/l | 2049 | 1377 | 38% | name+unit+values | 0.05 | [4.5, 4.7, 4.9, 5.1, 5.4, 5.8, 6.5, 7.6, 9.7] | AF[3.7,6.2] | N[154];A[633] |  |  |  | Plasma |  | Glucose [Moles/volume] in Serum or Plasma by Glucometer |
+| 305 | pt-gluk-0 | mmol/l | mmol/l | 272 | 234 | 64% | name+unit+values | 0 | [4.3, 4.6, 4.8, 5, 5.2, 5.5, 5.8, 6.2, 6.5] |  |  |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 306 | pt-gluk-0 |  |  | 152 | 110 | 36% | name+values | 2.63 | [4.5, 4.7, 4.8, 4.9, 5, 5.1, 5.3, 5.5, 5.8] |  | N[97];H[46] |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 307 | pt-gluk-0h | mmol/l | mmol/l | 955 | 621 | 87% | name+unit+values | 0 | [4.4, 4.6, 4.8, 4.9, 5, 5.2, 5.5, 5.8, 6.5] |  | A[13] |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 308 | pt-gluk-0h |  |  | 138 | 129 | 13% | name+values | 2.9 | [5, 5.1, 5.2, 5.5, 5.6, 5.8, 6, 6.2, 6.6] |  |  |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --baseline |
+| 309 | pt-gluk-30 |  |  | 131 | 128 | 100% | name+values | 3.05 | [7, 7.5, 7.8, 8.2, 8.5, 9.2, 9.7, 10.7, 12.2] |  |  |  |  |  | Patient |  | Glucose [Moles/volume] in Serum or Plasma --30 minutes post dose glucose |
+| 310 | pt-gluk-r2,tk |  |  | 289 | 276 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance 2 hours panel - Serum or Plasma |
+| 311 | pt-gluk-r8 |  |  | 231 | 219 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance panel - Serum or Plasma |
+| 312 | pt-gluk-rg |  |  | 118 | 95 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose tolerance panel - Serum or Plasma |
+| 313 | pt-gluk-sd |  |  | 824 | 527 | 100% | name | 100 |  |  |  |  |  |  | Patient |  | Glucose.standard deviation [Moles/volume] in Interstitial fluid |
+| 314 | u-gluk-0 |  |  | 9319 | 2064 | 100% | name+values | 46.82 | [0, 0, 0, 0, 0, 0, 0, 0, 3] |  | N[8271];A[111] | POS 9%, NEG 27% |  |  | Urine |  | Glucose [Moles/volume] in Urine by Test strip |
+| 315 | u-gluk-de |  |  | 152 | 150 | 100% | name+values | 0 | [1046, 1080, 1109, 1125, 1152, 1186, 1206, 1247, 1480] |  |  |  |  |  | Urine |  | Glucose [Moles/volume] in Urine |
+| 316 | u-gluk-hy |  |  | 2667 | 1395 | 100% | name | 100 |  |  | A[286] | NEG 89% |  |  | Urine |  | Glucose [Presence] in Urine |
+| 317 | u-gluk-o. |  |  | 25748 | 11469 | 100% | name | 99.96 |  |  | N[6967] | POS 9%, NEG 90% |  |  | Urine |  | Glucose [Presence] in Urine |
+| 318 | u-gluk-ov |  |  | 816 | 549 | 100% | name | 100 |  |  |  | POS 6%, NEG 94% |  |  | Urine |  | Glucose [Presence] in Urine |
+| 319 | u-gluk-pi |  |  | 422 | 273 | 100% | name | 95.97 |  |  |  | NEG 95% |  |  | Urine |  | Glucose [Presence] in Urine by Test strip |
 

@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,59 +158,43 @@ Here is group 85 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3902 | b-c-resktiivinenproteiini | mg/l | mg/l | 1201 | 715 | 60% | name+unit+values | 0 | [6, 8, 11, 15, 20, 26, 39, 58, 91] |  | N[787] |  |  |  | Blood |  |
-| 3903 | b-c-resktiivinenproteiini |  |  | 802 | 548 | 40% | name | 92.39 |  |  | N[498] | ABOVE 2%, BELOW 90% |  |  | Blood |  |
-| 3904 | b-crp | mg/l | mg/l | 5771 | 2963 | 54% | name+unit+values | 0 | [5, 7, 9, 13, 17, 24, 35, 54, 89] | AF[0,10] AM[0,10] | N[705];A[2020] |  |  | C-reaktiivinen proteiini | Blood |  |
-| 3905 | b-crp |  |  | 4882 | 3242 | 46% | name | 100 |  | AF[0,10] AM[0,10] | N[1071];A[50] | ABOVE 2%, BELOW 96% |  | C-reaktiivinen proteiini | Blood |  |
-| 3906 | b-crp-o | mg/l | mg/l | 4645 | 1856 | 63% | name+unit+values | 0 | [7, 10, 13, 18, 24, 33, 45, 64, 96] | AF[0,10] AM[0,10] MF[0,10] | A[1043] |  |  | C-reaktiivinen proteiini (kval) | Blood | Qualitative test (also semi-quantitative) |
-| 3907 | b-crp-o |  |  | 2696 | 1482 | 37% | name | 100 |  | AF[0,10] AM[0,10] |  | ABOVE 2%, BELOW 96% |  | C-reaktiivinen proteiini (kval) | Blood | Qualitative test (also semi-quantitative) |
-| 3908 | b-crp-vt | mg/l | mg/l | 33067 | 20283 | 57% | name+unit+values | 0 | [6, 8, 10, 13, 18, 26, 36, 53, 88] | AF[0,5] AM[0,5] MF[0,10] MM[0,5] | N[1094];A[4938];H[19782] |  | B -C-reaktiivinen proteiini, vieritutkimus |  | Blood |  |
-| 3909 | b-crp-vt |  |  | 25174 | 18076 | 43% | name | 100 |  | AF[,10] AM[,10] MF[,10] | N[2671];A[35];H[68] | ABOVE 1%, BELOW 98% | B -C-reaktiivinen proteiini, vieritutkimus |  | Blood |  |
-| 3910 | c-reaktiivinenproteiini | 1 | 1 | 2440 | 1496 | 8% | name+unit+values | 0 | [6, 9, 12, 17, 24, 35, 50, 71, 109] |  |  |  |  |  |  |  |
-| 3911 | c-reaktiivinenproteiini | mg/l | mg/l | 14056 | 5355 | 49% | name+unit+values | 0 | [4, 6, 9, 15, 23, 35, 51, 77, 125] | AF[0,3] AM[0,3] | N[868];A[34];H[13154] |  |  |  |  |  |
-| 3912 | c-reaktiivinenproteiini |  |  | 12438 | 7414 | 43% | name+values | 94.44 | [6, 9, 11, 17, 24, 37, 52, 72, 106] | AF[0,3] AM[0,3] | N[8698];H[52] | ABOVE <1%, BELOW 86% |  |  |  |  |
-| 3913 | c-reaktiivinenproteiini,herkkä,seerumista | mg/l | mg/l | 11085 | 8342 | 97% | name+unit+values | 0 | [0.3, 0.4, 0.6, 0.8, 1, 1.3, 1.8, 2.7, 4.5] | AF[,5] AM[,5] | N[10084];A[9];H[943] |  |  |  |  |  |
-| 3914 | c-reaktiivinenproteiini,pika,tehdäänitse | mg/l | mg/l | 997 | 633 | 55% | name+unit+values | 0 | [5, 5, 6, 8, 11, 15, 21, 34, 52] |  | N[26] |  |  |  |  |  |
-| 3915 | c-reaktiivinenproteiini,pika,tehdäänitse |  |  | 820 | 558 | 45% | name | 99.27 |  |  | N[26] | BELOW 97% |  |  |  |  |
-| 3916 | c-reaktiivinenproteiini,pikatesti,veri |  |  | 1673 | 845 | 91% | name+values | 42.74 | [6.4, 9, 13, 19, 28, 38, 52, 73, 108] |  | N[301] | ABOVE 1%, BELOW 41% |  |  |  |  |
-| 3917 | c-reaktiivinenproteiini,pikatesti,veri(23318b-crp-pt) | mg/l | mg/l | 944 | 551 | 77% | name+unit+values | 0.11 | [5, 5, 7, 9, 14, 19, 29, 45, 75] | AF[0,10] AM[0,10] | N[513];A[397] |  |  |  |  |  |
-| 3918 | c-reaktiivinenproteiini,plasmasta,vieritesti | mg/l | mg/l | 978 | 605 | 70% | name+unit+values | 0.41 | [5, 8, 10, 15, 22, 30, 43, 62, 100] | AF[0,10] | A[674] |  |  |  |  |  |
-| 3919 | c-reaktiivinenproteiini,tk:ntekemä |  |  | 1606 | 886 | 100% | name+values | 13.45 | [1.8, 3.1, 5, 8.1, 14, 22, 37, 58, 92] |  | N[364] | ABOVE 1%, BELOW 12% |  |  |  |  |
-| 3920 | c-reaktiivinenproteiini,vieritesti |  |  | 1249 | 656 | 96% | name+values | 25.06 | [2.1, 5, 7, 9, 13, 18, 28, 45, 78] |  |  | ABOVE <1%, BELOW 24% |  |  |  |  |
-| 3921 | c-reaktiivinenproteiini,vieritutkimus | mg/l | mg/l | 528 | 311 | 46% | name+unit+values | 0 | [5, 6, 8, 12, 15, 21, 33, 57, 85] | AF[0,10] AM[0,10] | N[137];H[281] |  |  |  |  |  |
-| 3922 | c-reaktiivinenproteiini,vieritutkimus |  |  | 631 | 406 | 54% | name+values | 58.8 | [6, 9, 15, 21, 32, 47, 62, 78, 112] | AF[0,10] AM[0,10] | N[286];A[13] | ABOVE 2%, BELOW 56% |  |  |  |  |
-| 3923 | c-reaktiivinenproteiini,vieritutkimus,plasmasta | mg/l | mg/l | 1778 | 1267 | 81% | name+unit+values | 0 | [3.1, 6, 9, 14, 20, 29, 42, 63, 97] |  | A[25] |  |  |  |  |  |
-| 3924 | c-reaktiivinenproteiini-pika(crp-pika) | mg/l | mg/l | 1488 | 865 | 75% | name+unit+values | 0 | [5, 7, 7, 7, 10, 14, 21, 32, 53] | AF[0,10] AM[0,10] | N[775];A[696] |  |  |  |  |  |
-| 3925 | c-reaktiivinenproteiini-pika(crp-pika) |  |  | 505 | 365 | 25% | name | 100 |  | AF[0,10] AM[0,10] |  | BELOW 96% |  |  |  |  |
-| 3926 | cb-crp |  | mg/l | 5408 | 1445 | 100% | name+unit+values | 37.59 | [6, 9, 12, 16, 23, 32, 44, 65, 95] |  |  | ABOVE <1%, BELOW 37% |  | C-reaktiivinen proteiini | Capillary blood |  |
-| 3927 | cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä | mg/l | mg/l | 2552 | 1390 | 78% | name+unit+values | 0 | [1.7, 3.1, 5.7, 9.6, 14, 23, 34, 57, 89] | AF[,5] AM[,5] MF[,5] MM[,5] | A[1516];H[317] |  |  |  |  |  |
-| 3928 | cp-c-reaktiivinenproteiini,ihopiston,hoitoyksikössä |  |  | 699 | 559 | 22% | name+values | 44.78 | [1.2, 1.6, 2.2, 2.8, 3.9, 4.7, 5.8, 7.3, 9] | AF[,5] AM[,5] | A[140] | ABOVE 6%, BELOW 38% |  |  |  |  |
-| 3929 | crp | mg/l | mg/l | 7275 | 3247 | 62% | name+unit+values | 0 | [6, 9, 12, 16, 22, 30, 42, 58, 90] | AF[0,10] AM[0,10] | N[18];A[53] |  |  | C-reaktiivinen proteiini |  |  |
-| 3930 | crp |  |  | 4451 | 2523 | 38% | name | 100 |  | AF[0,10] AM[0,10] | N[34] | NEG <1%, ABOVE 2%, BELOW 96% |  | C-reaktiivinen proteiini |  |  |
-| 3931 | fp-crp | mg/l | mg/l | 518 | 173 | 29% | name+unit+values | 0 | [14, 18, 26, 35, 46, 56, 74, 109, 154] | AF[,10] AM[,10] | A[431] |  |  | C-reaktiivinen proteiini | Fasting plasma |  |
-| 3932 | fp-crp |  |  | 1249 | 571 | 71% | name | 100 |  | AF[,10] AM[,10] |  | BELOW 100% |  | C-reaktiivinen proteiini | Fasting plasma |  |
-| 3933 | p-c-reaktiivinenproteiini | mg/l | mg/l | 71911 | 13056 | 65% | name+unit+values | 0 | [3, 6, 10, 16, 25, 38, 56, 85, 138] | AF[,4] AM[,4] MF[,4] MM[,4] | N[387];A[63383];H[482];HH[81] |  |  |  | Plasma |  |
-| 3934 | p-c-reaktiivinenproteiini |  |  | 39160 | 13289 | 35% | name | 99.82 |  | AF[,4] AM[,4] MF[,4] MM[,4] | N[1811];A[16911] | BELOW 98% |  |  | Plasma |  |
-| 3935 | p-c-reaktiivinenproteiini,pikatesti |  |  | 3090 | 1783 | 94% | name+values | 41.23 | [6, 9, 12, 16, 21, 29, 42, 63, 97] |  | N[1958] | ABOVE 1%, BELOW 36% |  |  | Plasma |  |
-| 3936 | p-c-reaktiivinenproteiini.pika |  |  | 529 | 349 | 98% | name+values | 17.01 | [2.1, 4.6, 7.9, 13, 19, 28, 48, 72, 105] |  | A[271] | BELOW 16% |  |  | Plasma |  |
-| 3937 | p-c-reaktiivinenproteiinipikahoitoyksiköt | mg/l | mg/l | 5707 | 2709 | 71% | name+unit+values | 0 | [5, 8, 12, 17, 25, 37, 54, 77, 114] | AF[,8] AM[,8] MF[,8] MM[,8] | A[80];H[4370] |  |  |  | Plasma |  |
-| 3938 | p-c-reaktiivinenproteiinipikahoitoyksiköt |  |  | 2314 | 1649 | 29% | name+values | 77.01 | [1.2, 1.4, 1.8, 2.3, 2.9, 3.9, 5.2, 6.5, 8.3] | AF[,8] AM[,8] MM[,8] | A[55] | ABOVE 4%, BELOW 72% |  |  | Plasma |  |
-| 3939 | p-crp | mg/l | mg/l | 4564989 | 340924 | 70% | name+unit+values | 0.62 | [3, 5, 8, 13, 21, 33, 51, 79, 131] | AF[0,4] AM[0,4] MF[0,4] MM[,4] | N[181939];A[2208705];AA[94];H[1157718];HH[117780] |  | P -C-reaktiivinen proteiini |  | Plasma |  |
-| 3940 | p-crp |  |  | 1964379 | 318518 | 30% | name | 100 |  | AF[0,4] AM[0,4] MF[0,4] MM[,4] | N[645362];A[21452];H[1684];HH[15] | NEG <1%, ABOVE <1%, BELOW 97% | P -C-reaktiivinen proteiini |  | Plasma |  |
-| 3941 | p-crp-o | mg/l | mg/l | 42193 | 22443 | 54% | name+unit+values | 0 | [6, 8, 11, 15, 21, 29, 41, 60, 93] | AF[0,10] AM[0,10] MF[,10] MM[,10] | N[4802];A[3353];L[457];H[24215] |  |  | C-reaktiivinen proteiini (kval) | Plasma | Qualitative test (also semi-quantitative) |
-| 3942 | p-crp-o |  |  | 35794 | 21484 | 46% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] MM[,10] | N[8647];A[169];L[1182];H[475] | ABOVE 2%, BELOW 94% |  | C-reaktiivinen proteiini (kval) | Plasma | Qualitative test (also semi-quantitative) |
-| 3943 | p-crp-vt | mg/l | mg/l | 10035 | 5126 | 67% | name+unit+values | 0.01 | [5, 7, 10, 14, 20, 28, 40, 60, 93] | AF[0,10] AM[0,10] MF[0,10] | N[143];A[4207] |  |  | C-reaktiivinen proteiini, vieritutkimus | Plasma |  |
-| 3944 | p-crp-vt |  |  | 5023 | 3375 | 33% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] | N[265];A[75] | ABOVE 3%, BELOW 94% |  | C-reaktiivinen proteiini, vieritutkimus | Plasma |  |
-| 3945 | p-hscrp | mg/l | mg/l | 3290 | 2997 | 78% | name+unit+values | 0 | [0.5, 0.6, 0.8, 1, 1.2, 1.6, 2.1, 3, 4.9] | AF[,3] AM[,3] | N[2490] |  | P -C-reaktiivinen proteiini, herkkä menetelmä |  | Plasma |  |
-| 3946 | p-hscrp |  |  | 914 | 856 | 22% | name | 100 |  |  | N[906] | BELOW 99% | P -C-reaktiivinen proteiini, herkkä menetelmä |  | Plasma |  |
-| 3947 | plasmanc-reaktiivinenproteiiniosoitus | mg/l | mg/l | 3282 | 2035 | 55% | name+unit+values | 0 | [6, 9, 13, 18, 26, 36, 51, 70, 106] | AF[0,10] AM[0,10] | N[593];A[251];H[2206] |  |  |  |  |  |
-| 3948 | plasmanc-reaktiivinenproteiiniosoitus |  |  | 2620 | 2094 | 44% | name | 98.44 |  | AF[0,10] AM[0,10] | N[1864];A[6];H[65] | ABOVE 3%, BELOW 92% |  |  |  |  |
-| 3949 | ps-crp |  |  | 674 | 124 | 100% | name+values | 27.45 | [2.8, 5.3, 7, 10, 14, 20, 31, 45, 71] |  |  | BELOW 26% |  | C-reaktiivinen proteiini | Pharyngeal secretion |  |
-| 3950 | s-c-reaktiivinenproteiini | mg/l | mg/l | 806 | 628 | 86% | name+unit+values | 0.12 | [0.4, 0.8, 1.1, 1.4, 2, 2.9, 4.9, 7.2, 17.1] | AF[0,3] AM[0,3] | N[598] |  |  |  | Serum |  |
-| 3951 | s-c-reaktiivinenproteiini,herkkä | mg/l | mg/l | 1389 | 1169 | 95% | name+unit+values | 0 | [0.4, 0.6, 0.8, 1.1, 1.6, 2.2, 3.2, 4.9, 8.3] | AF[0,3] AM[0,5] | N[947];A[365];H[59] |  |  |  | Serum |  |
-| 3952 | s-crp | mg/l | mg/l | 165840 | 81134 | 54% | name+unit+values | 0 | [1, 2, 4.42, 7, 10, 14, 20, 32, 57] | AF[0,10] AM[0,10] MF[0,10] MM[,10] | N[22169];A[2832];H[88820];HH[7] |  | S -C-reaktiivinen proteiini |  | Serum |  |
-| 3953 | s-crp |  |  | 138902 | 72551 | 46% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] MM[,10] | N[24228];A[13];L[42];H[61] | NEG <1%, ABOVE <1%, BELOW 99% | S -C-reaktiivinen proteiini |  | Serum |  |
-| 3954 | s-crp-o | mg/l | mg/l | 4416 | 2387 | 55% | name+unit+values | 0 | [5, 5, 7, 10, 13, 19, 28, 44, 76] | AF[0,10] AM[0,10] | N[1006];A[696];H[804] |  | S -C-reaktiivinen proteiini (kval) |  | Serum | Qualitative test (also semi-quantitative) |
-| 3955 | s-crp-o |  |  | 3326 | 2207 | 41% | name | 100 |  | AF[0,10] AM[0,10] MF[,10] | N[700];A[6];L[266] | ABOVE 1%, BELOW 91% | S -C-reaktiivinen proteiini (kval) |  | Serum | Qualitative test (also semi-quantitative) |
-| 3956 | s-hscrp | mg/l | mg/l | 1048 | 892 | 95% | name+unit+values | 0 | [0.3, 0.5, 0.7, 0.9, 1.2, 1.58, 2.2, 3.34, 5.9] | AF[0,3] AM[0,2.5] | N[562];A[16];H[148] |  | S -C-reaktiivinen proteiini, herkkä menetelmä |  | Serum |  |
+| 3791 | -ctgcnh,tk |  |  | 154 | 86 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3792 | -ctnh,tk |  |  | 154 | 86 | 100% | name | 100 |  |  |  | POS 5%, NEG 95% |  |  |  |  |
+| 3793 | -gcnh,tk |  |  | 154 | 86 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
+| 3794 | b-hb,tk |  |  | 1021 | 734 | 100% | name+values | 0.59 | [99, 108, 115, 120, 126, 131, 136, 140, 150] |  |  |  |  |  | Blood |  |
+| 3795 | b-tnipika | ug/l | ug/l | 187 | 179 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0.01, 0.01, 0.02] |  | A[9] |  |  |  | Blood |  |
+| 3796 | b-tnt,tk |  |  | 365 | 286 | 100% | name | 94.52 |  |  |  | BELOW 89% |  |  | Blood |  |
+| 3797 | b-tnt- |  |  | 791 | 412 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3798 | b-tnt-hy |  |  | 351 | 282 | 87% | name | 100 |  |  |  | NEG 2%, BELOW 92% |  |  | Blood |  |
+| 3799 | b-tnt-o-p |  |  | 203 | 159 | 100% | name | 97.04 |  | AF[0,2000] AM[0,2000] |  | NEG 12%, BELOW 70% |  |  | Blood | Upright (standing) |
+| 3800 | b-tnt-o-pika |  |  | 506 | 352 | 100% | name | 95.45 |  | AF[0,2000] AM[0,2000] |  | POS 1%, NEG 52%, BELOW 32% |  |  | Blood |  |
+| 3801 | b-tnt-oho |  |  | 212 | 148 | 100% | name | 84.91 |  |  |  | BELOW 69% |  |  | Blood |  |
+| 3802 | b-tnt-os |  |  | 141 | 86 | 100% | name | 86.52 |  |  |  | BELOW 79% |  |  | Blood |  |
+| 3803 | b-tnt-ospkl |  |  | 139 | 96 | 100% | name | 84.17 |  |  |  | BELOW 80% |  |  | Blood |  |
+| 3804 | b-tnt-pika |  |  | 257 | 138 | 100% | name | 86.77 |  |  |  | NEG 18%, BELOW 65% |  |  | Blood |  |
+| 3805 | b-tnt-pt | ng/l | ng/l | 110 | 75 | 7% | name+unit+values | 0 | [42, 44, 45, 51, 58, 70, 86, 114, 239] | AF[0,50] AM[0,50] | N[17];A[69] |  |  |  | Blood |  |
+| 3806 | b-tnt-pt |  |  | 1523 | 1196 | 93% | name | 95.4 |  | AF[0,50] AM[0,50] | N[465];A[33];H[8] | BELOW 92% |  |  | Blood |  |
+| 3807 | b-tnt/pik |  |  | 181 | 146 | 100% | name | 100 |  |  |  | POS 5%, NEG 69%, BELOW 12% |  |  | Blood |  |
+| 3808 | b-tnt/pika |  |  | 606 | 454 | 100% | name | 91.91 |  |  |  | POS 2%, NEG 17%, BELOW 67% |  |  | Blood |  |
+| 3809 | b-tntp |  |  | 1273 | 1133 | 96% | name | 100 |  | AF[,50] AM[,50] |  | NEG 4%, BELOW 96% |  |  | Blood |  |
+| 3810 | crp,tk |  | mg/l | 13305 | 4161 | 100% | name+unit+values | 33.01 | [2, 5, 7, 11, 15, 22, 30, 46, 73] | AF[,10] AM[,10] MF[,10] MM[,10] | N[7830];H[5428] | ABOVE <1%, BELOW 32% |  |  |  |  |
+| 3811 | e-anti-c3d |  |  | 186 | 160 | 100% | name | 100 |  |  |  | POS 14%, NEG 3% |  |  | Erythrocyte |  |
+| 3812 | e-anti-igg |  |  | 186 | 160 | 100% | name | 100 |  |  |  | POS 90% |  |  | Erythrocyte |  |
+| 3813 | inr,tk |  |  | 2984 | 167 | 100% | name+values | 1.34 | [1.8, 2, 2.2, 2.3, 2.4, 2.6, 2.8, 3, 3.4] | AF[2,3] AM[2,3] | N[1875];L[500];H[569] |  |  |  |  |  |
+| 3814 | nt- |  |  | 3324 | 2553 | 100% | name+values | 4.36 | [0.8, 1, 1.01, 1.1, 1.2, 1.3, 1.4, 1.6, 1.8] |  |  |  |  |  |  |  |
+| 3815 | p-tnt-hy |  |  | 699 | 517 | 93% | name | 93.85 |  | AF[0,40] AM[0,40] |  | BELOW 91% |  |  | Plasma |  |
+| 3816 | p-tnt-lb | ng/l | ng/l | 160 | 85 | 14% | name+unit+values | 0 | [44, 47, 52, 55, 65, 81, 115, 179, 425] | AF[,50] AM[,50] | A[115] |  |  |  | Plasma |  |
+| 3817 | p-tnt-lb |  |  | 991 | 635 | 86% | name | 100 |  | AF[,50] AM[,50] | A[69] | BELOW 93% |  |  | Plasma |  |
+| 3818 | p-tnt-pt | ng/l | ng/l | 191 | 113 | 11% | name+unit+values | 0 | [42, 44, 47, 49, 58, 73, 92, 162, 327] | AF[,50] AM[,50] | A[109] |  |  |  | Plasma |  |
+| 3819 | p-tnt-pt |  |  | 1476 | 1102 | 89% | name | 100 |  | AF[,50] AM[,50] |  | BELOW 97% |  |  | Plasma |  |
+| 3820 | p-tnt/pik |  |  | 150 | 109 | 100% | name | 100 |  |  |  | BELOW 89% |  |  | Plasma |  |
+| 3821 | p-tnt/pika |  |  | 464 | 302 | 100% | name | 97.63 |  |  |  | BELOW 90% |  |  | Plasma |  |
+| 3822 | p-tntpika |  |  | 998 | 732 | 95% | name | 98.7 |  |  | N[173];A[15] | BELOW 97% |  |  | Plasma |  |
+| 3823 | p-tt- | % | % | 1432 | 250 | 98% | name+unit+values | 0 | [60.1, 72, 78, 83, 89, 95, 102, 112, 122] | AF[70,130] AM[70,130] MF[70,130] MM[70,130] | A[320] |  |  |  | Plasma |  |
+| 3824 | ps-srtep,tk |  |  | 258 | 222 | 100% | name | 100 |  |  |  | NEG 83% |  |  | Pharyngeal secretion |  |
+| 3825 | tb1antigen-putki |  |  | 944 | 895 | 97% | name | 100 |  |  |  | BELOW 96% |  |  |  |  |
+| 3826 | tb2antigen-putki |  |  | 947 | 898 | 97% | name | 100 |  |  |  | BELOW 96% |  |  |  |  |
+| 3827 | u-ctgcnh,tk |  |  | 172 | 89 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 3828 | u-ctnho,tk |  |  | 131 | 94 | 100% | name | 100 |  |  |  | POS 5%, NEG 95% |  |  | Urine |  |
+| 3829 | u-gcnho,tk |  |  | 131 | 94 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
 

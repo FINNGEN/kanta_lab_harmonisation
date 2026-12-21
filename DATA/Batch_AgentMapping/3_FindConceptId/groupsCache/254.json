@@ -1,0 +1,382 @@
+{
+  "rows": [
+    {
+      "row_id": 10943,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs aktuaalibikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 19-31 with ref 21-28 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10944,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 18.9-31 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10945,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs hco3 without standard qualifier ; [Moles/volume] bcs unit mmol/l and values 20.6-31.8 ; in Arterial blood bcs ab- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014218",
+          "reason": "Reference range [22,26] across all demographic bins is characteristic of standard bicarbonate rather than actual bicarbonate."
+        }
+      ]
+    },
+    {
+      "row_id": 10946,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs hco3 without standard qualifier ; [Moles/volume] bcs values 19.1-31.9 and ref 22-26 ; in Arterial blood bcs ab- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014218",
+          "reason": "Reference range [22,26] is characteristic of standard bicarbonate rather than actual bicarbonate."
+        }
+      ]
+    },
+    {
+      "row_id": 10947,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs standardibikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 19.8-28.9 with ref 22-26 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10948,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs aktuaalibikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 19-31 ; in Arterial blood bcs arteriaverestä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10949,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs aktuaalibikarbonaatti ; [Moles/volume] bcs unit mmol/l ; in Venous blood bcs venaverestä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10950,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs aktuaalibikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 19-35 ; in Venous blood bcs venaverestä ; no POC method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10951,
+      "omop_concept_id": "3006576",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Blood",
+      "reasoning": "Bicarbonate bcs hco3 ; [Moles/volume] bcs unit mmol/l and values 18.9-30.2 with ref 22-27 ; in Blood bcs b- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10952,
+      "omop_concept_id": "3006576",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Blood",
+      "reasoning": "Bicarbonate bcs hco3 ; [Moles/volume] bcs ref AM[22,27] and standard Finnish unit mmol/l ; in Blood bcs b- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10953,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs unit mmol/l and values 19.2-33.2 with ref 22-27 ; in Capillary blood bcs kapi (truncated kapillaari)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10954,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs standard Finnish unit mmol/l despite missing unit and values ; in Capillary blood bcs kapi (truncated kapillaari)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10955,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs unit mmol/l and values 18.5-30.9 with ref 22-27 ; in Capillary blood bcs kapillaariveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10956,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs ref 22-27 and standard Finnish unit mmol/l ; in Capillary blood bcs kapillaariveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10957,
+      "omop_concept_id": "3006576",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs unit mmol/l and values 21.8-27.2 ; in Blood bcs koneveri (machine blood, mapped to general Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "koneveri specifies extracorporeal circuit/machine blood rather than unspecified whole blood, which has no exact LOINC system candidate."
+        }
+      ]
+    },
+    {
+      "row_id": 10958,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs unit mmol/l and values 21.4-30.3 with ref 22-29 ; in Venous blood bcs lask (truncated laskimoveri)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10959,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs unit mmol/l and values 21-30.7 with ref 22-29 ; in Venous blood bcs laskimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10960,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs ref 22-29 and standard Finnish unit mmol/l ; in Venous blood bcs laskimoveri",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10961,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs unit mmol/l and values 21.1-31.7 with ref 22-27 ; in Arterial blood bcs valt (truncated valtimoveri)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10962,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs standard Finnish unit mmol/l despite missing unit and values ; in Arterial blood bcs valt (truncated valtimoveri)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10963,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti(aktuaali) ; [Moles/volume] bcs unit mmol/l and values 20.1-32 with ref 22-27 ; in Arterial blood bcs valtimoveri",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10964,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 19-33 ; in Capillary blood bcs cb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10965,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs hco3 without standard qualifier ; [Moles/volume] bcs unit mmol/l and values 18.4-32 ; in Capillary blood bcs cb- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004490",
+          "reason": "Reference range [22,26] across all demographic bins is characteristic of standard bicarbonate rather than actual bicarbonate."
+        }
+      ]
+    },
+    {
+      "row_id": 10966,
+      "omop_concept_id": "3004490",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Capillary blood",
+      "reasoning": "Bicarbonate standard bcs standardibikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 20-30.1 with ref 22-26 ; in Capillary blood bcs cb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10967,
+      "omop_concept_id": "3004490",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Capillary blood",
+      "reasoning": "Bicarbonate standard bcs standardibikarbonaatti ; [Moles/volume] bcs ref 22-26 and standard Finnish unit mmol/l ; in Capillary blood bcs cb- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 10968,
+      "omop_concept_id": "3016293",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bicarbonate bcs aktuaalinenbikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 21-33 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10969,
+      "omop_concept_id": "3006923",
+      "omop_concept_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alanine aminotransferase bcs alaniiniaminotransferaasi ; [Enzymatic activity/volume] bcs unit u/l and values 13-49 with ref AF[,35] AM[,50] ; in Serum or Plasma bcs p- prefix ; no dry chemistry method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10970,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs alkalinenfosfataasi ; [Enzymatic activity/volume] bcs unit u/l and values 47-148 with ref 35-105 ; in Serum or Plasma bcs p- prefix ; no dry chemistry method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10971,
+      "omop_concept_id": "3016771",
+      "omop_concept_name": "Amylase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Amylase bcs amylaasi with ref 25-120 (total amylase) ; [Enzymatic activity/volume] bcs unit u/l and values 31-109 ; in Serum or Plasma bcs p- prefix ; no dry chemistry method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10972,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi without fasting prefix ; [Moles/volume] bcs unit mmol/l and values 5.4-11.4 with ref 4-6 ; in Serum or Plasma bcs p- prefix ; no dry chemistry method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10973,
+      "omop_concept_id": "3026910",
+      "omop_concept_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Gamma glutamyl transferase bcs glutamyyliransferaasi ; [Enzymatic activity/volume] bcs unit u/l and values 16-170 with ref AF[,40] AM[,60] ; in Serum or Plasma bcs p- prefix ; no dry chemistry method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10974,
+      "omop_concept_id": "3016293",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bicarbonate bcs hco3 ; [Moles/volume] bcs unit mmol/l and values 20-30 with ref 22-27 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10975,
+      "omop_concept_id": "3016293",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Serum or Plasma",
+      "reasoning": "Bicarbonate bcs hco3 ; [Moles/volume] bcs values 20.2-34.2 and ref 22-27 ; in Serum or Plasma bcs p- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10976,
+      "omop_concept_id": "3023103",
+      "omop_concept_name": "Potassium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Potassium bcs kalium ; [Moles/volume] bcs unit mmol/l and values 3.5-4.7 with ref 3.4-4.7 ; in Serum or Plasma bcs p- prefix ; no dry chemistry method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10977,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs kreatiniini ; [Moles/volume] bcs unit umol/l and values 48-120 with ref AF[50,90] AM[60,100] ; in Serum or Plasma bcs p- prefix ; no dry chemistry method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10978,
+      "omop_concept_id": "3020564",
+      "omop_concept_name": "Creatinine [Moles/volume] in Serum or Plasma",
+      "reasoning": "Creatinine bcs p-kreatiniini (duplicated string) ; [Moles/volume] bcs unit umol/l and values 47-170 ; in Serum or Plasma bcs p- prefix ; no dry chemistry method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10979,
+      "omop_concept_id": "3019550",
+      "omop_concept_name": "Sodium [Moles/volume] in Serum or Plasma",
+      "reasoning": "Sodium bcs natrium ; [Moles/volume] bcs unit mmol/l and values 134-145 with ref 137-144 ; in Serum or Plasma bcs p- prefix ; no dry chemistry method candidate available",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10980,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs aktuaalibikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 17-31 with ref 22-29 ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10981,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs aktuaalibikarbonaatti ; [Moles/volume] bcs values 21.1-29.9 ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10982,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs bikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 19-29 ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10983,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs hco3 without standard qualifier ; [Moles/volume] bcs unit mmol/l and values 20.5-30 ; in Venous blood bcs vb- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007628",
+          "reason": "Reference range AF[24,28] AM[23,28] closely matches standard venous bicarbonate rather than actual venous bicarbonate [22,29]."
+        }
+      ]
+    },
+    {
+      "row_id": 10984,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs hco3 ; [Moles/volume] bcs values 20.7-29.2 ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10985,
+      "omop_concept_id": "3007628",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Venous blood",
+      "reasoning": "Bicarbonate standard bcs standardibikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 20.1-28.9 with ref 24-28 ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10986,
+      "omop_concept_id": "1616794",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Central venous blood",
+      "reasoning": "Bicarbonate bcs aktuaalibikarbonaatti ; [Moles/volume] bcs unit mmol/l and values 22-30 ; in Central venous blood bcs zb- prefix (Finnish keskuslaskimoveri)",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 44 rows in group 254 were mapped to `in_target = TRUE` LOINC concepts. The group consists mainly of actual and standard bicarbonate measurements across arterial (`ab-`), venous (`vb-`), capillary (`cb-`), central venous (`zb-`), unspecified/machine blood (`b-`, `koneveri`), and plasma (`p-`) specimens, plus a block of dry-chemistry point-of-care plasma chemistry codes (`p-...,paikallisanalytiikka,kuivakemia`).\n\nNotable edge cases:\n- **Actual vs. standard bicarbonate (`ab-hco3`, `cb-hco3`, `vb-hco3`)**: Rows 10945, 10946, 10965, and 10983 have plain `hco3` names without `standardi`, so they were mapped to plain actual bicarbonate (`3008152`, `3015235`, `3027273`), but their reference ranges (`[22,26]` for arterial/capillary, `[23/24,28]` for venous) match standard bicarbonate rather than actual bicarbonate (`[21,28]` / `[22,27]` / `[22,29]`), so the corresponding `standard` LOINC concepts were recorded as alternatives.\n- **Extracorporeal/machine blood (`koneveri`)**: Row 10957 (`bikarbonaatti(aktuaali),koneveri`) has no exact LOINC system in the candidate list and was mapped to `Bicarbonate [Moles/volume] in Blood` (`3006576`) with medium certainty.\n- **Dry chemistry (`kuivakemia`)**: Rows 10969–10973 and 10976–10979 specify dry chemistry, for which no method-specific LOINC concepts exist in the candidate pool, so the standard `Serum or Plasma` concepts were selected."
+}

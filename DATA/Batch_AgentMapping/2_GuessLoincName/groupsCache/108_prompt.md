@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,84 +158,52 @@ Here is group 108 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4838 | -glutamyylitransferaasi-desialotransferriini-indeksi |  |  | 1029 | 732 | 100% | name+values | 1.07 | [2.5, 2.7, 2.9, 3.1, 3.3, 3.6, 3.8, 4.2, 4.6] |  | N[685] |  |  |  |  |  |
-| 4839 | alaniiniaminotransferaasi | u/l | u/l | 31547 | 15318 | 94% | name+unit+values | 0 | [13, 16, 18, 21, 23, 26, 30, 36, 48] | AF[,35] AM[,50] | N[26954];A[93];H[4500] |  |  |  |  |  |
-| 4840 | alaniiniaminotransferaasi |  |  | 2016 | 827 | 6% | name | 100 |  | AF[,35] AM[,50] | N[600] | BELOW 3% |  |  |  |  |
-| 4841 | alkalinenfosfataasi | u/l | u/l | 7240 | 4832 | 94% | name+unit+values | 0 | [52, 59, 66, 72, 79, 86, 96, 111, 143] | AF[35,105] AM[35,105] | N[5495];A[29];L[62];H[1593] |  |  |  |  |  |
-| 4842 | angiotensiini-1-konvertaasi | u/l | u/l | 604 | 460 | 94% | name+unit+values | 0 | [21, 27, 34, 40, 46, 53, 61, 70, 81] | AF[0,70] AM[0,70] | N[307];A[55];H[64] |  |  |  |  |  |
-| 4843 | aspartaattiaminotransferaasi | u/l | u/l | 620 | 442 | 85% | name+unit+values | 0 | [20, 22, 25, 27, 29, 32, 37, 42, 65] | AF[15,35] AM[15,45] | N[466];H[142] |  |  |  |  |  |
-| 4844 | b-fosfatidyylietanoli | umol/l | umol/l | 7580 | 4210 | 48% | name+unit+values | 0.07 | [0.06, 0.1, 0.15, 0.21, 0.29, 0.41, 0.6, 0.89, 1.48] | AF[0,0.3] AM[0,0.3] | N[2460];A[1749];H[1910] |  |  |  | Blood |  |
-| 4845 | b-fosfatidyylietanoli |  |  | 8332 | 6260 | 52% | name+values | 90.59 | [0.08, 0.12, 0.19, 0.28, 0.39, 0.57, 0.79, 1.13, 1.86] | AF[0,0.3] AM[0,0.3] | N[4361];A[510];H[24] | ABOVE <1%, BELOW 84% |  |  | Blood |  |
-| 4846 | b-fosfatidyylietanoli,verestä | umol/l | umol/l | 2216 | 1304 | 43% | name+unit+values | 0 | [0.07, 0.1, 0.14, 0.2, 0.28, 0.41, 0.57, 0.86, 1.42] | AF[,0.3] AM[0,0.3] | N[527];A[988];H[81] |  |  |  | Blood |  |
-| 4847 | b-fosfatidyylietanoli,verestä |  |  | 2918 | 1979 | 57% | name | 98.25 |  | AF[0,0.3] AM[0,0.3] | N[801];A[55] | ABOVE <1%, BELOW 48% |  |  | Blood |  |
-| 4848 | b-laktaatti,päivystystutkimus | mmol/l | mmol/l | 13581 | 3850 | 99% | name+unit+values | 0 | [0.6, 0.7, 0.9, 1, 1.1, 1.3, 1.6, 2, 2.8] | AF[0.5,1.7] AM[0.5,1.7] | N[2891];A[2449];L[83];H[1116] |  |  |  | Blood |  |
-| 4849 | du-pi | mmol | mmol | 629 | 488 | 84% | name+unit+values | 0.16 | [14, 19.6, 22.8, 26.8, 30, 33.3, 37.9, 43.4, 51.8] | AF[20,50] AM[20,50] | N[100];A[147];L[43];H[13] |  | dU-Fosfaatti, epäorgaaninen |  | 24-hour urine |  |
-| 4850 | fosfaatti,epäorgaaninen | mmol/l | mmol/l | 546 | 379 | 97% | name+unit+values | 0 | [0.82, 0.91, 0.98, 1.04, 1.09, 1.14, 1.19, 1.29, 1.45] | AF[0.76,1.41] | N[437];H[78] |  |  |  |  |  |
-| 4851 | fosfatidyylietanoli | umol/l | umol/l | 2589 | 1587 | 47% | name+unit+values | 0 | [0.05, 0.08, 0.13, 0.19, 0.26, 0.39, 0.56, 0.89, 1.53] | AF[0,0.3] AM[0,0.3] | N[1001];A[707];H[476] |  |  |  |  |  |
-| 4852 | fosfatidyylietanoli |  |  | 2973 | 2191 | 53% | name+values | 95.9 | [0.07, 0.18, 0.3, 0.41, 0.59, 0.87, 1.13, 1.38, 1.76] | AF[0,0.3] AM[0,0.3] | N[1396];A[93];H[7] | ABOVE <1%, BELOW 85% |  |  |  |  |
-| 4853 | fosfatidyylietanoli,verestä | umol/l | umol/l | 4935 | 3369 | 48% | name+unit+values | 0 | [0.06, 0.08, 0.11, 0.15, 0.21, 0.29, 0.42, 0.64, 1.13] | AF[,0.3] AM[,0.3] | N[2442];A[641];H[1240] |  |  |  |  |  |
-| 4854 | fosfatidyylietanoli,verestä |  |  | 5412 | 4636 | 52% | name | 99.21 |  | AF[0,0.3] AM[,0.3] | N[2545];A[30] | ABOVE <1%, BELOW 23% |  |  |  |  |
-| 4855 | fp-afos | u/l | u/l | 595 | 339 | 100% | name+unit+values | 0 | [48, 55, 60, 64, 68, 74, 82, 90, 106] |  | A[71] |  |  | Alkalinen fosfataasi | Fasting plasma |  |
-| 4856 | fp-alat | u/l | u/l | 1830 | 732 | 100% | name+unit+values | 0 | [15, 17, 20, 22, 25, 29, 35, 42, 58] |  | A[363] |  |  | Alaniiniaminotransferaasi | Fasting plasma |  |
-| 4857 | fp-fosfaatti,epäorgaaninen | mmol/l | mmol/l | 2289 | 561 | 99% | name+unit+values | 0 | [0.83, 0.94, 1.03, 1.12, 1.2, 1.3, 1.42, 1.61, 1.95] | AF[0.76,1.41] AM[0.71,1.23] | N[12];A[990] |  |  |  | Fasting plasma |  |
-| 4858 | fp-gt | u/l | u/l | 772 | 452 | 99% | name+unit+values | 0 | [16, 20, 24, 28, 33, 40, 50, 67, 104] |  | A[218] |  |  | Glutamyylitransferaasi | Fasting plasma |  |
-| 4859 | fp-pi | mmol/l | mmol/l | 197986 | 35518 | 99% | name+unit+values | 0.09 | [0.78, 0.9, 0.99, 1.07, 1.15, 1.24, 1.37, 1.54, 1.84] | AF[0.76,1.41] AM[0.71,1.23] MF[0.9,1.5] MM[1.1,1.8] | N[20309];A[67993];L[2280];H[6880] |  | fP-Fosfaatti, epäorgaaninen |  | Fasting plasma |  |
-| 4860 | fp-pi |  |  | 1610 | 1089 | 1% | name | 100 |  | AF[0.76,1.41] AM[0.71,1.23] | N[20];A[36] | BELOW <1% | fP-Fosfaatti, epäorgaaninen |  | Fasting plasma |  |
-| 4861 | fp-reninm | mu/l | mu/l | 1660 | 1119 | 91% | name+unit+values | 0.54 | [3, 5, 8.8, 12.3, 17.5, 25.9, 39.3, 68.7, 151.3] | AF[4.4,46] AM[4.4,46] | N[23];A[498];L[53];H[59] |  | fP-Reniini, konsentraatio |  | Fasting plasma |  |
-| 4862 | fs-ace | u/l | u/l | 35702 | 17530 | 91% | name+unit+values | 0.04 | [20, 27, 32, 37, 42, 47, 54, 63, 77] | AF[9,65] AM[9,65] MF[9,70] MM[,65] | N[8078];A[5704];L[53];H[1602] |  | fS-Angiotensiini-1-konvertaasi |  | Fasting serum |  |
-| 4863 | fs-ace |  |  | 3563 | 2171 | 9% | name+values | 90.18 | [12, 22, 29, 34, 39, 45, 50, 61, 75] | AF[9,65] AM[9,65] | N[1136];A[705];L[39];H[31] | ABOVE <1%, BELOW 79% | fS-Angiotensiini-1-konvertaasi |  | Fasting serum |  |
-| 4864 | fs-pi | mmol/l | mmol/l | 3171 | 2458 | 100% | name+unit+values | 0 | [0.91, 0.99, 1.04, 1.09, 1.14, 1.18, 1.23, 1.29, 1.38] | AF[0.85,1.5] AM[0.75,1.35] | N[1643];A[46];L[101];H[84] |  | fS-Fosfaatti, epäorgaaninen |  | Fasting serum |  |
-| 4865 | glutamyylitransferaasi | u/l | u/l | 2092 | 1405 | 93% | name+unit+values | 0 | [15, 19, 23, 30, 38, 49, 66, 101, 188] | AF[0,40] | N[1258];A[59];H[775] |  |  |  |  |  |
-| 4866 | kalium,koneveri | mmol/l | mmol/l | 505 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 4867 | kloridi,koneveri | mmol/l | mmol/l | 505 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 4868 | laktaatti,koneveri | mmol/l | mmol/l | 505 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 4869 | laktaatti,päivystystutkimus,verestä | mmol/l | mmol/l | 575 | 153 | 100% | name+unit+values | 0 | [0.7, 0.8, 1, 1.1, 1.4, 1.7, 2, 2.4, 3.2] |  | A[231] |  |  |  |  |  |
-| 4870 | laktaatti,verestä,pikatesti | mmol/l | mmol/l | 975 | 665 | 99% | name+unit+values | 0 | [0.7, 0.9, 1, 1.2, 1.4, 1.6, 1.8, 2.2, 3] |  | A[202] |  |  |  |  |  |
-| 4871 | li-ace | u/l | u/l | 1244 | 1149 | 40% | name+unit+values | 2.73 | [0.8, 0.8, 0.9, 0.9, 1, 1, 1.1, 1.2, 1.6] | AF[,1.2] AM[,1.2] | N[194];A[157];H[72] |  | Li-Angiotensiini-1-konvertaasi |  | Cerebrospinal fluid |  |
-| 4872 | li-ace |  |  | 1848 | 1758 | 60% | name | 97.4 |  | AF[,1.2] AM[,1.2] | N[264];A[11] | BELOW 94% | Li-Angiotensiini-1-konvertaasi |  | Cerebrospinal fluid |  |
-| 4873 | natrium,koneveri | mmol/l | mmol/l | 505 | 33 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
-| 4874 | p-afos | u/l | u/l | 2824237 | 327096 | 99% | name+unit+values | 0.01 | [49, 57, 64, 70, 77, 85, 95, 111, 150] | AF[35,105] AM[35,105] MF[35,125] MM[55,330] | N[587189];A[455675];L[10753];H[205274] |  | P -Alkalinen fosfataasi |  | Plasma |  |
-| 4875 | p-afos |  |  | 30127 | 16070 | 1% | name | 100 |  | AF[35,105] AM[35,105] | N[374];A[3636];L[16];H[29] | ABOVE <1%, BELOW <1% | P -Alkalinen fosfataasi |  | Plasma |  |
-| 4876 | p-alaniiniaminotransferaasi | u/l | u/l | 95658 | 29710 | 97% | name+unit+values | 0 | [13, 16, 18, 21, 23, 27, 31, 39, 55] | AF[0,35] AM[0,50] MF[,35] | N[4375];A[16679];H[314] |  |  |  | Plasma |  |
-| 4877 | p-alaniiniaminotransferaasi |  |  | 3230 | 1827 | 3% | name+values | 82.94 | [37, 41, 46, 52, 56, 62, 69, 81, 117] | AF[,35] AM[,50] | N[92];A[533] | BELOW 60% |  |  | Plasma |  |
-| 4878 | p-alat | u/l | u/l | 5213295 | 428778 | 97% | name+unit+values | 0.01 | [13, 16, 19, 21, 24, 28, 33, 41, 60] | AF[0,35] AM[0,50] MF[0,40] MM[,40] | N[1194494];A[658430];AA[345];L[1125];H[368870];HH[192] |  | P -Alaniiniaminotransferaasi |  | Plasma |  |
-| 4879 | p-alat |  |  | 149071 | 64729 | 3% | name | 100 |  | AF[,35] AM[,50] MF[,40] MM[,40] | N[31679];A[5797];H[46] | ABOVE <1%, BELOW 42% | P -Alaniiniaminotransferaasi |  | Plasma |  |
-| 4880 | p-alkalinenfosfataasi | u/l | u/l | 44236 | 12931 | 99% | name+unit+values | 0 | [52, 61, 67, 74, 81, 89, 99, 114, 154] | AF[35,105] AM[35,105] | N[1111];A[11557] |  |  |  | Plasma |  |
-| 4881 | p-alkalinenfosfataasi |  |  | 564 | 459 | 1% | name+values | 35.11 | [54, 60, 67, 74, 81, 92, 104, 118, 169] | AF[35,105] AM[35,105] | N[250];L[6];H[105] |  |  |  | Plasma |  |
-| 4882 | p-asat | u/l | u/l | 493773 | 147005 | 97% | name+unit+values | 0.01 | [17, 20, 22, 24, 27, 30, 35, 45, 70] | AF[15,35] AM[15,45] MF[15,50] MM[,50] | N[98292];A[95902];L[8753];H[32318] |  | P -Aspartaattiaminotransferaasi |  | Plasma |  |
-| 4883 | p-asat |  |  | 15407 | 7872 | 3% | name | 100 |  | AF[15,35] AM[15,45] MF[,35] MM[,50] | N[477];A[1963];L[603];H[55] | ABOVE <1%, BELOW 7% | P -Aspartaattiaminotransferaasi |  | Plasma |  |
-| 4884 | p-aspartaattiaminotransferaasi | u/l | u/l | 13617 | 8088 | 98% | name+unit+values | 0 | [15, 18, 20, 22, 25, 27, 31, 37, 54] | AF[15,35] AM[15,45] | N[828];A[3522];H[26] |  |  |  | Plasma |  |
-| 4885 | p-fosfaatti,epäorgaaninen | mmol/l | mmol/l | 630 | 162 | 100% | name+unit+values | 0 | [0.88, 0.98, 1.05, 1.12, 1.19, 1.27, 1.37, 1.49, 1.68] |  | A[242] |  |  |  | Plasma |  |
-| 4886 | p-glutamyylitransferaasi | u/l | u/l | 9755 | 6046 | 99% | name+unit+values | 0 | [15, 19, 23, 28, 35, 47, 65, 99, 199] | AF[0,40] AM[0,60] | N[1204];A[3746];H[60] |  |  |  | Plasma |  |
-| 4887 | p-gt | u/l | u/l | 868237 | 255488 | 98% | name+unit+values | 0.02 | [15, 19, 23, 29, 37, 48, 67, 102, 195] | AF[0,40] AM[0,60] MF[,50] MM[,50] | N[161449];A[240265];AA[113];L[158];H[95421];HH[55] |  | P -Glutamyylitransferaasi |  | Plasma |  |
-| 4888 | p-gt |  |  | 17251 | 11371 | 2% | name | 100 |  | AF[,40] AM[0,60] MF[,50] MM[,50] | N[1119];A[2795];H[31] | ABOVE <1%, BELOW 11% | P -Glutamyylitransferaasi |  | Plasma |  |
-| 4889 | p-laktaattidehydrogenaasi | u/l | u/l | 5474 | 1534 | 96% | name+unit+values | 0 | [164, 179, 191, 204, 218, 233, 255, 287, 373] | AF[115,255] AM[115,255] | N[16];A[1905] |  |  |  | Plasma |  |
-| 4890 | p-ld | u/l | u/l | 239597 | 53783 | 99% | name+unit+values | 0.04 | [166, 183, 197, 211, 226, 243, 267, 308, 410] | AF[115,235] AM[115,235] | N[47600];A[77170];L[287];H[31227] |  | P -Laktaattidehydrogenaasi |  | Plasma |  |
-| 4891 | p-ld |  |  | 3166 | 1810 | 1% | name | 100 |  | AF[115,255] AM[115,255] | N[120];A[727];H[30] | ABOVE 7% | P -Laktaattidehydrogenaasi |  | Plasma |  |
-| 4892 | p-pi | mmol/l | mmol/l | 199521 | 29258 | 99% | name+unit+values | 0 | [0.74, 0.87, 0.96, 1.05, 1.13, 1.22, 1.34, 1.5, 1.78] | AF[0.76,1.41] AM[0.71,1.23] MF[1.2,1.8] MM[1.2,1.8] | N[53414];A[39531];L[10522];H[25642];HH[7] |  | P -Fosfaatti, epäorgaaninen |  | Plasma |  |
-| 4893 | p-pi |  |  | 2778 | 968 | 1% | name | 100 |  | AF[0.76,1.41] AM[0.71,1.23] MF[0.76,1.41] | N[19];A[1107];L[23] | BELOW 3% | P -Fosfaatti, epäorgaaninen |  | Plasma |  |
-| 4894 | p-reninm | mu/l | mu/l | 8339 | 5310 | 91% | name+unit+values | 0.32 | [3.1, 5.9, 9.8, 14.8, 21, 31.5, 48.7, 84, 184.3] | AF[4.4,46.1] AM[4.4,46.1] | N[1269];A[1261];L[213];H[464] |  | P -Reniini, konsentraatio |  | Plasma |  |
-| 4895 | p-reninm |  |  | 838 | 700 | 9% | name+values | 49.05 | [3.3, 5.5, 8.4, 13.2, 19, 26.7, 39, 65, 150] | AF[4.4,46] AM[4.4,46] | N[35];A[267];H[9] | ABOVE 12%, BELOW 13% | P -Reniini, konsentraatio |  | Plasma |  |
-| 4896 | pf-ada | u/l | u/l | 3896 | 3102 | 90% | name+unit+values | 0.13 | [4, 5, 7, 8, 9, 11, 14, 17, 25] |  | N[904] |  | Pf-Adenosiinideaminaasi |  | Pleural fluid |  |
-| 4897 | pf-ld | u/l | u/l | 5239 | 4019 | 93% | name+unit+values | 0.15 | [73, 95, 121, 153, 194, 250, 337, 496, 885.5] |  | N[880];A[21] |  | Pf-Laktaattidehydrogenaasi |  | Pleural fluid |  |
-| 4898 | pt-konsulp |  |  | 3588 | 3317 | 100% | name | 100 |  |  | N[45];A[27];AA[22] |  | Pt-Patologian konsultaatio |  | Patient |  |
-| 4899 | s-ace | u/l | u/l | 2203 | 1402 | 74% | name+unit+values | 0.18 | [20, 28, 34, 38, 43, 48, 54, 61, 75] | AF[20,60] AM[20,60] | N[27];A[721] |  |  | Angiotensiini-1-konvertaasi | Serum |  |
-| 4900 | s-ace |  |  | 782 | 684 | 26% | name+values | 20.46 | [22, 31, 35, 39, 43, 47, 52, 58, 66] | AF[20,60] AM[20,60] | N[9];A[287] | BELOW 18% |  | Angiotensiini-1-konvertaasi | Serum |  |
-| 4901 | s-ada | u/l | u/l | 4425 | 3204 | 94% | name+unit+values | 1.24 | [7, 8, 9, 10, 12, 13, 15, 17, 21] | AF[,15] AM[,15] | N[564];A[1019];H[171] |  | S -Adenosiinideaminaasi |  | Serum |  |
-| 4902 | s-afos | u/l | u/l | 72425 | 47232 | 98% | name+unit+values | 0 | [49, 57, 63, 69, 75, 81, 90, 103, 128] | AF[35,105] AM[35,105] MF[80,210] | N[26003];A[3763];L[664];H[9192] |  | S -Alkalinen fosfataasi |  | Serum |  |
-| 4903 | s-afos |  |  | 1161 | 1028 | 2% | name+values | 43.41 | [69, 105, 115, 124, 134, 142, 154, 180, 245] | AF[35,105] AM[35,105] | N[70];A[244];L[104];H[150] |  | S -Alkalinen fosfataasi |  | Serum |  |
-| 4904 | s-afos-is |  |  | 9621 | 7565 | 99% | name | 100 |  |  | N[1525] |  | S -Alkalinen fosfataasi, isoentsyymit |  | Serum | Isoenzymes |
-| 4905 | s-alaniiniaminotransferaasi | u/l | u/l | 1879 | 1427 | 97% | name+unit+values | 0 | [14, 17, 20, 23, 26, 30, 35, 42, 55] | AF[0,35] AM[0,50] | N[1583];A[296] |  |  |  | Serum |  |
-| 4906 | s-alat | u/l | u/l | 367414 | 137876 | 99% | name+unit+values | 0 | [14, 17, 20, 23, 26, 30, 35, 43, 57] | AF[,35] AM[,50] MF[,35] MM[,50] | N[114134];A[3924];L[211];H[69154] |  | S -Alaniiniaminotransferaasi |  | Serum |  |
-| 4907 | s-alat |  |  | 4778 | 3825 | 1% | name+values | 83.76 | [14, 17, 21, 24, 27, 33, 40, 48, 67] | AF[,35] AM[,50] MF[,35] | N[590];A[125];L[40];H[34] | BELOW 61% | S -Alaniiniaminotransferaasi |  | Serum |  |
-| 4908 | s-alkalinenfosfataasi,isoentsyymit |  |  | 528 | 440 | 100% | name | 100 |  |  | N[24] |  |  |  | Serum |  |
-| 4909 | s-asat | u/l | u/l | 24809 | 16379 | 98% | name+unit+values | 0 | [18, 21, 23, 25, 27, 29, 33, 38, 50] | AF[15,35] AM[15,45] MF[15,35] | N[5802];A[573];L[358];H[3771] |  | S -Aspartaattiaminotransferaasi |  | Serum |  |
-| 4910 | s-aspartaattiaminotransferaasi | u/l | u/l | 557 | 478 | 99% | name+unit+values | 0 | [18, 20, 22, 23, 25, 27, 30, 33, 40] | AF[15,35] AM[15,45] | N[500];A[57] |  |  |  | Serum |  |
-| 4911 | s-glutamyylitransferaasi | u/l | u/l | 866 | 742 | 100% | name+unit+values | 0 | [12, 15, 17, 20, 24, 29, 38, 51, 84] | AF[0,40] AM[0,60] | N[690];A[167] |  |  |  | Serum |  |
-| 4912 | s-glutamyylitransferaasi-desialotransferriini |  |  | 755 | 482 | 100% | name+values | 34.04 | [2.7, 3, 3.2, 3.4, 3.5, 3.7, 3.9, 4.1, 4.5] |  | N[151];A[89];H[40] |  |  |  | Serum |  |
-| 4913 | s-gt | u/l | u/l | 195067 | 100360 | 99% | name+unit+values | 0 | [13, 16, 19, 22, 27, 33, 41, 55, 85] | AF[,40] AM[,60] MF[,40] | N[48116];A[2967];L[36];H[40514] |  | S -Glutamyylitransferaasi |  | Serum |  |
-| 4914 | s-gt |  |  | 1284 | 1104 | 1% | name+values | 44.55 | [12, 16, 19, 22, 27, 32, 43, 58, 98] | AF[,40] AM[10,60] | N[348];A[97];L[9];H[29] | BELOW 15% | S -Glutamyylitransferaasi |  | Serum |  |
-| 4915 | s-ld | u/l | u/l | 5496 | 2515 | 99% | name+unit+values | 0 | [144, 159, 170, 181, 193, 206, 223, 247, 307] | AF[105,205] AM[105,205] | N[527];A[1257];H[446] |  | S -Laktaattidehydrogenaasi |  | Serum |  |
-| 4916 | s-tymidk | u/l | u/l | 1895 | 1027 | 90% | name+unit+values | 0.11 | [4, 5.6, 6.7, 7.9, 9.2, 11, 14.3, 21.2, 43.7] | AF[,8] AM[,8] | N[102];A[928];H[165] |  | S -Tymidiinikinaasi |  | Serum |  |
-| 4917 | u-pi | mmol/l | mmol/l | 828 | 356 | 90% | name+unit+values | 0.12 | [5.1, 7.8, 10.8, 13.4, 16.6, 20.4, 24.9, 31.4, 40] |  | N[198] |  | U -Fosfaatti, epäorgaaninen |  | Urine |  |
+| 4851 | -lymph | % | % | 1159 | 333 | 100% | name+unit+values | 0 | [0.167, 0.216, 0.245, 0.272, 0.298, 0.322, 0.352, 0.383, 0.424] |  | A[251] |  |  |  |  |  |
+| 4852 | as-lymf |  |  | 166 | 62 | 71% | name | 100 |  |  |  |  |  |  | Ascitic fluid |  |
+| 4853 | b-lym | % | % | 2560 | 1108 | 51% | name+unit+values | 0 | [16, 20, 23, 26, 29, 32, 36, 40, 46] | AF[20,45] AM[20,45] MF[20,45] | A[807] |  |  |  | Blood |  |
+| 4854 | b-lym | e9/l | e9/l | 2469 | 1034 | 49% | name+unit+values | 0 | [0.98, 1.21, 1.42, 1.61, 1.82, 2.05, 2.32, 2.66, 3.24] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] | A[767] |  |  |  | Blood |  |
+| 4855 | b-lymf | % | % | 4435 | 971 | 1% | name+unit+values | 0 | [15.6, 20.1, 23.6, 26.6, 29.1, 32, 35, 38.4, 43] | AF[20,45] AM[20,45] | A[596] |  |  |  | Blood |  |
+| 4856 | b-lymf | e9/l | e9/l | 293224 | 54598 | 98% | name+unit+values | 0.1 | [0.87, 1.14, 1.36, 1.56, 1.75, 1.95, 2.2, 2.5, 3] | AF[1.2,3.5] AM[1.2,3.5] MF[1,4.5] MM[1,4.5] | N[15363];A[56351];L[15855];H[4091] |  |  |  | Blood |  |
+| 4857 | b-lymf |  |  | 2934 | 1772 | 1% | name | 100 |  | AF[1.2,3.5] AM[1.2,3.5] MF[1,4.5] MM[1,4.5] | N[29];A[58];L[11] |  |  |  | Blood |  |
+| 4858 | b-lymf-m | % | % | 131 | 63 | 90% | name+unit+values | 0 | [13, 20, 27, 36, 42, 46, 52, 61, 68] |  | A[61] |  |  |  | Blood | Supine (lying down) |
+| 4859 | b-lymfo | e9/l | e9/l | 324 | 216 | 79% | name+unit+values | 0 | [1.14, 1.46, 1.66, 1.85, 1.99, 2.16, 2.26, 2.44, 2.66] |  | A[10] |  |  |  | Blood |  |
+| 4860 | b-lymfos | % | % | 173 | 146 | 1% | name+unit+values | 0 | [23.1, 27.5, 29.4, 31.1, 33.6, 36.2, 39.2, 41.6, 47.3] |  |  |  |  |  | Blood |  |
+| 4861 | b-lymfos | e9/l | e9/l | 25991 | 10225 | 99% | name+unit+values | 0 | [0.92, 1.15, 1.34, 1.51, 1.68, 1.87, 2.09, 2.38, 2.88] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] | A[8139] |  |  |  | Blood |  |
+| 4862 | b-lymfosy | e9/l | e9/l | 7752 | 6035 | 100% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.77, 1.9, 2.1, 2.3, 2.5, 2.9] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] MM[1.3,3.6] | L[965];H[221] |  |  |  | Blood |  |
+| 4863 | b-lyp | % | % | 175 | 153 | 100% | name+unit+values | 0 | [17, 22, 26, 29, 33, 36, 39, 42, 46] |  | L[18];H[22] |  |  |  | Blood |  |
+| 4864 | l-lym | % | % | 178 | 152 | 100% | name+unit+values | 0 | [18.4, 23, 26.1, 29, 30, 33, 35, 40, 44] | AF[20,40] AM[20,40] | N[19];A[14];L[15];H[13] |  |  |  | Leukocyte |  |
+| 4865 | l-lymf | % | % | 312096 | 57895 | 99% | name+unit+values | 0.09 | [12, 18, 21, 25, 28, 31, 34, 38, 44] | AF[23,53] AM[23,53] MF[25,45] MM[25,45] | N[18595];A[83799];L[21243];H[2247] |  |  |  | Leukocyte |  |
+| 4866 | l-lymf | e9/l | e9/l | 2327 | 847 | 1% | name+unit+values | 0 | [1.05, 1.39, 1.62, 1.82, 2.03, 2.23, 2.46, 2.77, 3.31] | AF[1.2,3.5] AM[1.2,3.5] MF[1.2,3.5] | N[94];A[513] |  |  |  | Leukocyte |  |
+| 4867 | l-lymf |  |  | 2024 | 1462 | 1% | name | 100 |  | AF[23,53] AM[23,53] MF[25,45] | N[72];A[57];L[6] |  |  |  | Leukocyte |  |
+| 4868 | l-lymf(a) | % | % | 681212 | 85653 | 99% | name+unit+values | 0 | [12, 17, 21, 24, 27, 30, 34, 38, 44] | AF[20,45] AM[20,45] MF[13,48] MM[13,48] | N[206402];A[96570];L[107655];H[31236] |  |  |  | Leukocyte |  |
+| 4869 | l-lymf(a) |  |  | 3488 | 1313 | 1% | name | 100 |  | AF[20,45] AM[20,45] MM[13,48] | N[1062];A[44];L[11] |  |  |  | Leukocyte |  |
+| 4870 | l-lymf-hy | % | % | 146 | 123 | 100% | name+unit+values | 1.37 | [12, 16, 20, 23, 26, 28, 32, 35, 41] |  | A[50] |  |  |  | Leukocyte |  |
+| 4871 | l-lymf-kd | % | % | 111 | 56 | 100% | name+unit | 0 |  | AM[20,45] | N[80];L[14];H[17] |  |  |  | Leukocyte |  |
+| 4872 | l-lymf-m | % | % | 6722 | 2040 | 90% | name+unit+values | 0 | [8, 13, 20, 27, 34, 40, 47, 56, 69] | AF[18,52] AM[18,52] | N[15];A[3337] |  |  |  | Leukocyte | Supine (lying down) |
+| 4873 | l-lymf-m |  |  | 767 | 353 | 10% | name+values | 47.98 | [12, 21, 31, 42, 51, 61.5, 70, 75, 84] | AF[18,52] AM[18,52] | N[46];A[481] |  |  |  | Leukocyte | Supine (lying down) |
+| 4874 | l-lymfos | % | % | 105186 | 22513 | 100% | name+unit+values | 0 | [13, 18, 21, 24, 27, 30, 33, 36, 42] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | A[32488] |  |  |  | Leukocyte |  |
+| 4875 | l-lymfos |  |  | 303 | 215 | 0% | name | 100 |  | AF[20,45] AM[20,45] | A[8] |  |  |  | Leukocyte |  |
+| 4876 | lym | % | % | 687 | 115 | 50% | name+unit+values | 0 | [18.9, 22.4, 27.2, 29.8, 32.6, 36.2, 39.7, 43.8, 48.2] |  | A[93] |  |  |  |  |  |
+| 4877 | lym | e9/l | e9/l | 690 | 113 | 50% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.8, 2, 2.4, 2.9, 3.2, 3.7] |  |  |  |  |  |  |  |
+| 4878 | lymf | % | % | 60722 | 17633 | 74% | name+unit+values | 0 | [13, 18, 22, 25, 28, 31, 34, 38, 43] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | N[7642];A[17179];L[1907];H[642] |  |  |  |  |  |
+| 4879 | lymf | e9/l | e9/l | 20585 | 8761 | 25% | name+unit+values | 0 | [0.99, 1.22, 1.42, 1.6, 1.79, 1.98, 2.21, 2.5, 3] | AF[1.3,3.6] AM[1.3,3.6] MF[1.3,3.6] MM[1.3,3.6] | N[173];A[5839];L[13] |  |  |  |  |  |
+| 4880 | lymf |  |  | 269 | 194 | 0% | name | 100 |  | AF[20,45] AM[20,45] | N[16] |  |  |  |  |  |
+| 4881 | lymfo | % | % | 7686 | 5975 | 100% | name+unit+values | 0 | [17, 21, 25, 27, 30, 33, 35, 38, 43] | AF[20,45] AM[20,45] MF[20,45] MM[20,45] | L[1178];H[456] |  |  |  |  |  |
+| 4882 | lymfos | % | % | 18429 | 13252 | 99% | name+unit+values | 0 | [21, 24.8, 27.6, 29.9, 32.1, 34.3, 36.6, 39.5, 43.6] | AF[20,45] AM[20,45] MF[20,45] | L[1475];H[1414] |  |  |  |  |  |
+| 4883 | lymfos |  |  | 221 | 55 | 1% | name | 21.27 |  | AF[20,45] AM[20,45] | A[189];L[18] |  |  |  |  |  |
+| 4884 | lymph | % | % | 7960 | 1526 | 64% | name+unit+values | 0 | [16.5, 21.7, 25, 28, 30.7, 33, 36, 39.5, 44.4] | AF[20,45] AM[20,45] MF[20,45] | A[2008] |  |  |  |  |  |
+| 4885 | lymph | e9/l | e9/l | 4350 | 591 | 35% | name+unit+values | 0 | [1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3.1] | AF[1.2,3.5] AM[1.2,3.5] | A[758] |  |  |  |  |  |
+| 4886 | lymängd | e9/l | e9/l | 10719 | 1993 | 100% | name+unit+values | 0 | [1, 1.3, 1.5, 1.68, 1.85, 2.03, 2.26, 2.56, 3.01] | AF[1.3,3.6] AM[1.3,3.6] | N[8211];A[2508] |  |  |  |  |  |
+| 4887 | pd-lymf+mo | % | % | 145 | 25 | 45% | name+unit | 6.9 |  |  |  |  |  |  | Peritoneal dialysis fluid |  |
+| 4888 | pd-lymf+mo |  |  | 175 | 36 | 55% | name | 100 |  |  |  |  |  |  | Peritoneal dialysis fluid |  |
+| 4889 | pf-lymf | % | % | 173 | 136 | 55% | name+unit+values | 2.31 | [10, 18, 38, 57, 73, 83, 89.5, 95, 97] |  |  |  |  |  | Pleural fluid |  |
+| 4890 | pf-lymf |  |  | 142 | 117 | 45% | name | 100 |  |  |  |  |  |  | Pleural fluid |  |
+| 4891 | sy-lymf | % | % | 525 | 353 | 50% | name+unit+values | 2.48 | [4, 6, 8, 10, 16, 22, 30, 53, 81] |  |  |  |  |  | Synovial fluid |  |
+| 4892 | sy-lymf |  |  | 521 | 439 | 50% | name+values | 77.35 | [4, 7, 10, 13, 17, 24, 34, 60, 76] |  |  |  |  |  | Synovial fluid |  |
+| 4893 | u-levyep | e6/l | e6/l | 235415 | 74712 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0.6, 1, 2, 4, 10] | AF[,10] AM[,10] MF[,10] MM[,10] | N[139283];A[6803];H[16371] |  |  |  | Urine |  |
+| 4894 | u-levyep | u/field | u/field | 396 | 341 | 0% | name+unit+values | 2.27 | [0, 1, 1, 1, 1, 1, 1, 2, 3] |  |  |  |  |  | Urine |  |
+| 4895 | u-levyep |  |  | 11335 | 8478 | 5% | name | 100 |  | AF[,10] AM[,10] MF[,10] | N[2793];A[155];H[797] | ABOVE 8%, BELOW <1% |  |  | Urine |  |
+| 4896 | u-levyepi | u/field | u/field | 1272 | 519 | 90% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 1, 2] |  |  |  |  |  | Urine |  |
+| 4897 | u-levyepi |  |  | 131 | 102 | 9% | name | 100 |  |  |  | ABOVE 40% |  |  | Urine |  |
+| 4898 | vymp | cm | cm | 181 | 178 | 100% | name+unit+values | 0 | [80, 86, 90, 96, 100, 103, 109, 114, 119] |  | H[109] |  |  |  |  |  |
 

@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row_id": 10688,
+      "loinc_name_guess": "Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 10689,
+      "loinc_name_guess": "Tacrolimus [Mass/volume] in Blood by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 10690,
+      "loinc_name_guess": "Tacrolimus [Mass/volume] in Blood by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 10691,
+      "loinc_name_guess": "Tacrolimus [Mass/volume] in Blood by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 10692,
+      "loinc_name_guess": "Ambulatory sleep study with leg movement recording panel"
+    },
+    {
+      "row_id": 10693,
+      "loinc_name_guess": "Nocturnal sleep study panel"
+    },
+    {
+      "row_id": 10694,
+      "loinc_name_guess": "Ambulatory sleep study panel"
+    },
+    {
+      "row_id": 10695,
+      "loinc_name_guess": "Limited ambulatory sleep study panel"
+    },
+    {
+      "row_id": 10696,
+      "loinc_name_guess": "Polysomnography panel"
+    },
+    {
+      "row_id": 10697,
+      "loinc_name_guess": "Ambulatory polysomnography panel"
+    },
+    {
+      "row_id": 10698,
+      "loinc_name_guess": "Nocturnal sleep study panel"
+    },
+    {
+      "row_id": 10699,
+      "loinc_name_guess": "Ambulatory sleep study panel"
+    },
+    {
+      "row_id": 10700,
+      "loinc_name_guess": "Home sleep apnea study panel"
+    },
+    {
+      "row_id": 10701,
+      "loinc_name_guess": "Ambulatory sleep study with leg movement recording panel"
+    },
+    {
+      "row_id": 10702,
+      "loinc_name_guess": "Limited ambulatory sleep study panel"
+    },
+    {
+      "row_id": 10703,
+      "loinc_name_guess": "Testosterone [Moles/volume] in Serum or Plasma by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 10704,
+      "loinc_name_guess": "Testosterone [Moles/volume] in Serum or Plasma by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 10705,
+      "loinc_name_guess": "Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 10706,
+      "loinc_name_guess": "Cyclosporine [Mass/volume] in Blood by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 10707,
+      "loinc_name_guess": "Tacrolimus [Mass/volume] in Blood by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 10708,
+      "loinc_name_guess": "Tacrolimus [Mass/volume] in Blood by Tandem mass spectrometry"
+    },
+    {
+      "row_id": 10709,
+      "loinc_name_guess": "Limited polysomnography panel"
+    }
+  ],
+  "reflection": "This group contains two distinct clusters: mass-spectrometric drug/hormone assays (cyclosporine, tacrolimus, testosterone) and sleep studies (`pt-pol*` / `pt-psg*` / `yöpolygrafia` / `unipolygrafia`). Key ambiguities and data issues observed: (1) In Finnish clinical practice, *yöpolygrafia* (`pt-pol`, `pt-polamb`, `pt-poamlm1`) denotes limited cardiorespiratory nocturnal polygraphy without EEG, whereas *unipolygrafia* (`pt-psg`, `pt-psg-amb`) denotes full polysomnography; however, LOINC mostly organizes these under `Polysomnography panel` or `Sleep study` concepts without exact granularity for Finnish qualifiers like *hyvin suppea* (very limited) or *jalkaliikerekisteröinnein* (with leg movement recording), and it is ambiguous whether Kanta records for these represent panel orders or narrative clinical study reports. (2) Row 10691 (`b-takrolimuusi,massaspektrometrinen`) lacks a unit and deciles (with 14% `BELOW` censored values), and row 10707 (`takrolimuusi,massaspektrometrinen`) omits the specimen entirely from the local name, requiring reliance on standard clinical practice (whole blood, `[Mass/volume]`). (3) Several local names carry typos (`massaspekrometrinen` in 10689) or place the specimen as a suffix (`verestä`, `veri`, `seerumista`) rather than a prefix, leaving `prefix_meaning` empty. Providing reference ranges or sub-component links for the `pt-` sleep study orders would help distinguish panels from single-impression study notes."
+}

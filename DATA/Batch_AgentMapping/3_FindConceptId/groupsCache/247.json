@@ -1,0 +1,215 @@
+{
+  "rows": [
+    {
+      "row_id": 10619,
+      "omop_concept_id": "1989259",
+      "omop_concept_name": "Nerve conduction study panel Nerve",
+      "reasoning": "Nerve conduction study panel bcs TEST_NAME states elektroneurografia(eng) ; in Nerve bcs ENG evaluates peripheral nerves (yhdenongelmantutkimus single-problem scope not represented in candidates) ; no unit or numeric values in row",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME specifies a single-problem study (yhdenongelmantutkimus) which is narrower than a generic nerve conduction study panel"
+        }
+      ]
+    },
+    {
+      "row_id": 10620,
+      "omop_concept_id": "3015588",
+      "omop_concept_name": "Electromyogram study",
+      "reasoning": "Electromyogram study bcs TEST_NAME states elektroneuromyografia(enmg) ; no unit or numeric values in row ; extremity/single-problem scope (yhdenraajantaiongelmantutkimus) and nerve conduction component of ENMG are not captured in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988764",
+          "reason": "Electromyography panel is an alternative LOINC panel representation, though Electromyogram study better matches a study-level order"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "ENMG combines needle electromyography and nerve conduction studies, and the single-extremity scope is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 10621,
+      "omop_concept_id": "3015588",
+      "omop_concept_name": "Electromyogram study",
+      "reasoning": "Electromyogram study bcs TEST_NAME states elektroneuromyografia ; carpal tunnel localization (rannekanava) and nerve conduction component are not represented in non-lateralized candidates ; observed numeric deciles (2.09 to 27.06 with no unit) appear to be dd.mm dates rather than physiological units",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988764",
+          "reason": "Electromyography panel is an alternative LOINC EMG panel concept"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "No carpal tunnel or bilateral median nerve ENMG study concept is present in the candidate list, and the numeric values have no unit"
+        }
+      ]
+    },
+    {
+      "row_id": 10622,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search did not return a plain LOINC EEG study / Electroencephalogram study concept; the only EEG study candidates in the table (4047616, 4211253) specify awake and asleep with stimulation or portable, which are not stated in pt-eeg-2 (vaativa EEG), and 21490714/1259717 are individual quantitative measurements rather than an EEG study.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10623,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search did not return a plain LOINC EEG study / Electroencephalogram study concept; the available EEG study candidates (4047616, 4211253) add unsupported qualifiers (awake and asleep with stimulation, portable) not stated in pt-eeg-3 (erittäin vaativa EEG).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10624,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search did not return an EEG study --awake or plain EEG study concept; candidate 4047616 (Electroencephalogram awake and asleep with stimulation) directly contradicts LongName valveilla (awake only).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10625,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search did not return an EEG study --sleep deprived or sleep EEG concept; candidate 4047616 (Electroencephalogram awake and asleep with stimulation) adds stimulation and awake requirements not stated in pt-eeg-ud (unideprivaatio tai luonnollinen uni).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10626,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search did not return an EEG study --sleep deprived or plain EEG study concept; candidate 4047616 adds stimulation and awake qualifiers not stated in pt-eeg-ud2 (unideprivaatio, vaativa).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10627,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The search did not return an EEG study --sleep deprived or plain EEG study concept; candidate 4047616 adds stimulation and awake qualifiers not stated in pt-eeg-ud3 (unideprivaatio, erittäin vaativa).",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10628,
+      "omop_concept_id": "1989259",
+      "omop_concept_name": "Nerve conduction study panel Nerve",
+      "reasoning": "Nerve conduction study panel bcs TEST_NAME pt-eneg-0 and LongName Pt-Elektroneurografia (ENG) ; in Nerve bcs ENG evaluates peripheral nerves ; no unit or numeric values in row ; pikatestaus (rapid testing) qualifier is not available in candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName specifies pikatestaus (rapid/screening ENG), which is not distinguished in the candidate panel"
+        }
+      ]
+    },
+    {
+      "row_id": 10629,
+      "omop_concept_id": "1989259",
+      "omop_concept_name": "Nerve conduction study panel Nerve",
+      "reasoning": "Nerve conduction study panel bcs TEST_NAME pt-eneg-1 and LongName Pt-Elektroneurografia (ENG) ; in Nerve bcs ENG evaluates peripheral nerves ; no unit or numeric values in row",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName specifies single-problem scope (yhden ongelman tutkimus), which is narrower than the generic panel"
+        }
+      ]
+    },
+    {
+      "row_id": 10630,
+      "omop_concept_id": "1989259",
+      "omop_concept_name": "Nerve conduction study panel Nerve",
+      "reasoning": "Nerve conduction study panel bcs TEST_NAME pt-eneg-2 and LongName Pt-Elektroneurografia (ENG) ; in Nerve bcs ENG evaluates peripheral nerves ; no unit or numeric values in row",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName specifies multiple-problem scope (usean ongelman tutkimus), which is not represented separately"
+        }
+      ]
+    },
+    {
+      "row_id": 10631,
+      "omop_concept_id": "3015588",
+      "omop_concept_name": "Electromyogram study",
+      "reasoning": "Electromyogram study bcs TEST_NAME pt-enmg-1 and LongName Pt-Elektroneuromyografia (ENMG) ; no unit or numeric values in row ; 1-4 muscle/nerve segment scope and nerve conduction component of ENMG are not represented in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988764",
+          "reason": "Electromyography panel is an alternative LOINC EMG panel concept"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "ENMG includes nerve conduction studies as well as EMG, and the 1-4 muscle/nerve segment extent is lost"
+        }
+      ]
+    },
+    {
+      "row_id": 10632,
+      "omop_concept_id": "3015588",
+      "omop_concept_name": "Electromyogram study",
+      "reasoning": "Electromyogram study bcs TEST_NAME pt-enmg-2 and LongName Pt-Elektroneuromyografia (ENMG) ; no unit or numeric values in row ; single-extremity scope and nerve conduction component of ENMG are not represented in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988764",
+          "reason": "Electromyography panel is an alternative LOINC EMG panel concept"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "ENMG combines EMG and nerve conduction studies, and single-extremity scope is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 10633,
+      "omop_concept_id": "3015588",
+      "omop_concept_name": "Electromyogram study",
+      "reasoning": "Electromyogram study bcs TEST_NAME pt-enmg-3 and LongName Pt-Elektroneuromyografia (ENMG) ; no unit or numeric values in row ; multiple-extremity scope and nerve conduction component of ENMG are not represented in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988764",
+          "reason": "Electromyography panel is an alternative LOINC EMG panel concept"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "ENMG combines EMG and nerve conduction studies, and multiple-extremity scope is omitted"
+        }
+      ]
+    },
+    {
+      "row_id": 10634,
+      "omop_concept_id": "3015588",
+      "omop_concept_name": "Electromyogram study",
+      "reasoning": "Electromyogram study bcs TEST_NAME pt-enmg-et and LongName Pt-Elektroneuromyografia (ENMG) ; no unit or numeric values in row ; special technique (erikoistekniikka) and nerve conduction component are not represented in candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988764",
+          "reason": "Electromyography panel is an alternative LOINC EMG panel concept"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "Special technique (erikoistekniikka) and combined EMG+NCS nature of ENMG are not captured"
+        }
+      ]
+    },
+    {
+      "row_id": 10635,
+      "omop_concept_id": "1988279",
+      "omop_concept_name": "Repetitive motor nerve stimulation panel Nerve",
+      "reasoning": "Repetitive motor nerve stimulation panel bcs TEST_NAME pt-enmg-my and LongName toistostimulaatio ; in Nerve bcs repetitive stimulation is performed on peripheral motor nerves ; no unit or numeric values in row",
+      "certainty": "medium",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Group 247 contains clinical neurophysiology studies (ENG, ENMG, and EEG). I mapped the four ENG codes (10619, 10628-10630) to LOINC `Nerve conduction study panel Nerve` (1989259), the repetitive stimulation ENMG code (10635) to LOINC `Repetitive motor nerve stimulation panel Nerve` (1988279), and the six general/regional ENMG codes (10620, 10621, 10631-10634) to LOINC `Electromyogram study` (3015588) at low certainty because ENMG combines needle EMG with nerve conduction studies and the extent/localization qualifiers (e.g. 1-4 muscles, single/multiple extremity, carpal tunnel, special technique) are missing from the candidate list. All six EEG rows (10622-10627) had to be left unmapped because the candidate search missed plain `EEG study` / `Electroencephalogram study` and its awake/sleep-deprived variants (likely due to domain/document-class filtering in OMOP), leaving only SNOMED `Electroencephalogram awake and asleep with stimulation` (4047616) which contradicts `pt-eeg-tav` (awake only) and adds unsupported qualifiers to the other EEG codes. For row 10621 (`elektroneuromyografia,rannekanava`), the recorded numeric deciles (2.09 to 27.06 with decimals between .01 and .10) look like Finnish dd.mm dates parsed as floats rather than clinical measurements."
+}

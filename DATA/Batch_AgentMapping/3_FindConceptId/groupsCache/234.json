@@ -1,0 +1,241 @@
+{
+  "rows": [
+    {
+      "row_id": 10172,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Search returned no concept for generic immunoassay interference investigation (-imm-ong / Immunologisen maarityksen hairiotekijan selvitys); candidates only cover specific analytes (thyroglobulin or ACTH heterophile interference) or generic method/interpretation concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10173,
+      "omop_concept_id": "3023993",
+      "omop_concept_name": "Large unstained cells [#/volume] in Blood",
+      "reasoning": "Large unstained cells bcs suuretvärjäytymättömätsolut ; [#/volume] bcs UNIT e9/l and values 0.07-0.18 ; in Blood bcs b- prefix ; no method bcs none stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10174,
+      "omop_concept_id": "3008905",
+      "omop_concept_name": "Diffusion capacity.carbon monoxide",
+      "reasoning": "Diffusion capacity.carbon monoxide bcs dcos-b1 and LongName Diffuusiokapasiteetti, single-breath-menetelmä, tavallinen perusmittaus ; no property or system bcs no unit or values recorded",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4265529",
+          "reason": "SNOMED procedure/measurement concept (Carbon monoxide diffusing capacity measurement) fits a physiologic study order with 100% missing numeric values, though LOINC is preferred."
+        },
+        {
+          "omop_concept_id": "37471414",
+          "reason": "SNOMED concept explicitly specifies Single breath carbon monoxide diffusing capacity as stated in dcos-b1 and LongName, but is SNOMED and out of target (in_target FALSE)."
+        }
+      ]
+    },
+    {
+      "row_id": 10175,
+      "omop_concept_id": "3049207",
+      "omop_concept_name": "Fetal Trisomy 21 risk [Likelihood] Based on maternal age",
+      "reasoning": "Fetal Trisomy 21 risk Based on maternal age bcs ikäriski/sikiönkehityshäiriöidenseulonta (maternal age risk in fetal developmental disorder screening, primarily Trisomy 21) ; [Likelihood] bcs risk/screening test ; no specimen bcs whole-patient calculation",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "46235244",
+          "reason": "Fetal Trisomy 21 prior risk [Likelihood] Based on maternal age also matches maternal age baseline risk before biochemical/ultrasound markers, though 0 record_count."
+        },
+        {
+          "omop_concept_id": "3052868",
+          "reason": "The Finnish name says fetal developmental disorder screening generically without naming Trisomy 21, so Trisomy 18 age risk could also be included in screening."
+        }
+      ]
+    },
+    {
+      "row_id": 10176,
+      "omop_concept_id": "3010224",
+      "omop_concept_name": "Large unstained cells/Leukocytes in Blood",
+      "reasoning": "Large unstained cells/Leukocytes bcs l-suuretvärjääntymättömätsolut and prefix Leukocyte ; fraction in % bcs UNIT % and values 1.2-2.9 ; in Blood bcs leukocyte differential is in blood ; no method bcs none stated in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10177,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate captures an oscillometric respiratory system impedance challenge study (oskhi-r / Oskillometrisen hengityselimistön impedanssi, altistus); the closest SNOMED candidate (37165677) only measures airway resistance by impulse oscillometry without impedance reactance or provocation challenge.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10178,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate captures an oscillometric respiratory system impedance and bronchodilation study (oskhid / Oskillometrisen hengityselimistön impedanssi ja bronkodilataatiokoe); the closest SNOMED candidate (37165677) only measures airway resistance by impulse oscillometry without impedance reactance or bronchodilation.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10179,
+      "omop_concept_id": "3003245",
+      "omop_concept_name": "Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C1 esterase inhibitor bcs p-c1inh and LongName P -C1-Esteraasin inhibiittori ; [Mass/volume] bcs UNIT g/l and values 0.21-0.38 (ref 0.15-0.45) ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10180,
+      "omop_concept_id": "3023659",
+      "omop_concept_name": "Complement C1 esterase inhibitor.functional/Complement C1 esterase inhibitor.total in Serum or Plasma",
+      "reasoning": "Complement C1 esterase inhibitor.functional/total bcs p-c1inhbk and LongName P -C1-Esteraasin inhibiittori, aktiivisuus ; relative % bcs UNIT % and values 78-144 (ref 70-130) ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049801",
+          "reason": "Complement C1 esterase inhibitor actual/normal in Serum or Plasma matches % of normal reference pool (values up to 144%), though its name omits .functional."
+        }
+      ]
+    },
+    {
+      "row_id": 10181,
+      "omop_concept_id": "3023659",
+      "omop_concept_name": "Complement C1 esterase inhibitor.functional/Complement C1 esterase inhibitor.total in Serum or Plasma",
+      "reasoning": "Complement C1 esterase inhibitor.functional/total bcs p-c1inhbk and LongName P -C1-Esteraasin inhibiittori, aktiivisuus ; relative % bcs values 73-139, ref 70-, and ABOVE 23% ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049801",
+          "reason": "Complement C1 esterase inhibitor actual/normal in Serum or Plasma matches % of normal reference pool (values 73-139, ref >70), though its name omits .functional."
+        }
+      ]
+    },
+    {
+      "row_id": 10182,
+      "omop_concept_id": "3009201",
+      "omop_concept_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "reasoning": "Thyrotropin bcs p-tshmääritykseenvaikuttavienhäiriötekijöidenselvitys ; [Units/volume] bcs UNIT mu/l and values 0.88-21 ; in Serum or Plasma bcs p- prefix (Plasma)",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The Finnish name specifies investigation of interfering factors affecting TSH determination (e.g. TSH after PEG/heterophile blocking), which is not represented in plain Thyrotropin and no post-interference-removal TSH concept exists in candidates."
+        }
+      ]
+    },
+    {
+      "row_id": 10183,
+      "omop_concept_id": "3008905",
+      "omop_concept_name": "Diffusion capacity.carbon monoxide",
+      "reasoning": "Diffusion capacity.carbon monoxide bcs pt-diffuusiokapasiteetti,single-breath-menetelmä,tavallinenperusmittaus ; no property or system bcs no unit or values recorded (Pt- prefix indicates whole-patient study)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "4265529",
+          "reason": "SNOMED procedure/measurement concept (Carbon monoxide diffusing capacity measurement) fits a Pt- physiological study order with 100% missing numeric values, though LOINC is preferred."
+        },
+        {
+          "omop_concept_id": "37471414",
+          "reason": "SNOMED concept explicitly specifies Single breath carbon monoxide diffusing capacity as stated in TEST_NAME, but is SNOMED and out of target (in_target FALSE)."
+        }
+      ]
+    },
+    {
+      "row_id": 10184,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs pt-spirom and analyte_meaning Spirometria, tavallinen dynaaminen aikatilavuusmittaus with Pt- order prefix and 100% missing numeric values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10185,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents thermal quantitative sensory threshold testing (pt-st-temp / Pt-Terminen tuntokynnysmittaus); search returned only unrelated body/toe temperature, monofilament, and EMG concepts.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10186,
+      "omop_concept_id": "3035995",
+      "omop_concept_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "reasoning": "Alkaline phosphatase bcs s-afos(isoentsyymeihinliittyvä) without naming a specific organ isoenzyme ; [Enzymatic activity/volume] bcs UNIT u/l and values 93-421 matching total serum ALP ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The parenthetical (isoentsyymeihinliittyvä) links this test to ALP isoenzyme workup, so it could be total ALP measured alongside isoenzymes or a locally coded isoenzyme-related entry, though no specific organ isoenzyme is named."
+        }
+      ]
+    },
+    {
+      "row_id": 10187,
+      "omop_concept_id": "3003245",
+      "omop_concept_name": "Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C1 esterase inhibitor bcs s-c1inh and LongName S -C1-Esteraasin inhibiittori ; [Mass/volume] bcs UNIT g/l and values 0.23-0.4 (ref 0.2-0.45) ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10188,
+      "omop_concept_id": "3003245",
+      "omop_concept_name": "Complement C1 esterase inhibitor [Mass/volume] in Serum or Plasma",
+      "reasoning": "Complement C1 esterase inhibitor bcs s-c1inh and LongName S -C1-Esteraasin inhibiittori ; [Mass/volume] bcs values 0.22-0.38 and ref 0.2-0.45 matching g/l ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10189,
+      "omop_concept_id": "3023659",
+      "omop_concept_name": "Complement C1 esterase inhibitor.functional/Complement C1 esterase inhibitor.total in Serum or Plasma",
+      "reasoning": "Complement C1 esterase inhibitor.functional/total bcs s-c1inhbk and LongName S -C1-Esteraasin inhibiittori, aktiivisuus ; relative % bcs UNIT % and values 88-123 (ref 67-130) ; in Serum or Plasma bcs s- prefix (Serum)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3049801",
+          "reason": "Complement C1 esterase inhibitor actual/normal in Serum or Plasma matches % of normal reference pool, though its name omits .functional."
+        }
+      ]
+    },
+    {
+      "row_id": 10190,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents an NMR metabolomics panel (s-nightingale-mittaus); search returned unrelated metabolic, acylcarnitine, and vitamin B3 panels.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10191,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents tumor-associated trypsin inhibitor (s-tati / S -Tuumoriin liittyvä trypsiini-inhibiittori, SPINK1); search returned unrelated proteins such as trypsin, trypsinogen, tryptase, alpha-1-antitrypsin, and inter-alpha-trypsin inhibitor.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10192,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate represents tumor-associated trypsin inhibitor (s-tati / S -Tuumoriin liittyvä trypsiini-inhibiittori, SPINK1); search returned unrelated proteins such as trypsin, trypsinogen, tryptase, alpha-1-antitrypsin, and inter-alpha-trypsin inhibitor.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 10193,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs spirom and LongName Spirometria, tavallinen dynaaminen aikatilavuusmittaus with no unit and 98.6% missing numeric values",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 10194,
+      "omop_concept_id": "21493451",
+      "omop_concept_name": "Spirometry panel",
+      "reasoning": "Spirometry panel bcs spirometria,tavall.dyn.aikatilavuusmittaus with no unit and 100% missing numeric values",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 234, 16 of 23 rows could be mapped: the large unstained cell counts (`10173`, `10176`), C1-esterase inhibitor mass and functional activity (`10179`-`10181`, `10187`-`10189`), spirometry panels (`10184`, `10193`, `10194`), single-breath carbon monoxide diffusing capacity (`10174`, `10183`), maternal age prenatal screening risk (`10175`), TSH after interference investigation (`10182`, mapped to plain Thyrotropin with low certainty), and ALP associated with isoenzymes (`10186`, mapped to total ALP with medium certainty). Seven rows were left unmapped due to genuine candidate gaps rather than ambiguity in the codes: tumor-associated trypsin inhibitor (`10191`, `10192`, `s-tati` / SPINK1) had no matching LOINC or SNOMED concept and only pulled unrelated trypsin/antitrypsin proteins; oscillometry impedance with challenge or bronchodilation (`10177`, `10178`) lacked impedance panel and challenge/bronchodilation concepts; thermal sensory threshold (`10185`), Nightingale NMR metabolomics (`10190`), and generic immunoassay interference (`10172`) had no matching candidates. Earlier guesses for `s-tati`, `s-nightingale-mittaus`, `pt-st-temp`, and `-imm-ong` were reasonable descriptions, so the missing mappings reflect vocabulary coverage or retrieval gaps for specialized Finnish/commercial and clinical physiology codes; additionally, `dcos-b1` and `pt-diffuusiokapasiteetti...` would benefit from a LOINC single-breath diffusing capacity panel or procedure concept in target."
+}

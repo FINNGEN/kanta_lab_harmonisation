@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "row_id": 10085,
+      "loinc_name_guess": "Aspergillus sp Ag [Presence] in Specimen"
+    },
+    {
+      "row_id": 10086,
+      "loinc_name_guess": "Lymphocyte subsets panel - Blood by Flow cytometry"
+    },
+    {
+      "row_id": 10087,
+      "loinc_name_guess": "Leukemia and lymphoma immunophenotyping panel - Blood by Flow cytometry"
+    },
+    {
+      "row_id": 10088,
+      "loinc_name_guess": "Paroxysmal nocturnal hemoglobinuria panel - Blood by Flow cytometry"
+    },
+    {
+      "row_id": 10089,
+      "loinc_name_guess": "Leukemia and lymphoma immunophenotyping panel - Bone marrow by Flow cytometry"
+    },
+    {
+      "row_id": 10090,
+      "loinc_name_guess": "Minimal residual disease immunophenotyping panel - Bone marrow by Flow cytometry"
+    },
+    {
+      "row_id": 10091,
+      "loinc_name_guess": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor) cells [# Ratio] in Blood"
+    },
+    {
+      "row_id": 10092,
+      "loinc_name_guess": "Rh phenotype [Type] in Red Blood Cells"
+    },
+    {
+      "row_id": 10093,
+      "loinc_name_guess": "Blood group antigen phenotype [Type] in Red Blood Cells"
+    },
+    {
+      "row_id": 10094,
+      "loinc_name_guess": "Gastrointestinal bacterial pathogens panel - Stool"
+    },
+    {
+      "row_id": 10095,
+      "loinc_name_guess": "Leukemia and lymphoma immunophenotyping panel - Lymph node by Flow cytometry"
+    },
+    {
+      "row_id": 10096,
+      "loinc_name_guess": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor) cells [# Ratio] in Blood"
+    },
+    {
+      "row_id": 10097,
+      "loinc_name_guess": "Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay"
+    },
+    {
+      "row_id": 10098,
+      "loinc_name_guess": "Bacteria identified in Pus by Aerobe and anaerobe culture"
+    },
+    {
+      "row_id": 10099,
+      "loinc_name_guess": "Aspergillus sp Ag [Presence] in Serum or Plasma"
+    },
+    {
+      "row_id": 10100,
+      "loinc_name_guess": "Cerebrospinal fluid [Presence] in Body fluid"
+    },
+    {
+      "row_id": 10101,
+      "loinc_name_guess": "Streptococcus group A and C and G [Presence] in Specimen"
+    },
+    {
+      "row_id": 10102,
+      "loinc_name_guess": "Streptococcus pneumoniae Ag [Presence] in Urine"
+    }
+  ],
+  "reflection": "This group contains many complex immunophenotyping orders (`b-pahanlaatuisenveritaudinimmunofenotyypitys`, `bm-pahanlaatuisenveritaudinimmunofenotyyppinenjäännöstautianalyysi`, `b-pnhfc`, `ln-imusolmukkeenimmunofenotyypitys`) and microbiology/antigen tests (`-aspeag`, `s-aspeag`, `f-bakteeri,ulosteenpatogeenienosoitus`, `pu-aerobinenjaanaerobinenbakteerityypitysjaan`) where `value_missing_p` is 100%, leaving ambiguity between panel-level concepts and single interpretive/qualitative findings. Two specific gotchas appeared: (1) `-aspeag` and `s-aspeag` show mixed `POS`/`NEG` (~37-51%) and `BELOW` (~46-48%) reporting, meaning some labs report a qualitative result while others report a censored galactomannan index (e.g., `<0.5`) without numeric deciles or units being captured; (2) `pu-aerobinenjaanaerobinenbakteerityypitysjaan` is truncated at 40 characters (`...jaan`, likely `...ja antibioottiherkkyys`), and `se-likvo-o` names the target being detected (`selkäydinnesteen osoitus`) rather than the biochemical analyte actually measured (typically beta-2 transferrin or beta-trace protein). Seeing whether `se-likvo-o` or `f-bakteeri,ulosteenpatogeenienosoitus` have sub-components reported under different codes or free-text result strings would help disambiguate culture vs. NAA/PCR and panel vs. single-analyte mappings."
+}

@@ -1,359 +1,290 @@
 {
   "rows": [
     {
-      "row_id": 1824,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank or administrative sample collection code (bio) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1825,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank or administrative sample collection code (bio) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1826,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank or administrative sample collection code (bio) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1827,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank DNA sample collection code (biodna) rather than a laboratory measurement; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1828,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank sample collection code (biomam) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1829,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank sample collection code (biomamd) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1830,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Local biobank or study sample code (bio-nla-b) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1831,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Local biobank or study sample code (bio-nla-p) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1832,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Local biobank or study sample code (bio-nla-s) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1833,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank plasma DNA sample collection code (biopdna) rather than a laboratory measurement; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1834,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code bm-biopsia denotes a bone marrow biopsy without specifying any stain or analyte; all bone marrow candidates require a specific stain (such as Giemsa or Wright Giemsa), and no unstained microscopic observation or biopsy concept was returned.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1835,
-      "omop_concept_id": "3007463",
-      "omop_concept_name": "Buprenorphine [Presence] in Urine",
-      "reasoning": "Buprenorphine bcs bup in TEST_NAME ; [Presence] bcs NEG 33% and value_missing_p 100 ; in Urine bcs urine is the standard drug screen specimen though no specimen is stated in bup",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "42529510",
-          "reason": "in Specimen fits better since no specimen is stated in bup, though it adds an unstated by Screen method"
-        }
-      ]
-    },
-    {
-      "row_id": 1836,
-      "omop_concept_id": "3007463",
-      "omop_concept_name": "Buprenorphine [Presence] in Urine",
-      "reasoning": "Buprenorphine bcs bup10 in TEST_NAME ; [Presence] bcs bup10 denotes a 10 ng/mL thresholded drug screen with value_missing_p 100 ; in Urine bcs urine is the standard drug screen specimen though no specimen is stated in bup10",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "1001926",
-          "reason": "bup10 suggests a cutoff screening assay, though by Screen method is not explicitly stated in TEST_NAME"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "No specimen, unit, numeric values, or pos_neg_p text are present to confirm Urine or [Presence]"
-        }
-      ]
-    },
-    {
-      "row_id": 1837,
-      "omop_concept_id": "3003694",
-      "omop_concept_name": "ABO and Rh group [Type] in Blood",
-      "reasoning": "ABO and Rh group bcs abo-rh in TEST_NAME ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) despite erroneous automated suffix_meaning Releasing hormone",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044630",
-          "reason": "Could be ordered as an ABO and Rh group panel if reported as separate ABO and Rh components"
-        }
-      ]
-    },
-    {
-      "row_id": 1838,
-      "omop_concept_id": "3044640",
-      "omop_concept_name": "Blood type and Crossmatch panel - Blood",
-      "reasoning": "Blood type and Crossmatch panel bcs abo/xko in TEST_NAME (ABO group and Finnish X-koe crossmatch) ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) and test_outcome N[234]",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1839,
-      "omop_concept_id": "3003694",
-      "omop_concept_name": "ABO and Rh group [Type] in Blood",
-      "reasoning": "ABO and Rh group bcs aborh in TEST_NAME ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) ; trailing -t suffix is unclear",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "46236098",
-          "reason": "Trailing -t could stand for tarkistus (verification/confirmatory method)"
-        }
-      ]
-    },
-    {
-      "row_id": 1840,
-      "omop_concept_id": "3003694",
-      "omop_concept_name": "ABO and Rh group [Type] in Blood",
-      "reasoning": "ABO and Rh group bcs aborh in TEST_NAME ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) ; trailing sp suffix is unclear",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044640",
-          "reason": "If sp relates to sopivuuskoe (crossmatch) rather than another qualifier"
-        }
-      ]
-    },
-    {
-      "row_id": 1841,
-      "omop_concept_id": "3003694",
-      "omop_concept_name": "ABO and Rh group [Type] in Blood",
-      "reasoning": "ABO and Rh group bcs aborh in TEST_NAME ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) ; trailing vp suffix is unclear",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "46236098",
-          "reason": "If vp denotes a confirmatory Blood Service (Veripalvelu) determination"
-        },
-        {
-          "omop_concept_id": "3013221",
-          "reason": "If vp relates to newborn blood grouping"
-        }
-      ]
-    },
-    {
-      "row_id": 1842,
-      "omop_concept_id": "3002529",
-      "omop_concept_name": "ABO group [Type] in Blood",
-      "reasoning": "ABO group bcs abo in e-abotark (no Rh component) ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) ; tark (tarkistus/verification) has no matching ABO-only confirmatory candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "tark implies a verification or confirmatory method, which is missing for ABO group without Rh in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 1843,
-      "omop_concept_id": "3002529",
-      "omop_concept_name": "ABO group [Type] in Blood",
-      "reasoning": "ABO group bcs abo in e-abovarm (no Rh component) ; [Type] bcs blood group typing property ; in Blood bcs e- prefix denotes Erythrocyte (blood grouping) ; varm (varmistus/confirmation) has no matching ABO-only confirmatory candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "varm implies a confirmatory method, which is missing for ABO group without Rh in the candidate list"
-        }
-      ]
-    },
-    {
-      "row_id": 1844,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Local package or panel code (fs-mbopak7) whose components cannot be identified from the code; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1845,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Local package or panel code (fs-mbopak9) whose components cannot be identified from the code; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1846,
-      "omop_concept_id": "3003694",
-      "omop_concept_name": "ABO and Rh group [Type] in Blood",
-      "reasoning": "ABO and Rh group bcs abo-rh in l:e-abo-rh ; [Type] bcs blood group typing property ; in Blood bcs e- denotes Erythrocyte (blood grouping) after local l: prefix, despite erroneous automated suffix_meaning Releasing hormone",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044630",
-          "reason": "Could be ordered as an ABO and Rh group panel if reported as separate components"
-        }
-      ]
-    },
-    {
-      "row_id": 1847,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Local package or panel code (mbopak-7) whose components cannot be identified from the code; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1848,
-      "omop_concept_id": "3030746",
-      "omop_concept_name": "A IgM Ab [Titer] in Serum or Plasma",
-      "reasoning": "A IgM Ab bcs aboabam (ABO antibody A IgM) in TEST_NAME ; [Titer] bcs UNIT titre (unit_share 83%) and power-of-two value_deciles [0, 0, 0, 1, 2, 4, 4, 16, 32] ; in Serum or Plasma bcs p- prefix denotes Plasma",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1849,
-      "omop_concept_id": "3006140",
-      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
-      "reasoning": "Bilirubin.total bcs bil-lap (Finnish pediatric/neonatal bilirubin) in TEST_NAME ; [Moles/volume] bcs UNIT umol/l and value_deciles [6, 13, 43, 67, 93, 127, 164, 200, 241] ; in Serum or Plasma bcs p- prefix denotes Plasma",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 1850,
-      "omop_concept_id": "3006140",
-      "omop_concept_name": "Bilirubin.total [Moles/volume] in Serum or Plasma",
-      "reasoning": "Bilirubin.total bcs bil-lap (Finnish pediatric/neonatal bilirubin) in TEST_NAME ; [Moles/volume] bcs BELOW 99% indicates limit-censored quantitative reporting and Finnish routine chemistry uses SI molar units for bilirubin ; in Serum or Plasma bcs p- prefix denotes Plasma",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 1851,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Generic administrative laboratory placeholder code (p-laboratorio) with no identifiable analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1852,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank sample collection code (pt-biomam) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1853,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biopsy or biobank administrative code (pt-biop) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1854,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank serum sample collection code (s-bio) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1855,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank serum sample collection code (s-biofmc) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
       "row_id": 1856,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank serum sample collection code (s-biol) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
+      "omop_concept_id": "3020491",
+      "omop_concept_name": "Glucose [Moles/volume] in Blood",
+      "reasoning": "Glucose bcs gluk in b-gluk(vo.hoitaja) ; [Moles/volume] bcs Finnish routine glucose SI unit is mmol/l (no unit or values present in row) ; in Blood bcs b- prefix and prefix_meaning Blood",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3040151",
+          "reason": "Outpatient nurse (vo.hoitaja) POC blood glucose is often capillary blood, though b- only states Blood"
+        },
+        {
+          "omop_concept_id": "3000483",
+          "reason": "Mass concentration if unit were mg/l or mg/dl, though unlikely in Finland"
+        }
+      ]
     },
     {
       "row_id": 1857,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank serum sample collection code (s-biomam) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1858,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Biobank urine sample collection code (u-bio) with no identifiable laboratory analyte; no matching concept in candidates.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 1859,
-      "omop_concept_id": "3003344",
-      "omop_concept_name": "Hemoglobin [Presence] in Urine",
-      "reasoning": "Hemoglobin bcs blod in u-blod-0 ; [Presence] bcs -0 suffix with value_missing_p 91.41% (>80%) and ordinal deciles [1, 1, 1, 2, 2, 2, 3, 3, 3] plus POS 10%, NEG 4% ; in Urine bcs u- prefix denotes Urine ; no method stated in TEST_NAME",
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(hoitaja) ; [Mass/volume] bcs UNIT mg/l and value_deciles 7-110 ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3011397",
-          "reason": "The sparse numeric deciles 1-3 suggest semi-quantitative test strip grading, though test strip is not stated in u-blod-0"
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and nurse-performed CRP may be whole blood or plasma-calibrated POC"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP is frequently measured from capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1858,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(hoitaja) ; [Mass/volume] bcs BELOW 96% indicates quantitative limit-censored reporting and Finnish CRP standard is mg/l ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and nurse-performed CRP may be whole blood or plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP may be capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1859,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(päiv.hoitaja) ; [Mass/volume] bcs UNIT mg/l and value_deciles 6-90 ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and emergency nurse CRP may be whole blood or plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP may be capillary blood, though code does not state capillary"
         }
       ]
     },
     {
       "row_id": 1860,
-      "omop_concept_id": "3007463",
-      "omop_concept_name": "Buprenorphine [Presence] in Urine",
-      "reasoning": "Buprenorphine bcs bupre in u-bupre-0 ; [Presence] bcs -0 suffix and POS 1%, NEG 97% (>=80%) ; in Urine bcs u- prefix denotes Urine ; no method stated in TEST_NAME",
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(päiv.hoitaja) ; [Mass/volume] bcs ABOVE 2% and BELOW 98% confirm quantitative limit-censored values in standard Finnish mg/l ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and emergency nurse CRP may be whole blood or plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP may be capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1861,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(vo.hoitaja) ; [Mass/volume] bcs UNIT mg/l and value_deciles 6-74 ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and clinic nurse CRP may be whole blood or plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP may be capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1862,
+      "omop_concept_id": "3020460",
+      "omop_concept_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "reasoning": "C reactive protein bcs crp in crp(vo.hoitaja) ; [Mass/volume] bcs Finnish standard CRP reporting in mg/l (no unit or values in row) ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091617",
+          "reason": "Specimen is unstated and clinic nurse CRP may be whole blood or plasma-calibrated"
+        },
+        {
+          "omop_concept_id": "3051387",
+          "reason": "Nurse-performed CRP may be capillary blood, though code does not state capillary"
+        }
+      ]
+    },
+    {
+      "row_id": 1863,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in ekg(hoitaja) with no lead count or panel qualifier stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Clinical EKGs recorded by clinic nurses are typically 12-lead EKGs, though the code omits 12"
+        }
+      ]
+    },
+    {
+      "row_id": 1864,
+      "omop_concept_id": "3013512",
+      "omop_concept_name": "EKG study",
+      "reasoning": "EKG study bcs ekg in ekg(päiv.hoitaja) with no lead count or panel qualifier stated in the code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3044889",
+          "reason": "Clinical EKGs recorded by emergency nurses are typically 12-lead EKGs, though the code omits 12"
+        }
+      ]
+    },
+    {
+      "row_id": 1865,
+      "omop_concept_id": "40762352",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood by IFCC protocol",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in ghb-a1c(vo.hoitaja) ; in Blood bcs glycated hemoglobin is a whole-blood analyte ; by IFCC protocol bcs UNIT mmol/mol and value_deciles 40-65 uniquely reflect IFCC standardization",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004410",
+          "reason": "Method-less Hemoglobin A1c/Hemoglobin.total in Blood has higher record_count and target_unit %, and the code string does not state IFCC; no explicit [Moles/mole] concept is in candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 1866,
+      "omop_concept_id": "3004410",
+      "omop_concept_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "reasoning": "Hemoglobin A1c/Hemoglobin.total bcs ghb-a1c in ghb-a1c(vo.hoitaja) ; in Blood bcs glycated hemoglobin is a whole-blood analyte ; no method chosen bcs no unit or values distinguish protocol and code states none",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40762352",
+          "reason": "Finnish laboratories standardize HbA1c to IFCC mmol/mol, though this row lacks unit and values"
+        }
+      ]
+    },
+    {
+      "row_id": 1867,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi in glukoosi(hoitaja) ; [Moles/volume] bcs UNIT mmol/l and value_deciles 5.5-13.5 ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Nurse-performed POC glucose is often measured in whole blood, though no b- prefix is present"
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Specimen is unstated in code and Serum, Plasma or Blood covers both possibilities"
+        }
+      ]
+    },
+    {
+      "row_id": 1868,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi in glukoosi(hoitaja) ; [Moles/volume] bcs Finnish standard glucose SI unit is mmol/l (no unit or values in row) ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Nurse-performed POC glucose is often measured in whole blood, though no b- prefix is present"
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Specimen is unstated in code and Serum, Plasma or Blood covers both possibilities"
+        }
+      ]
+    },
+    {
+      "row_id": 1869,
+      "omop_concept_id": "3013826",
+      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
+      "reasoning": "Glucose bcs glukoosi in glukoosi(päiv.hoitaja) ; [Moles/volume] bcs value_deciles 4.8-12.5 fit mmol/l ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3020491",
+          "reason": "Emergency nurse POC glucose is often measured in whole blood, though no b- prefix is present"
+        },
+        {
+          "omop_concept_id": "46236948",
+          "reason": "Specimen is unstated in code and Serum, Plasma or Blood covers both possibilities"
+        }
+      ]
+    },
+    {
+      "row_id": 1870,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hb(hoitaja) ; [Mass/volume] bcs UNIT g/l and value_deciles 82-149 ; in Blood bcs hemoglobin is a whole-blood measurement",
       "certainty": "high",
       "alternatives": []
+    },
+    {
+      "row_id": 1871,
+      "omop_concept_id": "3000963",
+      "omop_concept_name": "Hemoglobin [Mass/volume] in Blood",
+      "reasoning": "Hemoglobin bcs hb in hb(päiv.hoitaja) ; [Mass/volume] bcs value_deciles 101-152 fit g/l ; in Blood bcs hemoglobin is a whole-blood measurement",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 1872,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs strepa in strepa(päiv.hoitaja) ; [Presence] bcs NEG 75% and value_missing_p 100 ; in Throat bcs group A strep antigen tests are performed on throat swabs (not explicitly stated in code) ; no method chosen bcs rapid test not stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "21491660",
+          "reason": "Emergency nurse Strep A antigen test is typically a rapid immunoassay, though code does not state rapid"
+        },
+        {
+          "omop_concept_id": "3008051",
+          "reason": "Specimen is not explicitly named in strepa(päiv.hoitaja)"
+        }
+      ]
+    },
+    {
+      "row_id": 1873,
+      "omop_concept_id": "3019800",
+      "omop_concept_name": "Troponin T.cardiac [Mass/volume] in Serum or Plasma",
+      "reasoning": "Troponin T.cardiac bcs tnt in tnt(päiv.hoitaja) ; [Mass/volume] bcs BELOW 89% confirms quantitative limit-censored reporting and TnT is measured as mass concentration ; in Serum or Plasma bcs no specimen stated in code so routine chemistry default applies",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048529",
+          "reason": "Emergency nurse POC Troponin T is frequently run on whole blood and has higher record_count"
+        },
+        {
+          "omop_concept_id": "40769783",
+          "reason": "High-sensitivity Troponin T is widely used in Finland, though hs is not stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 1874,
+      "omop_concept_id": "3028893",
+      "omop_concept_name": "Ketones [Presence] in Urine",
+      "reasoning": "Ketones bcs ketoaineet in u-ketoaineet(päiv.hoitaja) ; [Presence] bcs POS 16% and NEG 82% (98% positive/negative) with value_missing_p 85.54 ; in Urine bcs u- prefix and prefix_meaning Urine ; no method chosen bcs test strip not stated in code",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3035350",
+          "reason": "Emergency nurse urine ketones are commonly checked by dipstick, though code omits test strip"
+        }
+      ]
     }
   ],
-  "reflection": "In group 40, 15 of 37 rows were mapped: the ABO/Rh blood group codes (rows 1837-1843, 1846), `p-aboabam` (1848), `p-bil-lap` (1849-1850), `u-blod-0` (1859), and the buprenorphine tests (1835-1836, 1860). The remaining 22 rows could not be mapped because 17 are biobank sample collection or administrative placeholder codes (`*-bio*`, `biopdna`, `pt-biop`, `p-laboratorio`), 3 are unidentifiable local package codes (`fs-mbopak7`, `fs-mbopak9`, `mbopak-7`), and `bm-biopsia` (1834) represents a bone marrow biopsy without any stain specified whereas all bone marrow candidates specify a particular stain. Two notable candidate-list gaps appeared: there is no unstained `Microscopic observation [Identifier] in Bone marrow` or bone marrow biopsy concept for `bm-biopsia`, and there is no `ABO group [Type] in Blood by Confirmatory method` for `e-abotark` and `e-abovarm`. Additionally, the automated `suffix_meaning` parser misread `-rh` as `Releasing hormone` on `e-abo-rh` and `l:e-abo-rh`, and the earlier guess added `by Test strip` to `u-blod-0` (`3011397`) even though the code itself states no method (`3003344` is cleaner)."
+  "reflection": "All 19 rows in group 40 represent nurse-performed point-of-care or clinic tests (`hoitaja`, `päiv.hoitaja`, `vo.hoitaja`) and all could be mapped to standard LOINC concepts. The main ambiguity across the group is specimen and method omission: codes like `crp(...)`, `glukoosi(...)`, `tnt(...)`, `strepa(...)`, and `ekg(...)` lack explicit specimen prefixes or method qualifiers (`12 lead`, `Rapid immunoassay`, `Test strip`), so routine defaults (`Serum or Plasma`, methodless concepts, and plain `EKG study` over `12 lead EKG panel`) were chosen with alternatives noted. For `ghb-a1c(vo.hoitaja)` with `mmol/mol` (row 1865), an explicit `[Moles/mole]` LOINC concept was absent from the candidates, making `by IFCC protocol` (`40762352`, despite its `target_unit` `%`) the closest match. The `pos_neg_p` column was decisive in distinguishing quantitative limit-censored assays (`BELOW 96%` on `crp`, `BELOW 89%` on `tnt`) from qualitative `[Presence]` assays (`NEG 75%` on `strepa`, `POS 16%, NEG 82%` on `u-ketoaineet`)."
 }

@@ -1,193 +1,541 @@
 {
   "rows": [
     {
-      "row_id": 5854,
-      "omop_concept_id": "40758729",
-      "omop_concept_name": "Microscopic observation [Identifier] in Peritoneal fluid by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'syto' and LongName 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Peritoneal fluid bcs prefix 'as-' (Ascitic fluid) and LongName 'Peritoneaalinesteen' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5855,
-      "omop_concept_id": "3031677",
-      "omop_concept_name": "Microscopic observation [Identifier] in Bronchial specimen by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'syto' and LongName 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Bronchial specimen bcs prefix 'bf-' (Bronchial fluid) and LongName 'Bronkuseritteen' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 5856,
-      "omop_concept_id": "3025156",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N flags in test_outcome and no numeric values ; in Cervical or vaginal smear or scraping bcs 'gynekologinen' (gynecological cytology sample) ; by Cyto stain bcs 'irtosolututkimus' denotes Pap/cytological staining",
+      "row_id": 6161,
+      "omop_concept_id": "3016650",
+      "omop_concept_name": "Hepatitis A virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus Ab bcs hepatiittia-virus,kokonaisvasta-aineet ; [Presence] bcs POS 55%, NEG 45% and value_missing_p 100 ; in Serum bcs no specimen stated in the code, Serum is standard for viral serology",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3025378",
-          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
-        },
-        {
-          "omop_concept_id": "3025991",
-          "reason": "Higher record_count (47,800) for Narrative format if results are stored purely as free text rather than coded identifiers."
-        }
-      ]
-    },
-    {
-      "row_id": 5857,
-      "omop_concept_id": "3025156",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs 'gynekologinen' (gynecological cytology sample) ; by Cyto stain bcs 'irtosolututkimus' denotes Pap/cytological staining",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025378",
-          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
+          "omop_concept_id": "3039319",
+          "reason": "kokonaisvasta-aineet (total antibodies) can also be represented as IgG+IgM Ab"
         },
         {
           "omop_concept_id": "",
-          "reason": "Code includes 'seulonta' (screening), which is not captured in the LOINC concept."
+          "reason": "no specimen is stated in TEST_NAME"
         }
       ]
     },
     {
-      "row_id": 5858,
-      "omop_concept_id": "3031354",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cerebral spinal fluid by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'syto' and LongName 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/AA flags in test_outcome and no numeric values ; in Cerebral spinal fluid bcs prefix 'li-' and LongName 'Likvorin' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
+      "row_id": 6162,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatiittib-virus,s-antigeeni ; [Presence] bcs NEG 6% and value_missing_p 100 ; in Serum bcs no specimen stated in the code, Serum is standard for viral serology",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3025428",
-          "reason": "Method-less CSF microscopic observation if the laboratory uses a different cytospin stain rather than Cyto/Pap stain."
+          "omop_concept_id": "",
+          "reason": "no specimen is stated in TEST_NAME"
         }
       ]
     },
     {
-      "row_id": 5859,
-      "omop_concept_id": "40758731",
-      "omop_concept_name": "Microscopic observation [Identifier] in Pleural fluid by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'syto' and LongName 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Pleural fluid bcs prefix 'pf-' and LongName 'Pleuranesteen' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
+      "row_id": 6163,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatiittibvirus,pinta-antigeeni ; [Presence] bcs value_missing_p 100 and qualitative serology test ; in Serum bcs seerumista",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no pos_neg_p or values to independently confirm qualitative [Presence] vs measurement"
+        }
+      ]
+    },
+    {
+      "row_id": 6164,
+      "omop_concept_id": "21492332",
+      "omop_concept_name": "Hepatitis C virus core Ag [Presence] in Serum or Plasma by Immunoassay",
+      "reasoning": "Hepatitis C virus core Ag bcs hepatiittic-virus,antigeeni (HCV antigen assays target core Ag) ; [Presence] bcs POS 3%, NEG 95% ; in Serum or Plasma bcs no specimen stated in the code ; by Immunoassay bcs no method stated in the code, only HCV Ag candidate available",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME does not explicitly state core Ag, Immunoassay, or specimen, and candidate has 0 record_count"
+        }
+      ]
+    },
+    {
+      "row_id": 6165,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs hepatiitticvirus,vasta-aineet ; [Presence] bcs NEG 43% and value_missing_p 100 ; in Serum bcs no specimen stated in the code, Serum is standard for viral serology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 6166,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatitisbvirus,s-antigeeni ; [Presence] bcs NEG 100% ; in Serum bcs no specimen stated in the code, Serum is standard for viral serology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 6167,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-akuutinhepatiittib-viruksentutkimuspaketti orders an acute Hepatitis B virus panel in Serum, but no acute HBV panel exists in the candidates (3038141 covers multiple hepatitis viruses, and other HBV panels specify exact analyte combinations not stated in the code)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6168,
+      "omop_concept_id": "3016650",
+      "omop_concept_name": "Hepatitis A virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus Ab bcs s-havab and LongName S -Hepatiitti A -virus, vasta-aineet ; [Presence] bcs POS 11%, NEG 10% and A[377] ; in Serum bcs s- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5860,
-      "omop_concept_id": "3025156",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs 'gynegologinen' (misspelling of gynekologinen, gynecological cytology) ; by Cyto stain bcs 'irtosolututkimus' denotes Pap/cytological staining",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025378",
-          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
-        },
-        {
-          "omop_concept_id": "3025991",
-          "reason": "Narrative variant if results are recorded solely as free-text reports."
-        }
-      ]
-    },
-    {
-      "row_id": 5861,
-      "omop_concept_id": "3025156",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A flags in test_outcome and no numeric values ; in Cervical or vaginal smear or scraping bcs 'gynekologinen' (gynecological cytology) ; by Cyto stain bcs 'irtosolututkimus' denotes Pap/cytological staining",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025378",
-          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
-        },
-        {
-          "omop_concept_id": "3025991",
-          "reason": "Narrative variant if results are recorded solely as free-text reports."
-        }
-      ]
-    },
-    {
-      "row_id": 5862,
-      "omop_concept_id": "3025156",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs 'gynekologinen' (gynecological cytology) ; by Cyto stain bcs 'irtosolututkimus' denotes Pap/cytological staining",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025378",
-          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "Code includes 'seulonta' (screening), which is not captured in the LOINC concept."
-        }
-      ]
-    },
-    {
-      "row_id": 5863,
-      "omop_concept_id": "3025156",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'papa' and LongName 'irtosolututkimus' (Pap / exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Cervical or vaginal smear or scraping bcs LongName 'Gynekologinen' (gynecological cytology) ; by Cyto stain bcs 'papa' and 'irtosolututkimus' denote Papanicolaou/cytological staining",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025378",
-          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
-        },
-        {
-          "omop_concept_id": "3025991",
-          "reason": "Narrative variant if results are recorded solely as free-text reports."
-        }
-      ]
-    },
-    {
-      "row_id": 5864,
-      "omop_concept_id": "3025156",
-      "omop_concept_name": "Microscopic observation [Identifier] in Cervical or vaginal smear or scraping by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'papa' and LongName 'irtosolututkimus' (Pap / exfoliative cytology) ; [Identifier] bcs qualitative cytology test with no numeric values ; in Cervical or vaginal smear or scraping bcs LongName 'Gynekologinen' (gynecological cytology) ; by Cyto stain bcs 'papa' and 'irtosolututkimus' denote Papanicolaou/cytological staining",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3025378",
-          "reason": "Much higher OHDSI record_count (2,280,550) if mapped specifically to Cervix rather than Cervical or vaginal smear or scraping."
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "LongName includes 'seulonta' (screening) and code is 'pt-papa-2', which is not differentiated from diagnostic Pap in the candidate list."
-        }
-      ]
-    },
-    {
-      "row_id": 5865,
-      "omop_concept_id": "3035004",
-      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'sytologinenirtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology test with no numeric values ; in Urine bcs 'virtsasta' (from urine) ; by Cyto stain bcs 'sytologinenirtosolututkimus' denotes cytological staining",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 5866,
-      "omop_concept_id": "3035004",
-      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'syto' and LongName 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Urine bcs prefix 'u-' and LongName 'Virtsan' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
+      "row_id": 6169,
+      "omop_concept_id": "3006631",
+      "omop_concept_name": "Hepatitis A virus IgG Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus IgG Ab bcs s-havabg and LongName S -Hepatiitti A -virus, IgG-vasta-aineet ; [Presence] bcs POS 49%, NEG 46% ; in Serum bcs s- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5867,
-      "omop_concept_id": "3035004",
-      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A flags in test_outcome and no numeric values ; in Urine bcs prefix 'u-' and 'virtsan' ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
-      "certainty": "medium",
+      "row_id": 6170,
+      "omop_concept_id": "3013327",
+      "omop_concept_name": "Hepatitis A virus IgM Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus IgM Ab bcs s-havabm and LongName S -Hepatiitti A -virus, IgM-vasta-aineet ; [Presence] bcs NEG 89% ; in Serum bcs s- prefix",
+      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 5868,
-      "omop_concept_id": "3035004",
-      "omop_concept_name": "Microscopic observation [Identifier] in Urine by Cyto stain",
-      "reasoning": "Microscopic observation bcs 'irtosolututkimus' (exfoliative cytology) ; [Identifier] bcs qualitative cytology with N/A/AA flags in test_outcome and no numeric values ; in Urine bcs 'virtsan' (urine) ; by Cyto stain bcs 'irtosolututkimus' denotes cytological staining",
-      "certainty": "medium",
+      "row_id": 6171,
+      "omop_concept_id": "3027974",
+      "omop_concept_name": "Hepatitis B virus e Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus e Ag bcs s-hbeag and LongName S -Hepatiitti B -virus, e-antigeeni ; [Presence] bcs POS 17%, NEG 78% ; in Serum bcs s- prefix",
+      "certainty": "high",
       "alternatives": []
+    },
+    {
+      "row_id": 6172,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs s-hbsag and LongName S -Hepatiitti B -virus, s-antigeeni ; [Presence] bcs NEG 96% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6173,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs s-hbsag-o ; [Presence] bcs -o qualitative suffix and value_missing_p 100 ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6174,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs s-hcvab and LongName S -Hepatiitti C -virus, vasta-aineet ; [Presence] bcs POS 2%, NEG 91% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6175,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs s-hcvab-o ; [Presence] bcs -o qualitative suffix and NEG 98% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6176,
+      "omop_concept_id": "3004347",
+      "omop_concept_name": "Hepatitis D virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis D virus Ab bcs s-hdvab and LongName S -Hepatiitti D -virus, vasta-aineet ; [Presence] bcs qualitative serology and value_missing_p 100 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no pos_neg_p to independently confirm [Presence] over quantitative measurement"
+        }
+      ]
+    },
+    {
+      "row_id": 6177,
+      "omop_concept_id": "3006631",
+      "omop_concept_name": "Hepatitis A virus IgG Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus IgG Ab bcs hepatiittia-virus,iggvasta-aineet ; [Presence] bcs POS 14%, NEG 41% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6178,
+      "omop_concept_id": "3013327",
+      "omop_concept_name": "Hepatitis A virus IgM Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus IgM Ab bcs hepatiittia-virus,igmvasta-aineet ; [Presence] bcs NEG 81% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6179,
+      "omop_concept_id": "3016650",
+      "omop_concept_name": "Hepatitis A virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus Ab bcs hepatiittia-virus,vasta-aineet ; [Presence] bcs POS 29%, NEG 28% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6180,
+      "omop_concept_id": "3016650",
+      "omop_concept_name": "Hepatitis A virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus Ab bcs hepatiittiavirus,kokonaisvasta-aineet ; [Presence] bcs POS 72%, NEG 28% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6181,
+      "omop_concept_id": "3013527",
+      "omop_concept_name": "Hepatitis B virus core IgM Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core IgM Ab bcs hepatiittib-virus,igmvasta-aineetcore-antige ; [Presence] bcs NEG 5% and value_missing_p 100 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "truncated code and low pos_neg_p (NEG 5%) give weak confirmation of [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 6182,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatiittib-virus,pinta-antigeeni ; [Presence] bcs NEG 98% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6183,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatiittib-virus,s-antigeeni ; [Presence] bcs NEG 82% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6184,
+      "omop_concept_id": "3021879",
+      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core Ab bcs hepatiittib-virus,vasta-aineetcore-antigeeni ; [Presence] bcs NEG 88% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6185,
+      "omop_concept_id": "3021879",
+      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core Ab bcs hepatiittib-virus,vasta-aineetcore-antigeenia ; [Presence] bcs NEG 94% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6186,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-hepatiittib-virustutkimus orders an unspecified Hepatitis B virus panel in Serum, and the candidate list contains no generic HBV panel (all candidate HBV panels specify particular marker combinations not stated in the code)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6187,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-hepatiittib-virustutkimus,hbsab+hbcabjatarv.hbca orders HBsAb + HBcAb (and reflex HBcAbM) in Serum, and no candidate panel covers this analyte combination without adding unrequested markers such as HBsAg or HBeAg/Ab",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6188,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-hepatiittib-virustutkimus,hbsag+hbcabjatarv.hbcabm orders HBsAg + HBcAb (and reflex HBcAbM) in Serum, and no candidate panel covers this analyte combination without adding unrequested markers such as HBsAb or HBeAg/Ab",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6189,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code s-hepatiittib-virustutkimus,hbsag,hbcab,hbcab orders HBsAg + HBcAb (+ truncated third HBcAb marker) in Serum, and no candidate panel matches this analyte combination",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 6190,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatiittibvirus,pinta-antigeeni ; [Presence] bcs NEG 97% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6191,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatiittibvirus,s-antigeeni ; [Presence] bcs value_missing_p 100 and qualitative serology ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no pos_neg_p to independently confirm [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 6192,
+      "omop_concept_id": "3017979",
+      "omop_concept_name": "Hepatitis C virus IgG Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus IgG Ab bcs hepatiittic-virus,iggvasta-aineet ; [Presence] bcs POS 3%, NEG 95% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6193,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs hepatiittic-virus,vasta-aineet ; [Presence] bcs POS 1%, NEG 92% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6194,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs hepatiitticvirus,vasta-aineet ; [Presence] bcs value_missing_p 100 and qualitative serology ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no pos_neg_p or test_outcome to independently confirm [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 6195,
+      "omop_concept_id": "3003867",
+      "omop_concept_name": "Hepatitis E virus IgG Ab [Presence] in Serum",
+      "reasoning": "Hepatitis E virus IgG Ab bcs hepatiittie-virus,igg-vasta-aineet ; [Presence] bcs POS 10%, NEG 88% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6196,
+      "omop_concept_id": "3003867",
+      "omop_concept_name": "Hepatitis E virus IgG Ab [Presence] in Serum",
+      "reasoning": "Hepatitis E virus IgG Ab bcs hepatiittie-virus,iggvasta-aineet ; [Presence] bcs POS 9%, NEG 91% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6197,
+      "omop_concept_id": "3002222",
+      "omop_concept_name": "Hepatitis E virus IgM Ab [Presence] in Serum",
+      "reasoning": "Hepatitis E virus IgM Ab bcs hepatiittie-virus,igm-vasta-aineet ; [Presence] bcs POS 3%, NEG 95% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6198,
+      "omop_concept_id": "3002222",
+      "omop_concept_name": "Hepatitis E virus IgM Ab [Presence] in Serum",
+      "reasoning": "Hepatitis E virus IgM Ab bcs hepatiittie-virus,igmvasta-aineet ; [Presence] bcs POS 5%, NEG 95% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6199,
+      "omop_concept_id": "3006922",
+      "omop_concept_name": "Hepatitis E virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis E virus Ab bcs hepatiittie-virus,vasta-aineet ; [Presence] bcs value_missing_p 100 and qualitative serology ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no pos_neg_p or test_outcome to independently confirm [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 6200,
+      "omop_concept_id": "3013327",
+      "omop_concept_name": "Hepatitis A virus IgM Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus IgM Ab bcs hepatitisavirus,igmvasta-aineet ; [Presence] bcs NEG 60% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6201,
+      "omop_concept_id": "3016650",
+      "omop_concept_name": "Hepatitis A virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis A virus Ab bcs hepatitisavirus,vasta-aineet ; [Presence] bcs POS 6%, NEG 6% and value_missing_p 100 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "low pos_neg_p (POS 6%, NEG 6%) gives limited confirmation of [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 6202,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatitisb-virus,s-antigeeni ; [Presence] bcs value_missing_p 100 and qualitative serology ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no pos_neg_p to independently confirm [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 6203,
+      "omop_concept_id": "3013527",
+      "omop_concept_name": "Hepatitis B virus core IgM Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core IgM Ab bcs hepatitisbvirus,igmvasta-aineet,ydinantige ; [Presence] bcs NEG 9% and value_missing_p 100 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "truncated code and low pos_neg_p (NEG 9%) give limited confirmation of [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 6204,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatitisbvirus,pinta-antigeeni ; [Presence] bcs NEG 95% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6205,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatitisbvirus,s-antigeeni ; [Presence] bcs NEG 28% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6206,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs hepatitisc-virus,vasta-aineet ; [Presence] bcs NEG 66% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6207,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs hepatitiscvirus,vasta-aineet ; [Presence] bcs POS 2%, NEG 86% ; in Serum bcs s- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6208,
+      "omop_concept_id": "3006922",
+      "omop_concept_name": "Hepatitis E virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis E virus Ab bcs s-hevab and LongName S -Hepatiitti E -virus, vasta-aineet ; [Presence] bcs NEG <1% and value_missing_p 100 ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "pos_neg_p is below 1% so [Presence] rests mainly on the name"
+        }
+      ]
+    },
+    {
+      "row_id": 6209,
+      "omop_concept_id": "3021879",
+      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
+      "reasoning": "Hepatitis B virus core Ab bcs hepatiittib-virus,core-antigeenivasta-aineet ; [Presence] bcs NEG 83% ; in Serum bcs seerumista",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 6210,
+      "omop_concept_id": "3019284",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatiittib-virus,pinta-antigeeni ; [Presence] bcs osoitus and value_missing_p 100 ; in Serum bcs seerumista",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no pos_neg_p to independently confirm [Presence]"
+        }
+      ]
+    },
+    {
+      "row_id": 6211,
+      "omop_concept_id": "3017143",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum",
+      "reasoning": "Hepatitis C virus Ab bcs hepatiittic-virus,vasta-aineet ; [Presence] bcs osoitus and NEG 73% ; in Serum bcs no specimen stated in the code, Serum is standard for viral serology",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "no specimen is stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 6212,
+      "omop_concept_id": "40768325",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Confirmatory method",
+      "reasoning": "Hepatitis B virus surface Ag bcs hepatiittib-virus,pinta-antigeeni ; [Presence] bcs NEG 98% ; in Serum or Plasma bcs seerumista (closest candidate system) ; by Confirmatory method bcs varmistustutkimus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025267",
+          "reason": "HBsAg confirmation is commonly performed by neutralization test, which has higher record_count (54,370), though TEST_NAME only states confirmatory test (varmistustutkimus)"
+        }
+      ]
+    },
+    {
+      "row_id": 6213,
+      "omop_concept_id": "46234931",
+      "omop_concept_name": "Hepatitis B virus surface Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Hepatitis B virus surface Ag bcs vt-hbsag and analyte_meaning Hepatiitti B -virus, s-antigeeni ; [Presence] bcs point-of-care qualitative test and value_missing_p 100 ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs vt- (vieritesti, point-of-care test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3019284",
+          "reason": "vt- indicates point-of-care test rather than explicitly immunoassay, and 3019284 is the plain high-usage HBsAg concept"
+        }
+      ]
+    },
+    {
+      "row_id": 6214,
+      "omop_concept_id": "43055007",
+      "omop_concept_name": "Hepatitis C virus Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay",
+      "reasoning": "Hepatitis C virus Ab bcs vt-hcvab and analyte_meaning Hepatiitti C -virus, vasta-aineet ; [Presence] bcs NEG 97% ; in Serum, Plasma or Blood bcs no specimen stated in code ; by Rapid immunoassay bcs vt- (vieritesti, point-of-care test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3017143",
+          "reason": "vt- indicates point-of-care test rather than explicitly immunoassay, and 3017143 is the plain high-usage HCV Ab concept"
+        }
+      ]
     }
   ],
-  "reflection": "All 15 rows in group 135 represent exfoliative cytology (irtosolututkimus / -syto / papa) across five specimen types (peritoneal fluid, bronchial fluid, gynecological/cervical-vaginal, cerebrospinal fluid, pleural fluid, and urine), and every row could be mapped to an in-target LOINC concept. The earlier pass guesses were accurate and retrieved the exact specimen-matched Cyto stain concepts. Two minor nuances remain: first, screening Pap codes (gynekologinenirtosolututkimus,seulonta, pt-gynekologinenirtosolututkimus,seulonta, and pt-papa-2) map to the same LOINC concept (3025156) as diagnostic Pap tests because no screening-specific cytology concept was in the candidate list; second, for gynecological cytology (rows 5856-5864), the OHDSI record_count strongly favors Cervix by Cyto stain (3025378) or the Narrative variant (3025991), whereas the Finnish term 'gynekologinen irtosolututkimus' semantically aligns best with Cervical or vaginal smear or scraping by Cyto stain (3025156)."
+  "reflection": "Of the 54 rows in group 135, 49 were mapped to standard LOINC `[Presence]` concepts for Hepatitis A, B, C, D, and E antigens and antibodies, and 5 panel codes (`6167`, `6186`, `6187`, `6188`, `6189`) were left unmapped. All unmapped rows are Hepatitis B virus panels (unspecified HBV study, acute HBV panel, or specific combinations like `HBsAb+HBcAb` and `HBsAg+HBcAb` with reflex `HBcIgM`) for which no matching LOINC panel existed in the candidate pool—existing candidate panels either cover multiple viruses (`3038141`) or bundle extra unrequested markers such as `HBeAg`/`HBeAb` or `HBsAb`. Two notable nuances occurred in the mapped rows: for `6164` (`hepatiittic-virus,antigeeni`), the earlier guess of `Hepatitis C virus Ag [Presence] in Serum or Plasma` yielded no plain HCV Ag concept, so it was mapped with low certainty to `21492332` (`Hepatitis C virus core Ag [Presence] in Serum or Plasma by Immunoassay`); for `6212` (`varmistustutkimus...`), the earlier guess added `by Neutralization`, whereas `40768325` (`by Confirmatory method`) matches the Finnish code (`varmistustutkimus`) without inventing a method."
 }

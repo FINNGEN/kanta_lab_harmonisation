@@ -1,387 +1,545 @@
 {
   "rows": [
     {
-      "row_id": 713,
-      "omop_concept_id": "36032419",
-      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Upper respiratory specimen by Immunoassay",
-      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19ag in -cv19agj ; [Presence] bcs antigen tests without units/values are qualitative ; in Upper respiratory specimen bcs no specimen stated in code and no methodless/generic specimen candidate exists for SARS-CoV-2 Ag alone ; by Immunoassay bcs -cv19agj does not state rapid so plain Immunoassay adds least",
+      "row_id": 813,
+      "omop_concept_id": "36031861",
+      "omop_concept_name": "Influenza virus A and B and SARS-CoV-2 (COVID-19) and Respiratory syncytial virus RNA panel - Respiratory system specimen by NAA with probe detection",
+      "reasoning": "Influenza A and B and SARS-CoV-2 and RSV RNA panel bcs -inrscov names Influenza (in), RSV (rs), and SARS-CoV-2 (cov) ; in Respiratory system specimen bcs no specimen prefix in code, respiratory panel inferred from viral targets ; by NAA with probe detection bcs standard Finnish multiplex respiratory virus PCR assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code has no specimen prefix and does not explicitly state RNA/NAA vs antigen, though clinical 4-plex respiratory virus testing in Finland is NAA"
+        }
+      ]
+    },
+    {
+      "row_id": 814,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "MERS-CoV RNA bcs -merscov names Middle East respiratory syndrome coronavirus ; [Presence] bcs pos_neg_p shows NEG 70% and value_missing_p 100 ; in Respiratory system specimen bcs no specimen prefix in code, respiratory sampling inferred ; by NAA with probe detection bcs no method stated, best in_target molecular candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "647635",
+          "reason": "Matches unspecified Specimen without assuming respiratory system, but uses non-probe detection and is not in_target"
+        }
+      ]
+    },
+    {
+      "row_id": 815,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "-rescov indicates a respiratory virus and SARS-CoV-2 panel, but the exact panel composition (e.g. 4-plex vs broader respiratory pathogen panel) is ambiguous and no generic respiratory virus plus SARS-CoV-2 panel concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 816,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 20-31.9, ref 21-28 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 817,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate) ; [Moles/volume] bcs reference_ranges 22-26 match mmol/l (UNIT and values missing) ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 818,
+      "omop_concept_id": "3008152",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Arterial blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate, temperature-adjusted vt has no candidate) ; [Moles/volume] bcs deciles 18.8-29.2 match mmol/l ; in Arterial blood bcs ab- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "vt indicates adjustment to patient's actual temperature, which is not represented in any Bicarbonate candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 819,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st (standard bicarbonate, suffix_meaning Stability is a misdecode) ; [Moles/volume] bcs UNIT is mmol/l, deciles 20.6-29, ref 22-26 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 820,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st (standard bicarbonate) ; [Moles/volume] bcs UNIT and values missing, routine SI unit in Finland is mmol/l ; in Arterial blood bcs ab- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 821,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs shco3 (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 21.5-29.6, ref 22-26 ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 822,
+      "omop_concept_id": "3014218",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial blood",
+      "reasoning": "Bicarbonate standard bcs shco3 (standard bicarbonate) ; [Moles/volume] bcs deciles 19.4-31.6 and ref 22-26 match mmol/l ; in Arterial blood bcs ab- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 823,
+      "omop_concept_id": "42868453",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Plasma",
+      "reasoning": "Bicarbonate standard bcs hco3st (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l and deciles 20-28 ; in Plasma bcs ap- prefix specifies plasma (no Arterial plasma candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014218",
+          "reason": "Captures the Arterial qualifier from ap-, using Arterial blood instead of Plasma (ap- is often used in Finland for arterial blood gas plasma phase)"
+        }
+      ]
+    },
+    {
+      "row_id": 824,
+      "omop_concept_id": "42868453",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Plasma",
+      "reasoning": "Bicarbonate standard bcs shco3 (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l and deciles 21-29 ; in Plasma bcs ap- prefix specifies plasma (no Arterial plasma candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014218",
+          "reason": "Captures the Arterial qualifier from ap-, using Arterial blood instead of Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 825,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-crco is a Blood Chromium and Cobalt panel order (value_missing_p 100), but no Chromium and cobalt panel in Blood is in the candidate list (only Synovial fluid Cr+Co panel and broader Heavy metals panel - Blood)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 826,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "b-crcoti is a Blood Chromium, Cobalt, and Titanium panel order (value_missing_p 100), and no matching Cr+Co+Ti panel in Blood exists in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 827,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 19.1-32.2, ref 22-27 ; in Capillary blood bcs cb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 828,
+      "omop_concept_id": "3015235",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Capillary blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate) ; [Moles/volume] bcs deciles 19.3-32.8 and ref 22-27 match mmol/l ; in Capillary blood bcs cb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 829,
+      "omop_concept_id": "3004490",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Capillary blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 21-29.7, ref 22-26 ; in Capillary blood bcs cb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 830,
+      "omop_concept_id": "3004490",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Capillary blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st (standard bicarbonate) ; [Moles/volume] bcs ref 22-26 matches mmol/l (UNIT and values missing) ; in Capillary blood bcs cb- prefix",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 831,
+      "omop_concept_id": "3004490",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Capillary blood",
+      "reasoning": "Bicarbonate standard bcs shco3 (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 20-31, ref 22-26 ; in Capillary blood bcs cb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 832,
+      "omop_concept_id": "3040639",
+      "omop_concept_name": "Cocaine [Presence] in Specimen",
+      "reasoning": "Cocaine bcs coc ; [Presence] bcs pos_neg_p is NEG 100% and value_missing_p 100 ; in Specimen bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3038412",
+          "reason": "Many cocaine screens actually target the metabolite benzoylecgonine rather than parent cocaine"
+        }
+      ]
+    },
+    {
+      "row_id": 833,
+      "omop_concept_id": "42868453",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Plasma",
+      "reasoning": "Bicarbonate standard bcs hco3st (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l and deciles 20-26 ; in Plasma bcs cp- prefix specifies plasma (no Capillary plasma candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004490",
+          "reason": "Captures the Capillary qualifier from cp-, using Capillary blood instead of Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 834,
+      "omop_concept_id": "42868453",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Plasma",
+      "reasoning": "Bicarbonate standard bcs shco3 (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 21-30, ref 22-26 ; in Plasma bcs cp- prefix specifies plasma (no Capillary plasma candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3004490",
+          "reason": "Captures the Capillary qualifier from cp-, using Capillary blood instead of Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 835,
+      "omop_concept_id": "3007577",
+      "omop_concept_name": "Escherichia coli [Presence] in Specimen by Culture FDA method",
+      "reasoning": "Escherichia coli bcs e-coli. names the bacterium (e- is Escherichia, prefix_meaning Erythrocyte is wrong) ; [Presence] bcs qualitative organism test with value_missing_p 100 ; in Specimen bcs no specimen stated ; by Culture FDA method bcs no methodless E. coli [Presence] candidate exists",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "723477",
-          "reason": "Uses broader Respiratory system specimen and has 3,649,880 records, if -cv19agj is in fact a rapid immunoassay"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "The trailing j in -cv19agj is unexplained and there are no values or pos_neg_p"
+          "omop_concept_id": "40764159",
+          "reason": "Could be E. coli DNA by NAA if the test is PCR-based, though -Nh is absent from e-coli."
         }
       ]
     },
     {
-      "row_id": 714,
-      "omop_concept_id": "723477",
-      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
-      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19 with rapid POC testing (pika) ; [Presence] bcs pos_neg_p is POS 8%, NEG 52% and test_outcome A[816] ; in Respiratory system specimen bcs no specific respiratory site stated in -cv19pika ; by Rapid immunoassay bcs pika means rapid test",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36033641",
-          "reason": "Matches if upper respiratory swab specimen is assumed"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "-cv19pika states rapid test without explicitly writing Ag vs RNA, though rapid antigen is standard"
-        }
-      ]
-    },
-    {
-      "row_id": 715,
-      "omop_concept_id": "723477",
-      "omop_concept_name": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory system specimen by Rapid immunoassay",
-      "reasoning": "SARS-CoV-2 (COVID-19) Ag bcs cv19 with POC testing (vt = vieritesti) ; [Presence] bcs pos_neg_p is POS 5%, NEG 94% ; in Respiratory system specimen bcs no specific respiratory site stated in -cv19vt ; by Rapid immunoassay bcs vt (vieritesti) denotes a rapid point-of-care test",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "36033641",
-          "reason": "Matches if upper respiratory swab specimen is assumed"
-        },
-        {
-          "omop_concept_id": "",
-          "reason": "-cv19vt states vieritesti (POC test) without explicitly writing Ag vs RNA"
-        }
-      ]
-    },
-    {
-      "row_id": 716,
-      "omop_concept_id": "3010503",
-      "omop_concept_name": "CD19 cells [#/volume] in Blood",
-      "reasoning": "CD19 cells bcs b-cd19 in b-b-cd19 ; [#/volume] bcs UNIT e6/l, deciles 11-394, and reference_ranges [80,616] ; in Blood bcs leading prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 717,
-      "omop_concept_id": "3010503",
-      "omop_concept_name": "CD19 cells [#/volume] in Blood",
-      "reasoning": "CD19 cells bcs b-cd19 in b-b-cd19 ; [#/volume] bcs UNIT e9/l and deciles 0-0.47 ; in Blood bcs leading prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 718,
-      "omop_concept_id": "3010503",
-      "omop_concept_name": "CD19 cells [#/volume] in Blood",
-      "reasoning": "CD19 cells bcs b-cd19 in b-b-cd19 ; [#/volume] bcs reference_ranges AF[80,616] AM[80,616] and pos_neg_p BELOW 52% (censored quantitative counts) ; in Blood bcs leading prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 719,
-      "omop_concept_id": "3020358",
-      "omop_concept_name": "CD16+CD56+ cells [#/volume] in Blood",
-      "reasoning": "CD16+CD56+ cells bcs cd16/56 in b-cd16/56 ; [#/volume] bcs UNIT e9/l, deciles 0.06-0.44, and reference_ranges [0.07,0.56] ; in Blood bcs prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 720,
-      "omop_concept_id": "3010503",
-      "omop_concept_name": "CD19 cells [#/volume] in Blood",
-      "reasoning": "CD19 cells bcs cd19 in b-cd19 ; [#/volume] bcs UNIT e6/l, deciles 0-363, and reference_ranges [90,660] ; in Blood bcs prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 721,
-      "omop_concept_id": "3010503",
-      "omop_concept_name": "CD19 cells [#/volume] in Blood",
-      "reasoning": "CD19 cells bcs cd19 in b-cd19 ; [#/volume] bcs UNIT e9/l, deciles 0-0.31, and reference_ranges [0.09,0.51] ; in Blood bcs prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 722,
-      "omop_concept_id": "3011412",
-      "omop_concept_name": "CD3 cells [#/volume] in Blood",
-      "reasoning": "CD3 cells bcs cd3 in b-cd3 ; [#/volume] bcs UNIT e6/l, deciles 325-2337, and reference_ranges [690,2540] ; in Blood bcs prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 723,
-      "omop_concept_id": "3011412",
-      "omop_concept_name": "CD3 cells [#/volume] in Blood",
-      "reasoning": "CD3 cells bcs cd3 in b-cd3 ; [#/volume] bcs UNIT e9/l, deciles 0.33-1.96, and reference_ranges [0.86,2.25] ; in Blood bcs prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 724,
-      "omop_concept_id": "3028167",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 in b-cd4 (clinically T4 helper cells, standard LOINC representation) ; [#/volume] bcs UNIT e6/l, deciles 134-1332, and reference_ranges [410,1590] ; in Blood bcs prefix b- (Blood)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code writes b-cd4 without explicit CD3+, and no plain CD4 cells [#/volume] in Blood candidate is in the list"
-        }
-      ]
-    },
-    {
-      "row_id": 725,
-      "omop_concept_id": "3028167",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells [#/volume] in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 in b-cd4 (clinically T4 helper cells, standard LOINC representation) ; [#/volume] bcs UNIT e9/l, deciles 0.15-1.08, and reference_ranges [0.52,1.47] ; in Blood bcs prefix b- (Blood)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Code writes b-cd4 without explicit CD3+, and no plain CD4 cells [#/volume] in Blood candidate is in the list"
-        }
-      ]
-    },
-    {
-      "row_id": 726,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "The candidate list lacks CD8 cells [#/volume] in Blood and CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood; only CD8 sub-populations (e.g. CD8+CD38+, CD8+HLA-DR+, CD8+CD57+) and CD4/CD8 ratios were retrieved",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 727,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "The candidate list lacks CD8 cells [#/volume] in Blood and CD3+CD8+ (T8 suppressor) cells [#/volume] in Blood; only CD8 sub-populations (e.g. CD8+CD38+, CD8+HLA-DR+, CD8+CD57+) and CD4/CD8 ratios were retrieved",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 728,
-      "omop_concept_id": "3011412",
-      "omop_concept_name": "CD3 cells [#/volume] in Blood",
-      "reasoning": "CD3 cells bcs t-cd3 in b-t-cd3 ; [#/volume] bcs UNIT e6/l, deciles 368-2255, and reference_ranges [742,2750] ; in Blood bcs leading prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 729,
-      "omop_concept_id": "3011412",
-      "omop_concept_name": "CD3 cells [#/volume] in Blood",
-      "reasoning": "CD3 cells bcs t-cd3 in b-t-cd3 ; [#/volume] bcs UNIT e9/l, deciles 0.43-2.61, and reference_ranges AF[0.7,2.1] ; in Blood bcs leading prefix b- (Blood)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 730,
-      "omop_concept_id": "3014037",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 ; /cells bcs UNIT % and deciles 17-61 ; in Blood bcs deciles 17-61 match blood CD4% though no specimen is stated in cd4",
+      "row_id": 836,
+      "omop_concept_id": "3031229",
+      "omop_concept_name": "Human coronavirus identified in Specimen",
+      "reasoning": "Human coronavirus identified bcs hcov names Human coronavirus without specifying RNA/NAA or subtype ; in Specimen bcs no specimen stated in code",
       "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "21494815",
-          "reason": "Does not assume Blood or CD3+ gating since code cd4 states neither specimen nor CD3+"
+          "omop_concept_id": "3042596",
+          "reason": "In clinical virology hcov is typically detected as RNA by NAA with probe detection, though -Nh is not stated in hcov"
         }
       ]
     },
     {
-      "row_id": 731,
-      "omop_concept_id": "21494815",
-      "omop_concept_name": "CD4 cells/Lymphocytes in Specimen",
-      "reasoning": "CD4 cells bcs cd4 ; /Lymphocytes bcs UNIT %/lymf and deciles 14-58 ; in Specimen bcs no specimen is stated in code cd4",
+      "row_id": 837,
+      "omop_concept_id": "3029581",
+      "omop_concept_name": "Direct antiglobulin test.unspecified reagent [Presence] on Red Blood Cells",
+      "reasoning": "Direct antiglobulin test.unspecified reagent bcs coombo is Coombs test without specifying polyspecific, IgG, or complement ; [Presence] bcs -o suffix and pos_neg_p POS 11% NEG 85% ; on Red Blood Cells bcs e- (Erythrocytes)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3014037",
-          "reason": "Standard blood CD4% concept (1,379,560 records vs 10,020) whose deciles match 14-58%, if this test is always performed on blood"
+          "omop_concept_id": "3022907",
+          "reason": "Routine screening E-Coomb-O in Finland typically uses a polyspecific reagent, though the code does not state it"
         }
       ]
     },
     {
-      "row_id": 732,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "The candidate list lacks the combined Gamma-glutamyltransferase and Carbohydrate-deficient transferrin index (gt-cdt-ind, reference_ranges AF[,3.5] AM[,4], deciles 2.7-5.3); only CDT-alone measurements and CDT panels without GGT were retrieved",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 733,
-      "omop_concept_id": "3016228",
-      "omop_concept_name": "CD19 cells/cells in Blood",
-      "reasoning": "CD19 cells bcs b-cd19 in ly-b-cd19 ; /cells bcs UNIT %, deciles 0-19, reference_ranges [5,22], and ly- prefix (Lymphocyte) ; in Blood bcs routine lymphocyte subset panel in blood (high record_count 204,270)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1092118",
-          "reason": "Explicitly uses Lymphocytes as the denominator matching the ly- prefix, though it has 0 records in OHDSI"
-        }
-      ]
-    },
-    {
-      "row_id": 734,
-      "omop_concept_id": "3016228",
-      "omop_concept_name": "CD19 cells/cells in Blood",
-      "reasoning": "CD19 cells bcs b-cd19 in ly-b-cd19 ; /cells bcs ly- prefix (Lymphocyte) and reference_ranges AF[5,22] AM[5,22] matching % ; in Blood bcs routine lymphocyte subset panel in blood",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1092118",
-          "reason": "Explicitly uses Lymphocytes as the denominator matching the ly- prefix, though it has 0 records in OHDSI"
-        }
-      ]
-    },
-    {
-      "row_id": 735,
-      "omop_concept_id": "3015455",
-      "omop_concept_name": "CD16+CD56+ cells/cells in Blood",
-      "reasoning": "CD16+CD56+ cells bcs cd16/56 in ly-cd16/56 ; /cells bcs UNIT %, deciles 5-33, reference_ranges [4,27], and ly- prefix ; in Blood bcs routine blood lymphocyte subset measurement",
+      "row_id": 838,
+      "omop_concept_id": "3006538",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Mixed venous blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l and deciles 19-27 ; in Mixed venous blood bcs mb- prefix",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 736,
-      "omop_concept_id": "3016228",
-      "omop_concept_name": "CD19 cells/cells in Blood",
-      "reasoning": "CD19 cells bcs cd19 in ly-cd19 ; /cells bcs UNIT %, deciles 0-20, reference_ranges [6,25], and ly- prefix ; in Blood bcs routine blood lymphocyte subset measurement",
+      "row_id": 839,
+      "omop_concept_id": "706164",
+      "omop_concept_name": "Middle East respiratory syndrome coronavirus (MERS-CoV) RNA [Presence] in Respiratory system specimen by NAA with probe detection",
+      "reasoning": "MERS-CoV RNA bcs mers-cov names Middle East respiratory syndrome coronavirus ; [Presence] bcs pos_neg_p NEG 100% ; in Respiratory system specimen bcs no specimen stated, respiratory inferred ; by NAA with probe detection bcs no method stated, best in_target molecular candidate",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "1092118",
-          "reason": "Explicitly uses Lymphocytes as the denominator matching the ly- prefix, though it has 0 records in OHDSI"
+          "omop_concept_id": "647635",
+          "reason": "Matches unspecified Specimen without assuming respiratory system, but specifies non-probe detection and is not in_target"
         }
       ]
     },
     {
-      "row_id": 737,
-      "omop_concept_id": "3016228",
-      "omop_concept_name": "CD19 cells/cells in Blood",
-      "reasoning": "CD19 cells bcs cd19-b in ly-cd19-b ; /cells bcs UNIT %, deciles 0-25, and ly- prefix ; in Blood bcs routine blood lymphocyte subset measurement",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1092118",
-          "reason": "Explicitly uses Lymphocytes as the denominator matching the ly- prefix, though it has 0 records in OHDSI"
-        }
-      ]
-    },
-    {
-      "row_id": 738,
-      "omop_concept_id": "3022533",
-      "omop_concept_name": "CD3 cells/cells in Blood",
-      "reasoning": "CD3 cells bcs cd3 in ly-cd3 ; /cells bcs UNIT %, deciles 52-90, reference_ranges [58,84], and ly- prefix ; in Blood bcs routine blood lymphocyte subset measurement",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "1175426",
-          "reason": "Explicitly uses Lymphocytes as the denominator matching the ly- prefix, though it has 0 records in OHDSI"
-        }
-      ]
-    },
-    {
-      "row_id": 739,
-      "omop_concept_id": "3014037",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4 in ly-cd4 ; /cells bcs UNIT %, deciles 16-59, reference_ranges [34,65], and ly- prefix ; in Blood bcs routine blood lymphocyte subset measurement",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "21494815",
-          "reason": "Explicitly uses Lymphocytes as the denominator without assuming CD3+, though it specifies Specimen rather than Blood"
-        }
-      ]
-    },
-    {
-      "row_id": 740,
-      "omop_concept_id": "3014037",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs cd4-t in ly-cd4-t (T-helper cells) ; /cells bcs UNIT %, deciles 15.2-54.8, reference_ranges [33,58], and ly- prefix ; in Blood bcs routine blood lymphocyte subset measurement",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "21494815",
-          "reason": "Explicitly uses Lymphocytes as the denominator without assuming CD3+, though it specifies Specimen rather than Blood"
-        }
-      ]
-    },
-    {
-      "row_id": 741,
+      "row_id": 840,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "The candidate list lacks CD8 cells/cells in Blood, CD8 cells/Lymphocytes in Blood, and CD3+CD8+ (T8 suppressor) cells/cells in Blood; only CD8 sub-populations and CD4/CD8 ratios were retrieved",
+      "reasoning": "nottocovid appears to be a local sample-collection (naytteenotto) or administrative/routing code rather than a reportable SARS-CoV-2 test result (value_missing_p 100, no unit, no test_outcome, no pos_neg_p)",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 742,
-      "omop_concept_id": "3022533",
-      "omop_concept_name": "CD3 cells/cells in Blood",
-      "reasoning": "CD3 cells bcs t-cd3 in ly-t-cd3 ; /cells bcs UNIT %, deciles 56-92, reference_ranges [56,86], and ly- prefix ; in Blood bcs routine blood lymphocyte subset measurement",
-      "certainty": "medium",
+      "row_id": 841,
+      "omop_concept_id": "1092311",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs covid names SARS-CoV-2 (no plain methodless SARS-CoV-2 [Presence] candidate without RNA or Ag) ; [Presence] bcs -o suffix and pos_neg_p POS 19% NEG 78% ; in Specimen bcs no specimen stated",
+      "certainty": "low",
       "alternatives": [
         {
-          "omop_concept_id": "1175426",
-          "reason": "Explicitly uses Lymphocytes as the denominator matching the ly- prefix, though it has 0 records in OHDSI"
+          "omop_concept_id": "36032419",
+          "reason": "oma- may denote a patient self-test (omatesti), which is typically a rapid antigen immunoassay rather than RNA"
+        },
+        {
+          "omop_concept_id": "1091110",
+          "reason": "Antigen presence in unspecified Specimen if oma-covid-o is a self/antigen test, though includes SARS-CoV"
         }
       ]
     },
     {
-      "row_id": 743,
-      "omop_concept_id": "3014037",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/cells in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells bcs t-cd4 in ly-t-cd4. ; /cells bcs UNIT %, deciles 19-63, reference_ranges [28,57], and ly- prefix ; in Blood bcs routine blood lymphocyte subset measurement",
+      "row_id": 842,
+      "omop_concept_id": "3008905",
+      "omop_concept_name": "Diffusion capacity.carbon monoxide",
+      "reasoning": "Diffusion capacity.carbon monoxide bcs dco in pt-dcosb-x (sb=single breath, -x suffix unclear; no in_target LOINC single-breath candidate without Helium) ; pt- prefix denotes whole-patient pulmonary function test",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "21494815",
-          "reason": "Explicitly uses Lymphocytes as the denominator without assuming CD3+, though it specifies Specimen rather than Blood"
+          "omop_concept_id": "37471414",
+          "reason": "Captures Single breath from sb without adding Helium, but is SNOMED and in_target is FALSE"
+        },
+        {
+          "omop_concept_id": "3006400",
+          "reason": "If -x represents hemoglobin-adjusted diffusion capacity, though -x is not clearly interpretable"
         }
       ]
     },
     {
-      "row_id": 744,
-      "omop_concept_id": "40757349",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells bcs t-cd4/8 in ly-t-cd4/8 ; [# Ratio] bcs UNIT ratio, deciles 0.5-3.6, and reference_ranges [0.6,2.8] ; in Blood bcs routine blood lymphocyte subset ratio",
+      "row_id": 843,
+      "omop_concept_id": "3008905",
+      "omop_concept_name": "Diffusion capacity.carbon monoxide",
+      "reasoning": "Diffusion capacity.carbon monoxide bcs dco in pt-dcosb1 (sb=single breath, trailing 1 unclear; no in_target LOINC single-breath candidate without Helium) ; pt- prefix denotes whole-patient pulmonary function test",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "37174054",
-          "reason": "SNOMED concept CD4/CD8 ratio in blood does not add CD3+, though it is non-LOINC with 0 records"
+          "omop_concept_id": "37471414",
+          "reason": "Captures Single breath from sb without adding Helium, but is SNOMED and in_target is FALSE"
         }
       ]
     },
     {
-      "row_id": 745,
-      "omop_concept_id": "40757349",
-      "omop_concept_name": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells [# Ratio] in Blood",
-      "reasoning": "CD3+CD4+ (T4 helper) cells/CD3+CD8+ (T8 suppressor cells) cells bcs tcd4/8 in ly-tcd4/8. ; [# Ratio] bcs deciles 0.5-3.2 match blood CD4/CD8 ratio ; in Blood bcs routine blood lymphocyte subset ratio",
+      "row_id": 844,
+      "omop_concept_id": "3024614",
+      "omop_concept_name": "Yersinia enterocolitica O:3 Ab [Titer] in Serum",
+      "reasoning": "Yersinia enterocolitica O:3 Ab bcs ye-col3 abbreviates Y. enterocolitica serotype O:3 ; [Titer] bcs pos_neg_p shows BELOW 32% (censored titers) alongside NEG 63% ; in Serum bcs s- prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "37174054",
-          "reason": "SNOMED concept CD4/CD8 ratio in blood does not add CD3+, though it is non-LOINC with 0 records"
+          "omop_concept_id": "3038981",
+          "reason": "Yersinia O:3 serology is commonly performed by agglutination, though no method is stated in s-ye-col3"
         }
       ]
     },
     {
-      "row_id": 746,
+      "row_id": 845,
+      "omop_concept_id": "3028504",
+      "omop_concept_name": "Yersinia enterocolitica O:9 Ab [Titer] in Serum",
+      "reasoning": "Yersinia enterocolitica O:9 Ab bcs ye-col9 abbreviates Y. enterocolitica serotype O:9 ; [Titer] bcs pos_neg_p shows BELOW 32% (censored titers) alongside NEG 66% ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3052636",
+          "reason": "Yersinia O:9 serology is commonly performed by agglutination, though no method is stated in s-ye-col9"
+        }
+      ]
+    },
+    {
+      "row_id": 846,
+      "omop_concept_id": "1092311",
+      "omop_concept_name": "SARS-CoV-2 (COVID-19) RNA [Presence] in Specimen",
+      "reasoning": "SARS-CoV-2 (COVID-19) RNA bcs sars-cov-2 (no methodless SARS-CoV-2 [Presence] candidate without RNA/Ag) ; [Presence] bcs pos_neg_p NEG 100% ; in Specimen bcs no specimen stated",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "706170",
+          "reason": "Standard NAA with probe detection PCR concept with high record_count, though no method is stated in sars-cov-2"
+        },
+        {
+          "omop_concept_id": "36032419",
+          "reason": "Could be a SARS-CoV-2 antigen test if not PCR, since neither -Nh nor -Ag is stated"
+        }
+      ]
+    },
+    {
+      "row_id": 847,
       "omop_concept_id": "",
       "omop_concept_name": "",
-      "reasoning": "The candidate list lacks CD8 cells/cells in Blood, CD8 cells/Lymphocytes in Blood, and CD3+CD8+ (T8 suppressor) cells/cells in Blood; only CD8 sub-populations and CD4/CD8 ratios were retrieved",
+      "reasoning": "ts-cc has an unidentifiable two-letter analyte/examination abbreviation (cc) in Tissue with no LongName, unit, or values",
       "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 747,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "The candidate list lacks the combined Gamma-glutamyltransferase and Carbohydrate-deficient transferrin index (s-gt-cdt, deciles 2.6-4.8); only CDT-alone measurements and CDT panels without GGT were retrieved",
-      "certainty": "",
+      "row_id": 848,
+      "omop_concept_id": "1091136",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen",
+      "reasoning": "Microscopic observation [Identifier] bcs colotk denotes colon tissue biopsy examination (no stain stated, no unstained Tissue or Colon tissue candidate exists) ; in Specimen bcs only unstained microscopic observation candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011173",
+          "reason": "Preserves the Tissue specimen from ts-, assuming routine Hematoxylin and eosin stain which is not stated in ts-colotk"
+        }
+      ]
+    },
+    {
+      "row_id": 849,
+      "omop_concept_id": "3027162",
+      "omop_concept_name": "Color of Urine",
+      "reasoning": "Color bcs color in u-color ; of Urine bcs u- prefix (no values or outcomes to provide second evidence source)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 850,
+      "omop_concept_id": "3041008",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Arterial cord blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l and deciles 16-23 ; in Arterial cord blood bcs ua- prefix (Umbilical artery blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 851,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 20.9-30.1, ref 22-29 ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 852,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate) ; [Moles/volume] bcs ref 22-29 matches mmol/l (UNIT and values missing) ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 853,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate, temperature-adjusted vt has no candidate) ; [Moles/volume] bcs UNIT is mmol/l and deciles 21.2-29.4 ; in Venous blood bcs vb- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "vt indicates adjustment to patient's actual temperature, which is not represented in any Bicarbonate candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 854,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate, temperature-adjusted vt has no candidate) ; [Moles/volume] bcs deciles 21.5-29.1 match mmol/l ; in Venous blood bcs vb- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "vt indicates adjustment to patient's actual temperature, which is not represented in any Bicarbonate candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 855,
+      "omop_concept_id": "3007628",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Venous blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 20-28, ref 24-28/22-26 ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 856,
+      "omop_concept_id": "3007628",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Venous blood",
+      "reasoning": "Bicarbonate standard bcs hco3-st (standard bicarbonate) ; [Moles/volume] bcs ref 24-28 matches mmol/l (UNIT and values missing) ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 857,
+      "omop_concept_id": "3027273",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Venous blood",
+      "reasoning": "Bicarbonate bcs hco3-vt (temperature-adjusted actual bicarbonate, vt has no candidate) ; [Moles/volume] bcs deciles 21.6-29.9 match mmol/l ; in Venous blood bcs vb- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "vt indicates adjustment to patient's actual temperature, which is not represented in any Bicarbonate candidate"
+        }
+      ]
+    },
+    {
+      "row_id": 858,
+      "omop_concept_id": "3007628",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Venous blood",
+      "reasoning": "Bicarbonate standard bcs shco3 (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 20.3-29.1, ref 24-28 ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 859,
+      "omop_concept_id": "3007628",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Venous blood",
+      "reasoning": "Bicarbonate standard bcs shco3 (standard bicarbonate) ; [Moles/volume] bcs deciles 19-31.5 and ref 24-28 match mmol/l ; in Venous blood bcs vb- prefix",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 860,
+      "omop_concept_id": "42868453",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Plasma",
+      "reasoning": "Bicarbonate standard bcs hco3st (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l ; in Plasma bcs vp- prefix specifies plasma (no Venous plasma candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007628",
+          "reason": "Captures the Venous qualifier from vp-, using Venous blood instead of Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 861,
+      "omop_concept_id": "42868453",
+      "omop_concept_name": "Bicarbonate [Moles/volume] standard in Plasma",
+      "reasoning": "Bicarbonate standard bcs shco3 (standard bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 19-28, ref 24-28 ; in Plasma bcs vp- prefix specifies plasma (no Venous plasma candidate exists)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3007628",
+          "reason": "Captures the Venous qualifier from vp-, using Venous blood instead of Plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 862,
+      "omop_concept_id": "1616794",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Central venous blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate) ; [Moles/volume] bcs UNIT is mmol/l, deciles 22-31, ref 22-29 ; in Central venous blood bcs zb- prefix (Central blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 863,
+      "omop_concept_id": "1616794",
+      "omop_concept_name": "Bicarbonate [Moles/volume] in Central venous blood",
+      "reasoning": "Bicarbonate bcs ahco3 (actual bicarbonate) ; [Moles/volume] bcs UNIT and values missing, routine SI unit in Finland is mmol/l ; in Central venous blood bcs zb- prefix (Central blood)",
+      "certainty": "medium",
       "alternatives": []
     }
   ],
-  "reflection": "In group 18, 29 of 35 rows were mapped (COVID-19 antigen tests, CD3/CD4/CD19/CD16+56+ lymphocyte counts and percentages, and CD4/CD8 ratios) and 6 rows had to be left unmapped due to candidate-list gaps: the four plain CD8 rows (`b-cd8` in `e6/l` and `e9/l`, `ly-cd8`, `ly-tt-cd8`) lacked both `CD8 cells` and `CD3+CD8+ (T8 suppressor) cells` concepts because semantic search returned only double-marker CD8 subsets and ratios, and the two `GT-CDT` alcohol index rows (`gt-cdt-ind`, `s-gt-cdt`) lacked any combined GGT+CDT index concept because the search only retrieved CDT-alone concepts. Additionally, `CD4` (`3028167`, `3014037`, `40757349`) is only represented with `CD3+` gating in the LOINC blood candidates, and the `ly-` percentage rows create a recurring choice between high-usage `cells/cells in Blood` LOINCs and zero-count `cells/Lymphocytes in Blood` LOINCs."
+  "reflection": "In group 18, 46 of 51 rows were mapped cleanly, dominated by blood gas actual and standard bicarbonate measurements across arterial, capillary, venous, mixed venous, central venous, and umbilical arterial specimens (`3008152`, `3014218`, `3015235`, `3004490`, `3027273`, `3007628`, `3006538`, `1616794`, `3041008`). Several systematic vocabulary and candidate gaps appeared: (1) Finnish plasma-prefixed blood gas standard bicarbonates (`ap-`, `cp-`, `vp-`) had no arterial/capillary/venous plasma LOINC candidates, forcing a choice between `Bicarbonate [Moles/volume] standard in Plasma` (`42868453`) and the specimen-specific blood concepts; (2) temperature-adjusted bicarbonates (`ab-ahco3vt`, `vb-ahco3vt`, `vb-hco3-vt`) lacked any temperature-adjusted bicarbonate candidate and were mapped to plain actual bicarbonate with reduced certainty; (3) `-rescov`, `b-crco`, `b-crcoti`, `nottocovid`, and `ts-cc` were left unmapped due to missing panel concepts in blood (`B-CrCo`, `B-CrCoTi`), ambiguous panel scope (`-rescov`), probable non-test sampling/administrative meaning (`nottocovid`), or opaque abbreviation (`ts-cc`); and (4) `e-coli.` lacked a plain methodless `Escherichia coli [Presence] in Specimen` candidate, while the automatic prefix/suffix decoders misfired on `e-` in `e-coli.` (`Erythrocyte`) and `-st` in `*-hco3-st` (`Stability`)."
 }

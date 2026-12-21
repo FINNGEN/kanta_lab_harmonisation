@@ -1,0 +1,284 @@
+{
+  "rows": [
+    {
+      "row_id": 7816,
+      "omop_concept_id": "3028371",
+      "omop_concept_name": "Actinomyces sp identified in Specimen by Organism specific culture",
+      "reasoning": "Actinomyces sp bcs TEST_NAME '-activi' and LongName '-Actinomyces, viljely' ; identified bcs qualitative culture with A[61] and NEG 8% and only identified form exists for Actinomyces ; in Specimen bcs leading '-' indicates unspecified specimen ; by Organism specific culture bcs 'vi'/'viljely' for specific organism Actinomyces",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7817,
+      "omop_concept_id": "1175680",
+      "omop_concept_name": "Candida auris [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Candida auris bcs TEST_NAME '-caauvi' and LongName '-Candida auris, viljely' ; [Presence] bcs qualitative culture with N[257] and NEG 4% ; in Specimen bcs leading '-' indicates unspecified specimen ; by Organism specific culture bcs 'vi'/'viljely' for specific organism Candida auris",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7818,
+      "omop_concept_id": "3026389",
+      "omop_concept_name": "Candida sp identified in Specimen by Organism specific culture",
+      "reasoning": "Candida sp bcs TEST_NAME '-candida,viljely' explicitly names candida ; identified bcs qualitative culture with N[9];A[51] ; in Specimen bcs leading '-' indicates unspecified specimen ; by Organism specific culture bcs 'viljely' for specific organism Candida",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3034171",
+          "reason": "In Finnish labs '-CandVi' is traditionally used for general yeast culture (-Hiiva, viljely), so '-candida,viljely' could also represent general yeast rather than strictly Candida sp."
+        }
+      ]
+    },
+    {
+      "row_id": 7819,
+      "omop_concept_id": "1175680",
+      "omop_concept_name": "Candida auris [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Candida auris bcs TEST_NAME '-candidaauris,viljely' ; [Presence] bcs qualitative culture with NEG 8% ; in Specimen bcs leading '-' indicates unspecified specimen ; by Organism specific culture bcs 'viljely' for specific organism Candida auris",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7820,
+      "omop_concept_id": "3034171",
+      "omop_concept_name": "Yeast [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Yeast bcs LongName '-Hiiva, viljely' ('hiiva' = yeast) ; [Presence] bcs POS <1%, NEG 14% and N[1074];A[1177] ; in Specimen bcs leading '-' indicates unspecified specimen ; by Organism specific culture bcs 'vi'/'viljely' for yeast",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7821,
+      "omop_concept_id": "3034171",
+      "omop_concept_name": "Yeast [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Yeast bcs TEST_NAME '-hiiva,viljely' ('hiiva' = yeast) ; [Presence] bcs NEG 2% and N[43] ; in Specimen bcs leading '-' indicates unspecified specimen ; by Organism specific culture bcs 'viljely' for yeast",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7822,
+      "omop_concept_id": "3037692",
+      "omop_concept_name": "Legionella sp identified in Specimen by Organism specific culture",
+      "reasoning": "Legionella sp bcs TEST_NAME '-legivi' and LongName '-Legionella, viljely' ; identified bcs qualitative culture with N[16] and NEG 7% and only identified form offered for Legionella ; in Specimen bcs leading '-' indicates unspecified specimen ; by Organism specific culture bcs 'vi'/'viljely' for Legionella",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7823,
+      "omop_concept_id": "3020356",
+      "omop_concept_name": "Listeria sp identified in Specimen by Organism specific culture",
+      "reasoning": "Listeria sp bcs TEST_NAME '-listvi' and LongName '-Listeria, viljely' ; identified bcs qualitative culture with N[85];A[7] and NEG 3% ; in Specimen bcs leading '-' indicates unspecified specimen ; by Organism specific culture bcs 'vi'/'viljely' for Listeria",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7824,
+      "omop_concept_id": "3046983",
+      "omop_concept_name": "Nocardia sp identified in Specimen by Organism specific culture",
+      "reasoning": "Nocardia sp bcs TEST_NAME '-nocavi' and LongName '-Nokardia, viljely' ; identified bcs qualitative culture with N[158];A[9] and NEG 3% ; in Specimen bcs leading '-' indicates unspecified specimen ; by Organism specific culture bcs 'vi'/'viljely' for Nocardia",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7825,
+      "omop_concept_id": "3000494",
+      "omop_concept_name": "Fungus identified in Specimen by Culture",
+      "reasoning": "Fungus bcs TEST_NAME '-sienvi' and LongName '-Sieni, viljely' ('sieni' = fungus) ; identified bcs qualitative culture with N[1572];A[129] and NEG <1% ; in Specimen bcs leading '-' indicates unspecified specimen ; by Culture bcs 'vi'/'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7826,
+      "omop_concept_id": "3028433",
+      "omop_concept_name": "Virus identified in Specimen by Culture",
+      "reasoning": "Virus bcs TEST_NAME '-virvi' and LongName '-Virus, viljely' ; identified bcs qualitative culture with N[32];A[9] ; in Specimen bcs leading '-' indicates unspecified specimen ; by Culture bcs 'vi'/'viljely' = culture with no specific shell vial method stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7827,
+      "omop_concept_id": "3009171",
+      "omop_concept_name": "Fungus identified in Blood by Culture",
+      "reasoning": "Fungus bcs TEST_NAME 'b-sienvi' and LongName 'B -Sieni, viljely' ; identified bcs qualitative culture with N[29] and NEG 37% ; in Blood bcs 'b-' prefix and prefix_meaning 'Blood' ; by Culture bcs 'vi'/'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7828,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No suitable candidate for bone marrow cell culture ('Bm-Soluviljely', where 'solu' = cell and 'viljely' = culture): no LOINC cell culture concept is in the candidate list, CPT4 2213256 adds an unstated indication ('for neoplastic disorders') and includes blood cells, and SNOMED 4252860 ('Bone marrow culture') omits cell culture and implies microbiological culture.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7829,
+      "omop_concept_id": "1175680",
+      "omop_concept_name": "Candida auris [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Candida auris bcs TEST_NAME 'candidaauris,viljely' ; [Presence] bcs qualitative culture with NEG 22% ; in Specimen bcs no specimen stated in the code ; by Organism specific culture bcs 'viljely' for specific organism Candida auris",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7830,
+      "omop_concept_id": "3034171",
+      "omop_concept_name": "Yeast [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Yeast bcs TEST_NAME 'candvi' and analyte_meaning '-Hiiva, viljely' ('hiiva' = yeast) ; [Presence] bcs qualitative culture with A[30] ; in Specimen bcs no specimen stated in the code ; by Organism specific culture bcs 'vi'/'viljely' for yeast",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7831,
+      "omop_concept_id": "3001355",
+      "omop_concept_name": "Fungus identified in Sputum by Culture",
+      "reasoning": "Fungus bcs TEST_NAME 'ex-sienvi' and analyte_meaning 'Sieni, viljely; -Sieni, viljely' ; identified bcs qualitative culture with A[27] ; in Sputum bcs 'ex-' prefix and prefix_meaning 'Expectorate (sputum)' ; by Culture bcs 'vi'/'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7832,
+      "omop_concept_id": "42529407",
+      "omop_concept_name": "Salmonella sp [Presence] in Stool by Culture",
+      "reasoning": "Salmonella sp bcs TEST_NAME 'f-salmonella,viljely' ; [Presence] bcs N[397] and NEG 19% ; in Stool bcs 'f-' prefix and prefix_meaning 'Feces' ; by Culture bcs 'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7833,
+      "omop_concept_id": "42529407",
+      "omop_concept_name": "Salmonella sp [Presence] in Stool by Culture",
+      "reasoning": "Salmonella sp bcs TEST_NAME 'f-salmvi' and LongName 'F -Salmonella, viljely' ; [Presence] bcs N[3852];A[357] and NEG 11% ; in Stool bcs 'f-' prefix and prefix_meaning 'Feces' ; by Culture bcs 'vi'/'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7834,
+      "omop_concept_id": "42529406",
+      "omop_concept_name": "Shigella sp [Presence] in Stool by Culture",
+      "reasoning": "Shigella sp bcs TEST_NAME 'f-shigella,viljely' ; [Presence] bcs N[300] and NEG 7% ; in Stool bcs 'f-' prefix and prefix_meaning 'Feces' ; by Culture bcs 'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7835,
+      "omop_concept_id": "42529406",
+      "omop_concept_name": "Shigella sp [Presence] in Stool by Culture",
+      "reasoning": "Shigella sp bcs TEST_NAME 'f-shigvi' and LongName 'F -Shigella, viljely' ; [Presence] bcs N[465];A[17] and NEG 5% ; in Stool bcs 'f-' prefix and prefix_meaning 'Feces' ; by Culture bcs 'vi'/'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7836,
+      "omop_concept_id": "3014765",
+      "omop_concept_name": "Yersinia sp identified in Stool by Organism specific culture",
+      "reasoning": "Yersinia sp bcs TEST_NAME 'f-yersinia,viljely' ; identified bcs qualitative culture with N[295] and NEG 7% and no [Presence] Yersinia sp stool candidate exists ; in Stool bcs 'f-' prefix and prefix_meaning 'Feces' ; by Organism specific culture bcs 'viljely' for Yersinia",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7837,
+      "omop_concept_id": "3014765",
+      "omop_concept_name": "Yersinia sp identified in Stool by Organism specific culture",
+      "reasoning": "Yersinia sp bcs TEST_NAME 'f-yersvi' and LongName 'F -Yersinia, viljely' ; identified bcs qualitative culture with N[464];A[110] and NEG 5% ; in Stool bcs 'f-' prefix and prefix_meaning 'Feces' ; by Organism specific culture bcs 'vi'/'viljely' for Yersinia",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7838,
+      "omop_concept_id": "3034456",
+      "omop_concept_name": "Yeast [Presence] in Genital specimen by Organism specific culture",
+      "reasoning": "Yeast bcs TEST_NAME 'fl-candvi' and analyte_meaning '-Hiiva, viljely' ; [Presence] bcs qualitative culture with A[232] ; in Genital specimen bcs 'fl-' prefix ('fluor'/vaginal discharge) and no Vaginal fluid culture concept in candidates ; by Organism specific culture bcs 'vi'/'viljely' for yeast",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7839,
+      "omop_concept_id": "3034456",
+      "omop_concept_name": "Yeast [Presence] in Genital specimen by Organism specific culture",
+      "reasoning": "Yeast bcs TEST_NAME 'fl-hiiva,viljely' ('hiiva' = yeast) ; [Presence] bcs A[119] and NEG 6% ; in Genital specimen bcs 'fl-' prefix and prefix_meaning 'Vaginal discharge' ; by Organism specific culture bcs 'viljely' for yeast",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7840,
+      "omop_concept_id": "3034456",
+      "omop_concept_name": "Yeast [Presence] in Genital specimen by Organism specific culture",
+      "reasoning": "Yeast bcs TEST_NAME 'fl-hiivaviljely' ('hiiva' = yeast) ; [Presence] bcs N[8];A[11] and NEG 28% ; in Genital specimen bcs 'fl-' prefix and prefix_meaning 'Vaginal discharge' ; by Organism specific culture bcs 'viljely' for yeast",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7841,
+      "omop_concept_id": "3034171",
+      "omop_concept_name": "Yeast [Presence] in Specimen by Organism specific culture",
+      "reasoning": "Yeast bcs TEST_NAME 'hiiva,viljely,limakalvo' ('hiiva' = yeast) ; [Presence] bcs qualitative culture with A[55] ; in Specimen bcs 'limakalvo' (mucous membrane) is not represented among candidates so generic Specimen is closest ; by Organism specific culture bcs 'viljely' for yeast",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The code specifies mucous membrane ('limakalvo'), whereas the chosen concept uses generic 'Specimen' because no mucous membrane yeast culture concept is in the candidate list."
+        }
+      ]
+    },
+    {
+      "row_id": 7842,
+      "omop_concept_id": "1469485",
+      "omop_concept_name": "Fungus identified in Pus by Culture",
+      "reasoning": "Fungus bcs TEST_NAME 'pu-sieni,viljely' ('sieni' = fungus) ; identified bcs qualitative culture with A[49] and NEG 2% ; in Pus bcs 'pu-' prefix and prefix_meaning 'Pus' ; by Culture bcs 'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7843,
+      "omop_concept_id": "1469485",
+      "omop_concept_name": "Fungus identified in Pus by Culture",
+      "reasoning": "Fungus bcs TEST_NAME 'pu-sienvi' and LongName 'Pu-Sieni, viljely' ; identified bcs qualitative culture with N[2715];A[2171] and NEG 10% ; in Pus bcs 'pu-' prefix and prefix_meaning 'Pus' ; by Culture bcs 'vi'/'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7844,
+      "omop_concept_id": "3000494",
+      "omop_concept_name": "Fungus identified in Specimen by Culture",
+      "reasoning": "Fungus bcs TEST_NAME 'sieni,viljely' ('sieni' = fungus) ; identified bcs qualitative culture with N[180];A[31] ; in Specimen bcs no specimen stated in the code ; by Culture bcs 'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7845,
+      "omop_concept_id": "3000494",
+      "omop_concept_name": "Fungus identified in Specimen by Culture",
+      "reasoning": "Fungus bcs TEST_NAME 'sienvi' and analyte_meaning 'Sieni, viljely; -Sieni, viljely' ; identified bcs qualitative culture with A[391] ; in Specimen bcs no specimen stated in the code ; by Culture bcs 'vi'/'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7846,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus bcs TEST_NAME 'sk-sieni,viljely' ('sieni' = fungus) ; identified bcs qualitative culture with N[13];A[377] and NEG 2% ; in Skin bcs 'sk-' prefix and prefix_meaning 'Skin' ; by Culture bcs 'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7847,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus bcs TEST_NAME 'sk-sienvi' and LongName 'Sk-Sieni, viljely' ; identified bcs qualitative culture with N[6760];A[9729], POS <1%, NEG 8% ; in Skin bcs 'sk-' prefix and prefix_meaning 'Skin' ; by Culture bcs 'vi'/'viljely' = culture",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7848,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria bcs 'u-jatkoviljely' is a Finnish follow-up/continuation urine culture typically used to identify uropathogens after primary screening/culture ; identified bcs qualitative culture with A[826] ; in Urine bcs 'u-' prefix and prefix_meaning 'Urine' ; by Culture bcs 'viljely' = culture",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "'jatkoviljely' literally means continuation/follow-up culture (subculture) and does not explicitly state bacteria in the code."
+        }
+      ]
+    }
+  ],
+  "reflection": "32 of 33 rows in group 181 were mapped, covering specific organism, yeast, fungus, and virus cultures across unspecified specimens, blood, sputum, stool, genital/vaginal discharge, pus, skin, and urine. Only `bm-soluvi` (`Bm-Soluviljely`, row 7828) was left unmapped because it denotes bone marrow cell culture rather than a microbiological culture, and the candidate list offered no LOINC cell culture concept (only SNOMED `4252860` `Bone marrow culture`, which implies microbial culture, and CPT4 `2213256`, which specifies neoplastic disorders and blood cells). For `pu-sieni,viljely` and `pu-sienvi` (rows 7842-7843), the earlier pass guessed `Abscess`, but the pooled candidates contained the exact match `Fungus identified in Pus by Culture` (`1469485`). Two rows required slight specimen generalization or interpretation: `hiiva,viljely,limakalvo` (row 7841) was mapped to `Specimen` since no mucous membrane yeast culture concept appeared in the candidate list, and `u-jatkoviljely` (row 7848, follow-up urine culture) was mapped to `Bacteria identified in Urine by Culture` (`3026008`) with medium certainty since LOINC does not distinguish follow-up/reflex urine subcultures."
+}

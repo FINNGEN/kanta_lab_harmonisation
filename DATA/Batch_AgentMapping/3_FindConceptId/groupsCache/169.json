@@ -1,0 +1,582 @@
+{
+  "rows": [
+    {
+      "row_id": 7408,
+      "omop_concept_id": "3007625",
+      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pneumoniae Ag bcs stpnag and LongName antigeeni ; [Presence] bcs POS 4%, NEG 81% ; in Specimen bcs leading dash with no specimen stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7409,
+      "omop_concept_id": "3032699",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs stpn and nho (nucleic acid detection) ; [Presence] bcs nho qualitative suffix and POS 4%, NEG 67% ; in Specimen bcs leading dash with no specimen stated ; by NAA with probe detection bcs nho indicates nucleic acid assay and only probe-detection Specimen concept is in candidates",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7410,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has the right analyte: -strag (LongName -Streptococcus, antigeeni) tests for Streptococcus sp Ag in Specimen, whereas the candidate list only contains species-specific Streptococcus Ag concepts (S. pneumoniae, S. pyogenes, S. agalactiae) and Streptococcus sp DNA",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7411,
+      "omop_concept_id": "3048882",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs strb (Group B Strep) and nho (nucleic acid detection) ; [Presence] bcs nho qualitative suffix and POS 22%, NEG 78% ; in Specimen bcs leading dash with no specimen stated ; by NAA with probe detection bcs nho indicates nucleic acid assay (highest record_count vs generic molecular genetics)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091604",
+          "reason": "by Molecular genetics method does not assume probe detection, though record_count is 0"
+        }
+      ]
+    },
+    {
+      "row_id": 7412,
+      "omop_concept_id": "3048882",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs streptococcusagalactie(str.ryhmäb,gbs) and nukleiinihaponosoitus ; [Presence] bcs POS 20%, NEG 80% ; in Specimen bcs leading dash with no specimen stated ; by NAA with probe detection bcs nukleiinihaponosoitus indicates nucleic acid assay",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091604",
+          "reason": "by Molecular genetics method avoids assuming probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 7413,
+      "omop_concept_id": "36032205",
+      "omop_concept_name": "Cryptococcus gattii+neoformans DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Cryptococcus gattii+neoformans DNA bcs cryptococcusneoformans/gattii (DNA inferred from multiplex blood panel candidate) ; [Presence] bcs qualitative pathogen detection ; in Positive blood culture bcs b- prefix (Blood) with no direct in Blood candidate available ; by NAA with non-probe detection bcs only matching C. gattii+neoformans blood-related candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020459",
+          "reason": "NAA with probe detection in Positive blood culture, but covers only C. neoformans and omits C. gattii"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "b- states Blood without specifying DNA, NAA, or Positive blood culture"
+        }
+      ]
+    },
+    {
+      "row_id": 7414,
+      "omop_concept_id": "36203570",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Streptococcus agalactiae DNA bcs streptococcusagalactiae (DNA inferred from available blood-related candidates) ; [Presence] bcs NEG 98% ; in Positive blood culture bcs b- prefix (Blood) with no direct in Blood candidate in list ; by NAA with non-probe detection bcs highest record_count among blood-culture candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37021509",
+          "reason": "NAA with probe detection in Positive blood culture if probe-based assay is used"
+        },
+        {
+          "omop_concept_id": "3048882",
+          "reason": "in Specimen if the test is direct PCR rather than from positive blood culture"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "b- states Blood without specifying DNA, NAA, or Positive blood culture"
+        }
+      ]
+    },
+    {
+      "row_id": 7415,
+      "omop_concept_id": "3038874",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Blood by NAA with probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs streptococcuspneumoniae (DNA from available Blood candidates) ; [Presence] bcs NEG 97% ; in Blood bcs b- prefix ; by NAA with probe detection bcs only in Blood candidate",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "36203571",
+          "reason": "in Positive blood culture by NAA with non-probe detection if this is part of a blood-culture multiplex panel with 7413-7416"
+        },
+        {
+          "omop_concept_id": "37020488",
+          "reason": "in Positive blood culture by NAA with probe detection if tested on positive blood culture"
+        }
+      ]
+    },
+    {
+      "row_id": 7416,
+      "omop_concept_id": "36203572",
+      "omop_concept_name": "Streptococcus pyogenes DNA [Presence] by NAA with non-probe detection in Positive blood culture",
+      "reasoning": "Streptococcus pyogenes DNA bcs streptococcuspyogenes (DNA inferred from available blood-related candidates) ; [Presence] bcs NEG 98% ; in Positive blood culture bcs b- prefix (Blood) with no direct in Blood candidate in list ; by NAA with non-probe detection bcs highest record_count among blood-culture candidates",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "37020473",
+          "reason": "NAA with probe detection in Positive blood culture if probe-based assay is used"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "b- states Blood without specifying DNA, NAA, or Positive blood culture"
+        }
+      ]
+    },
+    {
+      "row_id": 7417,
+      "omop_concept_id": "21493347",
+      "omop_concept_name": "Cryptococcus gattii+neoformans DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Cryptococcus gattii+neoformans DNA bcs cryptococcusneoformans and nukleiinihappo (closest CSF Cryptococcus DNA candidate, includes neoformans) ; [Presence] bcs (kval) and NEG 58% ; in Cerebral spinal fluid bcs likvori ; by NAA with non-probe detection bcs nukleiinihappo and highest record_count among CSF candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988916",
+          "reason": "probe detection instead of non-probe detection, though record_count is 0"
+        },
+        {
+          "omop_concept_id": "3965777",
+          "reason": "exact Cryptococcus neoformans DNA component without +gattii, but loses CSF specimen (in Specimen)"
+        }
+      ]
+    },
+    {
+      "row_id": 7418,
+      "omop_concept_id": "1175573",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Vaginal fluid by NAA with probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs strb and LongName nukleiinihappo ; [Presence] bcs nho/(kval) and POS 17%, NEG 80% ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by NAA with probe detection bcs nho and only Vaginal fluid NAA candidate",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7419,
+      "omop_concept_id": "3020321",
+      "omop_concept_name": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Streptococcus agalactiae bcs strb and LongName ; [Presence] bcs NEG 32% and qualitative culture ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Organism specific culture bcs vi suffix and LongName viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7420,
+      "omop_concept_id": "3020321",
+      "omop_concept_name": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Streptococcus agalactiae bcs streptococcusagalactiae(b) ; [Presence] bcs NEG 31% and qualitative culture ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by Organism specific culture bcs viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7421,
+      "omop_concept_id": "3020321",
+      "omop_concept_name": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Streptococcus agalactiae bcs streptococcusagalactiaeb ; [Presence] bcs NEG 16% and qualitative culture ; in Vaginal fluid bcs fl- prefix and emätinerit ; by Organism specific culture bcs viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7422,
+      "omop_concept_id": "1175573",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Vaginal fluid by NAA with probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs streptococcusagalactie(b) and nukleiinihaponosoitus ; [Presence] bcs POS 2%, NEG 65% ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by NAA with probe detection bcs nukleiinihaponosoitus and only Vaginal fluid NAA candidate",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7423,
+      "omop_concept_id": "1175573",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Vaginal fluid by NAA with probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs streptococcusagalactie(b) and nukleiinihappo ; [Presence] bcs NEG 83% ; in Vaginal fluid bcs fl- prefix (Vaginal discharge) ; by NAA with probe detection bcs nukleiinihappo and only Vaginal fluid NAA candidate",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7424,
+      "omop_concept_id": "21493347",
+      "omop_concept_name": "Cryptococcus gattii+neoformans DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Cryptococcus gattii+neoformans DNA bcs crne and LongName Cryptococcus neoformans, nukleiinihappo ; [Presence] bcs nho/(kval) and NEG 94% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nho and highest record_count among CSF candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988916",
+          "reason": "probe detection instead of non-probe detection"
+        },
+        {
+          "omop_concept_id": "3965777",
+          "reason": "exact C. neoformans DNA without +gattii, but loses CSF specimen (in Specimen)"
+        }
+      ]
+    },
+    {
+      "row_id": 7425,
+      "omop_concept_id": "21493347",
+      "omop_concept_name": "Cryptococcus gattii+neoformans DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Cryptococcus gattii+neoformans DNA bcs cryptococcusneoformans and nukl.haponos. ; [Presence] bcs NEG 100% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nukl.haponos. and highest record_count among CSF candidates",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988916",
+          "reason": "probe detection instead of non-probe detection"
+        },
+        {
+          "omop_concept_id": "3965777",
+          "reason": "exact C. neoformans DNA without +gattii, but loses CSF specimen (in Specimen)"
+        }
+      ]
+    },
+    {
+      "row_id": 7426,
+      "omop_concept_id": "21493353",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs stpn and LongName nukleiinihappo ; [Presence] bcs nho/(kval) and NEG 94% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nho and higher record_count (14,420 vs 0)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988899",
+          "reason": "NAA with probe detection, equally plausible for Li-StpnNhO since probe vs non-probe is unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 7427,
+      "omop_concept_id": "21493352",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs strb and LongName nukleiinihappo ; [Presence] bcs nho/(kval) and NEG 98% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nho and higher record_count (14,420 vs 0)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988894",
+          "reason": "NAA with probe detection, equally plausible for Li-StrBNhO since probe vs non-probe is unstated"
+        }
+      ]
+    },
+    {
+      "row_id": 7428,
+      "omop_concept_id": "21493352",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs streptococcusagalactiae and nukl.haponos. ; [Presence] bcs NEG 100% ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nukl.haponos. and higher record_count (14,420 vs 0)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988894",
+          "reason": "NAA with probe detection if probe-based assay is used"
+        }
+      ]
+    },
+    {
+      "row_id": 7429,
+      "omop_concept_id": "21493353",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs streptococcuspneumoniae and nukl.haponos. ; [Presence] bcs qualitative nucleic acid detection ; in Cerebral spinal fluid bcs li- prefix ; by NAA with non-probe detection bcs nukl.haponos. and higher record_count (14,420 vs 0)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988899",
+          "reason": "NAA with probe detection if probe-based assay is used"
+        }
+      ]
+    },
+    {
+      "row_id": 7430,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate has the right analyte: oma-streptococcus,antigeeni tests for Streptococcus sp Ag in Specimen, whereas the candidate list only contains species-specific Streptococcus Ag concepts (S. pneumoniae, S. pyogenes, S. agalactiae) and Streptococcus sp DNA",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7431,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs straag and LongName antigeeni ; [Presence] bcs POS 11%, NEG 87% ; in Throat bcs ps- prefix (Pharyngeal secretion)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7432,
+      "omop_concept_id": "40763543",
+      "omop_concept_name": "Streptococcus pyogenes DNA [Presence] in Throat by NAA with probe detection",
+      "reasoning": "Streptococcus pyogenes DNA bcs stranho and LongName nukleiinihappo ; [Presence] bcs nho/(kval) and POS 12%, NEG 83% ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by NAA with probe detection bcs nho and overwhelming record_count (1,129,550 vs 0)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7433,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs streptococcuspyogenes(a),antigeeni ; [Presence] bcs POS 12%, NEG 86% ; in Throat bcs ps- prefix (Pharyngeal secretion)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7434,
+      "omop_concept_id": "40763543",
+      "omop_concept_name": "Streptococcus pyogenes DNA [Presence] in Throat by NAA with probe detection",
+      "reasoning": "Streptococcus pyogenes DNA bcs streptococcuspyogenes(a),nukleiinihappo ; [Presence] bcs (kval) and NEG 85% ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by NAA with probe detection bcs nukleiinihappo and overwhelming record_count",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7435,
+      "omop_concept_id": "21491660",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat by Rapid immunoassay",
+      "reasoning": "Streptococcus pyogenes Ag bcs streptococcuspyogenis(a)antig ; [Presence] bcs NEG 80% ; in Throat bcs ps- prefix (Pharyngeal secretion) ; by Rapid immunoassay bcs vierithoitoy (point-of-care rapid test)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3033319",
+          "reason": "methodless Throat Ag concept if vierithoitoy only marks the point-of-care setting rather than rapid immunoassay method"
+        }
+      ]
+    },
+    {
+      "row_id": 7436,
+      "omop_concept_id": "1092209",
+      "omop_concept_name": "Streptococcus sp DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus sp DNA bcs strnho and LongName Streptococcus, nukleiinihappo ; [Presence] bcs nho/(kval) ; in Specimen bcs no Streptococcus sp DNA in Throat candidate in list (ps- states Throat) ; by NAA with probe detection bcs nho",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "ps- specifies Throat (Pharyngeal secretion), which is missing from the Streptococcus sp DNA candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 7437,
+      "omop_concept_id": "3039830",
+      "omop_concept_name": "Cryptococcus sp Ag [Titer] in Serum",
+      "reasoning": "Cryptococcus sp Ag bcs crneag and LongName Cryptococcus neoformans, antigeeni (only Cryptococcus sp Ag concepts exist in candidates) ; [Titer] bcs BELOW 93% (titer cutoffs) ; in Serum bcs s- prefix",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3023174",
+          "reason": "Cryptococcus sp Ag [Presence] in Serum if BELOW 93% represents a qualitative index cutoff rather than a dilution titer"
+        },
+        {
+          "omop_concept_id": "3027604",
+          "reason": "by Latex agglutination if method is latex agglutination, though no method is stated in code"
+        }
+      ]
+    },
+    {
+      "row_id": 7438,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches this specific 9-serotype non-vaccine panel (LongName lists 2, 8, 10A, 11A, 12F, 15B, 17F, 20A, 33F); candidate panels are fixed at 4, 6, 7, 12, 14, or 23 serotypes and no generic Streptococcus pneumoniae serotype IgG panel concept was returned",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7439,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No candidate matches this specific 10-serotype vaccine panel (LongName lists 1, 4, 5, 6B, 7F, 9V, 14, 18C, 19F, 23F); candidate panels are fixed at 4, 6, 7, 12, 14, or 23 serotypes and no generic Streptococcus pneumoniae serotype IgG panel concept was returned",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7440,
+      "omop_concept_id": "21493353",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs steptococcuspneumoniae and nukleiinihappo ; [Presence] bcs (kval) and NEG 23% ; in Cerebral spinal fluid bcs likvori ; by NAA with non-probe detection bcs nukleiinihappo and higher record_count (14,420 vs 0)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988899",
+          "reason": "NAA with probe detection if probe-based PCR is used"
+        }
+      ]
+    },
+    {
+      "row_id": 7441,
+      "omop_concept_id": "3032699",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs stpnnho and analyte_meaning ; [Presence] bcs nho/(kval) and NEG 97% ; in Specimen bcs no specimen stated ; by NAA with probe detection bcs nho and only Specimen candidate",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7442,
+      "omop_concept_id": "3008051",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes Ag bcs straag and analyte_meaning ; [Presence] bcs NEG 87% ; in Specimen bcs no specimen stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7443,
+      "omop_concept_id": "3008051",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes Ag bcs straag ; [Presence] bcs -o suffix and POS 9%, NEG 89% ; in Specimen bcs no specimen stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7444,
+      "omop_concept_id": "1175573",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Vaginal fluid by NAA with probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs streptococcusagalactiae(b) and nukleiinihaponosoitus ; [Presence] bcs POS 15%, NEG 85% ; in Vaginal fluid bcs fluori (vaginal discharge) ; by NAA with probe detection bcs nukleiinihaponosoitus and only Vaginal fluid NAA candidate",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048882",
+          "reason": "in Specimen if fluori is ignored, though fluori explicitly names Vaginal discharge"
+        }
+      ]
+    },
+    {
+      "row_id": 7445,
+      "omop_concept_id": "21493352",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs streptococcusagalactiae(b) and nukleiinihappo ; [Presence] bcs (kval) and NEG 92% ; in Cerebral spinal fluid bcs likvori ; by NAA with non-probe detection bcs nukleiinihappo and higher record_count (14,420 vs 0)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988894",
+          "reason": "NAA with probe detection if probe-based PCR is used"
+        }
+      ]
+    },
+    {
+      "row_id": 7446,
+      "omop_concept_id": "3020321",
+      "omop_concept_name": "Streptococcus agalactiae [Presence] in Vaginal fluid by Organism specific culture",
+      "reasoning": "Streptococcus agalactiae bcs streptococcusagalactiae(b) ; [Presence] bcs NEG 32% and qualitative culture ; in Vaginal fluid bcs emätineritteestä ; by Organism specific culture bcs viljely",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7447,
+      "omop_concept_id": "21493352",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs streptococcusagalactiae and nukleiinihappo ; [Presence] bcs (kval) and NEG 23% ; in Cerebral spinal fluid bcs likvori ; by NAA with non-probe detection bcs nukleiinihappo and higher record_count (14,420 vs 0)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988894",
+          "reason": "NAA with probe detection if probe-based PCR is used"
+        }
+      ]
+    },
+    {
+      "row_id": 7448,
+      "omop_concept_id": "3048882",
+      "omop_concept_name": "Streptococcus agalactiae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus agalactiae DNA bcs streptococcusagalactie(b) and nukleiinihaponosoitus ; [Presence] bcs qualitative nucleic acid detection and NEG 4% ; in Specimen bcs no specimen stated ; by NAA with probe detection bcs nukleiinihaponosoitus",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1091604",
+          "reason": "by Molecular genetics method avoids assuming probe detection"
+        }
+      ]
+    },
+    {
+      "row_id": 7449,
+      "omop_concept_id": "3007625",
+      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Specimen",
+      "reasoning": "Streptococcus pneumoniae Ag bcs streptococcuspneumoniae,antigeeni ; [Presence] bcs POS 3%, NEG 82% ; in Specimen bcs no specimen stated",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7450,
+      "omop_concept_id": "3032699",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs streptococcuspneumoniae and nukleiinihappo ; [Presence] bcs (kval) and POS 4%, NEG 96% ; in Specimen bcs no specimen stated ; by NAA with probe detection bcs nukleiinihappo and only Specimen candidate",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7451,
+      "omop_concept_id": "21493353",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Cerebral spinal fluid by NAA with non-probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs streptococcuspneumoniae and nukleiinihappo ; [Presence] bcs (kval) and NEG 91% ; in Cerebral spinal fluid bcs likvori ; by NAA with non-probe detection bcs nukleiinihappo and higher record_count (14,420 vs 0)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1988899",
+          "reason": "NAA with probe detection if probe-based PCR is used"
+        }
+      ]
+    },
+    {
+      "row_id": 7452,
+      "omop_concept_id": "3032699",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs streptococcuspneumoniaenukle (truncated nukleiinihappo) ; [Presence] bcs POS 3%, NEG 91% ; in Specimen bcs no specimen stated ; by NAA with probe detection bcs nukle and only Specimen candidate",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7453,
+      "omop_concept_id": "3032699",
+      "omop_concept_name": "Streptococcus pneumoniae DNA [Presence] in Specimen by NAA with probe detection",
+      "reasoning": "Streptococcus pneumoniae DNA bcs streptococcuspneumoniaenukleiinihappo ; [Presence] bcs (kval) and POS 5%, NEG 78% ; in Specimen bcs no specimen stated ; by NAA with probe detection bcs nukleiinihappo and only Specimen candidate",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 7454,
+      "omop_concept_id": "3033319",
+      "omop_concept_name": "Streptococcus pyogenes Ag [Presence] in Throat",
+      "reasoning": "Streptococcus pyogenes Ag bcs streptococcuspyogenes(a),antigeeni ; [Presence] bcs POS 23%, NEG 73% ; in Throat bcs nielueritteestä",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7455,
+      "omop_concept_id": "1091027",
+      "omop_concept_name": "Streptococcus pyogenes DNA [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes DNA bcs streptococcuspyogenes(a) and nukleiinihappo ; [Presence] bcs (kval) and NEG 15% ; in Specimen bcs no specimen stated ; no method chosen bcs probe vs non-probe NAA is not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1260031",
+          "reason": "by NAA with probe detection if standard probe-based PCR is used"
+        }
+      ]
+    },
+    {
+      "row_id": 7456,
+      "omop_concept_id": "1091027",
+      "omop_concept_name": "Streptococcus pyogenes DNA [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes DNA bcs streptococcuspyogenes(a) and nukleiinihappo-osoitus ; [Presence] bcs POS 4%, NEG 96% ; in Specimen bcs no specimen stated ; no method chosen bcs probe vs non-probe NAA is not stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1260031",
+          "reason": "by NAA with probe detection if standard probe-based PCR is used"
+        }
+      ]
+    },
+    {
+      "row_id": 7457,
+      "omop_concept_id": "1092202",
+      "omop_concept_name": "Streptococcus pyogenes [Presence] in Specimen",
+      "reasoning": "Streptococcus pyogenes bcs streptococcuspyogenes(a) ; [Presence] bcs osoituskoe and POS 16%, NEG 82% ; in Specimen bcs no specimen stated ; no method/sub-analyte chosen bcs osoituskoe does not specify antigen, DNA, or culture",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008051",
+          "reason": "Ag [Presence] in Specimen if osoituskoe refers to rapid antigen detection"
+        },
+        {
+          "omop_concept_id": "3022562",
+          "reason": "by Organism specific culture if osoituskoe refers to culture"
+        },
+        {
+          "omop_concept_id": "1091027",
+          "reason": "DNA [Presence] in Specimen if osoituskoe refers to nucleic acid detection"
+        }
+      ]
+    },
+    {
+      "row_id": 7458,
+      "omop_concept_id": "3011363",
+      "omop_concept_name": "Streptococcus pneumoniae Ag [Presence] in Urine",
+      "reasoning": "Streptococcus pneumoniae Ag bcs stpnag and LongName antigeeni ; [Presence] bcs POS 4%, NEG 88% ; in Urine bcs u- prefix",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "Most rows in group 169 (47 of 51) mapped cleanly to LOINC concepts for *Streptococcus* (*pyogenes*, *agalactiae*, *pneumoniae*) and *Cryptococcus* antigen, DNA, or culture tests. Four rows could not be mapped due to gaps in the candidate list: `7410` (`-strag`) and `7430` (`oma-streptococcus,antigeeni`) require `Streptococcus sp Ag [Presence] in Specimen` (only species-specific antigens were retrieved), and `7438` (`s-spnabnv`, 9 serotypes) and `7439` (`s-spnabvt`, 10 serotypes) require matching serotype counts or a generic *S. pneumoniae* serotype IgG panel rather than fixed 4/6/7/12/14/23-serotype panels. Additionally, `7436` (`ps-strnho`) lacked a `Streptococcus sp DNA [Presence] in Throat` candidate and had to fall back to `in Specimen`, and `7413`–`7416` (`b-` blood panel components) lacked plain `in Blood` organism/DNA concepts except `S. pneumoniae` (`3038874`), forcing low-certainty mappings to `in Positive blood culture`. Note that the earlier pass missed `fluori` (= vaginal discharge) in `7444`, guessing `in Specimen` instead of `in Vaginal fluid`."
+}

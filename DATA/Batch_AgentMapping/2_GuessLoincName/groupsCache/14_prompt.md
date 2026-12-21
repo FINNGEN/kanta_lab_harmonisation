@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,42 +158,61 @@ Here is group 14 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 536 | b-crp-os |  |  | 722 | 395 | 100% | name+values | 36.01 | [8, 12, 17, 22, 29, 39, 58, 72, 103] |  |  | ABOVE 2%, BELOW 33% |  |  | Blood |  |
-| 537 | b-crp-ospkl |  |  | 718 | 401 | 100% | name+values | 33.29 | [7, 10, 13, 20, 29, 42, 58, 85, 116] |  |  | ABOVE 3%, BELOW 29% |  |  | Blood |  |
-| 538 | b-crp-pik | mg/l | mg/l | 1414 | 734 | 55% | name+unit+values | 0 | [7, 11, 14, 20, 26, 35, 48, 63, 100] | AF[0,10] AM[0,10] | N[33];H[298] |  |  |  | Blood |  |
-| 539 | b-crp-pik |  |  | 1155 | 722 | 45% | name | 100 |  | AF[0,10] AM[0,10] | N[296];H[10] | ABOVE 2%, BELOW 96% |  |  | Blood |  |
-| 540 | b-crp-pika | mg/l | mg/l | 2098 | 864 | 46% | name+unit+values | 0 | [6, 8, 11, 15, 21, 30, 44, 65, 102] | AF[0,10] AM[0,10] | N[425];H[988] |  |  |  | Blood |  |
-| 541 | b-crp-pika |  |  | 2433 | 1260 | 54% | name+values | 67.57 | [6, 8, 10, 15, 21, 30, 43, 63, 94] | AF[0,10] AM[0,10] | N[681];H[47] | ABOVE 2%, BELOW 64% |  |  | Blood |  |
-| 542 | b-crp-poc | mg/l | mg/l | 3324 | 1408 | 66% | name+unit+values | 0.15 | [6, 9, 12, 16, 21, 29, 40, 56, 85] |  |  |  |  |  | Blood |  |
-| 543 | b-crp-poc |  |  | 1709 | 1044 | 34% | name | 98.89 |  |  |  | ABOVE 2%, BELOW 93% |  |  | Blood |  |
-| 544 | b-crp-pt |  |  | 895 | 696 | 65% | name+values | 71.06 | [7, 10, 13, 18, 26, 38, 55, 87, 119] | AF[0,10] AM[0,10] | N[447];A[94] | ABOVE 1%, BELOW 67% |  |  | Blood |  |
-| 545 | b-crp-v | mg/l | mg/l | 1836 | 881 | 66% | name+unit+values | 0 | [4.8, 9.5, 12, 17, 23, 35, 49, 68, 107] | AF[0,10] AM[0,10] | A[1326] |  |  |  | Blood | Free or unconjugated |
-| 546 | b-crp-v |  |  | 961 | 617 | 34% | name+values | 78.88 | [1.3, 1.6, 2.1, 2.7, 3.3, 4.1, 5.2, 6.1, 7.9] | AF[0,10] AM[0,10] |  | ABOVE 3%, BELOW 75% |  |  | Blood | Free or unconjugated |
-| 547 | b-crpp | mg/l | mg/l | 6755 | 4559 | 55% | name+unit+values | 0.03 | [6, 7, 9, 12, 16, 22, 31, 46, 76] | AF[,10] AM[,10] MF[,10] | N[51];H[4418] |  |  |  | Blood |  |
-| 548 | b-crpp |  |  | 5630 | 4184 | 45% | name | 100 |  | AF[,10] AM[,10] MF[,10] MM[,10] | N[104];H[23] | ABOVE 2%, BELOW 98% |  |  | Blood |  |
-| 549 | cb-crp(qr) | mg/l | mg/l | 3605 | 1138 | 64% | name+unit+values | 0.08 | [6, 8, 10, 14, 19, 25, 35, 50, 81] | AF[0,10] | N[1087];A[2518] |  |  |  | Capillary blood |  |
-| 550 | cb-crp(qr) |  |  | 2040 | 923 | 36% | name | 100 |  | AF[0,10] | N[2011];A[29] | ABOVE 2%, BELOW 97% |  |  | Capillary blood |  |
-| 551 | crp,tk |  | mg/l | 13305 | 4161 | 100% | name+unit+values | 33.01 | [2, 5, 7, 11, 15, 22, 30, 46, 73] | AF[,10] AM[,10] MF[,10] MM[,10] | N[7830];H[5428] | ABOVE <1%, BELOW 32% |  |  |  |  |
-| 552 | crp-p | mg/l | mg/l | 1050 | 388 | 74% | name+unit+values | 0 | [7, 11, 15, 21, 28, 36, 49, 68, 105] | AF[0,10] AM[0,10] | N[205];A[845] |  |  | Metakoliinialtistuskoe, keuhkoputket |  | Upright (standing) |
-| 553 | crp-pika | mg/l | mg/l | 8497 | 3782 | 63% | name+unit+values | 0.06 | [6, 8, 12, 16, 24, 34, 47, 69, 104] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1304];A[2490];H[1651] |  |  |  |  |  |
-| 554 | crp-pika |  |  | 4898 | 3097 | 37% | name | 100 |  | AF[0,10] AM[0,10] MF[0,20] | N[1356];A[62];H[56] | ABOVE 3%, BELOW 89% |  |  |  |  |
-| 555 | crppika | mg/l | mg/l | 1294 | 840 | 39% | name+unit+values | 0 | [6, 7, 10, 13, 19, 27, 39, 57, 89] | AF[0,10] AM[0,10] | A[594] |  |  |  |  |  |
-| 556 | crppika |  |  | 1976 | 1008 | 60% | name+values | 64.73 | [5, 10, 16, 23, 31, 43, 59, 88, 121] | AF[0,10] AM[0,10] | A[22] | ABOVE 2%, BELOW 55% |  |  |  |  |
-| 557 | p-crp-hoi | mg/l | mg/l | 1174 | 336 | 75% | name+unit+values | 0 | [5, 7, 9.1, 14, 20, 30, 44, 66, 106] |  | A[533] |  |  |  | Plasma |  |
-| 558 | p-crp-hy | mg/l | mg/l | 9241 | 5378 | 57% | name+unit+values | 0 | [7, 9, 12, 16, 21, 30, 42, 60, 94] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[3456];H[2217] |  |  |  | Plasma |  |
-| 559 | p-crp-hy |  |  | 6857 | 4518 | 43% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | A[116];H[8] | ABOVE 2%, BELOW 95% |  |  | Plasma |  |
-| 560 | p-crp-oma | mg/l | mg/l | 1613 | 702 | 55% | name+unit+values | 0 | [6, 8, 11, 15, 20, 26, 35, 52, 83] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[301];H[1169] |  |  |  | Plasma |  |
-| 561 | p-crp-oma |  |  | 1306 | 763 | 45% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[578];H[22] | ABOVE 1%, BELOW 97% |  |  | Plasma |  |
-| 562 | p-crp-p |  |  | 1066 | 588 | 84% | name+values | 29.27 | [4.3, 6, 9, 13, 18, 26, 37, 54, 89] | AF[,10] AM[,10] | A[489] | ABOVE <1%, BELOW 28% |  |  | Plasma | Upright (standing) |
-| 563 | p-crp. | mg/l | mg/l | 761 | 332 | 73% | name+unit+values | 0 | [2, 4, 9, 13, 19, 27, 40, 62, 106] | AF[,10] | A[502] |  |  |  | Plasma |  |
-| 564 | p-crp/pik | mg/l | mg/l | 3427 | 2089 | 62% | name+unit+values | 0 | [6, 8, 10, 14, 20, 28, 39, 55, 88] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1097];H[2330] |  |  |  | Plasma |  |
-| 565 | p-crp/pik |  |  | 2100 | 1469 | 38% | name | 96.86 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1934];H[107] | ABOVE 3%, BELOW 91% |  |  | Plasma |  |
-| 566 | p-crp/pika | mg/l | mg/l | 6095 | 2656 | 60% | name+unit+values | 0 | [6, 8, 10, 14, 20, 28, 40, 58, 91] | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[1885];H[4210] |  |  |  | Plasma |  |
-| 567 | p-crp/pika |  |  | 4132 | 2020 | 40% | name | 100 |  | AF[0,10] AM[0,10] MF[0,10] MM[0,10] | N[3947];H[74] | ABOVE 2%, BELOW 95% |  |  | Plasma |  |
-| 568 | p-crphoi | mg/l | mg/l | 6246 | 3193 | 57% | name+unit+values | 0 | [6, 8, 12, 16, 22, 31, 45, 63, 97] | AF[,8] AM[,8] MF[,8] MM[,8] | A[4021];H[27] |  |  |  | Plasma |  |
-| 569 | p-crphoi |  |  | 4708 | 2741 | 43% | name+values | 95.92 | [9, 12, 16, 21, 28, 32, 40, 59, 91] | AF[,8] AM[,8] MF[,8] MM[,8] | N[14] | ABOVE 2%, BELOW 93% |  |  | Plasma |  |
-| 570 | p-crppika | mg/l | mg/l | 947 | 656 | 32% | name+unit+values | 0 | [7, 9, 12, 18, 24, 33, 45, 60, 90] | AF[,8] AM[,8] MF[,8] | N[42];A[767] |  |  |  | Plasma |  |
-| 571 | p-crppika |  |  | 2000 | 1242 | 68% | name+values | 60.8 | [6, 8, 12, 17, 25, 36, 51, 76, 118] | AF[0,10] AM[0,10] MF[,8] | N[241];A[583] | ABOVE <1%, BELOW 59% |  |  | Plasma |  |
-| 572 | s-crp,herkkä | mg/l | mg/l | 12275 | 9217 | 71% | name+unit+values | 0 | [0.4, 0.5, 0.7, 0.95, 1.2, 1.6, 2.2, 3.1, 5.6] | AF[0,3] AM[0,5] MF[,5] | N[10151] |  |  |  | Serum |  |
-| 573 | s-crp,herkkä |  |  | 4899 | 4050 | 29% | name | 100 |  | AF[,5] | N[837] | ABOVE <1%, BELOW 83% |  |  | Serum |  |
+| 618 | -selvtyö |  |  | 362 | 337 | 100% | name | 100 |  |  | N[17] |  |  |  |  |  |
+| 619 | -solut |  |  | 843 | 722 | 100% | name | 100 |  |  | N[371] |  |  |  |  |  |
+| 620 | as-solut | e6/l | e6/l | 797 | 340 | 23% | name+unit+values | 0.5 | [64, 94, 127, 160, 204, 283, 410, 596, 1350] |  |  |  | As-Solut |  | Ascitic fluid |  |
+| 621 | as-solut |  |  | 2711 | 1406 | 77% | name | 99.19 |  |  | N[649] | ABOVE <1% | As-Solut |  | Ascitic fluid |  |
+| 622 | b-solusäi |  |  | 157 | 72 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 623 | bl-solut | e6/l | e6/l | 820 | 716 | 89% | name+unit+values | 0.49 | [92, 142, 193, 250, 303, 374, 480, 621, 917] |  |  |  |  | Solut | Bronchoalveolar lavage |  |
+| 624 | di-solut |  |  | 540 | 48 | 100% | name | 100 |  |  | A[375] |  | Di-Solut |  | Dialysis fluid |  |
+| 625 | li-solut |  |  | 15348 | 10662 | 100% | name | 100 |  |  | N[2442] |  | Li-Solut |  | Cerebrospinal fluid |  |
+| 626 | li-solut,1.putki |  |  | 405 | 339 | 100% | name | 100 |  |  | N[81] |  |  |  | Cerebrospinal fluid |  |
+| 627 | li-solut,3.putki |  |  | 370 | 314 | 100% | name | 100 |  |  | N[72] |  |  |  | Cerebrospinal fluid |  |
+| 628 | li-spektri |  |  | 1114 | 1078 | 97% | name | 100 |  |  | N[135] |  | Li-Spektri (320-640 nm) |  | Cerebrospinal fluid |  |
+| 629 | li-säilyt |  |  | 238 | 202 | 100% | name | 100 |  |  |  |  |  |  | Cerebrospinal fluid |  |
+| 630 | p-bilit |  |  | 2754 | 2034 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 631 | p-seulkre |  |  | 437 | 436 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  |
+| 632 | p-sldl | mmol/l | mmol/l | 2970 | 947 | 91% | name+unit+values | 0 | [1.5, 1.8, 2.1, 2.3, 2.6, 2.9, 3.2, 3.5, 4.1] | AF[0,3] AM[0,3] | N[1877];A[68];H[968] |  |  |  | Plasma |  |
+| 633 | p-sldl |  |  | 282 | 234 | 9% | name | 86.52 |  | AF[0,3] AM[0,3] | H[37] |  |  |  | Plasma |  |
+| 634 | pd-solut | e6/l | e6/l | 987 | 99 | 66% | name+unit+values | 2.03 | [14, 27, 51, 80, 132, 216, 439, 950, 2905] |  |  |  | Pd-Solut |  | Peritoneal dialysis fluid |  |
+| 635 | pd-solut |  |  | 514 | 105 | 34% | name | 100 |  |  | N[14] | ABOVE 7%, BELOW 2% | Pd-Solut |  | Peritoneal dialysis fluid |  |
+| 636 | pf-solut | e6/l | e6/l | 1222 | 825 | 16% | name+unit+values | 1.72 | [125, 240, 362, 505, 679, 941, 1304, 2015, 3701] |  |  |  | Pf-Solut |  | Pleural fluid |  |
+| 637 | pf-solut |  |  | 6567 | 4482 | 84% | name | 99.86 |  |  | N[1736] | ABOVE <1% | Pf-Solut |  | Pleural fluid |  |
+| 638 | pt-selvit |  |  | 589 | 548 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 639 | pt-sthlm3 |  |  | 102 | 95 | 100% | name | 100 |  |  |  | POS 8%, NEG 11% |  |  | Patient |  |
+| 640 | pt-säil |  |  | 194 | 186 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 641 | s-scl-t |  |  | 836 | 716 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 642 | s-sflt-1 | ng/l | ng/l | 318 | 200 | 100% | name+unit+values | 0 | [1290, 1660, 2350, 2979, 3743, 4775, 6066, 7209, 9201] |  |  |  |  |  | Serum |  |
+| 643 | s-sldl | mmol/l | mmol/l | 2207 | 806 | 93% | name+unit+values | 0 | [1.7, 2.1, 2.4, 2.7, 3, 3.2, 3.5, 3.8, 4.2] | AF[1.7,4.7] | N[1958];L[156];H[93] |  |  |  | Serum |  |
+| 644 | s-sldl |  |  | 177 | 158 | 7% | name | 100 |  |  |  |  |  |  | Serum |  |
+| 645 | s-suoli | u/l | u/l | 116 | 105 | 92% | name+unit+values | 0 | [0, 0, 0, 0, 2.7, 5.3, 7.5, 12, 20.1] |  | H[21] |  |  |  | Serum |  |
+| 646 | s-suolist | u/l | u/l | 102 | 95 | 56% | name+unit+values | 0 | [2, 4, 5, 9, 10, 13, 15, 18, 28] |  | A[45] |  |  |  | Serum |  |
+| 647 | se-solut |  |  | 234 | 47 | 100% | name | 100 |  |  | N[23] |  |  | Solut | Secretion |  |
+| 648 | sp-suld |  |  | 332 | 118 | 100% | name | 100 |  |  | N[170] |  |  |  | Sperm / semen |  |
+| 649 | sukup.tau1 |  |  | 211 | 187 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 650 | sukup1 |  |  | 184 | 152 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 651 | sukup2 |  |  | 101 | 72 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 652 | sul-trim |  |  | 600 | 290 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 653 | sul/trim |  |  | 109 | 66 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 654 | suolis-is | u/l | u/l | 630 | 570 | 56% | name+unit+values | 0 | [2, 3, 4, 6, 8, 10, 13, 19, 29] | AF[,12] AM[,12] | A[217] |  |  |  |  | Isoenzymes |
+| 655 | suolis-is |  |  | 491 | 440 | 44% | name | 95.11 |  |  | A[15] | NEG 90% |  |  |  | Isoenzymes |
+| 656 | sy-solut | e6/l | e6/l | 4444 | 2579 | 26% | name+unit+values | 1.01 | [100, 200, 373, 804, 2288, 4620, 8371, 15420, 31020] | AF[0,200] AM[0,200] | N[154];A[1419];H[253] |  | Sy-Solut |  | Synovial fluid |  |
+| 657 | sy-solut |  |  | 12462 | 8582 | 74% | name+values | 96.31 | [90, 155, 276, 459, 1280, 2920, 5260, 9184, 18340] | AF[0,200] AM[0,200] | N[3039];A[114];H[45] |  | Sy-Solut |  | Synovial fluid |  |
+| 658 | u-seul.hy |  |  | 447 | 324 | 100% | name | 100 |  |  |  | POS 19%, NEG 19% |  |  | Urine |  |
+| 659 | u-seulakr |  |  | 430 | 430 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 660 | u-solu |  |  | 2077 | 1198 | 100% | name | 100 |  |  | N[753] |  |  |  | Urine |  |
+| 661 | u-solu. |  |  | 88090 | 24030 | 100% | name | 99.97 |  |  | N[127] |  |  |  | Urine |  |
+| 662 | u-solut | e6/l | e6/l | 233 | 138 | 0% | name+unit+values | 0 | [0.2, 1, 1.2, 1.5, 1.8, 2.2, 2.8, 4.2, 7.8] | AF[,10] AM[,10] | N[180];H[23] |  | U -Solut |  | Urine |  |
+| 663 | u-solut |  |  | 603516 | 167215 | 100% | name | 99.98 |  | AM[0,15.1] | N[119353];A[355] | POS <1%, NEG <1%, BELOW <1% | U -Solut |  | Urine |  |
+| 664 | u-solut,muut |  |  | 136 | 118 | 100% | name | 88.24 |  |  | N[95] |  |  |  | Urine |  |
+| 665 | u-solut. |  |  | 355 | 295 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 666 | u-solutla |  |  | 7471 | 2878 | 100% | name | 100 |  |  |  | NEG <1% |  |  | Urine |  |
+| 667 | u-soluttykslab |  |  | 176 | 138 | 100% | name | 100 |  |  | N[176] |  |  |  | Urine |  |
+| 668 | u-suht-hy |  |  | 2336 | 1280 | 100% | name+values | 10.7 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] | AF[1,1.03] AM[1,1.03] |  | ABOVE 1%, BELOW <1% |  |  | Urine |  |
+| 669 | u-suhti. |  |  | 25914 | 11547 | 100% | name+values | 3.89 | [1.009, 1.01, 1.012, 1.014, 1.015, 1.017, 1.02, 1.021, 1.025] |  | N[7118] | ABOVE 2%, BELOW <1% |  |  | Urine |  |
+| 670 | u-suhtih | kg/l | kg/l | 46612 | 13722 | 83% | name+unit+values | 0.01 | [1.01, 1.01, 1.013, 1.015, 1.015, 1.018, 1.02, 1.022, 1.025] | AF[1.01,1.03] AM[1,1.03] MF[1,1.03] MM[1,1.03] | N[5743];A[6711] |  |  |  | Urine |  |
+| 671 | u-suhtih |  |  | 9855 | 3921 | 17% | name | 100 |  | AF[1.01,1.02] AM[1.01,1.03] MF[1.01,] | N[570];A[553] | ABOVE 3%, BELOW 1% |  |  | Urine |  |
+| 672 | u-suhtih-o |  |  | 141 | 93 | 100% | name+values | 5.67 | [1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 673 | u-suhtihu |  |  | 206 | 137 | 100% | name | 91.75 |  |  | N[15] |  |  |  | Urine |  |
+| 674 | u-suhtiv |  |  | 766 | 525 | 100% | name+values | 0.13 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  |  |  |  |  | Urine |  |
 

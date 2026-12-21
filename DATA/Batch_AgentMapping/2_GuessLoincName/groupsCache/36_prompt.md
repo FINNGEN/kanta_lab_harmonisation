@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,46 +158,68 @@ Here is group 36 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1630 | -pr+np | % | % | 1415 | 1060 | 100% | name+unit+values | 0 | [21, 31, 39, 44, 50, 56, 61, 67, 74] | AM[40,] | N[520];A[191];L[239] |  |  |  |  |  |
-| 1631 | b-cr | ug/l | ug/l | 3879 | 1887 | 79% | name+unit+values | 0.03 | [0.7, 1, 1.2, 1.4, 1.7, 2.1, 2.8, 3.7, 5.6] | AF[,0.8] AM[,0.8] | N[274];A[1806];H[248] |  | B -Kromi |  | Blood |  |
-| 1632 | b-cr |  |  | 1047 | 746 | 21% | name+values | 91.69 | [1, 1, 1, 1.1, 1.5, 2, 2.1, 2.9, 3.6] | AF[,3.7] AM[,3.7] | N[182];A[57];H[24] | BELOW 84% | B -Kromi |  | Blood |  |
-| 1633 | b-erybla | e9/l | e9/l | 1256425 | 99802 | 99% | name+unit+values | 0.31 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] MF[,0.02] MM[,0.02] | N[228338];A[31312];H[8345] |  |  |  | Blood |  |
-| 1634 | b-erybla |  |  | 16161 | 9888 | 1% | name | 100 |  | AF[,0.02] AM[,0.02] MF[,0.02] | N[1220];A[21] |  |  |  | Blood |  |
-| 1635 | b-erytbl | e9/l | e9/l | 1110 | 613 | 34% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0.02] AM[,0.02] | N[1110] |  |  |  | Blood |  |
-| 1636 | b-erytbl | u/100l | u/100l | 1457 | 563 | 45% | name+unit+values | 0 | [0, 0, 1, 1, 1, 1, 2, 3, 6] | AF[,0] AM[,0] MF[,0] | A[1067] |  |  |  | Blood |  |
-| 1637 | b-erytbl |  |  | 619 | 275 | 19% | name+values | 56.06 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | A[87] |  |  |  | Blood |  |
-| 1638 | b-erytp | e12/l | e12/l | 7635 | 4767 | 100% | name+unit+values | 0 | [4.07, 4.3, 4.4, 4.5, 4.67, 4.8, 4.9, 5, 5.29] | AF[3.85,5.2] AM[4.2,5.7] MF[3.85,5.2] MM[4.2,5.7] | N[1167];L[576];H[241] |  |  |  | Blood |  |
-| 1639 | b-everoms | ug/l | ug/l | 1357 | 87 | 86% | name+unit+values | 0 | [2.7, 3.2, 3.7, 4.1, 4.6, 5.2, 5.9, 6.9, 8.3] |  | N[384] |  |  |  | Blood |  |
-| 1640 | b-ntprobnp | ng/l | ng/l | 898 | 449 | 67% | name+unit+values | 0 | [116, 197, 288, 454, 651, 980, 1592, 2401, 4419] | AF[,125] AM[,125] | A[798] |  |  |  | Blood |  |
-| 1641 | b-siroms | ug/l | ug/l | 1469 | 78 | 96% | name+unit+values | 0 | [3.4, 4.1, 5, 5.8, 6.6, 7.7, 8.8, 10.4, 12.6] |  | N[848] |  |  |  | Blood |  |
-| 1642 | b-tacro | ug/l | ug/l | 50082 | 1385 | 98% | name+unit+values | 0.1 | [4.5, 5.3, 5.9, 6.5, 7.2, 7.9, 8.7, 9.9, 11.6] | AF[5,15] AM[5,15] MF[5,15] MM[5,15] | N[2504];A[3396];L[296];H[40] |  | B -Tacrolimus |  | Blood |  |
-| 1643 | b-tacro |  |  | 1167 | 454 | 2% | name | 100 |  | AF[5,15] AM[5,15] | N[15];A[282] | BELOW 42% | B -Tacrolimus |  | Blood |  |
-| 1644 | b-tacrolimus | ug/l | ug/l | 755 | 94 | 98% | name+unit+values | 0 | [4.5, 5.1, 5.7, 6.1, 6.6, 7.1, 7.7, 8.5, 9.6] | AM[5,15] | N[50];L[18] |  |  |  | Blood |  |
-| 1645 | b-tacroms | ug/l | ug/l | 54151 | 1760 | 98% | name+unit+values | 0 | [4.5, 5.4, 6.1, 6.8, 7.4, 8.2, 9, 10.2, 12] |  | N[27596] |  |  |  | Blood |  |
-| 1646 | b-tacroms |  |  | 1085 | 558 | 2% | name | 87.65 |  |  | N[486] | BELOW 67% |  |  | Blood |  |
-| 1647 | b-trom-s | e9/l | e9/l | 587 | 233 | 83% | name+unit+values | 0 | [23, 47, 63, 77, 96, 123, 153, 204, 256] |  | A[29] |  |  |  | Blood | Stimulation, stimulated |
-| 1648 | b-tromb | e9/l | e9/l | 398588 | 41214 | 99% | name+unit+values | 0 | [164, 191, 210, 228, 245, 263, 285, 313, 360] | AF[150,360] AM[150,360] MF[150,360] MM[150,360] | N[12788];A[14047];L[17685];LL[1718];H[31398];HH[290] |  |  |  | Blood |  |
-| 1649 | b-tromb |  |  | 3206 | 2623 | 1% | name | 100 |  | AF[150,360] AM[150,360] | N[254];H[12] |  |  |  | Blood |  |
-| 1650 | b-trombos | e9/l | e9/l | 2826 | 641 | 100% | name+unit+values | 0 | [169, 192, 212, 230, 246, 262, 283, 305, 345] | AF[150,360] AM[150,360] | N[1387];A[153];L[82];H[129] |  |  |  | Blood |  |
-| 1651 | b-tromp | e9/l | e9/l | 1290 | 194 | 99% | name+unit+values | 0 | [173, 196, 218, 237, 250, 267, 284, 306, 341] | AF[150,360] AM[150,360] | N[1133];L[58];H[99] |  |  |  | Blood |  |
-| 1652 | du-prot. | mg | mg/24h | 1702 | 1075 | 83% | name+unit+values | 0 | [130, 172, 216, 289, 419, 600, 954, 1630, 3350] | AF[0,150] AM[0,150] | N[199];A[111];H[1366] |  |  |  | 24-hour urine |  |
-| 1653 | e-erytbla | e9/l | e9/l | 20587 | 2926 | 97% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0.01] | AF[,0.02] AM[,0.02] | A[397] |  |  |  | Erythrocyte |  |
-| 1654 | e-erytbla |  |  | 730 | 492 | 3% | name | 100 |  | AF[,0.02] AM[,0.02] |  |  |  |  | Erythrocyte |  |
-| 1655 | l-prom | % | % | 11801 | 3690 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,0] AM[,0] MF[,0] | N[118];A[1147];H[150] |  |  |  | Leukocyte |  |
-| 1656 | l-prom-m | % | % | 1463 | 538 | 68% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.5, 1] |  | N[20];A[196] |  |  |  | Leukocyte | Supine (lying down) |
-| 1657 | l-prom-m |  |  | 700 | 320 | 32% | name+values | 49.29 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[73];A[15] |  |  |  | Leukocyte | Supine (lying down) |
-| 1658 | l-promyel | % | % | 23969 | 6547 | 14% | name+unit+values | 1.25 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[348];A[2876];H[602] |  |  |  | Leukocyte |  |
-| 1659 | l-promyel |  |  | 149440 | 33897 | 86% | name+values | 99.61 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2935];A[23];H[24] |  |  |  | Leukocyte |  |
-| 1660 | p-ntprobnp | ng/l | ng/l | 1429 | 409 | 88% | name+unit+values | 0 | [162, 293, 451, 669, 946, 1310, 1878, 2747, 5293] | AF[0,300] AM[0,300] | N[295];A[1134] |  |  |  | Plasma |  |
-| 1661 | p-pro-bnp | ng/l | ng/l | 715 | 262 | 96% | name+unit+values | 0 | [75, 158, 322, 557, 868, 1328, 1866, 2519, 4730] | AF[0,738] AM[0,486] | N[283];A[432] |  |  |  | Plasma |  |
-| 1662 | prom | % | % | 5960 | 2101 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] MF[,0] | N[51];A[293] |  |  |  |  |  |
-| 1663 | u-ery |  |  | 3782 | 2080 | 100% | name+values | 97.65 | [1, 2, 2, 2, 2, 3, 3, 3, 3] |  |  | POS 41%, NEG 31% |  |  | Urine |  |
-| 1664 | u-eryt-0 |  |  | 1007 | 437 | 100% | name | 98.71 |  |  | A[140] | POS 14%, NEG 85% |  |  | Urine |  |
-| 1665 | u-eryt-hy |  |  | 2694 | 1408 | 100% | name | 100 |  |  | A[1349] | POS 50%, NEG 48% |  |  | Urine |  |
-| 1666 | u-eryt-ov |  |  | 813 | 548 | 100% | name | 97.54 |  |  |  | POS 43%, NEG 41% |  |  | Urine |  |
-| 1667 | u-erytla | e6/l | e6/l | 2595 | 1462 | 97% | name+unit+values | 0.04 | [5, 6, 8, 9, 12, 15, 20, 31, 73] | AF[,20] AM[,20] | A[841] |  |  |  | Urine |  |
-| 1668 | u-prot-hy |  |  | 2720 | 1412 | 100% | name | 100 |  |  | A[945] | POS 35%, NEG 65% |  |  | Urine |  |
-| 1669 | u-prot-o. |  |  | 25728 | 11456 | 100% | name | 99.96 |  |  | N[6955] | POS 22%, NEG 77% |  |  | Urine |  |
-| 1670 | u-prot-ou |  |  | 1081 | 562 | 100% | name | 100 |  |  | A[179] | NEG 83% |  |  | Urine |  |
-| 1671 | u-prot-ov |  |  | 799 | 546 | 100% | name | 98 |  |  |  | POS 32%, NEG 60% |  |  | Urine |  |
+| 1647 | -kiire |  |  | 731 | 555 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  |
+| 1648 | -kiiretutk |  |  | 148 | 142 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1649 | -kor229e |  |  | 2946 | 2008 | 100% | name | 100 |  |  | N[11];A[8] | POS <1%, NEG 99% |  |  |  |  |
+| 1650 | -korhku1 |  |  | 790 | 586 | 100% | name | 100 |  |  | N[10] | NEG 99% |  |  |  |  |
+| 1651 | -kornl63 |  |  | 2910 | 1981 | 100% | name | 100 |  |  | N[13];A[12] | POS <1%, NEG 99% |  |  |  |  |
+| 1652 | -koroc43 |  |  | 2944 | 2006 | 100% | name | 100 |  |  | N[11];A[13] | POS <1%, NEG 99% |  |  |  |  |
+| 1653 | -kvhku1 |  |  | 437 | 372 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1654 | -vkorc1 |  |  | 3130 | 3025 | 100% | name | 100 |  |  | N[1450] |  |  |  |  |  |
+| 1655 | -xkoenäy |  |  | 852 | 540 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1656 | b-ko/adp1 | s | s | 602 | 458 | 88% | name+unit+values | 0 | [73, 80, 87, 93, 100, 107, 116, 130, 151] | AF[62,100] | N[132];A[183];H[114] |  |  |  | Blood |  |
+| 1657 | b-ko/adp2 | s | s | 598 | 461 | 88% | name+unit+values | 0 | [75, 82, 88, 92, 100, 108, 118, 133, 154] | AF[62,100] | N[133];A[190];H[107] |  |  |  | Blood |  |
+| 1658 | b-xkoespr |  |  | 121 | 51 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 1659 | b-xkoever |  |  | 339 | 266 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 1660 | fl-koh |  |  | 285 | 229 | 100% | name | 100 |  |  | A[10] | POS 13%, NEG 53% |  |  | Vaginal discharge |  |
+| 1661 | kiire |  |  | 507 | 445 | 100% | name | 100 |  |  | N[8] |  |  |  |  |  |
+| 1662 | kiirelisä |  |  | 3981 | 3370 | 100% | name | 100 |  |  | N[28] |  |  |  |  |  |
+| 1663 | kiirgenlab |  |  | 447 | 446 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1664 | koirae | u/ml | u/ml | 219 | 197 | 70% | name+unit+values | 0 | [0, 0.03, 0.06, 0.14, 0.27, 0.61, 1.26, 3.4, 13] | AF[,0.35] | A[100] |  |  |  |  |  |
+| 1665 | koivu | u/ml | u/ml | 204 | 197 | 23% | name+unit+values | 0 | [0.44, 0.8, 1.3, 2.4, 3.65, 6.5, 11, 18, 29] |  | A[196] |  |  |  |  |  |
+| 1666 | koivu |  |  | 647 | 619 | 73% | name+values | 67.7 | [0.4, 0.76, 1.4, 2.6, 3.9, 6, 9.4, 20, 37] | AF[,0.35] AM[,0.35] MF[,0.35] | N[12];A[216] | ABOVE 4%, BELOW 64% |  |  |  |  |
+| 1667 | kortisoli | nmol/l | nmol/l | 644 | 409 | 97% | name+unit+values | 0 | [63, 199, 278, 320, 370, 417, 455, 506, 589] | AF[133,537] | N[34];A[142] |  |  |  |  |  |
+| 1668 | m-komp-1 | g/l | g/l | 1119 | 135 | 72% | name+unit+values | 0 | [2.1, 2.9, 4.2, 6.2, 8.1, 10.4, 12.7, 17.3, 26.3] |  |  |  |  |  | Muscle |  |
+| 1669 | m-komp-1 | mg/l | mg/l | 200 | 53 | 13% | name+unit | 0 |  |  |  |  |  |  | Muscle |  |
+| 1670 | m-komp-1 |  |  | 236 | 61 | 15% | name | 100 |  |  | A[221] |  |  |  | Muscle |  |
+| 1671 | m-komp1 | g/l | g/l | 182 | 20 | 100% | name+unit | 0 |  |  | A[182] |  |  |  | Muscle |  |
+| 1672 | mkomp-1 | g/l | g/l | 785 | 196 | 35% | name+unit+values | 0 | [1.8, 2.4, 3.5, 4.9, 6.7, 8.8, 12.2, 16.8, 23.2] |  |  |  |  |  |  |  |
+| 1673 | mkomp-1 |  |  | 1475 | 981 | 65% | name | 100 |  |  | N[8] |  |  |  |  |  |
+| 1674 | mkomp-2 |  |  | 2222 | 1131 | 99% | name | 100 |  |  | N[10] |  |  |  |  |  |
+| 1675 | mkomp-3 |  |  | 2244 | 1137 | 100% | name | 100 |  |  | N[10] |  |  |  |  |  |
+| 1676 | p-akorsol | nmol/l | nmol/l | 124 | 114 | 100% | name+unit+values | 0 | [472, 575, 633, 674, 724, 774, 837, 906, 1035] |  |  |  |  |  | Plasma |  |
+| 1677 | p-kor/dxm | nmol/l | nmol/l | 120 | 113 | 100% | name+unit+values | 0 | [22, 28, 31, 35, 40, 48, 59, 83, 160] |  | N[9] |  |  |  | Plasma |  |
+| 1678 | p-kors-9h | nmol/l | nmol/l | 210 | 185 | 95% | name+unit+values | 0 | [19, 24, 27, 33, 38, 50, 62, 76, 115] |  | N[31] |  |  |  | Plasma |  |
+| 1679 | p-korsol | nmol/l | nmol/l | 58830 | 25648 | 98% | name+unit+values | 0.07 | [86, 206, 268, 313, 353, 393, 436, 488, 570] | AF[133,537] AM[133,537] MF[172,497] MM[172,497] | N[4889];A[4101];L[987];H[1037] |  | P -Kortisoli |  | Plasma |  |
+| 1680 | p-korsol |  |  | 934 | 686 | 2% | name | 100 |  | AF[140,420] AM[140,420] | N[11];A[187];L[22] | BELOW 38% | P -Kortisoli |  | Plasma |  |
+| 1681 | p-korsol. | nmol/l | nmol/l | 102 | 94 | 100% | name+unit+values | 0 | [17, 20, 22, 27, 32, 41, 53, 70, 129] |  |  |  |  |  | Plasma |  |
+| 1682 | p-kortisoli | nmol/l | nmol/l | 518 | 426 | 100% | name+unit+values | 0 | [209, 266, 305, 337, 369, 409, 446, 490, 554] | AF[133,537] AM[133,537] | N[250];A[16] |  |  |  | Plasma |  |
+| 1683 | p-okorsol | nmol/l | nmol/l | 206 | 113 | 100% | name+unit+values | 0 | [681, 1070, 4046, 12480, 15880, 20070, 23280, 27350, 33440] |  |  |  |  |  | Plasma |  |
+| 1684 | p-vkorsol | nmol/l | nmol/l | 161 | 114 | 100% | name+unit+values | 0.62 | [2880, 6704, 9957, 12320, 14040, 17650, 20330, 24870, 30600] |  |  |  |  |  | Plasma |  |
+| 1685 | pt-kiire |  |  | 11794 | 8497 | 100% | name | 100 |  |  | N[300] |  |  |  | Patient |  |
+| 1686 | pt-kons-1 |  |  | 243 | 236 | 100% | name | 100 |  |  | N[23];A[25];AA[49] |  |  |  | Patient |  |
+| 1687 | pt-konsul |  |  | 578 | 547 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 1688 | pt-koveeg1 |  |  | 297 | 193 | 100% | name | 100 |  |  | N[15] |  |  |  | Patient |  |
+| 1689 | pt-koveegj |  |  | 175 | 135 | 100% | name | 100 |  |  | N[15] |  |  |  | Patient |  |
+| 1690 | pt-skoorah |  |  | 463 | 451 | 100% | name | 100 |  |  | N[14] |  |  |  | Patient |  |
+| 1691 | s-goodpk | u/ml | u/ml | 175 | 28 | 23% | name+unit | 0 |  |  | A[118] |  |  |  | Serum |  |
+| 1692 | s-goodpk |  |  | 570 | 493 | 77% | name | 94.91 |  | AF[,7] | N[114] | BELOW 92% |  |  | Serum |  |
+| 1693 | s-koirae | u/ml | u/ml | 2296 | 2167 | 62% | name+unit+values | 0 | [0.01, 0.03, 0.06, 0.12, 0.25, 0.53, 1.14, 2.7, 8.9] | AF[,0.35] AM[,0.35] MF[,0.35] MM[,0.35] | N[224];A[692];H[353] |  |  |  | Serum |  |
+| 1694 | s-koirae |  |  | 1426 | 1324 | 38% | name+values | 80.22 | [0.02, 0.04, 0.12, 0.25, 0.46, 0.89, 2, 5.86, 11.7] | AF[0,0.35] AM[0,0.35] MF[0,0.35] MM[,0.35] | N[219];A[79];H[106] | ABOVE 2%, BELOW 44% |  |  | Serum |  |
+| 1695 | s-koivspe | u/ml | u/ml | 788 | 744 | 75% | name+unit+values | 8.12 | [0.01, 0.1, 0.31, 0.87, 2.15, 4.85, 9.9, 17, 40.9] |  | N[6];A[377] |  |  |  | Serum |  |
+| 1696 | s-koivspe |  |  | 265 | 255 | 25% | name+values | 74.72 | [0.15, 0.38, 0.88, 1.35, 3.25, 6.17, 9.23, 12.8, 44.4] |  | A[24] | ABOVE 5%, BELOW 62% |  |  | Serum |  |
+| 1697 | s-kors/r | nmol/l | nmol/l | 1204 | 1030 | 81% | name+unit+values | 0 | [25, 31, 36, 42, 49, 60, 76, 106, 208] |  | N[7] |  |  |  | Serum |  |
+| 1698 | s-kors/r |  |  | 280 | 271 | 19% | name | 100 |  |  |  | BELOW 42% |  |  | Serum |  |
+| 1699 | s-korsol | nmol/l | nmol/l | 49018 | 22429 | 95% | name+unit+values | 0 | [139, 245, 308, 359, 408, 457, 513, 583, 693] | AF[150,650] AM[150,650] MF[150,650] MM[150,650] | N[14500];A[5044];L[832];LL[727];H[3751] |  | S -Kortisoli |  | Serum |  |
+| 1700 | s-korsol |  |  | 2353 | 1697 | 5% | name | 100 |  | AF[150,650] AM[150,650] MF[150,650] | N[38];A[789];L[129];LL[229];H[17] | ABOVE <1%, BELOW 53% | S -Kortisoli |  | Serum |  |
+| 1701 | s-kortisoli | nmol/l | nmol/l | 821 | 367 | 98% | name+unit+values | 0 | [189, 331, 396, 440, 487, 531, 590, 654, 778] | AF[150,650] | N[17];A[239] |  |  |  | Serum |  |
+| 1702 | s-m-komp1 | g/l | g/l | 250 | 17 | 98% | name+unit | 0 |  |  | A[250] |  |  |  | Serum |  |
+| 1703 | s-mkomp-1 | g/l | g/l | 38717 | 15913 | 99% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0.7, 2.5, 5.9, 12.3] | AF[0,0] AM[0,0] MF[0,0] | N[11199];A[6302];H[7285] |  |  |  | Serum |  |
+| 1704 | s-mkomp-1 |  |  | 565 | 431 | 1% | name | 100 |  |  | N[19] |  |  |  | Serum |  |
+| 1705 | s-mkomp-2 | g/l | g/l | 31414 | 13265 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[14617];A[666];H[1077] |  |  |  | Serum |  |
+| 1706 | s-mkomp-2 |  |  | 761 | 521 | 2% | name | 100 |  |  | N[19] |  |  |  | Serum |  |
+| 1707 | s-mkomp-3 | g/l | g/l | 29807 | 12419 | 95% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[15358];A[122];H[205] |  |  |  | Serum |  |
+| 1708 | s-mkomp-3 |  |  | 1545 | 921 | 5% | name | 100 |  |  | N[19] |  |  |  | Serum |  |
+| 1709 | s-mkomp-4 | g/l | g/l | 29682 | 12317 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[0,0] AM[0,0] MF[0,0] | N[15512] |  |  |  | Serum |  |
+| 1710 | ts-kiire |  |  | 720 | 556 | 100% | name | 100 |  |  | A[243] |  |  |  | Tissue |  |
 

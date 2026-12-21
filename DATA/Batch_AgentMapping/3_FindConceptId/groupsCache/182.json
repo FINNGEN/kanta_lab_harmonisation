@@ -1,0 +1,563 @@
+{
+  "rows": [
+    {
+      "row_id": 7849,
+      "omop_concept_id": "1761775",
+      "omop_concept_name": "Enterobacteriaceae.extended spectrum beta lactamase resistance phenotype [Identifier] in Specimen by Organism specific culture",
+      "reasoning": "Enterobacteriaceae.extended spectrum beta lactamase resistance phenotype bcs esbl in TEST_NAME and laajakirjoista beta-laktamaasia tuottava in LongName ; [Identifier] bcs qualitative result with N[713];A[57] and NEG 2% ; in Specimen bcs leading dash in -esblvi indicates unspecified specimen ; by Organism specific culture bcs vi suffix and viljely in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "1092259",
+          "reason": "Broad beta lactamase.extended spectrum without restricting to Enterobacteriaceae, but loses specimen and culture method"
+        }
+      ]
+    },
+    {
+      "row_id": 7850,
+      "omop_concept_id": "3014990",
+      "omop_concept_name": "Bacteria identified in Specimen by Sterile body fluid culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Specimen by Sterile body fluid culture bcs seulontaviljely,steriilitnestemäisetnäytteet in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016727",
+          "reason": "Bacteria identified in Body fluid by Culture places the fluid in the system axis and has higher record_count, though it omits sterile"
+        }
+      ]
+    },
+    {
+      "row_id": 7851,
+      "omop_concept_id": "46234833",
+      "omop_concept_name": "Bacteria identified in Abscess by Anaerobe+Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Abscess bcs syvänäytteestä,märkäeritteestä in TEST_NAME (deep purulent sample) ; by Anaerobe+Aerobe culture bcs viljely(1:aerobitjaanaerobit...) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024447",
+          "reason": "Bacteria identified in Specimen by Anaerobe+Aerobe culture does not narrow deep pus to Abscess"
+        },
+        {
+          "omop_concept_id": "1469525",
+          "reason": "Bacteria identified in Pus by Culture matches pus directly but omits the stated aerobe+anaerobe method"
+        }
+      ]
+    },
+    {
+      "row_id": 7852,
+      "omop_concept_id": "3014137",
+      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Wound shallow bcs pintamärkä in TEST_NAME (superficial pus) ; by Aerobe culture bcs aerobiviljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013146",
+          "reason": "Bacteria identified in Wound by Aerobe culture is less specific about superficiality and does not restrict to shallow wound"
+        },
+        {
+          "omop_concept_id": "3013867",
+          "reason": "Bacteria identified in Specimen by Aerobe culture avoids mapping pintamärkä to Wound"
+        }
+      ]
+    },
+    {
+      "row_id": 7853,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code bakteeri,viljely(ysköksestä,sisältäävärjäyksen) explicitly bundles sputum bacterial culture and stain (sisältää värjäyksen) with empty test_outcome and pos_neg_p, and the candidate list lacks a sputum bacteria culture and Gram stain panel concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7854,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code bakteeri,viljely1(anaerobi-sekäaerobiviljelysekävärjäys) explicitly bundles anaerobe and aerobe culture and stain (sekä värjäys) with empty test_outcome and pos_neg_p, and no culture and stain panel candidate is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7855,
+      "omop_concept_id": "1259619",
+      "omop_concept_name": "Campylobacter and Salmonella and Shigella and Yersinia sp identified in Stool by Organism specific culture",
+      "reasoning": "Campylobacter and Salmonella and Shigella and Yersinia sp identified bcs salmonella,shigella,yersinia,campylobacter in TEST_NAME ; in Stool bcs inferred from enteric pathogen panel (no specimen stated in TEST_NAME) ; by Organism specific culture bcs viljely1 in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "No specimen is explicitly stated in bakteeri,viljely1(salmonella,shigella,yersinia,campylobacter), though these four enteric pathogens correspond to stool culture F-BaktVi1"
+        }
+      ]
+    },
+    {
+      "row_id": 7856,
+      "omop_concept_id": "46234833",
+      "omop_concept_name": "Bacteria identified in Abscess by Anaerobe+Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Abscess bcs syvämärkänäyte in TEST_NAME (deep pus sample) ; by Anaerobe+Aerobe culture bcs viljely1...(anaerobi+aerobi) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024447",
+          "reason": "Bacteria identified in Specimen by Anaerobe+Aerobe culture avoids narrowing deep pus to Abscess"
+        }
+      ]
+    },
+    {
+      "row_id": 7857,
+      "omop_concept_id": "3013867",
+      "omop_concept_name": "Bacteria identified in Specimen by Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Specimen bcs no specimen stated in TEST_NAME ; by Aerobe culture bcs aerobiviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7858,
+      "omop_concept_id": "3014137",
+      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Wound shallow bcs pinnallinenmärkänäyte in TEST_NAME (superficial pus sample) ; by Aerobe culture bcs viljely2...(aerobi) in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013146",
+          "reason": "Bacteria identified in Wound by Aerobe culture has higher record_count without specifying shallow"
+        },
+        {
+          "omop_concept_id": "3013867",
+          "reason": "Bacteria identified in Specimen by Aerobe culture avoids assuming Wound for superficial pus"
+        }
+      ]
+    },
+    {
+      "row_id": 7859,
+      "omop_concept_id": "3009986",
+      "omop_concept_name": "Bacteria identified in Catheter tip by Culture",
+      "reasoning": "Bacteria identified bcs bakt in TEST_NAME and Bakteeri in LongName ; in Catheter tip bcs ca- prefix and suonikanyylista in LongName ; by Culture bcs vi suffix and viljely in LongName without aerobe specified",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3015778",
+          "reason": "Bacteria identified in Cannula specimen by Aerobe culture matches suonikanyyli literally but adds unstated Aerobe culture"
+        }
+      ]
+    },
+    {
+      "row_id": 7860,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code ex-bakteeri,viljely(ysköksestä,sisältäävärjäyksen) explicitly bundles sputum bacterial culture and stain (sisältää värjäyksen) with empty test_outcome and pos_neg_p, and the candidate list lacks a sputum bacteria culture and Gram stain panel concept",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7861,
+      "omop_concept_id": "3001355",
+      "omop_concept_name": "Fungus identified in Sputum by Culture",
+      "reasoning": "Fungus identified bcs sieni in TEST_NAME ; in Sputum bcs ex- prefix and yskös in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7862,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code f-bakteeri,viljelyjanukleiinihappoulosteesta bundles both stool bacterial culture and nucleic acid amplification (viljely ja nukleiinihappo), whereas candidates only offer Stool by Culture or Stool by NAA separately",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7863,
+      "omop_concept_id": "1259619",
+      "omop_concept_name": "Campylobacter and Salmonella and Shigella and Yersinia sp identified in Stool by Organism specific culture",
+      "reasoning": "Campylobacter and Salmonella and Shigella and Yersinia sp identified bcs Salmonella, Shigella, Yersinia, Campylobacter in LongName ; in Stool bcs f- prefix in TEST_NAME ; by Organism specific culture bcs baktvi1 and viljely 1 in LongName",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "42529411",
+          "reason": "Gastrointestinal pathogens panel - Stool by Culture if treated as an order panel rather than an organism-identified result"
+        }
+      ]
+    },
+    {
+      "row_id": 7864,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code f-baktvi2 tests for a specific three-organism bundle (Clostridium difficile, Staphylococcus aureus, Candida in LongName), and no candidate panel covers those three organisms without dropping two of them",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7865,
+      "omop_concept_id": "42529411",
+      "omop_concept_name": "Gastrointestinal pathogens panel - Stool by Culture",
+      "reasoning": "Gastrointestinal pathogens panel bcs seven-pathogen bundle (viljely 1 + Bacillus cereus, Clostridium perfringens, Staphylococcus aureus) in LongName ; Stool bcs f- prefix in TEST_NAME ; by Culture bcs baktvi3 and viljely 3 in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Gastrointestinal pathogens panel - Stool by Culture does not enumerate the exact seven pathogens in F-BaktVi3"
+        }
+      ]
+    },
+    {
+      "row_id": 7866,
+      "omop_concept_id": "40763091",
+      "omop_concept_name": "Bacteria identified in Peritoneal dialysis fluid by Culture",
+      "reasoning": "Bacteria identified bcs bakt in TEST_NAME and Bakteeri in LongName ; in Peritoneal dialysis fluid bcs pd- prefix and peritoneaalidialyysinesteestä in LongName ; by Culture bcs vi suffix and viljely in LongName",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7867,
+      "omop_concept_id": "3014137",
+      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Wound shallow bcs pu- prefix and pinnallisetmärkänäytteet in TEST_NAME ; by Aerobe culture bcs aerobinen in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013146",
+          "reason": "Bacteria identified in Wound by Aerobe culture without specifying shallow"
+        },
+        {
+          "omop_concept_id": "1469525",
+          "reason": "Bacteria identified in Pus by Culture matches pu- directly but omits aerobic method and superficial qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 7868,
+      "omop_concept_id": "3014137",
+      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Wound shallow bcs pu- prefix and pintamärkä in TEST_NAME ; by Aerobe culture bcs aerobiviljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013146",
+          "reason": "Bacteria identified in Wound by Aerobe culture without specifying shallow"
+        },
+        {
+          "omop_concept_id": "1469525",
+          "reason": "Bacteria identified in Pus by Culture matches pu- directly but omits aerobic method and superficial qualifier"
+        }
+      ]
+    },
+    {
+      "row_id": 7869,
+      "omop_concept_id": "46234833",
+      "omop_concept_name": "Bacteria identified in Abscess by Anaerobe+Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Abscess bcs pu- prefix and syvän in truncated TEST_NAME (deep pus) ; by Anaerobe+Aerobe culture bcs aerobitjaanaerobit in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024447",
+          "reason": "Bacteria identified in Specimen by Anaerobe+Aerobe culture avoids narrowing deep pus to Abscess"
+        }
+      ]
+    },
+    {
+      "row_id": 7870,
+      "omop_concept_id": "46234833",
+      "omop_concept_name": "Bacteria identified in Abscess by Anaerobe+Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Abscess bcs pu- prefix and viljely1 (deep pus convention) ; by Anaerobe+Aerobe culture bcs anaerobi+aerobiviljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024447",
+          "reason": "Bacteria identified in Specimen by Anaerobe+Aerobe culture does not assume Abscess since the deep qualifier is truncated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 7871,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pu-bakteeri,viljely1(anaerobi-jaaerobiviljelysekävärjäys) explicitly bundles anaerobe and aerobe culture and stain (sekä värjäys) with empty test_outcome and pos_neg_p, and no culture and stain panel candidate is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7872,
+      "omop_concept_id": "1469525",
+      "omop_concept_name": "Bacteria identified in Pus by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Pus bcs pu- prefix in TEST_NAME ; by Culture bcs viljely1 in TEST_NAME without aerobe or anaerobe stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002619",
+          "reason": "Bacteria identified in Specimen by Culture reflects the broad parenthetical list punk,kudos,ymsyvät (puncture, tissue, etc. deep)"
+        },
+        {
+          "omop_concept_id": "3043814",
+          "reason": "Bacteria identified in Wound deep by Culture captures syvät (deep) but narrows to wound"
+        }
+      ]
+    },
+    {
+      "row_id": 7873,
+      "omop_concept_id": "1469525",
+      "omop_concept_name": "Bacteria identified in Pus by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Pus bcs pu- prefix in TEST_NAME ; by Culture bcs viljely1 in TEST_NAME without aerobe or anaerobe stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3002619",
+          "reason": "Bacteria identified in Specimen by Culture reflects punktio-,kudos-,syvänäyt (puncture, tissue, deep sample)"
+        },
+        {
+          "omop_concept_id": "3043814",
+          "reason": "Bacteria identified in Wound deep by Culture captures syvänäyt (deep sample) but narrows to wound"
+        }
+      ]
+    },
+    {
+      "row_id": 7874,
+      "omop_concept_id": "46234833",
+      "omop_concept_name": "Bacteria identified in Abscess by Anaerobe+Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Abscess bcs pu- prefix and syvämärkä in TEST_NAME (deep pus) ; by Anaerobe+Aerobe culture bcs anaerobi+aerobi in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024447",
+          "reason": "Bacteria identified in Specimen by Anaerobe+Aerobe culture avoids narrowing deep pus to Abscess"
+        }
+      ]
+    },
+    {
+      "row_id": 7875,
+      "omop_concept_id": "3014137",
+      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Wound shallow bcs pu- prefix and pintamärästä in TEST_NAME (superficial pus) ; by Aerobe culture bcs aerobit in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013146",
+          "reason": "Bacteria identified in Wound by Aerobe culture without specifying shallow"
+        },
+        {
+          "omop_concept_id": "3013867",
+          "reason": "Bacteria identified in Specimen by Aerobe culture avoids mapping pintamärä to Wound"
+        }
+      ]
+    },
+    {
+      "row_id": 7876,
+      "omop_concept_id": "3013146",
+      "omop_concept_name": "Bacteria identified in Wound by Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Wound bcs pu- prefix in TEST_NAME (no Pus by Aerobe culture candidate available) ; by Aerobe culture bcs aerobiviljely in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013867",
+          "reason": "Bacteria identified in Specimen by Aerobe culture preserves aerobe culture without assuming Wound"
+        },
+        {
+          "omop_concept_id": "1469525",
+          "reason": "Bacteria identified in Pus by Culture preserves Pus specimen but drops the stated Aerobe method"
+        }
+      ]
+    },
+    {
+      "row_id": 7877,
+      "omop_concept_id": "3014137",
+      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Wound shallow bcs pu- prefix and pintamärkä in TEST_NAME (superficial pus) ; by Aerobe culture bcs aerobiviljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013146",
+          "reason": "Bacteria identified in Wound by Aerobe culture without specifying shallow"
+        },
+        {
+          "omop_concept_id": "3013867",
+          "reason": "Bacteria identified in Specimen by Aerobe culture avoids mapping pintamärkä to Wound"
+        }
+      ]
+    },
+    {
+      "row_id": 7878,
+      "omop_concept_id": "3003714",
+      "omop_concept_name": "Bacteria identified in Wound by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Wound bcs pu- prefix and pintamärkä,iho,ym in TEST_NAME (superficial pus, skin, etc.) ; by Culture bcs viljely2 in TEST_NAME without aerobe stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014137",
+          "reason": "Bacteria identified in Wound shallow by Aerobe culture captures pintamärkä (shallow) but adds Aerobe not explicitly written in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "1469525",
+          "reason": "Bacteria identified in Pus by Culture matches pu- directly without assuming Wound"
+        }
+      ]
+    },
+    {
+      "row_id": 7879,
+      "omop_concept_id": "3003714",
+      "omop_concept_name": "Bacteria identified in Wound by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Wound bcs pu- prefix and pintamärkä,ihoyms. in TEST_NAME ; by Culture bcs viljely2 in TEST_NAME without aerobe stated",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3014137",
+          "reason": "Bacteria identified in Wound shallow by Aerobe culture captures pintamärkä (shallow) but adds Aerobe not explicitly written in TEST_NAME"
+        },
+        {
+          "omop_concept_id": "1469525",
+          "reason": "Bacteria identified in Pus by Culture matches pu- directly without assuming Wound"
+        }
+      ]
+    },
+    {
+      "row_id": 7880,
+      "omop_concept_id": "3014137",
+      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Wound shallow bcs pu- prefix and pintamärkä in TEST_NAME ; by Aerobe culture bcs aerobiviljely in TEST_NAME",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013146",
+          "reason": "Bacteria identified in Wound by Aerobe culture without specifying shallow"
+        }
+      ]
+    },
+    {
+      "row_id": 7881,
+      "omop_concept_id": "46234833",
+      "omop_concept_name": "Bacteria identified in Abscess by Anaerobe+Aerobe culture",
+      "reasoning": "Bacteria identified bcs Bakt in TEST_NAME and Bakteeri in LongName ; in Abscess bcs pu- prefix and syvämärkä in LongName (deep pus) ; by Anaerobe+Aerobe culture bcs anaerobi + aerobiviljely in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3024447",
+          "reason": "Bacteria identified in Specimen by Anaerobe+Aerobe culture avoids narrowing deep pus to Abscess"
+        },
+        {
+          "omop_concept_id": "1469525",
+          "reason": "Bacteria identified in Pus by Culture matches pu- directly but omits anaerobe+aerobe method"
+        }
+      ]
+    },
+    {
+      "row_id": 7882,
+      "omop_concept_id": "3014137",
+      "omop_concept_name": "Bacteria identified in Wound shallow by Aerobe culture",
+      "reasoning": "Bacteria identified bcs Bakt in TEST_NAME and Bakteeri in LongName ; in Wound shallow bcs pu- prefix and pintamärkä in LongName (superficial pus) ; by Aerobe culture bcs aerobiviljely in LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3013146",
+          "reason": "Bacteria identified in Wound by Aerobe culture has higher record_count without specifying shallow"
+        }
+      ]
+    },
+    {
+      "row_id": 7883,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code pu-sieni,viljely(syväsieniviljely,sisältäävärjäyksen) explicitly bundles fungus culture and stain (sisältää värjäyksen) with empty test_outcome and pos_neg_p, and no fungus culture and stain panel candidate is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7884,
+      "omop_concept_id": "3000494",
+      "omop_concept_name": "Fungus identified in Specimen by Culture",
+      "reasoning": "Fungus identified bcs sieni in TEST_NAME ; in Specimen bcs syvänäyte (deep sample) does not specify a single anatomical site ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7885,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code sieni,viljely(syväsieniviljely,sisältääväräjyksen) explicitly bundles deep fungus culture and stain (sisältää väräjyksen) with empty test_outcome and pos_neg_p, and no fungus culture and stain panel candidate is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7886,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code sieni,viljelyjanatiivi explicitly bundles fungus culture and direct microscopy/KOH preparation (viljely ja natiivi), and candidates only offer culture or KOH preparation separately without a combined panel",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7887,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code sienvi,viljely(pintasieniviljely,sisältäävärjäyksen) explicitly bundles superficial fungus culture and stain (sisältää värjäyksen) with empty test_outcome and pos_neg_p, and no fungus culture and stain panel candidate is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7888,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus identified bcs sieni in TEST_NAME ; in Skin bcs sk- prefix in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7889,
+      "omop_concept_id": "3002951",
+      "omop_concept_name": "Fungus identified in Skin by Culture",
+      "reasoning": "Fungus identified bcs sieni in TEST_NAME ; in Skin bcs sk- prefix in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7890,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The code sk-sieni,viljely(pintasieniviljely,sisältäävärjäyksen) explicitly bundles skin fungus culture and stain (sisältää värjäyksen) with empty test_outcome and pos_neg_p, and no fungus culture and stain panel candidate is present",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 7891,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs u- prefix in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7892,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs u- prefix in TEST_NAME ; by Culture bcs viljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7893,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs u- prefix and virtsanäytteen in TEST_NAME ; by Culture bcs jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7894,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakteeri in TEST_NAME ; in Urine bcs u- prefix in TEST_NAME ; by Culture bcs viljely and jatkoviljely in TEST_NAME",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 7895,
+      "omop_concept_id": "3026008",
+      "omop_concept_name": "Bacteria identified in Urine by Culture",
+      "reasoning": "Bacteria identified bcs bakt in TEST_NAME and Bakteeri in analyte_meaning ; in Urine bcs u- prefix in TEST_NAME ; by Culture bcs vi suffix in TEST_NAME",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "The qualifier 2 in u-baktvi2 is not in the national code table and could denote a specific subset or aerobic culture variant not available for Urine in the candidate list"
+        }
+      ]
+    }
+  ],
+  "reflection": "### Group 182 Reflection\n\n- **Mapped rows (35/47):** Single-modality bacterial and fungal cultures mapped cleanly where the specimen and culture type matched LOINC concepts, including `Pd-BaktVi` (`40763091`), `Ca-BaktVi` (`3009986`), `F-BaktVi1` (`1259619`), `Ex-Sieni` (`3001355`), `Sk-Sieni` (`3002951`), and the `U-Bakt` urine culture variants (`3026008`).\n- **Unmapped rows and candidate gaps (12/47):**\n  - Eight rows explicitly state `sisältää värjäyksen` / `sekä värjäys` ("
+}

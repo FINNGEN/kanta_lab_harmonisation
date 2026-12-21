@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,70 +158,24 @@ Here is group 102 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4567 | -candidaalbicansnho |  |  | 706 | 628 | 100% | name | 100 |  |  | N[70] | NEG 97% |  |  |  |  |
-| 4568 | -candidaparapsilosisnho |  |  | 504 | 459 | 100% | name | 100 |  |  | N[32] |  |  |  |  |  |
-| 4569 | -cv19ag0 |  |  | 3846 | 3279 | 100% | name | 100 |  |  | N[6];POS[462];NEG[3361] | NEG 88% | Panbio COVID-19 Ag Rapid Test, Abbott Rapid Diagnostics |  |  |  |
-| 4570 | -cv19ag1 |  |  | 504 | 433 | 100% | name | 100 |  |  |  | POS 1%, NEG 99% | Flowflex SARS-CoV-2 Antigen rapid test, ACON Laboratories, Inc |  |  |  |
-| 4571 | -cv19ag4 |  |  | 20911 | 11884 | 100% | name | 100 |  |  | N[65];A[14];POS[9];NEG[9] | POS 18%, NEG 81% | STANDARD Q COVID-19 Ag, SD BIONSENSOR Inc |  |  |  |
-| 4572 | -cv19ag5 |  |  | 15536 | 9267 | 100% | name | 100 |  |  | N[753];A[241] | POS 12%, NEG 87% | SARS-CoV-2 Antigen Rapid Test, Roche (SD BIOSENSOR) |  |  |  |
-| 4573 | -nannizziagypseanho |  |  | 505 | 460 | 100% | name | 100 |  |  | N[33] |  |  |  |  |  |
-| 4574 | -pan-dermatofyyttinho |  |  | 513 | 459 | 100% | name | 100 |  |  | N[34] | POS 4%, NEG 48% |  |  |  |  |
-| 4575 | bakteeriulosteviljelyjanho |  |  | 856 | 812 | 100% | name | 100 |  |  | N[372];A[163] | NEG 60% |  |  |  |  |
-| 4576 | baktlm |  |  | 897 | 357 | 100% | name | 100 |  |  |  |  |  | -Bakteeri, aerobinen lajimääritys |  |  |
-| 4577 | biopankkinäyte,veri,helsinginbiobankki |  |  | 700 | 692 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4578 | f-bakt.viljelyjanho |  |  | 587 | 564 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Feces |  |
-| 4579 | f-campylobacterspp.(jejuni&coli)nukl.haponos |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 96% |  |  | Feces |  |
-| 4580 | f-salmonellaspp.nukl.haponos |  |  | 607 | 473 | 100% | name | 100 |  |  |  | NEG 97% |  |  | Feces |  |
-| 4581 | fp-parathormoni | ng/l | ng/l | 4358 | 2110 | 74% | name+unit+values | 0 | [40.1, 54, 66, 78, 94, 113, 140, 191, 314] | AF[18,80] AM[18,80] MM[18,80] | N[378];A[2468];H[307] |  |  |  | Fasting plasma |  |
-| 4582 | fp-parathormoni | pmol/l | pmol/l | 1214 | 525 | 21% | name+unit+values | 0 | [4.1, 5.5, 7.2, 8.8, 11, 14.4, 18.4, 24.2, 42.2] | AF[1.6,6.9] AM[1.6,6.9] | N[8];A[878] |  |  |  | Fasting plasma |  |
-| 4583 | fp-parathormoni,intakti | ng/l | ng/l | 718 | 529 | 65% | name+unit+values | 0 | [41, 53, 65, 77, 87, 101, 116, 138, 193] |  | A[418] |  |  |  | Fasting plasma |  |
-| 4584 | fp-pth | ng/l | ng/l | 143203 | 34759 | 79% | name+unit+values | 0 | [32, 48, 64, 80, 100, 128, 169, 239, 390] | AF[15,70] AM[15,70] MF[18,80] MM[18,80] | N[17267];A[61404];L[1304];H[34211];HH[50] |  | fP-Parathormoni |  | Fasting plasma |  |
-| 4585 | fp-pth | pmol/l | pmol/l | 33183 | 9376 | 18% | name+unit+values | 0.24 | [3.7, 5, 6.5, 8.2, 10.5, 13.6, 18.6, 27.1, 44] | AF[1.6,6.9] AM[1.6,6.9] MF[1.6,6.9] MM[1.6,6.9] | N[1714];A[16851];L[135];H[5364] |  | fP-Parathormoni |  | Fasting plasma |  |
-| 4586 | fp-pth |  |  | 4086 | 2302 | 2% | name | 100 |  | AF[18,80] AM[18,80] MF[18,80] MM[18,80] | N[95];A[1316];L[469] | BELOW 28% | fP-Parathormoni |  | Fasting plasma |  |
-| 4587 | fs-gh | ug/l | ug/l | 4555 | 1662 | 85% | name+unit+values | 1.45 | [0.1, 0.19, 0.32, 0.51, 0.76, 1.17, 1.75, 2.86, 5.01] | AF[0.13,9.9] AM[0.05,2.5] | N[721];A[235];L[12];H[46] |  | fS-Kasvuhormoni |  | Fasting serum |  |
-| 4588 | fs-gh |  |  | 536 | 421 | 10% | name+values | 84.33 | [0.12, 0.19, 0.32, 0.48, 0.72, 1.06, 1.85, 3.1, 5.2] | AF[0,8] AM[0,3] | N[53];A[90];L[11] | BELOW 73% | fS-Kasvuhormoni |  | Fasting serum |  |
-| 4589 | fs-pth | ng/l | ng/l | 1065 | 588 | 69% | name+unit+values | 0 | [30, 42, 54, 65, 88, 116, 157, 232, 408] | AF[15,65] AM[15,65] | N[13];A[595];H[43] |  | fS-Parathormoni |  | Fasting serum |  |
-| 4590 | fs-sappih | umol/l | umol/l | 5440 | 3291 | 88% | name+unit+values | 0.04 | [1.7, 2, 2.6, 3, 4, 5, 6, 8, 13] | AF[,6] AM[,6] | N[320];A[1175];H[368] |  |  | Sappihapot | Fasting serum |  |
-| 4591 | fs-sappih |  |  | 716 | 550 | 12% | name | 100 |  | AF[,6] | N[9];A[53] | BELOW 58% |  | Sappihapot | Fasting serum |  |
-| 4592 | ilmajohtotarv.luujohto |  |  | 1009 | 970 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 4593 | mm-hygvi |  |  | 732 | 110 | 100% | name | 100 |  |  | A[130] |  | Mm-Hygienianäyte, viljely (äidinmaito) |  | Maternal milk |  |
-| 4594 | p-aminoh |  |  | 534 | 197 | 97% | name | 100 |  |  | N[70] |  | P -Aminohapot |  | Plasma |  |
-| 4595 | p-follikkeliastimuloivahormoni | u/l | u/l | 671 | 574 | 100% | name+unit+values | 0 | [2.9, 4.4, 5.5, 7, 9, 13.9, 29.2, 51.7, 70.9] |  | N[215] |  |  |  | Plasma |  |
-| 4596 | p-fsh | u/l | u/l | 10687 | 7906 | 98% | name+unit+values | 0 | [3.4, 4.8, 5.9, 7.1, 9.1, 14.3, 28.7, 50, 73] | AF[26,135] AM[1.5,12.4] | N[912];A[878] |  | P -Follikkelia stimuloiva hormoni |  | Plasma |  |
-| 4597 | p-lh | u/l | u/l | 4926 | 3708 | 81% | name+unit+values | 0 | [2.7, 4, 5, 6, 7.2, 8.7, 11.1, 17, 31] | AF[7.7,59] AM[1.7,8.6] | N[418];A[734];L[15];H[54] |  | P -Luteinisoiva hormoni |  | Plasma |  |
-| 4598 | p-lh |  |  | 1128 | 918 | 19% | name+values | 19.15 | [2.8, 4, 5, 6, 7.1, 8.8, 11, 16, 27] | AF[7.7,59] AM[1.7,8.6] | N[25];A[315];L[10];H[8] | BELOW 15% | P -Luteinisoiva hormoni |  | Plasma |  |
-| 4599 | p-mypa | mg/l | mg/l | 1749 | 385 | 88% | name+unit+values | 0.06 | [0.63, 1, 1.34, 1.71, 2.14, 2.67, 3.41, 4.42, 6.29] |  | N[402];A[12] |  | P -Mykofenolihappo |  | Plasma |  |
-| 4600 | p-omagluk,,potilasmittaringlukoosi |  |  | 1376 | 808 | 100% | name | 100 |  |  | N[777] |  |  |  | Plasma |  |
-| 4601 | p-pthrp |  |  | 788 | 720 | 86% | name | 97.46 |  | AF[0,1.3] AM[,1.3] | N[109];A[8] | BELOW 90% | P -Parathormonin kaltainen peptidi |  | Plasma |  |
-| 4602 | plasmankalium(k) | mmol/l | mmol/l | 3107 | 849 | 99% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.3, 4.5] | AF[3.3,4.9] AM[3.3,4.9] | N[2810];L[180];H[90] |  |  |  |  |  |
-| 4603 | plasmankreatiniini(k) | umol/l | umol/l | 3139 | 848 | 100% | name+unit+values | 0 | [47, 55, 61, 68, 76, 85, 97, 116, 152] | AF[50,90] AM[60,100] | N[1602];H[980] |  |  |  |  |  |
-| 4604 | plasmannatrium(k) | mmol/l | mmol/l | 3126 | 849 | 100% | name+unit+values | 0 | [131, 135, 136, 138, 139, 139, 140, 142, 143] | AF[137,145] AM[137,145] | N[1925];L[1123] |  |  |  |  |  |
-| 4605 | potilasmittaringlukoosi,ihopisto | mmol/l | mmol/l | 807 | 517 | 52% | name+unit+values | 0 | [5.9, 6.3, 6.8, 7.2, 7.5, 7.8, 8.3, 8.8, 9.7] |  | N[443] |  |  |  |  |  |
-| 4606 | potilasmittaringlukoosi,ihopisto |  |  | 739 | 572 | 48% | name | 100 |  |  | N[309] |  |  |  |  |  |
-| 4607 | potilasmittaringlukoosi,sensori |  |  | 654 | 528 | 70% | name | 100 |  |  | N[276] |  |  |  |  |  |
-| 4608 | s-amh | ug/l | ug/l | 10355 | 7851 | 87% | name+unit+values | 0.4 | [0.42, 0.86, 1.3, 1.75, 2.23, 2.86, 3.62, 4.73, 7.06] | AF[0.58,8.1] | N[3443];A[424];L[224];H[251] |  | S -Anti-Muller hormoni |  | Serum |  |
-| 4609 | s-amh |  |  | 1490 | 893 | 13% | name+values | 93.56 | [0.71, 1.1, 1.6, 2.1, 2.7, 3.46, 4.28, 5.21, 6.65] | AF[0.1,7.5] | N[320];A[108];L[95] | BELOW 83% | S -Anti-Muller hormoni |  | Serum |  |
-| 4610 | s-follikkeliastimuloivahormoni | iu/l | iu/l | 659 | 573 | 81% | name+unit+values | 0 | [3.3, 4.7, 5.9, 7.5, 10.7, 18.7, 33.4, 54.3, 76] |  | N[8];A[23] |  |  |  | Serum |  |
-| 4611 | s-fsh | iu/l | iu/l | 22329 | 16326 | 57% | name+unit+values | 0 | [3.2, 4.6, 5.9, 7.3, 9.5, 15, 29.1, 49, 71.2] | AF[0.2,8] AM[1,12] MF[0.2,8] | N[5419];A[513];L[54];H[608] |  | S -Follikkelia stimuloiva hormoni |  | Serum |  |
-| 4612 | s-fsh | u/l | u/l | 15568 | 12032 | 40% | name+unit+values | 0.57 | [3.4, 4.9, 6.1, 7.3, 9.1, 13, 25, 46.9, 72.1] | AM[1.5,12.4] | N[1796];A[261];L[43];H[107] |  | S -Follikkelia stimuloiva hormoni |  | Serum |  |
-| 4613 | s-fsh |  |  | 1279 | 1052 | 3% | name | 100 |  | AM[1,12] | N[84];A[53];L[201] | BELOW 53% | S -Follikkelia stimuloiva hormoni |  | Serum |  |
-| 4614 | s-kilpirauhashormonit |  |  | 1727 | 1255 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 4615 | s-lh | iu/l | iu/l | 9111 | 6481 | 47% | name+unit+values | 0 | [1.4, 2.23, 2.9, 3.65, 4.4, 5.4, 6.9, 10, 19.8] | AF[0.5,9] AM[0.6,12.1] | N[3103];A[388];L[295];H[341] |  | S -Luteinisoiva hormoni |  | Serum |  |
-| 4616 | s-lh | u/l | u/l | 7843 | 5840 | 41% | name+unit+values | 1.71 | [2.1, 3.2, 4, 4.8, 5.7, 6.8, 8.3, 11.2, 20.4] | AM[1.5,9] | N[712];A[274];L[49];H[153] |  | S -Luteinisoiva hormoni |  | Serum |  |
-| 4617 | s-lh |  |  | 2285 | 1717 | 12% | name+values | 68.49 | [1.9, 3, 3.9, 4.9, 6, 7.7, 9.8, 15.1, 24.1] | AM[0.6,12.1] | N[184];A[295];L[463];H[17] | BELOW 55% | S -Luteinisoiva hormoni |  | Serum |  |
-| 4618 | s-paras | umol/l | umol/l | 2942 | 1337 | 52% | name+unit+values | 2.82 | [16, 28, 44, 66, 102, 159, 269, 485, 858] | AF[65,165] AM[65,165] | N[552];A[344];L[11];H[22] |  | S -Parasetamoli |  | Serum |  |
-| 4619 | s-paras |  |  | 2723 | 1786 | 48% | name | 99.3 |  |  | N[342];A[363];L[71] | BELOW 96% | S -Parasetamoli |  | Serum |  |
-| 4620 | s-salmab |  |  | 1703 | 1555 | 99% | name | 97.53 |  |  | N[364] | POS 2%, NEG 17%, BELOW <1% | S -Salmonella, vasta-aineet |  | Serum |  |
-| 4621 | s-sappih | umol/l | umol/l | 11054 | 4472 | 90% | name+unit+values | 0.3 | [2, 3, 3.3, 4.1, 5.6, 7, 10, 15.4, 30] | AF[0,6] AM[0,6] MF[,6] MM[,6] | N[2249];A[3131];H[1681] |  | S -Sappihapot |  | Serum |  |
-| 4622 | s-sappih |  |  | 1168 | 902 | 10% | name | 100 |  | AF[0,6] AM[0,6] MF[,6] MM[,6] | N[184] | ABOVE <1%, BELOW 73% | S -Sappihapot |  | Serum |  |
-| 4623 | s-tr1horm |  |  | 10502 | 6190 | 100% | name | 100 |  |  | N[54] |  |  |  | Serum |  |
-| 4624 | salmonellaakteerinho |  |  | 578 | 556 | 100% | name | 100 |  |  | A[9] | NEG 97% |  |  |  |  |
-| 4625 | salmonellaspp. |  |  | 1279 | 1026 | 100% | name | 100 |  |  | N[416] | NEG 99% |  |  |  |  |
-| 4626 | u-bakteeri,partikkelilask.jatko |  |  | 7613 | 2522 | 100% | name | 100 |  |  | A[2861] |  |  |  | Urine |  |
-| 4627 | u-baktlm |  |  | 1437 | 559 | 100% | name | 100 |  |  |  |  |  | -Bakteeri, aerobinen lajimääritys | Urine |  |
-| 4628 | u-ominaispaino |  |  | 50834 | 22254 | 100% | name+values | 82.85 | [1.01, 1.01, 1.015, 1.015, 1.015, 1.02, 1.02, 1.025, 1.025] |  | N[10388] | ABOVE 2%, BELOW <1% |  |  | Urine |  |
-| 4629 | u-ominp-h |  |  | 13503 | 5153 | 100% | name+values | 3.5 | [1.005, 1.007, 1.01, 1.012, 1.015, 1.017, 1.02, 1.022, 1.026] |  | N[3961] | ABOVE <1%, BELOW <1% |  |  | Urine |  |
-| 4630 | u-paras-o |  |  | 629 | 242 | 100% | name | 100 |  |  |  | POS 8%, NEG 72% | U -Parasetamoli (kval) |  | Urine | Qualitative test (also semi-quantitative) |
-| 4631 | wbc-largecellcount | e9/l | e9/l | 737 | 41 | 100% | name+unit | 0 |  |  | A[42] |  |  |  |  |  |
-| 4632 | wbc-middlecellratio | % | % | 737 | 41 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 4622 | -niskaturvotus | mm | mm | 824 | 801 | 89% | name+unit+values | 0 | [0.9, 1.04, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.9] |  | N[9] |  |  |  |  |  |
+| 4623 | -niskaturvotus |  |  | 102 | 102 | 11% | name | 48.04 |  |  |  |  |  |  |  |  |
+| 4624 | -nitrofurantoiini |  |  | 133 | 75 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4625 | nitr |  |  | 107 | 68 | 100% | name | 100 |  |  | N[97];A[10] | NEG 90% |  |  |  |  |
+| 4626 | nitr-o |  |  | 8367 | 2075 | 100% | name | 100 |  |  | A[758] | POS 9%, NEG 91% |  | Nitriitti (kval) |  | Qualitative test (also semi-quantitative) |
+| 4627 | nitrf |  |  | 204 | 117 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4628 | nitrofur |  |  | 710 | 357 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 4629 | nitrofuran |  |  | 931 | 326 | 100% | name | 100 |  |  | N[931] |  |  |  |  |  |
+| 4630 | s-niskaturvotus,2.-sikiö |  |  | 115 | 115 | 100% | name | 88.7 |  |  |  |  |  |  | Serum |  |
+| 4631 | u-nitr |  |  | 3972 | 1796 | 100% | name+values | 94.81 | [0, 0, 0, 0, 0, 0, 0, 0, 0] | AF[,0] AM[,0] |  | POS 12%, NEG 80% |  |  | Urine |  |
+| 4632 | u-nitr-0 |  |  | 2005 | 580 | 100% | name+values | 92.17 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[1963] | POS 7%, NEG 7% |  |  | Urine |  |
+| 4633 | u-nitr-de |  |  | 152 | 150 | 100% | name+values | 0 | [1009, 1019, 1030, 1038, 1049, 1058, 1066, 1087, 1127] |  |  |  |  |  | Urine |  |
+| 4634 | u-nitr-hy |  |  | 2684 | 1390 | 100% | name | 100 |  |  | A[361] | NEG 86% |  |  | Urine |  |
+| 4635 | u-nitr-o. |  |  | 25293 | 11288 | 100% | name | 99.96 |  |  | N[6513] | POS 12%, NEG 87% |  |  | Urine |  |
+| 4636 | u-nitr-ov |  |  | 814 | 551 | 100% | name | 100 |  |  |  | POS 19%, NEG 81% |  |  | Urine |  |
+| 4637 | u-nitr-pi |  |  | 419 | 271 | 100% | name | 100 |  |  |  | NEG 90% |  |  | Urine |  |
+| 4638 | u-nitr-pika |  |  | 246 | 185 | 100% | name | 100 |  |  |  | POS 10%, NEG 87% |  |  | Urine |  |
+| 4639 | u-nitri-o |  |  | 3787 | 1286 | 100% | name | 100 |  |  | A[292] | NEG 91% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 4640 | u-nitro-0 |  |  | 992 | 423 | 100% | name | 100 |  |  | A[72] | POS 7%, NEG 93% |  |  | Urine |  |
+| 4641 | u-nitur |  |  | 3781 | 2081 | 100% | name | 100 |  |  |  | POS 12%, NEG 61% |  |  | Urine |  |
 

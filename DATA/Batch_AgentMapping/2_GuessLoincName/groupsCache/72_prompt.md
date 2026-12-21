@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,23 +158,58 @@ Here is group 72 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3391 | kudostransglutaminaasi,iga-vasta-aineet | u/ml | u/ml | 847 | 763 | 95% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1, 1.6] |  | A[21] |  |  |  |  |  |
-| 3392 | kudostransglutaminaasi,igavasta-aineet,seerumista |  |  | 692 | 661 | 76% | name | 100 |  |  |  |  |  |  |  |  |
-| 3393 | s-kudostransglutaminaasi,iga-vasta-aineetosatutk. |  |  | 552 | 524 | 100% | name | 100 |  |  |  |  |  |  | Serum |  |
-| 3394 | s-kudostransglutaminaasi,igavasta-aineet | u/ml | u/ml | 3036 | 2851 | 37% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.6, 0.8, 1, 1.5] | AF[0,7] AM[0,7] MM[0,7] | N[412];A[122];H[13] |  |  |  | Serum |  |
-| 3395 | s-kudostransglutaminaasi,igavasta-aineet |  |  | 5242 | 4982 | 63% | name | 99.81 |  | AF[,7] AM[,7] MF[,7] MM[,7] | N[1035];A[28] | ABOVE <1%, BELOW 90% |  |  | Serum |  |
-| 3396 | s-kudostransglutaminaasi,iggvasta-aineet |  |  | 3382 | 3238 | 100% | name | 100 |  | AF[,7] AM[,7] | N[40] | BELOW 4% |  |  | Serum |  |
-| 3397 | s-sjögreninsyndroma,a(ro)-vasta-aineet |  |  | 588 | 525 | 95% | name | 100 |  |  | N[66];A[24] | ABOVE 2%, BELOW 21% |  |  | Serum |  |
-| 3398 | s-sjögreninsyndroma,a(ro52)-vasta-aineet |  |  | 1404 | 1278 | 94% | name | 100 |  |  | N[508];A[44] | ABOVE 3%, BELOW 16% |  |  | Serum |  |
-| 3399 | s-sjögreninsyndroma,a(ro60)-vasta-aineet |  |  | 1411 | 1282 | 97% | name | 100 |  |  | N[531];A[49] | ABOVE 3%, BELOW 18% |  |  | Serum |  |
-| 3400 | s-sjögreninsyndroma,b(la)-vasta-aineet |  |  | 644 | 573 | 97% | name | 100 |  |  | N[100] | BELOW 22% |  |  | Serum |  |
-| 3401 | s-ssaab | u/ml | u/ml | 1501 | 988 | 11% | name+unit+values | 0 | [0.6, 3, 11, 17, 27, 43, 65, 99, 149] | AF[,7] AM[,7] | N[28];A[797];H[349] |  | S -Sjögrenin syndroma, A (Ro)-vasta-aineet |  | Serum |  |
-| 3402 | s-ssaab |  |  | 12329 | 10216 | 89% | name+values | 97.43 | [0.4, 0.6, 0.9, 1.6, 3.2, 6.9, 13, 35, 105] | AF[,7] AM[,7] MF[,7] MM[,7] | N[3308];A[975];H[283] | NEG <1%, ABOVE 10%, BELOW 44% | S -Sjögrenin syndroma, A (Ro)-vasta-aineet |  | Serum |  |
-| 3403 | s-ssbab | u/ml | u/ml | 1203 | 786 | 6% | name+unit+values | 0 | [0.5, 1, 2, 5, 10, 19, 39, 80, 150] | AF[,7] AM[,7] | N[79];A[506];H[160] |  | S -Sjögrenin syndroma, B (La)-vasta-aineet |  | Serum |  |
-| 3404 | s-ssbab |  |  | 17824 | 14174 | 94% | name+values | 98.26 | [0.4, 0.6, 1, 1.1, 1.7, 2.5, 4.1, 10, 71] | AF[,7] AM[,7] MF[,7] MM[,7] | N[4225];A[287];H[36] | NEG <1%, ABOVE 2%, BELOW 47% | S -Sjögrenin syndroma, B (La)-vasta-aineet |  | Serum |  |
-| 3405 | s-transglutaminaasivasta-aineet |  |  | 813 | 792 | 98% | name | 100 |  | AF[,7] AM[,7] |  |  |  |  | Serum |  |
-| 3406 | s-ttgaba | eliau/ml | eliau/ml | 2716 | 2583 | 2% | name+unit+values | 0 | [0.6, 0.6, 0.7, 0.7, 0.8, 0.9, 1.1, 1.3, 2.1] | AF[,7] AM[,7] | N[12];H[111] |  | S -Kudostransglutaminaasi, IgA-vasta-aineet |  | Serum |  |
-| 3407 | s-ttgaba | u/ml | u/ml | 49126 | 37683 | 32% | name+unit+values | 0.02 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.1, 1.9] | AF[0,7] AM[0,7] MF[0,7] MM[0,7] | N[13029];A[1734];H[917] |  | S -Kudostransglutaminaasi, IgA-vasta-aineet |  | Serum |  |
-| 3408 | s-ttgaba |  |  | 101695 | 79020 | 66% | name | 100 |  | AF[,7] AM[,7] MF[,7] MM[,7] | N[31607];A[325];H[97] | ABOVE <1%, BELOW 96% | S -Kudostransglutaminaasi, IgA-vasta-aineet |  | Serum |  |
-| 3409 | s-ttgabg |  |  | 27615 | 24306 | 99% | name+values | 99.48 | [0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.6, 3.8] | AF[0,7] AM[0,7] MF[0,10] MM[0,10] | N[10899];A[14] | BELOW 10% | S -Kudostransglutaminaasi, IgG-vasta-aineet |  | Serum |  |
+| 3206 | -metpnag |  |  | 370 | 356 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3207 | ab-hetiogl |  |  | 3335 | 1276 | 100% | name | 100 |  |  | N[15] |  |  |  | Arterial blood |  |
+| 3208 | ab-veka+el |  |  | 425 | 189 | 100% | name | 100 |  |  |  |  |  |  | Arterial blood |  |
+| 3209 | amfetam |  |  | 115 | 25 | 100% | name | 100 |  |  |  | POS 20%, NEG 58% |  |  |  |  |
+| 3210 | b-meca/cjamrej |  |  | 323 | 275 | 100% | name | 100 |  |  |  |  |  |  | Blood |  |
+| 3211 | b-rethe | pg | pg | 3994 | 1501 | 95% | name+unit+values | 0 | [26, 29, 31, 32, 33, 34, 35, 36, 37] | AF[28,35] AM[28,35] | N[162];A[1401] |  |  |  | Blood |  |
+| 3212 | b-rethe |  |  | 228 | 176 | 5% | name+values | 35.96 | [24, 27, 28, 30, 32, 35, 36, 36, 38] | AF[28,35] AM[28,35] | N[16];A[106] |  |  |  | Blood |  |
+| 3213 | cb-heta+el |  |  | 277 | 131 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 3214 | cb-hetaypk |  |  | 429 | 298 | 100% | name | 100 |  |  |  |  |  |  | Capillary blood |  |
+| 3215 | cb-hetiong |  |  | 1030 | 398 | 100% | name | 100 |  |  | N[603] |  |  |  | Capillary blood |  |
+| 3216 | e-rethe | pg | pg | 12794 | 6012 | 98% | name+unit+values | 0.53 | [28, 30, 32, 33, 34, 35, 35, 36, 38] | AF[32,39] AM[32,39] MF[32,39] MM[32,39] | N[1091];A[2490];L[1202];H[118] |  |  |  | Erythrocyte |  |
+| 3217 | e-rethe |  |  | 275 | 199 | 2% | name | 90.55 |  | AF[32,39] AM[32,39] | A[29] |  |  |  | Erythrocyte |  |
+| 3218 | fs-metabol |  |  | 9480 | 6841 | 100% | name | 100 |  |  |  |  |  |  | Fasting serum |  |
+| 3219 | l-meta | % | % | 6157 | 1882 | 86% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 2, 2.5, 4] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[127];A[2340];H[622] |  |  |  | Leukocyte |  |
+| 3220 | l-meta |  |  | 962 | 498 | 14% | name+values | 51.46 | [0, 0, 0, 0, 1, 1, 2, 3, 5] |  | N[611];A[207] |  |  |  | Leukocyte |  |
+| 3221 | l-meta-m | % | % | 2522 | 908 | 78% | name+unit+values | 0 | [0, 0, 0, 1, 1, 1, 2, 2.5, 4] | AF[,0] AM[,0] MF[,0] | N[21];A[1350] |  |  |  | Leukocyte | Supine (lying down) |
+| 3222 | l-meta-m |  |  | 716 | 326 | 22% | name+values | 48.74 | [0, 0, 0, 0, 0, 0, 0, 0, 1] | AF[,0] AM[,0] MF[,0] | N[76];A[136] |  |  |  | Leukocyte | Supine (lying down) |
+| 3223 | l-metam | % | % | 8994 | 2905 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 1, 1, 2, 3] | AF[,0] AM[,0] MF[,0] | A[4311] |  |  |  | Leukocyte |  |
+| 3224 | l-metamy | % | % | 153 | 81 | 75% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0.5, 1] |  |  |  |  |  | Leukocyte |  |
+| 3225 | l-metamye | % | % | 19420 | 5216 | 13% | name+unit+values | 1.54 | [0, 0, 0, 0, 0, 1, 1, 2, 3] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[180];A[6514];H[1401] |  |  |  | Leukocyte |  |
+| 3226 | l-metamye |  |  | 135660 | 32538 | 87% | name+values | 99.64 | [0, 0, 0, 0, 0, 0, 0, 1, 1] | AF[0,0] AM[0,0] MF[0,0] MM[0,0] | N[2187];A[26];H[87] |  |  |  | Leukocyte |  |
+| 3227 | l-metamyel | % | % | 2522 | 753 | 98% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] | AF[,0] AM[,0] MF[,0] | A[678] |  |  |  | Leukocyte |  |
+| 3228 | l-metmye | % | % | 992 | 411 | 7% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 2] | AF[0,0] AM[0,0] | A[285] |  |  |  | Leukocyte |  |
+| 3229 | l-metmye |  |  | 13287 | 3085 | 93% | name | 100 |  | AF[0,0] AM[0,0] | N[142] |  |  |  | Leukocyte |  |
+| 3230 | met |  |  | 251 | 65 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 3231 | meta | % | % | 1219 | 376 | 93% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 1, 2] |  | A[309] |  |  |  |  |  |
+| 3232 | metabolinenikä |  |  | 4000 | 3943 | 100% | name+values | 3.3 | [35, 40, 45, 50, 53, 57, 61, 64, 69] |  | N[1759];H[2215] | ABOVE <1%, BELOW 2% |  |  |  |  |
+| 3233 | metadoni |  |  | 104 | 53 | 100% | name | 100 |  |  |  | NEG 73% |  |  |  |  |
+| 3234 | metam | % | % | 4666 | 1698 | 100% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 1, 1, 3] | AF[,0] AM[,0] MF[,0] | N[6];A[1728] |  |  |  |  |  |
+| 3235 | p-etanoli | promille | promille | 213 | 158 | 49% | name+unit+values | 0 | [0.23, 0.91, 1.6, 2, 2.3, 2.7, 2.9, 3.4, 3.8] |  | A[37] |  |  |  | Plasma |  |
+| 3236 | p-etanoli |  |  | 209 | 186 | 48% | name | 100 |  |  | A[17] | BELOW 78% |  |  | Plasma |  |
+| 3237 | p-etoh | mmol/l | mmol/l | 1073 | 821 | 10% | name+unit+values | 25.82 | [18.8, 31, 39.7, 47.3, 52, 58.4, 65, 74.8, 88.7] |  | A[153] |  | P -Etanoli |  | Plasma |  |
+| 3238 | p-etoh | promille | promille | 4635 | 2768 | 45% | name+unit+values | 0.45 | [0, 0, 0, 0.63, 1.57, 2.1, 2.6, 3, 3.7] |  | N[559];A[651];H[105] |  | P -Etanoli |  | Plasma |  |
+| 3239 | p-etoh | promillea | promillea | 196 | 152 | 2% | name+unit+values | 0 | [1, 1.4, 1.8, 2.1, 2.4, 2.6, 3, 3.5, 4] |  |  |  | P -Etanoli |  | Plasma |  |
+| 3240 | p-etoh |  |  | 4309 | 3508 | 42% | name | 99.61 |  | AM[,0.11] | N[477];A[97];H[97] | BELOW 87% | P -Etanoli |  | Plasma |  |
+| 3241 | p-meoh | mmol/l | mmol/l | 332 | 256 | 49% | name+unit+values | 0 | [0, 0, 0, 0, 0, 0, 0, 0, 0] |  | N[20] |  | P -Metanoli |  | Plasma |  |
+| 3242 | p-meoh |  |  | 347 | 281 | 51% | name | 100 |  |  |  | BELOW 12% | P -Metanoli |  | Plasma |  |
+| 3243 | pt-meet2 |  |  | 144 | 142 | 100% | name | 100 |  |  | N[22];AA[72] |  |  |  | Patient |  |
+| 3244 | pt-meetin |  |  | 191 | 178 | 100% | name | 100 |  |  | N[29];A[83];AA[26] |  |  |  | Patient |  |
+| 3245 | s-etoh | promille | promille | 1634 | 1239 | 50% | name+unit+values | 0 | [0, 0, 0.1, 0.5, 1.3, 1.9, 2.3, 2.8, 3.6] |  | N[212] |  | S -Etanoli |  | Serum |  |
+| 3246 | s-etoh |  |  | 1454 | 1208 | 45% | name+values | 50.89 | [0, 0, 0, 0, 0, 0, 0, 0, 1] |  | N[113] | NEG 5%, BELOW 45% | S -Etanoli |  | Serum |  |
+| 3247 | s-meoh |  |  | 690 | 534 | 93% | name | 100 |  |  | N[153] | NEG 21%, BELOW 77% | S -Metanoli |  | Serum |  |
+| 3248 | s-metad | mg/l | mg/l | 215 | 82 | 69% | name+unit+values | 0 | [0.13, 0.16, 0.18, 0.21, 0.25, 0.28, 0.32, 0.37, 0.46] |  | N[29] |  | S -Metadoni |  | Serum |  |
+| 3249 | s-metanef | nmol/l | nmol/l | 146 | 117 | 83% | name+unit+values | 0 | [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.3, 0.3] | AF[,0.5] AM[,0.5] |  |  |  |  | Serum |  |
+| 3250 | u-menetel |  |  | 15742 | 4928 | 100% | name | 100 |  |  | N[894] |  |  |  | Urine |  |
+| 3251 | u-met |  |  | 143 | 10 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 3252 | u-metaf-o |  |  | 128 | 89 | 100% | name | 100 |  |  |  |  |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 3253 | u-metamf-o |  |  | 224 | 49 | 100% | name | 100 |  |  |  |  |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 3254 | u-metfe-o |  |  | 364 | 90 | 100% | name | 100 |  |  | N[221];A[13] | POS 4%, NEG 89% |  |  | Urine | Qualitative test (also semi-quantitative) |
+| 3255 | u-metfect |  |  | 174 | 41 | 100% | name | 100 |  |  |  | NEG 25% |  |  | Urine |  |
+| 3256 | ua-hetashb |  |  | 175 | 175 | 100% | name | 100 |  |  | N[51] |  |  |  | Umbilical artery blood |  |
+| 3257 | vb-hetiogl |  |  | 1993 | 1194 | 100% | name | 100 |  |  | N[114] |  |  |  | Venous blood |  |
+| 3258 | vb-hetiong |  |  | 680 | 379 | 100% | name | 100 |  |  | N[347] |  |  |  | Venous blood |  |
+| 3259 | vb-veka+el |  |  | 477 | 57 | 100% | name | 100 |  |  |  |  |  |  | Venous blood |  |
 

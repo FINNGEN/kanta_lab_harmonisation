@@ -1,0 +1,723 @@
+{
+  "rows": [
+    {
+      "row_id": 8098,
+      "omop_concept_id": "3044331",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Arterial blood",
+      "reasoning": "Calcium.ionized bcs ab-ca-ion and analyte_meaning Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1-1.22 ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8099,
+      "omop_concept_id": "3044331",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Arterial blood",
+      "reasoning": "Calcium.ionized bcs ab-ca-ion and analyte_meaning Kalsium, ionisoitunut ; [Moles/volume] bcs Finnish standard SI unit for ionized calcium (UNIT missing) ; in Arterial blood bcs prefix ab-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing in this extract, though ionized calcium in Finland is reported in mmol/l"
+        }
+      ]
+    },
+    {
+      "row_id": 8100,
+      "omop_concept_id": "3044331",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Arterial blood",
+      "reasoning": "Calcium.ionized (actual, unadjusted) bcs kalsium,ionisoitunut,aktuaalinen ; [Moles/volume] bcs UNIT mmol/l and deciles 1.07-1.23 ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8101,
+      "omop_concept_id": "3044331",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Arterial blood",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.02-1.24 ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8102,
+      "omop_concept_id": "3041706",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Arterial blood",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4-korjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 1.01-1.26 and ref range 1.15-1.27 ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8103,
+      "omop_concept_id": "3041706",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Arterial blood",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4:ssa ; [Moles/volume] bcs UNIT mmol/l and deciles 1.07-1.25 ; in Arterial blood bcs prefix ab-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8104,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs ca-ion ; [Moles/volume] bcs UNIT mmol/l and deciles 1.15-1.33 ; in Serum or Plasma bcs no specimen stated in code (default routine chemistry)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021119",
+          "reason": "No specimen prefix is present in ca-ion; whole blood is an alternative if measured on a blood gas analyzer"
+        }
+      ]
+    },
+    {
+      "row_id": 8105,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs ca-ion ; [Moles/volume] bcs Finnish standard SI unit for ionized calcium (UNIT missing) ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021119",
+          "reason": "No specimen prefix is present in ca-ion; whole blood is an alternative"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing in this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 8106,
+      "omop_concept_id": "3035279",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Capillary blood",
+      "reasoning": "Calcium.ionized bcs cb-ca-ion and analyte_meaning Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.11-1.3 ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8107,
+      "omop_concept_id": "3035279",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Capillary blood",
+      "reasoning": "Calcium.ionized bcs cb-ca-ion and analyte_meaning Kalsium, ionisoitunut ; [Moles/volume] bcs Finnish standard SI unit (UNIT missing) ; in Capillary blood bcs prefix cb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing in this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 8108,
+      "omop_concept_id": "3035279",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Capillary blood",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.13-1.32 ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8109,
+      "omop_concept_id": "3039602",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Capillary blood",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4-korjattu ; [Moles/volume] bcs UNIT mmol/l and deciles 1.12-1.32 ; in Capillary blood bcs prefix cb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8110,
+      "omop_concept_id": "3046516",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Dialysis fluid",
+      "reasoning": "Calcium.ionized bcs di-ca-ion and analyte_meaning Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l ; in Dialysis fluid bcs prefix di-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8111,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs fp-ca-ion and analyte_meaning Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.12-1.28 ; in Serum or Plasma bcs prefix fp- (no fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fp-), which is not represented in the available LOINC candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 8112,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.15-1.32 ; in Serum or Plasma bcs prefix fp- (no fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fp-), which is not represented in the available LOINC candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 8113,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs fs-ca-ion and analyte_meaning Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.18-1.34 and ref range 1.16-1.3 ; in Serum or Plasma bcs prefix fs- (no fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-), which is not represented in the available LOINC candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 8114,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs fs-ca-ion and analyte_meaning Kalsium, ionisoitunut ; [Moles/volume] bcs ref range 1.16-1.3 (UNIT missing) ; in Serum or Plasma bcs prefix fs- (no fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-), which is not represented in the available LOINC candidates; UNIT also missing"
+        }
+      ]
+    },
+    {
+      "row_id": 8115,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l ; in Serum or Plasma bcs prefix fs- (no fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-), which is not represented in the available LOINC candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 8116,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual) bcs kalsium,ionisoitunut,aktuaal. ; [Moles/volume] bcs UNIT mmol/l and deciles 1.16-1.35 ; in Serum or Plasma bcs prefix fs- (no fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-), which is not represented in the available LOINC candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 8117,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4:ssa ; [Moles/volume] bcs UNIT mmol/l, deciles 1.16-1.34 and ref range 1.18-1.3 ; in Serum or Plasma bcs prefix fs- (no fasting candidate available)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Code specifies fasting (fs-), which is not represented in the available LOINC candidates"
+        }
+      ]
+    },
+    {
+      "row_id": 8118,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs Finnish standard SI unit (UNIT missing) ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021119",
+          "reason": "No specimen is stated in the code; whole blood is an alternative"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing in this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 8119,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut(7.4) ; [Moles/volume] bcs UNIT mmol/l, deciles 1.11-1.32 and ref range 1.15-1.3 ; in Serum or Plasma bcs no specimen stated in code (default routine chemistry)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048816",
+          "reason": "No specimen is stated in the code; whole blood is an alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 8120,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut(7.4) ; [Moles/volume] bcs ref range 1.15-1.3 (UNIT missing) ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048816",
+          "reason": "No specimen is stated in the code; whole blood is an alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 8121,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut(7.4) ; [Moles/volume] bcs UNIT mmol/l, deciles 1.07-1.23 and ref range 1.15-1.3 ; in Serum or Plasma bcs suffix ,pl (plasma)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8122,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut(7.4) ; [Moles/volume] bcs Finnish standard SI unit (UNIT missing) ; in Serum or Plasma bcs suffix ,pl (plasma)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing in this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 8123,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut(7.4) ; [Moles/volume] bcs UNIT mmol/l, deciles 1.1-1.26 and ref range 1.15-1.3 ; in Serum or Plasma bcs ,plasma in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8124,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut(7.4) ; [Moles/volume] bcs ref range 1.15-1.3 (UNIT missing) ; in Serum or Plasma bcs ,plasma in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8125,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut(7.4) ; [Moles/volume] bcs UNIT mmol/l, deciles 1.15-1.32 and ref range 1.15-1.3 ; in Serum or Plasma bcs ,seerumi in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8126,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut(7.4) ; [Moles/volume] bcs ref range 1.15-1.3 (UNIT missing) ; in Serum or Plasma bcs ,seerumi in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8127,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual) bcs kalsium,ionisoitunut(akt) ; [Moles/volume] bcs UNIT mmol/l, deciles 1.07-1.31 and ref range 1.15-1.3 ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021119",
+          "reason": "No specimen is stated in the code; whole blood is an alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 8128,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual) bcs kalsium,ionisoitunut(akt) ; [Moles/volume] bcs Finnish standard SI unit (UNIT missing) ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021119",
+          "reason": "No specimen is stated in the code; whole blood is an alternative"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing in this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 8129,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual) bcs kalsium,ionisoitunut(akt) ; [Moles/volume] bcs UNIT mmol/l, deciles 1.13-1.28 and ref range 1.15-1.3 ; in Serum or Plasma bcs ,plasma in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8130,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual) bcs kalsium,ionisoitunut(akt) ; [Moles/volume] bcs ref range 1.15 (UNIT missing) ; in Serum or Plasma bcs ,plasma in code",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8131,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.18-1.29 and ref range 1.16-1.3 ; in Serum or Plasma bcs (s-) in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8132,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual) bcs kalsium,ionisoitunut,aktuaali ; [Moles/volume] bcs UNIT mmol/l and deciles 1.2-1.33 ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021119",
+          "reason": "No specimen is stated in the code; whole blood is an alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 8133,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual subtest) bcs kalsium,ionisoitunut,aktuaaliosatutk. ; [Moles/volume] bcs UNIT mmol/l and deciles 1.13-1.31 ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021119",
+          "reason": "No specimen is stated in the code; whole blood is an alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 8134,
+      "omop_concept_id": "3021119",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Blood",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l ; in Blood bcs ,koneveri (blood gas / analyzer whole blood)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8135,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4-korjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 1.2-1.34 and ref range 1.2-1.33 ; in Serum or Plasma bcs no specimen stated in code",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3048816",
+          "reason": "No specimen is stated in the code; whole blood is an alternative"
+        }
+      ]
+    },
+    {
+      "row_id": 8136,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4-korjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 1.23-1.32 and ref range 1.2-1.33 ; in Serum or Plasma bcs ,seerumista in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8137,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4-korjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 1.15-1.31 and ref range 1.2-1.33 ; in Serum or Plasma bcs ,seerumista in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8138,
+      "omop_concept_id": "3041671",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Venous blood",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4-korjattu ; [Moles/volume] bcs UNIT mmol/l ; in Venous blood bcs ,venaverestä in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8139,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.1-1.28 and ref range 1.16-1.3 ; in Serum or Plasma bcs ,plasmasta in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8140,
+      "omop_concept_id": "3033705",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Venous blood",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l ; in Venous blood bcs ,venaverestä in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8141,
+      "omop_concept_id": "3018418",
+      "omop_concept_name": "pH of Serum or Plasma",
+      "reasoning": "pH bcs kalsium,ionisoitunutph, UNIT ph and deciles 7.34-7.44 ; in Serum or Plasma bcs no specimen stated in code (paired with routine serum/plasma ionized calcium)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3010421",
+          "reason": "No specimen is stated in the code; pH of Blood is an alternative if measured on whole blood"
+        }
+      ]
+    },
+    {
+      "row_id": 8142,
+      "omop_concept_id": "3048816",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionsoitunut(7.4) ; [Moles/volume] bcs UNIT mmol/l ; in Blood bcs ,koneveri in code",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8143,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs p-ca-ion and LongName P -Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.09-1.27 and ref range 1.15-1.3 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8144,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs p-ca-ion and LongName P -Kalsium, ionisoitunut ; [Moles/volume] bcs deciles 1.1-1.33 and ref range 1.15-1.3 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8145,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.04-1.23 and ref range 1.16-1.32 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8146,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs ref range 1.16-1.32 (UNIT missing) ; in Serum or Plasma bcs prefix p-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8147,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual) bcs kalsium,ionisoitunut,aktuaalinen ; [Moles/volume] bcs UNIT mmol/l and deciles 1.09-1.26 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8148,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunutpika,hoitoyksiköt (no rapid-test candidate) ; [Moles/volume] bcs deciles 1.11-1.31 ; in Serum or Plasma bcs prefix p-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8149,
+      "omop_concept_id": "3021119",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Blood",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.15-1.33 ; in Blood bcs prefix pt- (patient/POCT whole blood, most common non-serum system)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3021347",
+          "reason": "Prefix pt- (Patient) does not directly specify blood vs serum or plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 8150,
+      "omop_concept_id": "3048816",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Blood",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsiumionisoitunutph7.4 ; [Moles/volume] bcs UNIT mmol/l and deciles 1.14-1.31 ; in Blood bcs prefix pt-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3016431",
+          "reason": "Prefix pt- (Patient) does not directly specify blood vs serum or plasma"
+        }
+      ]
+    },
+    {
+      "row_id": 8151,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs s-ca-ion and LongName S -Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.14-1.32 and ref range 1.16-1.3 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8152,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs s-ca-ion and LongName S -Kalsium, ionisoitunut ; [Moles/volume] bcs ref range 1.15-1.3 (UNIT missing) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8153,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 1.14-1.33 and ref range 1.16-1.3 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8154,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs ref range 1.15-1.3 (UNIT missing) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 8155,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (subtest) bcs kalsium,ionisoitunut(osatutkimus) ; [Moles/volume] bcs UNIT mmol/l, deciles 1.2-1.32 and ref range 1.16-1.3 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8156,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual) bcs kalsium,ionisoitunut,aktuaali ; [Moles/volume] bcs UNIT mmol/l and deciles 1.13-1.31 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8157,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual) bcs kalsium,ionisoitunut,aktuaali ; [Moles/volume] bcs deciles 1.1-1.28 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8158,
+      "omop_concept_id": "3021347",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Calcium.ionized (actual) bcs kalsium,ionisoitunut,aktuaalinen ; [Moles/volume] bcs UNIT mmol/l and deciles 1.18-1.33 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8159,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7,4 ; [Moles/volume] bcs Finnish standard SI unit (UNIT missing) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing in this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 8160,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4-korjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 1.14-1.31 and ref range 1.2-1.33 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8161,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4-korjattu ; [Moles/volume] bcs Finnish standard SI unit (UNIT missing) ; in Serum or Plasma bcs prefix s-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing in this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 8162,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4korjattu ; [Moles/volume] bcs UNIT mmol/l, deciles 1.16-1.31 and ref range 1.16-1.3 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8163,
+      "omop_concept_id": "3016431",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Serum or Plasma",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunutph7.4korjattu ; [Moles/volume] bcs deciles 1.12-1.28 and ref range 1.2-1.33 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8164,
+      "omop_concept_id": "3021197",
+      "omop_concept_name": "Magnesium Ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium Ionized bcs s-mg-ion and analyte_meaning Magnesium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l, deciles 0.5-0.71 and ref range 0.57-0.7 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8165,
+      "omop_concept_id": "3021197",
+      "omop_concept_name": "Magnesium Ionized [Moles/volume] in Serum or Plasma",
+      "reasoning": "Magnesium Ionized bcs s-mg-ion and analyte_meaning Magnesium, ionisoitunut ; [Moles/volume] bcs deciles 0.55-0.74 and ref range 0.57-0.7 ; in Serum or Plasma bcs prefix s-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8166,
+      "omop_concept_id": "3033705",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Venous blood",
+      "reasoning": "Calcium.ionized bcs vb-ca-ion and analyte_meaning Kalsium, ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.02-1.27 ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8167,
+      "omop_concept_id": "3033705",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Venous blood",
+      "reasoning": "Calcium.ionized bcs vb-ca-ion and analyte_meaning Kalsium, ionisoitunut ; [Moles/volume] bcs Finnish standard SI unit (UNIT missing) ; in Venous blood bcs prefix vb-",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "UNIT and values are missing in this extract"
+        }
+      ]
+    },
+    {
+      "row_id": 8168,
+      "omop_concept_id": "3033705",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] in Venous blood",
+      "reasoning": "Calcium.ionized bcs kalsium,ionisoitunut ; [Moles/volume] bcs UNIT mmol/l and deciles 1.07-1.28 ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 8169,
+      "omop_concept_id": "3041671",
+      "omop_concept_name": "Calcium.ionized [Moles/volume] adjusted to pH 7.4 in Venous blood",
+      "reasoning": "Calcium.ionized adjusted to pH 7.4 bcs kalsium,ionisoitunut,ph7.4-korjattu ; [Moles/volume] bcs UNIT mmol/l and deciles 1.04-1.27 ; in Venous blood bcs prefix vb-",
+      "certainty": "high",
+      "alternatives": []
+    }
+  ],
+  "reflection": "All 72 rows in group 186 were mapped, covering ionized calcium (actual and pH 7.4-adjusted) across arterial blood, venous blood, capillary blood, dialysis fluid, blood, and serum/plasma, plus one paired pH row (`kalsium,ionisoitunutph`, row 8141) and two ionized magnesium rows (`s-mg-ion`, rows 8164-8165). All chosen concepts are in-target LOINC concepts.\n\nTwo systematic candidate gaps were observed:\n- **Fasting ionized calcium (`fp-`, `fs-`)**: Rows 8111-8117 specify fasting plasma or fasting serum, but no `--fasting` LOINC concepts for `Calcium.ionized` exist in the candidate list, so they were mapped to the non-fasting `Serum or Plasma` equivalents (`3021347` and `3016431`) with `medium` certainty.\n- **Point-of-care / rapid test (`pika,hoitoyksiköt`)**: Row 8148 had no rapid-test or POCT method candidate and was mapped to the plain `Serum or Plasma` concept (`3021347`).\n\nRows lacking an explicit specimen prefix (`ca-ion`, `kalsium,ionisoitunut*`, `kalsium,ionisoitunutph`) and `pt-` rows (`8149`-`8150`) carry inherent specimen ambiguity between `Serum or Plasma` and `Blood`, which was recorded in `alternatives`."
+}

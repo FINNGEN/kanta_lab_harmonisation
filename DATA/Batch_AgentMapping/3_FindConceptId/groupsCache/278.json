@@ -1,0 +1,405 @@
+{
+  "rows": [
+    {
+      "row_id": 11976,
+      "omop_concept_id": "3029139",
+      "omop_concept_name": "APOE gene alleles e2 and e3 and e4 [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "APOE gene alleles e2 and e3 and e4 bcs TEST_NAME 'apoe' and LongName 'Apolipoproteiini E' ; [Identifier] and Nominal bcs genotype result with no numeric values ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and LongName 'DNA-tutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011498",
+          "reason": "General APOE mutations found concept if alleles e2/e3/e4 are not explicitly enumerated in LongName"
+        },
+        {
+          "omop_concept_id": "4133684",
+          "reason": "SNOMED Apolipoprotein E genotype determination if a non-LOINC concept without explicit e2/e3/e4 specification were preferred"
+        }
+      ]
+    },
+    {
+      "row_id": 11977,
+      "omop_concept_id": "3049939",
+      "omop_concept_name": "SERPINA1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "SERPINA1 gene targeted mutation analysis bcs TEST_NAME 'atryty' and LongName 'Alfa-1-antitrypsiinin genotyypitys' ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix 'd' and LongName 'DNA-tutkimus'",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3003648",
+          "reason": "SERPINA1 gene mutations found [Identifier] Nominal has higher record_count (17,300) and represents the reported result rather than the analysis"
+        }
+      ]
+    },
+    {
+      "row_id": 11978,
+      "omop_concept_id": "21494571",
+      "omop_concept_name": "CNBP gene CCTG repeat analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "CNBP gene CCTG repeat analysis bcs LongName 'Dystrofia myotonica tyyppi 2 (DM2), ZNF9-geenin toistojakson alleelikokojen' (ZNF9 is CNBP) ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix 'd' and LongName 'DNA-tutkimus'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11979,
+      "omop_concept_id": "3025008",
+      "omop_concept_name": "F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "F2 gene c.20210G>A bcs TEST_NAME 'fii' and LongName 'Protrombiinigeeni' ; [Genotype] and Nominal bcs DNA genotyping with UNIT 'form' and no numeric values ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and LongName 'DNA-tutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011836",
+          "reason": "F2 gene mutations found [Identifier] Nominal does not assume the specific c.20210G>A variant, which is not explicitly written in LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 11980,
+      "omop_concept_id": "3025008",
+      "omop_concept_name": "F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "F2 gene c.20210G>A bcs TEST_NAME 'fii' and LongName 'Protrombiinigeeni' ; [Genotype] and Nominal bcs DNA genotyping with no numeric values ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and LongName 'DNA-tutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011836",
+          "reason": "F2 gene mutations found [Identifier] Nominal does not assume the specific c.20210G>A variant, which is not explicitly written in LongName"
+        }
+      ]
+    },
+    {
+      "row_id": 11981,
+      "omop_concept_id": "3035795",
+      "omop_concept_name": "FMR1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "FMR1 gene targeted mutation analysis bcs TEST_NAME 'frax' and LongName 'Fragiili-X,-FMR1-geenin' ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and LongName 'DNA-tutkimus'",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "21494429",
+          "reason": "FMR1 gene CGG repeat analysis if the assay specifically measures CGG repeat length"
+        }
+      ]
+    },
+    {
+      "row_id": 11982,
+      "omop_concept_id": "3044643",
+      "omop_concept_name": "HFE gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "HFE gene targeted mutation analysis bcs TEST_NAME 'hemok' and LongName 'Hemokromatoosi' ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and LongName 'DNA-tutkimus'",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027955",
+          "reason": "HFE gene mutations tested for [Identifier] Nominal has higher record_count (77,230)"
+        }
+      ]
+    },
+    {
+      "row_id": 11983,
+      "omop_concept_id": "3043870",
+      "omop_concept_name": "Heparin induced platelet Ab [Units/volume] in Serum",
+      "reasoning": "Heparin induced platelet Ab bcs TEST_NAME 'hepartp' and LongName 'Hepariinitrombosytopeniatutkimus' ; [Units/volume] bcs UNIT 'u/ml', target_unit '10*3.[arb U]/L' and value_deciles 0-0.87 ; in Serum bcs no serum/blood distinction in candidates for Blood (prefix 'b-' is Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "43533841",
+          "reason": "Heparin induced platelet IgG Ab in Serum or Plasma by Immunoassay has higher record_count (11,420), though its target_unit is '1' rather than U/mL and IgG/Immunoassay are not stated"
+        }
+      ]
+    },
+    {
+      "row_id": 11984,
+      "omop_concept_id": "3032948",
+      "omop_concept_name": "Heparin induced platelet Ab [Presence] in Serum",
+      "reasoning": "Heparin induced platelet Ab bcs TEST_NAME 'hepartp' and LongName 'Hepariinitrombosytopeniatutkimus' ; [Presence] bcs value_missing_p 97.54 and pos_neg_p 'POS 11%, NEG 47%' ; in Serum bcs nearest specimen in candidates for Blood (prefix 'b-' is Blood) ; no method bcs none stated in code or LongName",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760871",
+          "reason": "Heparin induced platelet Ab [Presence] in Serum or Plasma by Immunoassay if the screening test is performed by immunoassay"
+        }
+      ]
+    },
+    {
+      "row_id": 11985,
+      "omop_concept_id": "3044643",
+      "omop_concept_name": "HFE gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "HFE gene targeted mutation analysis bcs TEST_NAME 'hfe' and LongName 'HFE-geenin valtamutaatioiden tutkimus' ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and suffix_meaning 'DNA test'",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3027955",
+          "reason": "HFE gene mutations tested for [Identifier] Nominal has higher record_count (77,230)"
+        }
+      ]
+    },
+    {
+      "row_id": 11986,
+      "omop_concept_id": "3031806",
+      "omop_concept_name": "HLA-B*57:01 [Presence] in Specimen",
+      "reasoning": "HLA-B*57:01 bcs LongName 'Abacavir-yliherkkyys, HLA-assosiaatio' ; [Presence] bcs qualitative DNA association test with no numeric values ; in Specimen bcs no Blood or Tissue candidate available (prefix 'b-' states Blood)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029589",
+          "reason": "HLA-B*57:01 [Presence] without specimen qualifier has similar record_count (12,380)"
+        }
+      ]
+    },
+    {
+      "row_id": 11987,
+      "omop_concept_id": "3045683",
+      "omop_concept_name": "HLA typing for celiac disease panel - Blood or Tissue",
+      "reasoning": "HLA typing for celiac disease panel bcs TEST_NAME 'hlakeli' and LongName 'Keliakia, HLA-tautiassosiaatio, DNA-tutkimus' ; Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood'",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "36660223",
+          "reason": "HLA-DQA1 and HLA-DQB1 typing panel by Molecular genetics method explicitly includes the DNA method"
+        }
+      ]
+    },
+    {
+      "row_id": 11988,
+      "omop_concept_id": "46235504",
+      "omop_concept_name": "MSH2 gene+MLH1 gene+MSH6 gene mutation analysis limited to known familial mutations in Blood or Tissue by Molecular genetics method",
+      "reasoning": "MSH2+MLH1+MSH6 limited to known familial mutations bcs LongName 'MLH1-, MSH2- tai MSH6-geenin yksittäisen mutaation DNA-tutkimus' ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and LongName 'DNA-tutkimus'",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11989,
+      "omop_concept_id": "43534045",
+      "omop_concept_name": "MCM6 gene c.-13910C>T and -13915T>G [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "MCM6 gene variant bcs TEST_NAME 'lakt' and LongName 'Laktoosi-intoleranssi' ; [Identifier] Nominal bcs qualitative DNA test with no values ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and LongName 'DNA-tutkimus'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "LongName does not state -13915T>G and Finnish B-Lakt-D usually tests c.-13910C>T alone, which is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 11990,
+      "omop_concept_id": "43534045",
+      "omop_concept_name": "MCM6 gene c.-13910C>T and -13915T>G [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "MCM6 gene variant bcs TEST_NAME 'laktoosi-intoleranssi' ; [Identifier] Nominal bcs qualitative DNA test with no values ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs TEST_NAME 'dna-tutkimus'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME does not state -13915T>G and the c.-13910C>T-only LOINC concept is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 11991,
+      "omop_concept_id": "3044589",
+      "omop_concept_name": "NPHS1 gene targeted mutation analysis in Blood or Tissue by Molecular genetics method",
+      "reasoning": "NPHS1 gene targeted mutation analysis bcs TEST_NAME 'nphs1' and LongName 'kahden NPHS1-geenin valtamutaation DNA-tutkimus' ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs suffix '-d' and LongName 'DNA-tutkimus'",
+      "certainty": "high",
+      "alternatives": [
+        {
+          "omop_concept_id": "3041464",
+          "reason": "NPHS1 gene mutations found [Identifier] Nominal represents the reported result rather than the analysis"
+        }
+      ]
+    },
+    {
+      "row_id": 11992,
+      "omop_concept_id": "3025008",
+      "omop_concept_name": "F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "F2 gene c.20210G>A bcs TEST_NAME 'protrombiinigeeni' ; [Genotype] and Nominal bcs DNA test with no numeric values ; in Blood or Tissue bcs prefix 'b-' and prefix_meaning 'Blood' ; by Molecular genetics method bcs TEST_NAME 'dna-tutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011836",
+          "reason": "F2 gene mutations found [Identifier] Nominal does not assume the specific c.20210G>A variant, which is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 11993,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list does not contain Microscopic observation [Identifier] in Tissue by Immune stain (only unrelated histological stains and Other stain)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11994,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "TEST_NAME 'k-vitamiinitk1jak2,pakettitutkimus' orders a Vitamin K1 and K2 panel, and no Vitamin K1 and K2 panel concept is present in the candidate list",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11995,
+      "omop_concept_id": "3002431",
+      "omop_concept_name": "Phytonadione [Mass/volume] in Serum or Plasma",
+      "reasoning": "Phytonadione bcs TEST_NAME 'k1-vitamiini(fyllokinoni)' ; [Mass/volume] bcs UNIT 'ug/l' and value_deciles 0.15-1.49 matching target_unit ng/L ; in Serum or Plasma bcs standard specimen for vitamin K1 (no specimen stated in TEST_NAME)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 11996,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Menaquinone-4 or Vitamin K2 concept is present in the candidate list (only Phytonadione/K1 and Menadione/K3)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11997,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "No Menaquinone-7 or Vitamin K2 concept is present in the candidate list (only Phytonadione/K1 and Menadione/K3)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 11998,
+      "omop_concept_id": "3037320",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Microscopic observation [Identifier] bcs LongName 'Ki-Munuainen, immunofluorenssitutkimus' ; in Specimen bcs no Kidney immunofluorescence candidate available (prefix 'ki-' states Kidney) ; by Immunofluorescence bcs suffix '-if' and LongName 'immunofluorenssitutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is Kidney ('ki-') rather than generic Specimen, and Microscopic observation in Kidney by Immunofluorescence is not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 11999,
+      "omop_concept_id": "3036779",
+      "omop_concept_name": "HLA-B27 [Presence] by NAA with probe detection",
+      "reasoning": "HLA-B27 bcs TEST_NAME 'kudosantigeenib27' ; [Presence] bcs pos_neg_p 'POS 24%, NEG 76%' ; no specimen in concept name bcs none stated in TEST_NAME ; by NAA with probe detection bcs TEST_NAME 'dna-tutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3008898",
+          "reason": "HLA-B27 [Presence] has no method qualifier if probe detection specifically is uncertain"
+        }
+      ]
+    },
+    {
+      "row_id": 12000,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list does not contain Microscopic observation [Identifier] in Tissue by Immune stain (only unrelated histological stains and Other stain)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 12001,
+      "omop_concept_id": "43534045",
+      "omop_concept_name": "MCM6 gene c.-13910C>T and -13915T>G [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "MCM6 gene variant bcs TEST_NAME 'laktoosi-intoleranssi' ; [Identifier] Nominal bcs qualitative DNA test with no values ; in Blood or Tissue bcs no specimen stated in TEST_NAME ; by Molecular genetics method bcs TEST_NAME 'dna-tutkimus'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME does not state -13915T>G and the c.-13910C>T-only LOINC concept is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 12002,
+      "omop_concept_id": "43534045",
+      "omop_concept_name": "MCM6 gene c.-13910C>T and -13915T>G [Identifier] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "MCM6 gene variant bcs TEST_NAME 'laktoosi-intoleranssi' ; [Identifier] Nominal bcs qualitative DNA test with no values ; in Blood or Tissue bcs TEST_NAME 'verestä' (Blood) ; by Molecular genetics method bcs TEST_NAME 'dna-tutkimus'",
+      "certainty": "low",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "TEST_NAME does not state -13915T>G and the c.-13910C>T-only LOINC concept is missing from the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 12003,
+      "omop_concept_id": "3025008",
+      "omop_concept_name": "F2 gene c.20210G>A [Genotype] in Blood or Tissue by Molecular genetics method Nominal",
+      "reasoning": "F2 gene c.20210G>A bcs TEST_NAME 'protrombiinigeeni' ; [Genotype] and Nominal bcs DNA test with no numeric values ; in Blood or Tissue bcs no specimen stated in TEST_NAME ; by Molecular genetics method bcs TEST_NAME 'dna-tutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011836",
+          "reason": "F2 gene mutations found [Identifier] Nominal does not assume the specific c.20210G>A variant, which is not explicitly stated in TEST_NAME"
+        }
+      ]
+    },
+    {
+      "row_id": 12004,
+      "omop_concept_id": "3037320",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Microscopic observation [Identifier] bcs TEST_NAME 'sk-iho,immunofluoresenssitutkimus' ; in Specimen bcs no Skin immunofluorescence candidate available (prefix 'sk-' and 'iho' state Skin) ; by Immunofluorescence bcs TEST_NAME 'immunofluoresenssitutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is Skin ('sk-' / 'iho') rather than generic Specimen, and Microscopic observation in Skin by Immunofluorescence is not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 12005,
+      "omop_concept_id": "3037320",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Microscopic observation [Identifier] bcs LongName 'Sk-Iho, immunofluoresenssitutkimus' ; in Specimen bcs no Skin immunofluorescence candidate available (prefix 'sk-' states Skin) ; by Immunofluorescence bcs suffix '-if' and LongName 'immunofluorenssitutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is Skin ('sk-') rather than generic Specimen, and Microscopic observation in Skin by Immunofluorescence is not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 12006,
+      "omop_concept_id": "3004053",
+      "omop_concept_name": "ERBB2 gene duplication [Presence] in Tissue by FISH",
+      "reasoning": "ERBB2 gene duplication bcs TEST_NAME 'her2' and LongName 'HER-2, onkogeeni' ; [Presence] bcs qualitative test with no numeric values and N/A flags ; in Tissue bcs prefix 'ts-' and prefix_meaning 'Tissue' ; by FISH bcs TEST_NAME 'ish' and LongName 'ISH-tutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "44816777",
+          "reason": "ERBB2 gene (HER2) duplication associated observations panel if multiple ISH parameters are bundled"
+        },
+        {
+          "omop_concept_id": "",
+          "reason": "ISH-tutkimus includes non-fluorescent ISH methods (CISH/SISH) in addition to FISH"
+        }
+      ]
+    },
+    {
+      "row_id": 12007,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list does not contain Microscopic observation [Identifier] in Tissue by Immune stain (only unrelated histological stains and Other stain)",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 12008,
+      "omop_concept_id": "3037320",
+      "omop_concept_name": "Microscopic observation [Identifier] in Specimen by Immunofluorescence",
+      "reasoning": "Microscopic observation [Identifier] bcs LongName 'Ts-Kudosnäyte, immunofluoresenssitutkimus' ; in Specimen bcs no Tissue immunofluorescence candidate available (prefix 'ts-' states Tissue) ; by Immunofluorescence bcs suffix '-if' and LongName 'immunofluoresenssitutkimus'",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "",
+          "reason": "Specimen is Tissue ('ts-') rather than generic Specimen, and Microscopic observation in Tissue by Immunofluorescence is not in the candidate list"
+        }
+      ]
+    },
+    {
+      "row_id": 12009,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "The candidate list does not contain Microscopic observation [Identifier] in Tissue by Immune stain (only unrelated histological stains and Other stain)",
+      "certainty": "",
+      "alternatives": []
+    }
+  ],
+  "reflection": "In group 278, most molecular genetics tests (`b-apoe-d`, `b-atrytyd`, `b-dm2alld`, `b-fii-d`, `b-frax-d`, `b-hemok-d`, `b-hfe-d`, `b-hlaabac`, `b-hlakeli`, `b-hnpcy-d`, `b-nphs1-d`, `kudosantigeenib27,dna-tutkimus`), `b-hepartp` (quantitative and qualitative), `ts-her2ish`, and `k1-vitamiini(fyllokinoni)osatutkimus` could be mapped cleanly. However, four major candidate gaps prevented exact mappings: (1) `Microscopic observation [Identifier] in Tissue by Immune stain` was completely absent from the candidate pool despite four immunohistochemistry rows (`11993`, `12000`, `12007`, `12009`, over 57,000 records combined), as the search retrieved unrelated stains (`Giemsa`, `Wright`, `H&E`, `Other stain`, etc.) instead of `Immune stain`; (2) `MCM6 gene c.-13910C>T [Presence]` was missing, leaving only the dual-variant `c.-13910C>T and -13915T>G` concept (`43534045`) for the four lactose intolerance DNA rows (`11989`, `11990`, `12001`, `12002`); (3) no Vitamin K2 (`Menaquinone-4` / `Menaquinone-7`) or Vitamin K1+K2 panel concepts were returned (`11994`, `11996`, `11997`); and (4) `Microscopic observation [Identifier] in Skin/Kidney/Tissue by Immunofluorescence` was missing, forcing fallback to `in Specimen` (`3037320`) for rows `11998`, `12004`, `12005`, `12008`."
+}

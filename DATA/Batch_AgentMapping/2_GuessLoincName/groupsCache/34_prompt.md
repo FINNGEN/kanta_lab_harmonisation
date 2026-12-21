@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,43 +158,54 @@ Here is group 34 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1557 | -ej-ab |  |  | 819 | 714 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  | Antibodies |
-| 1558 | -oj-ab |  |  | 819 | 714 | 100% | name | 100 |  |  |  |  |  |  |  | Antibodies |
-| 1559 | -pocabrc |  |  | 35243 | 19842 | 100% | name | 100 |  |  | N[23517] |  |  |  |  |  |
-| 1560 | -viskos. |  |  | 1736 | 1256 | 100% | name | 100 |  |  | N[792] |  |  |  |  |  |
-| 1561 | b-ba/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [0.02, 0.02, 0.03, 0.03, 0.03, 0.04, 0.05, 0.05, 0.07] |  |  |  |  |  | Blood |  |
-| 1562 | b-eosabs | e9/l | e9/l | 1670 | 403 | 95% | name+unit+values | 0 | [0, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3, 0.4] | AF[0,0.5] | A[71] |  |  |  | Blood |  |
-| 1563 | b-ly/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [1.01, 1.24, 1.47, 1.65, 1.83, 2.01, 2.2, 2.5, 2.99] |  |  |  |  |  | Blood |  |
-| 1564 | b-mo/abs | e9/l | e9/l | 2103 | 642 | 100% | name+unit+values | 0 | [0.37, 0.43, 0.49, 0.53, 0.58, 0.64, 0.69, 0.77, 0.91] |  |  |  |  |  | Blood |  |
-| 1565 | b-neu/abs | e9/l | e9/l | 2097 | 641 | 100% | name+unit+values | 0 | [1.9, 2.3, 2.7, 3, 3.3, 3.8, 4.3, 5, 6.2] |  |  |  |  |  | Blood |  |
-| 1566 | b-neutabs | e9/l | e9/l | 5579 | 1190 | 100% | name+unit+values | 0 | [1.9, 2.5, 2.9, 3.3, 3.7, 4.1, 4.6, 5.35, 6.7] | AF[1.7,7] AM[1.7,7] | N[78];A[561] |  |  |  | Blood |  |
-| 1567 | ej-ab |  |  | 1434 | 1287 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  | Antibodies |
-| 1568 | iga/prealb |  |  | 2064 | 1776 | 100% | name+values | 0.78 | [5, 6, 8, 9, 11, 13, 16, 22, 39] | AF[,50] AM[,50] MF[,50] MM[,50] | N[1174];A[59];H[89] |  |  |  |  |  |
-| 1569 | li-/s-alb | mg/g | mg/g | 1163 | 1082 | 95% | name+unit+values | 0 | [2.91, 3.56, 4.04, 4.49, 4.99, 5.66, 6.58, 8.29, 11.29] |  | N[435];A[136];H[76] |  |  |  | Cerebrospinal fluid |  |
-| 1570 | oj-ab |  |  | 1433 | 1286 | 100% | name | 100 |  |  | N[26] | NEG 91% |  |  |  | Antibodies |
-| 1571 | pt-polambs |  |  | 698 | 695 | 100% | name | 100 |  |  | N[43] |  |  |  | Patient |  |
-| 1572 | s-adali | mg/l | mg/l | 1299 | 800 | 68% | name+unit+values | 0.31 | [4.32, 6.32, 8, 9.28, 10.6, 12, 13.4, 15, 17.9] |  | N[40];A[108];H[10] |  | S -Adalimumabi |  | Serum |  |
-| 1573 | s-adali |  |  | 615 | 360 | 32% | name+values | 18.54 | [3.3, 5.12, 6.9, 8.24, 9.36, 11.04, 13.2, 15.04, 17.84] |  |  | ABOVE 7%, BELOW 7% | S -Adalimumabi |  | Serum |  |
-| 1574 | s-ejab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 1575 | s-golim | mg/l | mg/l | 821 | 466 | 84% | name+unit+values | 0.12 | [0.5, 0.9, 1.1, 1.4, 1.7, 2, 2.4, 3, 4.2] |  | N[121];A[54] |  | S -Golimumabi |  | Serum |  |
-| 1576 | s-ihoab |  |  | 2634 | 2087 | 100% | name | 100 |  |  | N[461] |  |  |  | Serum |  |
-| 1577 | s-ojab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] |  |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 1578 | s-pl7ab-o |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 3%, NEG 96% |  |  | Serum | Qualitative test (also semi-quantitative) |
-| 1579 | s-pm75abo |  |  | 938 | 868 | 100% | name | 100 |  |  | N[423] | POS 2%, NEG 97% |  |  | Serum |  |
-| 1580 | s-pr3abg |  |  | 788 | 744 | 94% | name | 98.6 |  | AF[,2] AM[,2] | N[6];H[9] | BELOW 98% |  |  | Serum |  |
-| 1581 | s-vaskuab |  |  | 1068 | 993 | 100% | name | 100 |  |  | N[515] |  |  |  | Serum |  |
-| 1582 | s-vedol | mg/l | mg/l | 1630 | 571 | 88% | name+unit+values | 0 | [11, 14, 18, 21, 24, 28, 32, 37, 44] |  | N[552] |  | S -Vedolitsumabi |  | Serum |  |
-| 1583 | s-viseabg |  |  | 817 | 646 | 95% | name+values | 73.19 | [13, 18, 25, 35, 43, 57, 83, 124, 175] | AF[,10] AM[,10] | N[80];A[147];H[92] | ABOVE 4%, BELOW 24% |  |  | Serum |  |
-| 1584 | s-viseabm |  |  | 765 | 601 | 86% | name+values | 63.66 | [8, 13, 17, 22, 25, 30, 34, 45, 73] | AF[,18] AM[,18] | N[88];A[154];H[76] | ABOVE 5%, BELOW 10% |  |  | Serum |  |
-| 1585 | s-vlseabg | au/ml | au/ml | 1332 | 980 | 23% | name+unit+values | 0 | [8, 12, 17, 25, 36, 55, 80, 117, 173] | AF[,10] AM[,10] MF[,10] MM[,10] | N[66];A[549];H[559] |  |  |  | Serum |  |
-| 1586 | s-vlseabg |  |  | 4486 | 3833 | 77% | name+values | 95.32 | [8, 12, 16, 22, 34, 47, 64, 79, 156] | AF[,10] AM[,10] MF[,10] MM[,10] | N[2410];A[141];H[260] | ABOVE 5%, BELOW 36% |  |  | Serum |  |
-| 1587 | s-vlseabm | au/ml | au/ml | 2311 | 1766 | 40% | name+unit+values | 0 | [7, 9, 12, 15, 18, 22, 29, 41, 66] | AF[,18] AM[,18] MF[,18] MM[,18] | N[410];A[634];H[502] |  |  |  | Serum |  |
-| 1588 | s-vlseabm |  |  | 3502 | 3068 | 60% | name+values | 89.41 | [7, 9, 12, 16, 19, 24, 32, 38, 76] | AF[,18] AM[,18] MF[,18] MM[,18] | N[2116];A[103];H[259] | ABOVE 5%, BELOW 15% |  |  | Serum |  |
-| 1589 | s-yer3ab |  |  | 1224 | 1173 | 76% | name | 98.45 |  | AF[,320] AM[,320] | N[355] | BELOW 98% |  |  | Serum |  |
-| 1590 | s-yer9ab |  |  | 1451 | 1381 | 90% | name | 98.97 |  | AF[,160] AM[,160] | N[435] | BELOW 99% |  |  | Serum |  |
-| 1591 | s-yerp1ab |  |  | 1435 | 1359 | 89% | name | 99.23 |  | AF[,160] AM[,160] | N[454] | BELOW 99% |  |  | Serum |  |
-| 1592 | s-yerp3ab |  |  | 1524 | 1440 | 95% | name | 99.54 |  | AF[,160] AM[,160] | N[441] | BELOW 99% |  |  | Serum |  |
-| 1593 | u-ds5b |  |  | 1156 | 1103 | 100% | name | 100 |  |  |  | NEG 1% |  |  | Urine |  |
-| 1594 | u-ds6a |  |  | 1325 | 1235 | 100% | name | 100 |  |  |  | NEG 3% |  |  | Urine |  |
-| 1595 | vt-phivab |  |  | 516 | 499 | 100% | name | 100 |  |  |  |  |  |  | Point-of-care test |  |
+| 1558 | -eiaikaa |  |  | 215 | 204 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1559 | b-ghbpika |  |  | 141 | 51 | 100% | name | 0 |  |  | A[118] |  |  |  | Blood |  |
+| 1560 | b-hb-pika |  |  | 376 | 254 | 100% | name+values | 0.53 | [96, 106, 115, 122, 129, 133, 138, 143, 150] |  |  |  |  |  | Blood |  |
+| 1561 | b-hb/pika | g/l | g/l | 2581 | 1425 | 99% | name+unit+values | 0 | [102, 113, 119, 124, 129, 134, 139, 144, 152] | AF[117,155] AM[134,167] MF[117,155] MM[124,161] | N[1596];L[886];H[99] |  |  |  | Blood |  |
+| 1562 | b-hbpika | g/l | g/l | 178 | 158 | 73% | name+unit+values | 0 | [104, 116, 124, 129, 134, 137, 142, 147, 154] |  | A[58] |  |  |  | Blood |  |
+| 1563 | b-leuk-pika | e9/l | e9/l | 480 | 247 | 100% | name+unit+values | 0 | [4.9, 6, 6.8, 7.6, 8.3, 9.4, 10.6, 11.9, 13.7] |  |  |  |  |  | Blood |  |
+| 1564 | b-leupika | e9/l | e9/l | 122 | 113 | 90% | name+unit+values | 0 | [5.3, 6.2, 6.8, 7.4, 8, 8.9, 9.5, 10.2, 12.8] |  | A[55] |  |  |  | Blood |  |
+| 1565 | b-napika | mmol/l | mmol/l | 126 | 102 | 100% | name+unit+values | 0 | [130, 134, 137, 139, 139, 140, 141, 141, 143] |  | L[34] |  |  |  | Blood |  |
+| 1566 | c-ancapika |  |  | 101 | 99 | 100% | name | 100 |  |  | A[7] | NEG 85% |  |  |  |  |
+| 1567 | cb-bepika |  |  | 3207 | 1197 | 100% | name+values | 7.3 | [-4, -2, 0, 1, 2, 4, 5, 8, 12] | AF[-2.5,2.5] AM[-2.5,2.5] | A[1953] |  |  |  | Capillary blood |  |
+| 1568 | cb-phpika |  |  | 1702 | 713 | 100% | name+values | 0.29 | [7.36, 7.39, 7.4, 7.41, 7.42, 7.43, 7.45, 7.46, 7.48] | AF[7.35,7.45] AM[7.35,7.45] | A[542] |  |  |  | Capillary blood |  |
+| 1569 | ghbpika | mmol/mol | mmol/mol | 158 | 43 | 100% | name+unit | 0 |  |  |  |  |  |  |  |  |
+| 1570 | hb-pika | g/l | g/l | 1804 | 1117 | 73% | name+unit+values | 0 | [98, 110, 116, 122, 128, 132, 138, 144, 153] | AF[117,155] AM[134,167] | A[369] |  |  |  | Hemoglobin |  |
+| 1571 | hb-pika |  |  | 651 | 463 | 27% | name+values | 4.92 | [95, 111, 120, 126, 130, 135, 140, 146, 155] |  | A[114] |  |  |  | Hemoglobin |  |
+| 1572 | hbpika | g/l | g/l | 1142 | 860 | 78% | name+unit+values | 0 | [105, 119, 126, 131, 136, 140, 145, 150, 157] | AF[121,160] AM[139,173] | A[399] |  |  |  |  |  |
+| 1573 | hbpika |  |  | 327 | 240 | 22% | name+values | 1.53 | [91, 104, 113, 120, 125, 130, 135, 143, 152] | AF[121,160] AM[139,173] MF[121,160] | N[95];L[108] |  |  |  |  |  |
+| 1574 | hema-pika |  |  | 1349 | 986 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1575 | k-pika | mmol/l | mmol/l | 1408 | 726 | 98% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.5] | AM[3.3,4.8] | A[107] |  |  |  |  |  |
+| 1576 | kpika | mmol/l | mmol/l | 2342 | 1467 | 99% | name+unit+values | 0 | [3.5, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.4, 4.5] | AF[3.3,4.8] | A[162] |  |  |  |  |  |
+| 1577 | laktpika | mmol/l | mmol/l | 1191 | 889 | 99% | name+unit+values | 0 | [0.6, 0.8, 0.9, 1.1, 1.3, 1.5, 1.8, 2.2, 3] | AM[0.6,2.4] | A[280] |  |  |  |  |  |
+| 1578 | leuk-pika | e9/l | e9/l | 978 | 751 | 65% | name+unit+values | 0 | [4.5, 5.3, 6, 6.6, 7.3, 8, 8.7, 9.7, 11.1] | AF[3.4,8.2] AM[3.4,8.2] | A[368] |  |  |  |  |  |
+| 1579 | leuk-pika |  |  | 526 | 375 | 35% | name+values | 5.51 | [4.8, 5.6, 6.3, 6.9, 7.6, 8.1, 9, 10.2, 12.2] |  | A[202] |  |  |  |  |  |
+| 1580 | leukpika | e9/l | e9/l | 793 | 476 | 77% | name+unit+values | 0 | [4.9, 5.8, 6.5, 7, 7.7, 8.2, 9, 10, 12] | AF[3.4,8.2] AM[3.4,8.2] | A[320] |  |  |  |  |  |
+| 1581 | leukpika |  |  | 236 | 132 | 23% | name+values | 1.27 | [4.6, 5.6, 6.5, 7.3, 8, 8.9, 9.7, 11, 13.4] |  |  |  |  |  |  |  |
+| 1582 | na-pika | mmol/l | mmol/l | 1412 | 725 | 98% | name+unit+values | 0 | [134, 137, 139, 140, 141, 142, 142, 143, 144] | AF[137,144] | A[371] |  |  |  | Nail |  |
+| 1583 | nakglupika |  |  | 252 | 158 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1584 | napika | mmol/l | mmol/l | 2339 | 1464 | 99% | name+unit+values | 0 | [133, 136, 138, 139, 140, 140, 141, 142, 143] | AF[137,144] | A[543] |  |  |  |  |  |
+| 1585 | p-ancapika |  |  | 101 | 100 | 100% | name | 100 |  |  |  | NEG 88% |  |  | Plasma |  |
+| 1586 | p-aptaika | s | s | 136 | 121 | 92% | name+unit+values | 0 | [32, 33, 34, 35, 36, 37, 39, 41, 47] |  | A[46] |  |  |  | Plasma |  |
+| 1587 | p-kpika | mmol/l | mmol/l | 302 | 229 | 98% | name+unit+values | 0 | [3.4, 3.6, 3.7, 3.9, 4, 4.1, 4.2, 4.3, 4.6] |  | A[20] |  |  |  | Plasma |  |
+| 1588 | p-napika | mmol/l | mmol/l | 305 | 229 | 100% | name+unit+values | 0 | [134, 136, 138, 139, 140, 141, 142, 143, 144] |  | A[95] |  |  |  | Plasma |  |
+| 1589 | p-pctpika | ug/l | ug/l | 141 | 108 | 79% | name+unit+values | 0 | [0.06, 0.08, 0.1, 0.12, 0.17, 0.24, 0.36, 0.71, 2.1] |  |  |  |  |  | Plasma |  |
+| 1590 | p-proaika | s | s | 395 | 52 | 100% | name+unit | 0 |  |  | N[286];L[42] |  |  |  | Plasma |  |
+| 1591 | p-traika | s | s | 153 | 147 | 43% | name+unit+values | 0 | [19, 19, 20, 20, 20, 21, 22, 23, 26] |  | A[17] |  |  |  | Plasma |  |
+| 1592 | p-traika |  |  | 206 | 199 | 57% | name | 80.1 |  |  |  |  |  |  | Plasma |  |
+| 1593 | paksupisar |  |  | 156 | 60 | 100% | name | 100 |  |  |  | NEG 75% |  |  |  |  |
+| 1594 | pt-ekg-pika |  |  | 240 | 185 | 100% | name | 100 |  |  |  |  |  |  | Patient |  |
+| 1595 | ras.aika |  |  | 28318 | 7898 | 100% | name | 100 |  |  |  |  |  |  |  |  |
+| 1596 | s-puumpik |  |  | 2003 | 1738 | 100% | name | 100 |  |  | A[239] | POS 12%, NEG 84% |  |  | Serum |  |
+| 1597 | s-urtikar |  |  | 182 | 176 | 100% | name | 100 |  |  | N[53] | POS 18%, NEG 78% |  |  | Serum |  |
+| 1598 | ts-ihpika |  |  | 168 | 168 | 100% | name | 100 |  |  |  |  |  |  | Tissue |  |
+| 1599 | u-huumpika |  |  | 805 | 276 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 1600 | u-huupika |  |  | 169 | 112 | 100% | name | 100 |  |  | N[7] |  |  |  | Urine |  |
+| 1601 | u-leuk-pik |  |  | 419 | 271 | 100% | name+values | 63.25 | [1, 1, 2, 2, 2, 2, 3, 3, 4] |  |  | NEG 57% |  |  | Urine |  |
+| 1602 | u-leuk-pika |  |  | 245 | 184 | 100% | name+values | 62.86 | [1, 1, 2, 2, 2, 3, 3, 3, 4] |  |  | NEG 55% |  |  | Urine |  |
+| 1603 | u-liuska-pika |  |  | 133 | 105 | 100% | name | 100 |  |  |  |  |  |  | Urine |  |
+| 1604 | u-ph-pika |  |  | 666 | 388 | 100% | name+values | 1.5 | [5.5, 5.5, 5.5, 6, 6, 6, 6.5, 7, 7] |  |  |  |  |  | Urine |  |
+| 1605 | vb-bepika | mmol/l | mmol/l | 574 | 484 | 62% | name+unit+values | 0 | [0, 1, 1, 2, 2, 3, 4, 5, 6] |  | A[285] |  |  |  | Venous blood |  |
+| 1606 | vb-bepika |  |  | 355 | 291 | 38% | name+values | 8.73 | [-9, -6, -5, -4, -3, -2, -2, -1, -1] |  | A[183] |  |  |  | Venous blood |  |
+| 1607 | vb-phpika |  |  | 933 | 716 | 100% | name+values | 0.32 | [7.31, 7.35, 7.36, 7.38, 7.39, 7.4, 7.42, 7.43, 7.45] |  | A[348] |  |  |  | Venous blood |  |
 

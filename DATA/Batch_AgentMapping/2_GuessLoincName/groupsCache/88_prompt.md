@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,43 +158,56 @@ Here is group 88 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4019 | fp-kol | mmol/l | mmol/l | 1462861 | 357125 | 99% | name+unit+values | 0 | [3.2, 3.6, 4, 4.3, 4.6, 4.9, 5.2, 5.6, 6.2] | AF[,5] AM[,5] MF[,5] MM[,5] | N[225549];A[233357];H[134569] |  | fP-Kolesteroli |  | Fasting plasma |  |
-| 4020 | fp-kol |  |  | 20106 | 16439 | 1% | name | 100 |  | AF[,5] AM[,5] MF[,5] MM[,5] | N[505];A[1017];H[24] |  | fP-Kolesteroli |  | Fasting plasma |  |
-| 4021 | fp-kolesteroli | mmol/l | mmol/l | 22402 | 14626 | 99% | name+unit+values | 0 | [2.9, 3.3, 3.6, 3.9, 4.2, 4.5, 4.9, 5.3, 5.9] | AF[,5] AM[,5] MF[,5] MM[,5] | N[1814];A[6122];H[46] |  |  |  | Fasting plasma |  |
-| 4022 | fp-non-hdl | mmol/l | mmol/l | 7128 | 6499 | 94% | name+unit+values | 0.01 | [1.6, 1.9, 2.1, 2.4, 2.6, 2.9, 3.2, 3.6, 4.1] | AF[,3.8] AM[,3.8] MF[,3.8] MM[,3.8] | N[5382];A[555];H[598] |  | fP-non-HDL-kolesteroli |  | Fasting plasma |  |
-| 4023 | fp-non-hdl-kolesteroli,laskennallinen | mmol/l | mmol/l | 1632 | 1425 | 100% | name+unit+values | 0 | [1.6, 1.9, 2.2, 2.5, 2.7, 3, 3.3, 3.7, 4.3] | AF[,3.8] | N[12];A[295] |  |  |  | Fasting plasma |  |
-| 4024 | fs-kol | mmol/l | mmol/l | 278474 | 116055 | 100% | name+unit+values | 0 | [3.7, 4.1, 4.4, 4.7, 5, 5.3, 5.6, 5.9, 6.4] | AF[,5] AM[,5] MF[,5] MM[,5] | N[42866];A[7988];H[125302] |  | fS-Kolesteroli |  | Fasting serum |  |
-| 4025 | fs-kol |  |  | 542 | 477 | 0% | name | 100 |  | AF[,5] AM[,5] | N[62];H[27] |  | fS-Kolesteroli |  | Fasting serum |  |
-| 4026 | fs-kolesteroli | mmol/l | mmol/l | 3987 | 2850 | 100% | name+unit+values | 0 | [3.8, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6, 6.5] | AF[0,5] AM[0,5] | N[1945];A[1926];H[83] |  |  |  | Fasting serum |  |
-| 4027 | fs-non-hdl | % | % | 563 | 547 | 28% | name+unit+values | 0 | [22, 26, 28, 30, 33, 35, 38, 41, 46] |  | N[563] |  | fS-non-HDL-kolesteroli |  | Fasting serum |  |
-| 4028 | fs-non-hdl | mmol/l | mmol/l | 1032 | 975 | 50% | name+unit+values | 0 | [2, 2.4, 2.7, 3, 3.2, 3.5, 3.8, 4.1, 4.6] | AF[,3.8] AM[,3.8] | N[579];A[40];H[97] |  | fS-non-HDL-kolesteroli |  | Fasting serum |  |
-| 4029 | hdl-kolesteroli | mmol/l | mmol/l | 12413 | 9314 | 100% | name+unit+values | 0 | [1.01, 1.14, 1.25, 1.35, 1.45, 1.55, 1.68, 1.84, 2.08] | AF[1.2,] AM[1,] | N[3926];L[657] |  |  |  |  |  |
-| 4030 | kolesteroli | mmol/l | mmol/l | 28078 | 21007 | 99% | name+unit+values | 0 | [3, 3.4, 3.7, 4, 4.3, 4.6, 5, 5.4, 5.9] | AF[,5] AM[,5] | N[8695];A[2564];H[3591] |  |  |  |  |  |
-| 4031 | kolesteroli,lowdensity | mmol/l | mmol/l | 5977 | 4618 | 100% | name+unit+values | 0 | [1.7, 2.1, 2.4, 2.7, 2.9, 3.2, 3.5, 3.8, 4.2] | AF[,3] AM[,3] | N[3308];H[2669] |  |  |  |  |  |
-| 4032 | kolesteroli/hdl-kolesteroli-suhde |  |  | 5526 | 4445 | 100% | name+values | 92 | [2.2, 2.4, 2.7, 2.9, 3.2, 3.4, 3.7, 4.1, 4.6] |  | N[87];H[15] |  |  |  |  |  |
-| 4033 | kolesteroli/hdl-suhde |  | ratio | 51597 | 34581 | 100% | name+unit+values | 0.03 | [2.3, 2.6, 2.8, 3, 3.3, 3.5, 3.8, 4.2, 4.9] |  | N[21190];H[6434] |  |  |  |  |  |
-| 4034 | kolesteroli/lipidit | mmol/l | mmol/l | 2903 | 1922 | 100% | name+unit+values | 0 | [3.7, 4, 4.3, 4.6, 4.8, 5.1, 5.4, 5.7, 6.2] | AF[,5] AM[,5] | N[1580];A[1323] |  |  |  |  |  |
-| 4035 | kolesterolinjahdl-kolesterolinsuhde |  |  | 865 | 662 | 98% | name+values | 1.97 | [2.5, 2.8, 3, 3.2, 3.4, 3.7, 4, 4.3, 5.08] | AF[0,4] | N[635];A[221] |  |  |  |  |  |
-| 4036 | kolesteroliplasmasta | mmol/l | mmol/l | 695 | 501 | 100% | name+unit+values | 0 | [3.7, 4.1, 4.4, 4.7, 4.9, 5.1, 5.4, 5.7, 6.1] |  | N[385];A[310] |  |  |  |  |  |
-| 4037 | ldl-kolesteroli | mmol/l | mmol/l | 20920 | 12806 | 100% | name+unit+values | 0 | [1.1, 1.4, 1.6, 1.8, 2, 2.2, 2.6, 3, 3.5] | AF[,3] AM[,3] | N[7156];H[1537] |  |  |  |  |  |
-| 4038 | non-hdl |  | mmol/l | 80866 | 46653 | 100% | name+unit+values | 0.04 | [2.2, 2.6, 2.9, 3.2, 3.5, 3.7, 4, 4.4, 4.9] | AF[,3.8] AM[,3.8] | N[15287];A[139];H[21870] |  |  |  |  |  |
-| 4039 | non-hdl-kolesteroli | mmol/l | mmol/l | 4043 | 3496 | 91% | name+unit+values | 0 | [2, 2.3, 2.6, 2.9, 3.2, 3.5, 3.7, 4.1, 4.6] |  | N[49];A[8] |  |  |  |  |  |
-| 4040 | non-hdl-kolesteroli(-non-hdl) | mmol/l | mmol/l | 1864 | 1605 | 100% | name+unit+values | 0 | [2, 2.3, 2.6, 2.8, 3.1, 3.4, 3.6, 4, 4.4] |  |  |  |  |  |  |  |
-| 4041 | non-hdl-kolesteroli,paastoplasma | mmol/l | mmol/l | 10959 | 9320 | 100% | name+unit+values | 0 | [1.6, 1.9, 2.1, 2.3, 2.6, 2.8, 3.1, 3.6, 4.1] | AF[,3.8] AM[,3.8] | A[1777] |  |  |  |  |  |
-| 4042 | non-hdl-kolesteroli,plasma | mmol/l | mmol/l | 7624 | 6773 | 100% | name+unit+values | 0 | [1.6, 1.9, 2.1, 2.3, 2.6, 2.9, 3.2, 3.6, 4.2] | AF[,3.8] | A[1351] |  |  |  |  |  |
-| 4043 | non-hdl-kolesteroli,plasmasta,laskennallinen | mmol/l | mmol/l | 1449 | 1322 | 100% | name+unit+values | 0 | [2, 2.3, 2.6, 2.8, 3, 3.2, 3.5, 3.9, 4.3] | AF[,3.8] AM[,3.8] | N[972];A[158];H[144] |  |  |  |  |  |
-| 4044 | p-kol | mmol/l | mmol/l | 370108 | 165336 | 99% | name+unit+values | 0 | [3, 3.4, 3.7, 4, 4.3, 4.6, 4.9, 5.3, 5.9] | AF[,5] AM[,5] MF[,5] MM[,5] | N[142256];A[42110];H[47337] |  | P -Kolesteroli |  | Plasma |  |
-| 4045 | p-kol |  |  | 3648 | 3213 | 1% | name | 100 |  | AF[0,5] AM[0,5] | N[199];A[6] |  | P -Kolesteroli |  | Plasma |  |
-| 4046 | p-kolesteroli | mmol/l | mmol/l | 9208 | 6868 | 100% | name+unit+values | 0.01 | [2.9, 3.3, 3.6, 3.9, 4.2, 4.5, 4.9, 5.3, 5.9] | AF[,5] AM[,5] | N[1202];A[2288];H[44] |  |  |  | Plasma |  |
-| 4047 | p-kolesteroli,hdl | mmol/l | mmol/l | 548 | 444 | 100% | name+unit+values | 0 | [0.91, 1.04, 1.15, 1.24, 1.33, 1.42, 1.55, 1.73, 1.97] | AF[1.2,] AM[1,] | N[202];L[65] |  |  |  | Plasma |  |
-| 4048 | p-kolesteroli,ldl | mmol/l | mmol/l | 1557 | 1306 | 99% | name+unit+values | 0 | [1, 1.1, 1.3, 1.4, 1.6, 1.8, 2, 2.4, 3] | AF[,3] AM[,3] | N[917];H[89] |  |  |  | Plasma |  |
-| 4049 | p-ldllaskennallinen | mmol/l | mmol/l | 1267 | 1073 | 99% | name+unit+values | 0 | [1.9, 2.2, 2.5, 2.8, 3, 3.2, 3.4, 3.7, 4.1] | AF[,3] | N[654];A[613] |  |  |  | Plasma |  |
-| 4050 | p-non-hdl | mmol/l | mmol/l | 24011 | 21442 | 98% | name+unit+values | 0 | [1.7, 1.9, 2.2, 2.5, 2.7, 3, 3.3, 3.7, 4.2] | AF[,3.8] AM[,3.8] MF[,3.8] MM[,3.8] | N[18442];A[703];H[3602] |  | P -non-HDL-kolesteroli |  | Plasma |  |
-| 4051 | p-non-hdl,laskennallinen | mmol/l | mmol/l | 1490 | 1324 | 100% | name+unit+values | 0 | [1.5, 1.7, 1.9, 2.1, 2.3, 2.6, 3, 3.4, 4] |  |  |  |  |  | Plasma |  |
-| 4052 | p-non-hdl-kolesteroli,laskennallinen | mmol/l | mmol/l | 5083 | 4906 | 100% | name+unit+values | 0 | [1.6, 1.9, 2.1, 2.4, 2.6, 2.9, 3.3, 3.6, 4.1] | AF[,3.8] AM[,3.8] MF[,3.8] MM[,3.8] | N[279];A[748];H[71] |  |  |  | Plasma |  |
-| 4053 | pf-kol | mmol/l | mmol/l | 674 | 545 | 63% | name+unit+values | 0 | [0.67, 0.95, 1.1, 1.3, 1.5, 1.8, 2, 2.3, 2.8] |  | H[22] |  | Pf-Kolesteroli |  | Pleural fluid |  |
-| 4054 | s-kol | mmol/l | mmol/l | 54860 | 42194 | 99% | name+unit+values | 0 | [3.5, 3.9, 4.2, 4.5, 4.8, 5, 5.3, 5.7, 6.1] | AF[,5] AM[,5] | N[31049];A[341];H[22247] |  | S -Kolesteroli |  | Serum |  |
-| 4055 | s-kolesteroli/hdl-kolesterolisuhde |  |  | 1155 | 629 | 100% | name+values | 39.39 | [2.1, 2.3, 2.4, 2.6, 2.8, 3, 3.3, 3.7, 4.3] |  | N[28] |  |  |  | Serum |  |
-| 4056 | s-non-hdl | mmol/l | mmol/l | 4539 | 4287 | 87% | name+unit+values | 0 | [2, 2.3, 2.6, 2.8, 3.1, 3.4, 3.7, 4, 4.6] | AF[,3.8] AM[,3.8] | N[3288];H[637];I[6] |  | S -non-HDL-kolesteroli |  | Serum |  |
-| 4057 | s-non-hdl |  |  | 659 | 644 | 13% | name+values | 86.8 | [2.3, 2.5, 2.7, 2.9, 3.1, 3.3, 3.6, 4.2, 5.2] |  | N[87] |  | S -non-HDL-kolesteroli |  | Serum |  |
+| 3969 | ab-hb | g/l | g/l | 329964 | 31049 | 97% | name+unit+values | 0 | [87, 94, 99, 104, 109, 116, 122, 130, 140] | AF[117,155] AM[134,167] MF[116,154] MM[116,154] | N[64637];A[6488];L[200019];H[1805] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Arterial blood |  |
+| 3970 | ab-hb |  |  | 9323 | 2128 | 3% | name | 99.84 |  | AF[117,155] AM[134,167] | N[75] | BELOW <1% |  | Hemoglobiini; Hemoglobiini, kokonais | Arterial blood |  |
+| 3971 | ab-hb-met | % | % | 319219 | 29708 | 100% | name+unit+values | 0 | [0.1, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.1] | AF[0,2] AM[0,2] MF[0,2] MM[0,2] | N[261576];A[41];L[6542];H[1085] |  |  | Methemoglobiini | Arterial blood |  |
+| 3972 | ab-hb-met |  |  | 561 | 431 | 0% | name+values | 82.71 | [-1, -0.6, -0.3, -0.1, 0.1, 0.2, 0.3, 0.4, 0.9] | AF[0,1.5] AM[0,2] | N[41];A[26] | BELOW 13% |  | Methemoglobiini | Arterial blood |  |
+| 3973 | ab-hbo2 | % | % | 323634 | 30441 | 100% | name+unit+values | 0 | [90.7, 93, 94, 95, 95.5, 96, 97, 97, 98] | AF[94,98] AM[94,98] MF[94,98] MM[94,98] | N[163379];A[6366];L[78133];H[25017] |  | aB-Oksihemoglobiini |  | Arterial blood |  |
+| 3974 | ab-hbo2 |  |  | 331 | 276 | 0% | name | 94.56 |  | AF[94,98] | N[83] |  | aB-Oksihemoglobiini |  | Arterial blood |  |
+| 3975 | ab-hemoglobiini | g/l | g/l | 13076 | 3504 | 100% | name+unit+values | 0 | [88, 95, 102, 108, 114, 121, 127, 134, 144] | AF[117,155] AM[134,167] | N[1306];A[4113];L[2575];H[77] |  |  |  | Arterial blood |  |
+| 3976 | ab-methemoglobiini | % | % | 5709 | 2666 | 97% | name+unit+values | 0 | [0.2, 0.4, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] | AF[0,1] AM[0,1] | N[2886];A[250];H[14] |  |  |  | Arterial blood |  |
+| 3977 | ab-methemoglobiini |  |  | 177 | 139 | 3% | name | 62.15 |  | AF[0,1] AM[0,1] | N[6];A[93] | BELOW 47% |  |  | Arterial blood |  |
+| 3978 | b-hb | e9/l | e9/l | 1228 | 686 | 0% | name+unit+values | 0 | [106, 114, 121, 126, 132, 136, 141, 146, 152] |  | N[793] |  | B -Hemoglobiini |  | Blood |  |
+| 3979 | b-hb | g/l | g/l | 11790216 | 477115 | 99% | name+unit+values | 0.02 | [99, 111, 119, 125, 131, 135, 140, 145, 152] | AF[117,155] AM[134,167] MF[116,154] MM[116,154] | N[2081934];A[2983161];AA[181];L[1425414];LL[25924];H[107624] |  | B -Hemoglobiini |  | Blood |  |
+| 3980 | b-hb |  |  | 95871 | 43925 | 1% | name | 100 |  | AF[117,155] AM[134,167] MF[117,155] MM[130,161] | N[2584];A[24002];AA[16];L[302];H[20] |  | B -Hemoglobiini |  | Blood |  |
+| 3981 | b-hb-met | % | % | 83981 | 17246 | 90% | name+unit+values | 0 | [0.4, 0.6, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5] | AF[,3] AM[,3] MF[,2] MM[,2] | N[3490];A[706];H[24] |  | B -Methemoglobiini |  | Blood |  |
+| 3982 | b-hb-met |  |  | 9025 | 2256 | 10% | name+values | 98.98 | [-0.9, -0.4, -0.3, -0.2, -0.1, -0.1, -0.1, 0.5, 0.8] | AF[,3] AM[,3] MM[,3] | A[22] |  | B -Methemoglobiini |  | Blood |  |
+| 3983 | b-hb-o |  |  | 230 | 159 | 86% | name+values | 2.17 | [95, 106, 114, 121, 127, 131, 137, 143, 149] |  |  |  |  | Hemoglobiini (kval); Veri mahanesteestä (kval) | Blood | Qualitative test (also semi-quantitative) |
+| 3984 | b-hemoglobiini | g/l | g/l | 298093 | 74632 | 100% | name+unit+values | 0 | [103, 114, 122, 128, 132, 137, 141, 146, 153] | AF[117,155] AM[134,167] MF[117,155] MM[134,167] | N[89287];A[82782];L[18249];LL[31];H[2278] |  |  |  | Blood |  |
+| 3985 | b-hemoglobiini |  |  | 829 | 693 | 0% | name | 100 |  | AF[117,155] AM[134,167] | N[100];A[16] |  |  |  | Blood |  |
+| 3986 | b-hemoglopiini | g/l | g/l | 466 | 131 | 100% | name+unit+values | 0 | [108, 118, 128, 134, 138, 142, 145, 149, 153] |  | N[103];A[96] |  |  |  | Blood |  |
+| 3987 | cb-hb | g/l | g/l | 16463 | 6313 | 87% | name+unit+values | 0 | [97, 107, 115, 121, 128, 134, 140, 147, 157] | AF[125,160] MF[114,145] | N[128];A[141];L[16] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Capillary blood |  |
+| 3988 | cb-hb |  |  | 2547 | 2040 | 13% | name | 100 |  |  | N[18] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Capillary blood |  |
+| 3989 | cb-hemoglobiini | g/l | g/l | 191 | 150 | 74% | name+unit+values | 0 | [117, 122, 130, 134, 137, 141, 143, 150, 156] |  |  |  |  |  | Capillary blood |  |
+| 3990 | hb |  |  | 969 | 702 | 98% | name+values | 0.62 | [102, 112, 120, 125, 129, 134, 138, 143, 149] |  |  |  |  | Hemoglobiini; Hemoglobiini, kokonais |  |  |
+| 3991 | hemoglobiini | g/l | g/l | 1399 | 1069 | 95% | name+unit+values | 0 | [122, 128, 133, 136, 139, 142, 145, 148, 154] | AF[117,155] AM[134,167] | N[1196];A[203] |  |  |  |  |  |
+| 3992 | hoitajienhemoglobiini-a1c | mmol/mol | mmol/mol | 124 | 116 | 17% | name+unit+values | 0.81 | [47, 51, 53, 56, 62, 66, 69, 77, 87] |  |  |  |  |  |  |  |
+| 3993 | hoitajienhemoglobiini-a1c |  |  | 605 | 320 | 83% | name+values | 0 | [46, 50, 53, 56, 58, 61, 65, 70, 78] |  |  |  |  |  |  |  |
+| 3994 | hoitajienhemoglobiinitutkimus |  |  | 137 | 117 | 100% | name+values | 0 | [93, 108, 118, 124, 130, 136, 140, 146, 154] |  |  |  |  |  |  |  |
+| 3995 | methemoglobiini,veri | % | % | 8243 | 4095 | 95% | name+unit+values | 0 | [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.2] | AF[,2] AM[,2] MF[,2] MM[,2] | N[298];A[89] |  |  |  |  |  |
+| 3996 | methemoglobiini,veri |  |  | 444 | 373 | 5% | name | 92.12 |  | AF[,2] AM[,2] |  |  |  |  |  |  |
+| 3997 | p-haptog | g/l | g/l | 21792 | 13387 | 87% | name+unit+values | 0 | [0.43, 0.71, 0.93, 1.13, 1.34, 1.56, 1.81, 2.15, 2.67] | AF[0.29,2] AM[0.29,2] MF[0.29,2] MM[0.29,2] | N[7607];A[2586];L[940];H[3042] |  |  | Haptoglobiini | Plasma |  |
+| 3998 | p-haptog |  |  | 3246 | 1323 | 13% | name | 100 |  | AF[0.29,2] AM[0.29,2] MM[0.29,2] | A[1271];L[1611];H[286] | ABOVE 10%, BELOW 88% |  | Haptoglobiini | Plasma |  |
+| 3999 | p-haptoglobiini | g/l | g/l | 3202 | 2485 | 87% | name+unit+values | 0 | [0.5, 0.8, 1, 1.2, 1.4, 1.65, 1.9, 2.3, 2.9] | AF[0.3,2] AM[0.3,2] | N[1449];A[893];L[7];H[91] |  |  |  | Plasma |  |
+| 4000 | p-haptoglobiini |  |  | 480 | 295 | 13% | name+values | 79.58 | [0.47, 0.8, 1.05, 1.3, 1.5, 1.7, 1.9, 2.2, 2.5] | AF[0.3,2] AM[0.3,2] | N[72];A[378] | BELOW 72% |  |  | Plasma |  |
+| 4001 | p-hb | mg/l | mg/l | 8610 | 1572 | 91% | name+unit+values | 0.12 | [31, 39, 46, 53, 60, 69, 80, 96, 133] | AF[,50] AM[,50] MF[,50] MM[,50] | N[867];A[3808];H[1657] |  | P -Hemoglobiini |  | Plasma |  |
+| 4002 | p-hb |  |  | 857 | 678 | 9% | name+values | 53.91 | [58, 89, 111, 124, 133, 140, 148, 153, 159] | AF[10,50] AM[10,50] | N[82];A[63];H[16];HH[10] | BELOW 4% | P -Hemoglobiini |  | Plasma |  |
+| 4003 | p-myogl | ug/l | ug/l | 36693 | 16044 | 95% | name+unit+values | 0.22 | [35, 48, 66, 93, 135, 212, 362, 694, 1848] | AF[0,50] AM[0,70] MF[0,50] MM[0,70] | N[3255];A[18090];L[64];H[8232] |  | P -Myoglobiini |  | Plasma |  |
+| 4004 | p-myogl |  |  | 1989 | 1432 | 5% | name+values | 63 | [34, 45, 58, 79, 106, 141, 214, 359, 929] | AF[25,58] AM[28,72] MF[,58] MM[,70] | N[55];A[725];L[71];H[163] | ABOVE 3%, BELOW 44% | P -Myoglobiini |  | Plasma |  |
+| 4005 | p-myoglobiini | ug/l | ug/l | 760 | 468 | 97% | name+unit+values | 0 | [38, 52, 70, 105, 151, 264, 478, 989, 2086] |  | A[587] |  |  |  | Plasma |  |
+| 4006 | s-haptog | g/l | g/l | 12218 | 7873 | 87% | name+unit+values | 0.67 | [0.48, 0.71, 0.93, 1.12, 1.32, 1.55, 1.8, 2.16, 2.7] | AF[0.3,2] AM[0.29,2] MF[0.3,2] | N[590];A[3282];L[46];H[188] |  | S -Haptoglobiini |  | Serum |  |
+| 4007 | s-haptog |  |  | 1766 | 838 | 13% | name | 100 |  | AF[0.29,2] AM[0.29,2] | A[1446];L[114] | ABOVE 3%, BELOW 84% | S -Haptoglobiini |  | Serum |  |
+| 4008 | s-haptoglobiini | g/l | g/l | 232 | 193 | 90% | name+unit+values | 0 | [0.72, 0.95, 1.23, 1.5, 1.75, 1.98, 2.29, 2.57, 3.12] | AM[0.29,2] | N[6];A[96] |  |  |  | Serum |  |
+| 4009 | s-myogl | ug/l | ug/l | 583 | 318 | 94% | name+unit+values | 0 | [43, 57, 76, 108, 175, 318, 677, 1617, 5510] | AF[19,55] AM[23,65] | A[371];H[12];HH[69] |  | S -Myoglobiini |  | Serum |  |
+| 4010 | u-hb |  |  | 104 | 89 | 100% | name | 92.31 |  |  | N[14] | NEG 46%, BELOW 38% | U -Hemoglobiini |  | Urine |  |
+| 4011 | ua-hb | g/l | g/l | 181 | 180 | 100% | name+unit+values | 0 | [140, 147, 154, 161, 165, 169, 175, 180, 187] |  | N[51] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Umbilical artery blood |  |
+| 4012 | ulosteenhemoglobiini |  |  | 1281 | 950 | 93% | name | 100 |  |  | N[1252];H[14] | ABOVE 2%, BELOW 90% |  |  |  |  |
+| 4013 | vb-hb | g/l | g/l | 65623 | 18443 | 96% | name+unit+values | 0 | [89, 96, 103, 109, 116, 124, 133, 141, 152] | AF[117,155] AM[134,167] MF[116,154] MM[116,154] | N[11704];A[10466];L[22081];H[1472] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Venous blood |  |
+| 4014 | vb-hb |  |  | 2888 | 1181 | 4% | name+values | 96.05 | [113, 121, 129, 132, 135, 139, 143, 146, 154] | AF[117,155] AM[134,167] | N[19];A[30] |  |  | Hemoglobiini; Hemoglobiini, kokonais | Venous blood |  |
+| 4015 | vb-hb-met | % | % | 66702 | 21355 | 99% | name+unit+values | 0 | [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.1] | AF[0,2] AM[0,2] MF[0,2] MM[0,2] | N[35134];A[36];L[357];H[91] |  |  | Methemoglobiini | Venous blood |  |
+| 4016 | vb-hb-met |  |  | 341 | 318 | 1% | name | 78.59 |  | AM[0,2] | N[15] | BELOW 3% |  | Methemoglobiini | Venous blood |  |
+| 4017 | vb-hbo2 | % | % | 36606 | 10881 | 100% | name+unit+values | 0 | [41, 54, 61, 66, 70, 74, 79, 86, 94] | AF[64,80] AM[64,80] MF[64,80] MM[64,80] | N[12702];A[429];L[12820];H[9891] |  | vB-Oksihemoglobiini |  | Venous blood |  |
+| 4018 | vb-hemoglobiini | g/l | g/l | 2782 | 988 | 98% | name+unit+values | 0 | [89, 97, 103, 109, 115, 121, 129, 139, 150] | AM[134,167] | N[407];A[611];L[717];H[46] |  |  |  | Venous blood |  |
+| 4019 | vb-methemoglobiini | % | % | 17874 | 6409 | 99% | name+unit+values | 0.01 | [0.3, 0.4, 0.5, 0.6, 0.6, 0.7, 0.8, 0.9, 1] | AF[0,1] AM[0,1] MF[0,1] MM[0,1] | N[9942];A[877] |  |  |  | Venous blood |  |
+| 4020 | vb-methemoglobiini |  |  | 135 | 118 | 1% | name | 91.11 |  | AF[0,1] AM[0,1] | N[27];A[63] | BELOW 53% |  |  | Venous blood |  |
 

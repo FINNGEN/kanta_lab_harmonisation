@@ -1,381 +1,330 @@
 {
   "rows": [
     {
-      "row_id": 3410,
-      "omop_concept_id": "3021879",
-      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
-      "reasoning": "Hepatitis B virus core Ab bcs hepatiittib-virus,c-antigeeni,vasta-aineet ; [Presence] bcs qualitative viral serology with NEG 4% and no numeric values ; in Serum bcs no specimen stated in TEST_NAME and serum is standard for HBV serology",
+      "row_id": 3260,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edt is a truncated administrative/collection code for a blood EDTA sample tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3261,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edta is an administrative/collection code for a blood EDTA sample tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3262,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edta-blo is an administrative/collection code for a blood EDTA sample tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3263,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edta-nä (blood EDTA-näyte) is an administrative/collection code for an EDTA blood sample, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3264,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edta-näy (blood EDTA-näyte) is an administrative/collection code for an EDTA blood sample, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3265,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edta10ml is an administrative/collection code for a 10 mL EDTA blood tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3266,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edta2 is an administrative/collection code for a blood EDTA sample tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3267,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edta20 is an administrative/collection code for a 20 mL EDTA blood tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3268,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edta20ml is an administrative/collection code for a 20 mL EDTA blood tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3269,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edta5/4 is an administrative/collection code for an EDTA blood tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3270,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edtanäy (blood EDTA-näyte) is an administrative/collection code for an EDTA blood sample, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3271,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edtaproj is an administrative/collection code for a project EDTA blood sample, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3272,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edtaputk (EDTA-putki) is an administrative/collection code for an EDTA blood tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3273,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: b-edtatutk is an administrative/collection code for an EDTA blood sample/study tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3274,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs TEST_NAME beeta-1 ; [Mass/volume] bcs UNIT g/l and value_deciles 3.4 to 5 ; in Serum or Plasma bcs no specimen stated in code, inferred from serum electrophoresis concentration range 3.4-5.0 g/L ; by Electrophoresis bcs no non-electrophoresis candidate exists and beta-1 globulin is an electrophoresis fraction",
       "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3275,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs TEST_NAME beeta-2 ; [Mass/volume] bcs UNIT g/l and value_deciles 2 to 5.5 ; in Serum or Plasma bcs no specimen stated in code, inferred from serum electrophoresis concentration range 2.0-5.5 g/L ; by Electrophoresis bcs no non-electrophoresis candidate exists and beta-2 globulin is an electrophoresis fraction",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 3276,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: edta-vara (EDTA spare/reserve sample) is an administrative specimen storage code, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3277,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: edta-veril is an administrative/specimen code for an EDTA blood sample/smear, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3278,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: extra is an administrative code for an extra/reserve sample tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3279,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: p-edta is an administrative/collection code for an EDTA plasma sample, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3280,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: p-edta2 is an administrative/collection code for an EDTA plasma sample, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3281,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: p-edtapak (EDTA-pakaste) is an administrative/storage code for a frozen EDTA plasma sample, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3282,
+      "omop_concept_id": "609162",
+      "omop_concept_name": "Atherosclerotic cardiovascular disease risk assessment score",
+      "reasoning": "Atherosclerotic cardiovascular disease risk assessment score bcs TEST_NAME pt-hertta refers to the Finnish Hertta cardiovascular/coronary event risk assessment and prefix_meaning Patient ; no unit or values present to verify exact scale",
+      "certainty": "low",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "no specimen stated in TEST_NAME, though serum is standard for Finnish HBV core Ab testing"
+          "reason": "pt-hertta has no LongName, unit, or numeric values, so whether it represents the CERT ceramide-based coronary event risk score or another cardiovascular risk score cannot be confirmed from the row."
         }
       ]
     },
     {
-      "row_id": 3411,
-      "omop_concept_id": "21494565",
-      "omop_concept_name": "Hepatitis C virus core Ab+Ag [Presence] in Serum",
-      "reasoning": "Hepatitis C virus core Ab+Ag bcs hepatiittic-virus,antigeeniavasta-aineet,yhdistelmätut ; [Presence] bcs POS 1%, NEG 72% and no numeric values ; in Serum bcs no specimen stated in TEST_NAME and serum is standard for HCV serology",
+      "row_id": 3283,
+      "omop_concept_id": "4099372",
+      "omop_concept_name": "Corneal topography",
+      "reasoning": "Corneal topography bcs TEST_NAME pt-pentaca (truncated Pentacam, a Scheimpflug corneal topographer/tomographer) and prefix_meaning Patient ; no unit or values present",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "no specimen stated in TEST_NAME, and candidate specifies core Ab+Ag while code states antigen and antibodies generally"
-        }
-      ]
-    },
-    {
-      "row_id": 3412,
-      "omop_concept_id": "21494565",
-      "omop_concept_name": "Hepatitis C virus core Ab+Ag [Presence] in Serum",
-      "reasoning": "Hepatitis C virus core Ab+Ag bcs hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätut ; [Presence] bcs POS <1%, NEG 27% and no numeric values ; in Serum bcs no specimen stated in TEST_NAME and serum is standard for HCV serology",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "no specimen stated in TEST_NAME, and candidate specifies core Ab+Ag while code states antigen and antibodies generally"
-        }
-      ]
-    },
-    {
-      "row_id": 3413,
-      "omop_concept_id": "21494565",
-      "omop_concept_name": "Hepatitis C virus core Ab+Ag [Presence] in Serum",
-      "reasoning": "Hepatitis C virus core Ab+Ag bcs hepatiitticvirus,antigeenijavasta-aineet,yhdistelmätutkimus ; [Presence] bcs qualitative viral serology with NEG 3% and no numeric values ; in Serum bcs no specimen stated in TEST_NAME and serum is standard for HCV serology",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "no specimen stated in TEST_NAME, and candidate specifies core Ab+Ag while code states antigen and antibodies generally"
-        }
-      ]
-    },
-    {
-      "row_id": 3414,
-      "omop_concept_id": "1091714",
-      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
-      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-virus,antigeenijavasta-aineet ; [Presence] bcs qualitative HIV serology with NEG 10% and no numeric values ; in Serum or Plasma bcs seerumista in TEST_NAME",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760007",
-          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
-        }
-      ]
-    },
-    {
-      "row_id": 3415,
-      "omop_concept_id": "1091714",
-      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
-      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus ; [Presence] bcs NEG 96% ; in Serum or Plasma bcs no specimen stated in TEST_NAME and serum or plasma is standard for HIV serology",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760007",
-          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+          "omop_concept_id": "4212972",
+          "reason": "Pentacam uses Scheimpflug elevation-based imaging, though the code itself does not specify elevation-based and the plain Corneal topography concept has 70,730 records vs 0."
         },
         {
           "omop_concept_id": "",
-          "reason": "no specimen stated in TEST_NAME"
+          "reason": "Pentacam also measures corneal thickness (pachymetry) and anterior segment parameters, and no LongName or numeric values are present to confirm which output is recorded under pt-pentaca."
         }
       ]
     },
     {
-      "row_id": 3416,
-      "omop_concept_id": "3009628",
-      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
-      "reasoning": "Neutrophil cytoplasmic Ab bcs anca and LongName Neutrofiilien sytoplasma-antigeeni, vasta-aineet ; [Presence] bcs screening autoantibody with no unit or numeric values and N flags ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3032077",
-          "reason": "adds by Immunofluorescence, though no method is stated in TEST_NAME or LongName"
-        }
-      ]
+      "row_id": 3284,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Code unidentifiable: pt-terta has no LongName, analyte_meaning, unit, or values, and no candidate matches an identifiable test for terta.",
+      "certainty": "",
+      "alternatives": []
     },
     {
-      "row_id": 3417,
+      "row_id": 3285,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs TEST_NAME s-beeta-1 ; [Mass/volume] bcs UNIT g/l and value_deciles 3.6 to 5.2 ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs no non-electrophoresis candidate exists and beta-1 globulin is an electrophoresis fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3286,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs TEST_NAME s-beeta-2 ; [Mass/volume] bcs UNIT g/l and value_deciles 2.5 to 4.7 ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs no non-electrophoresis candidate exists and beta-2 globulin is an electrophoresis fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3287,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs TEST_NAME s-beta-1 ; [Mass/volume] bcs UNIT g/l, value_deciles 3.3 to 5, and reference_ranges 3.3-5.7 ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs no non-electrophoresis candidate exists and beta-1 globulin is an electrophoresis fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3288,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs TEST_NAME s-beta-2 ; [Mass/volume] bcs UNIT g/l, value_deciles 2.2 to 5.4, and reference_ranges 2.1-5.2 ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs no non-electrophoresis candidate exists and beta-2 globulin is an electrophoresis fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3289,
+      "omop_concept_id": "3043723",
+      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 1 globulin bcs TEST_NAME s-beta1 ; [Mass/volume] bcs UNIT g/l, value_deciles 3.6 to 5.5, and reference_ranges 2-8 ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs no non-electrophoresis candidate exists and beta-1 globulin is an electrophoresis fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3290,
+      "omop_concept_id": "3043747",
+      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
+      "reasoning": "Beta 2 globulin bcs TEST_NAME s-beta2 ; [Mass/volume] bcs UNIT g/l, value_deciles 2 to 5.3, and reference_ranges 2-8 ; in Serum or Plasma bcs s- prefix (Serum) ; by Electrophoresis bcs no non-electrophoresis candidate exists and beta-2 globulin is an electrophoresis fraction",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 3291,
       "omop_concept_id": "3015171",
       "omop_concept_name": "Extractable nuclear Ab [Units/volume] in Serum",
-      "reasoning": "Extractable nuclear Ab bcs enaab and LongName Tuma, liukoiset antigeenit, vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles 0.1-0.9 and reference_ranges [,0.7] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3418,
-      "omop_concept_id": "3013293",
-      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
-      "reasoning": "Extractable nuclear Ab bcs enaab and LongName Tuma, liukoiset antigeenit, vasta-aineet ; [Presence] bcs empty UNIT, value_missing_p 100 and POS 10%, NEG 56% ; in Serum bcs s- prefix",
-      "certainty": "low",
+      "reasoning": "Extractable nuclear Ab bcs TEST_NAME s-ena ; [Units/volume] bcs value_missing_p 62.4 (37.6% numeric values 0.1-1.2, test_outcome H[66], POS+NEG 61% < 80%) ; in Serum bcs s- prefix (Serum) ; no method stated in code",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3015171",
-          "reason": "reference_ranges [,0.7] and H[11] suggest some laboratories attach a numeric cutoff to this un-united row"
-        },
-        {
-          "omop_concept_id": "3043496",
-          "reason": "POS+NEG is below 80%, so categorical text results could represent interpretation"
+          "omop_concept_id": "3013293",
+          "reason": "61% of records report POS/NEG (value_missing_p 62.4%), so a majority of results under s-ena are qualitative presence rather than numeric."
         }
       ]
     },
     {
-      "row_id": 3419,
-      "omop_concept_id": "3021879",
-      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
-      "reasoning": "Hepatitis B virus core Ab bcs hbcab and LongName Hepatiitti B -virus, c-antigeeni, vasta-aineet ; [Presence] bcs POS 3%, NEG 93% ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3420,
-      "omop_concept_id": "3013527",
-      "omop_concept_name": "Hepatitis B virus core IgM Ab [Presence] in Serum",
-      "reasoning": "Hepatitis B virus core IgM Ab bcs hbcabm and LongName Hepatiitti B -virus, c-antigeeni, IgM-vasta-aineet ; [Presence] bcs qualitative IgM viral serology with NEG 13% and no unit or numeric values ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 3421,
-      "omop_concept_id": "3023421",
-      "omop_concept_name": "Hepatitis B virus surface Ab [Units/volume] in Serum",
-      "reasoning": "Hepatitis B virus surface Ab bcs hbsab and LongName Hepatiitti B -virus, s-antigeeni, vasta-aineet ; [Units/volume] bcs UNIT iu/l and value_deciles 19-594 ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3422,
-      "omop_concept_id": "3023421",
-      "omop_concept_name": "Hepatitis B virus surface Ab [Units/volume] in Serum",
-      "reasoning": "Hepatitis B virus surface Ab bcs hbsab and LongName Hepatiitti B -virus, s-antigeeni, vasta-aineet ; [Units/volume] bcs UNIT miu/ml and value_deciles 19-633 ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3423,
-      "omop_concept_id": "3023421",
-      "omop_concept_name": "Hepatitis B virus surface Ab [Units/volume] in Serum",
-      "reasoning": "Hepatitis B virus surface Ab bcs hbsab and LongName Hepatiitti B -virus, s-antigeeni, vasta-aineet ; [Units/volume] bcs UNIT u/l and value_deciles 10-652 ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3424,
-      "omop_concept_id": "3023421",
-      "omop_concept_name": "Hepatitis B virus surface Ab [Units/volume] in Serum",
-      "reasoning": "Hepatitis B virus surface Ab bcs hbsab and LongName Hepatiitti B -virus, s-antigeeni, vasta-aineet ; [Units/volume] bcs ABOVE 28%, BELOW 46%, value_deciles 12.78-595 and reference_ranges [0,10] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3425,
-      "omop_concept_id": "3021879",
-      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
-      "reasoning": "Hepatitis B virus core Ab bcs hepatiittib-virus,c-antigeeni,vasta-aineet ; [Presence] bcs POS <1%, NEG 97% ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3426,
-      "omop_concept_id": "21494565",
-      "omop_concept_name": "Hepatitis C virus core Ab+Ag [Presence] in Serum",
-      "reasoning": "Hepatitis C virus core Ab+Ag bcs hepatiittic-virus,antigeenijavasta-aineet,yhdistelmätutkimus ; [Presence] bcs NEG 98% ; in Serum bcs s- prefix",
+      "row_id": 3292,
+      "omop_concept_id": "3013293",
+      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
+      "reasoning": "Extractable nuclear Ab bcs TEST_NAME s-enal (ENA variant) ; [Presence] bcs pos_neg_p POS 16%, NEG 80% (96% qualitative) and value_missing_p 100 ; in Serum bcs s- prefix (Serum) ; no method stated in code",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "candidate specifies core Ab+Ag while code states antigen and antibodies generally and has 0 record_count"
+          "reason": "No LongName is present to confirm the meaning of the trailing l in s-enal (likely qualitative/laaja screen)."
         }
       ]
     },
     {
-      "row_id": 3427,
-      "omop_concept_id": "3021879",
-      "omop_concept_name": "Hepatitis B virus core Ab [Presence] in Serum",
-      "reasoning": "Hepatitis B virus core Ab bcs hepatitisbvirus,c-antigeeni,vasta-aineet ; [Presence] bcs qualitative viral serology with NEG 30% and no numeric values ; in Serum bcs s- prefix",
-      "certainty": "medium",
+      "row_id": 3293,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: s-extra is an administrative/collection code for an extra serum sample tube, with no unit, values, or analyte.",
+      "certainty": "",
       "alternatives": []
     },
     {
-      "row_id": 3428,
-      "omop_concept_id": "1091714",
-      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
-      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-viruksenantigeenijavasta-aineet ; [Presence] bcs qualitative HIV serology with NEG 73% and no numeric values ; in Serum or Plasma bcs s- prefix",
+      "row_id": 3294,
+      "omop_concept_id": "",
+      "omop_concept_name": "",
+      "reasoning": "Not a laboratory measurement: s-extra2 is an administrative/collection code for an extra serum sample tube, with no unit, values, or analyte.",
+      "certainty": "",
+      "alternatives": []
+    },
+    {
+      "row_id": 3295,
+      "omop_concept_id": "3042239",
+      "omop_concept_name": "Centromere protein B Ab [Presence] in Serum",
+      "reasoning": "Centromere protein B Ab bcs TEST_NAME s-sentabb (S-SentAbB, centromere B antibodies) ; [Presence] bcs pos_neg_p POS 4%, NEG 96% and value_missing_p 100 ; in Serum bcs s- prefix (Serum) ; no method stated in code",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "40760007",
-          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
+          "omop_concept_id": "3014825",
+          "reason": "If the trailing b in s-sentabb does not specifically denote CENP-B protein B, the general Centromere Ab [Presence] in Serum would apply."
         }
       ]
     },
     {
-      "row_id": 3429,
-      "omop_concept_id": "1091714",
-      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
-      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-virus,antigeenijavasta-aine,yhdistekmätutkimus ; [Presence] bcs NEG 83% ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760007",
-          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
-        }
-      ]
-    },
-    {
-      "row_id": 3430,
-      "omop_concept_id": "1091714",
-      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
-      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-virus,antigeenijavasta-aineet ; [Presence] bcs NEG 98% ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760007",
-          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
-        }
-      ]
-    },
-    {
-      "row_id": 3431,
-      "omop_concept_id": "1091714",
-      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
-      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hi-virus,antigeenijavasta-aineet,yhdistelmätutkimus ; [Presence] bcs NEG 98% ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760007",
-          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
-        }
-      ]
-    },
-    {
-      "row_id": 3432,
-      "omop_concept_id": "1091714",
-      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
-      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivagab and LongName HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus ; [Presence] bcs POS <1%, NEG 96% ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760007",
-          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
-        }
-      ]
-    },
-    {
-      "row_id": 3433,
-      "omop_concept_id": "1091714",
-      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
-      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivirus,antigeenijavasta-aine ; [Presence] bcs qualitative HIV serology with no unit or numeric values ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760007",
-          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
-        }
-      ]
-    },
-    {
-      "row_id": 3434,
-      "omop_concept_id": "1091714",
-      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
-      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivirus,antigeenijavasta-aine,yhdistelmätutkimus ; [Presence] bcs qualitative HIV serology with NEG 27% and no numeric values ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760007",
-          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
-        }
-      ]
-    },
-    {
-      "row_id": 3435,
-      "omop_concept_id": "1091714",
-      "omop_concept_name": "HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma",
-      "reasoning": "HIV 1+2 Ab+HIV1 p24 Ag bcs hivirus,antigeenijavasta-aineet,yhdistelmä ; [Presence] bcs qualitative HIV serology with no unit or numeric values ; in Serum or Plasma bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "40760007",
-          "reason": "same analyte, property and specimen with by Immunoassay and 6.8M OHDSI records, whereas TEST_NAME states no method"
-        }
-      ]
-    },
-    {
-      "row_id": 3436,
-      "omop_concept_id": "3004595",
-      "omop_concept_name": "Liver cytosol Ab [Presence] in Serum",
-      "reasoning": "Liver cytosol Ab bcs lc1ab ; [Presence] bcs -o suffix and POS <1%, NEG 99% ; in Serum bcs s- prefix",
+      "row_id": 3296,
+      "omop_concept_id": "3004176",
+      "omop_concept_name": "fentaNYL [Presence] in Urine",
+      "reasoning": "fentaNYL bcs TEST_NAME u-fenta-o ; [Presence] bcs -o suffix (Qualitative test) and pos_neg_p POS 3%, NEG 96% ; in Urine bcs u- prefix (Urine) ; no method stated in code",
       "certainty": "high",
       "alternatives": []
-    },
-    {
-      "row_id": 3437,
-      "omop_concept_id": "3009628",
-      "omop_concept_name": "Neutrophil cytoplasmic Ab [Presence] in Serum",
-      "reasoning": "Neutrophil cytoplasmic Ab bcs neutrofiiliensytoplasma-antigeeni,vasta-ainetutkimus ; [Presence] bcs screening autoantibody with no unit or numeric values and N flags ; in Serum bcs s- prefix",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3032077",
-          "reason": "adds by Immunofluorescence, though no method is stated in TEST_NAME"
-        }
-      ]
-    },
-    {
-      "row_id": 3438,
-      "omop_concept_id": "3045090",
-      "omop_concept_name": "Basement membrane zone BP180 Ab [Units/volume] in Serum",
-      "reasoning": "Basement membrane zone BP180 Ab bcs pemfiab and LongName Pemfigoidi, BP180-antigeeni, vasta-aineet ; [Units/volume] bcs UNIT u/ml, value_deciles 9-77 and reference_ranges [,9] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3439,
-      "omop_concept_id": "3045090",
-      "omop_concept_name": "Basement membrane zone BP180 Ab [Units/volume] in Serum",
-      "reasoning": "Basement membrane zone BP180 Ab bcs pemfiab and LongName Pemfigoidi, BP180-antigeeni, vasta-aineet ; [Units/volume] bcs ABOVE 1%, BELOW 81%, reference_ranges [,9] and H[28] ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3440,
-      "omop_concept_id": "3020458",
-      "omop_concept_name": "Soluble liver Ab [Presence] in Serum",
-      "reasoning": "Soluble liver Ab bcs slaab ; [Presence] bcs -o suffix and NEG 99% ; in Serum bcs s- prefix",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 3441,
-      "omop_concept_id": "3013293",
-      "omop_concept_name": "Extractable nuclear Ab [Presence] in Serum",
-      "reasoning": "Extractable nuclear Ab bcs tuma,liukoisetantigeenit,vasta-aineet ; [Presence] bcs empty UNIT, value_missing_p 100 and POS 10%, NEG 49% ; in Serum bcs s- prefix",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3015171",
-          "reason": "reference_ranges [,0.7] and BELOW 5% suggest some laboratories use a numeric cutoff on this un-united row"
-        }
-      ]
-    },
-    {
-      "row_id": 3442,
-      "omop_concept_id": "46235448",
-      "omop_concept_name": "HIV 1+2 Ab and HIV1 p24 Ag [Identifier] in Serum, Plasma or Blood by Rapid immunoassay",
-      "reasoning": "HIV 1+2 Ab and HIV1 p24 Ag bcs hivagab and analyte_meaning HI-virus, antigeeni ja vasta-aineet, yhdistelmätutkimus ; [Identifier] bcs no quantitative values and N flags (nearest rapid combo property available) ; in Serum, Plasma or Blood by Rapid immunoassay bcs vt- prefix (Point-of-care test) and N[142]",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "21492993",
-          "reason": "has [Presence] in Serum, Plasma or Blood by Rapid immunoassay, but lacks HIV1 p24 Ag"
-        },
-        {
-          "omop_concept_id": "1091714",
-          "reason": "has [Presence] and both Ab+Ag, but lacks Rapid immunoassay and Blood specimen for vt-"
-        }
-      ]
     }
   ],
-  "reflection": "All 33 rows in group 73 could be mapped to `in_target = TRUE` LOINC concepts, covering HBV core/surface antibodies, HCV Ag+Ab combination assays, HIV Ag+Ab combination assays (including point-of-care `vt-hivagab`), ANCA, ENA, LC-1, SLA, and BP180 pemphigoid antibodies. Notably, `pos_neg_p` with `ABOVE`/`BELOW >= 50%` decisively settled quantitative `[Units/volume]` for un-united rows `3424` (`s-hbsab`, `ABOVE 28%, BELOW 46%`) and `3439` (`s-pemfiab`, `ABOVE 1%, BELOW 81%`). Two vocabulary/process tensions stood out: first, for HIV Ag+Ab (`3414`–`3415`, `3428`–`3435`), the methodless concept `1091714` has `0` OHDSI records while `40760007` (`by Immunoassay`) has 6.8M records; second, for HCV Ag+Ab (`3411`–`3413`, `3426`), only `21494565` (`Hepatitis C virus core Ab+Ag [Presence] in Serum`, 0 records) was available for general HCV antigen+antibody combo tests, and for `3442` (`vt-hivagab`) the only rapid Ag+Ab combo concept was `46235448` (`[Identifier]`). Un-united `s-enaab` (`3418`) and `3441` remain `low` certainty because `value_missing_p = 100` and `POS`/`NEG` suggest `[Presence]` while `reference_ranges` `[,0.7]` point to a quantitative index."
+  "reflection": "Group 73 mixes 22 administrative specimen/tube codes (mainly `b-edta*`, `p-edta*`, `edta-*`, `extra`, `s-extra*`) with 15 diagnostic/measurement rows. All 14 laboratory measurement rows (`beeta-1`, `beeta-2`, `s-beeta-1`, `s-beeta-2`, `s-beta-1`, `s-beta-2`, `s-beta1`, `s-beta2`, `s-ena`, `s-enal`, `s-sentabb`, `u-fenta-o`) and the 2 patient-level non-wet-lab codes (`pt-hertta` mapped to ASCVD risk assessment score with low certainty, `pt-pentaca` mapped to Corneal topography) had usable LOINC or SNOMED candidates. Only `pt-terta` could not be mapped because it lacks a `LongName`, unit, and values and is unidentifiable as written. A key pattern in this group was distinguishing `s-sentabb` (CENP-B antibody, `3042239`) from general Centromere Ab (`3014825`)—where the earlier pass's guess missed the trailing `b`—and avoiding an unstated `by Screen method` on `u-fenta-o`."
 }

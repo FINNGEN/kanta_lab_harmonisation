@@ -104,6 +104,9 @@ For each row:
 Specific things to watch:
 
 - **A panel is not its components.** If the code orders a bundle, the answer is a panel concept, not one of the bundled analytes: `B-PVK` (perusverenkuva, the basic blood count) and `B-TVK` (taydellinen verenkuva, the complete count with differential) are panels, not hemoglobin. Match the panel's breadth to the code: a basic count is not the same concept as a count with a differential. Conversely, do not map a single reported result to a panel concept just because a panel candidate scored well.
+  - **A code that tests for several analytes or pathogens at once is a panel, not its first one.** When the name or `LongName` joins them (`ja`, `+`, or an abbreviation built from several, such as a respiratory test for influenza A and B and SARS-CoV-2), take the panel that covers all of them; mapping it to one of them silently drops the others.
+  - **A row with no unit and no values of a bundle code is the order, not a value.** The same `TEST_NAME` often also arrives with a unit and numbers (a component reported under the panel's code); that does not make the empty row a component. If the code orders a bundle, answer the panel for the row with no unit and no values, whatever its other rows are.
+  - **The cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together; for the row with no unit and no values, take the fluid's `Cell count panel` when the candidates offer one, not `Cells [#/volume]`.
 - **Deprecated near-duplicates are already filtered out** of the candidate list — every candidate is a standard, current concept — so you never need to judge validity, only fit; and whether it is in the target is given by `in_target`.
 - **The group is a bag of look-alike codes, not a set of equivalent ones.** It was built by string similarity, so it mixes genuinely different tests whose names happen to resemble each other. Answer every row from its own name, unit and values; never give rows one id because they sit together.
 - **A row whose guess was empty can still be mapped** — the pooled list may hold the concept its own name points to. Map it on that row's own evidence, though, never because a neighbouring row was mapped there.
@@ -139,68 +142,142 @@ Here is group 77.
 
 | omop_concept_id | omop_concept_name | vocabulary_id | in_target | target_unit | score | record_count |
 |---|---|---|---|---|---|---|
-| 3013603 | Prostate specific Ag [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 1.000 | 64,853,740 |
-| 3001784 | Prostate Specific Ag Free/Prostate specific Ag.total in Serum or Plasma | LOINC | TRUE | % | 0.970 | 2,174,130 |
-| 3005013 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.960 | 1,397,470 |
-| 42529229 | Prostate specific Ag [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.934 | 470,000 |
-| 3002131 | Prostate specific Ag [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.933 | 73,930 |
-| 3037249 | Prostate specific Ag [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.925 | 0 |
-| 3001138 | Prostate Specific Ag Free [Units/volume] in Serum or Plasma | LOINC | TRUE | [iU]/L | 0.910 | 109,040 |
-| 42529562 | Prostate Specific Ag Free [Mass/volume] in Serum or Plasma by Immunoassay | LOINC | TRUE | ug/L | 0.909 | 33,990 |
-| 3042793 | Prostate specific Ag.protein bound [Mass/volume] in Serum or Plasma | LOINC | TRUE | ug/L | 0.903 | 35,240 |
-| 43055410 | Prostate Specific Ag Free/Prostate specific Ag.total [Pure mass fraction] in Serum or Plasma | LOINC | TRUE |  | 0.896 | 0 |
-| 40762330 | Prostate Specific Ag Free [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.896 | 817,280 |
-| 3036349 | Prostate Specific Ag Free [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 0.894 | 7,430 |
-| 646862 | Prostate specific Ag [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.894 | 0 |
-| 649172 | Prostate Specific Ag Free [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.894 | 0 |
-| 3032915 | Prostate specific Ag [Mass/volume] in Urine | LOINC | TRUE | ug/L | 0.892 | 0 |
-| 3038011 | Prostate specific Ag [Mass/volume] in Semen | LOINC | TRUE | ug/L | 0.884 | 0 |
-| 3052038 | Prostate specific Ag [Mass/volume] in Body fluid | LOINC | TRUE | ug/L | 0.884 | 385,950 |
-| 3037098 | Prostate Specific Ag Free [Mass/volume] in Semen | LOINC | TRUE | ug/L | 0.882 | 0 |
-| 40762329 | Prostate Specific Ag Free/Prostate specific Ag.total in Body fluid | LOINC | TRUE | % | 0.861 | 3,770 |
-| 40762328 | Prostate Specific Ag Free/Prostate specific Ag.total in Pleural fluid | LOINC | TRUE | % | 0.834 | 0 |
+| 40762887 | Creatinine [Moles/volume] in Blood | LOINC | TRUE | umol/L | 1.000 | 192,550 |
+| 3009508 | Creatinine [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 880,220 |
+| 3020564 | Creatinine [Moles/volume] in Serum or Plasma | LOINC | TRUE | umol/L | 1.000 | 6,797,280 |
+| 3040495 | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3040209 | Creatinine [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3042602 | Urea [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3039815 | Urea [Moles/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3036525 | Urea [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 1.000 | 5,460 |
+| 43534077 | Urea [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 1.000 | 1,086,630 |
+| 43534100 | Urea [Moles/volume] in Venous blood | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3012898 | Urea [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 1.000 | 5,310 |
+| 3020779 | Urea [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3014594 | Urea [Moles/volume] in Body fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3043203 | Urea [Moles/volume] in Dialysis fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 3040661 | Urea [Moles/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mmol/L | 1.000 | 0 |
+| 46235781 | Urea [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | mmol/L | 0.968 | 0 |
+| 46235076 | Creatinine [Moles/volume] in Serum, Plasma or Blood | LOINC | TRUE | umol/L | 0.967 | 40,030 |
+| 3024045 | Urea nitrogen [Moles/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mmol/L | 0.962 | 0 |
+| 3024641 | Urea nitrogen [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.953 | 1,499,880 |
+| 3042592 | Urea [Moles/volume] in 24 hour Dialysis fluid | LOINC | TRUE | mmol/L | 0.950 | 0 |
+| 3018968 | Creatinine [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.949 | 0 |
+| 40761979 | Urea [Mass/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.948 | 0 |
+| 3022243 | Creatinine [Mass/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mg/L | 0.947 | 30,180 |
+| 3011408 | Urea nitrogen [Moles/time] in 24 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.947 | 3,180 |
+| 3015672 | Urea [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.947 | 0 |
+| 40762632 | Urea nitrogen [Moles/volume] in Blood | LOINC | TRUE | mmol/L | 0.941 | 57,380 |
+| 3966666 | Urea [Mass/volume] in Dialysis fluid | LOINC | TRUE | mg/L | 0.941 | 0 |
+| 3038856 | Urea [Moles/volume] in Peritoneal fluid | LOINC | TRUE | mmol/L | 0.938 | 0 |
+| 3053158 | Urea [Moles/volume] in Dialysis fluid --overnight | LOINC | TRUE | mmol/L | 0.937 | 0 |
+| 3011493 | Urea nitrogen [Moles/volume] in Urine | LOINC | TRUE | mmol/L | 0.935 | 0 |
+| 3034204 | Urea [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.933 | 2,687,660 |
+| 44786739 | Urea [Moles/time] in 12 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.930 | 0 |
+| 43534101 | Urea [Moles/volume] in Arterial blood | LOINC | TRUE | mmol/L | 0.928 | 0 |
+| 40760504 | Urea [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.927 | 76,530 |
+| 3034104 | Urea nitrogen [Mass/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mg/L | 0.923 | 133,530 |
+| 3038227 | Urea [Moles/time] in 24 hour Body fluid | LOINC | TRUE | mmol/(24.h) | 0.922 | 0 |
+| 3050448 | Urea [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.922 | 60,520 |
+| 40760500 | Urea [Mass/volume] in 24 hour Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.920 | 0 |
+| 3022164 | Urea nitrogen [Mass/volume] in Serum or Plasma --pre dialysis | LOINC | TRUE | mg/L | 0.918 | 35,780 |
+| 1616911 | Urea [Moles/volume] in Dialysis fluid --1 hour specimen | LOINC | TRUE | mmol/L | 0.916 | 0 |
+| 3013067 | Urea nitrogen [Mass/volume] in Peritoneal dialysis fluid | LOINC | TRUE | mg/L | 0.916 | 4,040 |
+| 648165 | Urea [Measurement] in Peritoneal dialysis fluid | LOINC | FALSE |  | 0.915 | 0 |
+| 40762261 | Urea [Moles/time] in 24 hour Stool | LOINC | TRUE | mmol/(24.h) | 0.913 | 0 |
+| 3040504 | Urea [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.913 | 0 |
+| 3009810 | Urea [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.912 | 0 |
+| 46236724 | Urea [Molar ratio] in Serum or Plasma --post dialysis/pre dialysis | LOINC | TRUE | 1 | 0.912 | 0 |
+| 3046582 | Urea nitrogen [Moles/volume] in 24 hour Urine | LOINC | TRUE | mmol/L | 0.911 | 0 |
+| 3964702 | Creatinine [Moles/volume] in Venous blood | LOINC | TRUE | umol/L | 0.910 | 0 |
+| 3016723 | Creatinine [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.908 | 409,586,930 |
+| 3013539 | Creatinine [Moles/volume] in 24 hour Urine | LOINC | TRUE | umol/L | 0.908 | 6,710 |
+| 3006601 | Urea nitrogen [Mass/volume] in Dialysis fluid | LOINC | TRUE | mg/L | 0.906 | 10,400 |
+| 3044688 | Urea [Moles/volume] in Dialysis fluid --4 hour specimen | LOINC | TRUE | mmol/L | 0.906 | 0 |
+| 1260102 | Creatinine [Moles/volume] in Serum or Plasma by LC/MS/MS | LOINC | TRUE | umol/L | 0.906 | 0 |
+| 3044105 | Urea [Moles/volume] in Dialysis fluid --2 hour specimen | LOINC | TRUE | mmol/L | 0.905 | 0 |
+| 3005124 | Urea [Moles/volume] in Specimen | LOINC | TRUE | mmol/L | 0.904 | 0 |
+| 21492445 | Urea nitrogen [Moles/volume] in Peritoneal dialysis fluid --overnight dwell | LOINC | TRUE | mmol/L | 0.902 | 0 |
+| 40760862 | Urea [Mass/volume] in Peritoneal dialysis fluid --overnight | LOINC | TRUE | mg/L | 0.899 | 0 |
+| 645730 | Urea [Measurement] in Dialysis fluid | LOINC | FALSE |  | 0.898 | 0 |
+| 3041735 | Creatinine [Moles/volume] in Serum or Plasma --baseline | LOINC | TRUE | umol/L | 0.894 | 0 |
+| 3037459 | Creatinine [Moles/volume] in Body fluid | LOINC | TRUE | umol/L | 0.893 | 1,900 |
+| 3027219 | Urea nitrogen [Mass/volume] in Venous blood | LOINC | TRUE | mg/L | 0.893 | 4,791,570 |
+| 3026726 | Creatinine [Moles/volume] in Specimen | LOINC | TRUE | umol/L | 0.893 | 17,660 |
+| 3034734 | Urea [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.891 | 548,000 |
+| 3040006 | Creatinine [Moles/volume] in 12 hour Urine | LOINC | TRUE | umol/L | 0.885 | 0 |
+| 3017250 | Creatinine [Mass/volume] in Urine | LOINC | TRUE | mg/L | 0.884 | 35,760,710 |
+| 3051825 | Creatinine [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.884 | 5,017,720 |
+| 3006442 | Creatine [Moles/volume] in Serum or Plasma | LOINC | TRUE | mmol/L | 0.884 | 3,020 |
+| 3013682 | Urea nitrogen [Mass/volume] in Serum or Plasma | LOINC | TRUE | mg/L | 0.881 | 237,270,300 |
+| 645941 | Urea [Measurement] in Serum or Plasma | LOINC | FALSE |  | 0.880 | 0 |
+| 3040510 | Creatinine [Moles/time] in 1 hour Urine | LOINC | TRUE | mmol/(24.h) | 0.879 | 0 |
+| 3038830 | Creatinine [Moles/volume] in Urine --baseline | LOINC | TRUE | mmol/L | 0.878 | 0 |
+| 3017457 | Urea nitrogen [Mass/time] in 24 hour Urine | LOINC | TRUE | g/(24.h) | 0.878 | 1,051,020 |
+| 3019930 | Urea nitrogen [Mass/volume] in Body fluid | LOINC | TRUE | mg/L | 0.875 | 32,980 |
+| 645576 | Urea [Measurement] in Body fluid | LOINC | FALSE |  | 0.868 | 0 |
+| 3004295 | Urea nitrogen [Mass/volume] in Blood | LOINC | TRUE | mg/L | 0.867 | 398,360,290 |
+| 3045262 | Creatinine and Glomerular filtration rate.predicted panel - Serum, Plasma or Blood | LOINC | TRUE |  | 0.856 | 7,499,640 |
+| 3007196 | Creatinine [Moles/volume] in Dialysis fluid | LOINC | TRUE | umol/L | 0.845 | 0 |
+| 40762241 | Calcium [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.843 | 0 |
+| 40759093 | Phosphate [Moles/volume] in Serum or Plasma --post dialysis | LOINC | TRUE | mmol/L | 0.843 | 0 |
+| 1616777 | Creatinine [Moles/volume] in Dialysis fluid --1 hour specimen | LOINC | TRUE | umol/L | 0.839 | 0 |
+| 3045558 | Creatinine [Moles/volume] in Dialysis fluid --2 hour specimen | LOINC | TRUE | umol/L | 0.835 | 0 |
+| 43055236 | Creatinine [Mass/volume] in Serum or Plasma --pre contrast | LOINC | TRUE | mg/L | 0.832 | 15,420 |
+| 3039552 | Creatinine [Moles/volume] in Serum or Plasma --1 hour pre XXX challenge | LOINC | TRUE | umol/L | 0.830 | 0 |
+| 3037839 | Renal function 2000 panel - Serum or Plasma | LOINC | TRUE |  | 0.821 | 655,680 |
+| 1092102 | Creatine, guanidinoacetate and creatinine panel - Serum or Plasma | LOINC | TRUE |  | 0.820 | 0 |
+| 36304157 | Cystatin C and Glomerular filtration rate by Cystatin C-based formula panel - Serum or Plasma | LOINC | TRUE |  | 0.808 | 21,760 |
+| 21492524 | Creatine and guanidinoacetate panel - Serum or Plasma | LOINC | TRUE |  | 0.804 | 0 |
+| 3015620 | Creatine kinase panel - Serum or Plasma | LOINC | TRUE |  | 0.799 | 136,230 |
+| 36032050 | Renal clearance and Renal plasma flow panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.777 | 0 |
+| 36304718 | Metabolic panel.dialysis patient - Serum or Plasma | LOINC | TRUE |  | 0.757 | 0 |
+| 1175526 | Iothalamate clearance panel - Urine and Serum or Plasma | LOINC | TRUE |  | 0.749 | 0 |
+| 4010187 | Urea renal clearance | SNOMED | TRUE |  | 0.711 | 0 |
+| 37208931 | Kt/V (clearance multiplied by time divided by volume) by combined peritoneal dialysate and urine method | SNOMED | TRUE |  | 0.702 | 0 |
+| 37168962 | Urea molar concentration in dialysate | SNOMED | TRUE |  | 0.695 | 0 |
+| 3040475 | Urea [Moles/time] in 24 hour Dialysis fluid | LOINC | TRUE | mmol/(24.h) | 0.693 | 0 |
+| 3053019 | Urea nitrogen peritoneal dialysis clearance/1.73 sq M | LOINC | TRUE | mL/min | 0.692 | 0 |
 
 ## The rows
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning | loinc_name_guess |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 3555 | p-prostataspesifinenantigeeni | ug/l | ug/l | 10259 | 5634 | 90% | name+unit+values | 0.06 | [0.21, 0.43, 0.68, 0.98, 1.37, 1.92, 2.9, 4.48, 7.98] | AM[0,6.5] | N[804];A[1640] |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3556 | p-prostataspesifinenantigeeni |  |  | 1137 | 486 | 10% | name | 99.03 |  | AM[0,6.5] | N[14] | BELOW 93% |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3557 | p-prostataspesifinenantigeeni,kokonais | ug/l | ug/l | 726 | 569 | 100% | name+unit+values | 0 | [0, 0.3, 0.6, 0.9, 1.3, 1.9, 2.7, 4, 6.8] |  | N[66];A[8];H[89] |  |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3558 | p-prostataspesifinenantigeeni,suhde | % | % | 1671 | 1074 | 51% | name+unit+values | 0 | [10.1, 13, 16, 18.6, 21.2, 24.3, 27.5, 31.4, 38.3] | AM[26,100] | N[180];A[129];L[70] |  |  |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3559 | p-prostataspesifinenantigeeni,suhde |  |  | 1621 | 1103 | 49% | name | 100 |  | AM[26,100] | N[435] |  |  |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3560 | p-prostataspesifinenantigeeni,suhde,plasmasta | % | % | 520 | 390 | 28% | name+unit+values | 0 | [12, 16, 20, 23, 26, 29, 33, 37, 44] |  | A[87] |  |  |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3561 | p-prostataspesifinenantigeeni,suhde,plasmasta |  |  | 1307 | 1058 | 72% | name | 100 |  |  |  |  |  |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3562 | p-prostataspesifinenantigeeni,vapaa | ug/l | ug/l | 1819 | 1224 | 41% | name+unit+values | 0 | [0.4, 0.5, 0.6, 0.7, 0.8, 1, 1.1, 1.35, 1.7] |  | N[118] |  |  |  | Plasma |  | Prostate specific Ag.free [Mass/volume] in Serum or Plasma |
-| 3563 | p-prostataspesifinenantigeeni,vapaa |  |  | 2659 | 2268 | 59% | name+values | 77.62 | [0.38, 0.52, 0.62, 0.7, 0.8, 0.93, 1.1, 1.3, 1.6] |  | N[286] |  |  |  | Plasma |  | Prostate specific Ag.free [Mass/volume] in Serum or Plasma |
-| 3564 | p-prostataspesifinenantigeeni,vapaa,osuus |  |  | 657 | 549 | 67% | name | 100 |  |  | N[19] |  |  |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3565 | p-prostataspesifinenantigeeni,vapaajakokonais |  |  | 1563 | 1496 | 99% | name+values | 2.56 | [0.3, 0.59, 0.84, 1.1, 1.5, 2, 2.8, 4.1, 6.4] | AM[,6.5] | N[1370];A[187] | BELOW 3% |  |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3566 | p-prostataspesifinenantigeenivapaa/kokonais-suh |  |  | 653 | 517 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3567 | p-psa | ug/l | ug/l | 469764 | 94516 | 88% | name+unit+values | 0.19 | [0.26, 0.53, 0.82, 1.2, 1.7, 2.47, 3.6, 5.6, 9.64] | AM[0,6.5] | N[101761];A[59291];H[27798];HH[27] |  | P -Prostataspesifinen antigeeni |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3568 | p-psa |  |  | 66771 | 18537 | 12% | name | 100 |  | AM[0,6.5] | N[18461];A[68] | ABOVE <1%, BELOW 68% | P -Prostataspesifinen antigeeni |  | Plasma |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3569 | p-psa-suh | % | % | 122704 | 34466 | 49% | name+unit+values | 0.01 | [8, 11, 14, 16.1, 19, 21.9, 25, 29, 35] | AM[15,] | N[14696];A[10711];L[2526];H[1787] |  | P -Prostataspesifinen antigeeni, suhde |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3570 | p-psa-suh | form | form | 1066 | 375 | 0% | name+unit+values | 0 | [10, 13, 15, 17, 20, 22, 25, 29, 35] | AM[18,] | N[666];A[387] |  | P -Prostataspesifinen antigeeni, suhde |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3571 | p-psa-suh |  |  | 126447 | 39655 | 50% | name | 100 |  | AM[15,] | N[14278];A[12];L[135] | BELOW <1% | P -Prostataspesifinen antigeeni, suhde |  | Plasma |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3572 | p-psa-v | ug/l | ug/l | 158627 | 49035 | 87% | name+unit+values | 0.01 | [0.23, 0.34, 0.45, 0.56, 0.69, 0.8, 1, 1.2, 1.7] | AM[0,4.5] | N[26029];A[16] |  | P -Prostataspesifinen antigeeni, vapaa |  | Plasma | Free or unconjugated | Prostate specific Ag.free [Mass/volume] in Serum or Plasma |
-| 3573 | p-psa-v |  |  | 24278 | 12360 | 13% | name | 100 |  |  | N[2833] | ABOVE <1%, BELOW 34% | P -Prostataspesifinen antigeeni, vapaa |  | Plasma | Free or unconjugated | Prostate specific Ag.free [Mass/volume] in Serum or Plasma |
-| 3574 | prostataspesifinenantigeeni | ug/l | ug/l | 5107 | 3703 | 95% | name+unit+values | 0 | [0.33, 0.57, 0.81, 1.1, 1.5, 1.9, 2.5, 3.5, 5.4] | AM[,6.5] | N[4627];H[403] |  |  |  |  |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3575 | prostataspesifinenantigeeni,suhde | % | % | 2853 | 2026 | 60% | name+unit+values | 0 | [11.3, 15, 17.5, 20, 22.5, 25.2, 28.1, 32.3, 37.8] | AM[26,100] |  |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3576 | prostataspesifinenantigeeni,suhde |  |  | 1871 | 1454 | 40% | name | 100 |  |  |  |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3577 | prostataspesifinenantigeeni,vapaa,osuus,seerumista |  |  | 2087 | 850 | 100% | name | 100 |  |  | N[140] |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3578 | prostataspesifinenantigeeni,vapaanosuus(vainlaboratorionkäytössä) | % | % | 1664 | 712 | 100% | name+unit+values | 0 | [10, 13, 16, 19, 21, 24, 26, 29, 35] |  |  |  |  |  |  |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3579 | s-prostataspesifinenantigeeni,kokonais | ug/l | ug/l | 8455 | 4334 | 86% | name+unit+values | 0.05 | [0.3, 0.5, 0.8, 1.1, 1.6, 2.2, 3.2, 4.9, 8] | AM[,6.5] | N[1720];A[1075];H[427] |  |  |  | Serum |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3580 | s-prostataspesifinenantigeeni,kokonais |  |  | 1402 | 569 | 14% | name+values | 95.15 | [0.3, 0.6, 0.7, 0.9, 1.2, 1.7, 2.3, 3.4, 5.3] | AM[,6.5] | N[387] | BELOW 94% |  |  | Serum |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3581 | s-prostataspesifinenantigeeni,vapaa | ug/l | ug/l | 1262 | 816 | 94% | name+unit+values | 0 | [0.39, 0.49, 0.6, 0.69, 0.8, 0.97, 1.1, 1.3, 1.8] |  | N[704] |  |  |  | Serum |  | Prostate specific Ag.free [Mass/volume] in Serum or Plasma |
-| 3582 | s-prostataspesifinenantigeeni,vapaa,osuus |  |  | 4299 | 2945 | 100% | name | 100 |  |  | N[112] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3583 | s-prostataspesifinenantigeeni,vapaa/kokonais-su | % | % | 832 | 603 | 100% | name+unit+values | 0 | [13, 16, 18, 21, 24, 28, 31, 35, 42] |  | A[131] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3584 | s-prostataspesifinenantigeeni,vapaa/kokonais-suhde | % | % | 1719 | 913 | 95% | name+unit+values | 0.06 | [10, 13, 15, 18, 20, 23, 26, 31, 37] | AM[15,] | N[528];A[274];L[155] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3585 | s-prostataspesifinenantigeeni,vapaa/totaali | % | % | 5329 | 2539 | 89% | name+unit+values | 0 | [7.9, 10.4, 12.9, 15, 17.6, 20.3, 23.6, 27.7, 34] |  | N[1564] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3586 | s-prostataspesifinenantigeeni,vapaa/totaali |  |  | 640 | 586 | 11% | name+values | 7.19 | [10.8, 13.2, 16.3, 19.4, 21.6, 23.7, 26.2, 29, 32.6] |  |  |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3587 | s-prostataspesifinenantigeenivap/tot-suhde | % | % | 522 | 304 | 100% | name+unit+values | 0 | [10, 13, 15, 17, 20, 22, 25, 30, 36] |  | N[7];A[176] |  |  |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3588 | s-psa | ug/l | ug/l | 103374 | 44515 | 95% | name+unit+values | 0 | [0.39, 0.57, 0.75, 0.96, 1.24, 1.63, 2.26, 3.3, 5.4] | AM[,4.5] | N[30083];A[3829];AA[13];H[7924];HH[24] |  | S -Prostataspesifinen antigeeni |  | Serum |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3589 | s-psa |  |  | 5115 | 2118 | 5% | name | 100 |  | AM[,6.5] | N[752];A[17];AA[16];L[6] | ABOVE <1%, BELOW 51% | S -Prostataspesifinen antigeeni |  | Serum |  | Prostate specific Ag [Mass/volume] in Serum or Plasma |
-| 3590 | s-psa-suh | % | % | 16800 | 8352 | 15% | name+unit+values | 0.01 | [11.19, 14.35, 17, 19, 21.02, 24, 27, 30.93, 37] | AM[15,] | N[3616];A[397];L[3343];H[173] |  | S -Prostataspesifinen antigeeni, vapaa, osuus; S -Prostataspesifinen antigeeni, suhde |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3591 | s-psa-suh |  |  | 97294 | 32235 | 85% | name+values | 99.28 | [0.33, 8, 10, 11, 13, 14, 15, 20, 28] | AM[15,] | N[10263];A[385];L[1516] |  | S -Prostataspesifinen antigeeni, vapaa, osuus; S -Prostataspesifinen antigeeni, suhde |  | Serum |  | Prostate specific Ag.free/Prostate specific Ag.total in Serum or Plasma |
-| 3592 | s-psa-v | ug/l | ug/l | 24580 | 11128 | 36% | name+unit+values | 0 | [0.4, 0.5, 0.588, 0.67, 0.767, 0.88, 1, 1.2, 1.59] |  | N[2409] |  | S -Prostataspesifinen antigeeni, vapaa |  | Serum | Free or unconjugated | Prostate specific Ag.free [Mass/volume] in Serum or Plasma |
-| 3593 | s-psa-v |  |  | 43048 | 23686 | 64% | name+values | 99.69 | [0.2, 0.26, 0.35, 0.45, 0.55, 0.65, 0.81, 1.09, 1.67] |  | N[6361] | BELOW <1% | S -Prostataspesifinen antigeeni, vapaa |  | Serum | Free or unconjugated | Prostate specific Ag.free [Mass/volume] in Serum or Plasma |
+| 3399 | b-krea-pt | umol/l | umol/l | 568 | 460 | 82% | name+unit+values | 0 | [60, 69, 76, 84, 91, 98, 112, 129, 167] | AF[50,90] AM[60,100] | N[275];A[270] |  |  |  | Blood |  | Creatinine [Moles/volume] in Blood |
+| 3400 | b-krea-pt |  |  | 124 | 102 | 18% | name+values | 0.81 | [60, 69, 73, 80, 85, 92, 104, 121, 155] | AF[50,90] | N[78];A[46] |  |  |  | Blood |  | Creatinine [Moles/volume] in Blood |
+| 3401 | b-kreases | umol/l | umol/l | 446 | 142 | 97% | name+unit+values | 0 | [54, 64, 71, 78, 90, 101, 117, 139, 198] |  | A[241] |  |  |  | Blood |  | Creatinine [Moles/volume] in Blood |
+| 3402 | b-urea-vt | mmol/l | mmol/l | 1121 | 851 | 100% | name+unit+values | 0 | [3.6, 4.5, 5.3, 5.9, 6.6, 7.6, 8.8, 10.9, 15.1] |  | N[650];L[54];H[417] |  |  |  | Blood |  | Urea [Moles/volume] in Blood |
+| 3403 | di-urea | mmol/l | mmol/l | 443 | 62 | 100% | name+unit+values | 0 | [8.7, 11.5, 13, 14.5, 16, 17, 18, 19.5, 22.4] |  |  |  | Di-Urea |  | Dialysis fluid |  | Urea [Moles/volume] in Dialysis fluid |
+| 3404 | du-urea | mmol | mmol | 1272 | 516 | 59% | name+unit+values | 0.39 | [18, 32, 45, 59, 75, 95, 117, 147, 197] | AF[300,600] AM[300,600] | N[8];A[1010];L[47] |  | dU-Urea |  | 24-hour urine |  | Urea [Moles/time] in 24 hour Urine |
+| 3405 | du-urea |  |  | 876 | 312 | 41% | name | 96.46 |  | AF[7.35,7.45] | N[21];A[9] |  | dU-Urea |  | 24-hour urine |  | Urea [Moles/time] in 24 hour Urine |
+| 3406 | fp-urea | mmol/l | mmol/l | 140204 | 17885 | 98% | name+unit+values | 0.12 | [5, 6.9, 8.9, 11.3, 13.8, 16.3, 19, 22.3, 27.3] | AF[3.1,7.9] AM[3.5,8.1] MF[2.6,6.4] MM[3.2,8.1] | N[4005];A[95961];L[90];H[10596] |  | fP-Urea |  | Fasting plasma |  | Urea [Moles/volume] in Serum or Plasma --fasting |
+| 3407 | fp-urea |  |  | 3149 | 1149 | 2% | name | 100 |  | AF[3.1,7.9] AM[3.5,8.1] | N[6];A[1348] | BELOW <1% | fP-Urea |  | Fasting plasma |  | Urea [Moles/volume] in Serum or Plasma --fasting |
+| 3408 | fp-ureaed | mmol/l | mmol/l | 161 | 11 | 100% | name+unit | 0 |  |  |  |  |  |  | Fasting plasma |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
+| 3409 | fp-ureajd | mmol/l | mmol/l | 153 | 8 | 100% | name+unit | 0 |  |  |  |  |  |  | Fasting plasma |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
+| 3410 | fs-urea | mmol/l | mmol/l | 819 | 615 | 99% | name+unit+values | 0 | [3.8, 4.4, 4.8, 5.3, 5.7, 6.2, 6.9, 8.3, 12.7] | AF[3.1,7.9] AM[3.5,8.1] | N[246];A[30];L[18];H[163] |  | fS-Urea |  | Fasting serum |  | Urea [Moles/volume] in Serum or Plasma --fasting |
+| 3411 | p-krea+gfr |  |  | 164 | 143 | 100% | name | 100 |  |  |  |  |  |  | Plasma |  | Creatinine and Glomerular filtration rate panel - Serum or Plasma |
+| 3412 | p-krea-pa | umol/l | umol/l | 349 | 263 | 100% | name+unit+values | 0 | [47, 54, 62, 67, 75, 85, 93, 112, 152] | AF[60,100] AM[60,100] | L[84];H[95] |  |  |  | Plasma | Long-term / prolonged | Creatinine [Moles/volume] in Serum or Plasma |
+| 3413 | p-krea-pt | umol/l | umol/l | 530 | 309 | 100% | name+unit+values | 0 | [58, 67, 72, 77, 82, 89, 94, 102, 115] |  | A[121] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 3414 | p-krea. | umol/l | umol/l | 1719 | 861 | 100% | name+unit+values | 0 | [55, 62, 68, 72, 78, 85, 94, 107, 142] |  | A[525] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 3415 | p-kreaed | umol/l | umol/l | 227 | 11 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma --pre dialysis |
+| 3416 | p-kreahoi | umol/l | umol/l | 282 | 229 | 100% | name+unit+values | 0 | [51, 60, 68, 73, 82, 93, 102, 121, 170] |  | A[125] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 3417 | p-kreajd | umol/l | umol/l | 153 | 8 | 100% | name+unit | 0 |  |  |  |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma --post dialysis |
+| 3418 | p-kreap | umol/l | umol/l | 344 | 109 | 100% | name+unit+values | 0 | [49, 58, 64, 72, 78, 84, 98, 112, 151] | AF[50,90] AM[60,100] | N[193];L[46];H[105] |  |  |  | Plasma |  | Creatinine [Moles/volume] in Serum or Plasma |
+| 3419 | p-urea | mmol/l | mmol/l | 184105 | 25109 | 100% | name+unit+values | 0 | [4.2, 5.6, 7, 8.7, 10.9, 13.4, 16.4, 20, 25.3] | AF[3.1,7.9] AM[3.5,8.1] MF[2.6,5.9] MM[3,5.9] | N[23248];A[71032];L[2311];H[53503];HH[22] |  | P -Urea |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma |
+| 3420 | p-urea |  |  | 821 | 611 | 0% | name | 100 |  | AF[2.6,6.4] AM[3.5,8.1] MF[3,5.9] MM[3,5.9] | N[240];A[84];L[199] | BELOW 39% | P -Urea |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma |
+| 3421 | p-urea-de | mmol/l | mmol/l | 1912 | 94 | 98% | name+unit+values | 0 | [13.3, 15.3, 16.7, 18, 19.1, 20.3, 21.6, 23.3, 25.9] |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
+| 3422 | p-urea-dj | mmol/l | mmol/l | 7790 | 711 | 97% | name+unit+values | 0.01 | [2.8, 3.4, 3.8, 4.3, 4.8, 5.3, 5.8, 6.6, 8.2] |  | N[1932] |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
+| 3423 | p-urea-dj |  |  | 245 | 143 | 3% | name | 66.53 |  |  | N[57] | BELOW 38% |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
+| 3424 | p-urea-ed | mmol/l | mmol/l | 745 | 83 | 90% | name+unit+values | 0 | [12.7, 14.8, 16.1, 17.5, 18.7, 20.2, 21.7, 23.2, 25.1] |  | A[168] |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
+| 3425 | p-urea-jd | mmol/l | mmol/l | 711 | 82 | 89% | name+unit+values | 0 | [3, 3.5, 4, 4.4, 4.7, 5.2, 5.9, 6.6, 8] |  | A[37] |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
+| 3426 | p-ureaed | mmol/l | mmol/l | 233 | 35 | 90% | name+unit | 0 |  |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --pre dialysis |
+| 3427 | p-ureajd | mmol/l | mmol/l | 213 | 34 | 89% | name+unit | 0 |  |  |  |  |  |  | Plasma |  | Urea [Moles/volume] in Serum or Plasma --post dialysis |
+| 3428 | pd-urea | mmol/l | mmol/l | 969 | 166 | 93% | name+unit+values | 0.52 | [8.6, 12.3, 14.1, 15.8, 17.3, 19, 20.8, 22.5, 25.4] |  | N[96] |  | Pd-Urea |  | Peritoneal dialysis fluid |  | Urea [Moles/volume] in Peritoneal dialysis fluid |
+| 3429 | pt-ureaind |  |  | 790 | 85 | 100% | name+values | 11.39 | [1.2, 1.3, 1.4, 1.4, 1.5, 1.5, 1.6, 1.6, 1.6] |  |  |  |  |  | Patient |  | Urea Kt/V |
+| 3430 | se-urea | mmol/l | mmol/l | 511 | 113 | 93% | name+unit+values | 0 | [3.2, 7.5, 9.9, 11.7, 13.2, 14.9, 16.7, 19.3, 22.3] |  | N[17] |  | Se-Urea |  | Secretion |  | Urea [Moles/volume] in Body fluid |
+| 3431 | u-kreahu |  |  | 197 | 131 | 91% | name | 100 |  |  | N[15] |  |  |  | Urine |  | Creatinine [Moles/volume] in Urine |
+| 3432 | u-kreahuu | mmol/l | mmol/l | 213 | 84 | 88% | name+unit+values | 0 | [2, 3, 4.2, 7.2, 8.9, 10.7, 13.5, 16, 19.8] | AF[2,] | N[47];A[21] |  |  |  | Urine |  | Creatinine [Moles/volume] in Urine |
+| 3433 | u-kreat | mmol/l | mmol/l | 2905 | 1917 | 99% | name+unit+values | 0 | [3.6, 4.5, 5.4, 6.2, 7.1, 8.1, 9.4, 11.3, 14] |  | N[2905] |  |  |  | Urine |  | Creatinine [Moles/volume] in Urine |
+| 3434 | u-urea | mmol/l | mmol/l | 768 | 476 | 91% | name+unit+values | 0.65 | [64, 79, 98, 117, 141, 175, 219, 280, 356] |  | N[35] |  | U -Urea |  | Urine |  | Urea [Moles/volume] in Urine |
+| 3435 | vb-urea-vt |  |  | 172 | 142 | 100% | name+values | 0 | [3.7, 4.4, 5.3, 5.9, 6.7, 7.4, 8.8, 9.8, 13.9] |  |  |  |  |  | Venous blood |  | Urea [Moles/volume] in Venous blood |
 

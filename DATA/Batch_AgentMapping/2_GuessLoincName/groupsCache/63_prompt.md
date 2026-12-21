@@ -136,6 +136,8 @@ The rules that make a name come out right:
 
    Finnish codes signal a bundle in several ways: a `LongName` that lists several analytes joined by `ja` ("and"); the endings `-seula` / `-seulonta` (screen) and `-paketti` (package); and the established blood-count abbreviations — `B-PVK` (perusverenkuva, the basic count) and `B-TVK` (taydellinen verenkuva, the complete count with a differential). Match the panel's breadth to the code: a basic count and a count with a differential are different concepts.
 
+   Three more signals. A code that tests for **several analytes or pathogens at once** (a respiratory test for influenza A and B and SARS-CoV-2) is a panel covering all of them, not its first one. A row with **no unit and no values** of a bundle code is the order of the bundle, even when the same `TEST_NAME` also arrives with a unit and numbers (a component reported under the panel's code). And the **cells of a body fluid** (`Li-`, `Pf-`, `Sy-`, `As-`, `Pd-Solut`: *solut*, cells) are counted and classified together: for the row with no unit and no values, write the fluid's cell count panel, e.g. `Cell count panel - Cerebral spinal fluid`.
+
    If the evidence does not clearly say the code orders a bundle, write an ordinary single-test name. A panel name on a single reported result is as wrong as the reverse.
 8. **Name the plainest test the code supports.** Do not add a qualifier the code does not state: no method, no `--trough` / `--post dose` challenge (the `f` prefix and a time point in the code do state one, rule 4), no narrowing of `Serum or Plasma` to `Capillary blood` or `Platelet poor plasma` unless the code says so. LOINC has both a plain and a qualified concept for most tests, and a qualifier you invented aims the search at the wrong one.
 
@@ -156,47 +158,18 @@ Here is group 63 of the table. Write the LOINC Long Common Name for every row.
 
 | row_id | TEST_NAME | MEASUREMENT_UNIT | UNIT | n | n_subjects | unit_share | evidence_level | value_missing_p | value_deciles | reference_ranges | test_outcome | pos_neg_p | LongName | analyte_meaning | prefix_meaning | suffix_meaning |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2915 | -chlamydiapneumoniae,nukleiinihappo(kval) |  |  | 587 | 491 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 2916 | -chpnnho |  |  | 13746 | 9589 | 100% | name | 100 |  |  | N[738] | POS <1%, NEG 90% | -Chlamydia pneumoniae, nukleiinihappo (kval) |  |  |  |
-| 2917 | -influenssaavirus,nukleiinihaponosoitus |  |  | 661 | 429 | 100% | name | 100 |  |  | A[49] | NEG 92% |  |  |  |  |
-| 2918 | -influenssavirusb,nukleiinihaponositus(kval) |  |  | 661 | 429 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2919 | -koronavirus229e,nukleiinihaponosoitus |  |  | 835 | 524 | 100% | name | 100 |  |  | N[205] |  |  |  |  |  |
-| 2920 | -koronavirusnl63,nukleiinihaponosoitus |  |  | 835 | 524 | 100% | name | 100 |  |  | N[208] |  |  |  |  |  |
-| 2921 | -koronavirusoc43,nukleiinihaponosoitus |  |  | 835 | 524 | 100% | name | 100 |  |  | N[203];A[11] | NEG 98% |  |  |  |  |
-| 2922 | -metapneumovirus,nukleiinihaponosoitus |  |  | 835 | 524 | 100% | name | 100 |  |  | N[201];A[22] | POS 3%, NEG 97% |  |  |  |  |
-| 2923 | -metapneumovirus,nukleiinihappo(kval) |  |  | 1038 | 779 | 100% | name | 100 |  |  | N[10];A[17] | NEG 98% |  |  |  |  |
-| 2924 | -parainfluenssa1virus,nukleiinihaponosoittaminen(kval) |  |  | 835 | 524 | 100% | name | 100 |  |  | N[208] |  |  |  |  |  |
-| 2925 | -parainfluenssa2virus,nukleiinihaponosoittaminen(kval) |  |  | 835 | 524 | 100% | name | 100 |  |  | N[208] |  |  |  |  |  |
-| 2926 | -parainfluenssa3virus,nukleiinihaponosoittaminen(kval) |  |  | 835 | 524 | 100% | name | 100 |  |  | N[204];A[25] | POS 3%, NEG 97% |  |  |  |  |
-| 2927 | -parainfluenssa4virus,nukleiinihaponosoitus |  |  | 835 | 524 | 100% | name | 100 |  |  | N[208] |  |  |  |  |  |
-| 2928 | -respiratorisetvirukset,nukleiinihaponosoittaminen(kval) |  |  | 855 | 555 | 100% | name | 100 |  |  | N[208] |  |  |  |  |  |
-| 2929 | -respiratorysyncytialavirus,nukleiinihaponosoittaminen(kval) |  |  | 780 | 485 | 100% | name | 100 |  |  | N[204];A[7] | NEG 99% |  |  |  |  |
-| 2930 | -respiratorysyncytialbvirus,nukleiinihaponosoittaminen(kval) |  |  | 780 | 485 | 100% | name | 100 |  |  | N[208];A[8] | NEG 99% |  |  |  |  |
-| 2931 | adenovirus,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 2932 | chlamydiapneumoniae,nukleiinihappo(kval) |  |  | 591 | 512 | 100% | name | 100 |  |  |  | NEG 83% |  |  |  |  |
-| 2933 | chlamydiapneumoniae,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2934 | chpnnho |  |  | 647 | 535 | 100% | name | 100 |  |  |  |  |  | -Chlamydia pneumoniae, nukleiinihappo (kval) |  |  |
-| 2935 | coronavirus229e,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 2936 | coronavirushku1,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2937 | coronavirusnl63,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2938 | coronavirusoc43,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 2939 | covid-19,influenssaajab,rs-virus,nukleiinihaponosoitus |  |  | 4235 | 2359 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2940 | f-bakteeripatogeenit,nukleiinihaponosoitus(pcr) |  |  | 690 | 543 | 100% | name | 100 |  |  | N[13];A[16] | NEG 91% |  |  | Feces |  |
-| 2941 | f-ulosteenbakteeripatogeenit,nukleiinihaponosoitus |  |  | 1260 | 1022 | 100% | name | 100 |  |  | N[20];A[73] | NEG 45% |  |  | Feces |  |
-| 2942 | f-ulosteenparasiitit,nukleiinihappo(kval) |  |  | 558 | 469 | 100% | name | 100 |  |  |  | NEG 50% |  |  | Feces |  |
-| 2943 | influenssaa,nukleiinihaponosoitus(kval) |  |  | 542 | 424 | 100% | name | 100 |  |  | A[42] | NEG 92% |  |  |  |  |
-| 2944 | influenzaavirus,nukleiinihappoosoitus |  |  | 1300 | 733 | 100% | name | 100 |  |  |  | NEG 94% |  |  |  |  |
-| 2945 | influenzabvirus,nukleiinihappoosoitus |  |  | 1300 | 733 | 100% | name | 100 |  |  |  | NEG 100% |  |  |  |  |
-| 2946 | metapneumovirus,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
-| 2947 | mycoplasmapneumoniae,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
-| 2948 | parainfluenza1,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2949 | parainfluenza2,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  |  |  |  |  |  |
-| 2950 | parainfluenzavirus3,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 99% |  |  |  |  |
-| 2951 | respiratorisetbakteerit,nukleiinihaponosoitus(pcr) |  |  | 578 | 502 | 100% | name | 100 |  |  | N[48] |  |  |  |  |  |
-| 2952 | respiratorysyncyticalvirus,nukleiinihappoosoitus |  |  | 1300 | 733 | 100% | name | 100 |  |  |  | NEG 98% |  |  |  |  |
-| 2953 | rino7enterovirus,nukleiinihappoosoitus |  |  | 781 | 528 | 100% | name | 100 |  |  |  | NEG 90% |  |  |  |  |
-| 2954 | ulosteenbakteeripatogeenit,nukleiinihaponosoitus(pcr) |  |  | 3870 | 3142 | 100% | name | 100 |  |  | N[502];A[19] | NEG 10% |  |  |  |  |
-| 2955 | ulosteenparasiitit,nukleiinihappo-osoitus |  |  | 555 | 481 | 100% | name | 100 |  |  | N[109] |  |  |  |  |  |
-| 2956 | ulosteenripulivirukset,nukleiinihaponosoittaminen(kval) |  |  | 640 | 275 | 100% | name | 100 |  |  | A[7] | NEG 51% |  |  |  |  |
-| 2957 | ulosteenripulivirukset,nukleiinihappo-osoitus(kval) |  |  | 1613 | 1255 | 100% | name | 100 |  |  | N[325];A[17] |  |  |  |  |  |
+| 2928 | alfa1-glob | g/l | g/l | 2875 | 728 | 90% | name+unit+values | 0 | [1.3, 1.4, 1.5, 1.6, 1.8, 1.9, 2.2, 2.7, 3.1] | AF[1,2] AM[1,2] | N[29];A[516] |  |  |  |  |  |
+| 2929 | alfa1-glob |  |  | 317 | 112 | 10% | name | 100 |  | AF[1,2] AM[1,2] | A[50] |  |  |  |  |  |
+| 2930 | alfa2-glob | g/l | g/l | 2875 | 727 | 90% | name+unit+values | 0 | [5.5, 6, 6.3, 6.6, 6.9, 7.2, 7.6, 8.1, 8.8] | AF[5,7] AM[5,7] | N[18];A[1194] |  |  |  |  |  |
+| 2931 | alfa2-glob |  |  | 317 | 112 | 10% | name | 100 |  | AF[5,7] AM[5,7] | A[182] |  |  |  |  |  |
+| 2932 | beta1-glob | g/l | g/l | 2866 | 719 | 90% | name+unit+values | 0 | [3.4, 3.7, 3.8, 4, 4.2, 4.3, 4.5, 4.8, 5.1] | AF[4,6] AM[4,6] | N[26];A[912] |  |  |  |  |  |
+| 2933 | beta1-glob |  |  | 317 | 112 | 10% | name | 100 |  | AF[4,6] AM[4,6] | A[88] |  |  |  |  |  |
+| 2934 | beta2-glob | g/l | g/l | 2874 | 727 | 90% | name+unit+values | 0 | [1.7, 1.9, 2, 2.1, 2.3, 2.5, 2.7, 3.1, 3.8] | AF[1,3] AM[1,3] | N[28];A[479] |  |  |  |  |  |
+| 2935 | beta2-glob |  |  | 317 | 112 | 10% | name | 100 |  | AF[1,3] AM[1,3] | A[51] |  |  |  |  |  |
+| 2936 | gamma-glob | g/l | g/l | 2898 | 745 | 90% | name+unit+values | 0 | [2.5, 3.5, 4.8, 6.3, 7.6, 8.9, 10.5, 13, 17.9] | AF[5,11] AM[5,11] | N[29];A[1732] |  |  |  |  |  |
+| 2937 | gamma-glob |  |  | 317 | 112 | 10% | name | 100 |  | AF[5,11] AM[5,11] | A[168] |  |  |  |  |  |
+| 2938 | s-a1glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [1.4, 1.6, 1.7, 1.9, 2.2, 2.5, 2.7, 3, 3.5] |  | A[83] |  |  |  | Serum |  |
+| 2939 | s-a2glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [5.6, 6, 6.4, 6.7, 7.1, 7.5, 7.8, 8.3, 9.2] |  | A[71] |  |  |  | Serum |  |
+| 2940 | s-b1glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [3.4, 3.7, 3.9, 4.2, 4.4, 4.6, 4.8, 5.1, 5.6] |  | A[138] |  |  |  | Serum |  |
+| 2941 | s-b2glob | g/l | g/l | 877 | 411 | 98% | name+unit+values | 0 | [1.9, 2.1, 2.4, 2.7, 2.9, 3.1, 3.5, 4.1, 5.1] |  | A[149] |  |  |  | Serum |  |
 

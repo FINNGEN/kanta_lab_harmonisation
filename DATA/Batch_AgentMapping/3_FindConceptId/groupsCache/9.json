@@ -1,652 +1,622 @@
 {
   "rows": [
     {
-      "row_id": 291,
-      "omop_concept_id": "",
-      "omop_concept_name": "",
-      "reasoning": "Code '-agglut' is too truncated and ambiguous to identify the analyte: it states no specimen and does not distinguish cold agglutinins from erythrocyte agglutination or other agglutinins, and no generic agglutinin concept exists in the candidate list.",
-      "certainty": "",
-      "alternatives": []
-    },
-    {
-      "row_id": 292,
-      "omop_concept_id": "3007821",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
-      "reasoning": "Glucose bcs 'gluk' in '0hp-gluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.3-7.1 ; in Serum or Plasma bcs 'p' (plasma) in '0hp-gluk' ; --baseline bcs '0h' (0-hour OGTT baseline)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 293,
-      "omop_concept_id": "3007821",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
-      "reasoning": "Glucose bcs 'gluk' in '0mgluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 4.5-6.3 ; in Serum or Plasma bcs standard OGTT specimen (no specimen stated in code) ; --baseline bcs '0m' (0-minute OGTT baseline)",
+      "row_id": 383,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemse (kemiallinen seulonta) and -o suffix ; in Urine bcs u- prefix",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "No specimen is stated in '0mgluk', so Serum or Plasma is inferred from standard Finnish OGTT practice."
+          "reason": "pos_neg_p shows POS 14%, NEG 9% and LongName is missing, so some records may report an overall screening flag rather than a pure order panel."
         }
       ]
     },
     {
-      "row_id": 294,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs 'gluk' in '120mgluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 4.8-8.8 ; in Serum or Plasma bcs standard OGTT specimen (no specimen stated in code) ; --2 hours post dose glucose bcs '120m' (120 minutes)",
+      "row_id": 384,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseu (truncated kemiallinen seulonta) ; in Urine bcs u- prefix",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "No specimen is stated in '120mgluk', so Serum or Plasma is inferred from standard Finnish OGTT practice."
+          "reason": "LongName is missing and value_missing_p is 100%, relying on abbreviation u-kemseu alone."
         }
       ]
     },
     {
-      "row_id": 295,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs 'gluk' in '120mp-gluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5-12 ; in Serum or Plasma bcs 'p' (plasma) in '120mp-gluk' ; --2 hours post dose glucose bcs '120m' (120 minutes)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 296,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs 'gluk' in '2hgluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 4.6-11.4 ; in Serum or Plasma bcs standard OGTT specimen (no specimen stated in code) ; --2 hours post dose glucose bcs '2h' (2 hours)",
+      "row_id": 385,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt ; [Presence] bcs value_missing_p 100% and POS 22%, NEG 9% ; in Urine bcs u- prefix ; no Test strip Erythrocytes [Presence] candidate exists",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "No specimen is stated in '2hgluk', so Serum or Plasma is inferred from standard Finnish OGTT practice."
-        }
-      ]
-    },
-    {
-      "row_id": 297,
-      "omop_concept_id": "3015024",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --1 hour post dose glucose",
-      "reasoning": "Glucose bcs 'gluk' in '60mgluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.5-10.2 ; in Serum or Plasma bcs standard OGTT specimen (no specimen stated in code) ; --1 hour post dose glucose bcs '60m' (60 minutes)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "No specimen is stated in '60mgluk', so Serum or Plasma is inferred from standard Finnish OGTT practice."
-        }
-      ]
-    },
-    {
-      "row_id": 298,
-      "omop_concept_id": "1091762",
-      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Alpha 1 globulin bcs 'alfa1-glob' ; [Mass/volume] bcs UNIT 'g/l', values 1.3-3.1 and ref ranges [1,2] ; in Serum or Plasma bcs reference ranges and values fit serum/plasma (no specimen stated in code) ; no method bcs none stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3015322",
-          "reason": "Same component, property and specimen with 'by Electrophoresis', which has 2,246,980 records vs 0 and matches the 5-fraction protein panel, though electrophoresis is not stated in 'alfa1-glob'."
-        }
-      ]
-    },
-    {
-      "row_id": 299,
-      "omop_concept_id": "1092292",
-      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Alpha 2 globulin bcs 'alfa2-glob' ; [Mass/volume] bcs UNIT 'g/l', values 5.5-8.8 and ref ranges [5,7] ; in Serum or Plasma bcs reference ranges and values fit serum/plasma (no specimen stated in code) ; no method bcs none stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3005229",
-          "reason": "Same component, property and specimen with 'by Electrophoresis', which has 2,244,770 records vs 0 and matches the 5-fraction protein panel, though electrophoresis is not stated in 'alfa2-glob'."
-        }
-      ]
-    },
-    {
-      "row_id": 300,
-      "omop_concept_id": "3044242",
-      "omop_concept_name": "Glucose [Moles/volume] in Arterial blood",
-      "reasoning": "Glucose bcs 'gluk' in 'ap-gluk' and analyte_meaning 'Glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.1-12.6 ; in Arterial blood bcs 'a' (arterial) in 'ap-gluk' (no Arterial plasma concept in candidates)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013826",
-          "reason": "Matches the 'p' (plasma) part of 'ap-gluk' and has 1,504,690 records, but loses the arterial ('a') specimen distinction."
-        }
-      ]
-    },
-    {
-      "row_id": 301,
-      "omop_concept_id": "3043723",
-      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Beta 1 globulin bcs 'beta1-glob' ; [Mass/volume] bcs UNIT 'g/l', values 3.4-5.1 and ref ranges [4,6] ; in Serum or Plasma bcs values and ref ranges fit serum/plasma (no specimen stated in code) ; by Electrophoresis bcs only Beta 1 globulin in Serum or Plasma candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Neither serum/plasma specimen nor electrophoresis method is explicitly stated in 'beta1-glob'."
-        }
-      ]
-    },
-    {
-      "row_id": 302,
-      "omop_concept_id": "3043747",
-      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Beta 2 globulin bcs 'beta2-glob' ; [Mass/volume] bcs UNIT 'g/l', values 1.7-3.8 and ref ranges [1,3] ; in Serum or Plasma bcs values and ref ranges fit serum/plasma (no specimen stated in code) ; by Electrophoresis bcs only Beta 2 globulin in Serum or Plasma candidate",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Neither serum/plasma specimen nor electrophoresis method is explicitly stated in 'beta2-glob'."
-        }
-      ]
-    },
-    {
-      "row_id": 303,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs 'f' (fasting) and 'glucos' in 'cfp-glucos' ; [Moles/volume] bcs UNIT 'mmol/l', values 5.8-9.7 and ref ranges [0,6] ; in Serum or Plasma bcs 'p' (plasma) in 'cfp-glucos' (no Capillary plasma concept in candidates)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3017703",
-          "reason": "Matches 'c' (capillary) and 'f' (fasting), but changes plasma to blood and adds unstated 'by Glucometer' (0 records)."
+          "omop_concept_id": "3011397",
+          "reason": "Dipstick erythrocyte/blood pads are often mapped to Hemoglobin [Presence] in Urine by Test strip in OHDSI."
         },
         {
-          "omop_concept_id": "3040151",
-          "reason": "Matches 'c' (capillary) without adding a method, but loses the 'f' (fasting) qualifier."
+          "omop_concept_id": "3009105",
+          "reason": "reference_ranges AF[5,7] AM[5,7] could indicate a semi-quantitative or numeric count in some source systems."
         }
       ]
     },
     {
-      "row_id": 304,
-      "omop_concept_id": "3040151",
-      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
-      "reasoning": "Glucose bcs 'glucos' in 'cp-glucos' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.9-13.4 ; in Capillary blood bcs 'c' (capillary) in 'cp-glucos' (no Capillary plasma concept in candidates) ; no method bcs none stated in code",
+      "row_id": 386,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk ; [Presence] bcs value_missing_p 100% and POS 5%, NEG 11% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3013826",
-          "reason": "Matches the 'p' (plasma) part of 'cp-glucos' (1,504,690 records), as Finnish cP-Gluk reports plasma-equivalent glucose, but loses capillary ('c')."
-        },
-        {
-          "omop_concept_id": "3001501",
-          "reason": "Capillary glucose concept with 15,729,290 records, but adds 'by Glucometer' which is not stated in 'cp-glucos'."
+          "omop_concept_id": "3020650",
+          "reason": "Plain Glucose [Presence] in Urine without method if kemseu is not treated as explicitly stating Test strip."
         }
       ]
     },
     {
-      "row_id": 305,
-      "omop_concept_id": "3040151",
-      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
-      "reasoning": "Glucose bcs 'glucos' in 'cp-glucos' ; [Moles/volume] bcs standard Finnish SI unit for glucose (no UNIT or values in row) ; in Capillary blood bcs 'c' (capillary) in 'cp-glucos' (no Capillary plasma concept in candidates)",
-      "certainty": "low",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013826",
-          "reason": "Matches the 'p' (plasma) part of 'cp-glucos' instead of 'c' (capillary)."
-        },
-        {
-          "omop_concept_id": "3001501",
-          "reason": "Matches capillary glucose with high usage, but adds unstated 'by Glucometer'."
-        }
-      ]
-    },
-    {
-      "row_id": 306,
-      "omop_concept_id": "3040151",
-      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
-      "reasoning": "Glucose bcs 'gluk' in 'cp-gluk' and analyte_meaning 'Glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l', values 5.6-19.2 and ref ranges [4,6] ; in Capillary blood bcs 'c' (capillary) in 'cp-gluk' (no Capillary plasma concept in candidates) ; no method bcs none stated",
+      "row_id": 387,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ket ; [Presence] bcs value_missing_p 100% and POS 6% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3013826",
-          "reason": "Matches the 'p' (plasma) part of 'cp-gluk' (1,504,690 records), but loses capillary ('c')."
-        },
-        {
-          "omop_concept_id": "3001501",
-          "reason": "Capillary glucose with 15,729,290 records, but adds unstated 'by Glucometer'."
+          "omop_concept_id": "3028893",
+          "reason": "Plain Ketones [Presence] in Urine without method if kemseu is not treated as stating Test strip."
         }
       ]
     },
     {
-      "row_id": 307,
-      "omop_concept_id": "3040151",
-      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
-      "reasoning": "Glucose bcs 'gluk' in 'cp-gluk-hy' ; [Moles/volume] bcs UNIT 'mmol/l', values 5.3-15.6 and ref ranges [4,11] ; in Capillary blood bcs 'c' (capillary) in 'cp-gluk-hy' (no Capillary plasma concept in candidates) ; no method bcs none clearly stated by '-hy'",
+      "row_id": 388,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leuk in dipstick screening ; [Presence] bcs value_missing_p 100% and POS 29%, NEG 9% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": []
+    },
+    {
+      "row_id": 389,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nit ; [Presence] bcs value_missing_p 100% and POS 9% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3013826",
-          "reason": "Matches 'p' (plasma) instead of 'c' (capillary)."
-        },
-        {
-          "omop_concept_id": "3001501",
-          "reason": "Matches capillary glucose with high record count, but adds unstated 'by Glucometer'."
+          "omop_concept_id": "3042812",
+          "reason": "Plain Nitrite [Presence] in Urine without method if kemseu is not treated as stating Test strip."
         }
       ]
     },
     {
-      "row_id": 308,
-      "omop_concept_id": "3040151",
-      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
-      "reasoning": "Glucose bcs 'gluk' in 'cp-gluk-lb' ; [Moles/volume] bcs UNIT 'mmol/l', values 5-14 and ref ranges [4,11] ; in Capillary blood bcs 'c' (capillary) in 'cp-gluk-lb' (no Capillary plasma concept in candidates) ; no method bcs none stated",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013826",
-          "reason": "Matches 'p' (plasma) instead of 'c' (capillary), especially if '-lb' denotes laboratory analysis."
-        },
-        {
-          "omop_concept_id": "3001501",
-          "reason": "Matches capillary glucose with high record count, but adds unstated 'by Glucometer'."
-        }
-      ]
-    },
-    {
-      "row_id": 309,
-      "omop_concept_id": "3040151",
-      "omop_concept_name": "Glucose [Moles/volume] in Capillary blood",
-      "reasoning": "Glucose bcs 'gluk' in 'cp-gluk-po' ; [Moles/volume] bcs UNIT 'mmol/l', values 4.7-18.1 and ref ranges [4,11] ; in Capillary blood bcs 'c' (capillary) in 'cp-gluk-po' (no Capillary plasma concept in candidates) ; no method bcs '-po' (point-of-care) does not specify glucometer vs other POC analyzer",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3001501",
-          "reason": "If '-po' (point-of-care) in 'cp-gluk-po' specifically denotes a capillary glucometer, this has 15,729,290 records."
-        },
-        {
-          "omop_concept_id": "3013826",
-          "reason": "Matches 'p' (plasma) instead of 'c' (capillary)."
-        }
-      ]
-    },
-    {
-      "row_id": 310,
-      "omop_concept_id": "1091526",
-      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Gamma globulin bcs 'gamma-glob' ; [Mass/volume] bcs UNIT 'g/l', values 2.5-17.9 and ref ranges [5,11] ; in Serum or Plasma bcs values and ref ranges fit serum/plasma (no specimen stated in code) ; no method bcs none stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3023465",
-          "reason": "Same component, property and specimen with 'by Electrophoresis', which has 2,355,980 records vs 0 and matches the 5-fraction protein panel, though electrophoresis is not stated in 'gamma-glob'."
-        }
-      ]
-    },
-    {
-      "row_id": 311,
-      "omop_concept_id": "3020491",
-      "omop_concept_name": "Glucose [Moles/volume] in Blood",
-      "reasoning": "Glucose bcs 'gluk' in 'mb-gluk' and analyte_meaning 'Glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l' ; in Blood bcs 'b' in 'mb-gluk'",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3040151",
-          "reason": "Prefix 'mB-' can mean micro-blood (capillary blood) in Finnish hospital practice."
-        }
-      ]
-    },
-    {
-      "row_id": 312,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs 'f' (fasting) and 'glu' in 'oma-fp-glu' ; [Moles/volume] bcs values 5.2-8.2 fit mmol/l ; in Serum or Plasma bcs 'p' (plasma) in 'oma-fp-glu'",
+      "row_id": 390,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs op (ominaispaino) and deciles 1.01-1.025 ; of Urine bcs u- prefix ; by Test strip bcs kemseu and 0.005 value steps",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 313,
-      "omop_concept_id": "3018251",
-      "omop_concept_name": "Fasting glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Fasting glucose bcs 'f' (fasting) and 'gluk' in 'oma-fp-gluk' ; [Moles/volume] bcs values 5.1-8.9 fit mmol/l ; in Serum or Plasma bcs 'p' (plasma) in 'oma-fp-gluk'",
+      "row_id": 391,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph and deciles 5-7 ; of Urine bcs u- prefix ; by Test strip bcs kemseu and 0.5 value steps",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 314,
-      "omop_concept_id": "3020491",
-      "omop_concept_name": "Glucose [Moles/volume] in Blood",
-      "reasoning": "Glucose bcs 'gluk' in 'oma-gluk' and analyte_meaning 'Glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.4-14.6 ; in Blood bcs 'oma-gluk' denotes self-measured blood glucose (no 'p' plasma prefix, unlike 'oma-p-gluk')",
-      "certainty": "low",
+      "row_id": 392,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot ; [Presence] bcs value_missing_p 100% and POS 8% ; in Urine bcs u- prefix ; by Test strip bcs kemseu (chemical screening dipstick)",
+      "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3001501",
-          "reason": "Self-measured glucose ('omamittaus') is commonly capillary blood by glucometer (15,729,290 records), though neither capillary nor glucometer is stated in 'oma-gluk'."
-        },
-        {
-          "omop_concept_id": "46236948",
-          "reason": "Specimen-agnostic 'Serum, Plasma or Blood' avoids inferring Blood when no specimen character appears in 'oma-gluk'."
+          "omop_concept_id": "3037185",
+          "reason": "Plain Protein [Presence] in Urine without method if kemseu is not treated as stating Test strip."
         }
       ]
     },
     {
-      "row_id": 315,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs 'gluk' in 'oma-p-gluk' ; [Moles/volume] bcs values 5.4-13.2 fit mmol/l ; in Serum or Plasma bcs 'p' (plasma) in 'oma-p-gluk'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 316,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs 'gluk' in 'p-omagluk' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5.5-12 ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma'",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 317,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs 'gluk' in 'p-omagluk' ; [Moles/volume] bcs standard Finnish SI unit for glucose (no UNIT or values in row) ; in Serum or Plasma bcs 'p-' prefix and prefix_meaning 'Plasma'",
+      "row_id": 393,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseul (kemiallinen seulonta) with trailing comma and no subcode ; in Urine bcs u- prefix",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Row has no UNIT and no numeric values, so [Moles/volume] is inferred from Finnish laboratory convention."
+          "reason": "Trailing comma suggests a truncated subcode or panel header row without LongName."
         }
       ]
     },
     {
-      "row_id": 318,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg,tk' ('pt-' patient investigation, 'ekg' electrocardiogram); local qualifier ',tk' specifies no lead count or Holter",
+      "row_id": 394,
+      "omop_concept_id": "3018834",
+      "omop_concept_name": "Bilirubin.total [Presence] in Urine by Test strip",
+      "reasoning": "Bilirubin.total bcs bil ; [Presence] bcs value_missing_p 100% and POS 4% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Qualifier ',tk' (likely health center 'terveyskeskus') is local and its exact scope is not verified."
+          "omop_concept_id": "3011258",
+          "reason": "Plain Bilirubin.total [Presence] in Urine without method if kemseul is not treated as stating Test strip."
         }
       ]
     },
     {
-      "row_id": 319,
-      "omop_concept_id": "3044889",
-      "omop_concept_name": "12 lead EKG panel",
-      "reasoning": "12 lead EKG panel bcs 'pt-ekg-12' ('pt-' patient, 'ekg' electrocardiogram, '-12' 12 leads)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 320,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg-15' ('pt-' patient, 'ekg' electrocardiogram); mapped to general EKG study because no 15-lead EKG concept is in candidates",
+      "row_id": 395,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs bld ; [Presence] bcs POS 28%, NEG 71% and value_missing_p 99.34% ; in Urine bcs u- prefix ; no Blood [Presence] in Urine by Test strip candidate exists",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies 15 leads ('-15'), which is lost when mapping to general 'EKG study' because no 15-lead concept exists in candidates."
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip is the standard OHDSI LOINC mapping for urine dipstick blood pads (39M records vs 0 for 1092452)."
         }
       ]
     },
     {
-      "row_id": 321,
-      "omop_concept_id": "3010479",
-      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
-      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs 'pt-ekg-24a' ('24a' = 24-hour ambulatory EKG recording)",
+      "row_id": 396,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs eryt ; [Presence] bcs value_missing_p 82.68%, POS 21%, NEG 49%, and 1-3 ordinal scores ; in Urine bcs u- prefix ; no Test strip Erythrocytes [Presence] candidate exists",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3013512",
-          "reason": "Plain EKG study if '-24a' does not specifically indicate a Holter monitor."
-        }
-      ]
-    },
-    {
-      "row_id": 322,
-      "omop_concept_id": "3010479",
-      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
-      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs 'pt-ekg-24h' ('24h' = 24-hour continuous EKG recording, standard Holter study)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3013512",
-          "reason": "Plain EKG study if 24-hour recording was non-ambulatory/inpatient rather than Holter."
-        }
-      ]
-    },
-    {
-      "row_id": 323,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg-6tk' ('pt-' patient, 'ekg' electrocardiogram); mapped to general EKG study because no 6-lead EKG concept is in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "",
-          "reason": "Qualifier '6tk' (likely 6-lead / health center) is not preserved in 'EKG study'."
-        }
-      ]
-    },
-    {
-      "row_id": 324,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg-atk' ('pt-' patient, 'ekg' electrocardiogram); '-atk' (computer/automated) has no distinct concept in candidates",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 325,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg-mon' ('pt-' patient, 'ekg' electrocardiogram, '-mon' monitor); no bedside continuous EKG monitor study concept in candidates",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3042945",
-          "reason": "If 'pt-ekg-mon' records only the narrative interpretation of a cardiac monitor rather than the study."
+          "omop_concept_id": "3011397",
+          "reason": "Dipstick erythrocyte/blood pads are commonly mapped to Hemoglobin [Presence] in Urine by Test strip in OHDSI."
         },
         {
-          "omop_concept_id": "3010479",
-          "reason": "If '-mon' refers to an ambulatory cardiac rhythm monitor (Holter)."
+          "omop_concept_id": "3009105",
+          "reason": "reference_ranges AF[5,7] AM[5,7] could indicate a numeric count if not ordinal coding."
         }
       ]
     },
     {
-      "row_id": 326,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg-oma' ('pt-' patient, 'ekg' electrocardiogram, '-oma' own/local)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 327,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg-os' ('pt-' patient, 'ekg' electrocardiogram, '-os' ward/osasto)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3044889",
-          "reason": "Ward EKGs are often 12-lead, though lead count is not stated in 'pt-ekg-os'."
-        }
-      ]
-    },
-    {
-      "row_id": 328,
-      "omop_concept_id": "3010479",
-      "omop_concept_name": "Ambulatory cardiac rhythm monitor (Holter) study",
-      "reasoning": "Ambulatory cardiac rhythm monitor (Holter) study bcs 'pt-ekg-pa' (official Finnish code Pt-EKG-Pa for long-term ambulatory/Holter EKG) and suffix_meaning 'Long-term / prolonged'",
+      "row_id": 397,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs glu ; [Presence] bcs POS 6%, NEG 94% and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 329,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg-te' ('pt-' patient, 'ekg' electrocardiogram); '-te' is an ambiguous local suffix (e.g. ICU/telemetry/health center)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 330,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg-tk' ('pt-' patient, 'ekg' electrocardiogram); '-tk' is a local setting suffix (likely health center)",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 331,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg/päi' ('pt-' patient, 'ekg' electrocardiogram); '/päi' (emergency/day) is a local context qualifier",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 332,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg/päiv' ('pt-' patient, 'ekg' electrocardiogram); '/päiv' (emergency/day) is a local context qualifier",
-      "certainty": "medium",
-      "alternatives": []
-    },
-    {
-      "row_id": 333,
-      "omop_concept_id": "3044889",
-      "omop_concept_name": "12 lead EKG panel",
-      "reasoning": "12 lead EKG panel bcs 'pt-ekg12os' ('pt-' patient, 'ekg' electrocardiogram, '12' 12 leads; 'os' ward setting)",
+      "row_id": 398,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs gluk ; [Presence] bcs value_missing_p 97.75%, POS 3%, NEG 35%, and 1-4 ordinal + grades ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
       "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 334,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekg15' ('pt-' patient, 'ekg' electrocardiogram); mapped to general EKG study because no 15-lead EKG concept is in candidates",
+      "row_id": 399,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs ket ; [Presence] bcs POS 5%, NEG 79% and value_missing_p 99.83% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 400,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs keto ; [Presence] bcs value_missing_p 100% in dipstick panel ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "",
-          "reason": "Code specifies 15 leads ('15'), which is not captured by general 'EKG study'."
+          "omop_concept_id": "3028893",
+          "reason": "Plain Ketones [Presence] in Urine without method if kemseul is not treated as stating Test strip."
         }
       ]
     },
     {
-      "row_id": 335,
-      "omop_concept_id": "3013512",
-      "omop_concept_name": "EKG study",
-      "reasoning": "EKG study bcs 'pt-ekghoi' ('pt-' patient, 'ekg' electrocardiogram); 'hoi' (nurse/care) is a local workflow qualifier",
-      "certainty": "medium",
+      "row_id": 401,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leu in dipstick screening ; [Presence] bcs POS 27%, NEG 72% and value_missing_p 99.19% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
       "alternatives": []
     },
     {
-      "row_id": 336,
-      "omop_concept_id": "3020019",
-      "omop_concept_name": "EKG impression",
-      "reasoning": "EKG impression bcs 'pt-ekgkons' ('ekg' + 'kons' consultation/interpretation); no Narrative qualifier stated in code",
+      "row_id": 402,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs leuk in dipstick screening ; [Presence] bcs POS 26%, NEG 46% and 1-4 ordinal + scores ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3004451",
-          "reason": "EKG impression Narrative has 259,260 records vs 0 for EKG impression and fits a free-text consultation report."
+          "omop_concept_id": "3013171",
+          "reason": "value_missing_p is 78.73% (below 80%) and POS+NEG is 72%, though deciles 1-4 reflect semi-quantitative + grades rather than Units/volume."
+        }
+      ]
+    },
+    {
+      "row_id": 403,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nit ; [Presence] bcs POS 11%, NEG 81% and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 404,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs nitr ; [Presence] bcs POS 7%, NEG 65% and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3042812",
+          "reason": "Plain Nitrite [Presence] in Urine without method if kemseul is not treated as stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 405,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs omin.p (ominaispaino) and deciles 1.01-1.025 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 406,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs op (ominaispaino) and deciles 1.01-1.025 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 407,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs ph and deciles 5.5-7 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.5 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 408,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs pro ; [Presence] bcs POS 6%, NEG 94% and value_missing_p 99.67% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 409,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs prot ; [Presence] bcs value_missing_p 89.56%, POS 12%, NEG 56%, and 1-2 ordinal + scores ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 410,
+      "omop_concept_id": "3029937",
+      "omop_concept_name": "Albumin [Presence] in Urine by Test strip",
+      "reasoning": "Albumin bcs u-alb-o ; [Presence] bcs -o suffix and NEG 72% with no numeric deciles ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3025987",
+          "reason": "Plain Albumin [Presence] in Urine without method if kemseul is not treated as stating Test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 411,
+      "omop_concept_id": "3045424",
+      "omop_concept_name": "Erythrocytes [Presence] in Urine",
+      "reasoning": "Erythrocytes bcs u-eryt ; [Presence] bcs POS 16%, NEG 75% and value_missing_p 83.7% ; in Urine bcs u- prefix ; no Test strip Erythrocytes [Presence] candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Dipstick erythrocyte/blood pads are commonly mapped to Hemoglobin [Presence] in Urine by Test strip in OHDSI."
+        }
+      ]
+    },
+    {
+      "row_id": 412,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs u-gluk ; [Presence] bcs NEG 89% and value_missing_p 89.67% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 413,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs u-gluk-o ; [Presence] bcs -o suffix, POS 7%, NEG 91%, and value_missing_p 92.68% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 414,
+      "omop_concept_id": "3011397",
+      "omop_concept_name": "Hemoglobin [Presence] in Urine by Test strip",
+      "reasoning": "Hemoglobin bcs u-hb-o ; [Presence] bcs -o suffix, POS 17%, NEG 68%, value_missing_p 85.23%, and 1-3 ordinal scores ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 415,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs u-keto ; [Presence] bcs NEG 94% and value_missing_p 94.57% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 416,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs u-keto-o ; [Presence] bcs -o suffix, POS 4%, NEG 95%, and value_missing_p 96.53% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 417,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuc in dipstick screening ; [Presence] bcs NEG 84% and value_missing_p 84.78% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 418,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuk-o in dipstick screening ; [Presence] bcs -o suffix, POS 25%, NEG 74% (99%), and 1-4 ordinal + scores ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 419,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs u-nitr ; [Presence] bcs NEG 91% and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 420,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs u-nitr-o ; [Presence] bcs -o suffix, POS 12%, NEG 87%, and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 421,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs u-ph and deciles 5.5-7.5 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.5 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 422,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs u-prot ; [Presence] bcs POS 16%, NEG 78% and value_missing_p 83.7% ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 423,
+      "omop_concept_id": "3014051",
+      "omop_concept_name": "Protein [Presence] in Urine by Test strip",
+      "reasoning": "Protein bcs u-prot-o ; [Presence] bcs -o suffix, POS 13%, NEG 79%, value_missing_p 88.12%, and 1-3 ordinal scores ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 424,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-sg and deciles 1.01-1.025 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 425,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-suhti (suhteellinen tiheys) and deciles 1.015-1.025 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 426,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-suhtih (suhteellinen tiheys) and deciles 1.015-1.025 with ref range 1.01-1.04 ; of Urine bcs u- prefix ; by Test strip bcs kemseul and 0.005 value steps",
+      "certainty": "high",
+      "alternatives": []
+    },
+    {
+      "row_id": 427,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs u-veri-o ; [Presence] bcs -o suffix and POS 25%, NEG 75% ; in Urine bcs u- prefix ; no Blood [Presence] in Urine by Test strip candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip is the standard OHDSI LOINC mapping for urine dipstick blood pads (39M records vs 0 for 1092452)."
+        }
+      ]
+    },
+    {
+      "row_id": 428,
+      "omop_concept_id": "3037426",
+      "omop_concept_name": "Urobilinogen [Presence] in Urine by Test strip",
+      "reasoning": "Urobilinogen bcs urobil ; [Presence] bcs value_missing_p 100% and dipstick screening context ; in Urine bcs u- prefix ; by Test strip bcs kemseul (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3037072",
+          "reason": "Urobilinogen [Mass/volume] in Urine by Test strip if the source lab reports quantitative mg/L rather than qualitative presence."
         },
         {
-          "omop_concept_id": "3013512",
-          "reason": "General EKG study if 'kons' orders the study rather than reporting only the impression."
+          "omop_concept_id": "3006473",
+          "reason": "Urobilinogen [Units/volume] in Urine by Test strip if reported in Ehrlich units/L."
         }
       ]
     },
     {
-      "row_id": 337,
-      "omop_concept_id": "1091762",
-      "omop_concept_name": "Alpha 1 globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Alpha 1 globulin bcs 'a1glob' in 's-a1glob' ; [Mass/volume] bcs UNIT 'g/l' and values 1.4-3.5 ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; no method bcs none stated in code",
+      "row_id": 429,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseula (kemiallinen seulonta) ; in Urine bcs u- prefix",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3015322",
-          "reason": "Same concept with 'by Electrophoresis', which has 2,246,980 records vs 0 and matches the 5-fraction serum protein panel, though electrophoresis is not stated in 's-a1glob'."
+          "omop_concept_id": "3029361",
+          "reason": "Trailing a in u-kemseula may denote automated test strip reader (automaattinen)."
         }
       ]
     },
     {
-      "row_id": 338,
-      "omop_concept_id": "1092292",
-      "omop_concept_name": "Alpha 2 globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Alpha 2 globulin bcs 'a2glob' in 's-a2glob' ; [Mass/volume] bcs UNIT 'g/l' and values 5.6-9.2 ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; no method bcs none stated in code",
+      "row_id": 430,
+      "omop_concept_id": "3029937",
+      "omop_concept_name": "Albumin [Presence] in Urine by Test strip",
+      "reasoning": "Albumin bcs u-alb-o ; [Presence] bcs -o suffix, POS 15%, NEG 85%, and value_missing_p 85.02% ; in Urine bcs u- prefix ; by Test strip bcs kemseula (chemical screening dipstick)",
       "certainty": "medium",
       "alternatives": [
         {
-          "omop_concept_id": "3005229",
-          "reason": "Same concept with 'by Electrophoresis', which has 2,244,770 records vs 0 and matches the 5-fraction serum protein panel, though electrophoresis is not stated in 's-a2glob'."
+          "omop_concept_id": "3025987",
+          "reason": "Plain Albumin [Presence] in Urine if kemseula is not treated as stating Test strip."
         }
       ]
     },
     {
-      "row_id": 339,
-      "omop_concept_id": "3043723",
-      "omop_concept_name": "Beta 1 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Beta 1 globulin bcs 'b1glob' in 's-b1glob' ; [Mass/volume] bcs UNIT 'g/l' and values 3.4-5.6 ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; by Electrophoresis bcs only Beta 1 globulin in Serum or Plasma candidate",
+      "row_id": 431,
+      "omop_concept_id": "3009261",
+      "omop_concept_name": "Glucose [Presence] in Urine by Test strip",
+      "reasoning": "Glucose bcs u-gluk-o ; [Presence] bcs -o suffix, POS 10%, NEG 90%, and value_missing_p 89.91% ; in Urine bcs u- prefix ; by Test strip bcs kemseula (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030260",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 432,
+      "omop_concept_id": "3035350",
+      "omop_concept_name": "Ketones [Presence] in Urine by Test strip",
+      "reasoning": "Ketones bcs u-keto-o ; [Presence] bcs -o suffix, POS 5%, NEG 95%, and value_missing_p 95.43% ; in Urine bcs u- prefix ; by Test strip bcs kemseula (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40760844",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 433,
+      "omop_concept_id": "3000348",
+      "omop_concept_name": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "reasoning": "Leukocyte esterase bcs u-leuk-o in dipstick screening ; [Presence] bcs -o suffix and NEG 73% ; in Urine bcs u- prefix ; by Test strip bcs kemseula (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "40763086",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 434,
+      "omop_concept_id": "3021601",
+      "omop_concept_name": "Nitrite [Presence] in Urine by Test strip",
+      "reasoning": "Nitrite bcs u-nitr-o ; [Presence] bcs -o suffix, POS 12%, NEG 88%, and value_missing_p 100% ; in Urine bcs u- prefix ; by Test strip bcs kemseula (chemical screening dipstick)",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3030758",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 435,
+      "omop_concept_id": "3022621",
+      "omop_concept_name": "pH of Urine by Test strip",
+      "reasoning": "pH bcs u-ph and deciles 5.5-7.5 ; of Urine bcs u- prefix ; by Test strip bcs kemseula and 0.5 value steps",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3029305",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 436,
+      "omop_concept_id": "3000330",
+      "omop_concept_name": "Specific gravity of Urine by Test strip",
+      "reasoning": "Specific gravity bcs u-suhtih (suhteellinen tiheys) and deciles 1.015-1.03 with ref range 1.01-1.04 ; of Urine bcs u- prefix ; by Test strip bcs kemseula and 0.005 value steps",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3039919",
+          "reason": "Trailing a in u-kemseula may denote Automated test strip."
+        }
+      ]
+    },
+    {
+      "row_id": 437,
+      "omop_concept_id": "1092452",
+      "omop_concept_name": "Blood [Presence] in Urine",
+      "reasoning": "Blood bcs u-veri-o ; [Presence] bcs -o suffix and POS 31%, NEG 69% ; in Urine bcs u- prefix ; no Blood [Presence] in Urine by Test strip candidate exists",
+      "certainty": "medium",
+      "alternatives": [
+        {
+          "omop_concept_id": "3011397",
+          "reason": "Hemoglobin [Presence] in Urine by Test strip is the standard OHDSI LOINC mapping for urine dipstick blood pads."
+        },
+        {
+          "omop_concept_id": "40760861",
+          "reason": "Hemoglobin [Presence] in Urine by Automated test strip if trailing a in u-kemseula denotes automated."
+        }
+      ]
+    },
+    {
+      "row_id": 438,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseul (kemiallinen seulonta) ; in Urine bcs u- prefix",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Electrophoresis method is not stated in 's-b1glob', though no methodless Beta 1 globulin concept is in candidates."
+          "reason": "osatut (osatutkimus) indicates a partial/subset dipstick panel whose exact subset of pads is unspecified."
         }
       ]
     },
     {
-      "row_id": 340,
-      "omop_concept_id": "3043747",
-      "omop_concept_name": "Beta 2 globulin [Mass/volume] in Serum or Plasma by Electrophoresis",
-      "reasoning": "Beta 2 globulin bcs 'b2glob' in 's-b2glob' ; [Mass/volume] bcs UNIT 'g/l' and values 1.9-5.1 ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; by Electrophoresis bcs only Beta 2 globulin in Serum or Plasma candidate",
+      "row_id": 439,
+      "omop_concept_id": "3037467",
+      "omop_concept_name": "Urinalysis macro (dipstick) panel - Urine",
+      "reasoning": "Urinalysis macro (dipstick) panel bcs kemseup (kemiallinen seulonta pikatesti/truncated) ; in Urine bcs u- prefix",
       "certainty": "medium",
       "alternatives": [
         {
           "omop_concept_id": "",
-          "reason": "Electrophoresis method is not stated in 's-b2glob', though no methodless Beta 2 globulin concept is in candidates."
+          "reason": "LongName is missing so the trailing p in u-kemseup (likely pikatesti, rapid test) is unconfirmed."
         }
       ]
-    },
-    {
-      "row_id": 341,
-      "omop_concept_id": "1091526",
-      "omop_concept_name": "Gamma globulin [Mass/volume] in Serum or Plasma",
-      "reasoning": "Gamma globulin bcs 'gglobul' in 's-gglobul' ; [Mass/volume] bcs UNIT 'g/l' and values 3.6-16.2 ; in Serum or Plasma bcs 's-' prefix and prefix_meaning 'Serum' ; no method bcs none stated in code",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3023465",
-          "reason": "Same concept with 'by Electrophoresis', which has 2,355,980 records vs 0 and matches the 5-fraction serum protein panel, though electrophoresis is not stated in 's-gglobul'."
-        }
-      ]
-    },
-    {
-      "row_id": 342,
-      "omop_concept_id": "3013826",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma",
-      "reasoning": "Glucose bcs 'gluk' in 'vp-gluk' and analyte_meaning 'Glukoosi' ; [Moles/volume] bcs UNIT 'mmol/l', values 5.3-12.9 and ref ranges [3,10] ; in Serum or Plasma bcs 'p' (plasma) in 'vp-gluk' (routine plasma is venous; no Venous plasma concept in candidates)",
-      "certainty": "medium",
-      "alternatives": [
-        {
-          "omop_concept_id": "3038515",
-          "reason": "Matches the 'v' (venous) qualifier in 'vp-gluk', though it specifies Venous blood rather than plasma."
-        }
-      ]
-    },
-    {
-      "row_id": 343,
-      "omop_concept_id": "3007821",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --baseline",
-      "reasoning": "Glucose bcs 'gluk' in 'vp-gluk-0h' ; [Moles/volume] bcs UNIT 'mmol/l' and values 4.7-7.2 ; in Serum or Plasma bcs 'p' (plasma) in 'vp-gluk-0h' (routine plasma is venous) ; --baseline bcs '0h' (0-hour OGTT baseline)",
-      "certainty": "high",
-      "alternatives": []
-    },
-    {
-      "row_id": 344,
-      "omop_concept_id": "3016701",
-      "omop_concept_name": "Glucose [Moles/volume] in Serum or Plasma --2 hours post dose glucose",
-      "reasoning": "Glucose bcs 'gluk' in 'vp-gluk-2h' ; [Moles/volume] bcs UNIT 'mmol/l' and values 5-12.5 ; in Serum or Plasma bcs 'p' (plasma) in 'vp-gluk-2h' (routine plasma is venous) ; --2 hours post dose glucose bcs '2h' (2-hour OGTT)",
-      "certainty": "high",
-      "alternatives": []
     }
   ],
-  "reflection": "Group 9 contains 54 rows spanning glucose measurements (including OGTT timepoints, self-monitoring `oma-*`, and capillary/arterial/venous plasma codes), 5-fraction serum protein globulins (`alfa1-glob` through `gamma-glob` and `s-*glob`), EKG studies/panels (`pt-ekg*`), and one unmappable code (`-agglut`). Only row 291 (`-agglut`) was left unmapped because the code lacks both a specimen and an agglutinin subtype (cold vs erythrocyte) and no generic agglutinin concept was present in the candidate list. Several vocabulary/candidate gaps stood out: (1) Finnish lab codes distinguish plasma calibrated from specific vascular sites (`aP-`, `cP-`, `vP-`, and `cfP-`) whereas LOINC candidates lack `Arterial plasma`, `Capillary plasma`, `Venous plasma`, and a non-glucometer `Fasting glucose in Capillary blood`, forcing a trade-off between preserving the vascular site (`Arterial blood`, `Capillary blood`) and preserving `Serum or Plasma`; (2) `pt-ekg-15` and `pt-ekg15` (15-lead EKG) and `pt-ekg-6tk` (6-lead) had no matching lead-count candidates and had to fall back to `EKG study`, while `pt-ekg-24h` and `pt-ekg-24a` mapped to `Ambulatory cardiac rhythm monitor (Holter) study` because no plain 24-hour EKG study concept was retrieved; (3) for `alfa1-glob`, `alfa2-glob`, `gamma-glob`, `s-a1glob`, `s-a2glob`, and `s-gglobul`, methodless LOINC concepts (`1091762`, `1092292`, `1091526`) exist with 0 record counts while `by Electrophoresis` concepts have over 2 million records, and for Beta 1 and Beta 2 globulin only `by Electrophoresis` concepts were available—because all five fractions clearly come from the same electrophoresis panel, standardizing how unstated-method panel fractions are handled would improve consistency."
+  "reflection": "All 57 rows in group 9 belong to the Finnish `U-KemSeul` (*virtsan kemiallinen seulonta*, urine dipstick chemical screening) family and its sub-observations (`eryt`, `gluk`/`glu`, `ket`/`keto`, `leuk`/`leu`/`leuc`, `nit`/`nitr`, `op`/`omin.p`/`u-sg`/`u-suhti`/`u-suhtih`, `ph`, `prot`/`pro`, `bil`, `urobil`, `u-alb-o`, `u-hb-o`, `bld`/`u-veri-o`), and all 57 could be mapped.\n\nKey observations and issues:\n- **Missing `LongName`**: None of the 57 rows had a `LongName` decoded, leaving local variants like `u-kemseula` (rows 429–437, where trailing `a` may mean *automaattinen*), `u-kemseulosatut` (row 438, partial sub-test), and `u-kemseup` (row 439) at `medium` certainty.\n- **Candidate gaps vs. LOINC conventions**: `Blood [Presence] in Urine by Test strip` and `Erythrocytes [Presence] in Urine by Test strip` do not exist in the candidate list (the former does not exist in LOINC, where dipstick blood is typically `Hemoglobin [Presence] in Urine by Test strip`, `3011397`). For `bld` / `u-veri-o` (395, 427, 437) and `eryt` (385, 396, 411), I chose the literal component concepts `Blood [Presence] in Urine` (`1092452`, 0 OHDSI records) and `Erythrocytes [Presence] in Urine` (`3045424`) and flagged `3011397` as an alternative.\n- **Ordinal `+` scores parsed as numbers**: Rows like `u-kemseul,leuk` (402), `u-kemseul,u-leuk-o` (418), `u-kemseul,gluk` (398), and `u-kemseul,u-hb-o` (414) show `value_deciles` of `[1..3]` or `[1..4]`, representing `+` to `++++` dipstick grades alongside high `POS`/`NEG` shares rather than quantitative concentrations.\n- **Method evidence from values**: `Specific gravity` (0.005 increments) and `pH` (0.5 increments) deciles directly confirm the `by Test strip` method across all `u-kemseu`/`u-kemseul`/`u-kemseula` rows."
 }
